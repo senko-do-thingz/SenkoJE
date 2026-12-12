@@ -1,0 +1,84 @@
+SenkoJE Custom Non-Commercial License
+Version 1.0
+
+Copyright (c) 2026 senko-do-thingz (https://github.com/senko-do-thingz)
+All rights reserved.
+
+This software and its associated documentation, source code, compiled binaries,
+and bundled sample learning datasets (collectively, the "Software") are made
+source-available strictly for non-commercial purposes under the terms below.
+This license is NOT an Open Source Initiative (OSI)-approved open source
+license, and is NOT MIT, Apache-2.0, or GPL-3.0.
+
+1. Definitions
+
+   "Author" means senko-do-thingz, the copyright holder and creator of SenkoJE.
+
+   "Non-Commercial Purpose" means personal study, classroom or academic
+   education, non-commercial research, or hobbyist use that is not intended for
+   or directed toward commercial advantage or monetary compensation.
+
+   "Commercial Use" includes, without limitation:
+   (a) Selling or licensing the Software, or any derivative work based on the
+       Software, for a fee or subscription;
+   (b) Paid distribution, paid bundling, or distributing the Software behind a
+       paywall, membership gate, or ad-supported monetization platform;
+   (c) Commercial hosting, offering the Software as a hosted or managed service
+       (SaaS), or operating the Software for the benefit of paying clients;
+   (d) Commercial redistribution, including redistributing the Software as part
+       of a commercial bundle, commercial training course, or paid curriculum;
+   (e) Incorporating the Software, or any substantial portion of its source code
+       or assets, into any paid product, commercial application, or commercial
+       service.
+
+2. Grant of Non-Commercial Rights
+
+   Subject to your strict compliance with the conditions in Sections 3 and 4,
+   the Author hereby grants you a non-exclusive, worldwide, revocable,
+   royalty-free license to:
+   (a) Use and execute the Software for personal use;
+   (b) Use and execute the Software for educational use;
+   (c) Study, inspect, and evaluate the Software for non-commercial research;
+   (d) Modify the Software and create derivative works solely for Non-Commercial
+       Purposes;
+   (e) Redistribute unmodified or modified copies of the Software solely for
+       Non-Commercial Purposes.
+
+3. Commercial Use Prohibited
+
+   Any Commercial Use of the Software, in whole or in part, is strictly
+   prohibited unless you obtain prior separate written authorization from the
+   Author (senko-do-thingz).
+
+4. Conditions and Attribution
+
+   Any non-commercial modification or redistribution of the Software must comply
+   with all of the following conditions:
+   (a) You must retain this LICENSE file, the copyright notice above, and all
+       third-party notices in THIRD_PARTY_LICENSES.md intact in all copies or
+       substantial portions of the Software;
+   (b) You must provide clear and prominent attribution to the original Author
+       (senko-do-thingz, https://github.com/senko-do-thingz/SenkoJE);
+   (c) If you distribute modified versions, you must clearly indicate that
+       changes were made and must not misrepresent your modified version as the
+       official SenkoJE release;
+   (d) Any redistributed derivative work must remain subject to these same
+       non-commercial restrictions.
+
+5. Third-Party Components
+
+   This Software bundles or links against third-party libraries and datasets
+   licensed under their own respective terms. See THIRD_PARTY_LICENSES.md for
+   the complete inventory, license texts, and attributions. Nothing in this
+   license restricts your rights under the licenses of those third-party
+   components.
+
+6. No Warranty and Limitation of Liability
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHOR OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING
+   FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+   DEALINGS IN THE SOFTWARE.

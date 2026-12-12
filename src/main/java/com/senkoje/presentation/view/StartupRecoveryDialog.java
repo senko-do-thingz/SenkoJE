@@ -108,6 +108,7 @@ public final class StartupRecoveryDialog {
 
         Label instructionsBodyLabel = new Label();
         instructionsBodyLabel.setWrapText(true);
+        instructionsBodyLabel.setMinHeight(Region.USE_PREF_SIZE);
         instructionsBodyLabel.getStyleClass().add("muted-label");
         localizationManager.bind(instructionsBodyLabel, "upgrade.failure.instructionsBody");
 
@@ -178,7 +179,7 @@ public final class StartupRecoveryDialog {
 
         dialogStage.titleProperty().bind(localizationManager.createStringBinding("upgrade.failure.title"));
         VBox content = buildContent(exception, localizationManager, dialogStage::close);
-        Scene scene = new Scene(content, 700, 560);
+        Scene scene = new Scene(content, 720, 600);
         themeManager.registerScene(scene);
 
         dialogStage.setScene(scene);

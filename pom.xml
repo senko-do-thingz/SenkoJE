@@ -30,10 +30,17 @@
 
         <maven.clean.plugin.version>3.4.0</maven.clean.plugin.version>
         <maven.compiler.plugin.version>3.14.0</maven.compiler.plugin.version>
+        <maven.resources.plugin.version>3.3.1</maven.resources.plugin.version>
         <maven.surefire.plugin.version>3.5.3</maven.surefire.plugin.version>
         <javafx.maven.plugin.version>0.0.8</javafx.maven.plugin.version>
         <maven.dependency.plugin.version>3.8.1</maven.dependency.plugin.version>
         <exec.maven.plugin.version>3.5.0</exec.maven.plugin.version>
+
+        <!-- Thông số đóng gói bộ cài gốc jpackage (phiên bản số thuần không chứa hậu tố SNAPSHOT) -->
+        <senkoje.app.name>SenkoJE</senkoje.app.name>
+        <senkoje.app.version>0.1.0</senkoje.app.version>
+        <senkoje.app.vendor>senko-do-thingz</senkoje.app.vendor>
+        <senkoje.app.copyright>Copyright (c) 2026 senko-do-thingz</senkoje.app.copyright>
     </properties>
 
     <dependencies>
@@ -170,6 +177,14 @@
                                             <directory>${project.build.directory}/senkoje-runtime</directory>
                                             <followSymlinks>false</followSymlinks>
                                         </fileset>
+                                        <fileset>
+                                            <directory>${project.build.directory}/jpackage-input</directory>
+                                            <followSymlinks>false</followSymlinks>
+                                        </fileset>
+                                        <fileset>
+                                            <directory>${project.build.directory}/dist</directory>
+                                            <followSymlinks>false</followSymlinks>
+                                        </fileset>
                                     </filesets>
                                 </configuration>
                             </execution>
@@ -206,6 +221,46 @@
                                     <outputDirectory>${project.build.directory}/runtime-libs</outputDirectory>
                                 </configuration>
                             </execution>
+                            <execution>
+                                <id>copy-jpackage-input-dependencies</id>
+                                <phase>package</phase>
+                                <goals>
+                                    <goal>copy-dependencies</goal>
+                                </goals>
+                                <configuration>
+                                    <includeScope>runtime</includeScope>
+                                    <excludeGroupIds>org.openjfx</excludeGroupIds>
+                                    <outputDirectory>${project.build.directory}/jpackage-input</outputDirectory>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+
+                    <!-- Sao chép tệp JAR chính của ứng dụng vào thư mục đầu vào jpackage-input -->
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-resources-plugin</artifactId>
+                        <version>${maven.resources.plugin.version}</version>
+                        <executions>
+                            <execution>
+                                <id>copy-jpackage-main-jar</id>
+                                <phase>package</phase>
+                                <goals>
+                                    <goal>copy-resources</goal>
+                                </goals>
+                                <configuration>
+                                    <outputDirectory>${project.build.directory}/jpackage-input</outputDirectory>
+                                    <resources>
+                                        <resource>
+                                            <directory>${project.build.directory}</directory>
+                                            <includes>
+                                                <include>${project.build.finalName}.jar</include>
+                                            </includes>
+                                            <filtering>false</filtering>
+                                        </resource>
+                                    </resources>
+                                </configuration>
+                            </execution>
                         </executions>
                     </plugin>
 
@@ -234,6 +289,422 @@
                                         <argument>--compress=zip-6</argument>
                                         <argument>--output</argument>
                                         <argument>${project.build.directory}/senkoje-runtime</argument>
+                                    </arguments>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+        <!-- Hồ sơ đóng gói ảnh ứng dụng cục bộ (app-image) không cần bộ công cụ tạo bộ cài nền tảng -->
+        <profile>
+            <id>jpackage-app-image</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>exec-maven-plugin</artifactId>
+                        <version>${exec.maven.plugin.version}</version>
+                        <executions>
+                            <execution>
+                                <id>build-jpackage-app-image</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>exec</goal>
+                                </goals>
+                                <configuration>
+                                    <executable>${java.home}/bin/jpackage</executable>
+                                    <arguments>
+                                        <argument>--type</argument>
+                                        <argument>app-image</argument>
+                                        <argument>--name</argument>
+                                        <argument>${senkoje.app.name}</argument>
+                                        <argument>--app-version</argument>
+                                        <argument>${senkoje.app.version}</argument>
+                                        <argument>--vendor</argument>
+                                        <argument>${senkoje.app.vendor}</argument>
+                                        <argument>--copyright</argument>
+                                        <argument>${senkoje.app.copyright}</argument>
+                                        <argument>--description</argument>
+                                        <argument>${project.description}</argument>
+                                        <argument>--runtime-image</argument>
+                                        <argument>${project.build.directory}/senkoje-runtime</argument>
+                                        <argument>--input</argument>
+                                        <argument>${project.build.directory}/jpackage-input</argument>
+                                        <argument>--main-jar</argument>
+                                        <argument>${project.build.finalName}.jar</argument>
+                                        <argument>--main-class</argument>
+                                        <argument>com.senkoje.app.Main</argument>
+                                        <argument>--java-options</argument>
+                                        <argument>--enable-native-access=ALL-UNNAMED</argument>
+                                        <argument>--java-options</argument>
+                                        <argument>--enable-native-access=javafx.graphics</argument>
+                                        <argument>--dest</argument>
+                                        <argument>${project.build.directory}/dist</argument>
+                                    </arguments>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+        <!-- Hồ sơ đóng gói bộ cài Windows EXE -->
+        <profile>
+            <id>jpackage-win-exe</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>exec-maven-plugin</artifactId>
+                        <version>${exec.maven.plugin.version}</version>
+                        <executions>
+                            <execution>
+                                <id>build-jpackage-win-exe</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>exec</goal>
+                                </goals>
+                                <configuration>
+                                    <executable>${java.home}/bin/jpackage</executable>
+                                    <arguments>
+                                        <argument>--type</argument>
+                                        <argument>exe</argument>
+                                        <argument>--name</argument>
+                                        <argument>${senkoje.app.name}</argument>
+                                        <argument>--app-version</argument>
+                                        <argument>${senkoje.app.version}</argument>
+                                        <argument>--vendor</argument>
+                                        <argument>${senkoje.app.vendor}</argument>
+                                        <argument>--copyright</argument>
+                                        <argument>${senkoje.app.copyright}</argument>
+                                        <argument>--description</argument>
+                                        <argument>${project.description}</argument>
+                                        <argument>--license-file</argument>
+                                        <argument>${project.basedir}/LICENSE</argument>
+                                        <argument>--runtime-image</argument>
+                                        <argument>${project.build.directory}/senkoje-runtime</argument>
+                                        <argument>--input</argument>
+                                        <argument>${project.build.directory}/jpackage-input</argument>
+                                        <argument>--main-jar</argument>
+                                        <argument>${project.build.finalName}.jar</argument>
+                                        <argument>--main-class</argument>
+                                        <argument>com.senkoje.app.Main</argument>
+                                        <argument>--java-options</argument>
+                                        <argument>--enable-native-access=ALL-UNNAMED</argument>
+                                        <argument>--java-options</argument>
+                                        <argument>--enable-native-access=javafx.graphics</argument>
+                                        <argument>--win-dir-chooser</argument>
+                                        <argument>--win-menu</argument>
+                                        <argument>--win-shortcut</argument>
+                                        <argument>--win-per-user-install</argument>
+                                        <argument>--dest</argument>
+                                        <argument>${project.build.directory}/dist</argument>
+                                    </arguments>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+        <!-- Hồ sơ đóng gói bộ cài Windows MSI -->
+        <profile>
+            <id>jpackage-win-msi</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>exec-maven-plugin</artifactId>
+                        <version>${exec.maven.plugin.version}</version>
+                        <executions>
+                            <execution>
+                                <id>build-jpackage-win-msi</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>exec</goal>
+                                </goals>
+                                <configuration>
+                                    <executable>${java.home}/bin/jpackage</executable>
+                                    <arguments>
+                                        <argument>--type</argument>
+                                        <argument>msi</argument>
+                                        <argument>--name</argument>
+                                        <argument>${senkoje.app.name}</argument>
+                                        <argument>--app-version</argument>
+                                        <argument>${senkoje.app.version}</argument>
+                                        <argument>--vendor</argument>
+                                        <argument>${senkoje.app.vendor}</argument>
+                                        <argument>--copyright</argument>
+                                        <argument>${senkoje.app.copyright}</argument>
+                                        <argument>--description</argument>
+                                        <argument>${project.description}</argument>
+                                        <argument>--license-file</argument>
+                                        <argument>${project.basedir}/LICENSE</argument>
+                                        <argument>--runtime-image</argument>
+                                        <argument>${project.build.directory}/senkoje-runtime</argument>
+                                        <argument>--input</argument>
+                                        <argument>${project.build.directory}/jpackage-input</argument>
+                                        <argument>--main-jar</argument>
+                                        <argument>${project.build.finalName}.jar</argument>
+                                        <argument>--main-class</argument>
+                                        <argument>com.senkoje.app.Main</argument>
+                                        <argument>--java-options</argument>
+                                        <argument>--enable-native-access=ALL-UNNAMED</argument>
+                                        <argument>--java-options</argument>
+                                        <argument>--enable-native-access=javafx.graphics</argument>
+                                        <argument>--win-dir-chooser</argument>
+                                        <argument>--win-menu</argument>
+                                        <argument>--win-shortcut</argument>
+                                        <argument>--win-per-user-install</argument>
+                                        <argument>--dest</argument>
+                                        <argument>${project.build.directory}/dist</argument>
+                                    </arguments>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+        <!-- Hồ sơ đóng gói bộ cài macOS DMG -->
+        <profile>
+            <id>jpackage-mac-dmg</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>exec-maven-plugin</artifactId>
+                        <version>${exec.maven.plugin.version}</version>
+                        <executions>
+                            <execution>
+                                <id>build-jpackage-mac-dmg</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>exec</goal>
+                                </goals>
+                                <configuration>
+                                    <executable>${java.home}/bin/jpackage</executable>
+                                    <arguments>
+                                        <argument>--type</argument>
+                                        <argument>dmg</argument>
+                                        <argument>--name</argument>
+                                        <argument>${senkoje.app.name}</argument>
+                                        <argument>--app-version</argument>
+                                        <argument>${senkoje.app.version}</argument>
+                                        <argument>--vendor</argument>
+                                        <argument>${senkoje.app.vendor}</argument>
+                                        <argument>--copyright</argument>
+                                        <argument>${senkoje.app.copyright}</argument>
+                                        <argument>--description</argument>
+                                        <argument>${project.description}</argument>
+                                        <argument>--license-file</argument>
+                                        <argument>${project.basedir}/LICENSE</argument>
+                                        <argument>--runtime-image</argument>
+                                        <argument>${project.build.directory}/senkoje-runtime</argument>
+                                        <argument>--input</argument>
+                                        <argument>${project.build.directory}/jpackage-input</argument>
+                                        <argument>--main-jar</argument>
+                                        <argument>${project.build.finalName}.jar</argument>
+                                        <argument>--main-class</argument>
+                                        <argument>com.senkoje.app.Main</argument>
+                                        <argument>--java-options</argument>
+                                        <argument>--enable-native-access=ALL-UNNAMED</argument>
+                                        <argument>--java-options</argument>
+                                        <argument>--enable-native-access=javafx.graphics</argument>
+                                        <argument>--mac-package-name</argument>
+                                        <argument>${senkoje.app.name}</argument>
+                                        <argument>--mac-package-identifier</argument>
+                                        <argument>com.senkoje.desktop</argument>
+                                        <argument>--dest</argument>
+                                        <argument>${project.build.directory}/dist</argument>
+                                    </arguments>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+        <!-- Hồ sơ đóng gói bộ cài macOS PKG -->
+        <profile>
+            <id>jpackage-mac-pkg</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>exec-maven-plugin</artifactId>
+                        <version>${exec.maven.plugin.version}</version>
+                        <executions>
+                            <execution>
+                                <id>build-jpackage-mac-pkg</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>exec</goal>
+                                </goals>
+                                <configuration>
+                                    <executable>${java.home}/bin/jpackage</executable>
+                                    <arguments>
+                                        <argument>--type</argument>
+                                        <argument>pkg</argument>
+                                        <argument>--name</argument>
+                                        <argument>${senkoje.app.name}</argument>
+                                        <argument>--app-version</argument>
+                                        <argument>${senkoje.app.version}</argument>
+                                        <argument>--vendor</argument>
+                                        <argument>${senkoje.app.vendor}</argument>
+                                        <argument>--copyright</argument>
+                                        <argument>${senkoje.app.copyright}</argument>
+                                        <argument>--description</argument>
+                                        <argument>${project.description}</argument>
+                                        <argument>--license-file</argument>
+                                        <argument>${project.basedir}/LICENSE</argument>
+                                        <argument>--runtime-image</argument>
+                                        <argument>${project.build.directory}/senkoje-runtime</argument>
+                                        <argument>--input</argument>
+                                        <argument>${project.build.directory}/jpackage-input</argument>
+                                        <argument>--main-jar</argument>
+                                        <argument>${project.build.finalName}.jar</argument>
+                                        <argument>--main-class</argument>
+                                        <argument>com.senkoje.app.Main</argument>
+                                        <argument>--java-options</argument>
+                                        <argument>--enable-native-access=ALL-UNNAMED</argument>
+                                        <argument>--java-options</argument>
+                                        <argument>--enable-native-access=javafx.graphics</argument>
+                                        <argument>--mac-package-name</argument>
+                                        <argument>${senkoje.app.name}</argument>
+                                        <argument>--mac-package-identifier</argument>
+                                        <argument>com.senkoje.desktop</argument>
+                                        <argument>--dest</argument>
+                                        <argument>${project.build.directory}/dist</argument>
+                                    </arguments>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+        <!-- Hồ sơ đóng gói bộ cài Linux DEB -->
+        <profile>
+            <id>jpackage-linux-deb</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>exec-maven-plugin</artifactId>
+                        <version>${exec.maven.plugin.version}</version>
+                        <executions>
+                            <execution>
+                                <id>build-jpackage-linux-deb</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>exec</goal>
+                                </goals>
+                                <configuration>
+                                    <executable>${java.home}/bin/jpackage</executable>
+                                    <arguments>
+                                        <argument>--type</argument>
+                                        <argument>deb</argument>
+                                        <argument>--name</argument>
+                                        <argument>${senkoje.app.name}</argument>
+                                        <argument>--app-version</argument>
+                                        <argument>${senkoje.app.version}</argument>
+                                        <argument>--vendor</argument>
+                                        <argument>${senkoje.app.vendor}</argument>
+                                        <argument>--copyright</argument>
+                                        <argument>${senkoje.app.copyright}</argument>
+                                        <argument>--description</argument>
+                                        <argument>${project.description}</argument>
+                                        <argument>--license-file</argument>
+                                        <argument>${project.basedir}/LICENSE</argument>
+                                        <argument>--runtime-image</argument>
+                                        <argument>${project.build.directory}/senkoje-runtime</argument>
+                                        <argument>--input</argument>
+                                        <argument>${project.build.directory}/jpackage-input</argument>
+                                        <argument>--main-jar</argument>
+                                        <argument>${project.build.finalName}.jar</argument>
+                                        <argument>--main-class</argument>
+                                        <argument>com.senkoje.app.Main</argument>
+                                        <argument>--java-options</argument>
+                                        <argument>--enable-native-access=ALL-UNNAMED</argument>
+                                        <argument>--java-options</argument>
+                                        <argument>--enable-native-access=javafx.graphics</argument>
+                                        <argument>--linux-package-name</argument>
+                                        <argument>senkoje</argument>
+                                        <argument>--linux-menu-group</argument>
+                                        <argument>Education</argument>
+                                        <argument>--linux-shortcut</argument>
+                                        <argument>--dest</argument>
+                                        <argument>${project.build.directory}/dist</argument>
+                                    </arguments>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+        <!-- Hồ sơ đóng gói bộ cài Linux RPM -->
+        <profile>
+            <id>jpackage-linux-rpm</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>exec-maven-plugin</artifactId>
+                        <version>${exec.maven.plugin.version}</version>
+                        <executions>
+                            <execution>
+                                <id>build-jpackage-linux-rpm</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>exec</goal>
+                                </goals>
+                                <configuration>
+                                    <executable>${java.home}/bin/jpackage</executable>
+                                    <arguments>
+                                        <argument>--type</argument>
+                                        <argument>rpm</argument>
+                                        <argument>--name</argument>
+                                        <argument>${senkoje.app.name}</argument>
+                                        <argument>--app-version</argument>
+                                        <argument>${senkoje.app.version}</argument>
+                                        <argument>--vendor</argument>
+                                        <argument>${senkoje.app.vendor}</argument>
+                                        <argument>--copyright</argument>
+                                        <argument>${senkoje.app.copyright}</argument>
+                                        <argument>--description</argument>
+                                        <argument>${project.description}</argument>
+                                        <argument>--license-file</argument>
+                                        <argument>${project.basedir}/LICENSE</argument>
+                                        <argument>--runtime-image</argument>
+                                        <argument>${project.build.directory}/senkoje-runtime</argument>
+                                        <argument>--input</argument>
+                                        <argument>${project.build.directory}/jpackage-input</argument>
+                                        <argument>--main-jar</argument>
+                                        <argument>${project.build.finalName}.jar</argument>
+                                        <argument>--main-class</argument>
+                                        <argument>com.senkoje.app.Main</argument>
+                                        <argument>--java-options</argument>
+                                        <argument>--enable-native-access=ALL-UNNAMED</argument>
+                                        <argument>--java-options</argument>
+                                        <argument>--enable-native-access=javafx.graphics</argument>
+                                        <argument>--linux-package-name</argument>
+                                        <argument>senkoje</argument>
+                                        <argument>--linux-menu-group</argument>
+                                        <argument>Education</argument>
+                                        <argument>--linux-shortcut</argument>
+                                        <argument>--dest</argument>
+                                        <argument>${project.build.directory}/dist</argument>
                                     </arguments>
                                 </configuration>
                             </execution>

@@ -1,0 +1,284 @@
+package com.senkoje.persistence.migration;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.senkoje.persistence.sqlite.SqliteConnectionManager;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.time.Clock;
+import java.time.Instant;
+import java.time.ZoneOffset;
+import java.util.List;
+import org.flywaydb.core.Flyway;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+/**
+ * Kiểm thử cơ chế nâng cấp cơ sở dữ liệu an toàn của DatabaseMigrator:
+ * cài đặt mới, nâng cấp từ phiên bản lược đồ cũ (V1 lên V5) và hoàn tác khi di trú hoặc kiểm tra toàn vẹn thất bại.
+ */
+class DatabaseUpgradeSafetyTest {
+
+    private static final Clock FIXED_CLOCK = Clock.fixed(Instant.parse("2026-12-12T05:30:00Z"), ZoneOffset.UTC);
+
+    @TempDir
+    Path tempDir;
+
+    @Test
+    void freshInstallMigratesWithoutSafetyBackup() throws Exception {
+        Path dbPath = tempDir.resolve("senkoje.db");
+        SqliteConnectionManager connectionManager = new SqliteConnectionManager(dbPath);
+        DatabaseMigrator migrator = new DatabaseMigrator(
+                connectionManager,
+                DatabaseMigrator.DEFAULT_MIGRATION_LOCATION,
+                FIXED_CLOCK
+        );
+
+        UpgradeSafetyResult result = migrator.migrateSafely();
+
+        assertFalse(result.existingDatabaseDetected());
+        assertNull(result.safetyBackupPath());
+        assertEquals(5, result.migrationsExecuted());
+        assertEquals("5", result.targetSchemaVersion());
+        assertTrue(result.integrityVerified());
+        assertTrue(Files.exists(dbPath));
+    }
+
+    @Test
+    void existingUpToDateDatabaseSkipsRedundantSafetyBackupAndVerifiesIntegrity() throws Exception {
+        Path dbPath = tempDir.resolve("senkoje.db");
+        SqliteConnectionManager connectionManager = new SqliteConnectionManager(dbPath);
+        DatabaseMigrator migrator = new DatabaseMigrator(
+                connectionManager,
+                DatabaseMigrator.DEFAULT_MIGRATION_LOCATION,
+                FIXED_CLOCK
+        );
+
+        migrator.migrateSafely();
+        UpgradeSafetyResult secondRun = migrator.migrateSafely();
+
+        assertTrue(secondRun.existingDatabaseDetected());
+        assertNull(secondRun.safetyBackupPath());
+        assertEquals(0, secondRun.migrationsExecuted());
+        assertTrue(secondRun.integrityVerified());
+    }
+
+    @Test
+    void upgradeFromV1ToLatestCreatesSafetyBackupAndPreservesData() throws Exception {
+        Path dbPath = tempDir.resolve("senkoje.db");
+        SqliteConnectionManager connectionManager = new SqliteConnectionManager(dbPath);
+
+        // Khởi tạo cơ sở dữ liệu cũ chỉ ở phiên bản lược đồ V1 và chèn dữ liệu người dùng
+        Flyway.configure()
+                .dataSource(connectionManager.getJdbcUrl(), null, null)
+                .locations(DatabaseMigrator.DEFAULT_MIGRATION_LOCATION)
+                .target("1")
+                .load()
+                .migrate();
+        insertSampleV1DeckAndCard(connectionManager, "Legacy N5 Deck", "日本", "Japan");
+
+        DatabaseMigrator migrator = new DatabaseMigrator(
+                connectionManager,
+                DatabaseMigrator.DEFAULT_MIGRATION_LOCATION,
+                FIXED_CLOCK
+        );
+
+        UpgradeSafetyResult result = migrator.migrateSafely();
+
+        assertTrue(result.existingDatabaseDetected());
+        assertNotNull(result.safetyBackupPath());
+        assertTrue(Files.exists(result.safetyBackupPath()));
+        assertTrue(result.safetyBackupPath().getFileName().toString().startsWith("senkoje-pre-upgrade-20261212-053000-000"));
+        assertEquals(4, result.migrationsExecuted());
+        assertEquals("5", result.targetSchemaVersion());
+        assertTrue(result.integrityVerified());
+
+        // Dữ liệu V1 vẫn nguyên vẹn sau khi nâng cấp lên V5
+        assertEquals(1, countRows(connectionManager, "decks"));
+        assertEquals(1, countRows(connectionManager, "cards"));
+        assertEquals("Legacy N5 Deck", querySingleString(connectionManager, "SELECT title FROM decks LIMIT 1"));
+        assertEquals("日本", querySingleString(connectionManager, "SELECT term FROM cards LIMIT 1"));
+
+        // Bản sao lưu an toàn vượt qua PRAGMA integrity_check
+        DatabaseMigrator.verifyIntegrityPragma(result.safetyBackupPath());
+    }
+
+    @Test
+    void simulatedMigrationFailurePreservesOriginalDatabaseAndSafetyBackup() throws Exception {
+        Path dbPath = tempDir.resolve("senkoje.db");
+        SqliteConnectionManager connectionManager = new SqliteConnectionManager(dbPath);
+
+        // Chuẩn bị thư mục kịch bản di trú gồm V1..V5 hợp lệ và một V6 lỗi cố ý
+        Path migrationDir = tempDir.resolve("migrations-with-failure");
+        Files.createDirectories(migrationDir);
+        copyAllDefaultMigrations(migrationDir);
+
+        // Chạy V1..V5 trước để tạo cơ sở dữ liệu hiện có kèm dữ liệu học tập
+        DatabaseMigrator initialMigrator = new DatabaseMigrator(
+                connectionManager,
+                "filesystem:" + migrationDir.toAbsolutePath(),
+                FIXED_CLOCK
+        );
+        initialMigrator.migrateSafely();
+        insertSampleV1DeckAndCard(connectionManager, "Protected Deck", "猫", "Cat");
+
+        // Thêm bản di trú V6 hỏng cú pháp để mô phỏng lỗi nâng cấp
+        Files.writeString(
+                migrationDir.resolve("V6__broken_upgrade.sql"),
+                "ALTER TABLE decks ADD COLUMN temp_col TEXT;\nTHIS IS INVALID SQL SYNTAX FOR TESTING;\n",
+                StandardCharsets.UTF_8
+        );
+
+        DatabaseMigrator failingMigrator = new DatabaseMigrator(
+                connectionManager,
+                "filesystem:" + migrationDir.toAbsolutePath(),
+                FIXED_CLOCK
+        );
+
+        DatabaseUpgradeException thrown = assertThrows(
+                DatabaseUpgradeException.class,
+                failingMigrator::migrateSafely
+        );
+
+        assertEquals(dbPath.toAbsolutePath().normalize(), thrown.getDatabasePath());
+        assertNotNull(thrown.getSafetyBackupPath());
+        assertTrue(Files.exists(thrown.getSafetyBackupPath()));
+        assertTrue(thrown.isOriginalDatabaseRestored());
+
+        // Cơ sở dữ liệu gốc sau hoàn tác vẫn toàn vẹn và còn nguyên dữ liệu học tập
+        DatabaseMigrator.verifyIntegrityPragma(dbPath);
+        assertEquals(1, countRows(connectionManager, "decks"));
+        assertEquals("Protected Deck", querySingleString(connectionManager, "SELECT title FROM decks LIMIT 1"));
+        assertEquals("猫", querySingleString(connectionManager, "SELECT term FROM cards LIMIT 1"));
+        // Cột lỗi từ V6 không tồn tại sau khi hoàn tác
+        assertEquals("5", querySingleString(
+                connectionManager,
+                "SELECT version FROM flyway_schema_history WHERE success = 1 ORDER BY installed_rank DESC LIMIT 1"
+        ));
+    }
+
+    @Test
+    void simulatedIntegrityCheckFailureRollsBackToPreUpgradeDatabase() throws Exception {
+        Path dbPath = tempDir.resolve("senkoje.db");
+        SqliteConnectionManager connectionManager = new SqliteConnectionManager(dbPath);
+
+        Flyway.configure()
+                .dataSource(connectionManager.getJdbcUrl(), null, null)
+                .locations(DatabaseMigrator.DEFAULT_MIGRATION_LOCATION)
+                .target("1")
+                .load()
+                .migrate();
+        insertSampleV1DeckAndCard(connectionManager, "Pre-Upgrade V1 Deck", "水", "Water");
+
+        DatabaseMigrator failingIntegrityMigrator = new DatabaseMigrator(
+                connectionManager,
+                DatabaseMigrator.DEFAULT_MIGRATION_LOCATION,
+                FIXED_CLOCK,
+                path -> {
+                    throw new SQLException("Simulated PRAGMA integrity_check corruption");
+                }
+        );
+
+        DatabaseUpgradeException thrown = assertThrows(
+                DatabaseUpgradeException.class,
+                failingIntegrityMigrator::migrateSafely
+        );
+
+        assertTrue(thrown.isOriginalDatabaseRestored());
+        assertNotNull(thrown.getSafetyBackupPath());
+        assertTrue(Files.exists(thrown.getSafetyBackupPath()));
+
+        // Kiểm tra cơ sở dữ liệu đã hoàn tác đúng về phiên bản V1 gốc
+        DatabaseMigrator.verifyIntegrityPragma(dbPath);
+        assertEquals("1", querySingleString(
+                connectionManager,
+                "SELECT version FROM flyway_schema_history WHERE success = 1 ORDER BY installed_rank DESC LIMIT 1"
+        ));
+        assertEquals("Pre-Upgrade V1 Deck", querySingleString(connectionManager, "SELECT title FROM decks LIMIT 1"));
+    }
+
+    private void copyAllDefaultMigrations(Path targetDir) throws IOException {
+        List<String> files = List.of(
+                "V1__create_core_schema.sql",
+                "V2__add_card_content_tables.sql",
+                "V3__add_fsrs_review_history.sql",
+                "V4__add_study_sessions.sql",
+                "V5__add_application_settings.sql"
+        );
+        for (String fileName : files) {
+            try (InputStream stream = getClass().getResourceAsStream("/db/migration/" + fileName)) {
+                assertNotNull(stream, "Missing migration resource: " + fileName);
+                Files.copy(stream, targetDir.resolve(fileName));
+            }
+        }
+    }
+
+    private void insertSampleV1DeckAndCard(
+            SqliteConnectionManager connectionManager,
+            String deckTitle,
+            String cardTerm,
+            String cardMeaning
+    ) throws SQLException {
+        String now = "2026-12-12T05:00:00Z";
+        try (Connection connection = connectionManager.openConnection()) {
+            long deckId;
+            try (PreparedStatement deckStmt = connection.prepareStatement(
+                    "INSERT INTO decks (title, target_language, definition_language, level, description, created_at, updated_at) "
+                            + "VALUES (?, 'JA', 'en', 'JLPT_N5', 'Sample', ?, ?)",
+                    Statement.RETURN_GENERATED_KEYS
+            )) {
+                deckStmt.setString(1, deckTitle);
+                deckStmt.setString(2, now);
+                deckStmt.setString(3, now);
+                deckStmt.executeUpdate();
+                try (ResultSet keys = deckStmt.getGeneratedKeys()) {
+                    assertTrue(keys.next());
+                    deckId = keys.getLong(1);
+                }
+            }
+
+            try (PreparedStatement cardStmt = connection.prepareStatement(
+                    "INSERT INTO cards (deck_id, card_type, term, reading, meaning, suspended, created_at, updated_at) "
+                            + "VALUES (?, 'VOCABULARY', ?, '', ?, 0, ?, ?)"
+            )) {
+                cardStmt.setLong(1, deckId);
+                cardStmt.setString(2, cardTerm);
+                cardStmt.setString(3, cardMeaning);
+                cardStmt.setString(4, now);
+                cardStmt.setString(5, now);
+                cardStmt.executeUpdate();
+            }
+        }
+    }
+
+    private int countRows(SqliteConnectionManager connectionManager, String tableName) throws SQLException {
+        try (Connection connection = connectionManager.openConnection();
+             Statement statement = connection.createStatement();
+             ResultSet rs = statement.executeQuery("SELECT count(*) FROM " + tableName)) {
+            assertTrue(rs.next());
+            return rs.getInt(1);
+        }
+    }
+
+    private String querySingleString(SqliteConnectionManager connectionManager, String sql) throws SQLException {
+        try (Connection connection = connectionManager.openConnection();
+             Statement statement = connection.createStatement();
+             ResultSet rs = statement.executeQuery(sql)) {
+            assertTrue(rs.next());
+            return rs.getString(1);
+        }
+    }
+}

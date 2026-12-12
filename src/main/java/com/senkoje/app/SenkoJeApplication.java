@@ -3,11 +3,14 @@ package com.senkoje.app;
 import com.senkoje.application.dto.WindowPreferences;
 import com.senkoje.application.service.AppSettingsService;
 import com.senkoje.infrastructure.config.AppDataPathResolver;
+import com.senkoje.persistence.migration.DatabaseUpgradeException;
 import com.senkoje.presentation.controller.MainShellController;
 import com.senkoje.presentation.theme.ThemeManager;
+import com.senkoje.presentation.view.StartupRecoveryDialog;
 import java.io.IOException;
 import java.sql.SQLException;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -68,6 +71,15 @@ public class SenkoJeApplication extends Application {
             LOGGER.info("Primary stage displayed with theme={} and language={}",
                     container.getThemeManager().getCurrentTheme(),
                     container.getLocalizationManager().getCurrentLanguage());
+        } catch (DatabaseUpgradeException upgradeException) {
+            LOGGER.error("Database upgrade failed during startup; showing recovery instructions", upgradeException);
+            StartupRecoveryDialog.showAndWait(
+                    primaryStage,
+                    upgradeException,
+                    AppSettingsService.DEFAULT_LANGUAGE,
+                    AppSettingsService.DEFAULT_THEME
+            );
+            Platform.exit();
         } catch (SQLException | IOException exception) {
             LOGGER.error("Failed to start SenkoJE application", exception);
             throw new IllegalStateException("Failed to start SenkoJE application", exception);

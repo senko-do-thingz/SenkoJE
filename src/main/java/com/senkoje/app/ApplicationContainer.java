@@ -128,9 +128,13 @@ public class ApplicationContainer implements AutoCloseable {
         this.clock = Objects.requireNonNull(clock, "clock must not be null");
         this.pathResolver = Objects.requireNonNull(pathResolver, "pathResolver must not be null");
         this.connectionManager = new SqliteConnectionManager(databasePath);
-        this.databaseMigrator = new DatabaseMigrator(connectionManager);
-        // Chạy di trú lược đồ Flyway trước khi đọc cấu hình ban đầu từ app_settings
-        this.databaseMigrator.migrate();
+        this.databaseMigrator = new DatabaseMigrator(
+                connectionManager,
+                DatabaseMigrator.DEFAULT_MIGRATION_LOCATION,
+                this.clock
+        );
+        // Chạy quy trình nâng cấp an toàn và di trú lược đồ Flyway trước khi đọc cấu hình ban đầu từ app_settings
+        this.databaseMigrator.migrateSafely();
 
         this.deckRepository = new SqliteDeckRepository(connectionManager);
         this.cardRepository = new SqliteCardRepository(connectionManager);

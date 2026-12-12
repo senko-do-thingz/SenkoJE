@@ -1,0 +1,88 @@
+# Third-Party Licenses and Notices - SenkoJE
+
+SenkoJE incorporates or builds upon the third-party software libraries, runtimes, dictionaries, and algorithms listed below. All third-party components remain subject to their respective original licenses and copyright notices.
+
+Audit source: `pom.xml`, `mvn dependency:list`, `src/main/resources/`, and `sample-decks/`.
+
+---
+
+## 1. Bundled Runtime and Desktop UI
+
+| Component | Version | License | Source / Copyright |
+| ----- | ----- | ----- | ----- |
+| Eclipse Temurin / OpenJDK 25 Runtime (`jlink` modules) | 25 LTS | GPL-2.0 with Classpath Exception | Eclipse Adoptium / OpenJDK Contributors |
+| OpenJFX (`javafx-base`, `javafx-controls`, `javafx-fxml`, `javafx-graphics`, `javafx-media`) | 25.0.2 | GPL-2.0 with Classpath Exception | OpenJFX / Oracle Corporation and contributors |
+
+Note: Under the Classpath Exception to GPL-2.0, linking SenkoJE against the OpenJDK 25 and OpenJFX 25 runtime modules does not require SenkoJE itself to be licensed under GPL-2.0.
+
+---
+
+## 2. Runtime Maven Dependencies (Bundled in Native Installers)
+
+| Group ID : Artifact ID | Version | License | Purpose |
+| ----- | ----- | ----- | ----- |
+| `org.xerial:sqlite-jdbc` | 3.49.1.0 | Apache-2.0 (includes SQLite C library in Public Domain) | Local embedded SQLite database driver |
+| `org.flywaydb:flyway-core` | 11.7.2 | Apache-2.0 | Local SQLite schema versioning and migrations |
+| `com.fasterxml.jackson.core:jackson-databind` | 2.18.3 | Apache-2.0 | JSON serialization and deserialization |
+| `com.fasterxml.jackson.core:jackson-core` | 2.18.3 | Apache-2.0 | Streaming JSON parser/generator |
+| `com.fasterxml.jackson.core:jackson-annotations` | 2.18.3 | Apache-2.0 | Jackson annotation metadata |
+| `com.fasterxml.jackson.datatype:jackson-datatype-jsr310` | 2.18.3 | Apache-2.0 | `java.time` JSON support |
+| `com.fasterxml.jackson.dataformat:jackson-dataformat-toml` | 2.15.2 | Apache-2.0 | Transitive dependency of `flyway-core` |
+| `org.apache.commons:commons-csv` | 1.13.0 | Apache-2.0 | Offline CSV import and export |
+| `commons-io:commons-io` | 2.18.0 | Apache-2.0 | Transitive dependency of `commons-csv` |
+| `commons-codec:commons-codec` | 1.17.2 | Apache-2.0 | Transitive dependency of `commons-csv` |
+| `com.atilika.kuromoji:kuromoji-core` | 0.9.0 | Apache-2.0 | Offline Japanese morphological analysis engine |
+| `com.atilika.kuromoji:kuromoji-ipadic` | 0.9.0 | Apache-2.0 (code) + IPADIC Dictionary License (data) | Kuromoji IPADIC tokenizer and bundled Japanese dictionary |
+| `org.slf4j:slf4j-api` | 2.0.17 | MIT License | Logging facade |
+| `ch.qos.logback:logback-classic` | 1.5.18 | Dual-licensed EPL-1.0 / LGPL-2.1 (elected: EPL-1.0) | Local file logging implementation |
+| `ch.qos.logback:logback-core` | 1.5.18 | Dual-licensed EPL-1.0 / LGPL-2.1 (elected: EPL-1.0) | Core Logback logging framework |
+
+---
+
+## 3. Test-Only Dependencies (Not Bundled in Native Installers)
+
+| Group ID : Artifact ID | Version | License | Purpose |
+| ----- | ----- | ----- | ----- |
+| `org.junit.jupiter:junit-jupiter` (and `api`, `engine`, `params`) | 5.12.1 | EPL-2.0 | Automated unit and integration tests |
+| `org.junit.platform:junit-platform-commons` / `engine` | 1.12.1 | EPL-2.0 | JUnit 5 test execution platform |
+| `org.apiguardian:apiguardian-api` | 1.1.2 | Apache-2.0 | API stability annotations for JUnit |
+| `org.opentest4j:opentest4j` | 1.3.0 | Apache-2.0 | Open Test Alliance assertion primitives |
+
+---
+
+## 4. Bundled Dictionaries, Datasets, Fonts, and Assets
+
+### 4.1. Kuromoji IPADIC Japanese Dictionary
+
+`com.atilika.kuromoji:kuromoji-ipadic:0.9.0` embeds compiled dictionary binaries derived from **IPADIC (MeCab IPADIC 2.7.0-20070801)**.
+
+* Copyright (c) 2000, 2001, 2002, 2003 Nara Institute of Science and Technology (NAIST). All Rights Reserved.
+* Copyright (c) 1996-2000 Information-technology Promotion Agency, Japan (IPA) / ICOT.
+* Permission to use, copy, modify, and distribute the IPADIC dictionary data for any purpose without fee is granted under the IPADIC license terms provided the copyright notice and disclaimer are retained.
+
+### 4.2. Bundled Sample Decks
+
+* `sample-decks/ja_n5_essential_100.json`
+* `sample-decks/en_b1_collocations.json`
+
+Both sample decks were authored specifically for SenkoJE by `senko-do-thingz` and are licensed under the repository root [LICENSE](LICENSE).
+
+### 4.3. Fonts and Visual Assets
+
+* SenkoJE does not bundle any third-party font files (`src/main/resources/fonts/` is unused). The JavaFX stylesheets (`src/main/resources/css/dark-theme.css` and `light-theme.css`) rely exclusively on native operating system fonts installed on the user's machine.
+
+---
+
+## 5. Algorithm Attribution
+
+* **FSRS-6 (Free Spaced Repetition Scheduler):** SenkoJE implements the FSRS-6 scheduling model in pure Java (`com.senkoje.domain.fsrs`) based on the published FSRS research and reference specification by Jarrett Ye and the Open Spaced Repetition community.
+
+---
+
+## 6. Key License Reference URLs
+
+* Apache License 2.0: `https://www.apache.org/licenses/LICENSE-2.0`
+* MIT License: `https://opensource.org/license/mit`
+* Eclipse Public License 1.0: `https://www.eclipse.org/legal/epl-v10.html`
+* Eclipse Public License 2.0: `https://www.eclipse.org/legal/epl-2.0/`
+* GPL-2.0 with Classpath Exception: `https://openjdk.org/legal/gplv2+ce.html`

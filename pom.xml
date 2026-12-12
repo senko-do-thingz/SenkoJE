@@ -176,7 +176,7 @@
                         </executions>
                     </plugin>
 
-                    <!-- Sao chép các tệp JAR mô-đun JavaFX theo hệ điều hành hiện tại -->
+                    <!-- Sao chép các tệp JAR mô-đun JavaFX và thư viện thực thi cho jlink và kiểm tra runtime -->
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-dependency-plugin</artifactId>
@@ -192,6 +192,18 @@
                                     <includeGroupIds>org.openjfx</includeGroupIds>
                                     <includeClassifiers>win,linux,linux-aarch64,mac,mac-aarch64</includeClassifiers>
                                     <outputDirectory>${project.build.directory}/javafx-mods</outputDirectory>
+                                </configuration>
+                            </execution>
+                            <execution>
+                                <id>copy-runtime-dependencies</id>
+                                <phase>package</phase>
+                                <goals>
+                                    <goal>copy-dependencies</goal>
+                                </goals>
+                                <configuration>
+                                    <includeScope>runtime</includeScope>
+                                    <excludeGroupIds>org.openjfx</excludeGroupIds>
+                                    <outputDirectory>${project.build.directory}/runtime-libs</outputDirectory>
                                 </configuration>
                             </execution>
                         </executions>
@@ -215,7 +227,7 @@
                                         <argument>--module-path</argument>
                                         <argument>${java.home}/jmods${path.separator}${project.build.directory}/javafx-mods</argument>
                                         <argument>--add-modules</argument>
-                                        <argument>java.base,java.desktop,java.logging,java.naming,java.sql,java.xml,jdk.unsupported,javafx.controls,javafx.fxml,javafx.media</argument>
+                                        <argument>java.base,java.desktop,java.logging,java.naming,java.scripting,java.sql,java.xml,jdk.charsets,jdk.jfr,jdk.unsupported,javafx.controls,javafx.fxml,javafx.media</argument>
                                         <argument>--strip-debug</argument>
                                         <argument>--no-header-files</argument>
                                         <argument>--no-man-pages</argument>

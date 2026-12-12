@@ -40,13 +40,13 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.Set;
-import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListCell;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -202,6 +202,8 @@ public class ImportExportController implements RefreshableView {
         configureTableColumns();
         configureDuplicateStrategies();
         configureExportFormats();
+        configureDeckSelectors();
+        localizationManager.localeProperty().addListener((obs, oldLocale, newLocale) -> refreshLocalizedState());
         refresh();
     }
 
@@ -217,6 +219,7 @@ public class ImportExportController implements RefreshableView {
         localizationManager.bind(importSectionTitleLabel, "importExport.importSection");
         localizationManager.bind(importSectionDescLabel, "importExport.importSectionDesc");
         localizationManager.bind(fileFieldLabel, "importExport.fileLabel");
+        localizationManager.bindPrompt(filePathField, "importExport.filePrompt");
         localizationManager.bind(chooseFileButton, "importExport.chooseFile");
         localizationManager.bind(targetDeckFieldLabel, "importExport.targetDeckLabel");
         localizationManager.bind(duplicateStrategyFieldLabel, "importExport.duplicateStrategyLabel");
@@ -231,6 +234,11 @@ public class ImportExportController implements RefreshableView {
         localizationManager.bindColumn(colType, "importExport.col.cardType");
         localizationManager.bindColumn(colLevel, "importExport.col.level");
         localizationManager.bindColumn(colMessage, "importExport.col.message");
+
+        Label emptyTableLabel = new Label();
+        emptyTableLabel.getStyleClass().add("muted-label");
+        localizationManager.bind(emptyTableLabel, "importExport.previewTableEmpty");
+        previewTable.setPlaceholder(emptyTableLabel);
 
         localizationManager.bind(exportSectionTitleLabel, "importExport.exportSection");
         localizationManager.bind(exportSectionDescLabel, "importExport.exportSectionDesc");
@@ -294,7 +302,7 @@ public class ImportExportController implements RefreshableView {
                 new DuplicateStrategyChoice(DuplicateStrategy.OVERWRITE, "importExport.duplicate.overwrite"),
                 new DuplicateStrategyChoice(DuplicateStrategy.IMPORT_AS_DUPLICATE, "importExport.duplicate.importAsDuplicate")
         ));
-        duplicateStrategyComboBox.setConverter(new StringConverter<>() {
+        StringConverter<DuplicateStrategyChoice> converter = new StringConverter<>() {
             @Override
             public String toString(DuplicateStrategyChoice object) {
                 return object != null ? localizationManager.get(object.labelKey()) : "";
@@ -304,7 +312,10 @@ public class ImportExportController implements RefreshableView {
             public DuplicateStrategyChoice fromString(String string) {
                 return null;
             }
-        });
+        };
+        duplicateStrategyComboBox.setConverter(converter);
+        duplicateStrategyComboBox.setButtonCell(createComboBoxCell(converter));
+        duplicateStrategyComboBox.setCellFactory(listView -> createComboBoxCell(converter));
         duplicateStrategyComboBox.getSelectionModel().selectFirst();
     }
 
@@ -313,7 +324,7 @@ public class ImportExportController implements RefreshableView {
                 new ExportFormatChoice(ExportFormat.JSON, "importExport.format.json"),
                 new ExportFormatChoice(ExportFormat.CSV, "importExport.format.csv")
         ));
-        exportFormatComboBox.setConverter(new StringConverter<>() {
+        StringConverter<ExportFormatChoice> converter = new StringConverter<>() {
             @Override
             public String toString(ExportFormatChoice object) {
                 return object != null ? localizationManager.get(object.labelKey()) : "";
@@ -323,20 +334,35 @@ public class ImportExportController implements RefreshableView {
             public ExportFormatChoice fromString(String string) {
                 return null;
             }
-        });
+        };
+        exportFormatComboBox.setConverter(converter);
+        exportFormatComboBox.setButtonCell(createComboBoxCell(converter));
+        exportFormatComboBox.setCellFactory(listView -> createComboBoxCell(converter));
         exportFormatComboBox.getSelectionModel().selectFirst();
     }
 
-    private void populateDeckChoices() {
-        List<Deck> decks = deckRepository.findAll();
-        List<DeckChoice> choices = new ArrayList<>();
-        choices.add(DeckChoice.newDeckOption(localizationManager.get("importExport.newDeckOption")));
-        for (Deck deck : decks) {
-            choices.add(DeckChoice.existingDeck(deck));
-        }
+    private void configureDeckSelectors() {
+        StringConverter<DeckChoice> targetConverter = new StringConverter<>() {
+            @Override
+            public String toString(DeckChoice object) {
+                if (object == null) {
+                    return "";
+                }
+                return object.isNewDeck()
+                        ? localizationManager.get("importExport.newDeckOption")
+                        : object.displayText();
+            }
 
-        targetDeckComboBox.setItems(FXCollections.observableArrayList(choices));
-        targetDeckComboBox.setConverter(new StringConverter<>() {
+            @Override
+            public DeckChoice fromString(String string) {
+                return null;
+            }
+        };
+        targetDeckComboBox.setConverter(targetConverter);
+        targetDeckComboBox.setButtonCell(createComboBoxCell(targetConverter));
+        targetDeckComboBox.setCellFactory(listView -> createComboBoxCell(targetConverter));
+
+        StringConverter<DeckChoice> exportConverter = new StringConverter<>() {
             @Override
             public String toString(DeckChoice object) {
                 return object != null ? object.displayText() : "";
@@ -346,28 +372,111 @@ public class ImportExportController implements RefreshableView {
             public DeckChoice fromString(String string) {
                 return null;
             }
-        });
-        targetDeckComboBox.getSelectionModel().selectFirst();
+        };
+        exportDeckComboBox.setConverter(exportConverter);
+        exportDeckComboBox.setButtonCell(createComboBoxCell(exportConverter));
+        exportDeckComboBox.setCellFactory(listView -> createComboBoxCell(exportConverter));
+    }
+
+    private void populateDeckChoices() {
+        DeckChoice previousTarget = targetDeckComboBox.getValue();
+        DeckChoice previousExport = exportDeckComboBox.getValue();
+
+        List<Deck> decks = deckRepository.findAll();
+        List<DeckChoice> choices = new ArrayList<>();
+        choices.add(DeckChoice.newDeckOption());
+        for (Deck deck : decks) {
+            choices.add(DeckChoice.existingDeck(deck));
+        }
+
+        targetDeckComboBox.setItems(FXCollections.observableArrayList(choices));
+        DeckChoice restoredTarget = findMatchingDeckChoice(choices, previousTarget);
+        if (restoredTarget != null) {
+            targetDeckComboBox.setValue(restoredTarget);
+        } else {
+            targetDeckComboBox.getSelectionModel().selectFirst();
+        }
 
         List<DeckChoice> exportChoices = new ArrayList<>();
         for (Deck deck : decks) {
             exportChoices.add(DeckChoice.existingDeck(deck));
         }
         exportDeckComboBox.setItems(FXCollections.observableArrayList(exportChoices));
-        exportDeckComboBox.setConverter(new StringConverter<>() {
-            @Override
-            public String toString(DeckChoice object) {
-                return object != null ? object.displayText() : "";
-            }
-
-            @Override
-            public DeckChoice fromString(String string) {
-                return null;
-            }
-        });
-        if (!exportChoices.isEmpty()) {
+        DeckChoice restoredExport = findMatchingDeckChoice(exportChoices, previousExport);
+        if (restoredExport != null) {
+            exportDeckComboBox.setValue(restoredExport);
+        } else if (!exportChoices.isEmpty()) {
             exportDeckComboBox.getSelectionModel().selectFirst();
         }
+    }
+
+    /**
+     * Làm mới toàn bộ chuỗi hiển thị theo ngôn ngữ mới mà vẫn giữ nguyên dữ liệu xem trước và lựa chọn hiện tại.
+     */
+    private void refreshLocalizedState() {
+        refreshComboBoxDisplay(targetDeckComboBox);
+        refreshComboBoxDisplay(duplicateStrategyComboBox);
+        refreshComboBoxDisplay(exportFormatComboBox);
+
+        if (activePreviewReport != null && previewSummaryLabel.isVisible()) {
+            updatePreviewSummary();
+        }
+
+        previewTable.refresh();
+    }
+
+    private <T> void refreshComboBoxDisplay(ComboBox<T> comboBox) {
+        T selected = comboBox.getValue();
+        List<T> items = new ArrayList<>(comboBox.getItems());
+        StringConverter<T> converter = comboBox.getConverter();
+        comboBox.setButtonCell(createComboBoxCell(converter));
+        comboBox.setCellFactory(listView -> createComboBoxCell(converter));
+        comboBox.getItems().setAll(items);
+        comboBox.setValue(null);
+        comboBox.setValue(selected);
+    }
+
+    private <T> ListCell<T> createComboBoxCell(StringConverter<T> converter) {
+        return new ListCell<>() {
+            @Override
+            protected void updateItem(T item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                } else {
+                    setText(converter != null ? converter.toString(item) : item.toString());
+                }
+            }
+        };
+    }
+
+    private static DeckChoice findMatchingDeckChoice(List<DeckChoice> choices, DeckChoice previous) {
+        if (previous == null) {
+            return null;
+        }
+        for (DeckChoice choice : choices) {
+            if (previous.isNewDeck() && choice.isNewDeck()) {
+                return choice;
+            }
+            if (!previous.isNewDeck() && !choice.isNewDeck() && Objects.equals(previous.id(), choice.id())) {
+                return choice;
+            }
+        }
+        return null;
+    }
+
+    private void updatePreviewSummary() {
+        if (activePreviewReport == null) {
+            return;
+        }
+        String summary = MessageFormat.format(
+                localizationManager.get("importExport.previewSummary"),
+                activePreviewReport.totalCount(),
+                activePreviewReport.validCount(),
+                activePreviewReport.duplicateCount(),
+                activePreviewReport.malformedCount()
+        );
+        previewSummaryLabel.setText(summary);
     }
 
     @FXML
@@ -384,13 +493,23 @@ public class ImportExportController implements RefreshableView {
         Window window = chooseFileButton.getScene() != null ? chooseFileButton.getScene().getWindow() : null;
         File selected = chooser.showOpenDialog(window);
         if (selected != null) {
-            selectedSourcePath = selected.toPath();
-            filePathField.setText(selectedSourcePath.toAbsolutePath().toString());
-            previewTable.getItems().clear();
-            confirmImportButton.setDisable(true);
-            previewSummaryLabel.setVisible(false);
-            previewSummaryLabel.setManaged(false);
+            selectSourceFile(selected.toPath());
         }
+    }
+
+    /**
+     * Gán tệp nguồn được chọn để xem trước và xóa trạng thái xem trước cũ.
+     *
+     * @param sourcePath đường dẫn tệp nguồn (.json, .csv hoặc .apkg)
+     */
+    public void selectSourceFile(Path sourcePath) {
+        selectedSourcePath = Objects.requireNonNull(sourcePath, "sourcePath must not be null");
+        filePathField.setText(selectedSourcePath.toAbsolutePath().toString());
+        activePreviewReport = null;
+        previewTable.getItems().clear();
+        confirmImportButton.setDisable(true);
+        previewSummaryLabel.setVisible(false);
+        previewSummaryLabel.setManaged(false);
     }
 
     @FXML
@@ -425,14 +544,7 @@ public class ImportExportController implements RefreshableView {
                     activePreviewReport = report;
                     previewTable.setItems(FXCollections.observableArrayList(report.items()));
 
-                    String summary = MessageFormat.format(
-                            localizationManager.get("importExport.previewSummary"),
-                            report.totalCount(),
-                            report.validCount(),
-                            report.duplicateCount(),
-                            report.malformedCount()
-                    );
-                    previewSummaryLabel.setText(summary);
+                    updatePreviewSummary();
                     previewSummaryLabel.setVisible(true);
                     previewSummaryLabel.setManaged(true);
 
@@ -660,16 +772,6 @@ public class ImportExportController implements RefreshableView {
         return terms;
     }
 
-    private ImportPreviewReport createApkgPreviewNotice(Path path) {
-        ImportPreviewItem notice = new ImportPreviewItem(
-                1,
-                null,
-                ImportItemStatus.INVALID,
-                "Anki .apkg file detected: " + path.getFileName()
-        );
-        return ImportPreviewReport.of(List.of(notice), null, null);
-    }
-
     private Window getWindow() {
         return chooseFileButton.getScene() != null ? chooseFileButton.getScene().getWindow() : null;
     }
@@ -682,8 +784,8 @@ public class ImportExportController implements RefreshableView {
     }
 
     public record DeckChoice(Long id, String displayText, Deck deck, boolean isNewDeck) {
-        public static DeckChoice newDeckOption(String text) {
-            return new DeckChoice(null, text, null, true);
+        public static DeckChoice newDeckOption() {
+            return new DeckChoice(null, "", null, true);
         }
 
         public static DeckChoice existingDeck(Deck deck) {

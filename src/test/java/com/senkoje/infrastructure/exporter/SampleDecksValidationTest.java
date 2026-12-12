@@ -5,6 +5,9 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.Set;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -39,9 +42,13 @@ class SampleDecksValidationTest {
         JsonNode cards = root.path("cards");
         assertEquals(100, cards.size(), "Bộ thẻ mẫu tiếng Nhật N5 phải có chính xác 100 thẻ");
 
+        Set<String> uniqueTerms = new HashSet<>();
         for (int i = 0; i < cards.size(); i++) {
             JsonNode card = cards.get(i);
-            assertFalse(card.path("term").asText().isBlank(), "Thẻ thứ " + i + " phải có từ vựng");
+            String term = card.path("term").asText();
+            assertFalse(term.isBlank(), "Thẻ thứ " + i + " phải có từ vựng");
+            assertTrue(uniqueTerms.add(term.trim().toLowerCase(Locale.ROOT)),
+                    "Phát hiện từ vựng trùng lặp trong bộ thẻ mẫu N5: " + term);
             assertFalse(card.path("reading").asText().isBlank(), "Thẻ thứ " + i + " phải có cách đọc");
             assertFalse(card.path("meaning").asText().isBlank(), "Thẻ thứ " + i + " phải có giải nghĩa");
             assertEquals("VOCABULARY", card.path("card_type").asText());
@@ -49,6 +56,7 @@ class SampleDecksValidationTest {
             assertNotNull(card.path("extra_data").path("furigana").asText());
             assertTrue(card.path("examples").size() >= 1, "Thẻ thứ " + i + " phải có ít nhất 1 câu ví dụ");
         }
+        assertEquals(100, uniqueTerms.size(), "Bộ thẻ mẫu tiếng Nhật N5 phải có đủ 100 từ vựng duy nhất");
     }
 
     @Test
@@ -70,13 +78,18 @@ class SampleDecksValidationTest {
         JsonNode cards = root.path("cards");
         assertEquals(100, cards.size(), "Bộ thẻ mẫu tiếng Anh B1 phải có chính xác 100 cụm từ");
 
+        Set<String> uniqueTerms = new HashSet<>();
         for (int i = 0; i < cards.size(); i++) {
             JsonNode card = cards.get(i);
-            assertFalse(card.path("term").asText().isBlank(), "Thẻ thứ " + i + " phải có cụm từ");
+            String term = card.path("term").asText();
+            assertFalse(term.isBlank(), "Thẻ thứ " + i + " phải có cụm từ");
+            assertTrue(uniqueTerms.add(term.trim().toLowerCase(Locale.ROOT)),
+                    "Phát hiện cụm từ trùng lặp trong bộ thẻ mẫu B1: " + term);
             assertFalse(card.path("meaning").asText().isBlank(), "Thẻ thứ " + i + " phải có giải nghĩa");
             assertEquals("PHRASE", card.path("card_type").asText());
             assertEquals("B1", card.path("level").asText());
             assertTrue(card.path("examples").size() >= 1, "Thẻ thứ " + i + " phải có ít nhất 1 câu ví dụ");
         }
+        assertEquals(100, uniqueTerms.size(), "Bộ thẻ mẫu tiếng Anh B1 phải có đủ 100 cụm từ duy nhất");
     }
 }

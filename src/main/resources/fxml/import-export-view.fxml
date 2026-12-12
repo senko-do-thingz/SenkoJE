@@ -40,7 +40,7 @@
                 <!-- Tệp nguồn -->
                 <Label fx:id="fileFieldLabel" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
                 <HBox spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="0">
-                    <TextField fx:id="filePathField" editable="false" promptText="Choose a .json, .csv, or .apkg file..." HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="filePathField" editable="false" HBox.hgrow="ALWAYS"/>
                     <Button fx:id="chooseFileButton" styleClass="secondary-button" onAction="#handleChooseFile"/>
                 </HBox>
 

@@ -38,7 +38,7 @@ jobs:
       - name: Verify repository rules (No em-dash or en-dash)
         shell: bash
         run: |
-          if grep -rnE $'\xe2\x80\x93|\xe2\x80\x94' docs/ README.md CODING_RULES.md src/ pom.xml 2>/dev/null; then
+          if grep -rnE $'\xe2\x80\x93|\xe2\x80\x94' docs/ README.md CODING_RULES.md LICENSE CONTRIBUTING.md THIRD_PARTY_LICENSES.md .github/workflows/ src/ pom.xml 2>/dev/null; then
             echo "Error: Em-dash or en-dash detected. Replace with standard ASCII hyphen (-)."
             exit 1
           fi
@@ -47,8 +47,8 @@ jobs:
         shell: bash
         run: |
           if [ -d "src/main/java/com/senkoje/domain" ]; then
-            if grep -rnE '^\s*import\s+(javafx\.|java\.sql\.|org\.sqlite\.)' src/main/java/com/senkoje/domain; then
-              echo "Error: Forbidden UI or SQL import detected inside com.senkoje.domain."
+            if grep -rnE '^\s*import\s+(javafx\.|java\.sql\.|org\.sqlite\.|org\.apache\.commons\.csv\.|com\.atilika\.kuromoji\.)' src/main/java/com/senkoje/domain; then
+              echo "Error: Forbidden UI, SQL, CSV, or Kuromoji import detected inside com.senkoje.domain."
               exit 1
             fi
           fi
@@ -83,7 +83,24 @@ jobs:
             target/senkoje-runtime/bin/java --list-modules | grep -q "javafx.fxml"
             target/senkoje-runtime/bin/java --list-modules | grep -q "javafx.media"
             target/senkoje-runtime/bin/java --list-modules | grep -q "java.sql"
+            target/senkoje-runtime/bin/java --list-modules | grep -q "jdk.charsets"
+            target/senkoje-runtime/bin/java --list-modules | grep -q "jdk.jfr"
           else
             echo "Error: jlink trimmed runtime was not generated."
             exit 1
           fi
+
+      - name: Run jlink runtime smoke test
+        shell: bash
+        run: |
+          APP_JAR=$(ls target/senkoje-*.jar | head -n 1)
+          if [ -z "$APP_JAR" ]; then
+            echo "Error: Packaged application JAR not found."
+            exit 1
+          fi
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            CP="${APP_JAR};target/runtime-libs/*"
+          else
+            CP="${APP_JAR}:target/runtime-libs/*"
+          fi
+          target/senkoje-runtime/bin/java --enable-native-access=ALL-UNNAMED -cp "$CP" com.senkoje.app.Main --smoke-test

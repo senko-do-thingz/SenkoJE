@@ -14,13 +14,35 @@ public final class Main {
     }
 
     /**
-     * Khởi chạy vòng đời ứng dụng JavaFX SenkoJE.
+     * Khởi chạy vòng đời ứng dụng JavaFX SenkoJE hoặc chế độ kiểm tra nhanh khi truyền --smoke-test.
      *
      * @param args các tham số dòng lệnh truyền vào ứng dụng
      */
     public static void main(String[] args) {
+        if (hasArgument(args, RuntimeSmokeTest.SMOKE_TEST_ARG)) {
+            try {
+                RuntimeSmokeTest.run();
+                return;
+            } catch (Exception exception) {
+                System.err.println("SenkoJE runtime smoke test failed: " + exception.getMessage());
+                exception.printStackTrace(System.err);
+                System.exit(1);
+            }
+        }
         // Đồng bộ đường dẫn thư mục nhật ký theo hệ điều hành trước khi Logback khởi tạo
         new AppDataPathResolver().configureLogDirectorySystemProperty();
         Application.launch(SenkoJeApplication.class, args);
+    }
+
+    private static boolean hasArgument(String[] args, String target) {
+        if (args == null) {
+            return false;
+        }
+        for (String arg : args) {
+            if (target.equals(arg)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

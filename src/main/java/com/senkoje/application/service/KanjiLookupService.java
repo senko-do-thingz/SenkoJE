@@ -65,10 +65,10 @@ public class KanjiLookupService {
             return Optional.empty();
         }
 
-        // Bước 1: Kiểm tra bộ nhớ đệm SQLite cục bộ trước
+        // Bước 1: Kiểm tra bộ nhớ đệm SQLite cục bộ trước và gắn kèm dữ liệu nét viết ngoại tuyến nếu có
         Optional<KanjiInfo> cached = kanjiCacheRepository.findByKanji(normalized);
         if (cached.isPresent()) {
-            return cached;
+            return Optional.of(attachOfflineStrokePaths(cached.get()));
         }
 
         // Bước 2: Tra cứu tức thì trong tập dữ liệu 2.136 Jouyou Kanji ngoại tuyến
@@ -105,7 +105,9 @@ public class KanjiLookupService {
             return fetched;
         }
         // Nếu mất mạng hoặc API lỗi, dự phòng an toàn bằng dữ liệu trong cache hoặc tập ngoại tuyến
-        return kanjiCacheRepository.findByKanji(normalized).or(() -> offlineFallback);
+        return kanjiCacheRepository.findByKanji(normalized)
+                .map(this::attachOfflineStrokePaths)
+                .or(() -> offlineFallback);
     }
 
     /**
@@ -164,6 +166,9 @@ public class KanjiLookupService {
         List<String> mergedRadicals = fetched.radicals().isEmpty() && offlineFallback.isPresent()
                 ? offlineFallback.get().radicals()
                 : fetched.radicals();
+        List<String> mergedStrokePaths = !fetched.strokePaths().isEmpty()
+                ? fetched.strokePaths()
+                : offlineDatasetService.findStrokePaths(normalizedKanji);
         KanjiInfo enriched = new KanjiInfo(
                 fetched.kanji(),
                 fetched.strokes() > 0 ? fetched.strokes()
@@ -180,10 +185,19 @@ public class KanjiLookupService {
                 fetched.meanings().isEmpty() && offlineFallback.isPresent()
                         ? offlineFallback.get().meanings() : fetched.meanings(),
                 KanjiDataSource.ONLINE_API,
-                fetched.fetchedAt() == null ? clock.instant() : fetched.fetchedAt()
+                fetched.fetchedAt() == null ? clock.instant() : fetched.fetchedAt(),
+                mergedStrokePaths
         );
         kanjiCacheRepository.save(enriched);
         return Optional.of(enriched);
+    }
+
+    private KanjiInfo attachOfflineStrokePaths(KanjiInfo info) {
+        if (!info.strokePaths().isEmpty()) {
+            return info;
+        }
+        List<String> offlineStrokes = offlineDatasetService.findStrokePaths(info.kanji());
+        return offlineStrokes.isEmpty() ? info : info.withStrokePaths(offlineStrokes);
     }
 
     private static String normalizeKanji(String raw) {

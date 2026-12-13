@@ -788,15 +788,15 @@
 
 .kanji-dialog-hero {
     -fx-font-family: "Noto Sans JP";
-    -fx-font-size: 64px;
+    -fx-font-size: 56px;
     -fx-font-weight: bold;
     -fx-text-fill: -senko-text-primary;
     -fx-background-color: -senko-bg-elevated;
     -fx-border-color: -senko-border;
     -fx-border-radius: 12;
     -fx-background-radius: 12;
-    -fx-min-width: 108;
-    -fx-min-height: 108;
+    -fx-min-width: 92;
+    -fx-min-height: 92;
     -fx-alignment: CENTER;
     -fx-font-smoothing-type: gray;
 }
@@ -817,4 +817,67 @@
     -fx-background-color: #f3e8ff;
     -fx-text-fill: #7e22ce;
     -fx-border-color: #c084fc;
+}
+
+.kanji-dialog-scroll {
+    -fx-background-color: -senko-bg-surface;
+    -fx-background: -senko-bg-surface;
+    -fx-border-color: transparent;
+}
+
+.kanji-dialog-scroll > .viewport {
+    -fx-background-color: -senko-bg-surface;
+}
+
+/* Trình xem thứ tự nét viết tay chữ Hán (Light Mode) */
+.kanji-stroke-canvas {
+    -fx-background-color: #ffffff;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+}
+
+.kanji-stroke-guide {
+    -fx-stroke: #d0d7de;
+    -fx-stroke-width: 1;
+}
+
+.kanji-stroke-watermark {
+    -fx-stroke: #d8dee4;
+}
+
+.kanji-stroke-completed {
+    -fx-stroke: #1f2328;
+}
+
+.kanji-stroke-active {
+    -fx-stroke: -senko-accent;
+}
+
+.kanji-stroke-step-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.kanji-stroke-number-circle {
+    -fx-fill: #f6f8fa;
+    -fx-stroke: #0969da;
+    -fx-stroke-width: 1;
+}
+
+.kanji-stroke-number-text {
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2328;
+}
+
+.kanji-stroke-number-badge-active .kanji-stroke-number-circle {
+    -fx-fill: #0969da;
+    -fx-stroke: #ffffff;
+}
+
+.kanji-stroke-number-badge-active .kanji-stroke-number-text {
+    -fx-text-fill: #ffffff;
 }

@@ -94,6 +94,17 @@ Attribution and License:
 * **License:** Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
 * This dataset is bundled locally so all 2,136 Jouyou Kanji resolve instantaneously without network access.
 
+### 4.5. Bundled Offline Kanji Stroke Order Dataset (KanjiVG Derived)
+
+* `src/main/resources/kanji/kanji_strokes.json`
+
+Attribution and License:
+
+* **Component:** Jouyou Kanji Handwritten Stroke Order Vector Paths (2,136 Jouyou Kanji entries derived from KanjiVG)
+* **Source / Copyright:** KanjiVG (`https://kanjivg.tagaini.net/` / `https://github.com/KanjiVG/kanjivg`), Copyright (c) 2009-2026 Ulrich Apel and KanjiVG contributors.
+* **License:** Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)
+* Stroke paths are stored as SVG path `d` commands in the standard `109x109` KanjiVG coordinate space so handwritten stroke order renders and animates 100% offline.
+
 ---
 
 ## 5. Algorithm Attribution
@@ -110,4 +121,5 @@ Attribution and License:
 * Eclipse Public License 2.0: `https://www.eclipse.org/legal/epl-2.0/`
 * GPL-2.0 with Classpath Exception: `https://openjdk.org/legal/gplv2+ce.html`
 * SIL Open Font License 1.1: `https://openfontlicense.org/open-font-license-official-text/`
+* Creative Commons Attribution-ShareAlike 3.0: `https://creativecommons.org/licenses/by-sa/3.0/`
 * Creative Commons Attribution-ShareAlike 4.0: `https://creativecommons.org/licenses/by-sa/4.0/`

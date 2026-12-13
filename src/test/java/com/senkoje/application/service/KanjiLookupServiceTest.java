@@ -72,7 +72,9 @@ class KanjiLookupServiceTest {
 
         // Mặc định tắt tra cứu trực tuyến
         assertFalse(settingsService.isOnlineKanjiLookupEnabled());
-        assertEquals(KanjiDataSource.OFFLINE_DATASET, service.lookup("日").orElseThrow().source());
+        KanjiInfo sunOffline = service.lookup("日").orElseThrow();
+        assertEquals(KanjiDataSource.OFFLINE_DATASET, sunOffline.source());
+        assertEquals(4, sunOffline.strokePaths().size());
         assertTrue(service.lookup("螢").isEmpty());
         assertEquals(0, apiCalls.get());
 
@@ -87,6 +89,12 @@ class KanjiLookupServiceTest {
         KanjiInfo cachedFetch = service.lookup("螢").orElseThrow();
         assertEquals(KanjiDataSource.ONLINE_CACHE, cachedFetch.source());
         assertEquals(1, apiCalls.get());
+
+        // Khi bản ghi SQLite cache của chữ Jouyou không lưu strokePaths, dịch vụ vẫn tự gắn nét viết ngoại tuyến
+        cacheRepo.save(sunOffline.withStrokePaths(List.of()).withSource(KanjiDataSource.ONLINE_CACHE, FIXED_NOW));
+        KanjiInfo sunCached = service.lookup("日").orElseThrow();
+        assertEquals(KanjiDataSource.ONLINE_CACHE, sunCached.source());
+        assertEquals(4, sunCached.strokePaths().size());
     }
 
     @Test

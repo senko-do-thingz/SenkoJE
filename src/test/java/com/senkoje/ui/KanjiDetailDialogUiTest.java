@@ -20,6 +20,9 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 import javafx.application.Platform;
 import javafx.scene.Scene;
+import javafx.scene.control.Dialog;
+import javafx.scene.control.DialogPane;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.VBox;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -81,6 +84,15 @@ class KanjiDetailDialogUiTest {
                 assertEquals("学", viDarkContent.heroLabel().getText());
                 assertEquals(i18n.get("kanji.source.offline"), viDarkContent.sourceBadge().getText());
                 assertEquals(i18n.get("kanji.dialog.strokes", 8), viDarkContent.strokesBadge().getText());
+                assertTrue(viDarkContent.hanVietBadge().getText().contains("HỌC"));
+                assertFalse(viDarkContent.radicalsValue().getText().contains("Viking"));
+                assertFalse(viDarkContent.meaningsValue().getText().contains("Study"));
+                assertEquals(8, viDarkContent.strokeOrderView().getTotalStrokes());
+                assertEquals(8, viDarkContent.strokeOrderView().getVisibleStrokeCount());
+                viDarkContent.strokeOrderView().reset();
+                assertEquals(1, viDarkContent.strokeOrderView().getVisibleStrokeCount());
+                viDarkContent.strokeOrderView().stepNext();
+                assertEquals(2, viDarkContent.strokeOrderView().getVisibleStrokeCount());
                 assertFalse(viDarkContent.onyomiValue().getText().isBlank());
                 assertFalse(viDarkContent.meaningsValue().getText().isBlank());
                 assertTrue(viDarkContent.fetchOnlineButton().isDisabled());
@@ -110,6 +122,10 @@ class KanjiDetailDialogUiTest {
                 assertEquals("Offline", enLightContent.sourceBadge().getText());
                 assertEquals("4 strokes", enLightContent.strokesBadge().getText());
                 assertEquals("JLPT N5", enLightContent.jlptBadge().getText());
+                assertTrue(enLightContent.hanVietBadge().getText().isBlank());
+                assertTrue(enLightContent.radicalsValue().getText().contains("Sun"));
+                assertTrue(enLightContent.meaningsValue().getText().contains("Day"));
+                assertEquals(4, enLightContent.strokeOrderView().getTotalStrokes());
                 assertFalse(enLightContent.fetchOnlineButton().isDisabled());
 
                 // Kiểm tra tạo dải chip Kanji từ từ ghép tiếng Nhật
@@ -123,6 +139,76 @@ class KanjiDetailDialogUiTest {
                 );
                 assertNotNull(chipsSection);
                 assertEquals(5, chipsSection.lookupAll(".kanji-chip").size());
+                return null;
+            });
+        }
+    }
+
+    @Test
+    void shouldCreateResizableScrollableDialogWithSufficientHeightAndNoClipping() throws Exception {
+        Path dbPath = tempDir.resolve("kanji-dialog-real.db");
+        AppDataPathResolver resolver = new AppDataPathResolver("Windows 11", tempDir.toString(), tempDir.toString());
+
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(dbPath, resolver, FIXED_CLOCK)) {
+            LocalizationManager i18n = container.getLocalizationManager();
+            ThemeManager themeManager = container.getThemeManager();
+
+            KanjiDetailDialog.KanjiDialogHandle handle = runOnFxThread(() -> {
+                i18n.setLanguage("vi");
+                themeManager.setTheme("dark");
+                return KanjiDetailDialog.createDialog(
+                        null,
+                        "食",
+                        container.getKanjiLookupService(),
+                        i18n,
+                        themeManager,
+                        container.getBackgroundTaskExecutor()
+                );
+            });
+
+            assertNotNull(handle);
+            waitUntil(() -> runOnFxThread(() -> handle.content().detailsBox().isVisible()), 5000);
+
+            runOnFxThread(() -> {
+                Dialog<Void> dialog = handle.dialog();
+                DialogPane dialogPane = dialog.getDialogPane();
+
+                assertTrue(dialog.isResizable());
+                assertEquals(KanjiDetailDialog.DIALOG_PREF_WIDTH, dialogPane.getPrefWidth());
+                assertEquals(KanjiDetailDialog.DIALOG_PREF_HEIGHT, dialogPane.getPrefHeight());
+                assertEquals(KanjiDetailDialog.DIALOG_MIN_WIDTH, dialogPane.getMinWidth());
+                assertEquals(KanjiDetailDialog.DIALOG_MIN_HEIGHT, dialogPane.getMinHeight());
+
+                assertTrue(dialogPane.getContent() instanceof ScrollPane);
+                ScrollPane scrollPane = (ScrollPane) dialogPane.getContent();
+                assertTrue(scrollPane.isFitToWidth());
+                assertEquals(ScrollPane.ScrollBarPolicy.NEVER, scrollPane.getHbarPolicy());
+                assertEquals(ScrollPane.ScrollBarPolicy.AS_NEEDED, scrollPane.getVbarPolicy());
+                assertEquals(handle.content().root(), scrollPane.getContent());
+
+                // Kiểm tra bố cục hoàn chỉnh của DialogPane sau khi tra cứu bất đồng bộ
+                dialogPane.applyCss();
+                dialogPane.resize(KanjiDetailDialog.DIALOG_PREF_WIDTH, KanjiDetailDialog.DIALOG_PREF_HEIGHT);
+                dialogPane.layout();
+
+                assertEquals(9, handle.content().strokeOrderView().getTotalStrokes());
+                assertTrue(handle.content().hanVietBadge().getText().contains("THỰC"));
+                assertTrue(handle.content().radicalsValue().getText().contains("Thực"));
+                assertFalse(handle.content().meaningsValue().getText().contains("Eat, Food"));
+                assertTrue(handle.content().meaningsValue().getText().contains("Ăn"));
+                handle.content().strokeOrderView().getShowStepsToggle().setSelected(true);
+                assertTrue(handle.content().strokeOrderView().getStepsStrip().isVisible());
+                assertEquals(9, handle.content().strokeOrderView().getStepsStrip().getFrameCount());
+
+                handle.content().strokeOrderView().getPracticeCanvas().addStroke(30, 30, 140, 40);
+                assertEquals(1, handle.content().strokeOrderView().getPracticeCanvas().getUserStrokes().size());
+                handle.content().strokeOrderView().getPracticeCanvas().undoLastStroke();
+                assertEquals(0, handle.content().strokeOrderView().getPracticeCanvas().getUserStrokes().size());
+
+                assertFalse(handle.content().kunyomiValue().getText().isBlank());
+                assertFalse(handle.content().meaningsValue().getText().isBlank());
+                assertTrue(handle.content().fetchOnlineButton().isVisible());
+                assertTrue(handle.content().root().getBoundsInLocal().getHeight() > 0);
                 return null;
             });
         }

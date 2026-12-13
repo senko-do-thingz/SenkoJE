@@ -811,15 +811,15 @@
 
 .kanji-dialog-hero {
     -fx-font-family: "Noto Sans JP";
-    -fx-font-size: 64px;
+    -fx-font-size: 56px;
     -fx-font-weight: bold;
     -fx-text-fill: -senko-text-primary;
     -fx-background-color: -senko-bg-elevated;
     -fx-border-color: -senko-border;
     -fx-border-radius: 12;
     -fx-background-radius: 12;
-    -fx-min-width: 108;
-    -fx-min-height: 108;
+    -fx-min-width: 92;
+    -fx-min-height: 92;
     -fx-alignment: CENTER;
     -fx-font-smoothing-type: gray;
 }
@@ -840,4 +840,135 @@
     -fx-background-color: #2d1f47;
     -fx-text-fill: #c084fc;
     -fx-border-color: #7e22ce;
+}
+
+.kanji-dialog-scroll {
+    -fx-background-color: -senko-bg-surface;
+    -fx-background: -senko-bg-surface;
+    -fx-border-color: transparent;
+}
+
+.kanji-dialog-scroll > .viewport {
+    -fx-background-color: -senko-bg-surface;
+}
+
+/* Trình xem thứ tự nét viết tay chữ Hán (Dark Mode) */
+.kanji-stroke-canvas {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+}
+
+.kanji-stroke-guide {
+    -fx-stroke: #30363d;
+    -fx-stroke-width: 1;
+}
+
+.kanji-stroke-watermark {
+    -fx-stroke: #30363d;
+}
+
+.kanji-stroke-completed {
+    -fx-stroke: -senko-text-primary;
+}
+
+.kanji-stroke-active {
+    -fx-stroke: -senko-accent;
+}
+
+.kanji-stroke-step-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.kanji-stroke-start-dot {
+    -fx-fill: #ef4444;
+    -fx-stroke: #ffffff;
+    -fx-stroke-width: 1;
+}
+
+.kanji-steps-toggle:selected {
+    -fx-background-color: -senko-bg-selected;
+    -fx-text-fill: -senko-accent;
+    -fx-border-color: -senko-accent;
+}
+
+.kanji-steps-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+
+.kanji-steps-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.kanji-step-frame {
+    -fx-cursor: hand;
+    -fx-padding: 2;
+    -fx-border-color: transparent;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+}
+
+.kanji-step-frame:hover {
+    -fx-border-color: -senko-accent;
+}
+
+.kanji-step-frame-active {
+    -fx-border-color: -senko-accent;
+    -fx-background-color: -senko-bg-selected;
+}
+
+.kanji-step-frame-canvas {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+.kanji-step-stroke-prior {
+    -fx-stroke: #6e7681;
+}
+
+.kanji-step-stroke-current {
+    -fx-stroke: #f0f6fc;
+}
+
+.kanji-step-frame-number {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+/* Bảng trắng luyện viết tay chữ Hán (Dark Mode - giấy sáng độ tương phản cao) */
+.kanji-practice-canvas {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+}
+
+.kanji-practice-guide {
+    -fx-stroke: #cbd5e1;
+    -fx-stroke-width: 1;
+}
+
+.kanji-practice-watermark {
+    -fx-stroke: #cbd5e1;
+}
+
+.kanji-practice-ink {
+    -fx-stroke: #0f172a;
+}
+
+.kanji-practice-trace-toggle {
+    -fx-font-size: 12px;
+    -fx-text-fill: -senko-text-secondary;
 }

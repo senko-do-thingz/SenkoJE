@@ -83,16 +83,29 @@ Attribution and License:
 * **Source:** `https://github.com/notofonts/noto-cjk`
 * Permission is granted, free of charge, to use, study, copy, merge, embed, modify, redistribute, and sell modified and unmodified copies of the Font Software under the terms of SIL OFL 1.1, provided the copyright notice and license terms are retained.
 
-### 4.4. Bundled Offline Kanji Dataset (KANJIDIC2 Derived)
+### 4.4. Bundled Offline Kanji Dataset (KANJIDIC2, KanjiDictVN, and Unicode Unihan Derived)
 
 * `src/main/resources/kanji/jouyou_kanji.json`
 
 Attribution and License:
 
-* **Component:** Jouyou Kanji Offline Dictionary Dataset (2,136 Jouyou Kanji entries derived from KANJIDIC2)
-* **Source / Copyright:** Electronic Dictionary Research and Development Group (EDRDG) - KANJIDIC2 (`https://www.edrdg.org/wiki/index.php/KANJIDIC_Project`), compiled via open Jouyou Kanji JSON mappings.
-* **License:** Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
-* This dataset is bundled locally so all 2,136 Jouyou Kanji resolve instantaneously without network access.
+* **Component:** Jouyou Kanji Offline Dictionary Dataset (2,136 Jouyou Kanji entries with English glosses, Sino-Vietnamese Han-Viet readings, Vietnamese radicals, and Vietnamese meanings)
+* **Sources / Copyright:**
+  * Electronic Dictionary Research and Development Group (EDRDG) - KANJIDIC2 (`https://www.edrdg.org/wiki/index.php/KANJIDIC_Project`) - Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+  * KanjiDictVN (`https://github.com/trungnt2910/KanjiDictVN`) - MIT License
+  * Unicode Consortium - Unihan Database (`https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip`) - Unicode License v3
+* This dataset is bundled locally so all 2,136 Jouyou Kanji resolve instantaneously in both Vietnamese and English without network access.
+
+### 4.5. Bundled Offline Kanji Stroke Order Dataset (KanjiVG Derived)
+
+* `src/main/resources/kanji/kanji_strokes.json`
+
+Attribution and License:
+
+* **Component:** Jouyou Kanji Handwritten Stroke Order Vector Paths (2,136 Jouyou Kanji entries derived from KanjiVG)
+* **Source / Copyright:** KanjiVG (`https://kanjivg.tagaini.net/` / `https://github.com/KanjiVG/kanjivg`), Copyright (c) 2009-2026 Ulrich Apel and KanjiVG contributors.
+* **License:** Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)
+* Stroke paths are stored as SVG path `d` commands in the standard `109x109` KanjiVG coordinate space so handwritten stroke order renders and animates 100% offline.
 
 ---
 
@@ -110,4 +123,6 @@ Attribution and License:
 * Eclipse Public License 2.0: `https://www.eclipse.org/legal/epl-2.0/`
 * GPL-2.0 with Classpath Exception: `https://openjdk.org/legal/gplv2+ce.html`
 * SIL Open Font License 1.1: `https://openfontlicense.org/open-font-license-official-text/`
+* Creative Commons Attribution-ShareAlike 3.0: `https://creativecommons.org/licenses/by-sa/3.0/`
 * Creative Commons Attribution-ShareAlike 4.0: `https://creativecommons.org/licenses/by-sa/4.0/`
+* Unicode License v3: `https://www.unicode.org/license.txt`

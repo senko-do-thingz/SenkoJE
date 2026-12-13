@@ -3,6 +3,7 @@ package com.senkoje.presentation.view;
 import com.senkoje.application.service.KanjiLookupService;
 import com.senkoje.domain.model.KanjiDataSource;
 import com.senkoje.domain.model.KanjiInfo;
+import com.senkoje.presentation.component.KanjiStrokeOrderView;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.theme.ThemeManager;
 import com.senkoje.presentation.util.BackgroundTaskExecutor;
@@ -18,9 +19,12 @@ import javafx.scene.control.Dialog;
 import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressIndicator;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Separator;
 import javafx.scene.control.Tooltip;
+import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
@@ -34,6 +38,11 @@ import javafx.stage.Window;
  * Đồng thời cung cấp thành phần tạo dải nút chip Kanji có thể nhấp để tích hợp vào các màn hình.
  */
 public final class KanjiDetailDialog {
+
+    public static final double DIALOG_PREF_WIDTH = 640.0;
+    public static final double DIALOG_PREF_HEIGHT = 680.0;
+    public static final double DIALOG_MIN_WIDTH = 480.0;
+    public static final double DIALOG_MIN_HEIGHT = 460.0;
 
     private KanjiDetailDialog() {
     }
@@ -56,18 +65,52 @@ public final class KanjiDetailDialog {
             ThemeManager themeManager,
             BackgroundTaskExecutor backgroundTaskExecutor
     ) {
+        KanjiDialogHandle handle = createDialog(
+                owner,
+                kanjiChar,
+                kanjiLookupService,
+                localizationManager,
+                themeManager,
+                backgroundTaskExecutor
+        );
+        if (handle != null) {
+            handle.dialog().showAndWait();
+        }
+    }
+
+    /**
+     * Khởi tạo hộp thoại chi tiết chữ Hán hoàn chỉnh có hỗ trợ thay đổi kích thước và cuộn dọc
+     * nhưng chưa gọi showAndWait() (thuận tiện cho kiểm thử hộp thoại thực tế).
+     *
+     * @param owner cửa sổ cha (có thể null)
+     * @param kanjiChar ký tự chữ Hán cần tra cứu
+     * @param kanjiLookupService dịch vụ tra cứu Kanji ưu tiên ngoại tuyến
+     * @param localizationManager trình quản lý đa ngôn ngữ
+     * @param themeManager trình quản lý chủ đề Dark/Light
+     * @param backgroundTaskExecutor bộ thực thi tác vụ nền
+     * @return gói tham chiếu tới Dialog, ScrollPane và nội dung chi tiết hoặc null nếu ký tự rỗng
+     */
+    public static KanjiDialogHandle createDialog(
+            Window owner,
+            String kanjiChar,
+            KanjiLookupService kanjiLookupService,
+            LocalizationManager localizationManager,
+            ThemeManager themeManager,
+            BackgroundTaskExecutor backgroundTaskExecutor
+    ) {
         Objects.requireNonNull(kanjiLookupService, "kanjiLookupService must not be null");
         Objects.requireNonNull(localizationManager, "localizationManager must not be null");
         Objects.requireNonNull(themeManager, "themeManager must not be null");
         Objects.requireNonNull(backgroundTaskExecutor, "backgroundTaskExecutor must not be null");
 
         if (kanjiChar == null || kanjiChar.isBlank()) {
-            return;
+            return null;
         }
         String trimmedKanji = kanjiChar.trim();
 
         Dialog<Void> dialog = new Dialog<>();
         dialog.setTitle(localizationManager.get("kanji.dialog.title", trimmedKanji));
+        dialog.setResizable(true);
         dialog.initModality(Modality.WINDOW_MODAL);
         if (owner != null) {
             dialog.initOwner(owner);
@@ -86,9 +129,22 @@ public final class KanjiDetailDialog {
                 localizationManager,
                 backgroundTaskExecutor
         );
-        dialogPane.setContent(content.root());
-        dialogPane.setPrefWidth(520);
-        dialog.showAndWait();
+
+        // Bọc toàn bộ nội dung vào ScrollPane để không bao giờ bị cắt xén trên màn hình nhỏ hoặc sau khi tải bất đồng bộ
+        ScrollPane scrollPane = new ScrollPane(content.root());
+        scrollPane.setFitToWidth(true);
+        scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        scrollPane.getStyleClass().add("kanji-dialog-scroll");
+
+        dialogPane.setContent(scrollPane);
+        dialogPane.setPrefWidth(DIALOG_PREF_WIDTH);
+        dialogPane.setPrefHeight(DIALOG_PREF_HEIGHT);
+        dialogPane.setMinWidth(DIALOG_MIN_WIDTH);
+        dialogPane.setMinHeight(DIALOG_MIN_HEIGHT);
+
+        dialog.setOnHidden(event -> content.strokeOrderView().stopAnimation());
+        return new KanjiDialogHandle(dialog, scrollPane, content);
     }
 
     /**
@@ -115,7 +171,7 @@ public final class KanjiDetailDialog {
 
         VBox root = new VBox(14);
         root.getStyleClass().add("kanji-dialog-root");
-        root.setPrefWidth(480);
+        root.setMaxWidth(Double.MAX_VALUE);
 
         // Khối tiêu đề: chữ Hán lớn bằng Noto Sans JP bên trái và nhóm huy hiệu siêu dữ liệu bên phải
         Label heroLabel = new Label(trimmedKanji);
@@ -135,6 +191,9 @@ public final class KanjiDetailDialog {
 
         Label gradeBadge = new Label();
         gradeBadge.getStyleClass().add("badge");
+
+        Label hanVietBadge = new Label();
+        hanVietBadge.getStyleClass().addAll("badge", "badge-accent");
 
         VBox headerMetaBox = new VBox(10);
         headerMetaBox.setAlignment(Pos.CENTER_LEFT);
@@ -164,16 +223,19 @@ public final class KanjiDetailDialog {
         statusMessageLabel.setVisible(false);
         statusMessageLabel.setManaged(false);
 
-        // Khối chi tiết: bộ thủ, âm On, âm Kun và nghĩa
+        // Khối chi tiết: thứ tự nét viết tay tương tác, bộ thủ, âm On, âm Kun và nghĩa
         VBox detailsBox = new VBox(10);
         detailsBox.setVisible(false);
         detailsBox.setManaged(false);
+
+        KanjiStrokeOrderView strokeOrderView = new KanjiStrokeOrderView(localizationManager);
 
         Label radicalsHeading = new Label(localizationManager.get("kanji.dialog.radicals"));
         radicalsHeading.getStyleClass().add("study-detail-heading");
         Label radicalsValue = new Label();
         radicalsValue.getStyleClass().addAll("study-detail-body", "japanese-text");
         radicalsValue.setWrapText(true);
+        radicalsValue.setMinHeight(Region.USE_PREF_SIZE);
         VBox radicalsBlock = new VBox(4, radicalsHeading, radicalsValue);
         radicalsBlock.getStyleClass().add("study-detail-block");
 
@@ -182,6 +244,7 @@ public final class KanjiDetailDialog {
         Label onyomiValue = new Label();
         onyomiValue.getStyleClass().addAll("study-detail-body", "japanese-text");
         onyomiValue.setWrapText(true);
+        onyomiValue.setMinHeight(Region.USE_PREF_SIZE);
         VBox onyomiBlock = new VBox(4, onyomiHeading, onyomiValue);
         onyomiBlock.getStyleClass().add("study-detail-block");
 
@@ -190,6 +253,7 @@ public final class KanjiDetailDialog {
         Label kunyomiValue = new Label();
         kunyomiValue.getStyleClass().addAll("study-detail-body", "japanese-text");
         kunyomiValue.setWrapText(true);
+        kunyomiValue.setMinHeight(Region.USE_PREF_SIZE);
         VBox kunyomiBlock = new VBox(4, kunyomiHeading, kunyomiValue);
         kunyomiBlock.getStyleClass().add("study-detail-block");
 
@@ -198,10 +262,33 @@ public final class KanjiDetailDialog {
         Label meaningsValue = new Label();
         meaningsValue.getStyleClass().add("study-detail-body");
         meaningsValue.setWrapText(true);
+        meaningsValue.setMinHeight(Region.USE_PREF_SIZE);
         VBox meaningsBlock = new VBox(4, meaningsHeading, meaningsValue);
         meaningsBlock.getStyleClass().add("study-detail-block");
 
-        detailsBox.getChildren().addAll(radicalsBlock, onyomiBlock, kunyomiBlock, meaningsBlock);
+        // Bố trí 4 khối thông tin theo lưới 2x2 gọn gàng để hiển thị đầy đủ không bị cắt xén
+        GridPane infoGrid = new GridPane();
+        infoGrid.setHgap(10);
+        infoGrid.setVgap(10);
+        ColumnConstraints leftCol = new ColumnConstraints();
+        leftCol.setPercentWidth(50);
+        leftCol.setHgrow(Priority.ALWAYS);
+        ColumnConstraints rightCol = new ColumnConstraints();
+        rightCol.setPercentWidth(50);
+        rightCol.setHgrow(Priority.ALWAYS);
+        infoGrid.getColumnConstraints().addAll(leftCol, rightCol);
+
+        GridPane.setHgrow(radicalsBlock, Priority.ALWAYS);
+        GridPane.setHgrow(onyomiBlock, Priority.ALWAYS);
+        GridPane.setHgrow(kunyomiBlock, Priority.ALWAYS);
+        GridPane.setHgrow(meaningsBlock, Priority.ALWAYS);
+
+        infoGrid.add(radicalsBlock, 0, 0);
+        infoGrid.add(onyomiBlock, 1, 0);
+        infoGrid.add(kunyomiBlock, 0, 1);
+        infoGrid.add(meaningsBlock, 1, 1);
+
+        detailsBox.getChildren().addAll(strokeOrderView, infoGrid);
 
         // Thanh hành động: nút tải chi tiết trực tuyến (chỉ bật khi người dùng đã bật opt-in trong Cài đặt)
         Button fetchOnlineButton = new Button(localizationManager.get("kanji.dialog.fetchOnline"));
@@ -216,6 +303,7 @@ public final class KanjiDetailDialog {
         Label onlineHintLabel = new Label(localizationManager.get("kanji.dialog.onlineDisabledHint"));
         onlineHintLabel.getStyleClass().add("muted-label");
         onlineHintLabel.setWrapText(true);
+        onlineHintLabel.setMinHeight(Region.USE_PREF_SIZE);
         onlineHintLabel.setVisible(!onlineEnabled);
         onlineHintLabel.setManaged(!onlineEnabled);
 
@@ -248,6 +336,7 @@ public final class KanjiDetailDialog {
             fetchOnlineButton.setDisable(!kanjiLookupService.isOnlineLookupEnabled());
 
             if (resultOpt.isEmpty()) {
+                strokeOrderView.setStrokePaths(List.of());
                 detailsBox.setVisible(false);
                 detailsBox.setManaged(false);
                 badgeFlow.getChildren().clear();
@@ -276,11 +365,36 @@ public final class KanjiDetailDialog {
                 badgeFlow.getChildren().add(gradeBadge);
             }
 
+            boolean isVietnamese = "vi".equalsIgnoreCase(localizationManager.getLocale().getLanguage());
+            if (isVietnamese && !info.hanViet().isEmpty()) {
+                hanVietBadge.setText(localizationManager.get(
+                        "kanji.dialog.hanViet", String.join(", ", info.hanViet())));
+                badgeFlow.getChildren().add(hanVietBadge);
+            } else {
+                hanVietBadge.setText("");
+            }
+
+            strokeOrderView.setStrokePaths(info.strokePaths());
+
             String none = localizationManager.get("common.none");
-            radicalsValue.setText(formatList(info.radicals(), ", ", none));
+            if (isVietnamese) {
+                List<String> displayRadicals = info.radicalsVi().isEmpty() ? info.radicals() : info.radicalsVi();
+                radicalsValue.setText(formatList(displayRadicals, ", ", none));
+
+                if (!info.meaningsVi().isEmpty()) {
+                    meaningsValue.setText(formatList(info.meaningsVi(), ", ", none));
+                } else if (!info.meanings().isEmpty()) {
+                    meaningsValue.setText(formatList(info.meanings(), ", ", none)
+                            + " " + localizationManager.get("kanji.dialog.englishFallbackNote"));
+                } else {
+                    meaningsValue.setText(none);
+                }
+            } else {
+                radicalsValue.setText(formatList(info.radicals(), ", ", none));
+                meaningsValue.setText(formatList(info.meanings(), ", ", none));
+            }
             onyomiValue.setText(formatList(info.onyomi(), " / ", none));
             kunyomiValue.setText(formatList(info.kunyomi(), " / ", none));
-            meaningsValue.setText(formatList(info.meanings(), ", ", none));
 
             detailsBox.setVisible(true);
             detailsBox.setManaged(true);
@@ -330,6 +444,9 @@ public final class KanjiDetailDialog {
                 sourceBadge,
                 strokesBadge,
                 jlptBadge,
+                hanVietBadge,
+                strokeOrderView,
+                radicalsValue,
                 onyomiValue,
                 kunyomiValue,
                 meaningsValue,
@@ -432,12 +549,25 @@ public final class KanjiDetailDialog {
             Label sourceBadge,
             Label strokesBadge,
             Label jlptBadge,
+            Label hanVietBadge,
+            KanjiStrokeOrderView strokeOrderView,
+            Label radicalsValue,
             Label onyomiValue,
             Label kunyomiValue,
             Label meaningsValue,
             Button fetchOnlineButton,
             VBox detailsBox,
             Label statusMessageLabel
+    ) {
+    }
+
+    /**
+     * Bản ghi gói thực thể Dialog, ScrollPane và nội dung chi tiết Kanji phục vụ hiển thị và kiểm thử.
+     */
+    public record KanjiDialogHandle(
+            Dialog<Void> dialog,
+            ScrollPane scrollPane,
+            KanjiInspectorContent content
     ) {
     }
 }

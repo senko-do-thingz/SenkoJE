@@ -186,6 +186,15 @@ class KanjiDetailDialogUiTest {
                 dialogPane.layout();
 
                 assertEquals(9, handle.content().strokeOrderView().getTotalStrokes());
+                handle.content().strokeOrderView().getShowStepsToggle().setSelected(true);
+                assertTrue(handle.content().strokeOrderView().getStepsStrip().isVisible());
+                assertEquals(9, handle.content().strokeOrderView().getStepsStrip().getFrameCount());
+
+                handle.content().strokeOrderView().getPracticeCanvas().addStroke(30, 30, 140, 40);
+                assertEquals(1, handle.content().strokeOrderView().getPracticeCanvas().getUserStrokes().size());
+                handle.content().strokeOrderView().getPracticeCanvas().undoLastStroke();
+                assertEquals(0, handle.content().strokeOrderView().getPracticeCanvas().getUserStrokes().size());
+
                 assertFalse(handle.content().kunyomiValue().getText().isBlank());
                 assertFalse(handle.content().meaningsValue().getText().isBlank());
                 assertTrue(handle.content().fetchOnlineButton().isVisible());

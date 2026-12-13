@@ -14,7 +14,9 @@ import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ToggleButton;
 import javafx.scene.control.Tooltip;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.Priority;
@@ -33,7 +35,8 @@ import javafx.util.Duration;
 /**
  * Thành phần giao diện JavaFX hiển thị và mô phỏng tương tác thứ tự nét viết tay của chữ Hán (Kanji)
  * dựa trên dữ liệu vector ngoại tuyến KanjiVG (hệ tọa độ chuẩn 109x109).
- * Hỗ trợ lưới chữ thập 4 góc phần tư, số thứ tự nét, phát hoạt ảnh từng nét, lùi/tiến nét và đặt lại.
+ * Tích hợp trình phát hoạt ảnh từng nét kèm chấm đỏ điểm bắt đầu, dải bước viết kiểu Jisho.org bật/tắt được
+ * và bảng trắng luyện viết tay tự do ngay bên cạnh.
  */
 public class KanjiStrokeOrderView extends VBox {
 
@@ -42,6 +45,7 @@ public class KanjiStrokeOrderView extends VBox {
     private static final double CANVAS_PADDING = 12.0;
     private static final double DRAW_SCALE = (CANVAS_SIZE - 2.0 * CANVAS_PADDING) / KANJIVG_VIEWBOX;
     private static final double STROKE_ANIMATION_MS = 520.0;
+    private static final double ACTIVE_START_DOT_RADIUS = 4.0;
 
     private static final Pattern MOVE_TO_PATTERN = Pattern.compile(
             "^[Mm]\\s*(-?\\d+(?:\\.\\d+)?)[\\s,]+(-?\\d+(?:\\.\\d+)?)");
@@ -52,6 +56,7 @@ public class KanjiStrokeOrderView extends VBox {
     private final Group watermarkGroup;
     private final Group strokesGroup;
     private final Group numbersGroup;
+    private final Circle activeStrokeStartDot;
     private final Label unavailableLabel;
 
     private final Label headingLabel;
@@ -60,7 +65,11 @@ public class KanjiStrokeOrderView extends VBox {
     private final Button prevButton;
     private final Button nextButton;
     private final Button resetButton;
-    private final HBox controlsRow;
+    private final ToggleButton showStepsToggle;
+    private final FlowPane controlsRow;
+    private final HBox workspaceRow;
+    private final KanjiPracticeCanvas practiceCanvas;
+    private final KanjiStrokeStepsStrip stepsStrip;
 
     private List<String> strokePaths = List.of();
     private final List<SVGPath> activeStrokeNodes = new ArrayList<>();
@@ -70,7 +79,7 @@ public class KanjiStrokeOrderView extends VBox {
     private Timeline activeTimeline;
 
     /**
-     * Khởi tạo thành phần xem thứ tự nét viết chữ Hán tương tác với hỗ trợ song ngữ Việt/Anh.
+     * Khởi tạo thành phần xem thứ tự nét viết chữ Hán tương tác kèm bảng luyện viết và dải bước viết.
      *
      * @param localizationManager trình quản lý đa ngôn ngữ
      */
@@ -78,7 +87,7 @@ public class KanjiStrokeOrderView extends VBox {
         this.localizationManager = Objects.requireNonNull(
                 localizationManager, "localizationManager must not be null");
 
-        setSpacing(8);
+        setSpacing(10);
         getStyleClass().addAll("study-detail-block", "kanji-stroke-section");
 
         headingLabel = new Label(localizationManager.get("kanji.stroke.heading"));
@@ -103,12 +112,19 @@ public class KanjiStrokeOrderView extends VBox {
         strokesGroup = new Group();
         numbersGroup = new Group();
 
+        // Chấm đỏ đánh dấu điểm bắt đầu của nét đang hoạt ảnh hoặc đang chọn trên khung xem trước
+        activeStrokeStartDot = new Circle(ACTIVE_START_DOT_RADIUS);
+        activeStrokeStartDot.getStyleClass().add("kanji-stroke-start-dot");
+        activeStrokeStartDot.setMouseTransparent(true);
+        activeStrokeStartDot.setVisible(false);
+
         canvasPane.getChildren().addAll(
                 verticalGuide,
                 horizontalGuide,
                 watermarkGroup,
                 strokesGroup,
-                numbersGroup
+                numbersGroup,
+                activeStrokeStartDot
         );
 
         stepLabel = new Label();
@@ -139,28 +155,38 @@ public class KanjiStrokeOrderView extends VBox {
         resetButton.getStyleClass().add("secondary-button");
         resetButton.setOnAction(event -> reset());
 
-        controlsRow = new HBox(8, playPauseButton, prevButton, nextButton, resetButton);
+        showStepsToggle = new ToggleButton(localizationManager.get("kanji.stroke.showSteps"));
+        showStepsToggle.getStyleClass().addAll("secondary-button", "kanji-steps-toggle");
+        showStepsToggle.selectedProperty().addListener((obs, oldVal, newVal) -> updateStepsStripVisibility());
+
+        controlsRow = new FlowPane(6, 6);
         controlsRow.setAlignment(Pos.CENTER_LEFT);
+        controlsRow.getChildren().addAll(playPauseButton, prevButton, nextButton, resetButton, showStepsToggle);
 
-        Label hintLabel = new Label(localizationManager.get("kanji.stroke.hint"));
-        hintLabel.getStyleClass().add("muted-label");
-        hintLabel.setWrapText(true);
+        VBox previewColumn = new VBox(8, stepLabel, canvasPane, controlsRow);
+        previewColumn.setAlignment(Pos.TOP_LEFT);
+        HBox.setHgrow(previewColumn, Priority.ALWAYS);
 
-        VBox rightColumn = new VBox(10, stepLabel, controlsRow, hintLabel, unavailableLabel);
-        rightColumn.setAlignment(Pos.CENTER_LEFT);
-        HBox.setHgrow(rightColumn, Priority.ALWAYS);
+        // Bảng trắng luyện viết tay nằm song song ngay bên phải khung xem thứ tự nét
+        practiceCanvas = new KanjiPracticeCanvas(localizationManager);
 
-        HBox bodyRow = new HBox(16, canvasPane, rightColumn);
-        bodyRow.setAlignment(Pos.CENTER_LEFT);
+        workspaceRow = new HBox(16, previewColumn, practiceCanvas);
+        workspaceRow.setAlignment(Pos.TOP_LEFT);
 
-        getChildren().addAll(headingLabel, bodyRow);
+        // Dải khung bước viết kiểu Jisho.org có thể cuộn ngang, mặc định ẩn cho đến khi người dùng bật
+        stepsStrip = new KanjiStrokeStepsStrip();
+        stepsStrip.setOnStepSelected(this::jumpToStroke);
+        stepsStrip.setVisible(false);
+        stepsStrip.setManaged(false);
+
+        getChildren().addAll(headingLabel, workspaceRow, stepsStrip, unavailableLabel);
 
         setStrokePaths(List.of());
     }
 
     /**
      * Nạp danh sách đường dẫn SVG thứ tự nét viết cho chữ Hán hiện tại.
-     * Mặc định hiển thị đầy đủ tất cả các nét kèm số thứ tự để người học quan sát ngay lập tức.
+     * Mặc định hiển thị đầy đủ tất cả các nét kèm số thứ tự và làm sạch bảng luyện viết.
      *
      * @param paths danh sách chuỗi đường dẫn SVG theo đúng thứ tự nét viết (có thể rỗng hoặc null)
      */
@@ -172,26 +198,24 @@ public class KanjiStrokeOrderView extends VBox {
         numbersGroup.getChildren().clear();
         activeStrokeNodes.clear();
         numberBadges.clear();
+        activeStrokeStartDot.setVisible(false);
+
+        stepsStrip.setStrokePaths(this.strokePaths);
+        practiceCanvas.setGuideStrokePaths(this.strokePaths);
 
         if (this.strokePaths.isEmpty()) {
             visibleStrokeCount = 0;
-            canvasPane.setVisible(false);
-            canvasPane.setManaged(false);
-            stepLabel.setVisible(false);
-            stepLabel.setManaged(false);
-            controlsRow.setVisible(false);
-            controlsRow.setManaged(false);
+            workspaceRow.setVisible(false);
+            workspaceRow.setManaged(false);
             unavailableLabel.setVisible(true);
             unavailableLabel.setManaged(true);
+            updateStepsStripVisibility();
+            refreshControlsState();
             return;
         }
 
-        canvasPane.setVisible(true);
-        canvasPane.setManaged(true);
-        stepLabel.setVisible(true);
-        stepLabel.setManaged(true);
-        controlsRow.setVisible(true);
-        controlsRow.setManaged(true);
+        workspaceRow.setVisible(true);
+        workspaceRow.setManaged(true);
         unavailableLabel.setVisible(false);
         unavailableLabel.setManaged(false);
 
@@ -212,6 +236,21 @@ public class KanjiStrokeOrderView extends VBox {
         }
 
         visibleStrokeCount = this.strokePaths.size();
+        refreshStrokeVisuals();
+        updateStepsStripVisibility();
+    }
+
+    /**
+     * Nhảy trực tiếp đến bước viết thứ k (1..N), ví dụ khi người dùng nhấp vào một khung trong dải bước viết.
+     *
+     * @param stepNumber số thứ tự nét cần hiển thị (1..N)
+     */
+    public void jumpToStroke(int stepNumber) {
+        if (strokePaths.isEmpty()) {
+            return;
+        }
+        stopAnimation();
+        visibleStrokeCount = Math.max(1, Math.min(strokePaths.size(), stepNumber));
         refreshStrokeVisuals();
     }
 
@@ -279,13 +318,14 @@ public class KanjiStrokeOrderView extends VBox {
     }
 
     /**
-     * Đặt lại trạng thái về nét đầu tiên (nét 1) để người dùng tự bấm từng bước hoặc phát lại.
+     * Đặt lại trạng thái về nét đầu tiên (nét 1) và làm sạch bảng luyện viết tay.
      */
     public void reset() {
         if (strokePaths.isEmpty()) {
             return;
         }
         stopAnimation();
+        practiceCanvas.clear();
         visibleStrokeCount = 1;
         refreshStrokeVisuals();
     }
@@ -384,6 +424,48 @@ public class KanjiStrokeOrderView extends VBox {
         return resetButton;
     }
 
+    /**
+     * Trả về nút bật/tắt dải bước viết kiểu Jisho.org (phục vụ kiểm thử tự động).
+     *
+     * @return ToggleButton bật/tắt dải bước viết
+     */
+    public ToggleButton getShowStepsToggle() {
+        return showStepsToggle;
+    }
+
+    /**
+     * Trả về dải khung bước viết kiểu Jisho.org (phục vụ kiểm thử tự động).
+     *
+     * @return thành phần KanjiStrokeStepsStrip
+     */
+    public KanjiStrokeStepsStrip getStepsStrip() {
+        return stepsStrip;
+    }
+
+    /**
+     * Trả về bảng trắng luyện viết tay tương tác (phục vụ kiểm thử tự động).
+     *
+     * @return thành phần KanjiPracticeCanvas
+     */
+    public KanjiPracticeCanvas getPracticeCanvas() {
+        return practiceCanvas;
+    }
+
+    /**
+     * Trả về chấm đỏ đánh dấu điểm bắt đầu của nét đang hoạt ảnh trên khung xem trước.
+     *
+     * @return hình tròn chấm đỏ điểm bắt đầu nét
+     */
+    public Circle getActiveStrokeStartDot() {
+        return activeStrokeStartDot;
+    }
+
+    private void updateStepsStripVisibility() {
+        boolean show = showStepsToggle.isSelected() && !strokePaths.isEmpty();
+        stepsStrip.setVisible(show);
+        stepsStrip.setManaged(show);
+    }
+
     private void animateNextStroke() {
         if (!playing || visibleStrokeCount >= strokePaths.size()) {
             playing = false;
@@ -445,10 +527,23 @@ public class KanjiStrokeOrderView extends VBox {
             badge.getStyleClass().removeAll("kanji-stroke-number-badge-active");
             if (isCurrent) {
                 badge.getStyleClass().add("kanji-stroke-number-badge-active");
+                // Dịch nhẹ huy hiệu số để chấm đỏ tại đúng điểm bắt đầu nét hiện rõ ràng
+                badge.setTranslateX(-10.0);
+                badge.setTranslateY(-10.0);
+            } else {
+                badge.setTranslateX(0.0);
+                badge.setTranslateY(0.0);
             }
         }
-        if (total > 0) {
+        if (total > 0 && visibleStrokeCount > 0) {
             stepLabel.setText(localizationManager.get("kanji.stroke.step", visibleStrokeCount, total));
+            double[] start = extractStartPoint(strokePaths.get(visibleStrokeCount - 1));
+            activeStrokeStartDot.setCenterX(clamp(CANVAS_PADDING + start[0] * DRAW_SCALE, 6.0, CANVAS_SIZE - 6.0));
+            activeStrokeStartDot.setCenterY(clamp(CANVAS_PADDING + start[1] * DRAW_SCALE, 6.0, CANVAS_SIZE - 6.0));
+            activeStrokeStartDot.setVisible(true);
+            stepsStrip.setActiveStep(visibleStrokeCount);
+        } else {
+            activeStrokeStartDot.setVisible(false);
         }
         refreshControlsState();
     }
@@ -461,6 +556,7 @@ public class KanjiStrokeOrderView extends VBox {
         prevButton.setDisable(total == 0 || visibleStrokeCount <= 1);
         nextButton.setDisable(total == 0 || visibleStrokeCount >= total);
         resetButton.setDisable(total == 0);
+        showStepsToggle.setDisable(total == 0);
     }
 
     private static SVGPath createScaledSvgPath(String pathData) {

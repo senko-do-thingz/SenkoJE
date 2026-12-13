@@ -97,6 +97,76 @@ class KanjiStrokeOrderViewTest {
         assertEquals(10.5, coords[1], 0.001);
     }
 
+    @Test
+    void shouldToggleJishoStrokeStepsStripWithRedStartDotsAndSupportPracticeWhiteboard() throws Exception {
+        OfflineKanjiDatasetService datasetService = new OfflineKanjiDatasetService();
+        List<String> eatStrokes = datasetService.findStrokePaths("食");
+        assertEquals(9, eatStrokes.size());
+
+        runOnFxThread(() -> {
+            LocalizationManager i18n = new LocalizationManager("en");
+            KanjiStrokeOrderView view = new KanjiStrokeOrderView(i18n);
+            view.setStrokePaths(eatStrokes);
+
+            // Dải bước viết mặc định ẩn cho đến khi bật nút chuyển đổi
+            assertFalse(view.getShowStepsToggle().isSelected());
+            assertFalse(view.getStepsStrip().isVisible());
+            assertFalse(view.getStepsStrip().isManaged());
+            assertTrue(view.getActiveStrokeStartDot().isVisible());
+
+            // Bật dải bước viết kiểu Jisho.org: phải dựng đủ 9 khung và mỗi khung đều có chấm đỏ bắt đầu nét
+            view.getShowStepsToggle().setSelected(true);
+            assertTrue(view.getStepsStrip().isVisible());
+            assertTrue(view.getStepsStrip().isManaged());
+            assertEquals(9, view.getStepsStrip().getFrameCount());
+            for (var frame : view.getStepsStrip().getFrames()) {
+                assertEquals(1, frame.lookupAll(".kanji-stroke-start-dot").size());
+            }
+
+            // Nhảy trực tiếp đến nét 3 và tắt lại dải bước viết
+            view.jumpToStroke(3);
+            assertEquals(3, view.getVisibleStrokeCount());
+            view.getShowStepsToggle().setSelected(false);
+            assertFalse(view.getStepsStrip().isVisible());
+            assertFalse(view.getStepsStrip().isManaged());
+
+            // Kiểm thử bảng trắng luyện viết tay: nét mờ gợi ý, vẽ nhiều nét, Undo, Clear và Reset
+            KanjiPracticeCanvas practice = view.getPracticeCanvas();
+            assertTrue(practice.isTraceGuideVisible());
+            assertTrue(practice.getUndoButton().isDisabled());
+            assertTrue(practice.getClearButton().isDisabled());
+
+            practice.addStroke(20, 20, 120, 25);
+            practice.addStroke(70, 20, 72, 150);
+            assertEquals(2, practice.getUserStrokes().size());
+            assertFalse(practice.getUndoButton().isDisabled());
+            assertFalse(practice.getClearButton().isDisabled());
+
+            // Undo chỉ xóa nét gần nhất
+            practice.undoLastStroke();
+            assertEquals(1, practice.getUserStrokes().size());
+
+            // Clear xóa toàn bộ nét và vô hiệu hóa lại nút Undo/Clear
+            practice.clear();
+            assertEquals(0, practice.getUserStrokes().size());
+            assertTrue(practice.getUndoButton().isDisabled());
+            assertTrue(practice.getClearButton().isDisabled());
+
+            // Kiểm tra bật/tắt nét mờ gợi ý
+            practice.setTraceGuideEnabled(false);
+            assertFalse(practice.isTraceGuideVisible());
+            practice.setTraceGuideEnabled(true);
+            assertTrue(practice.isTraceGuideVisible());
+
+            // Đặt lại trình xem thứ tự nét cũng làm sạch bảng luyện viết
+            practice.addStroke(30, 40, 140, 140);
+            assertEquals(1, practice.getUserStrokes().size());
+            view.reset();
+            assertEquals(0, practice.getUserStrokes().size());
+            return null;
+        });
+    }
+
     private static <T> T runOnFxThread(Callable<T> action) throws Exception {
         AtomicReference<T> result = new AtomicReference<>();
         AtomicReference<Throwable> error = new AtomicReference<>();

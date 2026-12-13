@@ -188,6 +188,21 @@ public class DictionaryLookupService {
     }
 
     /**
+     * Tìm các từ vựng tiếng Nhật chứa một chữ Hán (Kanji) cụ thể từ từ điển ngoại tuyến SQLite.
+     *
+     * @param kanjiChar ký tự chữ Hán cần tìm từ vựng minh họa
+     * @param limit số lượng kết quả tối đa
+     * @return danh sách bất biến các từ vựng chứa chữ Hán đó
+     */
+    public List<DictionaryEntry> findWordsContainingKanji(String kanjiChar, int limit) {
+        if (kanjiChar == null || kanjiChar.isBlank() || limit <= 0) {
+            return List.of();
+        }
+        ensureInitialized();
+        return dictionaryRepository.findWordsContainingKanji(kanjiChar.trim(), limit);
+    }
+
+    /**
      * Kiểm tra tùy chọn tra cứu từ điển trực tuyến có đang được người dùng bật hay không (mặc định false).
      *
      * @return true nếu được phép gọi API trực tuyến khi người dùng chủ động nhấn Tìm trực tuyến

@@ -7,6 +7,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.senkoje.domain.model.DictionaryEntry;
 import com.senkoje.domain.model.DictionaryLanguage;
+import com.senkoje.domain.model.KanjiInfo;
+import com.senkoje.infrastructure.kanji.OfflineKanjiDatasetService;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -104,6 +107,43 @@ class OfflineDictionaryDatasetLoaderTest {
         assertEquals("こひ", coffee.collapsedKanaKey());
         assertEquals("kohi", coffee.compactRomajiKey());
         assertTrue(coffee.kanjiChars().isEmpty());
+    }
+
+    @Test
+    void shouldCoverAll2136JouyouKanjiAndIncludeCuratedAiVocabulary() {
+        OfflineDictionaryDataset dataset = loader.loadJapaneseDataset();
+        OfflineKanjiDatasetService kanjiDatasetService = new OfflineKanjiDatasetService();
+
+        Set<String> coveredKanji = new HashSet<>();
+        Map<String, DictionaryEntry> byTerm = new HashMap<>();
+        for (DictionaryEntry entry : dataset.entries()) {
+            coveredKanji.addAll(entry.kanjiChars());
+            byTerm.putIfAbsent(entry.term(), entry);
+        }
+
+        List<String> missingJouyou = new ArrayList<>();
+        for (KanjiInfo kanjiInfo : kanjiDatasetService.findAll()) {
+            if (!coveredKanji.contains(kanjiInfo.kanji())) {
+                missingJouyou.add(kanjiInfo.kanji());
+            }
+        }
+
+        assertEquals(2136, kanjiDatasetService.size(), "Expected full 2,136 Jouyou Kanji dataset");
+        assertTrue(missingJouyou.isEmpty(),
+                "Every Jouyou Kanji must appear in at least 1 JA dictionary word; missing ("
+                        + missingJouyou.size() + "): " + missingJouyou);
+
+        // Xác minh bộ từ vựng chữ 愛 (ÁI) đã được bổ sung chuẩn xác
+        for (String aiTerm : List.of("愛", "愛する", "可愛い", "愛情", "恋愛")) {
+            DictionaryEntry entry = byTerm.get(aiTerm);
+            assertNotNull(entry, "Missing curated word for 愛: " + aiTerm);
+            assertFalse(entry.meaningsVi().isEmpty(), "Expected verified Vietnamese meaning for " + aiTerm);
+            assertFalse(entry.meaningsEn().isEmpty(), "Expected English meaning for " + aiTerm);
+        }
+        assertEquals("愛[あい]する", byTerm.get("愛する").furigana());
+        assertEquals("可愛[かわい]い", byTerm.get("可愛い").furigana());
+        assertEquals("ÁI TÌNH", byTerm.get("愛情").hanViet());
+        assertEquals("LUYẾN ÁI", byTerm.get("恋愛").hanViet());
     }
 
     @Test

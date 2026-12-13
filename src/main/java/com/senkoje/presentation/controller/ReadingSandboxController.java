@@ -2,6 +2,7 @@ package com.senkoje.presentation.controller;
 
 import com.senkoje.application.service.CardService;
 import com.senkoje.application.service.DeckService;
+import com.senkoje.application.service.DictionaryLookupService;
 import com.senkoje.application.service.KanjiLookupService;
 import com.senkoje.domain.model.CardExample;
 import com.senkoje.domain.model.CardType;
@@ -60,6 +61,7 @@ public class ReadingSandboxController implements RefreshableView {
     private final CardService cardService;
     private final TtsManager ttsManager;
     private final KanjiLookupService kanjiLookupService;
+    private DictionaryLookupService dictionaryLookupService;
     private final LocalizationManager localizationManager;
     private final ThemeManager themeManager;
     private final BackgroundTaskExecutor backgroundTaskExecutor;
@@ -805,6 +807,15 @@ public class ReadingSandboxController implements RefreshableView {
         nlpBoundaryLabel.setText(localizationManager.get("reading.notice.enBoundary"));
     }
 
+    /**
+     * Gắn dịch vụ tra cứu từ điển tùy chọn để hiển thị từ vựng ví dụ trong hộp thoại chi tiết Kanji.
+     *
+     * @param dictionaryLookupService dịch vụ tra cứu từ điển (có thể null)
+     */
+    public void setDictionaryLookupService(DictionaryLookupService dictionaryLookupService) {
+        this.dictionaryLookupService = dictionaryLookupService;
+    }
+
     private void updateInspectorKanjiChips(String sourceText) {
         if (inspectorKanjiContainer == null) {
             return;
@@ -814,6 +825,7 @@ public class ReadingSandboxController implements RefreshableView {
                 sourceText,
                 () -> rootPane == null || rootPane.getScene() == null ? null : rootPane.getScene().getWindow(),
                 kanjiLookupService,
+                dictionaryLookupService,
                 localizationManager,
                 themeManager,
                 backgroundTaskExecutor

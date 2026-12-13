@@ -31,6 +31,17 @@ public interface DictionaryRepository {
     }
 
     /**
+     * Tìm các từ vựng tiếng Nhật chứa một chữ Hán (Kanji) cụ thể, ưu tiên khớp đơn âm, có nghĩa tiếng Việt và trình độ phổ thông.
+     *
+     * @param kanjiChar ký tự chữ Hán cần tìm từ ghép
+     * @param limit số lượng kết quả tối đa
+     * @return danh sách bất biến các từ vựng tiếng Nhật chứa chữ Hán đó
+     */
+    default List<DictionaryEntry> findWordsContainingKanji(String kanjiChar, int limit) {
+        return List.of();
+    }
+
+    /**
      * Đếm tổng số mục từ hiện có theo ngôn ngữ.
      *
      * @param language ngôn ngữ cần thống kê

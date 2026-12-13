@@ -7,6 +7,7 @@ import com.senkoje.application.dto.StudySessionStatus;
 import com.senkoje.application.dto.TypingPreferences;
 import com.senkoje.application.service.AppSettingsService;
 import com.senkoje.application.service.DeckService;
+import com.senkoje.application.service.DictionaryLookupService;
 import com.senkoje.application.service.KanjiLookupService;
 import com.senkoje.application.service.StudySessionService;
 import com.senkoje.domain.fsrs.SchedulingResult;
@@ -69,6 +70,7 @@ public class StudyWorkspaceController implements RefreshableView {
     private final AppSettingsService appSettingsService;
     private final TtsManager ttsManager;
     private final KanjiLookupService kanjiLookupService;
+    private DictionaryLookupService dictionaryLookupService;
     private final LocalizationManager localizationManager;
     private final ThemeManager themeManager;
     private final BackgroundTaskExecutor backgroundTaskExecutor;
@@ -342,6 +344,15 @@ public class StudyWorkspaceController implements RefreshableView {
         this.backgroundTaskExecutor = Objects.requireNonNull(
                 backgroundTaskExecutor, "backgroundTaskExecutor must not be null");
         this.onNavigateDashboard = onNavigateDashboard;
+    }
+
+    /**
+     * Gắn dịch vụ tra cứu từ điển tùy chọn để hiển thị từ vựng ví dụ trong hộp thoại chi tiết Kanji.
+     *
+     * @param dictionaryLookupService dịch vụ tra cứu từ điển (có thể null)
+     */
+    public void setDictionaryLookupService(DictionaryLookupService dictionaryLookupService) {
+        this.dictionaryLookupService = dictionaryLookupService;
     }
 
     @FXML
@@ -971,6 +982,7 @@ public class StudyWorkspaceController implements RefreshableView {
                     card.term(),
                     () -> rootPane == null || rootPane.getScene() == null ? null : rootPane.getScene().getWindow(),
                     kanjiLookupService,
+                    dictionaryLookupService,
                     localizationManager,
                     themeManager,
                     backgroundTaskExecutor

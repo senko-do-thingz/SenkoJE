@@ -217,6 +217,32 @@ class DictionaryLookupServiceTest {
         assertEquals(1, networkCalls.get());
     }
 
+    @Test
+    void shouldFindWordsContainingKanjiForAiGekiAndUtsu() {
+        List<DictionaryEntry> aiWords = lookupService.findWordsContainingKanji("愛", 10);
+        List<String> aiTerms = aiWords.stream().map(DictionaryEntry::term).toList();
+        assertTrue(aiWords.size() >= 5, "Expected at least 5 words containing 愛, got: " + aiTerms);
+        assertTrue(aiTerms.containsAll(List.of("愛", "愛する", "可愛い", "愛情", "恋愛")),
+                "Expected curated 愛 words in results: " + aiTerms);
+
+        List<DictionaryEntry> gekiWords = lookupService.findWordsContainingKanji("撃", 10);
+        List<String> gekiTerms = gekiWords.stream().map(DictionaryEntry::term).toList();
+        assertTrue(gekiWords.size() >= 5, "Expected at least 5 words containing 撃, got: " + gekiTerms);
+        assertTrue(gekiTerms.contains("攻撃"), "Expected 攻撃 in 撃 words: " + gekiTerms);
+        assertTrue(gekiTerms.contains("射撃"), "Expected 射撃 in 撃 words: " + gekiTerms);
+        assertTrue(gekiTerms.contains("衝撃"), "Expected 衝撃 in 撃 words: " + gekiTerms);
+
+        List<DictionaryEntry> utsuWords = lookupService.findWordsContainingKanji("鬱", 10);
+        List<String> utsuTerms = utsuWords.stream().map(DictionaryEntry::term).toList();
+        assertTrue(utsuTerms.contains("憂鬱"), "Expected 憂鬱 in 鬱 words: " + utsuTerms);
+        assertTrue(utsuTerms.contains("鬱病"), "Expected 鬱病 in 鬱 words: " + utsuTerms);
+
+        // Đầu vào rỗng hoặc giới hạn <= 0 trả về danh sách rỗng an toàn
+        assertTrue(lookupService.findWordsContainingKanji(null, 10).isEmpty());
+        assertTrue(lookupService.findWordsContainingKanji("   ", 10).isEmpty());
+        assertTrue(lookupService.findWordsContainingKanji("愛", 0).isEmpty());
+    }
+
     private static int indexOfTerm(List<DictionaryEntry> entries, String term) {
         for (int i = 0; i < entries.size(); i++) {
             if (term.equals(entries.get(i).term())) {

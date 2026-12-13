@@ -127,6 +127,39 @@ public class SqliteDictionaryRepository implements DictionaryRepository {
     }
 
     @Override
+    public List<DictionaryEntry> findWordsContainingKanji(String kanjiChar, int limit) {
+        if (kanjiChar == null || kanjiChar.isBlank() || limit <= 0) {
+            return List.of();
+        }
+        String target = kanjiChar.trim();
+        String sql = "SELECT " + SELECT_COLUMNS
+                + " FROM dictionary_entries e"
+                + " WHERE e.language = 'JA' AND e.term LIKE ?"
+                + " LIMIT 150";
+        List<DictionaryEntry> candidates = new ArrayList<>();
+        try (Connection connection = connectionManager.openConnection();
+             PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setString(1, "%" + target + "%");
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    candidates.add(mapRow(rs));
+                }
+            }
+        } catch (SQLException exception) {
+            throw new PersistenceException("Failed to find Japanese words containing Kanji: " + target, exception);
+        }
+
+        candidates.sort(Comparator
+                .comparingInt((DictionaryEntry e) -> e.term().equals(target) ? 0 : 1)
+                .thenComparingInt(e -> e.meaningsVi().isEmpty() ? 1 : 0)
+                .thenComparingInt(e -> levelOrder(e.level()))
+                .thenComparingInt(e -> e.term().length())
+                .thenComparing(DictionaryEntry::entryKey));
+
+        return List.copyOf(candidates.subList(0, Math.min(limit, candidates.size())));
+    }
+
+    @Override
     public long countByLanguage(DictionaryLanguage language) {
         Objects.requireNonNull(language, "language must not be null");
         String sql = "SELECT COUNT(*) FROM dictionary_entries WHERE language = ?";

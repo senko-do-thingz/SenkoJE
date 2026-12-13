@@ -308,29 +308,37 @@ public class MainShellController {
                     container.getClock(),
                     this::openStudyForDeck
             ));
-            case STUDY -> loadFxml("/fxml/study-workspace-view.fxml", new StudyWorkspaceController(
-                    container.getStudySessionService(),
-                    container.getDeckService(),
-                    container.getAppSettingsService(),
-                    container.getTtsManager(),
-                    container.getKanjiLookupService(),
-                    localizationManager,
-                    container.getThemeManager(),
-                    container.getBackgroundTaskExecutor(),
-                    () -> navigateTo(NavigationSection.DASHBOARD)
-            ));
-            case READING_SANDBOX -> loadFxml("/fxml/reading-sandbox-view.fxml", new ReadingSandboxController(
-                    container.getJapaneseTokenizerService(),
-                    container.getFuriganaSegmentBuilder(),
-                    container.getEnglishTextTokenizer(),
-                    container.getDeckService(),
-                    container.getCardService(),
-                    container.getTtsManager(),
-                    container.getKanjiLookupService(),
-                    localizationManager,
-                    container.getThemeManager(),
-                    container.getBackgroundTaskExecutor()
-            ));
+            case STUDY -> {
+                StudyWorkspaceController studyController = new StudyWorkspaceController(
+                        container.getStudySessionService(),
+                        container.getDeckService(),
+                        container.getAppSettingsService(),
+                        container.getTtsManager(),
+                        container.getKanjiLookupService(),
+                        localizationManager,
+                        container.getThemeManager(),
+                        container.getBackgroundTaskExecutor(),
+                        () -> navigateTo(NavigationSection.DASHBOARD)
+                );
+                studyController.setDictionaryLookupService(container.getDictionaryLookupService());
+                yield loadFxml("/fxml/study-workspace-view.fxml", studyController);
+            }
+            case READING_SANDBOX -> {
+                ReadingSandboxController readingController = new ReadingSandboxController(
+                        container.getJapaneseTokenizerService(),
+                        container.getFuriganaSegmentBuilder(),
+                        container.getEnglishTextTokenizer(),
+                        container.getDeckService(),
+                        container.getCardService(),
+                        container.getTtsManager(),
+                        container.getKanjiLookupService(),
+                        localizationManager,
+                        container.getThemeManager(),
+                        container.getBackgroundTaskExecutor()
+                );
+                readingController.setDictionaryLookupService(container.getDictionaryLookupService());
+                yield loadFxml("/fxml/reading-sandbox-view.fxml", readingController);
+            }
             case DICTIONARY -> loadFxml("/fxml/dictionary-view.fxml", new DictionaryController(
                     container.getDictionaryLookupService(),
                     container.getKanjiLookupService(),
@@ -341,25 +349,33 @@ public class MainShellController {
                     container.getThemeManager(),
                     container.getBackgroundTaskExecutor()
             ));
-            case LIBRARY -> loadFxml("/fxml/curriculum-library-view.fxml", new CurriculumLibraryController(
-                    container.getCurriculumLibraryService(),
-                    container.getKanjiLookupService(),
-                    container.getDeckService(),
-                    container.getCardService(),
-                    container.getTtsManager(),
-                    localizationManager,
-                    container.getThemeManager(),
-                    container.getBackgroundTaskExecutor(),
-                    this::openStudyForDeck
-            ));
-            case CARD_BROWSER -> loadFxml("/fxml/card-browser-view.fxml", new CardBrowserController(
-                    container.getDeckService(),
-                    container.getCardService(),
-                    container.getKanjiLookupService(),
-                    localizationManager,
-                    container.getThemeManager(),
-                    container.getBackgroundTaskExecutor()
-            ));
+            case LIBRARY -> {
+                CurriculumLibraryController libraryController = new CurriculumLibraryController(
+                        container.getCurriculumLibraryService(),
+                        container.getKanjiLookupService(),
+                        container.getDeckService(),
+                        container.getCardService(),
+                        container.getTtsManager(),
+                        localizationManager,
+                        container.getThemeManager(),
+                        container.getBackgroundTaskExecutor(),
+                        this::openStudyForDeck
+                );
+                libraryController.setDictionaryLookupService(container.getDictionaryLookupService());
+                yield loadFxml("/fxml/curriculum-library-view.fxml", libraryController);
+            }
+            case CARD_BROWSER -> {
+                CardBrowserController cardBrowserController = new CardBrowserController(
+                        container.getDeckService(),
+                        container.getCardService(),
+                        container.getKanjiLookupService(),
+                        localizationManager,
+                        container.getThemeManager(),
+                        container.getBackgroundTaskExecutor()
+                );
+                cardBrowserController.setDictionaryLookupService(container.getDictionaryLookupService());
+                yield loadFxml("/fxml/card-browser-view.fxml", cardBrowserController);
+            }
             case IMPORT_EXPORT -> loadFxml("/fxml/import-export-view.fxml", new ImportExportController(
                     container.getDeckService(),
                     container.getCardService(),

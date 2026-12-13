@@ -109,7 +109,7 @@ Attribution and License:
 
 ### 4.6. Bundled Offline Bilingual Dictionary Datasets (Japanese and English)
 
-* `src/main/resources/dictionary/ja_dictionary_core.json.gz` (3,201 Japanese entries spanning JLPT N5-N1)
+* `src/main/resources/dictionary/ja_dictionary_core.json.gz` (6,443 Japanese entries spanning JLPT N5-N1 covering 100% of all 2,136 Jouyou Kanji)
 * `src/main/resources/dictionary/en_dictionary_core.json.gz` (2,400 English entries spanning CEFR A1-C2)
 
 Attribution and License:

@@ -83,6 +83,7 @@ public class DictionaryController implements RefreshableView {
     private final BackgroundTaskExecutor backgroundTaskExecutor;
 
     private final AtomicLong searchSequence = new AtomicLong(0);
+    private final AtomicLong kanjiWordsSequence = new AtomicLong(0);
     private final AtomicLong ttsPlaybackGeneration = new AtomicLong(0);
 
     private DictionarySearchResult lastSearchResult;
@@ -90,6 +91,7 @@ public class DictionaryController implements RefreshableView {
     private OnlineLookupSource lastEntrySource = OnlineLookupSource.OFFLINE;
     private List<KanjiInfo> lastQueryKanjiMatches = List.of();
     private List<KanjiInfo> lastKanjiModeResults = List.of();
+    private List<DictionaryEntry> lastKanjiExampleWords = List.of();
     private KanjiInfo selectedKanjiInfo;
     private boolean updatingSelectors;
     private String activeStatusKey;
@@ -295,6 +297,18 @@ public class DictionaryController implements RefreshableView {
 
     @FXML
     private Label kanjiDetailRadicalsLabel;
+
+    @FXML
+    private VBox kanjiExampleWordsBox;
+
+    @FXML
+    private Label kanjiExampleWordsHeadingLabel;
+
+    @FXML
+    private Label kanjiExampleWordsHintLabel;
+
+    @FXML
+    private VBox kanjiExampleWordsListBox;
 
     /**
      * Khởi tạo bộ điều khiển Từ điển với đầy đủ các dịch vụ tra cứu, Kanji, bộ thẻ, thẻ và TTS.
@@ -743,6 +757,14 @@ public class DictionaryController implements RefreshableView {
         return lastKanjiModeResults;
     }
 
+    public List<DictionaryEntry> getLastKanjiExampleWords() {
+        return lastKanjiExampleWords;
+    }
+
+    public VBox getKanjiExampleWordsListBox() {
+        return kanjiExampleWordsListBox;
+    }
+
     public ListView<DictionaryEntry> getResultsListView() {
         return resultsListView;
     }
@@ -779,10 +801,11 @@ public class DictionaryController implements RefreshableView {
 
         if (entries.isEmpty()) {
             selectedEntry = null;
-            showEmptyDetailState();
             if (!lastQueryKanjiMatches.isEmpty()) {
+                displayKanjiDetails(lastQueryKanjiMatches.getFirst());
                 showLocalizedStatus("dictionary.kanji.resultCount", false, lastQueryKanjiMatches.size());
             } else {
+                showEmptyDetailState();
                 showLocalizedStatus("dictionary.status.noResults", false, result.query().rawQuery());
             }
             return;
@@ -909,7 +932,100 @@ public class DictionaryController implements RefreshableView {
         kanjiDetailRadicalsBox.setManaged(hasRadicals);
         kanjiDetailRadicalsLabel.setText(radicals);
 
+        loadKanjiExampleWordsAsync(info.kanji());
         detailScrollPane.setVvalue(0.0);
+    }
+
+    private void loadKanjiExampleWordsAsync(String kanjiChar) {
+        if (kanjiExampleWordsBox == null || kanjiExampleWordsListBox == null) {
+            return;
+        }
+        long reqId = kanjiWordsSequence.incrementAndGet();
+        lastKanjiExampleWords = List.of();
+        kanjiExampleWordsListBox.getChildren().clear();
+        kanjiExampleWordsBox.setVisible(false);
+        kanjiExampleWordsBox.setManaged(false);
+
+        backgroundTaskExecutor.runAsync(
+                () -> dictionaryLookupService.findWordsContainingKanji(kanjiChar, 10),
+                words -> {
+                    if (reqId != kanjiWordsSequence.get()) {
+                        return;
+                    }
+                    lastKanjiExampleWords = words == null ? List.of() : words;
+                    renderKanjiExampleWords(lastKanjiExampleWords);
+                },
+                error -> { }
+        );
+    }
+
+    private void renderKanjiExampleWords(List<DictionaryEntry> words) {
+        if (kanjiExampleWordsBox == null || kanjiExampleWordsListBox == null) {
+            return;
+        }
+        kanjiExampleWordsListBox.getChildren().clear();
+        if (words == null || words.isEmpty()) {
+            kanjiExampleWordsBox.setVisible(false);
+            kanjiExampleWordsBox.setManaged(false);
+            return;
+        }
+
+        for (DictionaryEntry word : words) {
+            HBox row = new HBox(10);
+            row.setAlignment(Pos.CENTER_LEFT);
+            row.getStyleClass().add("dictionary-example-word-row");
+
+            VBox textCol = new VBox(2);
+            HBox.setHgrow(textCol, Priority.ALWAYS);
+
+            HBox topLine = new HBox(8);
+            topLine.setAlignment(Pos.CENTER_LEFT);
+            Label termLbl = new Label(word.term());
+            termLbl.getStyleClass().add("dictionary-cell-term");
+            termLbl.setMinWidth(Region.USE_PREF_SIZE);
+
+            Label readingLbl = new Label(word.reading().equals(word.term()) ? "" : word.reading());
+            readingLbl.getStyleClass().add("dictionary-cell-reading");
+            readingLbl.setVisible(!readingLbl.getText().isBlank());
+            readingLbl.setManaged(!readingLbl.getText().isBlank());
+
+            topLine.getChildren().addAll(termLbl, readingLbl);
+            if (!word.level().isBlank()) {
+                Label lvlLbl = new Label(word.level());
+                lvlLbl.getStyleClass().add("dictionary-level-badge");
+                lvlLbl.setMinWidth(Region.USE_PREF_SIZE);
+                topLine.getChildren().add(lvlLbl);
+            }
+
+            Label meaningLbl = new Label(resolvePrimaryMeaningsText(word));
+            meaningLbl.getStyleClass().add("dictionary-cell-meaning");
+            meaningLbl.setWrapText(true);
+            meaningLbl.setMinHeight(Region.USE_PREF_SIZE);
+
+            textCol.getChildren().addAll(topLine, meaningLbl);
+
+            Button speakBtn = new Button(localizationManager.get("dictionary.action.listen"));
+            speakBtn.getStyleClass().add("secondary-button");
+            speakBtn.setMinWidth(Region.USE_PREF_SIZE);
+            speakBtn.setOnAction(event -> {
+                event.consume();
+                speakOffline(word.term(), TargetLanguage.JA);
+            });
+
+            row.setOnMouseClicked(event -> {
+                if (event.getTarget() instanceof Button) {
+                    return;
+                }
+                setSearchMode(SearchMode.JA);
+                search(word.term());
+            });
+
+            row.getChildren().addAll(textCol, speakBtn);
+            kanjiExampleWordsListBox.getChildren().add(row);
+        }
+
+        kanjiExampleWordsBox.setVisible(true);
+        kanjiExampleWordsBox.setManaged(true);
     }
 
     private void openKanjiInspector(String kanji) {
@@ -923,7 +1039,8 @@ public class DictionaryController implements RefreshableView {
                 kanjiLookupService,
                 localizationManager,
                 themeManager,
-                backgroundTaskExecutor
+                backgroundTaskExecutor,
+                dictionaryLookupService
         );
     }
 
@@ -1073,7 +1190,8 @@ public class DictionaryController implements RefreshableView {
                         kanjiLookupService,
                         localizationManager,
                         themeManager,
-                        backgroundTaskExecutor
+                        backgroundTaskExecutor,
+                        dictionaryLookupService
                 );
             });
             kanjiChipsPane.getChildren().add(chip);
@@ -1258,6 +1376,12 @@ public class DictionaryController implements RefreshableView {
         localizationManager.bind(kanjiDetailOnyomiHeadingLabel, "dictionary.kanji.onyomi");
         localizationManager.bind(kanjiDetailKunyomiHeadingLabel, "dictionary.kanji.kunyomi");
         localizationManager.bind(kanjiDetailRadicalsHeadingLabel, "dictionary.kanji.radicals");
+        if (kanjiExampleWordsHeadingLabel != null) {
+            localizationManager.bind(kanjiExampleWordsHeadingLabel, "dictionary.kanji.exampleWords");
+        }
+        if (kanjiExampleWordsHintLabel != null) {
+            localizationManager.bind(kanjiExampleWordsHintLabel, "dictionary.kanji.exampleWordsHint");
+        }
     }
 
     private void refreshLocalizedState() {

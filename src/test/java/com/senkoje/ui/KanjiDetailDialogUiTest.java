@@ -214,6 +214,48 @@ class KanjiDetailDialogUiTest {
         }
     }
 
+    @Test
+    void shouldRenderExampleWordsInKanjiDetailDialogWhenDictionaryServiceProvided() throws Exception {
+        Path dbPath = tempDir.resolve("kanji-dialog-examples.db");
+        AppDataPathResolver resolver = new AppDataPathResolver("Windows 11", tempDir.toString(), tempDir.toString());
+
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(dbPath, resolver, FIXED_CLOCK)) {
+            LocalizationManager i18n = container.getLocalizationManager();
+            ThemeManager themeManager = container.getThemeManager();
+
+            KanjiDetailDialog.KanjiInspectorContent content = runOnFxThread(() -> {
+                i18n.setLanguage("vi");
+                themeManager.setTheme("dark");
+                KanjiDetailDialog.KanjiInspectorContent built = KanjiDetailDialog.buildContent(
+                        "愛",
+                        container.getKanjiLookupService(),
+                        i18n,
+                        container.getBackgroundTaskExecutor(),
+                        container.getDictionaryLookupService()
+                );
+                Scene scene = new Scene(built.root(), 540, 620);
+                themeManager.registerScene(scene);
+                return built;
+            });
+
+            waitUntil(() -> runOnFxThread(() -> {
+                VBox rows = (VBox) content.root().lookup("#kanjiDialogExampleWordsRows");
+                return content.detailsBox().isVisible() && rows != null && !rows.getChildren().isEmpty();
+            }), 10_000);
+
+            runOnFxThread(() -> {
+                VBox section = (VBox) content.root().lookup("#kanjiDialogExampleWordsBox");
+                VBox rows = (VBox) content.root().lookup("#kanjiDialogExampleWordsRows");
+                assertNotNull(section);
+                assertNotNull(rows);
+                assertTrue(section.isVisible());
+                assertTrue(rows.getChildren().size() >= 3,
+                        "Expected at least 3 example words for 愛 in KanjiDetailDialog, got " + rows.getChildren().size());
+                return null;
+            });
+        }
+    }
+
     private static void waitUntil(Callable<Boolean> condition, long timeoutMs) throws Exception {
         long deadline = System.currentTimeMillis() + timeoutMs;
         while (System.currentTimeMillis() < deadline) {

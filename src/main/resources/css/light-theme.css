@@ -1315,3 +1315,18 @@
     -fx-border-color: -senko-accent;
     -fx-background-color: -senko-bg-selected;
 }
+
+.dictionary-example-word-row {
+    -fx-background-color: #f6f8fa;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 8 12 8 12;
+    -fx-cursor: hand;
+}
+
+.dictionary-example-word-row:hover {
+    -fx-border-color: -senko-accent;
+    -fx-background-color: -senko-bg-selected;
+}

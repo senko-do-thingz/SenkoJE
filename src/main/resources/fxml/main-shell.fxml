@@ -38,6 +38,8 @@
                         onAction="#handleNavigateStudy"/>
                 <Button fx:id="navReadingButton" styleClass="nav-button" maxWidth="Infinity"
                         onAction="#handleNavigateReading"/>
+                <Button fx:id="navDictionaryButton" styleClass="nav-button" maxWidth="Infinity"
+                        onAction="#handleNavigateDictionary"/>
                 <Button fx:id="navCardsButton" styleClass="nav-button" maxWidth="Infinity"
                         onAction="#handleNavigateCards"/>
                 <Button fx:id="navImportExportButton" styleClass="nav-button" maxWidth="Infinity"

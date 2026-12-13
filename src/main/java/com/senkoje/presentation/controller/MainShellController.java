@@ -27,7 +27,7 @@ import javafx.scene.layout.VBox;
 
 /**
  * Bộ điều khiển khung ứng dụng chính với thanh điều hướng bên trái có thể thu gọn
- * và vùng hiển thị trung tâm cho 7 khu vực chức năng của SenkoJE.
+ * và vùng hiển thị trung tâm cho 8 khu vực chức năng của SenkoJE.
  */
 public class MainShellController {
 
@@ -73,6 +73,9 @@ public class MainShellController {
     private Button navReadingButton;
 
     @FXML
+    private Button navDictionaryButton;
+
+    @FXML
     private Button navCardsButton;
 
     @FXML
@@ -103,6 +106,7 @@ public class MainShellController {
         navigationButtons.put(NavigationSection.DECKS, navDecksButton);
         navigationButtons.put(NavigationSection.STUDY, navStudyButton);
         navigationButtons.put(NavigationSection.READING_SANDBOX, navReadingButton);
+        navigationButtons.put(NavigationSection.DICTIONARY, navDictionaryButton);
         navigationButtons.put(NavigationSection.CARD_BROWSER, navCardsButton);
         navigationButtons.put(NavigationSection.IMPORT_EXPORT, navImportExportButton);
         navigationButtons.put(NavigationSection.SETTINGS, navSettingsButton);
@@ -137,6 +141,11 @@ public class MainShellController {
     @FXML
     private void handleNavigateReading() {
         navigateTo(NavigationSection.READING_SANDBOX);
+    }
+
+    @FXML
+    private void handleNavigateDictionary() {
+        navigateTo(NavigationSection.DICTIONARY);
     }
 
     @FXML
@@ -309,6 +318,16 @@ public class MainShellController {
                     container.getCardService(),
                     container.getTtsManager(),
                     container.getKanjiLookupService(),
+                    localizationManager,
+                    container.getThemeManager(),
+                    container.getBackgroundTaskExecutor()
+            ));
+            case DICTIONARY -> loadFxml("/fxml/dictionary-view.fxml", new DictionaryController(
+                    container.getDictionaryLookupService(),
+                    container.getKanjiLookupService(),
+                    container.getDeckService(),
+                    container.getCardService(),
+                    container.getTtsManager(),
                     localizationManager,
                     container.getThemeManager(),
                     container.getBackgroundTaskExecutor()

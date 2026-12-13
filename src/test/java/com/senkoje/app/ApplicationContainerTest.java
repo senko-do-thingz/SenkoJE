@@ -57,16 +57,17 @@ class ApplicationContainerTest {
     }
 
     @Test
-    void shouldDefineAllSevenNavigationSectionsInSpecificationOrder() {
-        // Xác minh thứ tự 7 mục điều hướng trên thanh bên đúng theo đặc tả FEATURES_AND_UI.md
+    void shouldDefineAllEightNavigationSectionsInSpecificationOrder() {
+        // Xác minh thứ tự 8 mục điều hướng trên thanh bên đúng theo đặc tả FEATURES_AND_UI.md (v1.2.0)
         NavigationSection[] sections = NavigationSection.values();
-        assertEquals(7, sections.length);
+        assertEquals(8, sections.length);
         assertEquals(NavigationSection.DASHBOARD, sections[0]);
         assertEquals(NavigationSection.DECKS, sections[1]);
         assertEquals(NavigationSection.STUDY, sections[2]);
         assertEquals(NavigationSection.READING_SANDBOX, sections[3]);
-        assertEquals(NavigationSection.CARD_BROWSER, sections[4]);
-        assertEquals(NavigationSection.IMPORT_EXPORT, sections[5]);
-        assertEquals(NavigationSection.SETTINGS, sections[6]);
+        assertEquals(NavigationSection.DICTIONARY, sections[4]);
+        assertEquals(NavigationSection.CARD_BROWSER, sections[5]);
+        assertEquals(NavigationSection.IMPORT_EXPORT, sections[6]);
+        assertEquals(NavigationSection.SETTINGS, sections[7]);
     }
 }

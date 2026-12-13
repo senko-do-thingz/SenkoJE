@@ -17,6 +17,7 @@ import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 
 /**
@@ -220,6 +221,8 @@ public class FuriganaView extends VBox {
     private Node buildPartNode(FuriganaPart part) {
         Label baseLabel = new Label(part.text());
         baseLabel.getStyleClass().add("furigana-base");
+        // Giữ đủ chiều cao tự nhiên để nét chữ Kanji không bị cắt xén theo chiều dọc
+        baseLabel.setMinHeight(Region.USE_PREF_SIZE);
 
         if (!part.hasReading()) {
             return baseLabel;
@@ -227,10 +230,11 @@ public class FuriganaView extends VBox {
 
         Label rubyLabel = new Label(part.reading());
         rubyLabel.getStyleClass().add("furigana-ruby");
+        rubyLabel.setMinHeight(Region.USE_PREF_SIZE);
         rubyLabel.visibleProperty().bind(showFurigana);
         rubyLabel.managedProperty().bind(showFurigana);
 
-        VBox rubyBox = new VBox(0, rubyLabel, baseLabel);
+        VBox rubyBox = new VBox(1, rubyLabel, baseLabel);
         rubyBox.setAlignment(Pos.BOTTOM_CENTER);
         return rubyBox;
     }

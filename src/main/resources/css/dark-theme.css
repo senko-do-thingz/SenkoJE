@@ -7,7 +7,7 @@
     -fx-selection-bar: #26364d;
     -fx-selection-bar-non-focused: #223044;
     -fx-selection-bar-text: #f0f6fc;
-    -fx-font-family: "Inter", "Noto Sans JP", "Segoe UI", "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans", sans-serif;
+    -fx-font-family: "Noto Sans JP";
     -fx-font-size: 13px;
 
     -senko-bg-app: #121417;
@@ -29,9 +29,20 @@
     -fx-background-color: -senko-bg-app;
 }
 
+/* Áp dụng khử răng cưa mượt kiểu gray cho toàn bộ văn bản JavaFX (Kanji, Kana, Furigana và tiếng Việt) */
+.text {
+    -fx-font-smoothing-type: gray;
+}
+
 /* Đảm bảo mọi nhãn mặc định luôn giữ màu chữ sáng rõ nét ngay cả khi nằm trong ScrollPane */
 .label {
     -fx-text-fill: -senko-text-primary;
+    -fx-font-smoothing-type: gray;
+}
+
+.japanese-text {
+    -fx-font-family: "Noto Sans JP";
+    -fx-font-smoothing-type: gray;
 }
 
 .app-title {
@@ -632,13 +643,15 @@
 }
 
 .furigana-ruby {
-    -fx-font-size: 11px;
+    -fx-font-family: "Noto Sans JP";
+    -fx-font-size: 11.5px;
     -fx-text-fill: -senko-accent;
     -fx-font-smoothing-type: gray;
 }
 
 .furigana-base {
-    -fx-font-size: 20px;
+    -fx-font-family: "Noto Sans JP";
+    -fx-font-size: 21px;
     -fx-text-fill: -senko-text-primary;
     -fx-font-smoothing-type: gray;
 }

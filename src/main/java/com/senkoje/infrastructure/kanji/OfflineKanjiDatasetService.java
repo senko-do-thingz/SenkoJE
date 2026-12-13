@@ -6,15 +6,22 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.senkoje.domain.model.KanjiDataSource;
 import com.senkoje.domain.model.KanjiInfo;
+import com.senkoje.infrastructure.nlp.KanaConverter;
+import com.senkoje.infrastructure.nlp.RomajiSearchNormalizer;
 import java.io.IOException;
 import java.io.InputStream;
+import java.text.Normalizer;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.regex.Pattern;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -26,6 +33,7 @@ import org.slf4j.LoggerFactory;
 public class OfflineKanjiDatasetService {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(OfflineKanjiDatasetService.class);
+    private static final Pattern COMBINING_MARKS = Pattern.compile("\\p{InCombiningDiacriticalMarks}+");
 
     public static final String DEFAULT_DATASET_RESOURCE = "/kanji/jouyou_kanji.json";
     public static final String DEFAULT_STROKES_RESOURCE = "/kanji/kanji_strokes.json";
@@ -127,6 +135,171 @@ public class OfflineKanjiDatasetService {
      */
     public Collection<KanjiInfo> findAll() {
         return loadDatasetIfNeeded().values();
+    }
+
+    /**
+     * Tìm kiếm toàn bộ 2.136 chữ Jouyou Kanji ngoại tuyến theo ký tự Kanji, âm Hán-Việt (có hoặc không dấu),
+     * âm On/Kun bằng Kana hoặc Romaji không cần dấu trường âm, và nghĩa tiếng Việt hoặc tiếng Anh.
+     *
+     * @param rawQuery chuỗi truy vấn tìm kiếm
+     * @param levelFilter lọc trình độ JLPT (N5-N1 hoặc null/ALL để lấy tất cả)
+     * @param limit giới hạn số kết quả trả về
+     * @return danh sách bất biến các chữ Hán phù hợp đã xếp hạng theo độ liên quan
+     */
+    public List<KanjiInfo> searchKanji(String rawQuery, String levelFilter, int limit) {
+        if (rawQuery == null || rawQuery.isBlank() || limit <= 0) {
+            return List.of();
+        }
+        String trimmed = rawQuery.trim();
+        Integer targetJlpt = parseJlptLevel(levelFilter);
+
+        String queryLower = trimmed.toLowerCase(Locale.ROOT);
+        String queryFolded = foldDiacritics(trimmed);
+        String queryHiragana = KanaConverter.katakanaToHiragana(trimmed);
+        String queryCollapsedKana = RomajiSearchNormalizer.collapseLongVowelsKana(queryHiragana);
+        String queryRomaji = RomajiSearchNormalizer.toNormalizedCompactRomajiKey(trimmed);
+
+        List<ScoredKanji> matches = new ArrayList<>();
+        for (KanjiInfo info : loadDatasetIfNeeded().values()) {
+            if (targetJlpt != null && !targetJlpt.equals(info.jlptLevel())) {
+                continue;
+            }
+            int score = scoreKanjiMatch(info, trimmed, queryLower, queryFolded, queryHiragana, queryCollapsedKana, queryRomaji);
+            if (score > 0) {
+                matches.add(new ScoredKanji(info, score));
+            }
+        }
+
+        matches.sort(Comparator
+                .comparingInt(ScoredKanji::score).reversed()
+                .thenComparingInt(item -> item.info().jlptLevel() == null ? 0 : -item.info().jlptLevel())
+                .thenComparingInt(item -> item.info().strokes()));
+
+        int count = Math.min(limit, matches.size());
+        List<KanjiInfo> results = new ArrayList<>(count);
+        for (int i = 0; i < count; i++) {
+            KanjiInfo base = matches.get(i).info();
+            List<String> strokes = findStrokePaths(base.kanji());
+            results.add(strokes.isEmpty() ? base : base.withStrokePaths(strokes));
+        }
+        return List.copyOf(results);
+    }
+
+    private int scoreKanjiMatch(
+            KanjiInfo info,
+            String rawQuery,
+            String queryLower,
+            String queryFolded,
+            String queryHiragana,
+            String queryCollapsedKana,
+            String queryRomaji
+    ) {
+        int best = 0;
+        if (info.kanji().equals(rawQuery)) {
+            return 1000;
+        }
+        if (rawQuery.contains(info.kanji())) {
+            best = Math.max(best, 900);
+        }
+
+        // Khớp âm Hán-Việt (có dấu và không dấu)
+        for (String hv : info.hanViet()) {
+            String hvLower = hv.toLowerCase(Locale.ROOT);
+            String hvFolded = foldDiacritics(hv);
+            if (hvLower.equals(queryLower) || hvFolded.equals(queryFolded)) {
+                best = Math.max(best, 800);
+            } else if (hvFolded.startsWith(queryFolded)) {
+                best = Math.max(best, 650);
+            } else if (queryFolded.length() >= 2 && hvFolded.contains(queryFolded)) {
+                best = Math.max(best, 500);
+            }
+        }
+
+        // Khớp âm On'yomi và Kun'yomi theo Kana hoặc Romaji rút gọn trường âm
+        best = Math.max(best, scoreReadings(info.onyomi(), queryHiragana, queryCollapsedKana, queryRomaji));
+        best = Math.max(best, scoreReadings(info.kunyomi(), queryHiragana, queryCollapsedKana, queryRomaji));
+
+        // Khớp nghĩa tiếng Việt và tiếng Anh
+        for (String meaningVi : info.meaningsVi()) {
+            best = Math.max(best, scoreMeaning(meaningVi, queryLower, queryFolded));
+        }
+        for (String meaningEn : info.meanings()) {
+            best = Math.max(best, scoreMeaning(meaningEn, queryLower, queryFolded));
+        }
+        return best;
+    }
+
+    private int scoreReadings(
+            List<String> readings,
+            String queryHiragana,
+            String queryCollapsedKana,
+            String queryRomaji
+    ) {
+        int best = 0;
+        for (String reading : readings) {
+            String cleaned = reading.replace(".", "").replace("-", "").trim();
+            if (cleaned.isEmpty()) {
+                continue;
+            }
+            String hira = KanaConverter.katakanaToHiragana(cleaned);
+            String collapsed = RomajiSearchNormalizer.collapseLongVowelsKana(hira);
+            String romaji = RomajiSearchNormalizer.toNormalizedCompactRomajiKey(hira);
+
+            if (!queryHiragana.isEmpty() && (hira.equals(queryHiragana) || collapsed.equals(queryCollapsedKana))) {
+                best = Math.max(best, 760);
+            } else if (!queryRomaji.isEmpty() && romaji.equals(queryRomaji)) {
+                best = Math.max(best, 750);
+            } else if (!queryHiragana.isEmpty() && (hira.startsWith(queryHiragana) || collapsed.startsWith(queryCollapsedKana))) {
+                best = Math.max(best, 610);
+            } else if (!queryRomaji.isEmpty() && queryRomaji.length() >= 2 && romaji.startsWith(queryRomaji)) {
+                best = Math.max(best, 600);
+            } else if (!queryRomaji.isEmpty() && queryRomaji.length() >= 3 && romaji.contains(queryRomaji)) {
+                best = Math.max(best, 450);
+            }
+        }
+        return best;
+    }
+
+    private int scoreMeaning(String meaning, String queryLower, String queryFolded) {
+        if (meaning == null || meaning.isBlank()) {
+            return 0;
+        }
+        String mLower = meaning.toLowerCase(Locale.ROOT).trim();
+        String mFolded = foldDiacritics(meaning);
+        if (mLower.equals(queryLower) || mFolded.equals(queryFolded)) {
+            return 420;
+        }
+        if (queryFolded.length() >= 2 && (mLower.contains(queryLower) || mFolded.contains(queryFolded))) {
+            return 320;
+        }
+        return 0;
+    }
+
+    private static Integer parseJlptLevel(String levelFilter) {
+        if (levelFilter == null || levelFilter.isBlank() || "ALL".equalsIgnoreCase(levelFilter.trim())) {
+            return null;
+        }
+        String normalized = levelFilter.trim().toUpperCase(Locale.ROOT);
+        if (normalized.startsWith("N") && normalized.length() == 2) {
+            try {
+                return Integer.parseInt(normalized.substring(1));
+            } catch (NumberFormatException ignored) {
+                return null;
+            }
+        }
+        return null;
+    }
+
+    private static String foldDiacritics(String input) {
+        if (input == null || input.isBlank()) {
+            return "";
+        }
+        String normalized = Normalizer.normalize(input.trim(), Normalizer.Form.NFD);
+        String stripped = COMBINING_MARKS.matcher(normalized).replaceAll("");
+        return stripped.replace('đ', 'd').replace('Đ', 'd').toLowerCase(Locale.ROOT);
+    }
+
+    private record ScoredKanji(KanjiInfo info, int score) {
     }
 
     private Map<String, List<String>> loadStrokesIfNeeded() {

@@ -150,7 +150,7 @@ class DictionaryControllerUiTest {
             Parent root = loaded.root();
 
             runOnFxThread(() -> {
-                controller.getLanguageComboBox().setValue(DictionaryLanguage.EN);
+                controller.getLanguageComboBox().setValue(DictionaryController.SearchMode.EN);
                 assertTrue(controller.getLevelFilterComboBox().getItems().containsAll(
                         List.of("ALL", "A1", "A2", "B1", "B2", "C1", "C2")));
                 controller.search("library");
@@ -175,6 +175,46 @@ class DictionaryControllerUiTest {
                 assertEquals("A1", prefill.level());
                 assertTrue(prefill.meaning().contains("thư viện"));
                 assertFalse(prefill.examples().isEmpty());
+                return null;
+            });
+        }
+    }
+
+    @Test
+    void shouldResolveDirectKanjiMatchesAndKanjiModeQueriesOffline(@TempDir Path tempDir) throws Exception {
+        Path dbPath = tempDir.resolve("dictionary-ui-kanji.db");
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                dbPath,
+                new AppDataPathResolver(),
+                Clock.system(ApplicationContainer.DEFAULT_TIMEZONE)
+        )) {
+            LoadedDictionaryView loaded = runOnFxThread(() -> loadDictionaryView(container));
+            DictionaryController controller = loaded.controller();
+
+            // 1. Tra cứu "撃" trong chế độ JA luôn hiển thị dải Kanji khớp truy vấn ngay cả khi chưa có từ vựng
+            runOnFxThread(() -> {
+                controller.search("撃");
+                return null;
+            });
+            waitUntil(() -> !controller.getLastQueryKanjiMatches().isEmpty());
+
+            runOnFxThread(() -> {
+                assertEquals("撃", controller.getLastQueryKanjiMatches().getFirst().kanji());
+                assertFalse(controller.getQueryKanjiChipsPane().getChildren().isEmpty());
+                return null;
+            });
+
+            // 2. Chuyển sang chế độ Chữ Hán (Kanji) và tra cứu theo Kanji, Hán-Việt không dấu và Romaji
+            runOnFxThread(() -> {
+                controller.setSearchMode(DictionaryController.SearchMode.KANJI);
+                controller.search("utsu");
+                return null;
+            });
+            waitUntil(() -> !controller.getLastKanjiModeResults().isEmpty());
+
+            runOnFxThread(() -> {
+                assertTrue(controller.getLastKanjiModeResults().stream().anyMatch(k -> "鬱".equals(k.kanji())));
+                assertNotNull(controller.getSelectedKanjiInfo());
                 return null;
             });
         }

@@ -111,6 +111,19 @@ public class KanjiLookupService {
     }
 
     /**
+     * Tìm kiếm toàn bộ 2.136 chữ Jouyou Kanji ngoại tuyến theo Kanji, Hán-Việt (có hoặc không dấu),
+     * On/Kun (Kana hoặc Romaji) hoặc nghĩa Việt/Anh.
+     *
+     * @param rawQuery từ khóa tìm kiếm
+     * @param levelFilter lọc JLPT N5-N1 (hoặc null/ALL)
+     * @param limit giới hạn số kết quả tối đa
+     * @return danh sách các chữ Hán khớp truy vấn
+     */
+    public List<KanjiInfo> searchKanji(String rawQuery, String levelFilter, int limit) {
+        return offlineDatasetService.searchKanji(rawQuery, levelFilter, limit);
+    }
+
+    /**
      * Kiểm tra tùy chọn tra cứu Kanji trực tuyến có đang được người dùng bật hay không.
      *
      * @return true nếu được phép gọi API trực tuyến

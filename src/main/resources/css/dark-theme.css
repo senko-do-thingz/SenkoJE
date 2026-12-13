@@ -1308,3 +1308,33 @@
     -fx-font-weight: bold;
     -fx-pref-height: 30;
 }
+
+/* Dải chữ Hán khớp trực tiếp truy vấn trong Từ điển (Dark Mode) */
+.dictionary-query-kanji-strip {
+    -fx-background-color: -senko-bg-surface;
+    -fx-border-color: rgba(88, 166, 255, 0.45);
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 10 14 10 14;
+}
+
+.dictionary-kanji-card-button {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 6 12 6 12;
+    -fx-text-fill: -senko-text-primary;
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-smoothing-type: gray;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.dictionary-kanji-card-button:hover {
+    -fx-border-color: -senko-accent;
+    -fx-background-color: -senko-bg-selected;
+}

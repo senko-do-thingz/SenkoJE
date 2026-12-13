@@ -7,6 +7,7 @@ import com.senkoje.application.dto.StudySessionStatus;
 import com.senkoje.application.dto.TypingPreferences;
 import com.senkoje.application.service.AppSettingsService;
 import com.senkoje.application.service.DeckService;
+import com.senkoje.application.service.KanjiLookupService;
 import com.senkoje.application.service.StudySessionService;
 import com.senkoje.domain.fsrs.SchedulingResult;
 import com.senkoje.domain.model.Card;
@@ -27,6 +28,7 @@ import com.senkoje.presentation.theme.ThemeManager;
 import com.senkoje.presentation.util.BackgroundTaskExecutor;
 import com.senkoje.presentation.util.DialogHelper;
 import com.senkoje.presentation.util.StudyIntervalFormatter;
+import com.senkoje.presentation.view.KanjiDetailDialog;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
@@ -65,6 +67,7 @@ public class StudyWorkspaceController implements RefreshableView {
     private final DeckService deckService;
     private final AppSettingsService appSettingsService;
     private final TtsManager ttsManager;
+    private final KanjiLookupService kanjiLookupService;
     private final LocalizationManager localizationManager;
     private final ThemeManager themeManager;
     private final BackgroundTaskExecutor backgroundTaskExecutor;
@@ -294,11 +297,39 @@ public class StudyWorkspaceController implements RefreshableView {
             BackgroundTaskExecutor backgroundTaskExecutor,
             Runnable onNavigateDashboard
     ) {
+        this(
+                studySessionService,
+                deckService,
+                appSettingsService,
+                ttsManager,
+                null,
+                localizationManager,
+                themeManager,
+                backgroundTaskExecutor,
+                onNavigateDashboard
+        );
+    }
+
+    /**
+     * Khởi tạo bộ điều khiển Không gian ôn tập đầy đủ kèm dịch vụ tra cứu chữ Hán Kanji.
+     */
+    public StudyWorkspaceController(
+            StudySessionService studySessionService,
+            DeckService deckService,
+            AppSettingsService appSettingsService,
+            TtsManager ttsManager,
+            KanjiLookupService kanjiLookupService,
+            LocalizationManager localizationManager,
+            ThemeManager themeManager,
+            BackgroundTaskExecutor backgroundTaskExecutor,
+            Runnable onNavigateDashboard
+    ) {
         this.studySessionService = Objects.requireNonNull(
                 studySessionService, "studySessionService must not be null");
         this.deckService = Objects.requireNonNull(deckService, "deckService must not be null");
         this.appSettingsService = appSettingsService;
         this.ttsManager = ttsManager;
+        this.kanjiLookupService = kanjiLookupService;
         this.localizationManager = Objects.requireNonNull(
                 localizationManager, "localizationManager must not be null");
         this.themeManager = Objects.requireNonNull(themeManager, "themeManager must not be null");
@@ -911,6 +942,21 @@ public class StudyWorkspaceController implements RefreshableView {
             renderPhraseBackTemplate(card, deck, extra);
         } else {
             renderVocabularyBackTemplate(card, deck, extra);
+        }
+
+        // Hiển thị dải chip chữ Hán có thể nhấp ở mặt sau của thẻ tiếng Nhật
+        if (deck.targetLanguage() == TargetLanguage.JA) {
+            VBox kanjiChipSection = KanjiDetailDialog.createKanjiChipSection(
+                    card.term(),
+                    () -> rootPane == null || rootPane.getScene() == null ? null : rootPane.getScene().getWindow(),
+                    kanjiLookupService,
+                    localizationManager,
+                    themeManager,
+                    backgroundTaskExecutor
+            );
+            if (kanjiChipSection != null) {
+                answerContentBox.getChildren().add(kanjiChipSection);
+            }
         }
 
         // Nghĩa bổ sung

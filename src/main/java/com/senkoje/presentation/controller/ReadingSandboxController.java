@@ -2,6 +2,7 @@ package com.senkoje.presentation.controller;
 
 import com.senkoje.application.service.CardService;
 import com.senkoje.application.service.DeckService;
+import com.senkoje.application.service.KanjiLookupService;
 import com.senkoje.domain.model.CardExample;
 import com.senkoje.domain.model.CardType;
 import com.senkoje.domain.model.Deck;
@@ -22,6 +23,7 @@ import com.senkoje.presentation.navigation.RefreshableView;
 import com.senkoje.presentation.theme.ThemeManager;
 import com.senkoje.presentation.util.BackgroundTaskExecutor;
 import com.senkoje.presentation.util.DialogHelper;
+import com.senkoje.presentation.view.KanjiDetailDialog;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -56,6 +58,7 @@ public class ReadingSandboxController implements RefreshableView {
     private final DeckService deckService;
     private final CardService cardService;
     private final TtsManager ttsManager;
+    private final KanjiLookupService kanjiLookupService;
     private final LocalizationManager localizationManager;
     private final ThemeManager themeManager;
     private final BackgroundTaskExecutor backgroundTaskExecutor;
@@ -234,6 +237,9 @@ public class ReadingSandboxController implements RefreshableView {
     private Button speakTokenButton;
 
     @FXML
+    private VBox inspectorKanjiContainer;
+
+    @FXML
     private Button addToDeckButton;
 
     /**
@@ -250,6 +256,35 @@ public class ReadingSandboxController implements RefreshableView {
             ThemeManager themeManager,
             BackgroundTaskExecutor backgroundTaskExecutor
     ) {
+        this(
+                japaneseTokenizerService,
+                furiganaSegmentBuilder,
+                englishTextTokenizer,
+                deckService,
+                cardService,
+                ttsManager,
+                null,
+                localizationManager,
+                themeManager,
+                backgroundTaskExecutor
+        );
+    }
+
+    /**
+     * Khởi tạo bộ điều khiển Không gian thực hành đọc kèm dịch vụ tra cứu chữ Hán Kanji.
+     */
+    public ReadingSandboxController(
+            JapaneseTokenizerService japaneseTokenizerService,
+            FuriganaSegmentBuilder furiganaSegmentBuilder,
+            EnglishTextTokenizer englishTextTokenizer,
+            DeckService deckService,
+            CardService cardService,
+            TtsManager ttsManager,
+            KanjiLookupService kanjiLookupService,
+            LocalizationManager localizationManager,
+            ThemeManager themeManager,
+            BackgroundTaskExecutor backgroundTaskExecutor
+    ) {
         this.japaneseTokenizerService = Objects.requireNonNull(
                 japaneseTokenizerService, "japaneseTokenizerService must not be null");
         this.furiganaSegmentBuilder = Objects.requireNonNull(
@@ -259,6 +294,7 @@ public class ReadingSandboxController implements RefreshableView {
         this.deckService = Objects.requireNonNull(deckService, "deckService must not be null");
         this.cardService = Objects.requireNonNull(cardService, "cardService must not be null");
         this.ttsManager = Objects.requireNonNull(ttsManager, "ttsManager must not be null");
+        this.kanjiLookupService = kanjiLookupService;
         this.localizationManager = Objects.requireNonNull(
                 localizationManager, "localizationManager must not be null");
         this.themeManager = Objects.requireNonNull(themeManager, "themeManager must not be null");
@@ -700,6 +736,9 @@ public class ReadingSandboxController implements RefreshableView {
         katakanaValueLabel.setText(token == null || token.readingKatakana() == null ? none : token.readingKatakana());
         posValueLabel.setText(token == null || token.partOfSpeech().isBlank() ? none : token.partOfSpeech());
 
+        // Hiển thị dải chip chữ Hán có thể nhấp để mở hộp thoại tra cứu chi tiết Kanji
+        updateInspectorKanjiChips(segment.surface());
+
         // Cho phép người dùng chỉnh sửa cách đọc Furigana đối với từ có chữ Hán
         boolean canEditFurigana = token != null && token.hasKanji();
         furiganaEditBox.setVisible(canEditFurigana);
@@ -736,6 +775,8 @@ public class ReadingSandboxController implements RefreshableView {
         setRowVisible(katakanaKeyLabel, katakanaValueLabel, false);
         setRowVisible(posKeyLabel, posValueLabel, false);
 
+        updateInspectorKanjiChips(null);
+
         furiganaEditBox.setVisible(false);
         furiganaEditBox.setManaged(false);
 
@@ -744,6 +785,29 @@ public class ReadingSandboxController implements RefreshableView {
                 : currentEnglishDocument.getSentenceText(token.sentenceIndex());
         contextSentenceValueLabel.setText(sentence.isBlank() ? localizationManager.get("common.none") : sentence);
         nlpBoundaryLabel.setText(localizationManager.get("reading.notice.enBoundary"));
+    }
+
+    private void updateInspectorKanjiChips(String sourceText) {
+        if (inspectorKanjiContainer == null) {
+            return;
+        }
+        inspectorKanjiContainer.getChildren().clear();
+        VBox chipSection = KanjiDetailDialog.createKanjiChipSection(
+                sourceText,
+                () -> rootPane == null || rootPane.getScene() == null ? null : rootPane.getScene().getWindow(),
+                kanjiLookupService,
+                localizationManager,
+                themeManager,
+                backgroundTaskExecutor
+        );
+        if (chipSection == null) {
+            inspectorKanjiContainer.setVisible(false);
+            inspectorKanjiContainer.setManaged(false);
+        } else {
+            inspectorKanjiContainer.getChildren().add(chipSection);
+            inspectorKanjiContainer.setVisible(true);
+            inspectorKanjiContainer.setManaged(true);
+        }
     }
 
     private void speakOffline(String text, TargetLanguage language) {

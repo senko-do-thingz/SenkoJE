@@ -485,13 +485,17 @@ public class CurriculumLibraryController implements RefreshableView {
                     return;
                 }
                 VBox cellBox = new VBox(3);
+                cellBox.prefWidthProperty().bind(listView.widthProperty().subtract(30));
+                cellBox.maxWidthProperty().bind(listView.widthProperty().subtract(30));
 
                 HBox topRow = new HBox(8);
                 topRow.setAlignment(Pos.CENTER_LEFT);
                 Label title = new Label(item.title());
                 title.getStyleClass().add("dictionary-cell-term");
+                title.setWrapText(true);
                 title.setMinHeight(Region.USE_PREF_SIZE);
                 HBox.setHgrow(title, Priority.ALWAYS);
+                title.setMaxWidth(Double.MAX_VALUE);
 
                 Label levelBadge = new Label(item.level().code());
                 levelBadge.getStyleClass().add("dictionary-level-badge");
@@ -536,8 +540,8 @@ public class CurriculumLibraryController implements RefreshableView {
                     return localizationManager.get("common.all");
                 }
                 return "JA".equals(code)
-                        ? localizationManager.get("language.japanese")
-                        : localizationManager.get("language.english");
+                        ? localizationManager.get("targetLang.JA")
+                        : localizationManager.get("targetLang.EN");
             }
 
             @Override
@@ -1028,8 +1032,8 @@ public class CurriculumLibraryController implements RefreshableView {
 
     private String formatLanguage(TargetLanguage language) {
         return language == TargetLanguage.JA
-                ? localizationManager.get("language.japanese")
-                : localizationManager.get("language.english");
+                ? localizationManager.get("targetLang.JA")
+                : localizationManager.get("targetLang.EN");
     }
 
     private boolean isEnglishUi() {

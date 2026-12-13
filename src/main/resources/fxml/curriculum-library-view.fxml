@@ -102,7 +102,8 @@
                                                         <Label fx:id="grammarDetailTitleLabel"
                                                                styleClass="dictionary-hero-term"
                                                                wrapText="true" minHeight="-Infinity"
-                                                               HBox.hgrow="ALWAYS"/>
+                                                               maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                                                        <Region HBox.hgrow="SOMETIMES"/>
                                                         <Button fx:id="addGrammarCardButton"
                                                                 styleClass="primary-button"
                                                                 minWidth="-Infinity"

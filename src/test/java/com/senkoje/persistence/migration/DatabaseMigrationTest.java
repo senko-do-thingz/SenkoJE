@@ -19,7 +19,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * Kiểm thử việc áp dụng đầy đủ 7 kịch bản di trú Flyway, chỉ mục, bảng ảo FTS5 và ràng buộc khóa ngoại trên SQLite.
+ * Kiểm thử việc áp dụng đầy đủ 8 kịch bản di trú Flyway, chỉ mục, bảng ảo FTS5 và ràng buộc khóa ngoại trên SQLite.
  */
 class DatabaseMigrationTest {
 
@@ -33,8 +33,8 @@ class DatabaseMigrationTest {
 
         MigrateResult result = migrator.migrate();
         assertTrue(result.success);
-        assertEquals(7, result.migrationsExecuted);
-        assertEquals("7", result.targetSchemaVersion);
+        assertEquals(8, result.migrationsExecuted);
+        assertEquals("8", result.targetSchemaVersion);
 
         Set<String> tables = new HashSet<>();
         Set<String> indexes = new HashSet<>();
@@ -68,7 +68,8 @@ class DatabaseMigrationTest {
                 "kanji_cache",
                 "dictionary_metadata",
                 "dictionary_entries",
-                "dictionary_entries_fts"
+                "dictionary_entries_fts",
+                "installed_curriculum_packs"
         )));
 
         // Xác minh các chỉ mục cốt lõi cho thẻ, lịch ôn tập FSRS-6 và từ điển ngoại tuyến
@@ -86,7 +87,8 @@ class DatabaseMigrationTest {
                 "idx_dictionary_entries_language_term_nocase",
                 "idx_dictionary_entries_language_reading_hiragana",
                 "idx_dictionary_entries_language_collapsed_kana",
-                "idx_dictionary_entries_language_compact_romaji"
+                "idx_dictionary_entries_language_compact_romaji",
+                "idx_installed_curriculum_packs_deck_id"
         )));
     }
 

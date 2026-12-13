@@ -3,6 +3,7 @@ package com.senkoje.app;
 import com.senkoje.application.service.AnalyticsService;
 import com.senkoje.application.service.AppSettingsService;
 import com.senkoje.application.service.CardService;
+import com.senkoje.application.service.CurriculumLibraryService;
 import com.senkoje.application.service.DeckService;
 import com.senkoje.application.service.DictionaryLookupService;
 import com.senkoje.application.service.KanjiLookupService;
@@ -12,6 +13,7 @@ import com.senkoje.domain.fsrs.FsrsParameters;
 import com.senkoje.domain.fsrs.FsrsScheduler;
 import com.senkoje.domain.repository.AppSettingRepository;
 import com.senkoje.domain.repository.CardRepository;
+import com.senkoje.domain.repository.CurriculumPackRepository;
 import com.senkoje.domain.repository.DeckRepository;
 import com.senkoje.domain.repository.DictionaryRepository;
 import com.senkoje.domain.repository.KanjiCacheRepository;
@@ -30,6 +32,7 @@ import com.senkoje.infrastructure.importer.AtomicDeckImporter;
 import com.senkoje.infrastructure.importer.DeckJsonImporter;
 import com.senkoje.infrastructure.importer.VocabularyCsvImporter;
 import com.senkoje.infrastructure.config.AppDataPathResolver;
+import com.senkoje.infrastructure.curriculum.OfflineCurriculumDatasetLoader;
 import com.senkoje.infrastructure.dictionary.OfflineDictionaryDatasetLoader;
 import com.senkoje.infrastructure.kanji.OfflineKanjiDatasetService;
 import com.senkoje.infrastructure.kanji.OnlineKanjiApiClient;
@@ -43,6 +46,7 @@ import com.senkoje.infrastructure.tts.UnsupportedTtsProvider;
 import com.senkoje.persistence.migration.DatabaseMigrator;
 import com.senkoje.persistence.repository.SqliteAppSettingRepository;
 import com.senkoje.persistence.repository.SqliteCardRepository;
+import com.senkoje.persistence.repository.SqliteCurriculumPackRepository;
 import com.senkoje.persistence.repository.SqliteDeckRepository;
 import com.senkoje.persistence.repository.SqliteDictionaryRepository;
 import com.senkoje.persistence.repository.SqliteKanjiCacheRepository;
@@ -83,6 +87,7 @@ public class ApplicationContainer implements AutoCloseable {
     private final AppSettingRepository appSettingRepository;
     private final KanjiCacheRepository kanjiCacheRepository;
     private final DictionaryRepository dictionaryRepository;
+    private final CurriculumPackRepository curriculumPackRepository;
 
     private final DeckService deckService;
     private final CardService cardService;
@@ -95,6 +100,8 @@ public class ApplicationContainer implements AutoCloseable {
     private final KanjiLookupService kanjiLookupService;
     private final OfflineDictionaryDatasetLoader offlineDictionaryDatasetLoader;
     private final DictionaryLookupService dictionaryLookupService;
+    private final OfflineCurriculumDatasetLoader offlineCurriculumDatasetLoader;
+    private final CurriculumLibraryService curriculumLibraryService;
 
     private final LocalizationManager localizationManager;
     private final ThemeManager themeManager;
@@ -161,6 +168,7 @@ public class ApplicationContainer implements AutoCloseable {
         this.appSettingRepository = new SqliteAppSettingRepository(connectionManager);
         this.kanjiCacheRepository = new SqliteKanjiCacheRepository(connectionManager);
         this.dictionaryRepository = new SqliteDictionaryRepository(connectionManager);
+        this.curriculumPackRepository = new SqliteCurriculumPackRepository(connectionManager);
 
         DeckValidator deckValidator = new DeckValidator();
         DeckSettingsValidator deckSettingsValidator = new DeckSettingsValidator();
@@ -232,6 +240,18 @@ public class ApplicationContainer implements AutoCloseable {
         this.vocabularyCsvImporter = new VocabularyCsvImporter();
         this.atomicDeckImporter = new AtomicDeckImporter(this.connectionManager, this.clock);
         this.ankiApkgImporter = new AnkiApkgImporter(this.clock);
+
+        // Dịch vụ thư viện lý thuyết ngữ pháp và gói học liệu tích hợp ngoại tuyến (không tự chèn bộ thẻ ngầm)
+        this.offlineCurriculumDatasetLoader = new OfflineCurriculumDatasetLoader();
+        this.curriculumLibraryService = new CurriculumLibraryService(
+                this.offlineCurriculumDatasetLoader,
+                this.curriculumPackRepository,
+                this.deckRepository,
+                this.cardService,
+                this.deckJsonImporter,
+                this.atomicDeckImporter,
+                this.clock
+        );
     }
 
     public Clock getClock() {
@@ -368,6 +388,18 @@ public class ApplicationContainer implements AutoCloseable {
 
     public DictionaryLookupService getDictionaryLookupService() {
         return dictionaryLookupService;
+    }
+
+    public CurriculumPackRepository getCurriculumPackRepository() {
+        return curriculumPackRepository;
+    }
+
+    public OfflineCurriculumDatasetLoader getOfflineCurriculumDatasetLoader() {
+        return offlineCurriculumDatasetLoader;
+    }
+
+    public CurriculumLibraryService getCurriculumLibraryService() {
+        return curriculumLibraryService;
     }
 
     @Override

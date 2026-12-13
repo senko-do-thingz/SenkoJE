@@ -69,7 +69,19 @@ Both sample decks were authored specifically for SenkoJE by `senko-do-thingz` an
 
 ### 4.3. Fonts and Visual Assets
 
-* SenkoJE does not bundle any third-party font files (`src/main/resources/fonts/` is unused). The JavaFX stylesheets (`src/main/resources/css/dark-theme.css` and `light-theme.css`) rely exclusively on native operating system fonts installed on the user's machine.
+SenkoJE bundles the **Noto Sans JP** Japanese font family (Regular, Medium, Bold OpenType faces) in `src/main/resources/fonts/`:
+
+* `src/main/resources/fonts/NotoSansJP-Regular.otf`
+* `src/main/resources/fonts/NotoSansJP-Medium.otf`
+* `src/main/resources/fonts/NotoSansJP-Bold.otf`
+
+Attribution and License:
+
+* **Component:** Noto Sans CJK JP / Noto Sans JP (SubsetOTF JP)
+* **Copyright:** Copyright (c) 2014-2026 Google LLC and Adobe Inc. (Noto Fonts Contributors)
+* **License:** SIL Open Font License, Version 1.1 (OFL-1.1)
+* **Source:** `https://github.com/notofonts/noto-cjk`
+* Permission is granted, free of charge, to use, study, copy, merge, embed, modify, redistribute, and sell modified and unmodified copies of the Font Software under the terms of SIL OFL 1.1, provided the copyright notice and license terms are retained.
 
 ---
 
@@ -86,3 +98,4 @@ Both sample decks were authored specifically for SenkoJE by `senko-do-thingz` an
 * Eclipse Public License 1.0: `https://www.eclipse.org/legal/epl-v10.html`
 * Eclipse Public License 2.0: `https://www.eclipse.org/legal/epl-2.0/`
 * GPL-2.0 with Classpath Exception: `https://openjdk.org/legal/gplv2+ce.html`
+* SIL Open Font License 1.1: `https://openfontlicense.org/open-font-license-official-text/`

@@ -75,6 +75,13 @@ public class SettingsController implements RefreshableView {
     private ComboBox<String> themeComboBox;
 
     @FXML
+    private Label kanjiSectionLabel;
+    @FXML
+    private Label kanjiNoteLabel;
+    @FXML
+    private CheckBox onlineKanjiLookupCheckBox;
+
+    @FXML
     private Label ttsSectionLabel;
     @FXML
     private CheckBox ttsEnabledCheckBox;
@@ -356,6 +363,7 @@ public class SettingsController implements RefreshableView {
         backgroundTaskExecutor.runAsync(() -> new LoadedSettings(
                 appSettingsService.getInterfaceLanguage(),
                 appSettingsService.getTheme(),
+                appSettingsService.isOnlineKanjiLookupEnabled(),
                 appSettingsService.getTtsPreferences(),
                 appSettingsService.getTypingPreferences(),
                 appSettingsService.getRawSetting(KEY_SRS_RETENTION)
@@ -380,6 +388,9 @@ public class SettingsController implements RefreshableView {
         try {
             languageComboBox.setValue(loaded.language());
             themeComboBox.setValue(loaded.theme());
+            if (onlineKanjiLookupCheckBox != null) {
+                onlineKanjiLookupCheckBox.setSelected(loaded.onlineKanjiLookupEnabled());
+            }
 
             ttsEnabledCheckBox.setSelected(loaded.tts().enabled());
             ttsProviderComboBox.setValue(loaded.tts().provider());
@@ -417,6 +428,16 @@ public class SettingsController implements RefreshableView {
         localizationManager.bind(appearanceSectionLabel, "settings.section.appearance");
         localizationManager.bind(languageFieldLabel, "settings.field.language");
         localizationManager.bind(themeFieldLabel, "settings.field.theme");
+
+        if (kanjiSectionLabel != null) {
+            localizationManager.bind(kanjiSectionLabel, "settings.section.kanji");
+        }
+        if (kanjiNoteLabel != null) {
+            localizationManager.bind(kanjiNoteLabel, "settings.kanji.note");
+        }
+        if (onlineKanjiLookupCheckBox != null) {
+            localizationManager.bind(onlineKanjiLookupCheckBox, "settings.kanji.onlineLookupEnabled");
+        }
 
         localizationManager.bind(ttsSectionLabel, "settings.section.tts");
         localizationManager.bind(ttsEnabledCheckBox, "settings.field.ttsEnabled");
@@ -497,6 +518,18 @@ public class SettingsController implements RefreshableView {
                 showStatus(localizationManager.get("settings.saved"), false);
             }
         });
+
+        if (onlineKanjiLookupCheckBox != null) {
+            onlineKanjiLookupCheckBox.selectedProperty().addListener((obs, oldVal, newVal) -> {
+                if (!loadingControls && newVal != null) {
+                    backgroundTaskExecutor.runAsyncVoid(
+                            () -> appSettingsService.setOnlineKanjiLookupEnabled(newVal),
+                            () -> showStatus(localizationManager.get("settings.saved"), false),
+                            error -> showStatus(extractErrorMessage(error), true)
+                    );
+                }
+            });
+        }
 
         ttsProviderComboBox.getItems().setAll("system", "bundled", "unsupported");
         ttsProviderComboBox.setConverter(new StringConverter<>() {
@@ -704,6 +737,7 @@ public class SettingsController implements RefreshableView {
     private record LoadedSettings(
             String language,
             String theme,
+            boolean onlineKanjiLookupEnabled,
             TtsPreferences tts,
             TypingPreferences typing,
             String srsRetention,

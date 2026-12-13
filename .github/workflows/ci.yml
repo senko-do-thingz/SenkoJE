@@ -47,8 +47,8 @@ jobs:
         shell: bash
         run: |
           if [ -d "src/main/java/com/senkoje/domain" ]; then
-            if grep -rnE '^\s*import\s+(javafx\.|java\.sql\.|org\.sqlite\.|org\.apache\.commons\.csv\.|com\.atilika\.kuromoji\.)' src/main/java/com/senkoje/domain; then
-              echo "Error: Forbidden UI, SQL, CSV, or Kuromoji import detected inside com.senkoje.domain."
+            if grep -rnE '^\s*import\s+(javafx\.|java\.sql\.|java\.net\.http\.|org\.sqlite\.|org\.apache\.commons\.csv\.|com\.atilika\.kuromoji\.)' src/main/java/com/senkoje/domain; then
+              echo "Error: Forbidden UI, SQL, HTTP, CSV, or Kuromoji import detected inside com.senkoje.domain."
               exit 1
             fi
           fi
@@ -83,6 +83,8 @@ jobs:
             target/senkoje-runtime/bin/java --list-modules | grep -q "javafx.fxml"
             target/senkoje-runtime/bin/java --list-modules | grep -q "javafx.media"
             target/senkoje-runtime/bin/java --list-modules | grep -q "java.sql"
+            target/senkoje-runtime/bin/java --list-modules | grep -q "java.net.http"
+            target/senkoje-runtime/bin/java --list-modules | grep -q "jdk.crypto.ec"
             target/senkoje-runtime/bin/java --list-modules | grep -q "jdk.charsets"
             target/senkoje-runtime/bin/java --list-modules | grep -q "jdk.jfr"
           else

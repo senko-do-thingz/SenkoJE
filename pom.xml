@@ -282,7 +282,7 @@
                                         <argument>--module-path</argument>
                                         <argument>${java.home}/jmods${path.separator}${project.build.directory}/javafx-mods</argument>
                                         <argument>--add-modules</argument>
-                                        <argument>java.base,java.desktop,java.logging,java.naming,java.scripting,java.sql,java.xml,jdk.charsets,jdk.jfr,jdk.unsupported,javafx.controls,javafx.fxml,javafx.media</argument>
+                                        <argument>java.base,java.desktop,java.logging,java.naming,java.net.http,java.scripting,java.sql,java.xml,jdk.charsets,jdk.crypto.ec,jdk.jfr,jdk.unsupported,javafx.controls,javafx.fxml,javafx.media</argument>
                                         <argument>--strip-debug</argument>
                                         <argument>--no-header-files</argument>
                                         <argument>--no-man-pages</argument>

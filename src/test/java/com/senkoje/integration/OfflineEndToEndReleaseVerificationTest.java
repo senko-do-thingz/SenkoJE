@@ -8,11 +8,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.senkoje.app.ApplicationContainer;
 import com.senkoje.application.dto.DashboardSummary;
 import com.senkoje.application.dto.StudySessionSnapshot;
+import com.senkoje.application.service.KanjiLookupService;
 import com.senkoje.domain.model.Card;
 import com.senkoje.domain.model.CardType;
 import com.senkoje.domain.model.Deck;
 import com.senkoje.domain.model.DeckSettings;
 import com.senkoje.domain.model.DefinitionLanguage;
+import com.senkoje.domain.model.KanjiDataSource;
+import com.senkoje.domain.model.KanjiInfo;
 import com.senkoje.domain.model.ProficiencyLevel;
 import com.senkoje.domain.model.ReviewRating;
 import com.senkoje.domain.model.ReviewState;
@@ -20,6 +23,7 @@ import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.infrastructure.backup.BackupMetadata;
 import com.senkoje.infrastructure.config.AppDataPathResolver;
 import com.senkoje.infrastructure.exporter.ExportCardBundle;
+import com.senkoje.infrastructure.kanji.OnlineKanjiApiClient;
 import com.senkoje.infrastructure.nlp.JapaneseToken;
 import com.senkoje.persistence.migration.DatabaseMigrator;
 import com.senkoje.persistence.sqlite.SqliteConnectionManager;
@@ -35,6 +39,8 @@ import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.util.List;
+import java.util.Optional;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 import org.flywaydb.core.Flyway;
@@ -197,7 +203,7 @@ class OfflineEndToEndReleaseVerificationTest {
     }
 
     @Test
-    void productionSourceContainsZeroNetworkOrTelemetryImports() throws IOException {
+    void productionSourceRestrictsNetworkImportsToOptInKanjiClientOnly() throws IOException {
         Path mainSourceRoot = Path.of("src", "main", "java");
         assertTrue(Files.isDirectory(mainSourceRoot));
 
@@ -205,12 +211,53 @@ class OfflineEndToEndReleaseVerificationTest {
             List<Path> files = javaFiles.filter(path -> path.toString().endsWith(".java")).toList();
             assertFalse(files.isEmpty());
             for (Path file : files) {
+                String normalizedPath = file.toString().replace('\\', '/');
+                if (normalizedPath.endsWith("com/senkoje/infrastructure/kanji/OnlineKanjiApiClient.java")) {
+                    // OnlineKanjiApiClient là lớp duy nhất được phép dùng java.net.http khi người dùng bật tùy chọn
+                    continue;
+                }
                 String content = Files.readString(file, StandardCharsets.UTF_8);
                 assertFalse(
                         FORBIDDEN_NETWORK_IMPORT.matcher(content).find(),
                         "Forbidden network client/socket import found in " + file
                 );
             }
+        }
+    }
+
+    @Test
+    void onlineKanjiLookupRemainsDisabledByDefaultAndMakesZeroNetworkCalls() throws Exception {
+        Path dbPath = tempDir.resolve("offline-kanji-guard.db");
+        AppDataPathResolver resolver = new AppDataPathResolver("Windows 11", tempDir.toString(), tempDir.toString());
+
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(dbPath, resolver, FIXED_CLOCK)) {
+            assertFalse(container.getAppSettingsService().isOnlineKanjiLookupEnabled());
+
+            AtomicInteger networkCalls = new AtomicInteger(0);
+            OnlineKanjiApiClient guardedClient = new OnlineKanjiApiClient(FIXED_CLOCK) {
+                @Override
+                public Optional<KanjiInfo> fetchKanji(String kanjiChar) {
+                    networkCalls.incrementAndGet();
+                    throw new AssertionError("Network call must never occur when onlineKanjiLookupEnabled is false");
+                }
+            };
+
+            KanjiLookupService guardedService = new KanjiLookupService(
+                    container.getKanjiCacheRepository(),
+                    container.getOfflineKanjiDatasetService(),
+                    guardedClient,
+                    container.getAppSettingsService(),
+                    FIXED_CLOCK
+            );
+
+            // Chữ Jouyou Kanji giải quyết tức thì từ dữ liệu ngoại tuyến mà không gọi mạng
+            KanjiInfo water = guardedService.lookup("水").orElseThrow();
+            assertEquals(KanjiDataSource.OFFLINE_DATASET, water.source());
+
+            // Chữ hiếm ngoài tập Jouyou và thao tác làm mới cũng không bao giờ gọi mạng khi tùy chọn đang tắt
+            assertTrue(guardedService.lookup("譛").isEmpty());
+            assertEquals(KanjiDataSource.OFFLINE_DATASET, guardedService.refreshOnline("水").orElseThrow().source());
+            assertEquals(0, networkCalls.get());
         }
     }
 }

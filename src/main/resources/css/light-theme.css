@@ -1278,3 +1278,10 @@
     -fx-padding: 2 8 2 8;
     -fx-background-radius: 10;
 }
+
+/* Bộ chọn tốc độ phát âm TTS nhỏ gọn (Light Mode) */
+.tts-speed-selector {
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+    -fx-pref-height: 30;
+}

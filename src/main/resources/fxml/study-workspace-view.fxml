@@ -64,6 +64,7 @@
                     onAction="#handleToggleDictationMode"/>
             <Button fx:id="replayAudioButton" styleClass="secondary-button" focusTraversable="false"
                     onAction="#handleReplayAudio"/>
+            <HBox fx:id="ttsSpeedHost" alignment="CENTER_LEFT"/>
             <Button fx:id="pauseResumeButton" styleClass="secondary-button" focusTraversable="false"
                     onAction="#handleTogglePause"/>
             <Button fx:id="exitSessionButton" styleClass="secondary-button" focusTraversable="false"

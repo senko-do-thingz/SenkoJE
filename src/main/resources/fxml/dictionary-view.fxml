@@ -93,6 +93,7 @@
                                     <Region HBox.hgrow="ALWAYS"/>
                                     <Button fx:id="speakTermButton" styleClass="secondary-button"
                                             minWidth="-Infinity" onAction="#handleSpeakTerm"/>
+                                    <HBox fx:id="ttsSpeedHost" alignment="CENTER_LEFT"/>
                                     <Button fx:id="addToDeckButton" styleClass="primary-button"
                                             minWidth="-Infinity" onAction="#handleAddToDeck"/>
                                 </HBox>

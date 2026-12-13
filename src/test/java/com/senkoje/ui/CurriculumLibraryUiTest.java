@@ -9,6 +9,7 @@ import com.senkoje.app.ApplicationContainer;
 import com.senkoje.application.service.CurriculumLibraryService.CurriculumPackStatus;
 import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.infrastructure.config.AppDataPathResolver;
+import com.senkoje.presentation.component.TtsSpeedSelector;
 import com.senkoje.presentation.controller.CurriculumLibraryController;
 import java.nio.file.Path;
 import java.time.Clock;
@@ -94,6 +95,13 @@ class CurriculumLibraryUiTest {
                 FlowPane kanjiChips = (FlowPane) tabPane.getTabs().get(0).getContent().lookup("#grammarKanjiChipsPane");
                 assertNotNull(kanjiChips);
                 assertFalse(kanjiChips.getChildren().isEmpty());
+
+                // Xác minh bộ chọn tốc độ TTS tại chỗ hiển thị và đồng bộ được với cấu hình
+                TtsSpeedSelector speedSelector = (TtsSpeedSelector) tabPane.getTabs().get(0)
+                        .getContent().lookup("#libraryTtsSpeedSelector");
+                assertNotNull(speedSelector);
+                assertEquals(1.0, speedSelector.getValue(), 0.001);
+                speedSelector.setValue(1.5);
 
                 // 2. Lọc theo trình độ N3 và chuyển sang tiếng Anh A1-C2
                 controller.selectGrammarLevel("N3");

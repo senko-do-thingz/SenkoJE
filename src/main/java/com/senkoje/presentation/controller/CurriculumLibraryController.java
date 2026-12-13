@@ -17,6 +17,7 @@ import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.infrastructure.dictionary.OfflineDictionaryDatasetLoader;
 import com.senkoje.infrastructure.tts.TtsManager;
 import com.senkoje.infrastructure.tts.TtsPlaybackResult;
+import com.senkoje.presentation.component.TtsSpeedSelector;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.RefreshableView;
 import com.senkoje.presentation.theme.ThemeManager;
@@ -192,7 +193,15 @@ public class CurriculumLibraryController implements RefreshableView {
     private Label grammarExamplesHeadingLabel;
 
     @FXML
+    private Label ttsSpeedLabel;
+
+    @FXML
+    private HBox ttsSpeedHost;
+
+    @FXML
     private VBox grammarExamplesContainer;
+
+    private TtsSpeedSelector ttsSpeedSelector;
 
     @FXML
     private VBox grammarKanjiSectionBox;
@@ -255,6 +264,7 @@ public class CurriculumLibraryController implements RefreshableView {
     @FXML
     private void initialize() {
         bindStaticLocalization();
+        configureTtsSpeedSelector();
         configureGrammarControls();
         configurePackControls();
 
@@ -267,7 +277,18 @@ public class CurriculumLibraryController implements RefreshableView {
     @Override
     public void refresh() {
         refreshLocalizedState();
+        if (ttsSpeedSelector != null) {
+            ttsSpeedSelector.syncFromSettings();
+        }
         loadPacksAsync();
+    }
+
+    private void configureTtsSpeedSelector() {
+        if (ttsSpeedHost != null) {
+            ttsSpeedSelector = new TtsSpeedSelector(ttsManager, localizationManager, backgroundTaskExecutor);
+            ttsSpeedSelector.setId("libraryTtsSpeedSelector");
+            ttsSpeedHost.getChildren().setAll(ttsSpeedSelector);
+        }
     }
 
     /**
@@ -421,6 +442,9 @@ public class CurriculumLibraryController implements RefreshableView {
         localizationManager.bind(grammarExplanationHeadingLabel, "library.grammar.heading.explanation");
         localizationManager.bind(grammarUsageHeadingLabel, "library.grammar.heading.usageNotes");
         localizationManager.bind(grammarExamplesHeadingLabel, "library.grammar.heading.examples");
+        if (ttsSpeedLabel != null) {
+            localizationManager.bind(ttsSpeedLabel, "tts.speed.label");
+        }
         localizationManager.bind(grammarKanjiHeadingLabel, "library.grammar.heading.kanji");
         localizationManager.bind(grammarKanjiHintLabel, "library.grammar.kanjiHint");
     }

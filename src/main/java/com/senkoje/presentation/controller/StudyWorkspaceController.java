@@ -22,6 +22,7 @@ import com.senkoje.domain.service.TypingEvaluationResult;
 import com.senkoje.domain.service.TypingEvaluator;
 import com.senkoje.infrastructure.tts.TtsManager;
 import com.senkoje.infrastructure.tts.TtsPlaybackResult;
+import com.senkoje.presentation.component.TtsSpeedSelector;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.RefreshableView;
 import com.senkoje.presentation.theme.ThemeManager;
@@ -136,6 +137,11 @@ public class StudyWorkspaceController implements RefreshableView {
     private Button toggleDictationButton;
     @FXML
     private Button replayAudioButton;
+
+    @FXML
+    private HBox ttsSpeedHost;
+
+    private TtsSpeedSelector ttsSpeedSelector;
     @FXML
     private Button pauseResumeButton;
     @FXML
@@ -341,6 +347,7 @@ public class StudyWorkspaceController implements RefreshableView {
     @FXML
     private void initialize() {
         bindLocalizedLabels();
+        configureTtsSpeedSelector();
         configureDeckSelector();
         configureSessionTimer();
 
@@ -370,11 +377,22 @@ public class StudyWorkspaceController implements RefreshableView {
 
     @Override
     public void refresh() {
+        if (ttsSpeedSelector != null) {
+            ttsSpeedSelector.syncFromSettings();
+        }
         // Nếu đang có phiên học hoạt động thì giữ nguyên phiên hiện tại thay vì hủy ngang
         if (currentSnapshot != null && !currentSnapshot.isCompleted()) {
             return;
         }
         loadLauncherDecks(null);
+    }
+
+    private void configureTtsSpeedSelector() {
+        if (ttsSpeedHost != null && ttsManager != null) {
+            ttsSpeedSelector = new TtsSpeedSelector(ttsManager, localizationManager, backgroundTaskExecutor);
+            ttsSpeedSelector.setId("studyTtsSpeedSelector");
+            ttsSpeedHost.getChildren().setAll(ttsSpeedSelector);
+        }
     }
 
     /**
@@ -383,6 +401,9 @@ public class StudyWorkspaceController implements RefreshableView {
      * @param deckId mã bộ thẻ cần học (null để học toàn bộ bộ thẻ)
      */
     public void startStudyForDeck(Long deckId) {
+        if (ttsSpeedSelector != null) {
+            ttsSpeedSelector.syncFromSettings();
+        }
         if (currentSnapshot != null && !currentSnapshot.isCompleted()) {
             long previousId = currentSnapshot.session().id();
             stopSessionTimer();

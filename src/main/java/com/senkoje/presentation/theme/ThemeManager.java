@@ -86,6 +86,8 @@ public class ThemeManager {
      */
     public void registerScene(Scene scene) {
         Objects.requireNonNull(scene, "scene must not be null");
+        // Đảm bảo bộ phông chữ tiếng Nhật đóng gói sẵn luôn được nạp trước khi áp dụng stylesheet
+        FontRegistry.loadBundledFonts();
         if (!registeredScenes.contains(scene)) {
             registeredScenes.add(scene);
         }
@@ -108,6 +110,8 @@ public class ThemeManager {
      */
     public void applyTheme(DialogPane dialogPane) {
         Objects.requireNonNull(dialogPane, "dialogPane must not be null");
+        // Nạp phông chữ tiếng Nhật đóng gói sẵn cho cả hộp thoại mở độc lập
+        FontRegistry.loadBundledFonts();
         applyThemeToStylesheets(dialogPane.getStylesheets(), getCurrentTheme());
     }
 

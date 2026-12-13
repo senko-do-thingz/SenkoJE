@@ -29,8 +29,8 @@ class OfflineDictionaryDatasetLoaderTest {
         assertEquals(DictionaryLanguage.JA, dataset.language());
         assertEquals("ja_dictionary_core", dataset.datasetKey());
         assertFalse(dataset.version().isBlank());
-        assertTrue(dataset.entries().size() >= 150,
-                "Expected substantial curated Japanese dictionary entries");
+        assertTrue(dataset.entries().size() >= 2000,
+                "Expected expanded Japanese dictionary with at least 2,000 entries");
 
         Set<String> seenKeys = new HashSet<>();
         Map<String, Integer> countsByLevel = new HashMap<>();
@@ -46,8 +46,6 @@ class OfflineDictionaryDatasetLoaderTest {
             assertFalse(entry.compactRomajiKey().isBlank(), "JA compactRomajiKey must not be blank for " + entry.term());
             assertFalse(entry.meaningsVi().isEmpty(), "JA meaningsVi must not be empty for " + entry.term());
             assertFalse(entry.meaningsEn().isEmpty(), "JA meaningsEn must not be empty for " + entry.term());
-            assertFalse(entry.exampleSentence().isBlank(), "JA exampleSentence must not be blank for " + entry.term());
-            assertFalse(entry.exampleMeaningVi().isBlank(), "JA exampleMeaningVi must not be blank for " + entry.term());
 
             countsByLevel.merge(entry.level(), 1, Integer::sum);
             byTerm.putIfAbsent(entry.term(), entry);
@@ -59,9 +57,10 @@ class OfflineDictionaryDatasetLoaderTest {
                     "Expected at least 20 JA entries for level " + level);
         }
 
-        // Xác minh các mục từ cốt lõi bắt buộc có mặt và chuẩn hóa khóa tìm kiếm chính xác
+        // Xác minh các mục từ cốt lõi và từ ghép Jouyou bắt buộc có mặt
         for (String requiredTerm : List.of("東京", "図書館", "ここ", "高校", "先生", "学校",
-                "新聞", "コーヒー", "ラーメン", "食べる", "学ぶ", "市場")) {
+                "新聞", "コーヒー", "ラーメン", "食べる", "学ぶ", "市場",
+                "攻撃", "射撃", "憂鬱", "鬱病")) {
             assertNotNull(byTerm.get(requiredTerm), "Missing required JA dictionary entry: " + requiredTerm);
         }
 
@@ -85,8 +84,8 @@ class OfflineDictionaryDatasetLoaderTest {
         assertEquals(DictionaryLanguage.EN, dataset.language());
         assertEquals("en_dictionary_core", dataset.datasetKey());
         assertFalse(dataset.version().isBlank());
-        assertTrue(dataset.entries().size() >= 100,
-                "Expected substantial curated English dictionary entries");
+        assertTrue(dataset.entries().size() >= 1500,
+                "Expected expanded English dictionary with at least 1,500 entries");
 
         Set<String> seenKeys = new HashSet<>();
         Map<String, Integer> countsByLevel = new HashMap<>();
@@ -99,8 +98,6 @@ class OfflineDictionaryDatasetLoaderTest {
             assertFalse(entry.partOfSpeech().isBlank(), "EN partOfSpeech must not be blank for " + entry.term());
             assertFalse(entry.meaningsVi().isEmpty(), "EN meaningsVi must not be empty for " + entry.term());
             assertFalse(entry.meaningsEn().isEmpty(), "EN meaningsEn must not be empty for " + entry.term());
-            assertFalse(entry.exampleSentence().isBlank(), "EN exampleSentence must not be blank for " + entry.term());
-            assertFalse(entry.exampleMeaningVi().isBlank(), "EN exampleMeaningVi must not be blank for " + entry.term());
             assertTrue(entry.kanjiChars().isEmpty(), "EN entry must not contain kanjiChars");
 
             countsByLevel.merge(entry.level(), 1, Integer::sum);

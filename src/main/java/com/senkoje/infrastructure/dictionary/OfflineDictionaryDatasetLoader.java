@@ -14,6 +14,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
+import java.util.zip.GZIPInputStream;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -25,8 +26,8 @@ public class OfflineDictionaryDatasetLoader {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(OfflineDictionaryDatasetLoader.class);
 
-    public static final String DEFAULT_JA_RESOURCE = "/dictionary/ja_dictionary_core.json";
-    public static final String DEFAULT_EN_RESOURCE = "/dictionary/en_dictionary_core.json";
+    public static final String DEFAULT_JA_RESOURCE = "/dictionary/ja_dictionary_core.json.gz";
+    public static final String DEFAULT_EN_RESOURCE = "/dictionary/en_dictionary_core.json.gz";
 
     private final String jaResourcePath;
     private final String enResourcePath;
@@ -79,10 +80,13 @@ public class OfflineDictionaryDatasetLoader {
     }
 
     private OfflineDictionaryDataset loadDataset(String resourcePath, DictionaryLanguage expectedLanguage) {
-        try (InputStream stream = getClass().getResourceAsStream(resourcePath)) {
-            if (stream == null) {
+        try (InputStream rawStream = getClass().getResourceAsStream(resourcePath)) {
+            if (rawStream == null) {
                 throw new IllegalStateException("Bundled offline dictionary resource not found: " + resourcePath);
             }
+            InputStream stream = resourcePath.endsWith(".gz")
+                    ? new GZIPInputStream(rawStream)
+                    : rawStream;
             RawDatasetPayload payload = objectMapper.readValue(stream, RawDatasetPayload.class);
             if (payload == null || payload.entries() == null) {
                 throw new IllegalStateException("Bundled offline dictionary resource is empty: " + resourcePath);

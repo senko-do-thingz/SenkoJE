@@ -1,0 +1,503 @@
+{
+  "schema_version": "1.0",
+  "exported_at": "2026-01-01T00:00:00Z",
+  "generator": "SenkoJE",
+  "deck": {
+    "title": "Từ vựng tiếng Anh nâng cao CEFR C1",
+    "target_language": "EN",
+    "definition_language": "vi",
+    "level": "C1",
+    "description": "Từ vựng học thuật, tranh luận sắc bén và diễn đạt chuyên sâu chuẩn CEFR C1.",
+    "settings": {
+      "desired_retention": 0.9,
+      "maximum_interval": 36500,
+      "new_cards_per_day": 20,
+      "maximum_reviews_per_day": 200,
+      "learning_steps": "1m,10m",
+      "relearning_steps": "10m",
+      "enable_fuzzing": true
+    }
+  },
+  "cards": [
+    {
+      "term": "articulate",
+      "reading": "/ɑːrˈtɪk.jə.lət/",
+      "meaning": "diễn đạt mạch lạc, rõ ràng",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ɑːrˈtɪk.jə.lət/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "diễn đạt mạch lạc, rõ ràng",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "able to express ideas clearly and effectively",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "She gave an articulate explanation of the FSRS algorithm.",
+          "translation": "Cô ấy đưa ra lời giải thích mạch lạc về thuật toán FSRS.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "coherent",
+      "reading": "/koʊˈhɪr.ənt/",
+      "meaning": "mạch lạc, chặt chẽ, nhất quán",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/koʊˈhɪr.ənt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "mạch lạc, chặt chẽ, nhất quán",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "logical, well-organized, and easy to follow",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "A coherent architecture keeps domain logic isolated from UI.",
+          "translation": "Một kiến trúc chặt chẽ giữ cho logic miền tách biệt khỏi giao diện.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "empirical",
+      "reading": "/ɪmˈpɪr.ɪ.kəl/",
+      "meaning": "thực nghiệm, dựa trên quan sát thực tế",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ɪmˈpɪr.ɪ.kəl/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "thực nghiệm, dựa trên quan sát thực tế",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "based on observation and data rather than pure theory",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The spacing parameters are backed by empirical memory research.",
+          "translation": "Các tham số giãn cách được hậu thuẫn bởi nghiên cứu trí nhớ thực nghiệm.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "mitigate",
+      "reading": "/ˈmɪt.ə.ɡeɪt/",
+      "meaning": "giảm thiểu, làm dịu bớt rủi ro",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈmɪt.ə.ɡeɪt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "giảm thiểu, làm dịu bớt rủi ro",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to make something harmful or severe less intense",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Atomic transactions mitigate the risk of partial imports.",
+          "translation": "Giao dịch nguyên tử giảm thiểu rủi ro nhập dữ liệu dang dở.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "resilient",
+      "reading": "/rɪˈzɪl.jənt/",
+      "meaning": "bền bỉ, có khả năng phục hồi nhanh",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/rɪˈzɪl.jənt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "bền bỉ, có khả năng phục hồi nhanh",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "able to recover quickly from difficulties or failures",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Resilient offline tools never break when the network drops.",
+          "translation": "Công cụ ngoại tuyến bền bỉ không bao giờ gián đoạn khi mất mạng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "idempotent",
+      "reading": "/ˌaɪ.demˈpoʊ.tənt/",
+      "meaning": "lũy đẳng (thực thi lặp lại vẫn giữ nguyên kết quả)",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˌaɪ.demˈpoʊ.tənt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "lũy đẳng (thực thi lặp lại vẫn giữ nguyên kết quả)",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "producing the same result even when applied multiple times",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Pack installation is idempotent so repeated clicks create no duplicates.",
+          "translation": "Việc cài đặt gói mang tính lũy đẳng nên nhấn lặp lại không tạo bản trùng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "scrutinize",
+      "reading": "/ˈskruː.tə.naɪz/",
+      "meaning": "xem xét kỹ lưỡng, soi xét tỉ mỉ",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈskruː.tə.naɪz/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "xem xét kỹ lưỡng, soi xét tỉ mỉ",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to examine something very carefully",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Reviewers scrutinize every migration script before release.",
+          "translation": "Người đánh giá xem xét kỹ lưỡng mọi kịch bản di trú trước khi phát hành.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "substantiate",
+      "reading": "/səbˈstæn.ʃi.eɪt/",
+      "meaning": "chứng minh bằng bằng chứng cụ thể",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/səbˈstæn.ʃi.eɪt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "chứng minh bằng bằng chứng cụ thể",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to provide evidence to support a claim",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Automated tests substantiate that all JLPT levels are covered.",
+          "translation": "Kiểm thử tự động chứng minh rằng mọi cấp độ JLPT đều được bao phủ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "pragmatic",
+      "reading": "/præɡˈmæt.ɪk/",
+      "meaning": "thực dụng, thực tế",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/præɡˈmæt.ɪk/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "thực dụng, thực tế",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "dealing with problems sensibly and realistically",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "We took a pragmatic approach to balancing speed and detail.",
+          "translation": "Chúng tôi chọn cách tiếp cận thực tế để cân bằng giữa tốc độ và độ chi tiết.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "ubiquitous",
+      "reading": "/juːˈbɪk.wə.təs/",
+      "meaning": "phổ biến khắp nơi",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/juːˈbɪk.wə.təs/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "phổ biến khắp nơi",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "present or found everywhere",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Spaced repetition has become ubiquitous among polyglots.",
+          "translation": "Lặp lại ngắt quãng đã trở nên phổ biến rộng rãi trong cộng đồng đa ngôn ngữ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "discern",
+      "reading": "/dɪˈsɝːn/",
+      "meaning": "nhận biết tinh tường, phân định rõ",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/dɪˈsɝːn/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "nhận biết tinh tường, phân định rõ",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to recognize or perceive something subtle",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Experienced readers quickly discern register shifts in Japanese.",
+          "translation": "Người đọc giàu kinh nghiệm nhanh chóng nhận ra sự chuyển đổi sắc thái trong tiếng Nhật.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "consolidate",
+      "reading": "/kənˈsɑː.lɪ.deɪt/",
+      "meaning": "củng cố, hợp nhất",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/kənˈsɑː.lɪ.deɪt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "củng cố, hợp nhất",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to combine or strengthen into a solid whole",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Sleep helps the brain consolidate newly learned vocabulary.",
+          "translation": "Giấc ngủ giúp não bộ củng cố từ vựng vừa mới học.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "ambiguous",
+      "reading": "/æmˈbɪɡ.ju.əs/",
+      "meaning": "mơ hồ, đa nghĩa",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/æmˈbɪɡ.ju.əs/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "mơ hồ, đa nghĩa",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "open to more than one interpretation",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Avoid ambiguous prompts when authoring flashcards.",
+          "translation": "Tránh các câu gợi ý mơ hồ khi soạn thẻ ghi nhớ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "meticulous",
+      "reading": "/məˈtɪk.jə.ləs/",
+      "meaning": "tỉ mỉ, chu đáo đến từng chi tiết",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/məˈtɪk.jə.ləs/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tỉ mỉ, chu đáo đến từng chi tiết",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "showing great attention to detail",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Meticulous proofreading eliminated every formatting error.",
+          "translation": "Việc hiệu đính tỉ mỉ đã loại bỏ mọi lỗi định dạng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "catalyst",
+      "reading": "/ˈkæt.əl.ɪst/",
+      "meaning": "chất xúc tác, động lực thúc đẩy",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈkæt.əl.ɪst/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "chất xúc tác, động lực thúc đẩy",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "something that triggers rapid change or progress",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "A rich starter library acts as a catalyst for daily study.",
+          "translation": "Thư viện khởi đầu phong phú đóng vai trò chất xúc tác cho việc học mỗi ngày.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    }
+  ]
+}

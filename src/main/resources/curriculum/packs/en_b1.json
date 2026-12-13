@@ -1,0 +1,503 @@
+{
+  "schema_version": "1.0",
+  "exported_at": "2026-01-01T00:00:00Z",
+  "generator": "SenkoJE",
+  "deck": {
+    "title": "Từ vựng tiếng Anh trung cấp CEFR B1",
+    "target_language": "EN",
+    "definition_language": "vi",
+    "level": "B1",
+    "description": "Từ vựng diễn đạt quan điểm, học tập tự chủ, công nghệ và giao tiếp công sở chuẩn CEFR B1.",
+    "settings": {
+      "desired_retention": 0.9,
+      "maximum_interval": 36500,
+      "new_cards_per_day": 20,
+      "maximum_reviews_per_day": 200,
+      "learning_steps": "1m,10m",
+      "relearning_steps": "10m",
+      "enable_fuzzing": true
+    }
+  },
+  "cards": [
+    {
+      "term": "consistent",
+      "reading": "/kənˈsɪs.tənt/",
+      "meaning": "kiên định, nhất quán, đều đặn",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/kənˈsɪs.tənt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "kiên định, nhất quán, đều đặn",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "acting or done in the same reliable way over time",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Consistent daily review beats long cramming sessions.",
+          "translation": "Ôn tập đều đặn mỗi ngày hiệu quả hơn học nhồi nhét kéo dài.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "efficient",
+      "reading": "/ɪˈfɪʃ.ənt/",
+      "meaning": "hiệu quả, tối ưu thời gian",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ɪˈfɪʃ.ənt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "hiệu quả, tối ưu thời gian",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "working well without wasting time or energy",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Spaced repetition is an efficient way to memorize vocabulary.",
+          "translation": "Lặp lại ngắt quãng là cách hiệu quả để ghi nhớ từ vựng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "strategy",
+      "reading": "/ˈstræt.ə.dʒi/",
+      "meaning": "chiến lược, phương pháp",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈstræt.ə.dʒi/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "chiến lược, phương pháp",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a careful plan for achieving a long-term goal",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Reading in context is my favorite vocabulary strategy.",
+          "translation": "Đọc theo ngữ cảnh là chiến lược học từ vựng yêu thích của tôi.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "context",
+      "reading": "/ˈkɑːn.tekst/",
+      "meaning": "ngữ cảnh, bối cảnh",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈkɑːn.tekst/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "ngữ cảnh, bối cảnh",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "the situation or surrounding text that clarifies meaning",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Always check how a word is used in context.",
+          "translation": "Hãy luôn kiểm tra cách một từ được dùng trong ngữ cảnh.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "challenge",
+      "reading": "/ˈtʃæl.ɪndʒ/",
+      "meaning": "thử thách",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈtʃæl.ɪndʒ/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "thử thách",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a difficult task that tests your ability",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Mastering Kanji readings is a rewarding challenge.",
+          "translation": "Nắm vững các cách đọc Kanji là một thử thách đáng giá.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "achieve",
+      "reading": "/əˈtʃiːv/",
+      "meaning": "đạt được, hoàn thành",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/əˈtʃiːv/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "đạt được, hoàn thành",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to succeed in reaching a goal",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "She achieved her N3 certificate in one year.",
+          "translation": "Cô ấy đã đạt được chứng chỉ N3 trong một năm.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "compare",
+      "reading": "/kəmˈper/",
+      "meaning": "so sánh",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/kəmˈper/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "so sánh",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to examine similarities and differences",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Compare the Vietnamese and English explanations carefully.",
+          "translation": "Hãy so sánh kỹ phần giải thích tiếng Việt và tiếng Anh.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "organize",
+      "reading": "/ˈɔːr.ɡə.naɪz/",
+      "meaning": "sắp xếp, tổ chức",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈɔːr.ɡə.naɪz/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "sắp xếp, tổ chức",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to arrange things in an orderly way",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "I organize my flashcards by JLPT and CEFR levels.",
+          "translation": "Tôi sắp xếp thẻ ghi nhớ theo trình độ JLPT và CEFR.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "reliable",
+      "reading": "/rɪˈlaɪ.ə.bəl/",
+      "meaning": "đáng tin cậy",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/rɪˈlaɪ.ə.bəl/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "đáng tin cậy",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "able to be trusted to work well consistently",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "An offline desktop app is reliable even without internet.",
+          "translation": "Một ứng dụng desktop ngoại tuyến rất đáng tin cậy ngay cả khi không có mạng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "focus",
+      "reading": "/ˈfoʊ.kəs/",
+      "meaning": "tập trung; trọng tâm",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈfoʊ.kəs/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tập trung; trọng tâm",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to direct attention toward a specific task",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Turn off notifications so you can focus on reading.",
+          "translation": "Hãy tắt thông báo để bạn có thể tập trung đọc bài.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "review",
+      "reading": "/rɪˈvjuː/",
+      "meaning": "ôn tập, xem lại",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/rɪˈvjuː/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "ôn tập, xem lại",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to look over learned material again",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "It takes ten minutes to review twenty due cards.",
+          "translation": "Chỉ mất mười phút để ôn lại hai mươi thẻ đến hạn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "pronunciation",
+      "reading": "/prəˌnʌn.siˈeɪ.ʃən/",
+      "meaning": "cách phát âm",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/prəˌnʌn.siˈeɪ.ʃən/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "cách phát âm",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "the way a word or language is spoken",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Listening to TTS audio helps polish your pronunciation.",
+          "translation": "Nghe âm thanh TTS giúp trau chuốt phát âm của bạn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "fluency",
+      "reading": "/ˈfluː.ən.si/",
+      "meaning": "sự trôi chảy, lưu loát",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈfluː.ən.si/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "sự trôi chảy, lưu loát",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "the ability to speak or write smoothly and accurately",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Fluency develops gradually through steady practice.",
+          "translation": "Sự trôi chảy hình thành dần dần thông qua luyện tập đều đặn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "feature",
+      "reading": "/ˈfiː.tʃər/",
+      "meaning": "tính năng, đặc điểm nổi bật",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈfiː.tʃər/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tính năng, đặc điểm nổi bật",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "an important part or capability of something",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The built-in Kanji inspector is my favorite feature.",
+          "translation": "Trình tra cứu Kanji tích hợp là tính năng tôi thích nhất.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "recommend",
+      "reading": "/ˌrek.əˈmend/",
+      "meaning": "khuyên dùng, đề xuất",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˌrek.əˈmend/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "khuyên dùng, đề xuất",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to suggest something as a good choice",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "I recommend starting with the N5 starter pack.",
+          "translation": "Tôi khuyên bạn nên bắt đầu với gói khởi đầu N5.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    }
+  ]
+}

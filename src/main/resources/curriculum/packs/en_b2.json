@@ -1,0 +1,503 @@
+{
+  "schema_version": "1.0",
+  "exported_at": "2026-01-01T00:00:00Z",
+  "generator": "SenkoJE",
+  "deck": {
+    "title": "Từ vựng tiếng Anh trung cao cấp CEFR B2",
+    "target_language": "EN",
+    "definition_language": "vi",
+    "level": "B2",
+    "description": "Từ vựng phân tích, lập luận, đọc hiểu báo chí và giao tiếp chuyên nghiệp chuẩn CEFR B2.",
+    "settings": {
+      "desired_retention": 0.9,
+      "maximum_interval": 36500,
+      "new_cards_per_day": 20,
+      "maximum_reviews_per_day": 200,
+      "learning_steps": "1m,10m",
+      "relearning_steps": "10m",
+      "enable_fuzzing": true
+    }
+  },
+  "cards": [
+    {
+      "term": "retention",
+      "reading": "/rɪˈten.ʃən/",
+      "meaning": "khả năng lưu giữ, duy trì trí nhớ",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/rɪˈten.ʃən/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "khả năng lưu giữ, duy trì trí nhớ",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "the ability to keep information in memory over time",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "FSRS optimizes intervals to target ninety percent retention.",
+          "translation": "FSRS tối ưu khoảng cách ôn tập để hướng tới mức ghi nhớ chín mươi phần trăm.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "comprehension",
+      "reading": "/ˌkɑːm.prɪˈhen.ʃən/",
+      "meaning": "khả năng đọc hiểu, lĩnh hội",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˌkɑːm.prɪˈhen.ʃən/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "khả năng đọc hiểu, lĩnh hội",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "the ability to understand spoken or written language",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Extensive reading dramatically boosts reading comprehension.",
+          "translation": "Đọc mở rộng giúp tăng mạnh khả năng đọc hiểu.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "distinguish",
+      "reading": "/dɪˈstɪŋ.ɡwɪʃ/",
+      "meaning": "phân biệt",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/dɪˈstɪŋ.ɡwɪʃ/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "phân biệt",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to recognize the difference between two things",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "It is crucial to distinguish between similar grammar patterns.",
+          "translation": "Việc phân biệt giữa các mẫu ngữ pháp tương tự nhau là rất quan trọng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "reinforce",
+      "reading": "/ˌriː.ɪnˈfɔːrs/",
+      "meaning": "củng cố, tăng cường",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˌriː.ɪnˈfɔːrs/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "củng cố, tăng cường",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to make a skill, memory, or idea stronger",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Active recall reinforces neural pathways far better than rereading.",
+          "translation": "Gợi nhớ chủ động củng cố đường dẫn thần kinh tốt hơn nhiều so với đọc lại.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "accurate",
+      "reading": "/ˈæk.jɚ.ət/",
+      "meaning": "chính xác, chuẩn xác",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈæk.jɚ.ət/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "chính xác, chuẩn xác",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "correct and free from errors",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The dictionary provides accurate Vietnamese definitions.",
+          "translation": "Từ điển cung cấp các định nghĩa tiếng Việt chuẩn xác.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "structured",
+      "reading": "/ˈstrʌk.tʃɚd/",
+      "meaning": "có cấu trúc rõ ràng, bài bản",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈstrʌk.tʃɚd/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "có cấu trúc rõ ràng, bài bản",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "arranged according to a clear, logical system",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "A structured curriculum prevents beginners from feeling overwhelmed.",
+          "translation": "Một lộ trình có cấu trúc giúp người mới không bị choáng ngợp.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "nuance",
+      "reading": "/ˈnuː.ɑːns/",
+      "meaning": "sắc thái tinh tế",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈnuː.ɑːns/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "sắc thái tinh tế",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a subtle difference in meaning, tone, or expression",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Usage notes highlight the nuance between kara and node.",
+          "translation": "Phần lưu ý sử dụng làm nổi bật sắc thái giữa kara và node.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "integrate",
+      "reading": "/ˈɪn.tə.ɡreɪt/",
+      "meaning": "tích hợp, kết hợp hài hòa",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈɪn.tə.ɡreɪt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tích hợp, kết hợp hài hòa",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to combine parts into a unified whole",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "We integrate dictionary lookup directly into the study workflow.",
+          "translation": "Chúng tôi tích hợp tra cứu từ điển trực tiếp vào quy trình học.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "persistent",
+      "reading": "/pɚˈsɪs.tənt/",
+      "meaning": "bền bỉ, kiên trì; lưu trữ bền vững",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/pɚˈsɪs.tənt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "bền bỉ, kiên trì; lưu trữ bền vững",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "continuing steadily despite difficulty",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Persistent effort over months yields remarkable fluency.",
+          "translation": "Nỗ lực bền bỉ qua nhiều tháng mang lại sự lưu loát đáng kinh ngạc.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "verify",
+      "reading": "/ˈver.ə.faɪ/",
+      "meaning": "xác minh, kiểm chứng",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈver.ə.faɪ/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "xác minh, kiểm chứng",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to confirm that something is true or accurate",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Always verify your database backup after an upgrade.",
+          "translation": "Hãy luôn xác minh bản sao lưu cơ sở dữ liệu sau khi nâng cấp.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "adapt",
+      "reading": "/əˈdæpt/",
+      "meaning": "thích nghi, điều chỉnh phù hợp",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/əˈdæpt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "thích nghi, điều chỉnh phù hợp",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to adjust to new conditions or needs",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The scheduler adapts automatically to each card's difficulty.",
+          "translation": "Bộ lập lịch tự động điều chỉnh theo độ khó của từng thẻ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "concise",
+      "reading": "/kənˈsaɪs/",
+      "meaning": "ngắn gọn, súc tích",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/kənˈsaɪs/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "ngắn gọn, súc tích",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "giving clear information in few words",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Keep your flashcard definitions concise and easy to scan.",
+          "translation": "Hãy giữ định nghĩa trên thẻ ngắn gọn và dễ lướt nhanh.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "emphasize",
+      "reading": "/ˈem.fə.saɪz/",
+      "meaning": "nhấn mạnh",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈem.fə.saɪz/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "nhấn mạnh",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to give special importance or attention to something",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The guide emphasizes practical usage rather than dry theory.",
+          "translation": "Tài liệu nhấn mạnh cách dùng thực tế hơn là lý thuyết khô khan.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "criteria",
+      "reading": "/kraɪˈtɪr.i.ə/",
+      "meaning": "các tiêu chí",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/kraɪˈtɪr.i.ə/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "các tiêu chí",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "standards by which something is judged or decided",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Every release must meet strict quality criteria.",
+          "translation": "Mọi bản phát hành đều phải đáp ứng các tiêu chí chất lượng nghiêm ngặt.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "feasible",
+      "reading": "/ˈfiː.zə.bəl/",
+      "meaning": "khả thi",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈfiː.zə.bəl/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "khả thi",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "possible and practical to achieve",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Studying twenty new cards a day is feasible for most learners.",
+          "translation": "Học hai mươi thẻ mới mỗi ngày là mức khả thi với hầu hết người học.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    }
+  ]
+}

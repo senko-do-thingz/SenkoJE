@@ -1,0 +1,1303 @@
+{
+  "dataset_key": "senkoje_grammar_en",
+  "version": "1.0.0",
+  "language": "EN",
+  "points": [
+    {
+      "id": "en_a1_present_simple",
+      "language": "EN",
+      "level": "A1",
+      "title": "Present Simple (Thì hiện tại đơn)",
+      "pattern": "S + V(s/es) / S + do/does + not + V",
+      "summary_vi": "Diễn tả thói quen, lịch trình cố định và sự thật hiển nhiên",
+      "summary_en": "Expresses habits, fixed schedules, and general truths",
+      "explanation_vi": "Thì hiện tại đơn dùng cho hành động lặp lại thường xuyên, sở thích hoặc sự thật khoa học. Với chủ ngữ ngôi thứ ba số ít (he, she, it), thêm -s hoặc -es vào động từ thường.",
+      "explanation_en": "The present simple describes regular habits, preferences, and general facts. Add -s or -es to base verbs with third-person singular subjects (he, she, it).",
+      "usage_notes_vi": "Không thêm -s/-es sau trợ động từ does trong câu phủ định và nghi vấn (ví dụ: She does not work, không dùng She does not works).",
+      "usage_notes_en": "Never add -s/-es to the main verb after does in negatives or questions (e.g., She does not work, not She does not works).",
+      "examples": [
+        {
+          "sentence": "She drinks green tea every morning.",
+          "reading": "",
+          "meaning_vi": "Cô ấy uống trà xanh mỗi sáng.",
+          "meaning_en": "She drinks green tea every morning."
+        },
+        {
+          "sentence": "The train leaves at 8:30 AM.",
+          "reading": "",
+          "meaning_vi": "Chuyến tàu khởi hành lúc 8 giờ 30 sáng.",
+          "meaning_en": "The train leaves at 8:30 AM."
+        }
+      ]
+    },
+    {
+      "id": "en_a1_verb_to_be",
+      "language": "EN",
+      "level": "A1",
+      "title": "Verb 'to be' (Động từ to be ở hiện tại)",
+      "pattern": "S + am / is / are + N / Adj",
+      "summary_vi": "Giới thiệu danh tính, nghề nghiệp, trạng thái và vị trí",
+      "summary_en": "Introduces identity, profession, state, and location",
+      "explanation_vi": "Động từ to be chia thành am (I), is (he, she, it, danh từ số ít) và are (you, we, they, danh từ số nhiều). Dùng để nối chủ ngữ với danh từ, tính từ hoặc cụm chỉ nơi chốn.",
+      "explanation_en": "The verb to be takes am (I), is (he, she, it, singular nouns), and are (you, we, they, plural nouns) to link subjects to nouns, adjectives, or places.",
+      "usage_notes_vi": "Không dùng trợ động từ do/does với to be khi tạo câu hỏi hoặc phủ định (dùng Are you ready? thay vì Do you are ready?).",
+      "usage_notes_en": "Do not use do/does with to be in questions or negatives (use Are you ready?, not Do you are ready?).",
+      "examples": [
+        {
+          "sentence": "I am a software engineer from Hanoi.",
+          "reading": "",
+          "meaning_vi": "Tôi là một kỹ sư phần mềm đến từ Hà Nội.",
+          "meaning_en": "I am a software engineer from Hanoi."
+        },
+        {
+          "sentence": "They are very happy with the result.",
+          "reading": "",
+          "meaning_vi": "Họ rất vui với kết quả này.",
+          "meaning_en": "They are very happy with the result."
+        }
+      ]
+    },
+    {
+      "id": "en_a1_present_continuous",
+      "language": "EN",
+      "level": "A1",
+      "title": "Present Continuous (Thì hiện tại tiếp diễn)",
+      "pattern": "S + am / is / are + V-ing",
+      "summary_vi": "Hành động đang diễn ra ngay lúc nói hoặc kế hoạch gần",
+      "summary_en": "Actions happening right now or near-future arrangements",
+      "explanation_vi": "Dùng để mô tả sự việc đang diễn tiến tại thời điểm nói, tình huống tạm thời xung quanh hiện tại, hoặc lịch hẹn đã sắp xếp trong tương lai gần.",
+      "explanation_en": "Describes actions in progress at the moment of speaking, temporary situations, or confirmed near-future arrangements.",
+      "usage_notes_vi": "Hạn chế dùng với động từ trạng thái (stative verbs) như know, believe, own, seem.",
+      "usage_notes_en": "Avoid using the continuous form with stative verbs such as know, believe, own, or seem.",
+      "examples": [
+        {
+          "sentence": "We are studying Japanese together right now.",
+          "reading": "",
+          "meaning_vi": "Bây giờ chúng tôi đang cùng nhau học tiếng Nhật.",
+          "meaning_en": "We are studying Japanese together right now."
+        },
+        {
+          "sentence": "He is meeting his mentor this afternoon.",
+          "reading": "",
+          "meaning_vi": "Chiều nay anh ấy sẽ gặp người hướng dẫn của mình.",
+          "meaning_en": "He is meeting his mentor this afternoon."
+        }
+      ]
+    },
+    {
+      "id": "en_a1_articles_a_an_the",
+      "language": "EN",
+      "level": "A1",
+      "title": "Articles: a / an / the (Mạo từ cơ bản)",
+      "pattern": "a / an + N(đếm được số ít) | the + N(xác định)",
+      "summary_vi": "Phân biệt danh từ chưa xác định (a/an) và đã xác định (the)",
+      "summary_en": "Distinguishing indefinite (a/an) and definite (the) nouns",
+      "explanation_vi": "Dùng a trước âm phụ âm, an trước âm nguyên âm cho danh từ đếm được số ít nhắc đến lần đầu. Dùng the khi cả người nói và người nghe đều biết rõ đối tượng nào.",
+      "explanation_en": "Use a before consonant sounds and an before vowel sounds for singular countable nouns introduced for the first time. Use the for specific, known nouns.",
+      "usage_notes_vi": "Chọn a hay an dựa vào cách phát âm chứ không phải chữ cái đầu (ví dụ: an hour, a university).",
+      "usage_notes_en": "Choose a vs an by pronunciation, not spelling (e.g., an hour, a university).",
+      "examples": [
+        {
+          "sentence": "I bought an umbrella and a notebook.",
+          "reading": "",
+          "meaning_vi": "Tôi đã mua một chiếc ô và một cuốn sổ tay.",
+          "meaning_en": "I bought an umbrella and a notebook."
+        },
+        {
+          "sentence": "The notebook on the table is mine.",
+          "reading": "",
+          "meaning_vi": "Cuốn sổ tay ở trên bàn là của tôi.",
+          "meaning_en": "The notebook on the table is mine."
+        }
+      ]
+    },
+    {
+      "id": "en_a1_there_is_are",
+      "language": "EN",
+      "level": "A1",
+      "title": "There is / There are (Cấu trúc tồn tại)",
+      "pattern": "There is + N(số ít / không đếm được) | There are + N(số nhiều)",
+      "summary_vi": "Có cái gì đó ở một địa điểm nhất định",
+      "summary_en": "Indicates that something exists in a place",
+      "explanation_vi": "Dùng There is cho danh từ số ít hoặc không đếm được và There are cho danh từ số nhiều để giới thiệu sự tồn tại của sự vật, con người.",
+      "explanation_en": "Use There is with singular or uncountable nouns and There are with plural nouns to state that something exists.",
+      "usage_notes_vi": "Trong câu hỏi đảo is/are lên trước there (Is there a cafe nearby?).",
+      "usage_notes_en": "Invert is/are before there in questions (Is there a cafe nearby?).",
+      "examples": [
+        {
+          "sentence": "There is a quiet park near my house.",
+          "reading": "",
+          "meaning_vi": "Có một công viên yên tĩnh gần nhà tôi.",
+          "meaning_en": "There is a quiet park near my house."
+        },
+        {
+          "sentence": "There are twenty students in the classroom.",
+          "reading": "",
+          "meaning_vi": "Có hai mươi học sinh trong lớp học.",
+          "meaning_en": "There are twenty students in the classroom."
+        }
+      ]
+    },
+    {
+      "id": "en_a1_can_ability",
+      "language": "EN",
+      "level": "A1",
+      "title": "Can / Can't (Khả năng và xin phép)",
+      "pattern": "S + can / cannot (can't) + V(nguyên mẫu)",
+      "summary_vi": "Có thể làm gì hoặc xin phép một cách thân mật",
+      "summary_en": "Expresses ability or informal permission",
+      "explanation_vi": "Động từ khuyết thiếu can theo sau bởi động từ nguyên mẫu không 'to', giữ nguyên hình thức với mọi chủ ngữ để nói về năng lực hoặc sự cho phép.",
+      "explanation_en": "The modal verb can is followed by a bare infinitive and never changes form across subjects; it expresses ability or permission.",
+      "usage_notes_vi": "Không bao giờ dùng 'to' sau can (viết She can swim, không viết She can to swim).",
+      "usage_notes_en": "Never use 'to' after can (write She can swim, not She can to swim).",
+      "examples": [
+        {
+          "sentence": "I can read Hiragana and Katakana.",
+          "reading": "",
+          "meaning_vi": "Tôi có thể đọc Hiragana và Katakana.",
+          "meaning_en": "I can read Hiragana and Katakana."
+        },
+        {
+          "sentence": "Can I open the window?",
+          "reading": "",
+          "meaning_vi": "Tôi mở cửa sổ được không?",
+          "meaning_en": "Can I open the window?"
+        }
+      ]
+    },
+    {
+      "id": "en_a1_prepositions_in_on_at",
+      "language": "EN",
+      "level": "A1",
+      "title": "Prepositions of Time: in / on / at",
+      "pattern": "in (tháng/năm/mùa) | on (ngày/thứ) | at (giờ cụ thể)",
+      "summary_vi": "Giới từ chỉ thời gian theo độ lớn từ rộng đến cụ thể",
+      "summary_en": "Time prepositions from broad periods to exact points",
+      "explanation_vi": "Dùng in cho khoảng thời gian dài (tháng, năm, mùa, buổi trong ngày), on cho ngày cụ thể và thứ trong tuần, at cho mốc giờ chính xác hoặc các cụm cố định như at night.",
+      "explanation_en": "Use in for months, years, seasons, and parts of the day; on for days and dates; and at for exact clock times and fixed phrases like at night.",
+      "usage_notes_vi": "Ngoại lệ hay gặp: in the morning / in the afternoon nhưng at night.",
+      "usage_notes_en": "Common exception: in the morning / in the afternoon, but at night.",
+      "examples": [
+        {
+          "sentence": "The class starts at 9:00 AM on Monday.",
+          "reading": "",
+          "meaning_vi": "Lớp học bắt đầu lúc 9 giờ sáng vào thứ Hai.",
+          "meaning_en": "The class starts at 9:00 AM on Monday."
+        },
+        {
+          "sentence": "We usually travel to Japan in autumn.",
+          "reading": "",
+          "meaning_vi": "Chúng tôi thường đi du lịch Nhật Bản vào mùa thu.",
+          "meaning_en": "We usually travel to Japan in autumn."
+        }
+      ]
+    },
+    {
+      "id": "en_a1_wh_questions",
+      "language": "EN",
+      "level": "A1",
+      "title": "Wh- Questions (Câu hỏi có từ để hỏi)",
+      "pattern": "Wh-word + Auxiliary (do/does/is/are) + S + V?",
+      "summary_vi": "Đặt câu hỏi lấy thông tin cụ thể (Who, What, Where, When, Why, How)",
+      "summary_en": "Asking for specific information with Wh-words",
+      "explanation_vi": "Đặt từ để hỏi ở đầu câu, theo sau là trợ động từ (do/does hoặc to be) rồi mới đến chủ ngữ và động từ chính.",
+      "explanation_en": "Place the Wh-word first, followed by an auxiliary verb (do/does or be), then the subject and main verb.",
+      "usage_notes_vi": "Khi Who hoặc What đóng vai trò chủ ngữ, không cần mượn trợ động từ do/does (ví dụ: Who called you?).",
+      "usage_notes_en": "When Who or What is the subject, do not insert do/does (e.g., Who called you?).",
+      "examples": [
+        {
+          "sentence": "Where do you live?",
+          "reading": "",
+          "meaning_vi": "Bạn sống ở đâu?",
+          "meaning_en": "Where do you live?"
+        },
+        {
+          "sentence": "How often do you review flashcards?",
+          "reading": "",
+          "meaning_vi": "Bạn ôn tập thẻ ghi nhớ thường xuyên thế nào?",
+          "meaning_en": "How often do you review flashcards?"
+        }
+      ]
+    },
+    {
+      "id": "en_a2_past_simple",
+      "language": "EN",
+      "level": "A2",
+      "title": "Past Simple (Thì quá khứ đơn)",
+      "pattern": "S + V-ed / V2 | S + did not + V",
+      "summary_vi": "Hành động đã xảy ra và chấm dứt hoàn toàn trong quá khứ",
+      "summary_en": "Completed actions at a specific time in the past",
+      "explanation_vi": "Thì quá khứ đơn mô tả sự việc xảy ra tại một mốc thời gian xác định trong quá khứ (yesterday, last week, in 2022). Động từ có quy tắc thêm -ed; động từ bất quy tắc dùng cột 2.",
+      "explanation_en": "The past simple describes finished actions at a definite past time (yesterday, last week, in 2022). Regular verbs add -ed; irregular verbs use the V2 form.",
+      "usage_notes_vi": "Sau did / didn't, động từ chính luôn trở về dạng nguyên mẫu (Did you go?, không dùng Did you went?).",
+      "usage_notes_en": "After did or didn't, always revert the main verb to its base form (Did you go?, not Did you went?).",
+      "examples": [
+        {
+          "sentence": "I visited Kyoto last summer.",
+          "reading": "",
+          "meaning_vi": "Tôi đã ghé thăm Kyoto vào mùa hè năm ngoái.",
+          "meaning_en": "I visited Kyoto last summer."
+        },
+        {
+          "sentence": "She did not finish the book yesterday.",
+          "reading": "",
+          "meaning_vi": "Hôm qua cô ấy đã không đọc xong cuốn sách.",
+          "meaning_en": "She did not finish the book yesterday."
+        }
+      ]
+    },
+    {
+      "id": "en_a2_comparatives_superlatives",
+      "language": "EN",
+      "level": "A2",
+      "title": "Comparatives & Superlatives (So sánh hơn và so sánh nhất)",
+      "pattern": "Adj-er / more + Adj + than | the + Adj-est / the most + Adj",
+      "summary_vi": "So sánh mức độ giữa hai hoặc nhiều đối tượng",
+      "summary_en": "Comparing two items (comparative) or three or more (superlative)",
+      "explanation_vi": "Tính từ ngắn (1 âm tiết) thêm -er / -est; tính từ dài (từ 2 âm tiết trở lên không kết thúc bằng -y) dùng more / the most.",
+      "explanation_en": "Short one-syllable adjectives take -er / -est; longer adjectives take more / the most.",
+      "usage_notes_vi": "Chú ý các tính từ bất quy tắc: good - better - best, bad - worse - worst, far - farther/further - farthest/furthest.",
+      "usage_notes_en": "Watch out for irregular forms: good - better - best, bad - worse - worst, far - farther/further - farthest/furthest.",
+      "examples": [
+        {
+          "sentence": "This dictionary is faster than the old one.",
+          "reading": "",
+          "meaning_vi": "Cuốn từ điển này nhanh hơn cuốn cũ.",
+          "meaning_en": "This dictionary is faster than the old one."
+        },
+        {
+          "sentence": "Mount Fuji is the highest mountain in Japan.",
+          "reading": "",
+          "meaning_vi": "Núi Phú Sĩ là ngọn núi cao nhất ở Nhật Bản.",
+          "meaning_en": "Mount Fuji is the highest mountain in Japan."
+        }
+      ]
+    },
+    {
+      "id": "en_a2_be_going_to",
+      "language": "EN",
+      "level": "A2",
+      "title": "Be going to (Tương lai có dự định)",
+      "pattern": "S + am / is / are + going to + V",
+      "summary_vi": "Kế hoạch đã có ý định trước hoặc dự đoán có căn cứ rõ ràng",
+      "summary_en": "Prior intentions/plans or predictions based on visible evidence",
+      "explanation_vi": "Dùng be going to khi bạn đã lên kế hoạch trước thời điểm nói, hoặc khi nhìn thấy dấu hiệu rõ ràng ở hiện tại cho thấy điều gì sắp xảy ra.",
+      "explanation_en": "Use be going to for plans decided before speaking, or predictions backed by present evidence.",
+      "usage_notes_vi": "Khác với will (quyết định tức thời ngay lúc nói), be going to nhấn mạnh kế hoạch đã chuẩn bị từ trước.",
+      "usage_notes_en": "Unlike will (spontaneous decisions), be going to emphasizes pre-existing intentions.",
+      "examples": [
+        {
+          "sentence": "I am going to take the JLPT N3 exam in December.",
+          "reading": "",
+          "meaning_vi": "Tôi dự định thi JLPT N3 vào tháng Mười Hai.",
+          "meaning_en": "I am going to take the JLPT N3 exam in December."
+        },
+        {
+          "sentence": "Look at those dark clouds - it is going to rain.",
+          "reading": "",
+          "meaning_vi": "Nhìn những đám mây đen kia kìa - trời sắp mưa rồi.",
+          "meaning_en": "Look at those dark clouds - it is going to rain."
+        }
+      ]
+    },
+    {
+      "id": "en_a2_present_perfect_intro",
+      "language": "EN",
+      "level": "A2",
+      "title": "Present Perfect (Trải nghiệm với ever / never)",
+      "pattern": "S + have / has + V3/V-ed",
+      "summary_vi": "Kinh nghiệm sống tính đến hiện tại (không nêu thời điểm cụ thể)",
+      "summary_en": "Life experiences up to the present without a specific past time",
+      "explanation_vi": "Thì hiện tại hoàn thành kết nối quá khứ với hiện tại. Ở trình độ A2, mẫu này thường dùng với ever (đã từng) và never (chưa từng) để hỏi và kể về trải nghiệm.",
+      "explanation_en": "The present perfect connects the past to the present. At A2, it is commonly used with ever and never to talk about life experiences.",
+      "usage_notes_vi": "Không dùng mốc thời gian quá khứ đã chấm dứt như yesterday hay last year với thì hiện tại hoàn thành.",
+      "usage_notes_en": "Do not pair finished past time markers like yesterday or last year with the present perfect.",
+      "examples": [
+        {
+          "sentence": "Have you ever eaten authentic ramen in Tokyo?",
+          "reading": "",
+          "meaning_vi": "Bạn đã bao giờ ăn ramen chuẩn vị ở Tokyo chưa?",
+          "meaning_en": "Have you ever eaten authentic ramen in Tokyo?"
+        },
+        {
+          "sentence": "I have never missed a daily review streak.",
+          "reading": "",
+          "meaning_vi": "Tôi chưa từng bỏ lỡ chuỗi ôn tập hằng ngày nào.",
+          "meaning_en": "I have never missed a daily review streak."
+        }
+      ]
+    },
+    {
+      "id": "en_a2_past_continuous",
+      "language": "EN",
+      "level": "A2",
+      "title": "Past Continuous (Thì quá khứ tiếp diễn)",
+      "pattern": "S + was / were + V-ing",
+      "summary_vi": "Hành động đang diễn ra tại một thời điểm trong quá khứ",
+      "summary_en": "An action in progress at a specific moment in the past",
+      "explanation_vi": "Dùng để mô tả bối cảnh đang diễn ra trong quá khứ hoặc hành động đang làm dở thì bị một hành động quá khứ đơn khác xen vào (kết hợp với when / while).",
+      "explanation_en": "Describes a background action in progress in the past, often interrupted by a past simple event (with when or while).",
+      "usage_notes_vi": "Hành động dài hơn đang tiếp diễn chia quá khứ tiếp diễn; hành động ngắn xen ngang chia quá khứ đơn.",
+      "usage_notes_en": "Use past continuous for the longer ongoing action and past simple for the shorter interrupting action.",
+      "examples": [
+        {
+          "sentence": "I was reading an article when the phone rang.",
+          "reading": "",
+          "meaning_vi": "Tôi đang đọc một bài báo thì điện thoại reo.",
+          "meaning_en": "I was reading an article when the phone rang."
+        },
+        {
+          "sentence": "At 8 PM yesterday, they were preparing dinner.",
+          "reading": "",
+          "meaning_vi": "Lúc 8 giờ tối hôm qua, họ đang chuẩn bị bữa tối.",
+          "meaning_en": "At 8 PM yesterday, they were preparing dinner."
+        }
+      ]
+    },
+    {
+      "id": "en_a2_countable_quantifiers",
+      "language": "EN",
+      "level": "A2",
+      "title": "Quantifiers: some / any / much / many / a lot of",
+      "pattern": "much + N(không đếm được) | many + N(số nhiều)",
+      "summary_vi": "Từ chỉ số lượng cho danh từ đếm được và không đếm được",
+      "summary_en": "Quantifiers for countable and uncountable nouns",
+      "explanation_vi": "Dùng some trong câu khẳng định và lời mời lịch sự; any trong câu phủ định và câu hỏi. Dùng many cho danh từ đếm được số nhiều và much cho danh từ không đếm được.",
+      "explanation_en": "Use some in affirmatives and polite offers; any in negatives and questions. Use many with plural countable nouns and much with uncountable nouns.",
+      "usage_notes_vi": "Trong câu khẳng định tự nhiên, a lot of thường được ưa chuộng hơn much.",
+      "usage_notes_en": "In natural affirmative sentences, a lot of is usually preferred over much.",
+      "examples": [
+        {
+          "sentence": "Do you have any questions about this grammar point?",
+          "reading": "",
+          "meaning_vi": "Bạn có câu hỏi nào về điểm ngữ pháp này không?",
+          "meaning_en": "Do you have any questions about this grammar point?"
+        },
+        {
+          "sentence": "She does not have much free time on weekdays.",
+          "reading": "",
+          "meaning_vi": "Cô ấy không có nhiều thời gian rảnh vào các ngày trong tuần.",
+          "meaning_en": "She does not have much free time on weekdays."
+        }
+      ]
+    },
+    {
+      "id": "en_a2_modals_obligation",
+      "language": "EN",
+      "level": "A2",
+      "title": "Should / Have to / Must (Lời khuyên và nghĩa vụ)",
+      "pattern": "S + should / must / have to + V",
+      "summary_vi": "Đưa ra lời khuyên (should) hoặc diễn tả sự bắt buộc (must / have to)",
+      "summary_en": "Giving advice (should) vs expressing obligation (must / have to)",
+      "explanation_vi": "Should dùng để khuyên bảo nhẹ nhàng. Have to thường diễn tả quy định hoặc áp lực bên ngoài; must thể hiện nghĩa vụ mạnh hoặc quy tắc trang trọng.",
+      "explanation_en": "Should gives friendly advice. Have to often expresses external rules or necessity, while must indicates strong personal or formal obligation.",
+      "usage_notes_vi": "Phủ định khác nghĩa hoàn toàn: don't have to = không cần thiết, còn mustn't = bị cấm.",
+      "usage_notes_en": "The negatives differ sharply: don't have to means unnecessary, whereas mustn't means prohibited.",
+      "examples": [
+        {
+          "sentence": "You should review difficult cards every evening.",
+          "reading": "",
+          "meaning_vi": "Bạn nên ôn lại các thẻ khó mỗi tối.",
+          "meaning_en": "You should review difficult cards every evening."
+        },
+        {
+          "sentence": "You must not use a phone during the exam.",
+          "reading": "",
+          "meaning_vi": "Bạn không được phép sử dụng điện thoại trong giờ thi.",
+          "meaning_en": "You must not use a phone during the exam."
+        }
+      ]
+    },
+    {
+      "id": "en_a2_first_conditional",
+      "language": "EN",
+      "level": "A2",
+      "title": "First Conditional (Câu điều kiện loại 1)",
+      "pattern": "If + S + V(hiện tại đơn), S + will + V",
+      "summary_vi": "Điều kiện có thật và có khả năng xảy ra ở tương lai",
+      "summary_en": "Real and likely conditions in the future",
+      "explanation_vi": "Diễn tả một giả thiết có thể xảy ra ở hiện tại hoặc tương lai cùng kết quả nhiều khả năng sẽ theo sau.",
+      "explanation_en": "Describes a realistic future possibility and its likely outcome.",
+      "usage_notes_vi": "Không dùng will trong mệnh đề If (viết If it rains, không viết If it will rain).",
+      "usage_notes_en": "Do not use will inside the If-clause (write If it rains, not If it will rain).",
+      "examples": [
+        {
+          "sentence": "If you practice for 20 minutes daily, your vocabulary will grow quickly.",
+          "reading": "",
+          "meaning_vi": "Nếu bạn luyện tập 20 phút mỗi ngày, vốn từ vựng của bạn sẽ tăng nhanh.",
+          "meaning_en": "If you practice for 20 minutes daily, your vocabulary will grow quickly."
+        },
+        {
+          "sentence": "We will stay indoors if the weather gets worse.",
+          "reading": "",
+          "meaning_vi": "Chúng tôi sẽ ở trong nhà nếu thời tiết xấu đi.",
+          "meaning_en": "We will stay indoors if the weather gets worse."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_present_perfect_continuous",
+      "language": "EN",
+      "level": "B1",
+      "title": "Present Perfect Continuous (Hiện tại hoàn thành tiếp diễn)",
+      "pattern": "S + have / has + been + V-ing",
+      "summary_vi": "Hành động bắt đầu trong quá khứ và vẫn đang tiếp diễn liên tục",
+      "summary_en": "Actions started in the past and continuing up to now",
+      "explanation_vi": "Nhấn mạnh tính liên tục và khoảng thời gian kéo dài của một hành động bắt đầu từ quá khứ cho đến hiện tại, thường đi cùng for và since.",
+      "explanation_en": "Emphasizes the duration and ongoing nature of an activity that began in the past and continues now, often with for and since.",
+      "usage_notes_vi": "So với hiện tại hoàn thành đơn (nhấn mạnh kết quả đã đạt được), thì tiếp diễn nhấn mạnh quá trình.",
+      "usage_notes_en": "Compared to present perfect simple (which highlights completion/result), the continuous form highlights ongoing duration.",
+      "examples": [
+        {
+          "sentence": "I have been learning Japanese for two years.",
+          "reading": "",
+          "meaning_vi": "Tôi đã và đang học tiếng Nhật được hai năm rồi.",
+          "meaning_en": "I have been learning Japanese for two years."
+        },
+        {
+          "sentence": "She has been working on this project since January.",
+          "reading": "",
+          "meaning_vi": "Cô ấy đã làm việc liên tục cho dự án này từ tháng Một.",
+          "meaning_en": "She has been working on this project since January."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_second_conditional",
+      "language": "EN",
+      "level": "B1",
+      "title": "Second Conditional (Câu điều kiện loại 2)",
+      "pattern": "If + S + V2/V-ed (were), S + would / could + V",
+      "summary_vi": "Giả thiết không có thật ở hiện tại hoặc ít khả năng xảy ra",
+      "summary_en": "Unreal or hypothetical situations in the present or future",
+      "explanation_vi": "Dùng để tưởng tượng tình huống trái ngược với thực tế hiện tại hoặc đưa ra lời khuyên theo cấu trúc 'If I were you'.",
+      "explanation_en": "Used to imagine situations contrary to present reality or give advice with 'If I were you'.",
+      "usage_notes_vi": "Trong văn phong chuẩn, dùng were cho mọi chủ ngữ trong mệnh đề If (If I were you, If he were here).",
+      "usage_notes_en": "In formal and standard English, use were for all subjects in the If-clause (If I were you, If he were here).",
+      "examples": [
+        {
+          "sentence": "If I lived in Osaka, I would speak Japanese every day.",
+          "reading": "",
+          "meaning_vi": "Nếu tôi sống ở Osaka, tôi sẽ nói tiếng Nhật mỗi ngày.",
+          "meaning_en": "If I lived in Osaka, I would speak Japanese every day."
+        },
+        {
+          "sentence": "If I were you, I would back up the database first.",
+          "reading": "",
+          "meaning_vi": "Nếu tôi là bạn, tôi sẽ sao lưu cơ sở dữ liệu trước.",
+          "meaning_en": "If I were you, I would back up the database first."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_passive_voice",
+      "language": "EN",
+      "level": "B1",
+      "title": "Passive Voice (Câu bị động)",
+      "pattern": "S + be (chia theo thì) + V3/V-ed (+ by O)",
+      "summary_vi": "Nhấn mạnh đối tượng chịu tác động hơn là người thực hiện",
+      "summary_en": "Focuses on the action or receiver rather than the agent",
+      "explanation_vi": "Dùng khi không biết người thực hiện hành động, người thực hiện không quan trọng, hoặc trong văn bản kỹ thuật, báo chí cần sự khách quan.",
+      "explanation_en": "Used when the doer is unknown or unimportant, or in technical and journalistic writing for an objective tone.",
+      "usage_notes_vi": "Chỉ ngoại động từ (có tân ngữ) mới chuyển được sang thể bị động.",
+      "usage_notes_en": "Only transitive verbs (verbs that take an object) can be transformed into the passive voice.",
+      "examples": [
+        {
+          "sentence": "All flashcards are stored locally on your computer.",
+          "reading": "",
+          "meaning_vi": "Tất cả thẻ ghi nhớ được lưu cục bộ trên máy tính của bạn.",
+          "meaning_en": "All flashcards are stored locally on your computer."
+        },
+        {
+          "sentence": "The new release was tested on three operating systems.",
+          "reading": "",
+          "meaning_vi": "Bản phát hành mới đã được kiểm thử trên ba hệ điều hành.",
+          "meaning_en": "The new release was tested on three operating systems."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_defining_relative_clauses",
+      "language": "EN",
+      "level": "B1",
+      "title": "Defining Relative Clauses (Mệnh đề quan hệ xác định)",
+      "pattern": "N + who / which / that / where + Mệnh đề",
+      "summary_vi": "Bổ sung thông tin thiết yếu để xác định rõ danh từ đứng trước",
+      "summary_en": "Adds essential information to identify the preceding noun",
+      "explanation_vi": "Dùng who/that cho người, which/that cho vật, where cho nơi chốn và whose cho sở hữu để ghép hai câu ngắn thành một câu mạch lạc.",
+      "explanation_en": "Uses who/that for people, which/that for things, where for places, and whose for possession to combine clauses smoothly.",
+      "usage_notes_vi": "Không đặt dấu phẩy trước mệnh đề quan hệ xác định; có thể lược bỏ đại từ quan hệ khi nó làm tân ngữ.",
+      "usage_notes_en": "Do not use commas around defining relative clauses; the relative pronoun can be omitted when it acts as an object.",
+      "examples": [
+        {
+          "sentence": "Spaced repetition is a method that helps you remember long term.",
+          "reading": "",
+          "meaning_vi": "Lặp lại ngắt quãng là một phương pháp giúp bạn ghi nhớ dài hạn.",
+          "meaning_en": "Spaced repetition is a method that helps you remember long term."
+        },
+        {
+          "sentence": "The teacher who explained this rule speaks clearly.",
+          "reading": "",
+          "meaning_vi": "Giáo viên người giải thích quy tắc này nói rất rõ ràng.",
+          "meaning_en": "The teacher who explained this rule speaks clearly."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_used_to",
+      "language": "EN",
+      "level": "B1",
+      "title": "Used to (Thói quen trong quá khứ nay không còn)",
+      "pattern": "S + used to + V | S + didn't use to + V",
+      "summary_vi": "Đã từng thường xuyên làm gì trong quá khứ nhưng hiện tại không còn nữa",
+      "summary_en": "Past habits or states that are no longer true",
+      "explanation_vi": "Diễn tả thói quen lặp lại hoặc trạng thái kéo dài trong quá khứ đã chấm dứt ở hiện tại.",
+      "explanation_en": "Expresses repeated past habits or long-term past states that no longer exist now.",
+      "usage_notes_vi": "Phân biệt với be used to + V-ing/N (quen với việc gì ở hiện tại).",
+      "usage_notes_en": "Do not confuse with be used to + V-ing/N (be accustomed to something).",
+      "examples": [
+        {
+          "sentence": "I used to memorize word lists by hand before using FSRS.",
+          "reading": "",
+          "meaning_vi": "Tôi từng học thuộc danh sách từ vựng bằng tay trước khi dùng FSRS.",
+          "meaning_en": "I used to memorize word lists by hand before using FSRS."
+        },
+        {
+          "sentence": "She didn't use to enjoy reading long essays.",
+          "reading": "",
+          "meaning_vi": "Trước đây cô ấy không thích đọc các bài luận dài.",
+          "meaning_en": "She didn't use to enjoy reading long essays."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_reported_speech",
+      "language": "EN",
+      "level": "B1",
+      "title": "Reported Speech (Câu tường thuật)",
+      "pattern": "S + said / told O + (that) + Mệnh đề (lùi thì)",
+      "summary_vi": "Thuật lại lời nói của người khác theo góc nhìn gián tiếp",
+      "summary_en": "Reporting what someone else said indirectly",
+      "explanation_vi": "Khi động từ tường thuật ở quá khứ (said, told, asked), động từ trong mệnh đề được tường thuật thường lùi một thì và đại từ, trạng từ thời gian thay đổi tương ứng.",
+      "explanation_en": "When the reporting verb is in the past (said, told, asked), verbs generally shift back one tense, and pronouns/time markers adjust accordingly.",
+      "usage_notes_vi": "Told luôn cần tân ngữ trực tiếp phía sau (She told me that...), còn said thì không (She said that...).",
+      "usage_notes_en": "Told always requires an indirect object (She told me that...), whereas said does not (She said that...).",
+      "examples": [
+        {
+          "sentence": "He said that he had finished the N4 vocabulary deck.",
+          "reading": "",
+          "meaning_vi": "Anh ấy nói rằng anh ấy đã hoàn thành bộ thẻ từ vựng N4.",
+          "meaning_en": "He said that he had finished the N4 vocabulary deck."
+        },
+        {
+          "sentence": "She told me that she would join the study group the next day.",
+          "reading": "",
+          "meaning_vi": "Cô ấy bảo tôi rằng cô ấy sẽ tham gia nhóm học vào ngày hôm sau.",
+          "meaning_en": "She told me that she would join the study group the next day."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_gerund_vs_infinitive",
+      "language": "EN",
+      "level": "B1",
+      "title": "Gerund vs Infinitive (V-ing và to-V)",
+      "pattern": "enjoy / avoid / finish + V-ing | decide / hope / plan + to-V",
+      "summary_vi": "Phân biệt động từ theo sau bởi danh động từ hay động từ nguyên mẫu có to",
+      "summary_en": "Choosing between V-ing and to-infinitive after specific verbs",
+      "explanation_vi": "Một số động từ luôn đi với V-ing (enjoy, suggest, avoid, keep), trong khi nhóm khác đi với to-V (decide, promise, afford, manage). Một vài động từ thay đổi nghĩa tùy dạng (remember, stop, try).",
+      "explanation_en": "Certain verbs require V-ing (enjoy, suggest, avoid, keep) while others take to-V (decide, promise, afford, manage). A few verbs change meaning depending on the form (remember, stop, try).",
+      "usage_notes_vi": "Sau giới từ luôn luôn dùng V-ing (ví dụ: interested in learning, look forward to meeting).",
+      "usage_notes_en": "Always use V-ing after a preposition (e.g., interested in learning, look forward to meeting).",
+      "examples": [
+        {
+          "sentence": "I enjoy reading short Japanese stories before sleep.",
+          "reading": "",
+          "meaning_vi": "Tôi thích đọc truyện ngắn tiếng Nhật trước khi ngủ.",
+          "meaning_en": "I enjoy reading short Japanese stories before sleep."
+        },
+        {
+          "sentence": "They decided to organize their cards by proficiency level.",
+          "reading": "",
+          "meaning_vi": "Họ đã quyết định sắp xếp thẻ theo trình độ.",
+          "meaning_en": "They decided to organize their cards by proficiency level."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_past_perfect",
+      "language": "EN",
+      "level": "B1",
+      "title": "Past Perfect (Thì quá khứ hoàn thành)",
+      "pattern": "S + had + V3/V-ed",
+      "summary_vi": "Hành động xảy ra và hoàn tất trước một thời điểm hoặc hành động khác trong quá khứ",
+      "summary_en": "An action completed before another past action or time",
+      "explanation_vi": "Dùng quá khứ hoàn thành để làm rõ trình tự thời gian giữa hai sự việc trong quá khứ: việc xảy ra trước chia had + V3, việc xảy ra sau chia quá khứ đơn.",
+      "explanation_en": "Clarifies the sequence of two past events: the earlier action uses had + V3 and the later action uses the past simple.",
+      "usage_notes_vi": "Thường đi cùng các liên từ như before, after, by the time, already.",
+      "usage_notes_en": "Commonly paired with before, after, by the time, and already.",
+      "examples": [
+        {
+          "sentence": "By the time we arrived at the station, the express train had already left.",
+          "reading": "",
+          "meaning_vi": "Khi chúng tôi đến nhà ga thì chuyến tàu tốc hành đã rời đi rồi.",
+          "meaning_en": "By the time we arrived at the station, the express train had already left."
+        },
+        {
+          "sentence": "She realized she had forgotten her notes at home.",
+          "reading": "",
+          "meaning_vi": "Cô ấy nhận ra mình đã quên sổ ghi chép ở nhà.",
+          "meaning_en": "She realized she had forgotten her notes at home."
+        }
+      ]
+    },
+    {
+      "id": "en_b2_third_conditional",
+      "language": "EN",
+      "level": "B2",
+      "title": "Third Conditional (Câu điều kiện loại 3)",
+      "pattern": "If + S + had + V3, S + would / could + have + V3",
+      "summary_vi": "Giả thiết trái với sự thật đã xảy ra trong quá khứ",
+      "summary_en": "Hypothetical past conditions and imagined past results",
+      "explanation_vi": "Dùng để bày tỏ sự tiếc nuối hoặc phân tích kết quả khác đi nếu một sự kiện trong quá khứ đã diễn ra khác.",
+      "explanation_en": "Expresses regret or imagines how a past outcome would have differed under another past condition.",
+      "usage_notes_vi": "Trong văn viết trang trọng có thể đảo ngữ bỏ If: Had I known earlier, I would have helped.",
+      "usage_notes_en": "In formal writing, invert and omit If: Had I known earlier, I would have helped.",
+      "examples": [
+        {
+          "sentence": "If I had reviewed those Kanji earlier, I would have passed the quiz easily.",
+          "reading": "",
+          "meaning_vi": "Nếu tôi ôn những chữ Kanji đó sớm hơn, tôi đã vượt qua bài kiểm tra một cách dễ dàng.",
+          "meaning_en": "If I had reviewed those Kanji earlier, I would have passed the quiz easily."
+        },
+        {
+          "sentence": "They would have caught the flight if the traffic had not been so heavy.",
+          "reading": "",
+          "meaning_vi": "Họ đã kịp chuyến bay nếu giao thông không quá đông đúc.",
+          "meaning_en": "They would have caught the flight if the traffic had not been so heavy."
+        }
+      ]
+    },
+    {
+      "id": "en_b2_mixed_conditionals",
+      "language": "EN",
+      "level": "B2",
+      "title": "Mixed Conditionals (Câu điều kiện hỗn hợp)",
+      "pattern": "If + S + had + V3, S + would + V (quá khứ ảnh hưởng hiện tại)",
+      "summary_vi": "Kết hợp điều kiện quá khứ với kết quả ở hiện tại (hoặc ngược lại)",
+      "summary_en": "Combining a past condition with a present result (or vice versa)",
+      "explanation_vi": "Mẫu phổ biến nhất nối một hành động giả định trong quá khứ (loại 3) với hệ quả kéo dài đến tận hiện tại (loại 2).",
+      "explanation_en": "Most commonly links an unreal past condition (3rd conditional) to an ongoing present consequence (2nd conditional).",
+      "usage_notes_vi": "Kiểm tra trạng từ thời gian như now, today ở mệnh đề chính để nhận diện điều kiện hỗn hợp.",
+      "usage_notes_en": "Look for present time markers like now or today in the main clause to identify a mixed conditional.",
+      "examples": [
+        {
+          "sentence": "If she had accepted that job in Tokyo, she would be living in Japan now.",
+          "reading": "",
+          "meaning_vi": "Nếu cô ấy nhận công việc đó ở Tokyo, thì giờ này cô ấy đang sống ở Nhật rồi.",
+          "meaning_en": "If she had accepted that job in Tokyo, she would be living in Japan now."
+        },
+        {
+          "sentence": "If I spoke fluent Japanese, I would have applied for that scholarship last year.",
+          "reading": "",
+          "meaning_vi": "Nếu tôi nói tiếng Nhật trôi chảy, năm ngoái tôi đã nộp đơn xin học bổng đó rồi.",
+          "meaning_en": "If I spoke fluent Japanese, I would have applied for that scholarship last year."
+        }
+      ]
+    },
+    {
+      "id": "en_b2_modals_of_deduction",
+      "language": "EN",
+      "level": "B2",
+      "title": "Modals of Deduction (Suy luận logic)",
+      "pattern": "must / might / could / can't + V (hiện tại) | + have + V3 (quá khứ)",
+      "summary_vi": "Đưa ra phán đoán có mức độ chắc chắn khác nhau dựa trên bằng chứng",
+      "summary_en": "Drawing logical conclusions with varying certainty based on evidence",
+      "explanation_vi": "Dùng must (chắc chắn là), might/could (có thể là), can't (chắc chắn không phải là) để suy luận về hiện tại hoặc quá khứ (+ have + V3).",
+      "explanation_en": "Use must (near certainty), might/could (possibility), and can't (impossibility) to deduce present or past facts (+ have + V3).",
+      "usage_notes_vi": "Không dùng mustn't để phủ định suy luận; luôn dùng can't (He can't be at home, không dùng He mustn't be at home).",
+      "usage_notes_en": "Never use mustn't for negative deduction; always use can't (He can't be at home, not He mustn't be at home).",
+      "examples": [
+        {
+          "sentence": "The lights are off, so everyone must have gone home.",
+          "reading": "",
+          "meaning_vi": "Đèn đã tắt hết, vậy nên chắc chắn mọi người đã về nhà rồi.",
+          "meaning_en": "The lights are off, so everyone must have gone home."
+        },
+        {
+          "sentence": "That can't be the right reading; the Kanji has a different stroke count.",
+          "reading": "",
+          "meaning_vi": "Đó chắc chắn không thể là cách đọc đúng; chữ Kanji này có số nét khác.",
+          "meaning_en": "That can't be the right reading; the Kanji has a different stroke count."
+        }
+      ]
+    },
+    {
+      "id": "en_b2_wish_if_only",
+      "language": "EN",
+      "level": "B2",
+      "title": "Wish / If only (Câu ước và sự tiếc nuối)",
+      "pattern": "wish + V2/were (hiện tại) | wish + had + V3 (quá khứ) | wish + would + V (phàn nàn)",
+      "summary_vi": "Bày tỏ mong ước trái với hiện tại, tiếc nuối quá khứ hoặc mong sự thay đổi",
+      "summary_en": "Expressing present wishes, past regrets, or desire for change",
+      "explanation_vi": "Sau wish / If only, lùi một thì so với thực tế: quá khứ đơn cho ước muốn hiện tại, quá khứ hoàn thành cho tiếc nuối quá khứ, và would + V khi mong ai đó/điều gì thay đổi.",
+      "explanation_en": "After wish / If only, backshift one tense: past simple for present wishes, past perfect for past regrets, and would + V to express annoyance or desire for change.",
+      "usage_notes_vi": "If only mang sắc thái cảm xúc mạnh hơn wish.",
+      "usage_notes_en": "If only carries stronger emotional emphasis than wish.",
+      "examples": [
+        {
+          "sentence": "I wish I had more time to practice listening every morning.",
+          "reading": "",
+          "meaning_vi": "Tôi ước mình có nhiều thời gian hơn để luyện nghe mỗi sáng.",
+          "meaning_en": "I wish I had more time to practice listening every morning."
+        },
+        {
+          "sentence": "If only I had backed up my notes before reinstalling the system.",
+          "reading": "",
+          "meaning_vi": "Giá như tôi đã sao lưu ghi chú trước khi cài lại hệ thống.",
+          "meaning_en": "If only I had backed up my notes before reinstalling the system."
+        }
+      ]
+    },
+    {
+      "id": "en_b2_non_defining_relative",
+      "language": "EN",
+      "level": "B2",
+      "title": "Non-defining Relative Clauses (Mệnh đề quan hệ không xác định)",
+      "pattern": "N, who / which / whose ..., V",
+      "summary_vi": "Bổ sung thông tin giải thích thêm cho danh từ đã xác định sẵn",
+      "summary_en": "Adds extra non-essential information separated by commas",
+      "explanation_vi": "Đặt giữa hai dấu phẩy để cung cấp thông tin phụ cho danh từ riêng hoặc danh từ đã xác định. Có thể bỏ mệnh đề này mà câu vẫn đầy đủ nghĩa.",
+      "explanation_en": "Set off by commas to add supplementary information to an already identified noun. The main sentence remains complete without it.",
+      "usage_notes_vi": "Tuyệt đối không dùng 'that' và không được lược bỏ đại từ quan hệ trong mệnh đề không xác định.",
+      "usage_notes_en": "Never use 'that' and never omit the relative pronoun in a non-defining relative clause.",
+      "examples": [
+        {
+          "sentence": "Kyoto, which used to be Japan's imperial capital, is famous for its temples.",
+          "reading": "",
+          "meaning_vi": "Kyoto, nơi từng là cố đô của Nhật Bản, nổi tiếng với các ngôi chùa.",
+          "meaning_en": "Kyoto, which used to be Japan's imperial capital, is famous for its temples."
+        },
+        {
+          "sentence": "FSRS-6, which adapts to your memory curve, schedules reviews efficiently.",
+          "reading": "",
+          "meaning_vi": "FSRS-6, thuật toán thích ứng với đường cong trí nhớ của bạn, lập lịch ôn tập rất hiệu quả.",
+          "meaning_en": "FSRS-6, which adapts to your memory curve, schedules reviews efficiently."
+        }
+      ]
+    },
+    {
+      "id": "en_b2_participle_clauses",
+      "language": "EN",
+      "level": "B2",
+      "title": "Participle Clauses (Mệnh đề phân từ rút gọn)",
+      "pattern": "V-ing / V3 / Having + V3, S + V",
+      "summary_vi": "Rút gọn mệnh đề trạng ngữ cùng chủ ngữ giúp câu cô đọng, học thuật hơn",
+      "summary_en": "Condenses adverbial clauses sharing the same subject for concise style",
+      "explanation_vi": "Dùng V-ing cho nghĩa chủ động, V3 cho nghĩa bị động, và Having + V3 khi hành động ở vế rút gọn hoàn tất trước hành động chính.",
+      "explanation_en": "Use V-ing for active meaning, V3 for passive meaning, and Having + V3 when the reduced action finishes before the main clause.",
+      "usage_notes_vi": "Chủ ngữ ngầm của cụm phân từ phải trùng khớp với chủ ngữ của mệnh đề chính để tránh lỗi dangling participle.",
+      "usage_notes_en": "The implied subject of the participle must match the main clause subject to avoid a dangling participle.",
+      "examples": [
+        {
+          "sentence": "Having completed all due reviews, he closed the application with satisfaction.",
+          "reading": "",
+          "meaning_vi": "Sau khi hoàn thành toàn bộ thẻ đến hạn, anh ấy đóng ứng dụng một cách hài lòng.",
+          "meaning_en": "Having completed all due reviews, he closed the application with satisfaction."
+        },
+        {
+          "sentence": "Written in clear Vietnamese, the grammar guide is easy to follow.",
+          "reading": "",
+          "meaning_vi": "Được viết bằng tiếng Việt rõ ràng, tài liệu ngữ pháp này rất dễ theo dõi.",
+          "meaning_en": "Written in clear Vietnamese, the grammar guide is easy to follow."
+        }
+      ]
+    },
+    {
+      "id": "en_b2_concession_contrast",
+      "language": "EN",
+      "level": "B2",
+      "title": "Concession: Although / Despite / In spite of",
+      "pattern": "Although / Even though + S + V | Despite / In spite of + N / V-ing",
+      "summary_vi": "Diễn tả sự nhượng bộ và tương phản giữa hai ý",
+      "summary_en": "Expresses concession and contrast between clauses or phrases",
+      "explanation_vi": "Although và Even though theo sau là một mệnh đề hoàn chỉnh (S + V). Despite và In spite of là giới từ nên theo sau là danh từ, cụm danh từ hoặc V-ing.",
+      "explanation_en": "Although and Even though take a full clause (S + V). Despite and In spite of are prepositions followed by a noun, noun phrase, or V-ing.",
+      "usage_notes_vi": "Không dùng 'but' trong cùng câu với Although; muốn nối mệnh đề sau Despite thì dùng 'Despite the fact that + S + V'.",
+      "usage_notes_en": "Do not use 'but' alongside Although; to follow Despite with a clause, write 'Despite the fact that + S + V'.",
+      "examples": [
+        {
+          "sentence": "Although the passage contained rare Kanji, she understood the main idea.",
+          "reading": "",
+          "meaning_vi": "Mặc dù đoạn văn chứa nhiều chữ Kanji hiếm, cô ấy vẫn hiểu được ý chính.",
+          "meaning_en": "Although the passage contained rare Kanji, she understood the main idea."
+        },
+        {
+          "sentence": "Despite feeling tired, he finished his evening review session.",
+          "reading": "",
+          "meaning_vi": "Mặc dù cảm thấy mệt, anh ấy vẫn hoàn thành buổi ôn tập buổi tối.",
+          "meaning_en": "Despite feeling tired, he finished his evening review session."
+        }
+      ]
+    },
+    {
+      "id": "en_b2_causative_have_get",
+      "language": "EN",
+      "level": "B2",
+      "title": "Causative: Have / Get something done",
+      "pattern": "S + have / get + O + V3/V-ed",
+      "summary_vi": "Nhờ hoặc thuê người khác làm một việc gì đó cho mình",
+      "summary_en": "Arranging for someone else to perform a service for you",
+      "explanation_vi": "Dùng khi chủ ngữ không tự làm mà sắp xếp dịch vụ hoặc nhờ chuyên gia thực hiện hành động lên tân ngữ.",
+      "explanation_en": "Used when the subject arranges for a professional or another person to perform an action on an object.",
+      "usage_notes_vi": "Get mang sắc thái thân mật hơn have; cấu trúc này cũng đôi khi diễn tả trải nghiệm không may (He had his bike stolen).",
+      "usage_notes_en": "Get is slightly more informal than have; this form can also express an unfortunate event (He had his bike stolen).",
+      "examples": [
+        {
+          "sentence": "I had my laptop repaired before the semester started.",
+          "reading": "",
+          "meaning_vi": "Tôi đã mang máy tính xách tay đi sửa trước khi học kỳ bắt đầu.",
+          "meaning_en": "I had my laptop repaired before the semester started."
+        },
+        {
+          "sentence": "She is going to get her essay proofread by a native speaker.",
+          "reading": "",
+          "meaning_vi": "Cô ấy định nhờ một người bản xứ hiệu đính bài luận của mình.",
+          "meaning_en": "She is going to get her essay proofread by a native speaker."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_negative_inversion",
+      "language": "EN",
+      "level": "C1",
+      "title": "Negative Adverbial Inversion (Đảo ngữ với trạng từ phủ định)",
+      "pattern": "Never / Rarely / Not only / Little + Auxiliary + S + V",
+      "summary_vi": "Đưa trạng từ phủ định hoặc giới hạn lên đầu câu để nhấn mạnh mạnh mẽ",
+      "summary_en": "Fronting negative or restrictive adverbials for emphatic formal style",
+      "explanation_vi": "Khi đặt các trạng từ mang nghĩa phủ định hoặc giới hạn (Never, Seldom, Not only, Under no circumstances, Hardly... when) ở đầu câu, phải đảo trợ động từ lên trước chủ ngữ.",
+      "explanation_en": "When negative or restrictive adverbials (Never, Seldom, Not only, Under no circumstances, Hardly... when) open a sentence, invert the auxiliary and subject.",
+      "usage_notes_vi": "Chỉ đảo ngữ ở mệnh đề chứa trạng từ đó; với Not only... but also, chỉ đảo ở vế đầu.",
+      "usage_notes_en": "Invert only the clause containing the negative adverbial; with Not only... but also, invert only the first clause.",
+      "examples": [
+        {
+          "sentence": "Not only did the app work completely offline, but it also loaded instantly.",
+          "reading": "",
+          "meaning_vi": "Ứng dụng không chỉ hoạt động hoàn toàn ngoại tuyến mà còn tải tức thì.",
+          "meaning_en": "Not only did the app work completely offline, but it also loaded instantly."
+        },
+        {
+          "sentence": "Rarely have I seen such a well-structured vocabulary curriculum.",
+          "reading": "",
+          "meaning_vi": "Hiếm khi nào tôi thấy một chương trình từ vựng có cấu trúc mạch lạc đến vậy.",
+          "meaning_en": "Rarely have I seen such a well-structured vocabulary curriculum."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_cleft_sentences",
+      "language": "EN",
+      "level": "C1",
+      "title": "Cleft Sentences (Câu chẻ nhấn mạnh)",
+      "pattern": "It is/was + X + that/who ... | What + S + V + is/was + X",
+      "summary_vi": "Tách câu để dồn trọng tâm vào một thành phần cụ thể",
+      "summary_en": "Splits a sentence to spotlight a particular element",
+      "explanation_vi": "Câu chẻ dạng It-cleft và What-cleft giúp nhấn mạnh chủ thể, nguyên nhân, thời điểm hoặc mục tiêu quan trọng nhất trong lập luận.",
+      "explanation_en": "It-clefts and What-clefts highlight the most important focus of a statement, such as the cause, agent, or key takeaway.",
+      "usage_notes_vi": "Rất hữu ích trong bài viết luận IELTS/TOEFL và thuyết trình chuyên nghiệp.",
+      "usage_notes_en": "Highly effective in academic essays, persuasive writing, and presentations.",
+      "examples": [
+        {
+          "sentence": "It is daily consistency that builds lasting language fluency.",
+          "reading": "",
+          "meaning_vi": "Chính sự đều đặn mỗi ngày mới xây dựng nên sự trôi chảy bền vững.",
+          "meaning_en": "It is daily consistency that builds lasting language fluency."
+        },
+        {
+          "sentence": "What surprised the team most was the speed of the offline search.",
+          "reading": "",
+          "meaning_vi": "Điều khiến cả nhóm ngạc nhiên nhất là tốc độ tìm kiếm ngoại tuyến.",
+          "meaning_en": "What surprised the team most was the speed of the offline search."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_subjunctive_mood",
+      "language": "EN",
+      "level": "C1",
+      "title": "Mandative Subjunctive (Thức giả định trang trọng)",
+      "pattern": "suggest / insist / recommend / essential + that + S + (not) + V(nguyên mẫu)",
+      "summary_vi": "Diễn tả đề xuất, yêu cầu hoặc sự cấp thiết trong văn phong trang trọng",
+      "summary_en": "Expresses proposals, demands, or urgency in formal contexts",
+      "explanation_vi": "Sau các động từ (recommend, demand, insist, propose) hoặc tính từ (vital, essential, imperative), mệnh đề that dùng động từ nguyên mẫu không chia ngôi hay thì.",
+      "explanation_en": "After verbs (recommend, demand, insist, propose) or adjectives (vital, essential, imperative), the that-clause takes the base verb regardless of subject or tense.",
+      "usage_notes_vi": "Dạng phủ định đặt 'not' trực tiếp trước động từ nguyên mẫu (insisted that he not be late).",
+      "usage_notes_en": "Form the negative by placing 'not' directly before the base verb (insisted that he not be late).",
+      "examples": [
+        {
+          "sentence": "The specification requires that every domain class remain free of UI imports.",
+          "reading": "",
+          "meaning_vi": "Đặc tả yêu cầu mọi lớp miền phải không chứa import giao diện.",
+          "meaning_en": "The specification requires that every domain class remain free of UI imports."
+        },
+        {
+          "sentence": "It is essential that the backup be verified before any schema upgrade.",
+          "reading": "",
+          "meaning_vi": "Điều thiết yếu là bản sao lưu phải được xác minh trước mọi lần nâng cấp lược đồ.",
+          "meaning_en": "It is essential that the backup be verified before any schema upgrade."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_inverted_conditionals",
+      "language": "EN",
+      "level": "C1",
+      "title": "Inverted Conditionals (Đảo ngữ câu điều kiện)",
+      "pattern": "Should S + V ... | Were S + to V ... | Had S + V3 ...",
+      "summary_vi": "Lược bỏ If và đảo trợ động từ cho văn phong trang trọng, súc tích",
+      "summary_en": "Omits If and inverts auxiliaries for formal, concise conditionals",
+      "explanation_vi": "Thay thế cho điều kiện loại 1 (Should + S + V), loại 2 (Were + S + to V / N) và loại 3 (Had + S + V3) trong văn bản học thuật và thương mại.",
+      "explanation_en": "Replaces 1st (Should + S + V), 2nd (Were + S + to V / N), and 3rd (Had + S + V3) conditionals in formal and business writing.",
+      "usage_notes_vi": "Trong dạng phủ định không viết tắt (viết Had he not called, không viết Hadn't he called).",
+      "usage_notes_en": "Do not contract negatives in inverted conditionals (write Had he not called, not Hadn't he called).",
+      "examples": [
+        {
+          "sentence": "Should you encounter any issue, please export a backup immediately.",
+          "reading": "",
+          "meaning_vi": "Nếu bạn gặp bất kỳ sự cố nào, xin hãy xuất bản sao lưu ngay lập tức.",
+          "meaning_en": "Should you encounter any issue, please export a backup immediately."
+        },
+        {
+          "sentence": "Had we overlooked that edge case, the migration would have failed.",
+          "reading": "",
+          "meaning_vi": "Nếu chúng ta bỏ sót trường hợp biên đó, quá trình di trú đã thất bại.",
+          "meaning_en": "Had we overlooked that edge case, the migration would have failed."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_future_perfect_continuous",
+      "language": "EN",
+      "level": "C1",
+      "title": "Future Perfect & Future Perfect Continuous",
+      "pattern": "S + will have + V3 | S + will have been + V-ing",
+      "summary_vi": "Hành động sẽ hoàn thành hoặc đã kéo dài được bao lâu tính tới một mốc tương lai",
+      "summary_en": "Actions completed or ongoing for a duration by a future point",
+      "explanation_vi": "Future Perfect nhấn mạnh việc hoàn tất trước một thời điểm tương lai (by next month); Future Perfect Continuous nhấn mạnh độ dài thời gian tích lũy tính đến mốc đó.",
+      "explanation_en": "Future Perfect focuses on completion before a future deadline (by next month); Future Perfect Continuous highlights accumulated duration up to that point.",
+      "usage_notes_vi": "Thường đi cùng giới từ 'by' (by 2027, by the end of the year).",
+      "usage_notes_en": "Typically paired with 'by' time expressions (by 2027, by the end of the year).",
+      "examples": [
+        {
+          "sentence": "By the end of this year, I will have mastered all 2,000 core Kanji.",
+          "reading": "",
+          "meaning_vi": "Tính đến cuối năm nay, tôi sẽ đã nắm vững toàn bộ 2.000 chữ Kanji cốt lõi.",
+          "meaning_en": "By the end of this year, I will have mastered all 2,000 core Kanji."
+        },
+        {
+          "sentence": "Next June, she will have been teaching linguistics for ten years.",
+          "reading": "",
+          "meaning_vi": "Vào tháng Sáu tới, cô ấy sẽ đã giảng dạy ngôn ngữ học được mười năm.",
+          "meaning_en": "Next June, she will have been teaching linguistics for ten years."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_complex_passive_reporting",
+      "language": "EN",
+      "level": "C1",
+      "title": "Impersonal & Personal Passive Reporting",
+      "pattern": "It is believed that ... | S + is believed to V / to have V3",
+      "summary_vi": "Tường thuật nhận định chung hoặc thông tin báo chí một cách khách quan",
+      "summary_en": "Reports general beliefs, research, or news objectively",
+      "explanation_vi": "Dùng cấu trúc bị động với các động từ say, believe, report, estimate, expect để trích dẫn nguồn tin mà không cần nêu chủ thể cụ thể.",
+      "explanation_en": "Uses passive reporting verbs (say, believe, report, estimate, expect) to present claims objectively.",
+      "usage_notes_vi": "Dùng 'to have + V3' khi sự việc được báo cáo đã xảy ra trước thời điểm nói.",
+      "usage_notes_en": "Use 'to have + V3' when the reported event happened prior to the reporting time.",
+      "examples": [
+        {
+          "sentence": "Spaced repetition is widely known to outperform passive rereading.",
+          "reading": "",
+          "meaning_vi": "Lặp lại ngắt quãng được biết đến rộng rãi là vượt trội hơn việc đọc lại thụ động.",
+          "meaning_en": "Spaced repetition is widely known to outperform passive rereading."
+        },
+        {
+          "sentence": "The manuscript is believed to have been written in the 14th century.",
+          "reading": "",
+          "meaning_vi": "Bản thảo được cho là đã được viết vào thế kỷ 14.",
+          "meaning_en": "The manuscript is believed to have been written in the 14th century."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_ellipsis_substitution",
+      "language": "EN",
+      "level": "C1",
+      "title": "Ellipsis & Substitution (Tỉnh lược và thay thế)",
+      "pattern": "so / neither / do so / one / ones / not",
+      "summary_vi": "Tránh lặp từ rườm rà để văn phong tự nhiên, mạch lạc hơn",
+      "summary_en": "Avoids clunky repetition for cohesive, natural discourse",
+      "explanation_vi": "Tỉnh lược (bỏ phần lặp lại đã rõ nghĩa) và thay thế (dùng one/ones cho danh từ, do so cho cụm động từ, so/not cho mệnh đề) là dấu hiệu của diễn đạt bậc cao.",
+      "explanation_en": "Ellipsis (omitting understood words) and substitution (one/ones for nouns, do so for verb phrases, so/not for clauses) create cohesive advanced prose.",
+      "usage_notes_vi": "Cụm 'do so' mang sắc thái trang trọng hơn 'do it / do that' trong văn viết học thuật.",
+      "usage_notes_en": "'Do so' is more formal and precise than 'do it / do that' in academic writing.",
+      "examples": [
+        {
+          "sentence": "Learners who review consistently retain far more than those who fail to do so.",
+          "reading": "",
+          "meaning_vi": "Người học ôn tập đều đặn ghi nhớ nhiều hơn hẳn những người không làm vậy.",
+          "meaning_en": "Learners who review consistently retain far more than those who fail to do so."
+        },
+        {
+          "sentence": "Will the dataset load offline? I certainly hope so.",
+          "reading": "",
+          "meaning_vi": "Bộ dữ liệu có nạp ngoại tuyến được không? Tôi chắc chắn hy vọng là có.",
+          "meaning_en": "Will the dataset load offline? I certainly hope so."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_participle_preposition_fronting",
+      "language": "EN",
+      "level": "C1",
+      "title": "Prepositional Relative Clauses (Giới từ + whom / which)",
+      "pattern": "N + in / on / through / by + which / whom",
+      "summary_vi": "Đặt giới từ trước đại từ quan hệ trong văn viết học thuật trang trọng",
+      "summary_en": "Places prepositions before relative pronouns in formal academic prose",
+      "explanation_vi": "Thay vì để giới từ rơi cuối mệnh đề, đặt giới từ ngay trước which (vật) hoặc whom (người) giúp câu chặt chẽ và chuẩn mực hơn.",
+      "explanation_en": "Placing the preposition before which (things) or whom (people) rather than stranding it at the end produces formal, tight prose.",
+      "usage_notes_vi": "Không bao giờ dùng 'that' hoặc 'who' ngay sau giới từ (phải dùng 'to whom', 'in which').",
+      "usage_notes_en": "Never use 'that' or 'who' immediately after a preposition (always use 'to whom' or 'in which').",
+      "examples": [
+        {
+          "sentence": "The framework upon which this scheduler is built relies on empirical memory data.",
+          "reading": "",
+          "meaning_vi": "Khung lý thuyết mà bộ lập lịch này xây dựng dựa trên dữ liệu trí nhớ thực nghiệm.",
+          "meaning_en": "The framework upon which this scheduler is built relies on empirical memory data."
+        },
+        {
+          "sentence": "The colleagues with whom she collaborated published a landmark paper.",
+          "reading": "",
+          "meaning_vi": "Những đồng nghiệp mà cô ấy hợp tác cùng đã công bố một bài báo mang tính bước ngoặt.",
+          "meaning_en": "The colleagues with whom she collaborated published a landmark paper."
+        }
+      ]
+    },
+    {
+      "id": "en_c2_fronting_and_locative_inversion",
+      "language": "EN",
+      "level": "C2",
+      "title": "Fronting & Locative Inversion (Đưa bổ ngữ lên đầu và đảo ngữ vị trí)",
+      "pattern": "Adj/Adv/Prepositional Phrase + V + S",
+      "summary_vi": "Đảo trật tự tự nhiên để tạo nhịp điệu tu từ và nhấn mạnh hình ảnh",
+      "summary_en": "Reorders standard syntax for rhetorical rhythm and vivid emphasis",
+      "explanation_vi": "Đưa cụm giới từ chỉ vị trí hoặc cụm phân từ lên đầu câu rồi đảo toàn bộ động từ chính (thường là nội động từ chỉ vị trí/chuyển động) lên trước chủ ngữ danh từ.",
+      "explanation_en": "Fronts a locative or participial phrase and inverts the full main verb before a noun subject for dramatic or literary emphasis.",
+      "usage_notes_vi": "Không đảo ngữ khi chủ ngữ là đại từ nhân xưng (viết On the desk it lay, không viết On the desk lay it).",
+      "usage_notes_en": "Do not invert when the subject is a personal pronoun (write On the desk it lay, not On the desk lay it).",
+      "examples": [
+        {
+          "sentence": "Beneath the calm surface lay decades of unresolved historical tension.",
+          "reading": "",
+          "meaning_vi": "Bên dưới bề mặt yên ả là hàng thập kỷ căng thẳng lịch sử chưa được giải quyết.",
+          "meaning_en": "Beneath the calm surface lay decades of unresolved historical tension."
+        },
+        {
+          "sentence": "Standing at the entrance of the archive was the chief curator.",
+          "reading": "",
+          "meaning_vi": "Đứng ngay lối vào kho lưu trữ là vị giám tuyển trưởng.",
+          "meaning_en": "Standing at the entrance of the archive was the chief curator."
+        }
+      ]
+    },
+    {
+      "id": "en_c2_concessive_as_though",
+      "language": "EN",
+      "level": "C2",
+      "title": "Concessive 'as / though' Fronting (Đảo tính từ/trạng từ nhượng bộ)",
+      "pattern": "Adj / Adv / Bare N + as / though + S + V",
+      "summary_vi": "Dù có ~ đến đâu đi nữa (cấu trúc nhượng bộ sắc sảo bậc C2)",
+      "summary_en": "However ~ it may be (concise, literary concession)",
+      "explanation_vi": "Đưa tính từ, trạng từ hoặc danh từ không mạo từ lên đầu câu trước as hoặc though để diễn đạt sự tương phản mạnh mẽ đầy tinh tế.",
+      "explanation_en": "Places an adjective, adverb, or bare noun before as or though to express sharp, sophisticated concession.",
+      "usage_notes_vi": "Khi đưa danh từ lên trước as/though, phải bỏ mạo từ a/an (ví dụ: Scholar though he was, ...).",
+      "usage_notes_en": "Omit the article a/an when fronting a singular countable noun (e.g., Scholar though he was, ...).",
+      "examples": [
+        {
+          "sentence": "Complex as the grammar system may appear, its core principles are logical.",
+          "reading": "",
+          "meaning_vi": "Hệ thống ngữ pháp dù có vẻ phức tạp đến đâu thì các nguyên lý cốt lõi của nó vẫn rất logic.",
+          "meaning_en": "Complex as the grammar system may appear, its core principles are logical."
+        },
+        {
+          "sentence": "Much as I admire concise prose, clarity must always come first.",
+          "reading": "",
+          "meaning_vi": "Dù tôi rất ngưỡng mộ lối viết cô đọng, sự rõ ràng vẫn luôn phải đặt lên hàng đầu.",
+          "meaning_en": "Much as I admire concise prose, clarity must always come first."
+        }
+      ]
+    },
+    {
+      "id": "en_c2_absolutes_nominative",
+      "language": "EN",
+      "level": "C2",
+      "title": "Nominative Absolute Clauses (Cụm phân từ độc lập)",
+      "pattern": "N + V-ing / V3 / Adj / Prepositional Phrase, S + V",
+      "summary_vi": "Bổ sung bối cảnh, nguyên nhân hoặc chi tiết song hành với chủ ngữ riêng",
+      "summary_en": "Provides background, cause, or attendant detail with its own subject",
+      "explanation_vi": "Khác với mệnh đề phân từ thông thường, cụm tuyệt đối giữ nguyên chủ ngữ riêng trước phân từ, giúp nén thông tin dày đặc trong văn chương và báo cáo chuyên sâu.",
+      "explanation_en": "Unlike standard participle clauses, an absolute clause retains its own explicit subject, packing rich detail into literary or analytical prose.",
+      "usage_notes_vi": "Có thể thêm 'with' ở đầu trong văn phong bớt trang trọng hơn (With the deadline approaching, ...).",
+      "usage_notes_en": "Adding 'with' at the beginning makes the structure slightly less literary (With the deadline approaching, ...).",
+      "examples": [
+        {
+          "sentence": "All tests having passed across three platforms, the team tagged the release.",
+          "reading": "",
+          "meaning_vi": "Khi toàn bộ bài kiểm thử đã đạt trên cả ba nền tảng, nhóm phát triển gắn thẻ phát hành.",
+          "meaning_en": "All tests having passed across three platforms, the team tagged the release."
+        },
+        {
+          "sentence": "Her voice steady despite the pressure, she delivered the closing argument.",
+          "reading": "",
+          "meaning_vi": "Giọng nói vững vàng bất chấp áp lực, cô ấy trình bày phần lập luận kết thúc.",
+          "meaning_en": "Her voice steady despite the pressure, she delivered the closing argument."
+        }
+      ]
+    },
+    {
+      "id": "en_c2_were_it_not_for",
+      "language": "EN",
+      "level": "C2",
+      "title": "Were it not for / Had it not been for (Nếu không có ~)",
+      "pattern": "Were it not for + N, S + would V | Had it not been for + N, S + would have V3",
+      "summary_vi": "Nhấn mạnh yếu tố quyết định làm thay đổi hoàn toàn kết quả",
+      "summary_en": "Emphasizes a decisive factor without which the outcome would change",
+      "explanation_vi": "Cấu trúc đảo ngữ điều kiện trang trọng thay cho 'If it were not for' (hiện tại) và 'If it had not been for' (quá khứ), thường dùng trong lập luận và tri ân.",
+      "explanation_en": "Formal inverted conditional replacing 'If it were not for' (present) and 'If it had not been for' (past), common in argumentation and formal tributes.",
+      "usage_notes_vi": "Theo sau luôn là danh từ hoặc cụm danh từ (hoặc 'the fact that + mệnh đề').",
+      "usage_notes_en": "Always followed by a noun/noun phrase (or 'the fact that + clause').",
+      "examples": [
+        {
+          "sentence": "Were it not for strict layer isolation, refactoring the storage engine would be risky.",
+          "reading": "",
+          "meaning_vi": "Nếu không có sự cô lập tầng chặt chẽ, việc tái cấu trúc tầng lưu trữ sẽ rất rủi ro.",
+          "meaning_en": "Were it not for strict layer isolation, refactoring the storage engine would be risky."
+        },
+        {
+          "sentence": "Had it not been for her meticulous review, the subtle encoding bug would have shipped.",
+          "reading": "",
+          "meaning_vi": "Nếu không nhờ sự rà soát tỉ mỉ của cô ấy, lỗi mã hóa tinh vi đó đã bị phát hành.",
+          "meaning_en": "Had it not been for her meticulous review, the subtle encoding bug would have shipped."
+        }
+      ]
+    },
+    {
+      "id": "en_c2_hedging_and_distancing",
+      "language": "EN",
+      "level": "C2",
+      "title": "Academic Hedging & Epistemic Nuance (Rào đón học thuật)",
+      "pattern": "It would appear that ... | tends to suggest | arguably | ostensibly",
+      "summary_vi": "Điều chỉnh độ chắc chắn của lập luận học thuật một cách chuẩn xác",
+      "summary_en": "Calibrates claim strength with precision in academic and critical discourse",
+      "explanation_vi": "Sử dụng động từ tình thái (may, might, would seem), trạng từ (arguably, ostensibly) và động từ nhận thức (indicate, suggest) để tránh khẳng định quá đà trong nghiên cứu.",
+      "explanation_en": "Combines modals (may, might, would seem), adverbs (arguably, ostensibly), and tentative verbs (indicate, suggest) to avoid overstatement in research.",
+      "usage_notes_vi": "Tránh lạm dụng quá nhiều lớp rào đón trong cùng một câu vì sẽ làm lập luận trở nên mơ hồ.",
+      "usage_notes_en": "Avoid stacking too many hedges in one clause, which can make an argument sound evasive.",
+      "examples": [
+        {
+          "sentence": "The preliminary findings would seem to indicate a modest gain in retention.",
+          "reading": "",
+          "meaning_vi": "Các phát hiện sơ bộ dường như cho thấy mức cải thiện vừa phải về khả năng ghi nhớ.",
+          "meaning_en": "The preliminary findings would seem to indicate a modest gain in retention."
+        },
+        {
+          "sentence": "This approach is arguably the most resilient design for offline desktop tools.",
+          "reading": "",
+          "meaning_vi": "Cách tiếp cận này có thể nói là thiết kế bền bỉ nhất cho các công cụ desktop ngoại tuyến.",
+          "meaning_en": "This approach is arguably the most resilient design for offline desktop tools."
+        }
+      ]
+    },
+    {
+      "id": "en_c2_correlative_no_sooner_scarcely",
+      "language": "EN",
+      "level": "C2",
+      "title": "No sooner ... than / Scarcely ... when (Vừa mới ~ thì ngay lập tức ~)",
+      "pattern": "No sooner had + S + V3 + than + S + V2 | Scarcely had + S + V3 + when + S + V2",
+      "summary_vi": "Diễn tả hai sự việc nối tiếp nhau gần như tức thời trong quá khứ",
+      "summary_en": "Expresses two past events happening in immediate succession",
+      "explanation_vi": "Đặt No sooner hoặc Scarcely/Hardly lên đầu câu kết hợp đảo ngữ quá khứ hoàn thành để nhấn mạnh tốc độ xảy ra gần như ngay lập tức của sự việc thứ hai.",
+      "explanation_en": "Fronts No sooner or Scarcely/Hardly with past perfect inversion to emphasize immediate succession of the second event.",
+      "usage_notes_vi": "Nhớ đúng cặp liên từ: No sooner đi với than; Hardly / Scarcely đi với when.",
+      "usage_notes_en": "Keep the correlative pairs strict: No sooner pairs with than; Hardly / Scarcely pair with when.",
+      "examples": [
+        {
+          "sentence": "No sooner had the migration completed than the indexing service began.",
+          "reading": "",
+          "meaning_vi": "Quá trình di trú vừa mới hoàn tất thì dịch vụ lập chỉ mục đã bắt đầu ngay lập tức.",
+          "meaning_en": "No sooner had the migration completed than the indexing service began."
+        },
+        {
+          "sentence": "Scarcely had she finished speaking when the audience broke into applause.",
+          "reading": "",
+          "meaning_vi": "Cô ấy vừa dứt lời thì cả khán phòng đã vỗ tay vang dội.",
+          "meaning_en": "Scarcely had she finished speaking when the audience broke into applause."
+        }
+      ]
+    },
+    {
+      "id": "en_c2_be_it_whether",
+      "language": "EN",
+      "level": "C2",
+      "title": "Formulaic Subjunctive: Be it ... or ... (Dù là ~ hay ~)",
+      "pattern": "Be it + X + or + Y | Suffice it to say (that) ...",
+      "summary_vi": "Cấu trúc giả định cố định mang sắc thái hùng biện và học thuật cao",
+      "summary_en": "Fixed subjunctive idioms for rhetorical and scholarly precision",
+      "explanation_vi": "Các cụm giả định cổ điển như 'be it X or Y' (dù là X hay Y), 'suffice it to say' (chỉ cần nói rằng), 'far be it from me' tạo độ sắc nét cho diễn đạt bậc C2.",
+      "explanation_en": "Classic subjunctive formulas such as 'be it X or Y', 'suffice it to say', and 'far be it from me' add precision and rhetorical polish at C2.",
+      "usage_notes_vi": "Giữ nguyên trật tự từ cố định của các cụm này; không chia lại động từ be thành is.",
+      "usage_notes_en": "Preserve the fixed word order of these formulas; do not conjugate be into is.",
+      "examples": [
+        {
+          "sentence": "Every learner, be it a beginner at N5 or an advanced N1 candidate, benefits from structured review.",
+          "reading": "",
+          "meaning_vi": "Mọi người học, dù là người mới ở N5 hay thí sinh N1 nâng cao, đều hưởng lợi từ việc ôn tập có hệ thống.",
+          "meaning_en": "Every learner, be it a beginner at N5 or an advanced N1 candidate, benefits from structured review."
+        },
+        {
+          "sentence": "Suffice it to say that offline reliability remains our top priority.",
+          "reading": "",
+          "meaning_vi": "Chỉ cần nói rằng độ tin cậy ngoại tuyến vẫn luôn là ưu tiên hàng đầu của chúng tôi.",
+          "meaning_en": "Suffice it to say that offline reliability remains our top priority."
+        }
+      ]
+    },
+    {
+      "id": "en_c2_it_is_high_time",
+      "language": "EN",
+      "level": "C2",
+      "title": "It is (high/about) time + Past Subjunctive / Would rather",
+      "pattern": "It is high time + S + V2/V-ed | S1 + would rather + S2 + V2 / had V3",
+      "summary_vi": "Đã đến lúc phải làm gì (hàm ý đáng lẽ nên làm sớm hơn) / Mong người khác làm gì",
+      "summary_en": "States that something is overdue or expresses a preference about another's action",
+      "explanation_vi": "Dùng quá khứ đơn sau 'It is high time + S' để nhấn mạnh một việc đã quá hạn cần làm ngay. Tương tự, 'would rather + S2 + V2' dùng khi muốn người khác làm điều gì ở hiện tại/tương lai.",
+      "explanation_en": "Uses past simple after 'It is high time + S' to stress that an action is overdue. Similarly, 'would rather + S2 + V2' expresses a preference about someone else's present/future action.",
+      "usage_notes_vi": "Khi cùng chủ ngữ, dùng 'would rather + V(nguyên mẫu)' (I would rather stay home).",
+      "usage_notes_en": "When both actions share the same subject, use 'would rather + bare infinitive' (I would rather stay home).",
+      "examples": [
+        {
+          "sentence": "It is high time we standardized our study routine across both languages.",
+          "reading": "",
+          "meaning_vi": "Đã đến lúc chúng ta chuẩn hóa lộ trình học tập cho cả hai ngôn ngữ rồi.",
+          "meaning_en": "It is high time we standardized our study routine across both languages."
+        },
+        {
+          "sentence": "I would rather you reviewed the grammar notes before taking the mock test.",
+          "reading": "",
+          "meaning_vi": "Tôi muốn bạn xem lại phần lý thuyết ngữ pháp trước khi làm bài thi thử hơn.",
+          "meaning_en": "I would rather you reviewed the grammar notes before taking the mock test."
+        }
+      ]
+    }
+  ]
+}

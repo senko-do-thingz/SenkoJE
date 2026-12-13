@@ -1,0 +1,518 @@
+{
+  "schema_version": "1.0",
+  "exported_at": "2026-01-01T00:00:00Z",
+  "generator": "SenkoJE",
+  "deck": {
+    "title": "Từ vựng tiếng Nhật cao cấp JLPT N1",
+    "target_language": "JA",
+    "definition_language": "vi",
+    "level": "N1",
+    "description": "Từ vựng học thuật, nghị luận, sắc thái tinh tế và văn bản chuyên ngành chuẩn JLPT N1.",
+    "settings": {
+      "desired_retention": 0.9,
+      "maximum_interval": 36500,
+      "new_cards_per_day": 20,
+      "maximum_reviews_per_day": 200,
+      "learning_steps": "1m,10m",
+      "relearning_steps": "10m",
+      "enable_fuzzing": true
+    }
+  },
+  "cards": [
+    {
+      "term": "概念",
+      "reading": "がいねん",
+      "meaning": "khái niệm",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: KHÁI NIỆM",
+      "extra_data": {
+        "furigana": "がいねん",
+        "kanjiComponents": "KHÁI NIỆM"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "khái niệm",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "concept, notion",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "抽象的な概念を具体例で分かりやすく解説する。",
+          "translation": "Giải thích khái niệm trừu tượng một cách dễ hiểu bằng ví dụ cụ thể.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "網羅",
+      "reading": "もうら",
+      "meaning": "bao quát toàn diện, phủ kín",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: VÕNG LA",
+      "extra_data": {
+        "furigana": "もうら",
+        "kanjiComponents": "VÕNG LA"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "bao quát toàn diện, phủ kín",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "comprehensive coverage",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "この教材はN5からN1までの重要文法を網羅している。",
+          "translation": "Tài liệu này bao quát toàn bộ ngữ pháp trọng tâm từ N5 đến N1.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "妥当",
+      "reading": "だとう",
+      "meaning": "thỏa đáng, hợp lý",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Tính từ -na",
+      "notes": "Hán-Việt: THỎA ĐÁNG",
+      "extra_data": {
+        "furigana": "だとう",
+        "kanjiComponents": "THỎA ĐÁNG"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "thỏa đáng, hợp lý",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "valid, appropriate, reasonable",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "データを見る限り、その結論は極めて妥当だ。",
+          "translation": "Xét theo dữ liệu, kết luận đó vô cùng thỏa đáng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "緻密",
+      "reading": "ちみつ",
+      "meaning": "tinh vi, tỉ mỉ, chặt chẽ",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Tính từ -na",
+      "notes": "Hán-Việt: TRÍ MẬT",
+      "extra_data": {
+        "furigana": "ちみつ",
+        "kanjiComponents": "TRÍ MẬT"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tinh vi, tỉ mỉ, chặt chẽ",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "meticulous, intricate, precise",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "緻密な設計がシステムの長期的な安定性を支える。",
+          "translation": "Thiết kế chặt chẽ nâng đỡ độ ổn định lâu dài của hệ thống.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "顕著",
+      "reading": "けんちょ",
+      "meaning": "rõ rệt, nổi bật",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Tính từ -na",
+      "notes": "Hán-Việt: HIỂN TRỨ",
+      "extra_data": {
+        "furigana": "けんちょ",
+        "kanjiComponents": "HIỂN TRỨ"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "rõ rệt, nổi bật",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "remarkable, conspicuous",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "継続的な学習により読解力の向上が顕著に現れた。",
+          "translation": "Nhờ học liên tục, sự tiến bộ về đọc hiểu thể hiện rõ rệt.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "洞察",
+      "reading": "どうさつ",
+      "meaning": "sự thấu hiểu sâu sắc, cái nhìn sắc bén",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: ĐỘNG SÁT",
+      "extra_data": {
+        "furigana": "どうさつ",
+        "kanjiComponents": "ĐỘNG SÁT"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "sự thấu hiểu sâu sắc, cái nhìn sắc bén",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "insight, discernment",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "鋭い洞察によって問題の根本原因が明らかになった。",
+          "translation": "Nhờ cái nhìn sắc bén, nguyên nhân gốc rễ của vấn đề đã được làm sáng tỏ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "汎用",
+      "reading": "はんよう",
+      "meaning": "đa dụng, phổ quát",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: PHIẾM DỤNG",
+      "extra_data": {
+        "furigana": "はんよう",
+        "kanjiComponents": "PHIẾM DỤNG"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "đa dụng, phổ quát",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "general-purpose, versatile",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "汎用性の高いデータ形式を採用して互換性を保つ。",
+          "translation": "Áp dụng định dạng dữ liệu có tính phổ quát cao để giữ độ tương thích.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "洗練",
+      "reading": "せんれん",
+      "meaning": "tinh luyện, trau chuốt, thanh lịch",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: TẨY LUYỆN",
+      "extra_data": {
+        "furigana": "せんれん",
+        "kanjiComponents": "TẨY LUYỆN"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tinh luyện, trau chuốt, thanh lịch",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "refinement, polish",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "無駄を省いた洗練された画面構成を目指す。",
+          "translation": "Hướng tới bố cục màn hình tinh gọn và trau chuốt.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "培う",
+      "reading": "つちかう",
+      "meaning": "vun đắp, rèn luyện tích lũy",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Động từ",
+      "notes": "Hán-Việt: BỒI",
+      "extra_data": {
+        "furigana": "つちかう",
+        "kanjiComponents": "BỒI"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "vun đắp, rèn luyện tích lũy",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to cultivate, to foster",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "日々の読書を通じて豊かな語彙力を培う。",
+          "translation": "Vun đắp vốn từ vựng phong phú thông qua việc đọc sách hằng ngày.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "見極める",
+      "reading": "みきわめる",
+      "meaning": "nhìn thấu, xác định chính xác bản chất",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Động từ",
+      "notes": "Hán-Việt: KIẾN CỰC",
+      "extra_data": {
+        "furigana": "みきわめる",
+        "kanjiComponents": "KIẾN CỰC"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "nhìn thấu, xác định chính xác bản chất",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to ascertain, to see through",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "本質を見極めて優先順位を決定する。",
+          "translation": "Nhìn thấu bản chất để xác định thứ tự ưu tiên.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "踏まえる",
+      "reading": "ふまえる",
+      "meaning": "dựa trên nền tảng, cân nhắc kỹ cơ sở",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Động từ",
+      "notes": "Hán-Việt: ĐẠP",
+      "extra_data": {
+        "furigana": "ふまえる",
+        "kanjiComponents": "ĐẠP"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "dựa trên nền tảng, cân nhắc kỹ cơ sở",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to be based on, to take into account",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "過去の教訓を踏まえて新しい仕組みを設計した。",
+          "translation": "Thiết kế cơ chế mới dựa trên các bài học quá khứ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "不可欠",
+      "reading": "ふかけつ",
+      "meaning": "không thể thiếu",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Tính từ -na",
+      "notes": "Hán-Việt: BẤT KHẢ KHUYẾT",
+      "extra_data": {
+        "furigana": "ふかけつ",
+        "kanjiComponents": "BẤT KHẢ KHUYẾT"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "không thể thiếu",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "indispensable, essential",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "自動テストは品質保証に不可欠な要素である。",
+          "translation": "Kiểm thử tự động là yếu tố không thể thiếu trong bảo đảm chất lượng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "抜本的",
+      "reading": "ばっぽんてき",
+      "meaning": "triệt để, tận gốc",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Tính từ -na",
+      "notes": "Hán-Việt: BẠT BẢN ĐÍCH",
+      "extra_data": {
+        "furigana": "ばっぽんてき",
+        "kanjiComponents": "BẠT BẢN ĐÍCH"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "triệt để, tận gốc",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "drastic, fundamental, radical",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "抜本的な見直しを行い、処理速度を大幅に改善した。",
+          "translation": "Tiến hành rà soát tận gốc và cải thiện đáng kể tốc độ xử lý.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "示唆",
+      "reading": "しさ",
+      "meaning": "gợi ý, hàm ý, chỉ dấu",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: THỊ TÁ",
+      "extra_data": {
+        "furigana": "しさ",
+        "kanjiComponents": "THỊ TÁ"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "gợi ý, hàm ý, chỉ dấu",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "suggestion, implication, hint",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "実験結果は今後の研究に重要な示唆を与えている。",
+          "translation": "Kết quả thí nghiệm mang lại gợi ý quan trọng cho nghiên cứu tương lai.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "堅牢",
+      "reading": "けんろう",
+      "meaning": "vững chắc, kiên cố, bền bỉ",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Tính từ -na",
+      "notes": "Hán-Việt: KIÊN LAO",
+      "extra_data": {
+        "furigana": "けんろう",
+        "kanjiComponents": "KIÊN LAO"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "vững chắc, kiên cố, bền bỉ",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "robust, solid, sturdy",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "堅牢なデータベース設計によりデータ損失を防ぐ。",
+          "translation": "Thiết kế cơ sở dữ liệu vững chắc giúp ngăn ngừa mất mát dữ liệu.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    }
+  ]
+}

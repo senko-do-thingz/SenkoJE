@@ -1,0 +1,518 @@
+{
+  "schema_version": "1.0",
+  "exported_at": "2026-01-01T00:00:00Z",
+  "generator": "SenkoJE",
+  "deck": {
+    "title": "Từ vựng tiếng Nhật trung cao cấp JLPT N2",
+    "target_language": "JA",
+    "definition_language": "vi",
+    "level": "N2",
+    "description": "Từ vựng chuyên sâu cho công việc, phân tích vấn đề, văn viết trang trọng và đọc hiểu JLPT N2.",
+    "settings": {
+      "desired_retention": 0.9,
+      "maximum_interval": 36500,
+      "new_cards_per_day": 20,
+      "maximum_reviews_per_day": 200,
+      "learning_steps": "1m,10m",
+      "relearning_steps": "10m",
+      "enable_fuzzing": true
+    }
+  },
+  "cards": [
+    {
+      "term": "把握",
+      "reading": "はあく",
+      "meaning": "nắm bắt, hiểu thấu",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: BÁ ÁC",
+      "extra_data": {
+        "furigana": "はあく",
+        "kanjiComponents": "BÁ ÁC"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "nắm bắt, hiểu thấu",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "grasp, comprehension",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "全体の流れを正確に把握する必要がある。",
+          "translation": "Cần phải nắm bắt chính xác dòng chảy tổng thể.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "維持",
+      "reading": "いじ",
+      "meaning": "duy trì, giữ vững",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: DUY TRÌ",
+      "extra_data": {
+        "furigana": "いじ",
+        "kanjiComponents": "DUY TRÌ"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "duy trì, giữ vững",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "maintenance, preservation",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "学習のモチベーションを維持するのは簡単ではない。",
+          "translation": "Duy trì động lực học tập không phải chuyện dễ dàng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "改善",
+      "reading": "かいぜん",
+      "meaning": "cải thiện, cải tiến",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: CẢI THIỆN",
+      "extra_data": {
+        "furigana": "かいぜん",
+        "kanjiComponents": "CẢI THIỆN"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "cải thiện, cải tiến",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "improvement",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "利用者の意見をもとに操作性を改善した。",
+          "translation": "Chúng tôi đã cải thiện trải nghiệm thao tác dựa trên ý kiến người dùng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "検討",
+      "reading": "けんとう",
+      "meaning": "xem xét, cân nhắc kỹ lưỡng",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: KIỂM THẢO",
+      "extra_data": {
+        "furigana": "けんとう",
+        "kanjiComponents": "KIỂM THẢO"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "xem xét, cân nhắc kỹ lưỡng",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "consideration, examination",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "新しい提案については来週の会議で検討します。",
+          "translation": "Đề xuất mới sẽ được xem xét trong cuộc họp tuần tới.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "根拠",
+      "reading": "こんきょ",
+      "meaning": "căn cứ, cơ sở",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: CĂN CỨ",
+      "extra_data": {
+        "furigana": "こんきょ",
+        "kanjiComponents": "CĂN CỨ"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "căn cứ, cơ sở",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "basis, grounds, evidence",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "明確な根拠に基づいて主張を組み立てる。",
+          "translation": "Xây dựng lập luận dựa trên căn cứ rõ ràng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "促進",
+      "reading": "そくしん",
+      "meaning": "thúc đẩy, xúc tiến",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: XÚC TIẾN",
+      "extra_data": {
+        "furigana": "そくしん",
+        "kanjiComponents": "XÚC TIẾN"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "thúc đẩy, xúc tiến",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "promotion, acceleration",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "音読は記憶の定着を促進する効果がある。",
+          "translation": "Đọc thành tiếng có tác dụng thúc đẩy việc ghi nhớ sâu.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "対応",
+      "reading": "たいおう",
+      "meaning": "ứng phó, hỗ trợ, tương thích",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: ĐỐI ỨNG",
+      "extra_data": {
+        "furigana": "たいおう",
+        "kanjiComponents": "ĐỐI ỨNG"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "ứng phó, hỗ trợ, tương thích",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "response, support, compatibility",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "このソフトは日本語と英語の両方に対応している。",
+          "translation": "Phần mềm này hỗ trợ cả tiếng Nhật lẫn tiếng Anh.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "定着",
+      "reading": "ていちゃく",
+      "meaning": "bám rễ, ghi nhớ vững chắc, ổn định",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: ĐỊNH TRƯỚC",
+      "extra_data": {
+        "furigana": "ていちゃく",
+        "kanjiComponents": "ĐỊNH TRƯỚC"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "bám rễ, ghi nhớ vững chắc, ổn định",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "establishment, retention",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "間隔反復によって語彙が長期記憶に定着する。",
+          "translation": "Nhờ lặp lại ngắt quãng, từ vựng được ghi nhớ vững chắc vào trí nhớ dài hạn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "方針",
+      "reading": "ほうしん",
+      "meaning": "phương châm, định hướng",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: PHƯƠNG CHÂM",
+      "extra_data": {
+        "furigana": "ほうしん",
+        "kanjiComponents": "PHƯƠNG CHÂM"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "phương châm, định hướng",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "policy, direction",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "今後の開発方針についてチームで合意した。",
+          "translation": "Cả nhóm đã thống nhất về định hướng phát triển sắp tới.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "矛盾",
+      "reading": "むじゅん",
+      "meaning": "mâu thuẫn",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: MÂU THUẪN",
+      "extra_data": {
+        "furigana": "むじゅん",
+        "kanjiComponents": "MÂU THUẪN"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "mâu thuẫn",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "contradiction",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "説明の中に明らかな矛盾が見つかった。",
+          "translation": "Đã phát hiện ra một điểm mâu thuẫn rõ ràng trong phần giải thích.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "明確",
+      "reading": "めいかく",
+      "meaning": "rõ ràng, minh bạch",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Tính từ -na",
+      "notes": "Hán-Việt: MINH XÁC",
+      "extra_data": {
+        "furigana": "めいかく",
+        "kanjiComponents": "MINH XÁC"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "rõ ràng, minh bạch",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "clear, explicit",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "目標を明確にすることで毎日の行動が決まる。",
+          "translation": "Làm rõ mục tiêu giúp xác định hành động mỗi ngày.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "効率的",
+      "reading": "こうりつてき",
+      "meaning": "có hiệu suất cao, hiệu quả",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Tính từ -na",
+      "notes": "Hán-Việt: HIỆU SUẤT ĐÍCH",
+      "extra_data": {
+        "furigana": "こうりつてき",
+        "kanjiComponents": "HIỆU SUẤT ĐÍCH"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "có hiệu suất cao, hiệu quả",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "efficient",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "効率的な復習スケジュールを自動で作成する。",
+          "translation": "Tự động tạo lịch ôn tập có hiệu suất cao.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "柔軟",
+      "reading": "じゅうなん",
+      "meaning": "linh hoạt, mềm dẻo",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Tính từ -na",
+      "notes": "Hán-Việt: NHU NHUYỄN",
+      "extra_data": {
+        "furigana": "じゅうなん",
+        "kanjiComponents": "NHU NHUYỄN"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "linh hoạt, mềm dẻo",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "flexible",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "変化に対して柔軟に対応する力が求められる。",
+          "translation": "Cần có năng lực ứng phó linh hoạt trước sự thay đổi.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "傾向",
+      "reading": "けいこう",
+      "meaning": "khuynh hướng, xu hướng",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: KHUYNH HƯỚNG",
+      "extra_data": {
+        "furigana": "けいこう",
+        "kanjiComponents": "KHUYNH HƯỚNG"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "khuynh hướng, xu hướng",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "tendency, trend",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "最近はオフラインで使える学習ツールの人気が高まる傾向にある。",
+          "translation": "Gần đây có xu hướng gia tăng sự ưa chuộng các công cụ học tập ngoại tuyến.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "補う",
+      "reading": "おぎなう",
+      "meaning": "bổ sung, bù đắp",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Động từ",
+      "notes": "Hán-Việt: BỔ",
+      "extra_data": {
+        "furigana": "おぎなう",
+        "kanjiComponents": "BỔ"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "bổ sung, bù đắp",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to supplement, to compensate for",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "例文を読むことで語彙のニュアンスを補う。",
+          "translation": "Bù đắp sắc thái từ vựng bằng cách đọc câu ví dụ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    }
+  ]
+}

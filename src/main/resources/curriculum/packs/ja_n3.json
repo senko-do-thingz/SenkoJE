@@ -1,0 +1,518 @@
+{
+  "schema_version": "1.0",
+  "exported_at": "2026-01-01T00:00:00Z",
+  "generator": "SenkoJE",
+  "deck": {
+    "title": "Từ vựng tiếng Nhật trung cấp JLPT N3",
+    "target_language": "JA",
+    "definition_language": "vi",
+    "level": "N3",
+    "description": "Từ vựng đọc hiểu báo chí, thảo luận xã hội và môi trường làm việc chuẩn JLPT N3.",
+    "settings": {
+      "desired_retention": 0.9,
+      "maximum_interval": 36500,
+      "new_cards_per_day": 20,
+      "maximum_reviews_per_day": 200,
+      "learning_steps": "1m,10m",
+      "relearning_steps": "10m",
+      "enable_fuzzing": true
+    }
+  },
+  "cards": [
+    {
+      "term": "影響",
+      "reading": "えいきょう",
+      "meaning": "ảnh hưởng, tác động",
+      "card_type": "VOCABULARY",
+      "level": "N3",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: ẢNH HƯỞNG",
+      "extra_data": {
+        "furigana": "えいきょう",
+        "kanjiComponents": "ẢNH HƯỞNG"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "ảnh hưởng, tác động",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "influence, impact",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "睡眠不足は集中力に大きな影響を与える。",
+          "translation": "Thiếu ngủ gây ảnh hưởng lớn đến khả năng tập trung.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "解決",
+      "reading": "かいけつ",
+      "meaning": "giải quyết",
+      "card_type": "VOCABULARY",
+      "level": "N3",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: GIẢI QUYẾT",
+      "extra_data": {
+        "furigana": "かいけつ",
+        "kanjiComponents": "GIẢI QUYẾT"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "giải quyết",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "solution, resolution",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "みんなで話し合って問題を解決した。",
+          "translation": "Mọi người đã cùng thảo luận để giải quyết vấn đề.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "環境",
+      "reading": "かんきょう",
+      "meaning": "môi trường",
+      "card_type": "VOCABULARY",
+      "level": "N3",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: HOÀN CẢNH",
+      "extra_data": {
+        "furigana": "かんきょう",
+        "kanjiComponents": "HOÀN CẢNH"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "môi trường",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "environment",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "静かな環境で勉強すると効率が上がる。",
+          "translation": "Học trong môi trường yên tĩnh sẽ nâng cao hiệu suất.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "効果",
+      "reading": "こうか",
+      "meaning": "hiệu quả, tác dụng",
+      "card_type": "VOCABULARY",
+      "level": "N3",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: HIỆU QUẢ",
+      "extra_data": {
+        "furigana": "こうか",
+        "kanjiComponents": "HIỆU QUẢ"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "hiệu quả, tác dụng",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "effect, effectiveness",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "毎日の復習は記憶定着に高い効果がある。",
+          "translation": "Ôn tập mỗi ngày có hiệu quả cao trong việc củng cố trí nhớ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "確認",
+      "reading": "かくにん",
+      "meaning": "xác nhận, kiểm tra lại",
+      "card_type": "VOCABULARY",
+      "level": "N3",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: XÁC NHẬN",
+      "extra_data": {
+        "furigana": "かくにん",
+        "kanjiComponents": "XÁC NHẬN"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "xác nhận, kiểm tra lại",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "confirmation, verification",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "提出する前に内容をもう一度確認してください。",
+          "translation": "Hãy kiểm tra lại nội dung thêm một lần trước khi nộp.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "比較",
+      "reading": "ひかく",
+      "meaning": "so sánh",
+      "card_type": "VOCABULARY",
+      "level": "N3",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: TỶ GIẢO",
+      "extra_data": {
+        "furigana": "ひかく",
+        "kanjiComponents": "TỶ GIẢO"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "so sánh",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "comparison",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "二つの方法を比較して最適な方を選んだ。",
+          "translation": "Tôi đã so sánh hai phương pháp và chọn cách tối ưu.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "集中",
+      "reading": "しゅうちゅう",
+      "meaning": "tập trung",
+      "card_type": "VOCABULARY",
+      "level": "N3",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: TẬP TRUNG",
+      "extra_data": {
+        "furigana": "しゅうちゅう",
+        "kanjiComponents": "TẬP TRUNG"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tập trung",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "concentration, focus",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "タイマーを使って二十五分間集中する。",
+          "translation": "Tôi dùng đồng hồ bấm giờ để tập trung trong 25 phút.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "記録",
+      "reading": "きろく",
+      "meaning": "ghi chép, bản ghi, kỷ lục",
+      "card_type": "VOCABULARY",
+      "level": "N3",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: KÝ LỤC",
+      "extra_data": {
+        "furigana": "きろく",
+        "kanjiComponents": "KÝ LỤC"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "ghi chép, bản ghi, kỷ lục",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "record, log",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "毎日の学習時間をアプリに記録している。",
+          "translation": "Tôi ghi lại thời gian học mỗi ngày vào ứng dụng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "判断",
+      "reading": "はんだん",
+      "meaning": "phán đoán, đánh giá",
+      "card_type": "VOCABULARY",
+      "level": "N3",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: PHÁN ĐOÁN",
+      "extra_data": {
+        "furigana": "はんだん",
+        "kanjiComponents": "PHÁN ĐOÁN"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "phán đoán, đánh giá",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "judgment, decision",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "状況を冷静に判断することが大切だ。",
+          "translation": "Điều quan trọng là phán đoán tình huống một cách bình tĩnh.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "協力",
+      "reading": "きょうりょく",
+      "meaning": "hợp tác, chung sức",
+      "card_type": "VOCABULARY",
+      "level": "N3",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: HIỆP LỰC",
+      "extra_data": {
+        "furigana": "きょうりょく",
+        "kanjiComponents": "HIỆP LỰC"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "hợp tác, chung sức",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "cooperation",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "チームの協力のおかげで予定より早く終わった。",
+          "translation": "Nhờ sự hợp tác của cả nhóm mà việc xong sớm hơn dự kiến.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "変化",
+      "reading": "へんか",
+      "meaning": "sự thay đổi, biến đổi",
+      "card_type": "VOCABULARY",
+      "level": "N3",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: BIẾN HÓA",
+      "extra_data": {
+        "furigana": "へんか",
+        "kanjiComponents": "BIẾN HÓA"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "sự thay đổi, biến đổi",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "change, transformation",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "季節の変化に合わせて服装を選ぶ。",
+          "translation": "Chọn trang phục phù hợp với sự thay đổi của mùa.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "表現",
+      "reading": "ひょうげん",
+      "meaning": "biểu đạt, cách diễn đạt",
+      "card_type": "VOCABULARY",
+      "level": "N3",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: BIỂU HIỆN",
+      "extra_data": {
+        "furigana": "ひょうげん",
+        "kanjiComponents": "BIỂU HIỆN"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "biểu đạt, cách diễn đạt",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "expression",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "自然な日本語の表現を少しずつ覚えている。",
+          "translation": "Tôi đang nhớ dần các cách diễn đạt tiếng Nhật tự nhiên.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "実現",
+      "reading": "じつげん",
+      "meaning": "thực hiện hóa, biến thành hiện thực",
+      "card_type": "VOCABULARY",
+      "level": "N3",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: THỰC HIỆN",
+      "extra_data": {
+        "furigana": "じつげん",
+        "kanjiComponents": "THỰC HIỆN"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "thực hiện hóa, biến thành hiện thực",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "realization, achievement",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "長年の夢をついに実現することができた。",
+          "translation": "Cuối cùng tôi đã có thể biến giấc mơ nhiều năm thành hiện thực.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "工夫",
+      "reading": "くふう",
+      "meaning": "sáng kiến, tìm cách cải tiến",
+      "card_type": "VOCABULARY",
+      "level": "N3",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: CÔNG PHU",
+      "extra_data": {
+        "furigana": "くふう",
+        "kanjiComponents": "CÔNG PHU"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "sáng kiến, tìm cách cải tiến",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "ingenuity, devising a way",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "覚えやすいように例文を工夫してみた。",
+          "translation": "Tôi đã tìm cách cải tiến câu ví dụ để dễ nhớ hơn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "信頼",
+      "reading": "しんらい",
+      "meaning": "tin cậy, tín nhiệm",
+      "card_type": "VOCABULARY",
+      "level": "N3",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: TÍN LẠI",
+      "extra_data": {
+        "furigana": "しんらい",
+        "kanjiComponents": "TÍN LẠI"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tin cậy, tín nhiệm",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "trust, reliance",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "約束を守ることで相手からの信頼を得る。",
+          "translation": "Giữ lời hứa giúp nhận được sự tin cậy từ đối phương.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,518 @@
+{
+  "schema_version": "1.0",
+  "exported_at": "2026-01-01T00:00:00Z",
+  "generator": "SenkoJE",
+  "deck": {
+    "title": "Từ vựng tiếng Nhật sơ trung cấp JLPT N4",
+    "target_language": "JA",
+    "definition_language": "vi",
+    "level": "N4",
+    "description": "Từ vựng giao tiếp mở rộng về kế hoạch, trải nghiệm, công việc và đời sống chuẩn JLPT N4.",
+    "settings": {
+      "desired_retention": 0.9,
+      "maximum_interval": 36500,
+      "new_cards_per_day": 20,
+      "maximum_reviews_per_day": 200,
+      "learning_steps": "1m,10m",
+      "relearning_steps": "10m",
+      "enable_fuzzing": true
+    }
+  },
+  "cards": [
+    {
+      "term": "経験",
+      "reading": "けいけん",
+      "meaning": "kinh nghiệm, trải nghiệm",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: KINH NGHIỆM",
+      "extra_data": {
+        "furigana": "けいけん",
+        "kanjiComponents": "KINH NGHIỆM"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "kinh nghiệm, trải nghiệm",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "experience",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "日本での生活はとてもいい経験でした。",
+          "translation": "Cuộc sống ở Nhật là một trải nghiệm rất tuyệt.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "準備",
+      "reading": "じゅんび",
+      "meaning": "chuẩn bị",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: CHUẨN BỊ",
+      "extra_data": {
+        "furigana": "じゅんび",
+        "kanjiComponents": "CHUẨN BỊ"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "chuẩn bị",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "preparation",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "旅行の準備はもう終わりました。",
+          "translation": "Việc chuẩn bị cho chuyến du lịch đã xong rồi.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "約束",
+      "reading": "やくそく",
+      "meaning": "lời hứa, cuộc hẹn",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: ƯỚC THÚC",
+      "extra_data": {
+        "furigana": "やくそく",
+        "kanjiComponents": "ƯỚC THÚC"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "lời hứa, cuộc hẹn",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "promise, appointment",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "友達との約束を忘れませんでした。",
+          "translation": "Tôi đã không quên cuộc hẹn với bạn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "説明",
+      "reading": "せつめい",
+      "meaning": "giải thích, thuyết minh",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: THUYẾT MINH",
+      "extra_data": {
+        "furigana": "せつめい",
+        "kanjiComponents": "THUYẾT MINH"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "giải thích, thuyết minh",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "explanation",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "もう一度詳しく説明してください。",
+          "translation": "Xin hãy giải thích chi tiết thêm lần nữa.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "練習",
+      "reading": "れんしゅう",
+      "meaning": "luyện tập",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: LUYỆN TẬP",
+      "extra_data": {
+        "furigana": "れんしゅう",
+        "kanjiComponents": "LUYỆN TẬP"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "luyện tập",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "practice",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "毎日漢字の書き方を練習しています。",
+          "translation": "Mỗi ngày tôi đều luyện tập cách viết chữ Hán.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "習慣",
+      "reading": "しゅうかん",
+      "meaning": "thói quen, tập quán",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: TẬP QUÁN",
+      "extra_data": {
+        "furigana": "しゅうかん",
+        "kanjiComponents": "TẬP QUÁN"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "thói quen, tập quán",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "habit, custom",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "早起きの習慣を身につけたいです。",
+          "translation": "Tôi muốn hình thành thói quen dậy sớm.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "調べる",
+      "reading": "しらべる",
+      "meaning": "tra cứu, tìm hiểu",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Động từ",
+      "notes": "Hán-Việt: ĐIỀU",
+      "extra_data": {
+        "furigana": "しらべる",
+        "kanjiComponents": "ĐIỀU"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tra cứu, tìm hiểu",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to look up, to investigate",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "分からない言葉は辞書で調べます。",
+          "translation": "Từ nào không hiểu tôi sẽ tra bằng từ điển.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "届ける",
+      "reading": "とどける",
+      "meaning": "gửi tới, giao tới",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Động từ",
+      "notes": "Hán-Việt: GIỚI",
+      "extra_data": {
+        "furigana": "とどける",
+        "kanjiComponents": "GIỚI"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "gửi tới, giao tới",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to deliver",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "忘れ物を駅員に届けました。",
+          "translation": "Tôi đã giao đồ bị bỏ quên cho nhân viên nhà ga.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "間に合う",
+      "reading": "まにあう",
+      "meaning": "kịp giờ",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Động từ",
+      "notes": "Hán-Việt: GIAN HỢP",
+      "extra_data": {
+        "furigana": "まにあう",
+        "kanjiComponents": "GIAN HỢP"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "kịp giờ",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to be in time for",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "走ったので電車に間に合いました。",
+          "translation": "Vì chạy nên tôi đã kịp chuyến tàu.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "続ける",
+      "reading": "つづける",
+      "meaning": "tiếp tục",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Động từ",
+      "notes": "Hán-Việt: TỤC",
+      "extra_data": {
+        "furigana": "つづける",
+        "kanjiComponents": "TỤC"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tiếp tục",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to continue",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "これからも日本語の勉強を続けます。",
+          "translation": "Từ nay về sau tôi vẫn sẽ tiếp tục học tiếng Nhật.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "複雑",
+      "reading": "ふくざつ",
+      "meaning": "phức tạp",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Tính từ -na",
+      "notes": "Hán-Việt: PHỨC TẠP",
+      "extra_data": {
+        "furigana": "ふくざつ",
+        "kanjiComponents": "PHỨC TẠP"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "phức tạp",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "complicated, complex",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "この機械の使い方は少し複雑です。",
+          "translation": "Cách sử dụng chiếc máy này hơi phức tạp.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "丁寧",
+      "reading": "ていねい",
+      "meaning": "lịch sự, cẩn thận, tỉ mỉ",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Tính từ -na",
+      "notes": "Hán-Việt: ĐINH NINH",
+      "extra_data": {
+        "furigana": "ていねい",
+        "kanjiComponents": "ĐINH NINH"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "lịch sự, cẩn thận, tỉ mỉ",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "polite, careful",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "店員さんは丁寧に案内してくれました。",
+          "translation": "Nhân viên cửa hàng đã hướng dẫn rất tận tình.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "安心",
+      "reading": "あんしん",
+      "meaning": "yên tâm, an lòng",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: AN TÂM",
+      "extra_data": {
+        "furigana": "あんしん",
+        "kanjiComponents": "AN TÂM"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "yên tâm, an lòng",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "relief, peace of mind",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "無事に着いたと聞いて安心しました。",
+          "translation": "Nghe tin bạn đã đến nơi bình an tôi thấy rất yên tâm.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "景色",
+      "reading": "けしき",
+      "meaning": "phong cảnh, cảnh sắc",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: CẢNH SẮC",
+      "extra_data": {
+        "furigana": "けしき",
+        "kanjiComponents": "CẢNH SẮC"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "phong cảnh, cảnh sắc",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "scenery, view",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "山頂からの景色は本当にきれいでした。",
+          "translation": "Phong cảnh nhìn từ đỉnh núi thực sự rất đẹp.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "計画",
+      "reading": "けいかく",
+      "meaning": "kế hoạch",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: KẾ HOẠCH",
+      "extra_data": {
+        "furigana": "けいかく",
+        "kanjiComponents": "KẾ HOẠCH"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "kế hoạch",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "plan, schedule",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "夏休みの旅行計画を立てています。",
+          "translation": "Tôi đang lập kế hoạch du lịch kỳ nghỉ hè.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    }
+  ]
+}

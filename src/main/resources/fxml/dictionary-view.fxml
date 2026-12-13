@@ -239,6 +239,18 @@
                                 <Label fx:id="kanjiDetailRadicalsLabel" styleClass="dictionary-secondary-meaning"
                                        wrapText="true" minHeight="-Infinity"/>
                             </VBox>
+
+                            <VBox fx:id="kanjiExampleWordsBox" spacing="8" styleClass="dictionary-section-card"
+                                  visible="false" managed="false">
+                                <padding>
+                                    <Insets top="11" right="16" bottom="11" left="16"/>
+                                </padding>
+                                <Label fx:id="kanjiExampleWordsHeadingLabel" styleClass="dictionary-section-heading"
+                                       minHeight="-Infinity"/>
+                                <Label fx:id="kanjiExampleWordsHintLabel" styleClass="dictionary-sub-heading"
+                                       wrapText="true" minHeight="-Infinity"/>
+                                <VBox fx:id="kanjiExampleWordsListBox" spacing="6"/>
+                            </VBox>
                         </VBox>
                     </StackPane>
                 </content>

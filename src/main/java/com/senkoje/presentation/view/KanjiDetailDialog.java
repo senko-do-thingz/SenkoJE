@@ -1,6 +1,8 @@
 package com.senkoje.presentation.view;
 
+import com.senkoje.application.service.DictionaryLookupService;
 import com.senkoje.application.service.KanjiLookupService;
+import com.senkoje.domain.model.DictionaryEntry;
 import com.senkoje.domain.model.KanjiDataSource;
 import com.senkoje.domain.model.KanjiInfo;
 import com.senkoje.presentation.component.KanjiStrokeOrderView;
@@ -65,13 +67,29 @@ public final class KanjiDetailDialog {
             ThemeManager themeManager,
             BackgroundTaskExecutor backgroundTaskExecutor
     ) {
+        show(owner, kanjiChar, kanjiLookupService, localizationManager, themeManager, backgroundTaskExecutor, null);
+    }
+
+    /**
+     * Mở hộp thoại chi tiết chữ Hán kèm danh sách từ vựng ví dụ từ từ điển ngoại tuyến (nếu được cung cấp).
+     */
+    public static void show(
+            Window owner,
+            String kanjiChar,
+            KanjiLookupService kanjiLookupService,
+            LocalizationManager localizationManager,
+            ThemeManager themeManager,
+            BackgroundTaskExecutor backgroundTaskExecutor,
+            DictionaryLookupService dictionaryLookupService
+    ) {
         KanjiDialogHandle handle = createDialog(
                 owner,
                 kanjiChar,
                 kanjiLookupService,
                 localizationManager,
                 themeManager,
-                backgroundTaskExecutor
+                backgroundTaskExecutor,
+                dictionaryLookupService
         );
         if (handle != null) {
             handle.dialog().showAndWait();
@@ -81,14 +99,6 @@ public final class KanjiDetailDialog {
     /**
      * Khởi tạo hộp thoại chi tiết chữ Hán hoàn chỉnh có hỗ trợ thay đổi kích thước và cuộn dọc
      * nhưng chưa gọi showAndWait() (thuận tiện cho kiểm thử hộp thoại thực tế).
-     *
-     * @param owner cửa sổ cha (có thể null)
-     * @param kanjiChar ký tự chữ Hán cần tra cứu
-     * @param kanjiLookupService dịch vụ tra cứu Kanji ưu tiên ngoại tuyến
-     * @param localizationManager trình quản lý đa ngôn ngữ
-     * @param themeManager trình quản lý chủ đề Dark/Light
-     * @param backgroundTaskExecutor bộ thực thi tác vụ nền
-     * @return gói tham chiếu tới Dialog, ScrollPane và nội dung chi tiết hoặc null nếu ký tự rỗng
      */
     public static KanjiDialogHandle createDialog(
             Window owner,
@@ -97,6 +107,22 @@ public final class KanjiDetailDialog {
             LocalizationManager localizationManager,
             ThemeManager themeManager,
             BackgroundTaskExecutor backgroundTaskExecutor
+    ) {
+        return createDialog(
+                owner, kanjiChar, kanjiLookupService, localizationManager, themeManager, backgroundTaskExecutor, null);
+    }
+
+    /**
+     * Khởi tạo hộp thoại chi tiết chữ Hán kèm dịch vụ từ điển ngoại tuyến tùy chọn để hiển thị từ vựng ví dụ.
+     */
+    public static KanjiDialogHandle createDialog(
+            Window owner,
+            String kanjiChar,
+            KanjiLookupService kanjiLookupService,
+            LocalizationManager localizationManager,
+            ThemeManager themeManager,
+            BackgroundTaskExecutor backgroundTaskExecutor,
+            DictionaryLookupService dictionaryLookupService
     ) {
         Objects.requireNonNull(kanjiLookupService, "kanjiLookupService must not be null");
         Objects.requireNonNull(localizationManager, "localizationManager must not be null");
@@ -127,7 +153,8 @@ public final class KanjiDetailDialog {
                 trimmedKanji,
                 kanjiLookupService,
                 localizationManager,
-                backgroundTaskExecutor
+                backgroundTaskExecutor,
+                dictionaryLookupService
         );
 
         // Bọc toàn bộ nội dung vào ScrollPane để không bao giờ bị cắt xén trên màn hình nhỏ hoặc sau khi tải bất đồng bộ
@@ -162,6 +189,19 @@ public final class KanjiDetailDialog {
             KanjiLookupService kanjiLookupService,
             LocalizationManager localizationManager,
             BackgroundTaskExecutor backgroundTaskExecutor
+    ) {
+        return buildContent(kanjiChar, kanjiLookupService, localizationManager, backgroundTaskExecutor, null);
+    }
+
+    /**
+     * Xây dựng khối nội dung chi tiết chữ Hán kèm danh sách từ vựng ví dụ từ DictionaryLookupService (tùy chọn).
+     */
+    public static KanjiInspectorContent buildContent(
+            String kanjiChar,
+            KanjiLookupService kanjiLookupService,
+            LocalizationManager localizationManager,
+            BackgroundTaskExecutor backgroundTaskExecutor,
+            DictionaryLookupService dictionaryLookupService
     ) {
         Objects.requireNonNull(kanjiLookupService, "kanjiLookupService must not be null");
         Objects.requireNonNull(localizationManager, "localizationManager must not be null");
@@ -288,7 +328,50 @@ public final class KanjiDetailDialog {
         infoGrid.add(kunyomiBlock, 0, 1);
         infoGrid.add(meaningsBlock, 1, 1);
 
-        detailsBox.getChildren().addAll(strokeOrderView, infoGrid);
+        // Khối từ vựng ví dụ chứa chữ Hán này (hiển thị khi có DictionaryLookupService)
+        VBox exampleWordsBox = new VBox(6);
+        exampleWordsBox.setId("kanjiDialogExampleWordsBox");
+        exampleWordsBox.getStyleClass().add("study-detail-block");
+        exampleWordsBox.setVisible(false);
+        exampleWordsBox.setManaged(false);
+
+        Label exampleWordsHeading = new Label(localizationManager.get("kanji.dialog.exampleWords"));
+        exampleWordsHeading.getStyleClass().add("study-detail-heading");
+        VBox exampleWordsRows = new VBox(4);
+        exampleWordsRows.setId("kanjiDialogExampleWordsRows");
+        exampleWordsBox.getChildren().addAll(exampleWordsHeading, exampleWordsRows);
+
+        detailsBox.getChildren().addAll(strokeOrderView, infoGrid, exampleWordsBox);
+
+        if (dictionaryLookupService != null && !trimmedKanji.isEmpty()) {
+            boolean viLocale = "vi".equalsIgnoreCase(localizationManager.getLocale().getLanguage());
+            backgroundTaskExecutor.runAsync(
+                    () -> dictionaryLookupService.findWordsContainingKanji(trimmedKanji, 6),
+                    words -> {
+                        exampleWordsRows.getChildren().clear();
+                        if (words == null || words.isEmpty()) {
+                            exampleWordsBox.setVisible(false);
+                            exampleWordsBox.setManaged(false);
+                            return;
+                        }
+                        for (DictionaryEntry word : words) {
+                            String meaning = viLocale
+                                    ? (!word.meaningsVi().isEmpty() ? String.join("; ", word.meaningsVi()) : String.join("; ", word.meaningsEn()))
+                                    : (!word.meaningsEn().isEmpty() ? String.join("; ", word.meaningsEn()) : String.join("; ", word.meaningsVi()));
+                            String readingPart = word.reading().equals(word.term()) ? "" : " (" + word.reading() + ")";
+                            String levelPart = word.level().isBlank() ? "" : " [" + word.level() + "]";
+                            Label rowLbl = new Label(word.term() + readingPart + levelPart + " - " + meaning);
+                            rowLbl.getStyleClass().addAll("study-detail-body", "japanese-text");
+                            rowLbl.setWrapText(true);
+                            rowLbl.setMinHeight(Region.USE_PREF_SIZE);
+                            exampleWordsRows.getChildren().add(rowLbl);
+                        }
+                        exampleWordsBox.setVisible(true);
+                        exampleWordsBox.setManaged(true);
+                    },
+                    error -> { }
+            );
+        }
 
         // Thanh hành động: nút tải chi tiết trực tuyến (chỉ bật khi người dùng đã bật opt-in trong Cài đặt)
         Button fetchOnlineButton = new Button(localizationManager.get("kanji.dialog.fetchOnline"));
@@ -475,6 +558,38 @@ public final class KanjiDetailDialog {
             ThemeManager themeManager,
             BackgroundTaskExecutor backgroundTaskExecutor
     ) {
+        return createKanjiChipSection(
+                sourceText,
+                ownerSupplier,
+                kanjiLookupService,
+                null,
+                localizationManager,
+                themeManager,
+                backgroundTaskExecutor
+        );
+    }
+
+    /**
+     * Tạo khối dải chip chữ Hán có thể nhấp để tra cứu chi tiết từng ký tự Kanji kèm danh sách từ vựng ví dụ.
+     *
+     * @param sourceText văn bản nguồn (ví dụ: từ vựng của thẻ hoặc token đang chọn)
+     * @param ownerSupplier hàm lấy cửa sổ cha khi người dùng nhấp mở hộp thoại
+     * @param kanjiLookupService dịch vụ tra cứu Kanji (nếu null sẽ trả về null)
+     * @param dictionaryLookupService dịch vụ tra cứu từ điển tùy chọn để hiển thị từ vựng ví dụ (có thể null)
+     * @param localizationManager trình quản lý đa ngôn ngữ
+     * @param themeManager trình quản lý chủ đề
+     * @param backgroundTaskExecutor bộ thực thi tác vụ nền
+     * @return VBox chứa dải chip Kanji hoặc null nếu văn bản không có chữ Hán
+     */
+    public static VBox createKanjiChipSection(
+            String sourceText,
+            Supplier<Window> ownerSupplier,
+            KanjiLookupService kanjiLookupService,
+            DictionaryLookupService dictionaryLookupService,
+            LocalizationManager localizationManager,
+            ThemeManager themeManager,
+            BackgroundTaskExecutor backgroundTaskExecutor
+    ) {
         if (kanjiLookupService == null || sourceText == null || sourceText.isBlank()) {
             return null;
         }
@@ -502,7 +617,8 @@ public final class KanjiDetailDialog {
                     kanjiLookupService,
                     localizationManager,
                     themeManager,
-                    backgroundTaskExecutor
+                    backgroundTaskExecutor,
+                    dictionaryLookupService
             ));
             chipsPane.getChildren().add(chip);
         }

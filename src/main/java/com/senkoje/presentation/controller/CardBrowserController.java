@@ -4,6 +4,7 @@ import com.senkoje.application.dto.CardExtraData;
 import com.senkoje.application.mapper.CardExtraDataCodec;
 import com.senkoje.application.service.CardService;
 import com.senkoje.application.service.DeckService;
+import com.senkoje.application.service.DictionaryLookupService;
 import com.senkoje.application.service.KanjiLookupService;
 import com.senkoje.domain.model.Card;
 import com.senkoje.domain.model.CardExample;
@@ -53,6 +54,7 @@ public class CardBrowserController implements RefreshableView {
     private final DeckService deckService;
     private final CardService cardService;
     private final KanjiLookupService kanjiLookupService;
+    private DictionaryLookupService dictionaryLookupService;
     private final LocalizationManager localizationManager;
     private final ThemeManager themeManager;
     private final BackgroundTaskExecutor backgroundTaskExecutor;
@@ -156,6 +158,15 @@ public class CardBrowserController implements RefreshableView {
         this.themeManager = Objects.requireNonNull(themeManager, "themeManager must not be null");
         this.backgroundTaskExecutor = Objects.requireNonNull(
                 backgroundTaskExecutor, "backgroundTaskExecutor must not be null");
+    }
+
+    /**
+     * Gắn dịch vụ tra cứu từ điển tùy chọn để hiển thị từ vựng ví dụ trong hộp thoại chi tiết Kanji.
+     *
+     * @param dictionaryLookupService dịch vụ tra cứu từ điển (có thể null)
+     */
+    public void setDictionaryLookupService(DictionaryLookupService dictionaryLookupService) {
+        this.dictionaryLookupService = dictionaryLookupService;
     }
 
     @FXML
@@ -672,6 +683,7 @@ public class CardBrowserController implements RefreshableView {
                 card.term(),
                 this::getWindow,
                 kanjiLookupService,
+                dictionaryLookupService,
                 localizationManager,
                 themeManager,
                 backgroundTaskExecutor

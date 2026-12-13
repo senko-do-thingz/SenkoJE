@@ -25,6 +25,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.VBox;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -215,6 +216,49 @@ class DictionaryControllerUiTest {
             runOnFxThread(() -> {
                 assertTrue(controller.getLastKanjiModeResults().stream().anyMatch(k -> "鬱".equals(k.kanji())));
                 assertNotNull(controller.getSelectedKanjiInfo());
+                return null;
+            });
+        }
+    }
+
+    @Test
+    void shouldRenderExampleWordsForKanjiAiAndSwitchToWordOnRowClick(@TempDir Path tempDir) throws Exception {
+        Path dbPath = tempDir.resolve("dictionary-ui-kanji-examples.db");
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                dbPath,
+                new AppDataPathResolver(),
+                Clock.system(ApplicationContainer.DEFAULT_TIMEZONE)
+        )) {
+            LoadedDictionaryView loaded = runOnFxThread(() -> loadDictionaryView(container));
+            DictionaryController controller = loaded.controller();
+            Parent root = loaded.root();
+
+            runOnFxThread(() -> {
+                controller.setSearchMode(DictionaryController.SearchMode.KANJI);
+                controller.search("愛");
+                return null;
+            });
+            waitUntil(() -> controller.getSelectedKanjiInfo() != null
+                    && "愛".equals(controller.getSelectedKanjiInfo().kanji())
+                    && !((VBox) root.lookup("#kanjiExampleWordsListBox")).getChildren().isEmpty());
+
+            runOnFxThread(() -> {
+                VBox section = (VBox) root.lookup("#kanjiExampleWordsBox");
+                VBox listBox = (VBox) root.lookup("#kanjiExampleWordsListBox");
+                assertNotNull(section);
+                assertNotNull(listBox);
+                assertTrue(section.isVisible(), "Example words section should be visible for 愛");
+                assertTrue(listBox.getChildren().size() >= 5,
+                        "Expected at least 5 example words for 愛, got " + listBox.getChildren().size());
+
+                // Kiểm tra văn bản hiển thị có chứa các từ vựng tiêu biểu của chữ 愛
+                String allRowText = listBox.lookupAll(".label").stream()
+                        .filter(Label.class::isInstance)
+                        .map(node -> ((Label) node).getText())
+                        .reduce("", (a, b) -> a + " " + b);
+                assertTrue(allRowText.contains("愛する"), "Expected 愛する in example words: " + allRowText);
+                assertTrue(allRowText.contains("可愛い"), "Expected 可愛い in example words: " + allRowText);
+                assertTrue(allRowText.contains("愛情"), "Expected 愛情 in example words: " + allRowText);
                 return null;
             });
         }

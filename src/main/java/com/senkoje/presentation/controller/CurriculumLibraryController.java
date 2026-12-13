@@ -5,6 +5,7 @@ import com.senkoje.application.service.CurriculumLibraryService;
 import com.senkoje.application.service.CurriculumLibraryService.CurriculumPackStatus;
 import com.senkoje.application.service.CurriculumLibraryService.PackInstallResult;
 import com.senkoje.application.service.DeckService;
+import com.senkoje.application.service.DictionaryLookupService;
 import com.senkoje.application.service.KanjiLookupService;
 import com.senkoje.domain.model.CardExample;
 import com.senkoje.domain.model.CardType;
@@ -72,6 +73,7 @@ public class CurriculumLibraryController implements RefreshableView {
 
     private final CurriculumLibraryService curriculumLibraryService;
     private final KanjiLookupService kanjiLookupService;
+    private DictionaryLookupService dictionaryLookupService;
     private final DeckService deckService;
     private final CardService cardService;
     private final TtsManager ttsManager;
@@ -916,6 +918,15 @@ public class CurriculumLibraryController implements RefreshableView {
         );
     }
 
+    /**
+     * Gắn dịch vụ tra cứu từ điển tùy chọn để hiển thị từ vựng ví dụ trong hộp thoại chi tiết Kanji.
+     *
+     * @param dictionaryLookupService dịch vụ tra cứu từ điển (có thể null)
+     */
+    public void setDictionaryLookupService(DictionaryLookupService dictionaryLookupService) {
+        this.dictionaryLookupService = dictionaryLookupService;
+    }
+
     private void openKanjiInspector(String kanjiChar) {
         if (kanjiLookupService == null || kanjiChar == null || kanjiChar.isBlank()) {
             return;
@@ -927,7 +938,8 @@ public class CurriculumLibraryController implements RefreshableView {
                 kanjiLookupService,
                 localizationManager,
                 themeManager,
-                backgroundTaskExecutor
+                backgroundTaskExecutor,
+                dictionaryLookupService
         );
     }
 

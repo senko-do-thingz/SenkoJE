@@ -1,13 +1,14 @@
 package com.senkoje.presentation.navigation;
 
 /**
- * Danh sách 7 mục điều hướng chính trong thanh bên có thể thu gọn của SenkoJE theo đúng thứ tự đặc tả.
+ * Danh sách 8 mục điều hướng chính trong thanh bên có thể thu gọn của SenkoJE theo đúng thứ tự đặc tả.
  */
 public enum NavigationSection {
     DASHBOARD("nav.dashboard", "DB"),
     DECKS("nav.decks", "DK"),
     STUDY("nav.study", "ST"),
     READING_SANDBOX("nav.reading", "RD"),
+    DICTIONARY("nav.dictionary", "DC"),
     CARD_BROWSER("nav.cards", "CB"),
     IMPORT_EXPORT("nav.importExport", "IE"),
     SETTINGS("nav.settings", "SG");

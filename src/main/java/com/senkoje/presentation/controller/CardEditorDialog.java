@@ -69,7 +69,7 @@ public final class CardEditorDialog {
     }
 
     /**
-     * Dữ liệu điền sẵn khi tạo thẻ mới từ Không gian thực hành đọc (Reading Sandbox).
+     * Dữ liệu điền sẵn khi tạo thẻ mới từ Không gian thực hành đọc hoặc Từ điển ngoại tuyến.
      */
     public record CardPrefillData(
             TargetLanguage preferredLanguage,
@@ -79,8 +79,24 @@ public final class CardEditorDialog {
             String meaning,
             String partOfSpeech,
             String furigana,
+            String level,
             List<CardExample> examples
     ) {
+        /**
+         * Hàm khởi tạo tương thích ngược không truyền trình độ.
+         */
+        public CardPrefillData(
+                TargetLanguage preferredLanguage,
+                CardType cardType,
+                String term,
+                String reading,
+                String meaning,
+                String partOfSpeech,
+                String furigana,
+                List<CardExample> examples
+        ) {
+            this(preferredLanguage, cardType, term, reading, meaning, partOfSpeech, furigana, "", examples);
+        }
     }
 
     /**
@@ -302,7 +318,9 @@ public final class CardEditorDialog {
         ComboBox<String> levelBox = new ComboBox<>();
         levelBox.setEditable(true);
         levelBox.getItems().setAll(STANDARD_LEVELS);
-        levelBox.setValue(existingCard == null || existingCard.level() == null ? "" : existingCard.level().code());
+        levelBox.setValue(existingCard != null
+                ? (existingCard.level() == null ? "" : existingCard.level().code())
+                : (prefill == null ? "" : nullToEmpty(prefill.level())));
         levelBox.setMaxWidth(Double.MAX_VALUE);
 
         TextArea notesArea = new TextArea(existingCard == null || existingCard.notes() == null

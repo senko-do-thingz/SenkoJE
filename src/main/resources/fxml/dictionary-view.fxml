@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/25"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.senkoje.presentation.controller.DictionaryController"
+      fx:id="rootPane"
+      spacing="14"
+      styleClass="page-container">
+
+    <padding>
+        <Insets top="24" right="28" bottom="24" left="28"/>
+    </padding>
+
+    <VBox spacing="4">
+        <Label fx:id="titleLabel" styleClass="page-title" minHeight="-Infinity"/>
+        <Label fx:id="subtitleLabel" styleClass="page-subtitle" wrapText="true" minHeight="-Infinity"/>
+    </VBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar-card">
+        <padding>
+            <Insets top="12" right="14" bottom="12" left="14"/>
+        </padding>
+        <ComboBox fx:id="languageComboBox" minWidth="156" prefWidth="166"/>
+        <ComboBox fx:id="levelFilterComboBox" minWidth="112" prefWidth="120"/>
+        <TextField fx:id="searchField" HBox.hgrow="ALWAYS" onAction="#handleSearch"
+                   styleClass="dictionary-search-field"/>
+        <Button fx:id="searchButton" styleClass="primary-button" minWidth="-Infinity"
+                onAction="#handleSearch"/>
+        <Button fx:id="clearButton" styleClass="secondary-button" minWidth="-Infinity"
+                onAction="#handleClear"/>
+    </HBox>
+
+    <HBox fx:id="statusBar" spacing="10" alignment="CENTER_LEFT">
+        <ProgressIndicator fx:id="loadingIndicator" maxWidth="16" maxHeight="16"
+                           visible="false" managed="false"/>
+        <Label fx:id="resultStatusLabel" styleClass="dictionary-status-label"
+               wrapText="true" minHeight="-Infinity"/>
+        <Label fx:id="relaxedMatchHintLabel" styleClass="dictionary-hint-badge"
+               wrapText="true" minHeight="-Infinity" visible="false" managed="false"/>
+    </HBox>
+
+    <SplitPane fx:id="mainSplitPane" dividerPositions="0.37" VBox.vgrow="ALWAYS"
+               styleClass="dictionary-split-pane">
+        <items>
+            <VBox spacing="8" styleClass="dictionary-results-pane" minWidth="260">
+                <ListView fx:id="resultsListView" VBox.vgrow="ALWAYS"
+                          styleClass="dictionary-results-list"/>
+            </VBox>
+
+            <ScrollPane fx:id="detailScrollPane" fitToWidth="true"
+                        styleClass="dictionary-detail-scroll">
+                <content>
+                    <StackPane fx:id="detailHostPane" styleClass="dictionary-detail-host">
+                        <VBox fx:id="detailEmptyBox" alignment="CENTER" spacing="8"
+                              styleClass="dictionary-empty-state">
+                            <padding>
+                                <Insets top="48" right="28" bottom="48" left="28"/>
+                            </padding>
+                            <Label fx:id="detailEmptyTitleLabel" styleClass="empty-state-title"
+                                   wrapText="true" minHeight="-Infinity"/>
+                            <Label fx:id="detailEmptyDescriptionLabel" styleClass="empty-state-description"
+                                   wrapText="true" minHeight="-Infinity"/>
+                        </VBox>
+
+                        <VBox fx:id="detailContentBox" spacing="10" visible="false" managed="false"
+                              styleClass="dictionary-detail-content">
+                            <padding>
+                                <Insets top="14" right="18" bottom="16" left="18"/>
+                            </padding>
+
+                            <VBox spacing="6" styleClass="dictionary-hero-card">
+                                <padding>
+                                    <Insets top="12" right="16" bottom="12" left="16"/>
+                                </padding>
+                                <HBox alignment="CENTER_LEFT" spacing="10">
+                                    <Label fx:id="detailTermLabel" styleClass="dictionary-hero-term"
+                                           wrapText="true" minHeight="-Infinity"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Button fx:id="speakTermButton" styleClass="secondary-button"
+                                            minWidth="-Infinity" onAction="#handleSpeakTerm"/>
+                                    <Button fx:id="addToDeckButton" styleClass="primary-button"
+                                            minWidth="-Infinity" onAction="#handleAddToDeck"/>
+                                </HBox>
+                                <Label fx:id="detailReadingLabel" styleClass="dictionary-hero-reading"
+                                       wrapText="true" minHeight="-Infinity"/>
+                                <FlowPane hgap="8" vgap="6" alignment="CENTER_LEFT">
+                                    <Label fx:id="detailLevelBadge" styleClass="dictionary-level-badge"
+                                           minWidth="-Infinity" minHeight="-Infinity"/>
+                                    <Label fx:id="detailPosBadge" styleClass="dictionary-pos-badge"
+                                           minWidth="-Infinity" minHeight="-Infinity"/>
+                                    <Label fx:id="detailHanVietBadge" styleClass="dictionary-hanviet-badge"
+                                           minWidth="-Infinity" minHeight="-Infinity"
+                                           visible="false" managed="false"/>
+                                </FlowPane>
+                            </VBox>
+
+                            <VBox spacing="6" styleClass="dictionary-section-card">
+                                <padding>
+                                    <Insets top="11" right="16" bottom="11" left="16"/>
+                                </padding>
+                                <Label fx:id="meaningsHeadingLabel" styleClass="dictionary-section-heading"
+                                       minHeight="-Infinity"/>
+                                <Label fx:id="primaryMeaningsLabel" styleClass="dictionary-primary-meaning"
+                                       wrapText="true" minHeight="-Infinity"/>
+                                <Label fx:id="secondaryMeaningsHeadingLabel" styleClass="dictionary-sub-heading"
+                                       minHeight="-Infinity"/>
+                                <Label fx:id="secondaryMeaningsLabel" styleClass="dictionary-secondary-meaning"
+                                       wrapText="true" minHeight="-Infinity"/>
+                            </VBox>
+
+                            <VBox fx:id="exampleSectionBox" spacing="6" styleClass="dictionary-section-card">
+                                <padding>
+                                    <Insets top="11" right="16" bottom="11" left="16"/>
+                                </padding>
+                                <HBox alignment="CENTER_LEFT" spacing="8">
+                                    <Label fx:id="exampleHeadingLabel" styleClass="dictionary-section-heading"
+                                           minHeight="-Infinity"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Button fx:id="speakExampleButton" styleClass="secondary-button"
+                                            minWidth="-Infinity" onAction="#handleSpeakExample"/>
+                                </HBox>
+                                <Label fx:id="exampleSentenceLabel" styleClass="dictionary-example-sentence"
+                                       wrapText="true" minHeight="-Infinity"/>
+                                <Label fx:id="exampleReadingLabel" styleClass="dictionary-example-reading"
+                                       wrapText="true" minHeight="-Infinity"/>
+                                <Label fx:id="exampleMeaningLabel" styleClass="dictionary-example-meaning"
+                                       wrapText="true" minHeight="-Infinity"/>
+                            </VBox>
+
+                            <VBox fx:id="kanjiSectionBox" spacing="6" styleClass="dictionary-section-card"
+                                  visible="false" managed="false">
+                                <padding>
+                                    <Insets top="11" right="16" bottom="11" left="16"/>
+                                </padding>
+                                <Label fx:id="kanjiSectionHeadingLabel" styleClass="dictionary-section-heading"
+                                       minHeight="-Infinity"/>
+                                <Label fx:id="kanjiSectionHintLabel" styleClass="dictionary-sub-heading"
+                                       wrapText="true" minHeight="-Infinity"/>
+                                <FlowPane fx:id="kanjiChipsPane" hgap="8" vgap="8" alignment="CENTER_LEFT"/>
+                            </VBox>
+                        </VBox>
+                    </StackPane>
+                </content>
+            </ScrollPane>
+        </items>
+    </SplitPane>
+</VBox>

@@ -54,11 +54,23 @@
                wrapText="true" minHeight="-Infinity" visible="false" managed="false"/>
     </HBox>
 
+    <VBox fx:id="queryKanjiStripBox" spacing="6" styleClass="dictionary-query-kanji-strip"
+          visible="false" managed="false">
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label fx:id="queryKanjiHeadingLabel" styleClass="dictionary-section-heading" minHeight="-Infinity"/>
+            <Label fx:id="queryKanjiHintLabel" styleClass="dictionary-sub-heading" wrapText="true" minHeight="-Infinity"/>
+        </HBox>
+        <FlowPane fx:id="queryKanjiChipsPane" hgap="8" vgap="8" alignment="CENTER_LEFT"/>
+    </VBox>
+
     <SplitPane fx:id="mainSplitPane" dividerPositions="0.37" VBox.vgrow="ALWAYS"
                styleClass="dictionary-split-pane">
         <items>
             <VBox spacing="8" styleClass="dictionary-results-pane" minWidth="260">
                 <ListView fx:id="resultsListView" VBox.vgrow="ALWAYS"
+                          styleClass="dictionary-results-list"/>
+                <ListView fx:id="kanjiResultsListView" VBox.vgrow="ALWAYS"
+                          visible="false" managed="false"
                           styleClass="dictionary-results-list"/>
             </VBox>
 
@@ -153,6 +165,74 @@
                                 <Label fx:id="kanjiSectionHintLabel" styleClass="dictionary-sub-heading"
                                        wrapText="true" minHeight="-Infinity"/>
                                 <FlowPane fx:id="kanjiChipsPane" hgap="8" vgap="8" alignment="CENTER_LEFT"/>
+                            </VBox>
+                        </VBox>
+
+                        <VBox fx:id="kanjiDetailContentBox" spacing="10" visible="false" managed="false"
+                              styleClass="dictionary-detail-content">
+                            <padding>
+                                <Insets top="14" right="18" bottom="16" left="18"/>
+                            </padding>
+
+                            <VBox spacing="8" styleClass="dictionary-hero-card">
+                                <padding>
+                                    <Insets top="12" right="16" bottom="12" left="16"/>
+                                </padding>
+                                <HBox alignment="CENTER_LEFT" spacing="10">
+                                    <Label fx:id="kanjiDetailCharLabel" styleClass="dictionary-hero-term"
+                                           minHeight="-Infinity"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Button fx:id="openKanjiBoardButton" styleClass="secondary-button"
+                                            minWidth="-Infinity" onAction="#handleOpenSelectedKanjiBoard"/>
+                                    <Button fx:id="addKanjiToDeckButton" styleClass="primary-button"
+                                            minWidth="-Infinity" onAction="#handleAddKanjiToDeck"/>
+                                </HBox>
+                                <FlowPane hgap="8" vgap="6" alignment="CENTER_LEFT">
+                                    <Label fx:id="kanjiDetailHanVietBadge" styleClass="dictionary-hanviet-badge"
+                                           minWidth="-Infinity" minHeight="-Infinity"/>
+                                    <Label fx:id="kanjiDetailJlptBadge" styleClass="dictionary-level-badge"
+                                           minWidth="-Infinity" minHeight="-Infinity"/>
+                                    <Label fx:id="kanjiDetailStrokesBadge" styleClass="dictionary-pos-badge"
+                                           minWidth="-Infinity" minHeight="-Infinity"/>
+                                    <Label fx:id="kanjiDetailGradeBadge" styleClass="dictionary-pos-badge"
+                                           minWidth="-Infinity" minHeight="-Infinity"/>
+                                </FlowPane>
+                            </VBox>
+
+                            <VBox spacing="6" styleClass="dictionary-section-card">
+                                <padding>
+                                    <Insets top="11" right="16" bottom="11" left="16"/>
+                                </padding>
+                                <Label fx:id="kanjiDetailOnyomiHeadingLabel" styleClass="dictionary-section-heading"
+                                       minHeight="-Infinity"/>
+                                <Label fx:id="kanjiDetailOnyomiLabel" styleClass="dictionary-example-sentence"
+                                       wrapText="true" minHeight="-Infinity"/>
+                                <Label fx:id="kanjiDetailKunyomiHeadingLabel" styleClass="dictionary-section-heading"
+                                       minHeight="-Infinity"/>
+                                <Label fx:id="kanjiDetailKunyomiLabel" styleClass="dictionary-example-sentence"
+                                       wrapText="true" minHeight="-Infinity"/>
+                            </VBox>
+
+                            <VBox spacing="6" styleClass="dictionary-section-card">
+                                <padding>
+                                    <Insets top="11" right="16" bottom="11" left="16"/>
+                                </padding>
+                                <Label fx:id="kanjiDetailMeaningsHeadingLabel" styleClass="dictionary-section-heading"
+                                       minHeight="-Infinity"/>
+                                <Label fx:id="kanjiDetailPrimaryMeaningsLabel" styleClass="dictionary-primary-meaning"
+                                       wrapText="true" minHeight="-Infinity"/>
+                                <Label fx:id="kanjiDetailSecondaryMeaningsLabel" styleClass="dictionary-secondary-meaning"
+                                       wrapText="true" minHeight="-Infinity"/>
+                            </VBox>
+
+                            <VBox fx:id="kanjiDetailRadicalsBox" spacing="6" styleClass="dictionary-section-card">
+                                <padding>
+                                    <Insets top="11" right="16" bottom="11" left="16"/>
+                                </padding>
+                                <Label fx:id="kanjiDetailRadicalsHeadingLabel" styleClass="dictionary-section-heading"
+                                       minHeight="-Infinity"/>
+                                <Label fx:id="kanjiDetailRadicalsLabel" styleClass="dictionary-secondary-meaning"
+                                       wrapText="true" minHeight="-Infinity"/>
                             </VBox>
                         </VBox>
                     </StackPane>

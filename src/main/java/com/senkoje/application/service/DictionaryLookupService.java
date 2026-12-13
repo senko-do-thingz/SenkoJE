@@ -143,7 +143,7 @@ public class DictionaryLookupService {
         );
 
         List<DictionaryEntry> entries = dictionaryRepository.search(normalized);
-        List<String> extractedKanji = extractUniqueKanjiFromEntries(entries);
+        List<String> extractedKanji = extractUniqueKanji(query.rawQuery(), entries);
         boolean usedRelaxedRomajiMatch = detectRelaxedRomajiMatch(entries, normalized);
         return new DictionarySearchResult(query, entries, extractedKanji, usedRelaxedRomajiMatch);
     }
@@ -154,21 +154,25 @@ public class DictionaryLookupService {
         return new DictionarySearchResult(query, entries, List.of(), false);
     }
 
-    private static List<String> extractUniqueKanjiFromEntries(List<DictionaryEntry> entries) {
-        if (entries.isEmpty()) {
-            return List.of();
-        }
+    private static List<String> extractUniqueKanji(String rawQuery, List<DictionaryEntry> entries) {
         Set<String> kanjiSet = new LinkedHashSet<>();
+        collectKanji(rawQuery, kanjiSet);
         for (DictionaryEntry entry : entries) {
-            String term = entry.term();
-            for (int i = 0; i < term.length(); i++) {
-                char ch = term.charAt(i);
-                if (KanaConverter.isKanji(ch)) {
-                    kanjiSet.add(String.valueOf(ch));
-                }
-            }
+            collectKanji(entry.term(), kanjiSet);
         }
         return List.copyOf(kanjiSet);
+    }
+
+    private static void collectKanji(String text, Set<String> target) {
+        if (text == null || text.isEmpty()) {
+            return;
+        }
+        for (int i = 0; i < text.length(); i++) {
+            char ch = text.charAt(i);
+            if (KanaConverter.isKanji(ch)) {
+                target.add(String.valueOf(ch));
+            }
+        }
     }
 
     private static boolean detectRelaxedRomajiMatch(

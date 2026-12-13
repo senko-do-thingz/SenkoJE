@@ -1,0 +1,503 @@
+{
+  "schema_version": "1.0",
+  "exported_at": "2026-01-01T00:00:00Z",
+  "generator": "SenkoJE",
+  "deck": {
+    "title": "Từ vựng tiếng Anh cơ bản CEFR A1",
+    "target_language": "EN",
+    "definition_language": "vi",
+    "level": "A1",
+    "description": "Từ vựng tiếng Anh nền tảng về chào hỏi, gia đình, học tập và sinh hoạt hằng ngày chuẩn CEFR A1.",
+    "settings": {
+      "desired_retention": 0.9,
+      "maximum_interval": 36500,
+      "new_cards_per_day": 20,
+      "maximum_reviews_per_day": 200,
+      "learning_steps": "1m,10m",
+      "relearning_steps": "10m",
+      "enable_fuzzing": true
+    }
+  },
+  "cards": [
+    {
+      "term": "morning",
+      "reading": "/ˈmɔːr.nɪŋ/",
+      "meaning": "buổi sáng",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈmɔːr.nɪŋ/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "buổi sáng",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "the early part of the day",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "I drink warm water every morning.",
+          "translation": "Tôi uống nước ấm mỗi buổi sáng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "family",
+      "reading": "/ˈfæm.əl.i/",
+      "meaning": "gia đình",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈfæm.əl.i/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "gia đình",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "parents and children living together",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "My family has dinner together at seven.",
+          "translation": "Gia đình tôi ăn tối cùng nhau lúc bảy giờ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "friend",
+      "reading": "/frend/",
+      "meaning": "bạn bè, người bạn",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/frend/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "bạn bè, người bạn",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a person you know well and like",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "She is my best friend from school.",
+          "translation": "Cô ấy là người bạn thân nhất của tôi từ thời đi học.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "notebook",
+      "reading": "/ˈnoʊt.bʊk/",
+      "meaning": "cuốn sổ tay, quyển vở",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈnoʊt.bʊk/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "cuốn sổ tay, quyển vở",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a book of blank pages for writing notes",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Write new words in your notebook.",
+          "translation": "Hãy viết các từ mới vào cuốn sổ tay của bạn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "library",
+      "reading": "/ˈlaɪ.brer.i/",
+      "meaning": "thư viện",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈlaɪ.brer.i/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "thư viện",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a building where books are kept for reading",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The city library opens at eight o'clock.",
+          "translation": "Thư viện thành phố mở cửa lúc tám giờ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "study",
+      "reading": "/ˈstʌd.i/",
+      "meaning": "học tập, nghiên cứu",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈstʌd.i/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "học tập, nghiên cứu",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to spend time learning about a subject",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "I study English for thirty minutes every evening.",
+          "translation": "Tôi học tiếng Anh ba mươi phút mỗi tối.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "listen",
+      "reading": "/ˈlɪs.ən/",
+      "meaning": "lắng nghe",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈlɪs.ən/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "lắng nghe",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to pay attention to sound or speech",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Please listen carefully to the pronunciation.",
+          "translation": "Xin hãy lắng nghe cẩn thận cách phát âm.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "speak",
+      "reading": "/spiːk/",
+      "meaning": "nói, phát biểu",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/spiːk/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "nói, phát biểu",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to say words in a language",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Can you speak a little more slowly?",
+          "translation": "Bạn có thể nói chậm hơn một chút không?",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "travel",
+      "reading": "/ˈtræv.əl/",
+      "meaning": "đi du lịch, di chuyển",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈtræv.əl/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "đi du lịch, di chuyển",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to go from one place to another",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "We want to travel to Japan next spring.",
+          "translation": "Chúng tôi muốn đi du lịch Nhật Bản vào mùa xuân tới.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "weather",
+      "reading": "/ˈweð.ər/",
+      "meaning": "thời tiết",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈweð.ər/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "thời tiết",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "the state of the air outside such as rain or sun",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The weather is sunny and cool today.",
+          "translation": "Hôm nay thời tiết nắng và mát mẻ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "happy",
+      "reading": "/ˈhæp.i/",
+      "meaning": "vui vẻ, hạnh phúc",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈhæp.i/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "vui vẻ, hạnh phúc",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "feeling or showing pleasure",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "I am happy to meet you.",
+          "translation": "Tôi rất vui được gặp bạn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "quiet",
+      "reading": "/ˈkwaɪ.ət/",
+      "meaning": "yên tĩnh",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈkwaɪ.ət/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "yên tĩnh",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "making very little noise",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "This cafe is quiet and comfortable.",
+          "translation": "Quán cà phê này yên tĩnh và thoải mái.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "always",
+      "reading": "/ˈɔːl.weɪz/",
+      "meaning": "luôn luôn",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Adverb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈɔːl.weɪz/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "luôn luôn",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "at all times; on every occasion",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "He always checks his schedule before sleep.",
+          "translation": "Anh ấy luôn kiểm tra lịch trình trước khi đi ngủ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "question",
+      "reading": "/ˈkwes.tʃən/",
+      "meaning": "câu hỏi",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈkwes.tʃən/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "câu hỏi",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a sentence asked to get information",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Feel free to ask any question in class.",
+          "translation": "Cứ thoải mái đặt bất kỳ câu hỏi nào trong lớp.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "answer",
+      "reading": "/ˈæn.sər/",
+      "meaning": "câu trả lời; trả lời",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈæn.sər/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "câu trả lời; trả lời",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a reply to a question",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Check the answer on the back of the card.",
+          "translation": "Hãy kiểm tra câu trả lời ở mặt sau của thẻ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,503 @@
+{
+  "schema_version": "1.0",
+  "exported_at": "2026-01-01T00:00:00Z",
+  "generator": "SenkoJE",
+  "deck": {
+    "title": "Từ vựng tiếng Anh sơ cấp CEFR A2",
+    "target_language": "EN",
+    "definition_language": "vi",
+    "level": "A2",
+    "description": "Từ vựng giao tiếp thực tế về thói quen, công việc, mua sắm, kế hoạch và sức khỏe chuẩn CEFR A2.",
+    "settings": {
+      "desired_retention": 0.9,
+      "maximum_interval": 36500,
+      "new_cards_per_day": 20,
+      "maximum_reviews_per_day": 200,
+      "learning_steps": "1m,10m",
+      "relearning_steps": "10m",
+      "enable_fuzzing": true
+    }
+  },
+  "cards": [
+    {
+      "term": "schedule",
+      "reading": "/ˈskedʒ.uːl/",
+      "meaning": "lịch trình, thời gian biểu",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈskedʒ.uːl/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "lịch trình, thời gian biểu",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a plan of times for tasks or events",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "She follows a clear study schedule every week.",
+          "translation": "Cô ấy tuân theo một lịch học rõ ràng mỗi tuần.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "habit",
+      "reading": "/ˈhæb.ɪt/",
+      "meaning": "thói quen",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈhæb.ɪt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "thói quen",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "something you do regularly",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Reading before bed is a healthy habit.",
+          "translation": "Đọc sách trước khi ngủ là một thói quen lành mạnh.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "improve",
+      "reading": "/ɪmˈpruːv/",
+      "meaning": "cải thiện, tiến bộ",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ɪmˈpruːv/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "cải thiện, tiến bộ",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to become or make better",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Daily listening will improve your accent.",
+          "translation": "Nghe hằng ngày sẽ cải thiện giọng nói của bạn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "prepare",
+      "reading": "/prɪˈper/",
+      "meaning": "chuẩn bị",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/prɪˈper/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "chuẩn bị",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to make ready for an event or task",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "We need to prepare for the presentation tomorrow.",
+          "translation": "Chúng ta cần chuẩn bị cho bài thuyết trình ngày mai.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "remember",
+      "reading": "/rɪˈmem.bər/",
+      "meaning": "ghi nhớ, nhớ lại",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/rɪˈmem.bər/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "ghi nhớ, nhớ lại",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to keep a fact or memory in mind",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Example sentences help me remember new words.",
+          "translation": "Các câu ví dụ giúp tôi nhớ từ mới.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "explain",
+      "reading": "/ɪkˈspleɪn/",
+      "meaning": "giải thích",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ɪkˈspleɪn/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "giải thích",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to make something clear and easy to understand",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Could you explain this grammar rule again?",
+          "translation": "Bạn có thể giải thích lại quy tắc ngữ pháp này không?",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "decide",
+      "reading": "/dɪˈsaɪd/",
+      "meaning": "quyết định",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/dɪˈsaɪd/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "quyết định",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to choose after thinking",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "They decided to learn both Japanese and English.",
+          "translation": "Họ đã quyết định học cả tiếng Nhật và tiếng Anh.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "useful",
+      "reading": "/ˈjuːs.fəl/",
+      "meaning": "hữu ích",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈjuːs.fəl/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "hữu ích",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "helpful for doing or achieving something",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "An offline dictionary is very useful while traveling.",
+          "translation": "Một cuốn từ điển ngoại tuyến rất hữu ích khi đi du lịch.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "careful",
+      "reading": "/ˈker.fəl/",
+      "meaning": "cẩn thận",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈker.fəl/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "cẩn thận",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "giving attention to avoid mistakes",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Be careful with similar-looking Kanji.",
+          "translation": "Hãy cẩn thận với các chữ Kanji trông giống nhau.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "comfortable",
+      "reading": "/ˈkʌm.fər.tə.bəl/",
+      "meaning": "thoải mái, dễ chịu",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈkʌm.fər.tə.bəl/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "thoải mái, dễ chịu",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "relaxed and free from discomfort",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Dark mode is comfortable for my eyes at night.",
+          "translation": "Chế độ tối rất dễ chịu cho mắt tôi vào ban đêm.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "experience",
+      "reading": "/ɪkˈspɪr.i.əns/",
+      "meaning": "kinh nghiệm, trải nghiệm",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ɪkˈspɪr.i.əns/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "kinh nghiệm, trải nghiệm",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "knowledge or skill gained from doing something",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Living abroad was an unforgettable experience.",
+          "translation": "Sống ở nước ngoài là một trải nghiệm khó quên.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "progress",
+      "reading": "/ˈprɑː.ɡres/",
+      "meaning": "sự tiến bộ, tiến độ",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈprɑː.ɡres/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "sự tiến bộ, tiến độ",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "forward movement toward a goal",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "You can track your daily progress on the dashboard.",
+          "translation": "Bạn có thể theo dõi tiến bộ hằng ngày trên bảng tổng quan.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "advice",
+      "reading": "/ədˈvaɪs/",
+      "meaning": "lời khuyên",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ədˈvaɪs/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "lời khuyên",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a suggestion about what someone should do",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Thank you for your helpful advice.",
+          "translation": "Cảm ơn lời khuyên hữu ích của bạn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "culture",
+      "reading": "/ˈkʌl.tʃər/",
+      "meaning": "văn hóa",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈkʌl.tʃər/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "văn hóa",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "the customs, arts, and beliefs of a society",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Learning a language opens a window to its culture.",
+          "translation": "Học một ngôn ngữ mở ra cánh cửa đến với nền văn hóa của nó.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "local",
+      "reading": "/ˈloʊ.kəl/",
+      "meaning": "địa phương, cục bộ",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈloʊ.kəl/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "địa phương, cục bộ",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "belonging to a nearby area or device",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "All your study data stays in local storage.",
+          "translation": "Mọi dữ liệu học tập của bạn đều ở trong bộ nhớ cục bộ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    }
+  ]
+}

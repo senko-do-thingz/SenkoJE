@@ -1,0 +1,503 @@
+{
+  "schema_version": "1.0",
+  "exported_at": "2026-01-01T00:00:00Z",
+  "generator": "SenkoJE",
+  "deck": {
+    "title": "Từ vựng tiếng Anh tinh thông CEFR C2",
+    "target_language": "EN",
+    "definition_language": "vi",
+    "level": "C2",
+    "description": "Từ vựng tinh tế, học thuật bậc cao và biểu đạt sắc sảo chuẩn CEFR C2.",
+    "settings": {
+      "desired_retention": 0.9,
+      "maximum_interval": 36500,
+      "new_cards_per_day": 20,
+      "maximum_reviews_per_day": 200,
+      "learning_steps": "1m,10m",
+      "relearning_steps": "10m",
+      "enable_fuzzing": true
+    }
+  },
+  "cards": [
+    {
+      "term": "perspicacious",
+      "reading": "/ˌpɝː.spəˈkeɪ.ʃəs/",
+      "meaning": "sắc sảo, tinh tường, thấu đáo",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˌpɝː.spəˈkeɪ.ʃəs/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "sắc sảo, tinh tường, thấu đáo",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "having a ready insight into and understanding of complex matters",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Her perspicacious critique uncovered a subtle flaw in the model.",
+          "translation": "Nhận xét sắc sảo của cô ấy đã phát hiện ra một khiếm khuyết tinh vi trong mô hình.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "erudite",
+      "reading": "/ˈer.jə.daɪt/",
+      "meaning": "uyên bác, học rộng",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈer.jə.daɪt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "uyên bác, học rộng",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "having or showing great scholarly knowledge",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The professor delivered an erudite lecture on classical Japanese syntax.",
+          "translation": "Vị giáo sư đã có bài giảng uyên bác về cú pháp tiếng Nhật cổ điển.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "ephemeral",
+      "reading": "/ɪˈfem.ɚ.əl/",
+      "meaning": "phù du, ngắn ngủi, chóng qua",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ɪˈfem.ɚ.əl/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "phù du, ngắn ngủi, chóng qua",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "lasting for a very short time",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Without spaced review, rote memorization proves ephemeral.",
+          "translation": "Không có ôn tập ngắt quãng, việc học vẹt tỏ ra rất chóng phai.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "quintessential",
+      "reading": "/ˌkwɪn.təˈsen.ʃəl/",
+      "meaning": "tinh túy nhất, điển hình nhất",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˌkwɪn.təˈsen.ʃəl/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tinh túy nhất, điển hình nhất",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "representing the most perfect example of a quality or class",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Kyoto remains the quintessential expression of traditional Japanese aesthetics.",
+          "translation": "Kyoto vẫn là biểu hiện tinh túy nhất của thẩm mỹ truyền thống Nhật Bản.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "fastidious",
+      "reading": "/fæˈstɪd.i.əs/",
+      "meaning": "khó tính, cầu toàn, cực kỳ kỹ lưỡng",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/fæˈstɪd.i.əs/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "khó tính, cầu toàn, cực kỳ kỹ lưỡng",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "very attentive to accuracy and cleanliness of detail",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "A fastidious typographer notices even slight alignment drift.",
+          "translation": "Một nhà thiết kế chữ cầu toàn nhận ra ngay cả độ lệch căn lề nhỏ nhất.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "equanimity",
+      "reading": "/ˌek.wəˈnɪm.ə.ti/",
+      "meaning": "sự điềm tĩnh, bình thản trước áp lực",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˌek.wəˈnɪm.ə.ti/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "sự điềm tĩnh, bình thản trước áp lực",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "mental calmness and composure in difficult situations",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "He handled the unexpected production outage with admirable equanimity.",
+          "translation": "Anh ấy xử lý sự cố vận hành bất ngờ với sự điềm tĩnh đáng ngưỡng mộ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "recalcitrant",
+      "reading": "/rɪˈkæl.sɪ.trənt/",
+      "meaning": "bướng bỉnh, khó uốn nắn, khó xử lý",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/rɪˈkæl.sɪ.trənt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "bướng bỉnh, khó uốn nắn, khó xử lý",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "stubbornly resistant to authority or control",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "A few recalcitrant Kanji require extra mnemonic imagery.",
+          "translation": "Một vài chữ Kanji khó nhớ đòi hỏi thêm hình ảnh gợi nhớ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "verisimilitude",
+      "reading": "/ˌver.ə.sɪˈmɪl.ə.tuːd/",
+      "meaning": "tính chân thực như đời thực",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˌver.ə.sɪˈmɪl.ə.tuːd/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tính chân thực như đời thực",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "the appearance of being true or real",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Natural dialogue lends verisimilitude to language textbooks.",
+          "translation": "Hội thoại tự nhiên mang lại tính chân thực cho sách giáo khoa ngoại ngữ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "ameliorate",
+      "reading": "/əˈmiːl.jə.reɪt/",
+      "meaning": "cải thiện, làm giảm nhẹ điều xấu",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/əˈmiːl.jə.reɪt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "cải thiện, làm giảm nhẹ điều xấu",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to make a bad or unsatisfactory situation better",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Built-in starter packs ameliorate the empty-library cold-start problem.",
+          "translation": "Các gói khởi đầu tích hợp giúp khắc phục vấn đề thư viện trống ban đầu.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "cogent",
+      "reading": "/ˈkoʊ.dʒənt/",
+      "meaning": "thuyết phục, sắc bén và logic",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈkoʊ.dʒənt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "thuyết phục, sắc bén và logic",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "clear, logical, and convincing",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "She presented a cogent argument for keeping the app completely offline.",
+          "translation": "Cô ấy đưa ra lập luận thuyết phục về việc giữ ứng dụng hoàn toàn ngoại tuyến.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "parsimonious",
+      "reading": "/ˌpɑːr.səˈmoʊ.ni.əs/",
+      "meaning": "tiết kiệm tối đa, tinh gọn (trong lý thuyết/tài nguyên)",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˌpɑːr.səˈmoʊ.ni.əs/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tiết kiệm tối đa, tinh gọn (trong lý thuyết/tài nguyên)",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "extremely frugal or economical in design or expenditure",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "A parsimonious schema avoids redundant tables and sync bugs.",
+          "translation": "Một lược đồ tinh gọn tránh được các bảng dư thừa và lỗi đồng bộ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "trenchant",
+      "reading": "/ˈtren.tʃənt/",
+      "meaning": "sắc bén, thẳng thắn và sâu sắc",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈtren.tʃənt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "sắc bén, thẳng thắn và sâu sắc",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "vigorous, incisive, and sharply clear in expression",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "His trenchant review cut straight to the root architectural issue.",
+          "translation": "Bài đánh giá sắc bén của anh ấy đi thẳng vào vấn đề kiến trúc gốc rễ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "obfuscate",
+      "reading": "/ˈɑːb.fʌs.keɪt/",
+      "meaning": "làm rối rắm, làm lu mờ ý nghĩa",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈɑːb.fʌs.keɪt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "làm rối rắm, làm lu mờ ý nghĩa",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to render obscure, unclear, or unintelligible",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Overly dense jargon can obfuscate simple grammatical principles.",
+          "translation": "Thuật ngữ quá dày đặc có thể làm lu mờ các nguyên lý ngữ pháp đơn giản.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "corroborate",
+      "reading": "/kəˈrɑː.bə.reɪt/",
+      "meaning": "chứng thực, củng cố thêm bằng chứng",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/kəˈrɑː.bə.reɪt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "chứng thực, củng cố thêm bằng chứng",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to confirm or give support to a statement or finding",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Cross-platform CI runs corroborate the stability of the desktop bundle.",
+          "translation": "Các lượt chạy CI đa nền tảng chứng thực độ ổn định của gói ứng dụng desktop.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "ineffable",
+      "reading": "/ɪnˈef.ə.bəl/",
+      "meaning": "khôn tả, khó diễn đạt hết bằng lời",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ɪnˈef.ə.bəl/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "khôn tả, khó diễn đạt hết bằng lời",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "too great or extreme to be expressed in words",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Reading your first full Japanese novel without a dictionary brings ineffable joy.",
+          "translation": "Đọc trọn cuốn tiểu thuyết tiếng Nhật đầu tiên mà không cần từ điển mang lại niềm vui khôn tả.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    }
+  ]
+}

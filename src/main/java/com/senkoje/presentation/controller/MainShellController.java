@@ -27,7 +27,7 @@ import javafx.scene.layout.VBox;
 
 /**
  * Bộ điều khiển khung ứng dụng chính với thanh điều hướng bên trái có thể thu gọn
- * và vùng hiển thị trung tâm cho 8 khu vực chức năng của SenkoJE.
+ * và vùng hiển thị trung tâm cho 9 khu vực chức năng của SenkoJE.
  */
 public class MainShellController {
 
@@ -76,6 +76,9 @@ public class MainShellController {
     private Button navDictionaryButton;
 
     @FXML
+    private Button navLibraryButton;
+
+    @FXML
     private Button navCardsButton;
 
     @FXML
@@ -107,6 +110,7 @@ public class MainShellController {
         navigationButtons.put(NavigationSection.STUDY, navStudyButton);
         navigationButtons.put(NavigationSection.READING_SANDBOX, navReadingButton);
         navigationButtons.put(NavigationSection.DICTIONARY, navDictionaryButton);
+        navigationButtons.put(NavigationSection.LIBRARY, navLibraryButton);
         navigationButtons.put(NavigationSection.CARD_BROWSER, navCardsButton);
         navigationButtons.put(NavigationSection.IMPORT_EXPORT, navImportExportButton);
         navigationButtons.put(NavigationSection.SETTINGS, navSettingsButton);
@@ -146,6 +150,11 @@ public class MainShellController {
     @FXML
     private void handleNavigateDictionary() {
         navigateTo(NavigationSection.DICTIONARY);
+    }
+
+    @FXML
+    private void handleNavigateLibrary() {
+        navigateTo(NavigationSection.LIBRARY);
     }
 
     @FXML
@@ -331,6 +340,17 @@ public class MainShellController {
                     localizationManager,
                     container.getThemeManager(),
                     container.getBackgroundTaskExecutor()
+            ));
+            case LIBRARY -> loadFxml("/fxml/curriculum-library-view.fxml", new CurriculumLibraryController(
+                    container.getCurriculumLibraryService(),
+                    container.getKanjiLookupService(),
+                    container.getDeckService(),
+                    container.getCardService(),
+                    container.getTtsManager(),
+                    localizationManager,
+                    container.getThemeManager(),
+                    container.getBackgroundTaskExecutor(),
+                    this::openStudyForDeck
             ));
             case CARD_BROWSER -> loadFxml("/fxml/card-browser-view.fxml", new CardBrowserController(
                     container.getDeckService(),

@@ -1,0 +1,197 @@
+package com.senkoje.application.service;
+
+import com.senkoje.domain.model.KanjiDataSource;
+import com.senkoje.domain.model.KanjiInfo;
+import com.senkoje.domain.repository.KanjiCacheRepository;
+import com.senkoje.infrastructure.kanji.OfflineKanjiDatasetService;
+import com.senkoje.infrastructure.kanji.OnlineKanjiApiClient;
+import java.time.Clock;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.Set;
+
+/**
+ * Dịch vụ điều phối tra cứu chữ Hán theo kiến trúc ưu tiên ngoại tuyến (offline-first):
+ * 1. Bộ nhớ đệm SQLite cục bộ (kanji_cache)
+ * 2. Bộ dữ liệu 2.136 Jouyou Kanji ngoại tuyến đóng gói sẵn
+ * 3. Trình khách API trực tuyến tùy chọn (chỉ gọi khi người dùng đã bật trong Cài đặt) và ghi đệm vào SQLite.
+ */
+public class KanjiLookupService {
+
+    private final KanjiCacheRepository kanjiCacheRepository;
+    private final OfflineKanjiDatasetService offlineDatasetService;
+    private final OnlineKanjiApiClient onlineApiClient;
+    private final AppSettingsService appSettingsService;
+    private final Clock clock;
+
+    /**
+     * Khởi tạo dịch vụ tra cứu chữ Hán với đầy đủ tầng lưu đệm, tập dữ liệu ngoại tuyến và trình khách API tùy chọn.
+     *
+     * @param kanjiCacheRepository kho lưu trữ bộ nhớ đệm SQLite cục bộ
+     * @param offlineDatasetService dịch vụ tra cứu 2.136 Jouyou Kanji ngoại tuyến
+     * @param onlineApiClient trình khách API trực tuyến tùy chọn (có thể null trong chế độ thuần ngoại tuyến)
+     * @param appSettingsService dịch vụ đọc tùy chọn bật/tắt tra cứu trực tuyến
+     * @param clock nguồn đồng hồ ứng dụng
+     */
+    public KanjiLookupService(
+            KanjiCacheRepository kanjiCacheRepository,
+            OfflineKanjiDatasetService offlineDatasetService,
+            OnlineKanjiApiClient onlineApiClient,
+            AppSettingsService appSettingsService,
+            Clock clock
+    ) {
+        this.kanjiCacheRepository = Objects.requireNonNull(
+                kanjiCacheRepository, "kanjiCacheRepository must not be null");
+        this.offlineDatasetService = Objects.requireNonNull(
+                offlineDatasetService, "offlineDatasetService must not be null");
+        this.onlineApiClient = onlineApiClient;
+        this.appSettingsService = Objects.requireNonNull(
+                appSettingsService, "appSettingsService must not be null");
+        this.clock = Objects.requireNonNull(clock, "clock must not be null");
+    }
+
+    /**
+     * Tra cứu thông tin chữ Hán theo thứ tự ưu tiên: SQLite cache -> Tập dữ liệu ngoại tuyến -> API trực tuyến (nếu được bật).
+     *
+     * @param kanjiChar ký tự chữ Hán cần tra cứu
+     * @return thông tin chữ Hán nếu tìm thấy
+     */
+    public Optional<KanjiInfo> lookup(String kanjiChar) {
+        String normalized = normalizeKanji(kanjiChar);
+        if (normalized == null) {
+            return Optional.empty();
+        }
+
+        // Bước 1: Kiểm tra bộ nhớ đệm SQLite cục bộ trước
+        Optional<KanjiInfo> cached = kanjiCacheRepository.findByKanji(normalized);
+        if (cached.isPresent()) {
+            return cached;
+        }
+
+        // Bước 2: Tra cứu tức thì trong tập dữ liệu 2.136 Jouyou Kanji ngoại tuyến
+        Optional<KanjiInfo> offline = offlineDatasetService.findByKanji(normalized);
+        if (offline.isPresent()) {
+            return offline;
+        }
+
+        // Bước 3: Chỉ gọi API trực tuyến khi người dùng chủ động bật tùy chọn onlineKanjiLookupEnabled
+        if (!isOnlineLookupAllowed()) {
+            return Optional.empty();
+        }
+        return fetchAndCacheOnline(normalized, Optional.empty());
+    }
+
+    /**
+     * Chủ động làm mới thông tin chữ Hán từ API trực tuyến khi người dùng nhấn nút tải trực tuyến trong hộp thoại chi tiết.
+     * Nếu tùy chọn trực tuyến đang tắt hoặc mất mạng, tự động quay về dữ liệu cục bộ sẵn có.
+     *
+     * @param kanjiChar ký tự chữ Hán cần làm mới
+     * @return thông tin chữ Hán mới nhất hoặc dữ liệu dự phòng cục bộ
+     */
+    public Optional<KanjiInfo> refreshOnline(String kanjiChar) {
+        String normalized = normalizeKanji(kanjiChar);
+        if (normalized == null) {
+            return Optional.empty();
+        }
+        if (!isOnlineLookupAllowed()) {
+            return lookup(normalized);
+        }
+        Optional<KanjiInfo> offlineFallback = offlineDatasetService.findByKanji(normalized);
+        Optional<KanjiInfo> fetched = fetchAndCacheOnline(normalized, offlineFallback);
+        if (fetched.isPresent()) {
+            return fetched;
+        }
+        // Nếu mất mạng hoặc API lỗi, dự phòng an toàn bằng dữ liệu trong cache hoặc tập ngoại tuyến
+        return kanjiCacheRepository.findByKanji(normalized).or(() -> offlineFallback);
+    }
+
+    /**
+     * Kiểm tra tùy chọn tra cứu Kanji trực tuyến có đang được người dùng bật hay không.
+     *
+     * @return true nếu được phép gọi API trực tuyến
+     */
+    public boolean isOnlineLookupEnabled() {
+        return appSettingsService.isOnlineKanjiLookupEnabled();
+    }
+
+    /**
+     * Trích xuất danh sách các ký tự chữ Hán (Kanji) duy nhất theo đúng thứ tự xuất hiện trong văn bản đầu vào.
+     *
+     * @param text chuỗi tiếng Nhật cần trích xuất chữ Hán
+     * @return danh sách ký tự Kanji duy nhất
+     */
+    public static List<String> extractUniqueKanji(String text) {
+        if (text == null || text.isBlank()) {
+            return List.of();
+        }
+        Set<String> seen = new LinkedHashSet<>();
+        text.codePoints().forEach(codePoint -> {
+            if (isKanjiCodePoint(codePoint)) {
+                seen.add(new String(Character.toChars(codePoint)));
+            }
+        });
+        return new ArrayList<>(seen);
+    }
+
+    /**
+     * Kiểm tra một mã điểm Unicode có thuộc nhóm chữ Hán (CJK Unified Ideographs) hay không.
+     *
+     * @param codePoint mã điểm Unicode cần kiểm tra
+     * @return true nếu là chữ Hán
+     */
+    public static boolean isKanjiCodePoint(int codePoint) {
+        Character.UnicodeBlock block = Character.UnicodeBlock.of(codePoint);
+        return block == Character.UnicodeBlock.CJK_UNIFIED_IDEOGRAPHS
+                || block == Character.UnicodeBlock.CJK_UNIFIED_IDEOGRAPHS_EXTENSION_A
+                || block == Character.UnicodeBlock.CJK_UNIFIED_IDEOGRAPHS_EXTENSION_B
+                || block == Character.UnicodeBlock.CJK_COMPATIBILITY_IDEOGRAPHS;
+    }
+
+    private boolean isOnlineLookupAllowed() {
+        return onlineApiClient != null && appSettingsService.isOnlineKanjiLookupEnabled();
+    }
+
+    private Optional<KanjiInfo> fetchAndCacheOnline(String normalizedKanji, Optional<KanjiInfo> offlineFallback) {
+        Optional<KanjiInfo> fetchedOpt = onlineApiClient.fetchKanji(normalizedKanji);
+        if (fetchedOpt.isEmpty()) {
+            return Optional.empty();
+        }
+        KanjiInfo fetched = fetchedOpt.get();
+        // Giữ lại danh sách bộ thủ từ dữ liệu ngoại tuyến nếu API trực tuyến không cung cấp trường radicals
+        List<String> mergedRadicals = fetched.radicals().isEmpty() && offlineFallback.isPresent()
+                ? offlineFallback.get().radicals()
+                : fetched.radicals();
+        KanjiInfo enriched = new KanjiInfo(
+                fetched.kanji(),
+                fetched.strokes() > 0 ? fetched.strokes()
+                        : offlineFallback.map(KanjiInfo::strokes).orElse(0),
+                fetched.jlptLevel() != null ? fetched.jlptLevel()
+                        : offlineFallback.map(KanjiInfo::jlptLevel).orElse(null),
+                fetched.grade() != null ? fetched.grade()
+                        : offlineFallback.map(KanjiInfo::grade).orElse(null),
+                mergedRadicals,
+                fetched.onyomi().isEmpty() && offlineFallback.isPresent()
+                        ? offlineFallback.get().onyomi() : fetched.onyomi(),
+                fetched.kunyomi().isEmpty() && offlineFallback.isPresent()
+                        ? offlineFallback.get().kunyomi() : fetched.kunyomi(),
+                fetched.meanings().isEmpty() && offlineFallback.isPresent()
+                        ? offlineFallback.get().meanings() : fetched.meanings(),
+                KanjiDataSource.ONLINE_API,
+                fetched.fetchedAt() == null ? clock.instant() : fetched.fetchedAt()
+        );
+        kanjiCacheRepository.save(enriched);
+        return Optional.of(enriched);
+    }
+
+    private static String normalizeKanji(String raw) {
+        if (raw == null || raw.isBlank()) {
+            return null;
+        }
+        String trimmed = raw.trim();
+        int firstCodePoint = trimmed.codePointAt(0);
+        return new String(Character.toChars(firstCodePoint));
+    }
+}

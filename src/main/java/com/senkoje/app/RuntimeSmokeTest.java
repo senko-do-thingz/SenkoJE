@@ -3,6 +3,8 @@ package com.senkoje.app;
 import com.senkoje.domain.model.Deck;
 import com.senkoje.domain.model.DeckSettings;
 import com.senkoje.domain.model.DefinitionLanguage;
+import com.senkoje.domain.model.KanjiDataSource;
+import com.senkoje.domain.model.KanjiInfo;
 import com.senkoje.domain.model.ProficiencyLevel;
 import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.infrastructure.config.AppDataPathResolver;
@@ -107,6 +109,18 @@ public final class RuntimeSmokeTest {
                 container.getVocabularyCsvExporter().exportCards(List.of(), csvPath);
                 if (!Files.exists(csvPath)) {
                     throw new IllegalStateException("CSV export verification failed");
+                }
+
+                // Bước 7: Kiểm tra tra cứu chữ Hán ngoại tuyến và mô-đun java.net.http / TLS trong runtime jlink
+                KanjiInfo sunKanji = container.getKanjiLookupService().lookup("日")
+                        .orElseThrow(() -> new IllegalStateException("Offline kanji dataset lookup failed"));
+                if (sunKanji.strokes() != 4 || sunKanji.source() != KanjiDataSource.OFFLINE_DATASET) {
+                    throw new IllegalStateException("Unexpected offline kanji lookup result: " + sunKanji);
+                }
+                try {
+                    Class.forName("java.net.http.HttpClient");
+                } catch (ClassNotFoundException exception) {
+                    throw new IllegalStateException("java.net.http module missing from jlink runtime", exception);
                 }
             }
 

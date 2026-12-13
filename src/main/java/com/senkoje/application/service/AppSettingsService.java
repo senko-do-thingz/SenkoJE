@@ -32,6 +32,7 @@ public class AppSettingsService {
     public static final String KEY_TYPING_EN_CASE_INSENSITIVE = "typing.en.case_insensitive";
     public static final String KEY_TYPING_EN_IGNORE_PUNCTUATION = "typing.en.ignore_punctuation";
     public static final String KEY_TYPING_STRICT_MATCHING = "typing.strict_matching";
+    public static final String KEY_ONLINE_KANJI_LOOKUP_ENABLED = "kanji.online_lookup_enabled";
 
     public static final String THEME_DARK = "dark";
     public static final String THEME_LIGHT = "light";
@@ -52,6 +53,7 @@ public class AppSettingsService {
     public static final boolean DEFAULT_TYPING_EN_CASE_INSENSITIVE = true;
     public static final boolean DEFAULT_TYPING_EN_IGNORE_PUNCTUATION = true;
     public static final boolean DEFAULT_TYPING_STRICT_MATCHING = false;
+    public static final boolean DEFAULT_ONLINE_KANJI_LOOKUP_ENABLED = false;
 
     private static final Set<String> SUPPORTED_THEMES = Set.of(THEME_DARK, THEME_LIGHT);
     private static final Set<String> SUPPORTED_LANGUAGES = Set.of("vi", "en");
@@ -265,6 +267,25 @@ public class AppSettingsService {
                         now
                 )
         ));
+    }
+
+    /**
+     * Kiểm tra tùy chọn bổ sung tra cứu chữ Hán trực tuyến có được bật hay không.
+     * Mặc định luôn là false để bảo toàn nguyên tắc hoạt động ngoại tuyến hoàn toàn.
+     *
+     * @return true nếu người dùng đã chủ động bật tra cứu Kanji trực tuyến
+     */
+    public boolean isOnlineKanjiLookupEnabled() {
+        return parseBoolean(KEY_ONLINE_KANJI_LOOKUP_ENABLED, DEFAULT_ONLINE_KANJI_LOOKUP_ENABLED);
+    }
+
+    /**
+     * Lưu lựa chọn bật/tắt tra cứu bổ sung chữ Hán trực tuyến vào app_settings.
+     *
+     * @param enabled true để cho phép gọi API bổ sung chữ Hán khi tra cứu
+     */
+    public void setOnlineKanjiLookupEnabled(boolean enabled) {
+        saveValue(KEY_ONLINE_KANJI_LOOKUP_ENABLED, Boolean.toString(enabled));
     }
 
     /**

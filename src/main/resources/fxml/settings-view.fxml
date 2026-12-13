@@ -41,6 +41,15 @@
             </GridPane>
         </VBox>
 
+        <!-- Từ điển Kanji ngoại tuyến và tra cứu bổ sung trực tuyến tùy chọn -->
+        <VBox styleClass="card-panel" spacing="10">
+            <VBox spacing="2">
+                <Label fx:id="kanjiSectionLabel" styleClass="section-title"/>
+                <Label fx:id="kanjiNoteLabel" styleClass="muted-label" wrapText="true"/>
+            </VBox>
+            <CheckBox fx:id="onlineKanjiLookupCheckBox"/>
+        </VBox>
+
         <!-- Phát âm văn bản ngoại tuyến (TTS) -->
         <VBox styleClass="card-panel" spacing="12">
             <Label fx:id="ttsSectionLabel" styleClass="section-title"/>

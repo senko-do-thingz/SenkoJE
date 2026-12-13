@@ -4,6 +4,7 @@ import com.senkoje.application.service.AnalyticsService;
 import com.senkoje.application.service.AppSettingsService;
 import com.senkoje.application.service.CardService;
 import com.senkoje.application.service.DeckService;
+import com.senkoje.application.service.KanjiLookupService;
 import com.senkoje.application.service.ReviewService;
 import com.senkoje.application.service.StudySessionService;
 import com.senkoje.domain.fsrs.FsrsParameters;
@@ -11,6 +12,7 @@ import com.senkoje.domain.fsrs.FsrsScheduler;
 import com.senkoje.domain.repository.AppSettingRepository;
 import com.senkoje.domain.repository.CardRepository;
 import com.senkoje.domain.repository.DeckRepository;
+import com.senkoje.domain.repository.KanjiCacheRepository;
 import com.senkoje.domain.repository.ReviewLogRepository;
 import com.senkoje.domain.repository.ReviewStateRepository;
 import com.senkoje.domain.repository.ReviewTransactionRepository;
@@ -26,6 +28,8 @@ import com.senkoje.infrastructure.importer.AtomicDeckImporter;
 import com.senkoje.infrastructure.importer.DeckJsonImporter;
 import com.senkoje.infrastructure.importer.VocabularyCsvImporter;
 import com.senkoje.infrastructure.config.AppDataPathResolver;
+import com.senkoje.infrastructure.kanji.OfflineKanjiDatasetService;
+import com.senkoje.infrastructure.kanji.OnlineKanjiApiClient;
 import com.senkoje.infrastructure.nlp.EnglishTextTokenizer;
 import com.senkoje.infrastructure.nlp.FuriganaSegmentBuilder;
 import com.senkoje.infrastructure.nlp.JapaneseTokenizerService;
@@ -37,6 +41,7 @@ import com.senkoje.persistence.migration.DatabaseMigrator;
 import com.senkoje.persistence.repository.SqliteAppSettingRepository;
 import com.senkoje.persistence.repository.SqliteCardRepository;
 import com.senkoje.persistence.repository.SqliteDeckRepository;
+import com.senkoje.persistence.repository.SqliteKanjiCacheRepository;
 import com.senkoje.persistence.repository.SqliteReviewLogRepository;
 import com.senkoje.persistence.repository.SqliteReviewStateRepository;
 import com.senkoje.persistence.repository.SqliteReviewTransactionRepository;
@@ -72,6 +77,7 @@ public class ApplicationContainer implements AutoCloseable {
     private final ReviewTransactionRepository reviewTransactionRepository;
     private final StudySessionRepository studySessionRepository;
     private final AppSettingRepository appSettingRepository;
+    private final KanjiCacheRepository kanjiCacheRepository;
 
     private final DeckService deckService;
     private final CardService cardService;
@@ -79,6 +85,9 @@ public class ApplicationContainer implements AutoCloseable {
     private final ReviewService reviewService;
     private final StudySessionService studySessionService;
     private final AnalyticsService analyticsService;
+    private final OfflineKanjiDatasetService offlineKanjiDatasetService;
+    private final OnlineKanjiApiClient onlineKanjiApiClient;
+    private final KanjiLookupService kanjiLookupService;
 
     private final LocalizationManager localizationManager;
     private final ThemeManager themeManager;
@@ -143,6 +152,7 @@ public class ApplicationContainer implements AutoCloseable {
         this.reviewTransactionRepository = new SqliteReviewTransactionRepository(connectionManager);
         this.studySessionRepository = new SqliteStudySessionRepository(connectionManager);
         this.appSettingRepository = new SqliteAppSettingRepository(connectionManager);
+        this.kanjiCacheRepository = new SqliteKanjiCacheRepository(connectionManager);
 
         DeckValidator deckValidator = new DeckValidator();
         DeckSettingsValidator deckSettingsValidator = new DeckSettingsValidator();
@@ -174,6 +184,16 @@ public class ApplicationContainer implements AutoCloseable {
                 reviewStateRepository,
                 reviewLogRepository,
                 studySessionRepository,
+                this.clock
+        );
+        // Dịch vụ từ điển Kanji ưu tiên ngoại tuyến kèm tùy chọn gọi API trực tuyến và lưu đệm SQLite
+        this.offlineKanjiDatasetService = new OfflineKanjiDatasetService();
+        this.onlineKanjiApiClient = new OnlineKanjiApiClient(this.clock);
+        this.kanjiLookupService = new KanjiLookupService(
+                kanjiCacheRepository,
+                offlineKanjiDatasetService,
+                onlineKanjiApiClient,
+                appSettingsService,
                 this.clock
         );
 
@@ -310,6 +330,18 @@ public class ApplicationContainer implements AutoCloseable {
 
     public AnkiApkgImporter getAnkiApkgImporter() {
         return ankiApkgImporter;
+    }
+
+    public KanjiCacheRepository getKanjiCacheRepository() {
+        return kanjiCacheRepository;
+    }
+
+    public OfflineKanjiDatasetService getOfflineKanjiDatasetService() {
+        return offlineKanjiDatasetService;
+    }
+
+    public KanjiLookupService getKanjiLookupService() {
+        return kanjiLookupService;
     }
 
     @Override

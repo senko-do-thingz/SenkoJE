@@ -4,6 +4,7 @@ import com.senkoje.application.service.AnalyticsService;
 import com.senkoje.application.service.AppSettingsService;
 import com.senkoje.application.service.CardService;
 import com.senkoje.application.service.DeckService;
+import com.senkoje.application.service.DictionaryLookupService;
 import com.senkoje.application.service.KanjiLookupService;
 import com.senkoje.application.service.ReviewService;
 import com.senkoje.application.service.StudySessionService;
@@ -12,6 +13,7 @@ import com.senkoje.domain.fsrs.FsrsScheduler;
 import com.senkoje.domain.repository.AppSettingRepository;
 import com.senkoje.domain.repository.CardRepository;
 import com.senkoje.domain.repository.DeckRepository;
+import com.senkoje.domain.repository.DictionaryRepository;
 import com.senkoje.domain.repository.KanjiCacheRepository;
 import com.senkoje.domain.repository.ReviewLogRepository;
 import com.senkoje.domain.repository.ReviewStateRepository;
@@ -28,6 +30,7 @@ import com.senkoje.infrastructure.importer.AtomicDeckImporter;
 import com.senkoje.infrastructure.importer.DeckJsonImporter;
 import com.senkoje.infrastructure.importer.VocabularyCsvImporter;
 import com.senkoje.infrastructure.config.AppDataPathResolver;
+import com.senkoje.infrastructure.dictionary.OfflineDictionaryDatasetLoader;
 import com.senkoje.infrastructure.kanji.OfflineKanjiDatasetService;
 import com.senkoje.infrastructure.kanji.OnlineKanjiApiClient;
 import com.senkoje.infrastructure.nlp.EnglishTextTokenizer;
@@ -41,6 +44,7 @@ import com.senkoje.persistence.migration.DatabaseMigrator;
 import com.senkoje.persistence.repository.SqliteAppSettingRepository;
 import com.senkoje.persistence.repository.SqliteCardRepository;
 import com.senkoje.persistence.repository.SqliteDeckRepository;
+import com.senkoje.persistence.repository.SqliteDictionaryRepository;
 import com.senkoje.persistence.repository.SqliteKanjiCacheRepository;
 import com.senkoje.persistence.repository.SqliteReviewLogRepository;
 import com.senkoje.persistence.repository.SqliteReviewStateRepository;
@@ -78,6 +82,7 @@ public class ApplicationContainer implements AutoCloseable {
     private final StudySessionRepository studySessionRepository;
     private final AppSettingRepository appSettingRepository;
     private final KanjiCacheRepository kanjiCacheRepository;
+    private final DictionaryRepository dictionaryRepository;
 
     private final DeckService deckService;
     private final CardService cardService;
@@ -88,6 +93,8 @@ public class ApplicationContainer implements AutoCloseable {
     private final OfflineKanjiDatasetService offlineKanjiDatasetService;
     private final OnlineKanjiApiClient onlineKanjiApiClient;
     private final KanjiLookupService kanjiLookupService;
+    private final OfflineDictionaryDatasetLoader offlineDictionaryDatasetLoader;
+    private final DictionaryLookupService dictionaryLookupService;
 
     private final LocalizationManager localizationManager;
     private final ThemeManager themeManager;
@@ -153,6 +160,7 @@ public class ApplicationContainer implements AutoCloseable {
         this.studySessionRepository = new SqliteStudySessionRepository(connectionManager);
         this.appSettingRepository = new SqliteAppSettingRepository(connectionManager);
         this.kanjiCacheRepository = new SqliteKanjiCacheRepository(connectionManager);
+        this.dictionaryRepository = new SqliteDictionaryRepository(connectionManager);
 
         DeckValidator deckValidator = new DeckValidator();
         DeckSettingsValidator deckSettingsValidator = new DeckSettingsValidator();
@@ -195,6 +203,12 @@ public class ApplicationContainer implements AutoCloseable {
                 onlineKanjiApiClient,
                 appSettingsService,
                 this.clock
+        );
+        // Dịch vụ từ điển song ngữ ngoại tuyến (khởi tạo nạp dữ liệu lười, lặp lại an toàn)
+        this.offlineDictionaryDatasetLoader = new OfflineDictionaryDatasetLoader();
+        this.dictionaryLookupService = new DictionaryLookupService(
+                dictionaryRepository,
+                offlineDictionaryDatasetLoader
         );
 
         this.localizationManager = new LocalizationManager(appSettingsService);
@@ -342,6 +356,18 @@ public class ApplicationContainer implements AutoCloseable {
 
     public KanjiLookupService getKanjiLookupService() {
         return kanjiLookupService;
+    }
+
+    public DictionaryRepository getDictionaryRepository() {
+        return dictionaryRepository;
+    }
+
+    public OfflineDictionaryDatasetLoader getOfflineDictionaryDatasetLoader() {
+        return offlineDictionaryDatasetLoader;
+    }
+
+    public DictionaryLookupService getDictionaryLookupService() {
+        return dictionaryLookupService;
     }
 
     @Override

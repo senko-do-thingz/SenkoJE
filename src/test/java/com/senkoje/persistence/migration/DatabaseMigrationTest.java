@@ -19,7 +19,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * Kiểm thử việc áp dụng đầy đủ 5 kịch bản di trú Flyway, chỉ mục và ràng buộc khóa ngoại trên SQLite.
+ * Kiểm thử việc áp dụng đầy đủ 7 kịch bản di trú Flyway, chỉ mục, bảng ảo FTS5 và ràng buộc khóa ngoại trên SQLite.
  */
 class DatabaseMigrationTest {
 
@@ -33,8 +33,8 @@ class DatabaseMigrationTest {
 
         MigrateResult result = migrator.migrate();
         assertTrue(result.success);
-        assertEquals(6, result.migrationsExecuted);
-        assertEquals("6", result.targetSchemaVersion);
+        assertEquals(7, result.migrationsExecuted);
+        assertEquals("7", result.targetSchemaVersion);
 
         Set<String> tables = new HashSet<>();
         Set<String> indexes = new HashSet<>();
@@ -54,7 +54,7 @@ class DatabaseMigrationTest {
             }
         }
 
-        // Xác minh đầy đủ 10 bảng dữ liệu theo đặc tả lược đồ (bao gồm kanji_cache từ V6)
+        // Xác minh đầy đủ các bảng dữ liệu theo đặc tả lược đồ (bao gồm kanji_cache từ V6 và từ điển ngoại tuyến từ V7)
         assertTrue(tables.containsAll(Set.of(
                 "decks",
                 "deck_settings",
@@ -65,10 +65,13 @@ class DatabaseMigrationTest {
                 "review_logs",
                 "study_sessions",
                 "app_settings",
-                "kanji_cache"
+                "kanji_cache",
+                "dictionary_metadata",
+                "dictionary_entries",
+                "dictionary_entries_fts"
         )));
 
-        // Xác minh các chỉ mục cốt lõi cho thẻ và lịch ôn tập FSRS-6
+        // Xác minh các chỉ mục cốt lõi cho thẻ, lịch ôn tập FSRS-6 và từ điển ngoại tuyến
         assertTrue(indexes.containsAll(Set.of(
                 "idx_cards_deck_id",
                 "idx_cards_type",
@@ -77,7 +80,13 @@ class DatabaseMigrationTest {
                 "idx_review_logs_card_date",
                 "idx_review_logs_date",
                 "idx_study_sessions_deck_id",
-                "idx_review_logs_session_id"
+                "idx_review_logs_session_id",
+                "idx_dictionary_entries_language_level",
+                "idx_dictionary_entries_language_term",
+                "idx_dictionary_entries_language_term_nocase",
+                "idx_dictionary_entries_language_reading_hiragana",
+                "idx_dictionary_entries_language_collapsed_kana",
+                "idx_dictionary_entries_language_compact_romaji"
         )));
     }
 

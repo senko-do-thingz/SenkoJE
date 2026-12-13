@@ -44,8 +44,13 @@ class ApplicationContainerTest {
             assertNotNull(container.getVocabularyCsvImporter());
             assertNotNull(container.getAtomicDeckImporter());
             assertNotNull(container.getAnkiApkgImporter());
+            assertNotNull(container.getDictionaryRepository());
+            assertNotNull(container.getOfflineDictionaryDatasetLoader());
+            assertNotNull(container.getDictionaryLookupService());
             assertFalse(container.getJapaneseTokenizerService().isLoaded(),
                     "Kuromoji dictionary must remain lazy-loaded at startup");
+            assertFalse(container.getDictionaryLookupService().isInitialized(),
+                    "Offline dictionary seeding must remain lazy at startup");
             assertTrue(container.getThemeManager().isDarkTheme());
             assertEquals("vi", container.getLocalizationManager().getCurrentLanguage());
         }

@@ -1,0 +1,168 @@
+package com.senkoje.application.service;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.senkoje.app.ApplicationContainer;
+import com.senkoje.application.service.CurriculumLibraryService.CurriculumPackStatus;
+import com.senkoje.application.service.CurriculumLibraryService.PackInstallResult;
+import com.senkoje.domain.model.Card;
+import com.senkoje.domain.model.CardType;
+import com.senkoje.domain.model.Deck;
+import com.senkoje.domain.model.DefinitionLanguage;
+import com.senkoje.domain.model.GrammarPoint;
+import com.senkoje.domain.model.ProficiencyLevel;
+import com.senkoje.domain.model.TargetLanguage;
+import com.senkoje.infrastructure.config.AppDataPathResolver;
+import java.nio.file.Path;
+import java.time.Clock;
+import java.time.Instant;
+import java.time.ZoneOffset;
+import java.util.List;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+/**
+ * Kiểm thử tích hợp cho CurriculumLibraryService: truy vấn ngữ pháp, cài đặt gói lũy đẳng,
+ * không ghi đè dữ liệu người dùng và tạo thẻ CardType.GRAMMAR từ điểm lý thuyết.
+ */
+class CurriculumLibraryServiceTest {
+
+    private static final Clock FIXED_CLOCK = Clock.fixed(Instant.parse("2026-12-13T12:00:00Z"), ZoneOffset.UTC);
+
+    @TempDir
+    Path tempDir;
+
+    private ApplicationContainer container;
+    private CurriculumLibraryService curriculumService;
+
+    @BeforeEach
+    void setUp() throws Exception {
+        AppDataPathResolver resolver = new AppDataPathResolver();
+        container = ApplicationContainer.createForDatabase(tempDir.resolve("curriculum-service.db"), resolver, FIXED_CLOCK);
+        curriculumService = container.getCurriculumLibraryService();
+    }
+
+    @AfterEach
+    void tearDown() {
+        if (container != null) {
+            container.close();
+        }
+    }
+
+    @Test
+    void freshContainerStartsEmptyWithoutSilentAutoSeeding() {
+        assertTrue(container.getDeckRepository().findAll().isEmpty());
+        List<CurriculumPackStatus> packs = curriculumService.listCurriculumPacks(null, null);
+        assertEquals(11, packs.size());
+        assertTrue(packs.stream().noneMatch(CurriculumPackStatus::installed));
+    }
+
+    @Test
+    void grammarFilteringSupportsLanguageLevelAndKeywordSearch() {
+        List<GrammarPoint> jaN5 = curriculumService.listGrammarPoints(TargetLanguage.JA, "N5", null);
+        assertTrue(jaN5.size() >= 10);
+        assertTrue(jaN5.stream().allMatch(p -> p.language() == TargetLanguage.JA && "N5".equals(p.level().code())));
+
+        List<GrammarPoint> enC2 = curriculumService.listGrammarPoints(TargetLanguage.EN, "C2", null);
+        assertTrue(enC2.size() >= 8);
+        assertTrue(enC2.stream().allMatch(p -> p.language() == TargetLanguage.EN && "C2".equals(p.level().code())));
+
+        List<GrammarPoint> searched = curriculumService.listGrammarPoints(TargetLanguage.JA, null, "ください");
+        assertFalse(searched.isEmpty());
+        assertTrue(searched.stream().anyMatch(p -> p.id().equals("ja_n5_te_kudasai")));
+    }
+
+    @Test
+    void installPackIsIdempotentAndPreservesUserModifiedCards() {
+        PackInstallResult first = curriculumService.installPack("pack_ja_n5_vocab");
+        assertFalse(first.alreadyInstalled());
+        assertTrue(first.importedCards() >= 15);
+        assertEquals(0, first.skippedCards());
+
+        // Chỉnh sửa một thẻ vừa cài đặt như người dùng thật
+        List<Card> installedCards = container.getCardService().listCardsByDeck(first.deckId());
+        assertEquals(first.importedCards(), installedCards.size());
+        Card firstCard = installedCards.get(0);
+        container.getCardService().editCard(
+                firstCard.id(),
+                firstCard.cardType(),
+                firstCard.term(),
+                firstCard.reading(),
+                "Nghĩa tùy chỉnh của người dùng",
+                firstCard.partOfSpeech(),
+                firstCard.level(),
+                firstCard.extraData(),
+                "Ghi chú riêng"
+        );
+
+        // Cài đặt lại cùng gói phải trả về lũy đẳng, không tạo bộ thẻ mới và không ghi đè thẻ đã sửa
+        PackInstallResult second = curriculumService.installPack("pack_ja_n5_vocab");
+        assertTrue(second.alreadyInstalled());
+        assertEquals(first.deckId(), second.deckId());
+        assertEquals(0, second.importedCards());
+        assertEquals(1, container.getDeckRepository().findAll().size());
+
+        Card reloaded = container.getCardService().getCard(firstCard.id()).orElseThrow();
+        assertEquals("Nghĩa tùy chỉnh của người dùng", reloaded.meaning());
+        assertEquals("Ghi chú riêng", reloaded.notes());
+
+        // Kiểm tra trạng thái live trong danh sách gói
+        CurriculumPackStatus status = curriculumService.listCurriculumPacks(TargetLanguage.JA, "N5").get(0);
+        assertTrue(status.installed());
+        assertEquals(first.deckId(), status.installedDeckId());
+
+        // Nếu người dùng xóa bộ thẻ đã cài, gói chuyển về chưa cài và có thể cài lại sạch sẽ
+        container.getDeckService().deleteDeck(first.deckId());
+        CurriculumPackStatus afterDelete = curriculumService.listCurriculumPacks(TargetLanguage.JA, "N5").get(0);
+        assertFalse(afterDelete.installed());
+
+        PackInstallResult reinstalled = curriculumService.installPack("pack_ja_n5_vocab");
+        assertFalse(reinstalled.alreadyInstalled());
+        assertNotEquals(first.deckId(), reinstalled.deckId());
+        assertTrue(reinstalled.importedCards() >= 15);
+    }
+
+    @Test
+    void installStarterPackIfEmptySeedsOnlyWhenDatabaseHasNoDecks() {
+        List<PackInstallResult> seeded = curriculumService.installStarterPackIfEmpty();
+        assertEquals(2, seeded.size());
+        assertEquals(2, container.getDeckRepository().findAll().size());
+
+        // Gọi lại lần hai không chèn thêm gì
+        List<PackInstallResult> secondCall = curriculumService.installStarterPackIfEmpty();
+        assertTrue(secondCall.isEmpty());
+        assertEquals(2, container.getDeckRepository().findAll().size());
+    }
+
+    @Test
+    void installStarterPackIfEmptyDoesNothingWhenUserAlreadyHasDeck() {
+        container.getDeckService().createDeck(
+                "User Custom Deck", TargetLanguage.JA, DefinitionLanguage.VI, ProficiencyLevel.JLPT_N4, "My own deck");
+
+        List<PackInstallResult> results = curriculumService.installStarterPackIfEmpty();
+        assertTrue(results.isEmpty());
+        assertEquals(1, container.getDeckRepository().findAll().size());
+    }
+
+    @Test
+    void createGrammarCardFromPointStoresGrammarTypeExtraDataAndExamples() {
+        Deck targetDeck = container.getDeckService().createDeck(
+                "JLPT N3 Grammar", TargetLanguage.JA, DefinitionLanguage.VI, ProficiencyLevel.JLPT_N3, "Grammar deck");
+        GrammarPoint point = curriculumService.findGrammarPointById("ja_n3_okage_de").orElseThrow();
+
+        Card created = curriculumService.createGrammarCardFromPoint(targetDeck.id(), point, false);
+        assertEquals(CardType.GRAMMAR, created.cardType());
+        assertEquals(point.title(), created.term());
+        assertEquals(point.pattern(), created.reading());
+        assertEquals(point.summaryVi(), created.meaning());
+        assertEquals(ProficiencyLevel.JLPT_N3, created.level());
+        assertTrue(created.extraData().contains(point.pattern()));
+        assertEquals(2, container.getCardService().getExamples(created.id()).size());
+        assertEquals(2, container.getCardService().getMeanings(created.id()).size());
+    }
+}

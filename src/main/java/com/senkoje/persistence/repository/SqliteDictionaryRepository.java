@@ -522,8 +522,8 @@ public class SqliteDictionaryRepository implements DictionaryRepository {
     private Comparator<DictionaryEntry> buildRankComparator(NormalizedDictionaryQuery normalizedQuery) {
         return Comparator
                 .comparingInt((DictionaryEntry entry) -> computeRankTier(entry, normalizedQuery))
-                .thenComparingInt(entry -> entry.term().length())
                 .thenComparingInt(entry -> levelOrder(entry.level()))
+                .thenComparingInt(entry -> entry.term().length())
                 .thenComparing(DictionaryEntry::entryKey);
     }
 

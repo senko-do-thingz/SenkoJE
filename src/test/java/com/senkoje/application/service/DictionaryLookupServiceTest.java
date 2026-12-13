@@ -126,12 +126,19 @@ class DictionaryLookupServiceTest {
             assertDoesNotThrow(() -> lookupService.search(DictionaryLanguage.EN, special));
         }
 
+        // Tra cứu các từ ghép Jouyou mở rộng (攻撃, 射撃, 憂鬱, 鬱病)
+        for (String compound : List.of("攻撃", "射撃", "憂鬱", "鬱病")) {
+            DictionarySearchResult res = lookupService.search(DictionaryLanguage.JA, compound);
+            assertFalse(res.entries().isEmpty(), "Expected expanded JA match for " + compound);
+            assertEquals(compound, res.entries().get(0).term());
+        }
+
         // Gọi ensureInitialized nhiều lần và trên thực thể mới dùng chung SQLite vẫn nhanh và giữ nguyên số lượng
         lookupService.ensureInitialized();
         long jaCount = lookupService.countEntries(DictionaryLanguage.JA);
         long enCount = lookupService.countEntries(DictionaryLanguage.EN);
-        assertTrue(jaCount >= 150);
-        assertTrue(enCount >= 100);
+        assertTrue(jaCount >= 2000, "Expected at least 2,000 JA entries in SQLite");
+        assertTrue(enCount >= 1500, "Expected at least 1,500 EN entries in SQLite");
 
         DictionaryLookupService secondService = new DictionaryLookupService(
                 new SqliteDictionaryRepository(connectionManager),

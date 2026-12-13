@@ -109,14 +109,18 @@ Attribution and License:
 
 ### 4.6. Bundled Offline Bilingual Dictionary Datasets (Japanese and English)
 
-* `src/main/resources/dictionary/ja_dictionary_core.json`
-* `src/main/resources/dictionary/en_dictionary_core.json`
+* `src/main/resources/dictionary/ja_dictionary_core.json.gz` (3,201 Japanese entries spanning JLPT N5-N1)
+* `src/main/resources/dictionary/en_dictionary_core.json.gz` (2,400 English entries spanning CEFR A1-C2)
 
 Attribution and License:
 
-* **Component:** Curated Offline Japanese (JLPT N5-N1) and English (CEFR A1-C2) Bilingual Dictionary Datasets with Vietnamese meanings, English definitions, Furigana/IPA, Han-Viet readings, and example sentences.
-* **Author / License:** Authored and curated specifically for SenkoJE by `senko-do-thingz` (referencing standard public JLPT/CEFR lexical inventories) and distributed under the repository root [LICENSE](LICENSE).
-* **Offline Execution:** Indexed locally inside SQLite FTS5 (`dictionary_entries` and `dictionary_entries_fts`) for instantaneous offline search without network access.
+* **Component:** Expanded Offline Japanese (JLPT N5-N1) and English (CEFR A1-C2) Bilingual Dictionary Datasets with Vietnamese meanings, English glosses, Furigana/IPA, Han-Viet readings, and example sentences, stored in gzip-compressed JSON format.
+* **Open-Licensed Sources / Copyright:**
+  * Electronic Dictionary Research and Development Group (EDRDG) - JMdict / `jmdict-simplified` (`https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project` / `https://github.com/scriptin/jmdict-simplified`) - Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+  * Free Vietnamese Dictionary Project (FVDP / OVDP, Ho Ngoc Duc, `anhviet109K`) - GNU Free Documentation License (GFDL) / Open Dictionary
+  * `open-dict-data/ipa-dict` (`en_US.txt`, `https://github.com/open-dict-data/ipa-dict`) - MIT License
+  * Curated SenkoJE core lexical entries and examples authored by `senko-do-thingz` under the repository root [LICENSE](LICENSE).
+* **Offline Execution:** Indexed locally inside SQLite FTS5 (`dictionary_entries` and `dictionary_entries_fts`) in a single atomic transaction on first use or dataset version upgrade (`seedIfOutdated`).
 
 ---
 

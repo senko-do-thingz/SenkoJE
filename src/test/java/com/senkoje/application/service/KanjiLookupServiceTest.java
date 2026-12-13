@@ -90,11 +90,17 @@ class KanjiLookupServiceTest {
         assertEquals(KanjiDataSource.ONLINE_CACHE, cachedFetch.source());
         assertEquals(1, apiCalls.get());
 
-        // Khi bản ghi SQLite cache của chữ Jouyou không lưu strokePaths, dịch vụ vẫn tự gắn nét viết ngoại tuyến
-        cacheRepo.save(sunOffline.withStrokePaths(List.of()).withSource(KanjiDataSource.ONLINE_CACHE, FIXED_NOW));
+        // Khi bản ghi SQLite cache của chữ Jouyou không lưu strokePaths và dữ liệu tiếng Việt, dịch vụ vẫn tự gắn đủ từ tập ngoại tuyến
+        cacheRepo.save(sunOffline
+                .withStrokePaths(List.of())
+                .withVietnameseDetails(List.of(), List.of(), List.of())
+                .withSource(KanjiDataSource.ONLINE_CACHE, FIXED_NOW));
         KanjiInfo sunCached = service.lookup("日").orElseThrow();
         assertEquals(KanjiDataSource.ONLINE_CACHE, sunCached.source());
         assertEquals(4, sunCached.strokePaths().size());
+        assertFalse(sunCached.hanViet().isEmpty());
+        assertFalse(sunCached.radicalsVi().isEmpty());
+        assertFalse(sunCached.meaningsVi().isEmpty());
     }
 
     @Test

@@ -16,10 +16,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.Tooltip;
-import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
-import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
@@ -64,7 +62,7 @@ public class KanjiStrokeOrderView extends VBox {
     private final Button nextButton;
     private final Button resetButton;
     private final ToggleButton showStepsToggle;
-    private final FlowPane controlsRow;
+    private final HBox controlsRow;
     private final HBox workspaceRow;
     private final VBox stepsSection;
     private final KanjiPracticeCanvas practiceCanvas;
@@ -151,19 +149,17 @@ public class KanjiStrokeOrderView extends VBox {
         resetButton.getStyleClass().add("secondary-button");
         resetButton.setOnAction(event -> reset());
 
-        // Nhóm nút điều khiển dành riêng cho trình phát hoạt ảnh nét viết
-        controlsRow = new FlowPane(6, 6);
+        // Nhóm nút điều khiển dành riêng cho trình phát hoạt ảnh nét viết (dùng HBox để không kéo rộng cột trái khi phóng to)
+        controlsRow = new HBox(6, playPauseButton, prevButton, nextButton, resetButton);
         controlsRow.setAlignment(Pos.CENTER_LEFT);
-        controlsRow.getChildren().addAll(playPauseButton, prevButton, nextButton, resetButton);
 
         VBox previewColumn = new VBox(8, stepLabel, canvasPane, controlsRow);
         previewColumn.setAlignment(Pos.TOP_LEFT);
-        HBox.setHgrow(previewColumn, Priority.ALWAYS);
 
-        // Bảng trắng luyện viết tay nằm song song ngay bên phải khung xem thứ tự nét
+        // Bảng trắng luyện viết tay nằm gọn ngay bên phải khung xem thứ tự nét (không kéo giãn khi phóng to cửa sổ)
         practiceCanvas = new KanjiPracticeCanvas(localizationManager);
 
-        workspaceRow = new HBox(16, previewColumn, practiceCanvas);
+        workspaceRow = new HBox(28, previewColumn, practiceCanvas);
         workspaceRow.setAlignment(Pos.TOP_LEFT);
 
         // Khối dải bước viết kiểu Jisho.org tách riêng bên dưới, kèm nút bật/tắt độc lập

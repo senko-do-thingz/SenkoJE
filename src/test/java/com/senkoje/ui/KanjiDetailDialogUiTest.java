@@ -84,6 +84,9 @@ class KanjiDetailDialogUiTest {
                 assertEquals("学", viDarkContent.heroLabel().getText());
                 assertEquals(i18n.get("kanji.source.offline"), viDarkContent.sourceBadge().getText());
                 assertEquals(i18n.get("kanji.dialog.strokes", 8), viDarkContent.strokesBadge().getText());
+                assertTrue(viDarkContent.hanVietBadge().getText().contains("HỌC"));
+                assertFalse(viDarkContent.radicalsValue().getText().contains("Viking"));
+                assertFalse(viDarkContent.meaningsValue().getText().contains("Study"));
                 assertEquals(8, viDarkContent.strokeOrderView().getTotalStrokes());
                 assertEquals(8, viDarkContent.strokeOrderView().getVisibleStrokeCount());
                 viDarkContent.strokeOrderView().reset();
@@ -119,6 +122,9 @@ class KanjiDetailDialogUiTest {
                 assertEquals("Offline", enLightContent.sourceBadge().getText());
                 assertEquals("4 strokes", enLightContent.strokesBadge().getText());
                 assertEquals("JLPT N5", enLightContent.jlptBadge().getText());
+                assertTrue(enLightContent.hanVietBadge().getText().isBlank());
+                assertTrue(enLightContent.radicalsValue().getText().contains("Sun"));
+                assertTrue(enLightContent.meaningsValue().getText().contains("Day"));
                 assertEquals(4, enLightContent.strokeOrderView().getTotalStrokes());
                 assertFalse(enLightContent.fetchOnlineButton().isDisabled());
 
@@ -186,6 +192,10 @@ class KanjiDetailDialogUiTest {
                 dialogPane.layout();
 
                 assertEquals(9, handle.content().strokeOrderView().getTotalStrokes());
+                assertTrue(handle.content().hanVietBadge().getText().contains("THỰC"));
+                assertTrue(handle.content().radicalsValue().getText().contains("Thực"));
+                assertFalse(handle.content().meaningsValue().getText().contains("Eat, Food"));
+                assertTrue(handle.content().meaningsValue().getText().contains("Ăn"));
                 handle.content().strokeOrderView().getShowStepsToggle().setSelected(true);
                 assertTrue(handle.content().strokeOrderView().getStepsStrip().isVisible());
                 assertEquals(9, handle.content().strokeOrderView().getStepsStrip().getFrameCount());

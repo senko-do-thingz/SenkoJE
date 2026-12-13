@@ -1,12 +1,14 @@
 package com.senkoje.infrastructure.kanji;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.senkoje.domain.model.KanjiDataSource;
 import com.senkoje.domain.model.KanjiInfo;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -118,6 +120,15 @@ public class OfflineKanjiDatasetService {
         return loadStrokesIfNeeded().size();
     }
 
+    /**
+     * Trả về toàn bộ các mục chữ Hán ngoại tuyến trong tập Jouyou Kanji (phục vụ kiểm thử toàn vẹn dữ liệu).
+     *
+     * @return tập hợp bất biến các bản ghi KanjiInfo ngoại tuyến
+     */
+    public Collection<KanjiInfo> findAll() {
+        return loadDatasetIfNeeded().values();
+    }
+
     private Map<String, List<String>> loadStrokesIfNeeded() {
         Map<String, List<String>> existing = cachedStrokePaths;
         if (existing != null) {
@@ -183,7 +194,11 @@ public class OfflineKanjiDatasetService {
                             data.kunyomi(),
                             data.meanings(),
                             KanjiDataSource.OFFLINE_DATASET,
-                            null
+                            null,
+                            List.of(),
+                            data.hanViet(),
+                            data.radicalsVi(),
+                            data.meaningsVi()
                     ));
                 }
                 cachedEntries = Collections.unmodifiableMap(resolved);
@@ -203,7 +218,10 @@ public class OfflineKanjiDatasetService {
             List<String> radicals,
             List<String> onyomi,
             List<String> kunyomi,
-            List<String> meanings
+            List<String> meanings,
+            @JsonProperty("han_viet") List<String> hanViet,
+            @JsonProperty("radicals_vi") List<String> radicalsVi,
+            @JsonProperty("meanings_vi") List<String> meaningsVi
     ) {
     }
 }

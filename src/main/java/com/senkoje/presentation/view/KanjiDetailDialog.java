@@ -192,6 +192,9 @@ public final class KanjiDetailDialog {
         Label gradeBadge = new Label();
         gradeBadge.getStyleClass().add("badge");
 
+        Label hanVietBadge = new Label();
+        hanVietBadge.getStyleClass().addAll("badge", "badge-accent");
+
         VBox headerMetaBox = new VBox(10);
         headerMetaBox.setAlignment(Pos.CENTER_LEFT);
         HBox.setHgrow(headerMetaBox, Priority.ALWAYS);
@@ -362,13 +365,36 @@ public final class KanjiDetailDialog {
                 badgeFlow.getChildren().add(gradeBadge);
             }
 
+            boolean isVietnamese = "vi".equalsIgnoreCase(localizationManager.getLocale().getLanguage());
+            if (isVietnamese && !info.hanViet().isEmpty()) {
+                hanVietBadge.setText(localizationManager.get(
+                        "kanji.dialog.hanViet", String.join(", ", info.hanViet())));
+                badgeFlow.getChildren().add(hanVietBadge);
+            } else {
+                hanVietBadge.setText("");
+            }
+
             strokeOrderView.setStrokePaths(info.strokePaths());
 
             String none = localizationManager.get("common.none");
-            radicalsValue.setText(formatList(info.radicals(), ", ", none));
+            if (isVietnamese) {
+                List<String> displayRadicals = info.radicalsVi().isEmpty() ? info.radicals() : info.radicalsVi();
+                radicalsValue.setText(formatList(displayRadicals, ", ", none));
+
+                if (!info.meaningsVi().isEmpty()) {
+                    meaningsValue.setText(formatList(info.meaningsVi(), ", ", none));
+                } else if (!info.meanings().isEmpty()) {
+                    meaningsValue.setText(formatList(info.meanings(), ", ", none)
+                            + " " + localizationManager.get("kanji.dialog.englishFallbackNote"));
+                } else {
+                    meaningsValue.setText(none);
+                }
+            } else {
+                radicalsValue.setText(formatList(info.radicals(), ", ", none));
+                meaningsValue.setText(formatList(info.meanings(), ", ", none));
+            }
             onyomiValue.setText(formatList(info.onyomi(), " / ", none));
             kunyomiValue.setText(formatList(info.kunyomi(), " / ", none));
-            meaningsValue.setText(formatList(info.meanings(), ", ", none));
 
             detailsBox.setVisible(true);
             detailsBox.setManaged(true);
@@ -418,7 +444,9 @@ public final class KanjiDetailDialog {
                 sourceBadge,
                 strokesBadge,
                 jlptBadge,
+                hanVietBadge,
                 strokeOrderView,
+                radicalsValue,
                 onyomiValue,
                 kunyomiValue,
                 meaningsValue,
@@ -521,7 +549,9 @@ public final class KanjiDetailDialog {
             Label sourceBadge,
             Label strokesBadge,
             Label jlptBadge,
+            Label hanVietBadge,
             KanjiStrokeOrderView strokeOrderView,
+            Label radicalsValue,
             Label onyomiValue,
             Label kunyomiValue,
             Label meaningsValue,

@@ -58,6 +58,26 @@ class OfflineKanjiDatasetServiceTest {
     }
 
     @Test
+    void shouldProvideVietnameseHanVietRadicalsAndMeaningsForAll2136JouyouKanji() {
+        OfflineKanjiDatasetService service = new OfflineKanjiDatasetService();
+        assertEquals(2136, service.size());
+
+        for (String sample : new String[] { "食", "学", "日", "漢" }) {
+            KanjiInfo info = service.findByKanji(sample).orElseThrow();
+            assertFalse(info.hanViet().isEmpty(), "Missing hanViet for " + sample);
+            assertFalse(info.radicalsVi().isEmpty(), "Missing radicalsVi for " + sample);
+            assertFalse(info.meaningsVi().isEmpty(), "Missing meaningsVi for " + sample);
+        }
+
+        // Xác minh toàn bộ 2.136 chữ Jouyou Kanji đều có đầy đủ nghĩa tiếng Việt và bộ thủ tiếng Việt
+        for (KanjiInfo entry : service.findAll()) {
+            assertFalse(entry.hanViet().isEmpty(), "Missing hanViet for " + entry.kanji());
+            assertFalse(entry.radicalsVi().isEmpty(), "Missing radicalsVi for " + entry.kanji());
+            assertFalse(entry.meaningsVi().isEmpty(), "Missing meaningsVi for " + entry.kanji());
+        }
+    }
+
+    @Test
     void shouldReturnEmptyForBlankOrNonKanjiInput() {
         OfflineKanjiDatasetService service = new OfflineKanjiDatasetService();
         assertTrue(service.findByKanji(null).isEmpty());

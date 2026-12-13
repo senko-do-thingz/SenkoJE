@@ -65,10 +65,10 @@ public class KanjiLookupService {
             return Optional.empty();
         }
 
-        // Bước 1: Kiểm tra bộ nhớ đệm SQLite cục bộ trước và gắn kèm dữ liệu nét viết ngoại tuyến nếu có
+        // Bước 1: Kiểm tra bộ nhớ đệm SQLite cục bộ trước và gắn kèm dữ liệu nét viết + tiếng Việt ngoại tuyến nếu có
         Optional<KanjiInfo> cached = kanjiCacheRepository.findByKanji(normalized);
         if (cached.isPresent()) {
-            return Optional.of(attachOfflineStrokePaths(cached.get()));
+            return Optional.of(attachOfflineEnrichment(cached.get()));
         }
 
         // Bước 2: Tra cứu tức thì trong tập dữ liệu 2.136 Jouyou Kanji ngoại tuyến
@@ -106,7 +106,7 @@ public class KanjiLookupService {
         }
         // Nếu mất mạng hoặc API lỗi, dự phòng an toàn bằng dữ liệu trong cache hoặc tập ngoại tuyến
         return kanjiCacheRepository.findByKanji(normalized)
-                .map(this::attachOfflineStrokePaths)
+                .map(this::attachOfflineEnrichment)
                 .or(() -> offlineFallback);
     }
 
@@ -169,6 +169,16 @@ public class KanjiLookupService {
         List<String> mergedStrokePaths = !fetched.strokePaths().isEmpty()
                 ? fetched.strokePaths()
                 : offlineDatasetService.findStrokePaths(normalizedKanji);
+        List<String> mergedHanViet = !fetched.hanViet().isEmpty()
+                ? fetched.hanViet()
+                : offlineFallback.map(KanjiInfo::hanViet).orElse(List.of());
+        List<String> mergedRadicalsVi = !fetched.radicalsVi().isEmpty()
+                ? fetched.radicalsVi()
+                : offlineFallback.map(KanjiInfo::radicalsVi).orElse(List.of());
+        List<String> mergedMeaningsVi = !fetched.meaningsVi().isEmpty()
+                ? fetched.meaningsVi()
+                : offlineFallback.map(KanjiInfo::meaningsVi).orElse(List.of());
+
         KanjiInfo enriched = new KanjiInfo(
                 fetched.kanji(),
                 fetched.strokes() > 0 ? fetched.strokes()
@@ -186,18 +196,34 @@ public class KanjiLookupService {
                         ? offlineFallback.get().meanings() : fetched.meanings(),
                 KanjiDataSource.ONLINE_API,
                 fetched.fetchedAt() == null ? clock.instant() : fetched.fetchedAt(),
-                mergedStrokePaths
+                mergedStrokePaths,
+                mergedHanViet,
+                mergedRadicalsVi,
+                mergedMeaningsVi
         );
         kanjiCacheRepository.save(enriched);
         return Optional.of(enriched);
     }
 
-    private KanjiInfo attachOfflineStrokePaths(KanjiInfo info) {
-        if (!info.strokePaths().isEmpty()) {
-            return info;
+    private KanjiInfo attachOfflineEnrichment(KanjiInfo info) {
+        KanjiInfo result = info;
+        if (result.strokePaths().isEmpty()) {
+            List<String> offlineStrokes = offlineDatasetService.findStrokePaths(result.kanji());
+            if (!offlineStrokes.isEmpty()) {
+                result = result.withStrokePaths(offlineStrokes);
+            }
         }
-        List<String> offlineStrokes = offlineDatasetService.findStrokePaths(info.kanji());
-        return offlineStrokes.isEmpty() ? info : info.withStrokePaths(offlineStrokes);
+        if (result.hanViet().isEmpty() || result.radicalsVi().isEmpty() || result.meaningsVi().isEmpty()) {
+            Optional<KanjiInfo> offlineOpt = offlineDatasetService.findByKanji(result.kanji());
+            if (offlineOpt.isPresent()) {
+                KanjiInfo offline = offlineOpt.get();
+                List<String> hv = result.hanViet().isEmpty() ? offline.hanViet() : result.hanViet();
+                List<String> radVi = result.radicalsVi().isEmpty() ? offline.radicalsVi() : result.radicalsVi();
+                List<String> meanVi = result.meaningsVi().isEmpty() ? offline.meaningsVi() : result.meaningsVi();
+                result = result.withVietnameseDetails(hv, radVi, meanVi);
+            }
+        }
+        return result;
     }
 
     private static String normalizeKanji(String raw) {

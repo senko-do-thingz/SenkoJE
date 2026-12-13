@@ -295,6 +295,7 @@ public class MainShellController {
                     container.getDeckService(),
                     container.getAppSettingsService(),
                     container.getTtsManager(),
+                    container.getKanjiLookupService(),
                     localizationManager,
                     container.getThemeManager(),
                     container.getBackgroundTaskExecutor(),
@@ -307,6 +308,7 @@ public class MainShellController {
                     container.getDeckService(),
                     container.getCardService(),
                     container.getTtsManager(),
+                    container.getKanjiLookupService(),
                     localizationManager,
                     container.getThemeManager(),
                     container.getBackgroundTaskExecutor()
@@ -314,6 +316,7 @@ public class MainShellController {
             case CARD_BROWSER -> loadFxml("/fxml/card-browser-view.fxml", new CardBrowserController(
                     container.getDeckService(),
                     container.getCardService(),
+                    container.getKanjiLookupService(),
                     localizationManager,
                     container.getThemeManager(),
                     container.getBackgroundTaskExecutor()

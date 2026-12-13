@@ -760,3 +760,61 @@
 .danger-button:hover {
     -fx-background-color: #fecaca;
 }
+
+/* Thẻ chip chữ Hán và hộp thoại tra cứu chi tiết Kanji (Light Mode) */
+.kanji-chip {
+    -fx-background-color: -senko-bg-surface;
+    -fx-text-fill: -senko-text-primary;
+    -fx-border-color: -senko-accent;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 4 10 4 10;
+    -fx-font-family: "Noto Sans JP";
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-font-smoothing-type: gray;
+    -fx-cursor: hand;
+}
+
+.kanji-chip:hover {
+    -fx-background-color: -senko-bg-selected;
+    -fx-text-fill: -senko-accent;
+}
+
+.kanji-dialog-root {
+    -fx-background-color: -senko-bg-surface;
+    -fx-padding: 18 20 18 20;
+}
+
+.kanji-dialog-hero {
+    -fx-font-family: "Noto Sans JP";
+    -fx-font-size: 64px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: -senko-border;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-min-width: 108;
+    -fx-min-height: 108;
+    -fx-alignment: CENTER;
+    -fx-font-smoothing-type: gray;
+}
+
+.kanji-badge-offline {
+    -fx-background-color: #dcfce7;
+    -fx-text-fill: #15803d;
+    -fx-border-color: #86efac;
+}
+
+.kanji-badge-cache {
+    -fx-background-color: -senko-bg-selected;
+    -fx-text-fill: -senko-accent;
+    -fx-border-color: #93c5fd;
+}
+
+.kanji-badge-online {
+    -fx-background-color: #f3e8ff;
+    -fx-text-fill: #7e22ce;
+    -fx-border-color: #c084fc;
+}

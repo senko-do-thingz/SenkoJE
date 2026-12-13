@@ -171,6 +171,9 @@
                                        GridPane.columnIndex="1" GridPane.rowIndex="4"/>
                             </GridPane>
 
+                            <!-- Khối chip tra cứu chi tiết từng chữ Hán trong token tiếng Nhật đang chọn -->
+                            <VBox fx:id="inspectorKanjiContainer" spacing="6" visible="false" managed="false"/>
+
                             <!-- Khối hiệu chỉnh cách đọc Furigana cho từ tiếng Nhật mơ hồ -->
                             <VBox fx:id="furiganaEditBox" spacing="6" styleClass="study-detail-block">
                                 <Label fx:id="editReadingLabel" styleClass="study-detail-heading"/>

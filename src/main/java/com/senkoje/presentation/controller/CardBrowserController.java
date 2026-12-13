@@ -4,6 +4,7 @@ import com.senkoje.application.dto.CardExtraData;
 import com.senkoje.application.mapper.CardExtraDataCodec;
 import com.senkoje.application.service.CardService;
 import com.senkoje.application.service.DeckService;
+import com.senkoje.application.service.KanjiLookupService;
 import com.senkoje.domain.model.Card;
 import com.senkoje.domain.model.CardExample;
 import com.senkoje.domain.model.CardMeaning;
@@ -14,6 +15,7 @@ import com.senkoje.presentation.navigation.RefreshableView;
 import com.senkoje.presentation.theme.ThemeManager;
 import com.senkoje.presentation.util.BackgroundTaskExecutor;
 import com.senkoje.presentation.util.DialogHelper;
+import com.senkoje.presentation.view.KanjiDetailDialog;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -50,6 +52,7 @@ public class CardBrowserController implements RefreshableView {
 
     private final DeckService deckService;
     private final CardService cardService;
+    private final KanjiLookupService kanjiLookupService;
     private final LocalizationManager localizationManager;
     private final ThemeManager themeManager;
     private final BackgroundTaskExecutor backgroundTaskExecutor;
@@ -131,8 +134,23 @@ public class CardBrowserController implements RefreshableView {
             ThemeManager themeManager,
             BackgroundTaskExecutor backgroundTaskExecutor
     ) {
+        this(deckService, cardService, null, localizationManager, themeManager, backgroundTaskExecutor);
+    }
+
+    /**
+     * Khởi tạo bộ điều khiển Trình duyệt thẻ kèm dịch vụ tra cứu chữ Hán Kanji.
+     */
+    public CardBrowserController(
+            DeckService deckService,
+            CardService cardService,
+            KanjiLookupService kanjiLookupService,
+            LocalizationManager localizationManager,
+            ThemeManager themeManager,
+            BackgroundTaskExecutor backgroundTaskExecutor
+    ) {
         this.deckService = Objects.requireNonNull(deckService, "deckService must not be null");
         this.cardService = Objects.requireNonNull(cardService, "cardService must not be null");
+        this.kanjiLookupService = kanjiLookupService;
         this.localizationManager = Objects.requireNonNull(
                 localizationManager, "localizationManager must not be null");
         this.themeManager = Objects.requireNonNull(themeManager, "themeManager must not be null");
@@ -648,6 +666,19 @@ public class CardBrowserController implements RefreshableView {
         Label meaningLabel = new Label(card.meaning());
         meaningLabel.setWrapText(true);
         previewContentBox.getChildren().add(meaningLabel);
+
+        // Hiển thị dải chip chữ Hán có thể nhấp để tra cứu Kanji ngay trong khung xem trước thẻ
+        VBox kanjiChipSection = KanjiDetailDialog.createKanjiChipSection(
+                card.term(),
+                this::getWindow,
+                kanjiLookupService,
+                localizationManager,
+                themeManager,
+                backgroundTaskExecutor
+        );
+        if (kanjiChipSection != null) {
+            previewContentBox.getChildren().add(kanjiChipSection);
+        }
 
         if (card.partOfSpeech() != null && !card.partOfSpeech().isBlank()) {
             previewContentBox.getChildren().add(createFieldRow(

@@ -3,6 +3,8 @@ package com.senkoje.presentation.controller;
 import com.senkoje.application.service.CardService;
 import com.senkoje.application.service.DeckService;
 import com.senkoje.application.service.DictionaryLookupService;
+import com.senkoje.application.service.DictionaryLookupService.OnlineLookupSource;
+import com.senkoje.application.service.DictionaryLookupService.OnlineSearchOutcome;
 import com.senkoje.application.service.KanjiLookupService;
 import com.senkoje.domain.model.CardExample;
 import com.senkoje.domain.model.CardType;
@@ -85,6 +87,7 @@ public class DictionaryController implements RefreshableView {
 
     private DictionarySearchResult lastSearchResult;
     private DictionaryEntry selectedEntry;
+    private OnlineLookupSource lastEntrySource = OnlineLookupSource.OFFLINE;
     private List<KanjiInfo> lastQueryKanjiMatches = List.of();
     private List<KanjiInfo> lastKanjiModeResults = List.of();
     private KanjiInfo selectedKanjiInfo;
@@ -113,6 +116,9 @@ public class DictionaryController implements RefreshableView {
 
     @FXML
     private Button searchButton;
+
+    @FXML
+    private Button searchOnlineButton;
 
     @FXML
     private Button clearButton;
@@ -190,6 +196,9 @@ public class DictionaryController implements RefreshableView {
 
     @FXML
     private Label detailHanVietBadge;
+
+    @FXML
+    private Label detailSourceBadge;
 
     @FXML
     private Label meaningsHeadingLabel;
@@ -460,6 +469,73 @@ public class DictionaryController implements RefreshableView {
     }
 
     /**
+     * Thực thi tra cứu bổ sung trực tuyến (tùy chọn) qua Jisho / Free Dictionary API khi người dùng chủ động nhấn nút.
+     * Luôn ưu tiên đọc từ bảng dictionary_online_cache trước; không bao giờ gọi mạng khi tùy chọn đang tắt.
+     */
+    @FXML
+    public void handleSearchOnline() {
+        if (getSelectedSearchMode() == SearchMode.KANJI) {
+            return;
+        }
+        String rawQuery = searchField.getText();
+        if (rawQuery == null || rawQuery.isBlank()) {
+            showLocalizedStatus("dictionary.status.emptyQuery", false);
+            return;
+        }
+        DictionaryLanguage language = getSelectedLanguage();
+        long requestId = searchSequence.incrementAndGet();
+        setLoading(true);
+        showLocalizedStatus("dictionary.online.searching", false);
+
+        backgroundTaskExecutor.runAsync(
+                () -> dictionaryLookupService.searchOnline(language, rawQuery),
+                outcome -> {
+                    if (requestId != searchSequence.get()) {
+                        return;
+                    }
+                    setLoading(false);
+                    applyOnlineSearchOutcome(outcome);
+                },
+                error -> {
+                    if (requestId != searchSequence.get()) {
+                        return;
+                    }
+                    setLoading(false);
+                    showLocalizedStatus("dictionary.online.unavailable", true);
+                }
+        );
+    }
+
+    private void applyOnlineSearchOutcome(OnlineSearchOutcome outcome) {
+        if (outcome == null) {
+            showLocalizedStatus("dictionary.online.unavailable", true);
+            return;
+        }
+        if (outcome.source() == OnlineLookupSource.DISABLED) {
+            showLocalizedStatus("dictionary.online.disabledHint", false);
+            return;
+        }
+        if (outcome.source() == OnlineLookupSource.UNAVAILABLE || outcome.result().entries().isEmpty()) {
+            showLocalizedStatus("dictionary.online.unavailable", true);
+            return;
+        }
+
+        lastEntrySource = outcome.source();
+        lastSearchResult = outcome.result();
+        List<DictionaryEntry> entries = outcome.result().entries();
+        resultsListView.getItems().setAll(entries);
+        updateRelaxedHintVisibility(false);
+        updateListPlaceholder(true);
+
+        String statusKey = outcome.source() == OnlineLookupSource.CACHED
+                ? "dictionary.online.loadedCached"
+                : "dictionary.online.loadedOnline";
+        showLocalizedStatus(statusKey, false, entries.size());
+        resultsListView.getSelectionModel().selectFirst();
+        displayEntryDetails(entries.getFirst());
+    }
+
+    /**
      * Xóa từ khóa tìm kiếm, danh sách kết quả và đưa khung chi tiết về trạng thái ban đầu.
      */
     @FXML
@@ -692,6 +768,7 @@ public class DictionaryController implements RefreshableView {
     }
 
     private void applySearchResult(DictionarySearchResult result, List<KanjiInfo> queryKanji) {
+        lastEntrySource = OnlineLookupSource.OFFLINE;
         lastSearchResult = result;
         lastQueryKanjiMatches = queryKanji == null ? List.of() : queryKanji;
         List<DictionaryEntry> entries = result.entries();
@@ -903,6 +980,8 @@ public class DictionaryController implements RefreshableView {
         detailHanVietBadge.setVisible(hasHanViet);
         detailHanVietBadge.setManaged(hasHanViet);
 
+        updateEntrySourceBadge(entry);
+
         // Hiển thị nghĩa chính theo ngôn ngữ giao diện hiện tại và nghĩa song ngữ phụ
         boolean viLocale = isVietnameseLocale();
         String primaryText = viLocale
@@ -1046,6 +1125,30 @@ public class DictionaryController implements RefreshableView {
         resultsListView.setManaged(!isKanji);
         kanjiResultsListView.setVisible(isKanji);
         kanjiResultsListView.setManaged(isKanji);
+        if (searchOnlineButton != null) {
+            searchOnlineButton.setVisible(!isKanji);
+            searchOnlineButton.setManaged(!isKanji);
+        }
+    }
+
+    private void updateEntrySourceBadge(DictionaryEntry entry) {
+        if (detailSourceBadge == null) {
+            return;
+        }
+        boolean isOnlineEntry = entry != null && entry.entryKey() != null && entry.entryKey().startsWith("online:");
+        if (lastEntrySource == OnlineLookupSource.ONLINE && isOnlineEntry) {
+            detailSourceBadge.setText(localizationManager.get("dictionary.source.online"));
+            detailSourceBadge.setVisible(true);
+            detailSourceBadge.setManaged(true);
+        } else if (isOnlineEntry || lastEntrySource == OnlineLookupSource.CACHED) {
+            detailSourceBadge.setText(localizationManager.get("dictionary.source.cached"));
+            detailSourceBadge.setVisible(true);
+            detailSourceBadge.setManaged(true);
+        } else {
+            detailSourceBadge.setText("");
+            detailSourceBadge.setVisible(false);
+            detailSourceBadge.setManaged(false);
+        }
     }
 
     private void configureLevelFilterSelector() {
@@ -1112,6 +1215,9 @@ public class DictionaryController implements RefreshableView {
         localizationManager.bind(titleLabel, "dictionary.title");
         localizationManager.bind(subtitleLabel, "dictionary.subtitle");
         localizationManager.bind(searchButton, "common.search");
+        if (searchOnlineButton != null) {
+            localizationManager.bind(searchOnlineButton, "dictionary.action.searchOnline");
+        }
         localizationManager.bind(clearButton, "dictionary.action.clear");
         localizationManager.bind(detailEmptyTitleLabel, "dictionary.empty.detailTitle");
         localizationManager.bind(detailEmptyDescriptionLabel, "dictionary.empty.detailDescription");

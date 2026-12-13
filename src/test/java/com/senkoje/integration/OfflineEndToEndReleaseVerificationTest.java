@@ -212,8 +212,9 @@ class OfflineEndToEndReleaseVerificationTest {
             assertFalse(files.isEmpty());
             for (Path file : files) {
                 String normalizedPath = file.toString().replace('\\', '/');
-                if (normalizedPath.endsWith("com/senkoje/infrastructure/kanji/OnlineKanjiApiClient.java")) {
-                    // OnlineKanjiApiClient là lớp duy nhất được phép dùng java.net.http khi người dùng bật tùy chọn
+                if (normalizedPath.endsWith("com/senkoje/infrastructure/kanji/OnlineKanjiApiClient.java")
+                        || normalizedPath.endsWith("com/senkoje/infrastructure/dictionary/OnlineDictionaryApiClient.java")) {
+                    // Chỉ hai trình khách tùy chọn (opt-in) trong tầng infrastructure được phép dùng java.net.http
                     continue;
                 }
                 String content = Files.readString(file, StandardCharsets.UTF_8);
@@ -232,6 +233,8 @@ class OfflineEndToEndReleaseVerificationTest {
 
         try (ApplicationContainer container = ApplicationContainer.createForDatabase(dbPath, resolver, FIXED_CLOCK)) {
             assertFalse(container.getAppSettingsService().isOnlineKanjiLookupEnabled());
+            assertFalse(container.getAppSettingsService().isOnlineDictionaryLookupEnabled());
+            assertFalse(container.getDictionaryLookupService().isOnlineLookupEnabled());
 
             AtomicInteger networkCalls = new AtomicInteger(0);
             OnlineKanjiApiClient guardedClient = new OnlineKanjiApiClient(FIXED_CLOCK) {

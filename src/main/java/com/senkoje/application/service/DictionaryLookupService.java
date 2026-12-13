@@ -5,13 +5,18 @@ import com.senkoje.domain.model.DictionaryLanguage;
 import com.senkoje.domain.model.DictionarySearchQuery;
 import com.senkoje.domain.model.DictionarySearchResult;
 import com.senkoje.domain.model.NormalizedDictionaryQuery;
+import com.senkoje.domain.repository.DictionaryOnlineCacheRepository;
 import com.senkoje.domain.repository.DictionaryRepository;
 import com.senkoje.infrastructure.dictionary.OfflineDictionaryDataset;
 import com.senkoje.infrastructure.dictionary.OfflineDictionaryDatasetLoader;
+import com.senkoje.infrastructure.dictionary.OnlineDictionaryApiClient;
 import com.senkoje.infrastructure.nlp.KanaConverter;
 import com.senkoje.infrastructure.nlp.RomajiSearchNormalizer;
+import java.time.Clock;
+import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.Set;
 import org.slf4j.Logger;
@@ -28,10 +33,37 @@ public class DictionaryLookupService {
 
     private final DictionaryRepository dictionaryRepository;
     private final OfflineDictionaryDatasetLoader datasetLoader;
+    private final DictionaryOnlineCacheRepository onlineCacheRepository;
+    private final OnlineDictionaryApiClient onlineApiClient;
+    private final AppSettingsService appSettingsService;
+    private final Clock clock;
     private volatile boolean initialized;
 
     /**
-     * Khởi tạo dịch vụ tra cứu từ điển với kho lưu trữ SQLite và bộ nạp tài nguyên ngoại tuyến.
+     * Nguồn dữ liệu của kết quả tra cứu từ điển trực tuyến tùy chọn.
+     */
+    public enum OnlineLookupSource {
+        OFFLINE,
+        CACHED,
+        ONLINE,
+        DISABLED,
+        UNAVAILABLE
+    }
+
+    /**
+     * Kết quả trả về của thao tác tra cứu từ điển trực tuyến tùy chọn kèm nguồn gốc dữ liệu.
+     *
+     * @param result kết quả tìm kiếm chuẩn
+     * @param source nguồn dữ liệu (CACHED, ONLINE, DISABLED hoặc UNAVAILABLE)
+     */
+    public record OnlineSearchOutcome(
+            DictionarySearchResult result,
+            OnlineLookupSource source
+    ) {
+    }
+
+    /**
+     * Khởi tạo dịch vụ tra cứu từ điển thuần ngoại tuyến (tương thích ngược).
      *
      * @param dictionaryRepository kho lưu trữ từ điển
      * @param datasetLoader bộ nạp dữ liệu từ điển ngoại tuyến từ tài nguyên JSON
@@ -40,10 +72,35 @@ public class DictionaryLookupService {
             DictionaryRepository dictionaryRepository,
             OfflineDictionaryDatasetLoader datasetLoader
     ) {
+        this(dictionaryRepository, datasetLoader, null, null, null, Clock.systemUTC());
+    }
+
+    /**
+     * Khởi tạo dịch vụ tra cứu từ điển đầy đủ kèm bộ nhớ đệm SQLite và trình khách API trực tuyến tùy chọn.
+     *
+     * @param dictionaryRepository kho lưu trữ từ điển ngoại tuyến
+     * @param datasetLoader bộ nạp bộ từ điển ngoại tuyến
+     * @param onlineCacheRepository kho lưu trữ bộ nhớ đệm trực tuyến (có thể null)
+     * @param onlineApiClient trình khách HTTP Jisho / Free Dictionary tùy chọn (có thể null)
+     * @param appSettingsService dịch vụ cấu hình đọc cờ opt-in (có thể null)
+     * @param clock nguồn thời gian ứng dụng
+     */
+    public DictionaryLookupService(
+            DictionaryRepository dictionaryRepository,
+            OfflineDictionaryDatasetLoader datasetLoader,
+            DictionaryOnlineCacheRepository onlineCacheRepository,
+            OnlineDictionaryApiClient onlineApiClient,
+            AppSettingsService appSettingsService,
+            Clock clock
+    ) {
         this.dictionaryRepository = Objects.requireNonNull(
                 dictionaryRepository, "dictionaryRepository must not be null");
         this.datasetLoader = Objects.requireNonNull(
                 datasetLoader, "datasetLoader must not be null");
+        this.onlineCacheRepository = onlineCacheRepository;
+        this.onlineApiClient = onlineApiClient;
+        this.appSettingsService = appSettingsService;
+        this.clock = clock == null ? Clock.systemUTC() : clock;
     }
 
     /**
@@ -130,6 +187,71 @@ public class DictionaryLookupService {
         return search(new DictionarySearchQuery(safeLanguage, rawQuery));
     }
 
+    /**
+     * Kiểm tra tùy chọn tra cứu từ điển trực tuyến có đang được người dùng bật hay không (mặc định false).
+     *
+     * @return true nếu được phép gọi API trực tuyến khi người dùng chủ động nhấn Tìm trực tuyến
+     */
+    public boolean isOnlineLookupEnabled() {
+        return appSettingsService != null && appSettingsService.isOnlineDictionaryLookupEnabled();
+    }
+
+    /**
+     * Thực hiện tra cứu bổ sung trực tuyến theo yêu cầu tường minh của người dùng.
+     * Luôn ưu tiên đọc từ bảng dictionary_online_cache trước; chỉ gọi Jisho / Free Dictionary API
+     * khi tùy chọn onlineDictionaryLookupEnabled = true và cache chưa có dữ liệu.
+     *
+     * @param language ngôn ngữ cần tra cứu (JA hoặc EN)
+     * @param rawQuery từ khóa tìm kiếm
+     * @return kết quả kèm nguồn gốc (CACHED, ONLINE, DISABLED hoặc UNAVAILABLE)
+     */
+    public OnlineSearchOutcome searchOnline(DictionaryLanguage language, String rawQuery) {
+        DictionaryLanguage safeLang = language == null ? DictionaryLanguage.JA : language;
+        DictionarySearchQuery query = new DictionarySearchQuery(safeLang, rawQuery == null ? "" : rawQuery);
+        if (query.isBlankQuery()) {
+            return new OnlineSearchOutcome(DictionarySearchResult.empty(query), OnlineLookupSource.OFFLINE);
+        }
+
+        String normalizedKey = query.rawQuery().trim().toLowerCase(Locale.ROOT);
+        // Bước 1: Kiểm tra bộ nhớ đệm SQLite cục bộ trước (100% ngoại tuyến)
+        if (onlineCacheRepository != null) {
+            List<DictionaryEntry> cached = onlineCacheRepository.findByLanguageAndQuery(safeLang, normalizedKey);
+            if (!cached.isEmpty()) {
+                List<String> kanji = safeLang == DictionaryLanguage.JA
+                        ? extractUniqueKanji(query.rawQuery(), cached)
+                        : List.of();
+                return new OnlineSearchOutcome(
+                        new DictionarySearchResult(query, cached, kanji, false),
+                        OnlineLookupSource.CACHED
+                );
+            }
+        }
+
+        // Bước 2: Chặn tuyệt đối mọi cuộc gọi mạng nếu người dùng chưa bật tùy chọn trong Cài đặt
+        if (!isOnlineLookupEnabled() || onlineApiClient == null) {
+            return new OnlineSearchOutcome(DictionarySearchResult.empty(query), OnlineLookupSource.DISABLED);
+        }
+
+        // Bước 3: Gọi API trực tuyến và lưu đệm ngay vào SQLite cho các lần tra cứu ngoại tuyến sau này
+        List<DictionaryEntry> fetched = onlineApiClient.search(safeLang, query.rawQuery());
+        if (fetched.isEmpty()) {
+            return new OnlineSearchOutcome(DictionarySearchResult.empty(query), OnlineLookupSource.UNAVAILABLE);
+        }
+
+        if (onlineCacheRepository != null) {
+            String provider = safeLang == DictionaryLanguage.JA ? "jisho" : "freedictionary";
+            onlineCacheRepository.saveEntries(safeLang, normalizedKey, fetched, provider, clock.instant());
+        }
+
+        List<String> kanji = safeLang == DictionaryLanguage.JA
+                ? extractUniqueKanji(query.rawQuery(), fetched)
+                : List.of();
+        return new OnlineSearchOutcome(
+                new DictionarySearchResult(query, fetched, kanji, false),
+                OnlineLookupSource.ONLINE
+        );
+    }
+
     private DictionarySearchResult searchJapanese(DictionarySearchQuery query) {
         RomajiSearchNormalizer.SearchQueryProfile profile = RomajiSearchNormalizer.buildSearchProfile(query.rawQuery());
         NormalizedDictionaryQuery normalized = new NormalizedDictionaryQuery(
@@ -142,7 +264,7 @@ public class DictionaryLookupService {
                 profile.compactRomajiKey()
         );
 
-        List<DictionaryEntry> entries = dictionaryRepository.search(normalized);
+        List<DictionaryEntry> entries = mergeWithCachedEntries(DictionaryLanguage.JA, query.rawQuery(), dictionaryRepository.search(normalized));
         List<String> extractedKanji = extractUniqueKanji(query.rawQuery(), entries);
         boolean usedRelaxedRomajiMatch = detectRelaxedRomajiMatch(entries, normalized);
         return new DictionarySearchResult(query, entries, extractedKanji, usedRelaxedRomajiMatch);
@@ -150,8 +272,33 @@ public class DictionaryLookupService {
 
     private DictionarySearchResult searchEnglish(DictionarySearchQuery query) {
         NormalizedDictionaryQuery normalized = NormalizedDictionaryQuery.fromRawQuery(query);
-        List<DictionaryEntry> entries = dictionaryRepository.search(normalized);
+        List<DictionaryEntry> entries = mergeWithCachedEntries(DictionaryLanguage.EN, query.rawQuery(), dictionaryRepository.search(normalized));
         return new DictionarySearchResult(query, entries, List.of(), false);
+    }
+
+    private List<DictionaryEntry> mergeWithCachedEntries(
+            DictionaryLanguage language,
+            String rawQuery,
+            List<DictionaryEntry> offlineEntries
+    ) {
+        if (onlineCacheRepository == null || rawQuery == null || rawQuery.isBlank()) {
+            return offlineEntries;
+        }
+        List<DictionaryEntry> cached = onlineCacheRepository.findByLanguageAndQuery(language, rawQuery.trim().toLowerCase(Locale.ROOT));
+        if (cached.isEmpty()) {
+            return offlineEntries;
+        }
+        List<DictionaryEntry> merged = new ArrayList<>(offlineEntries);
+        Set<String> seenTerms = new LinkedHashSet<>();
+        for (DictionaryEntry entry : offlineEntries) {
+            seenTerms.add(entry.term().toLowerCase(Locale.ROOT));
+        }
+        for (DictionaryEntry entry : cached) {
+            if (seenTerms.add(entry.term().toLowerCase(Locale.ROOT))) {
+                merged.add(entry);
+            }
+        }
+        return List.copyOf(merged);
     }
 
     private static List<String> extractUniqueKanji(String rawQuery, List<DictionaryEntry> entries) {

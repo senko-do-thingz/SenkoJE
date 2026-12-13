@@ -1,0 +1,3898 @@
+{
+  "dataset_key": "ja_dictionary_core",
+  "version": "1.2.0-core-1",
+  "language": "JA",
+  "entries": [
+    {
+      "entry_key": "ja:tokyo",
+      "term": "東京",
+      "reading": "とうきょう",
+      "furigana": "東京[とうきょう]",
+      "han_viet": "ĐÔNG KINH",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "Tokyo",
+        "thủ đô Tokyo"
+      ],
+      "meanings_en": [
+        "Tokyo"
+      ],
+      "example_sentence": "来月、東京へ行きます。",
+      "example_reading": "らいげつ、とうきょうへいきます。",
+      "example_meaning_vi": "Tháng sau tôi sẽ đi Tokyo.",
+      "example_meaning_en": "I will go to Tokyo next month."
+    },
+    {
+      "entry_key": "ja:toshokan",
+      "term": "図書館",
+      "reading": "としょかん",
+      "furigana": "図書館[としょかん]",
+      "han_viet": "ĐỒ THƯ QUÁN",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "thư viện"
+      ],
+      "meanings_en": [
+        "library"
+      ],
+      "example_sentence": "毎日、大学の図書館で勉強します。",
+      "example_reading": "まいにち、だいがくのとしょかんでべんきょうします。",
+      "example_meaning_vi": "Mỗi ngày tôi học ở thư viện trường đại học.",
+      "example_meaning_en": "I study at the university library every day."
+    },
+    {
+      "entry_key": "ja:koko",
+      "term": "ここ",
+      "reading": "ここ",
+      "furigana": "ここ",
+      "han_viet": "",
+      "part_of_speech": "pronoun",
+      "level": "N5",
+      "meanings_vi": [
+        "ở đây",
+        "chỗ này",
+        "nơi này"
+      ],
+      "meanings_en": [
+        "here",
+        "this place"
+      ],
+      "example_sentence": "ここは静かな部屋です。",
+      "example_reading": "ここはしずかなへやです。",
+      "example_meaning_vi": "Ở đây là một căn phòng yên tĩnh.",
+      "example_meaning_en": "This place is a quiet room."
+    },
+    {
+      "entry_key": "ja:sensei",
+      "term": "先生",
+      "reading": "せんせい",
+      "furigana": "先生[せんせい]",
+      "han_viet": "TIÊN SINH",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "giáo viên",
+        "thầy cô giáo",
+        "bác sĩ"
+      ],
+      "meanings_en": [
+        "teacher",
+        "instructor",
+        "master"
+      ],
+      "example_sentence": "田中先生はとても親切です。",
+      "example_reading": "たなかせんせいはとてもしんせつです。",
+      "example_meaning_vi": "Thầy Tanaka rất tốt bụng.",
+      "example_meaning_en": "Teacher Tanaka is very kind."
+    },
+    {
+      "entry_key": "ja:gakkou",
+      "term": "学校",
+      "reading": "がっこう",
+      "furigana": "学校[がっこう]",
+      "han_viet": "HỌC HIỆU",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "trường học"
+      ],
+      "meanings_en": [
+        "school"
+      ],
+      "example_sentence": "朝八時に学校へ着きます。",
+      "example_reading": "あさはちじにがっこうへつきます。",
+      "example_meaning_vi": "Tôi đến trường lúc 8 giờ sáng.",
+      "example_meaning_en": "I arrive at school at eight in the morning."
+    },
+    {
+      "entry_key": "ja:shinbun",
+      "term": "新聞",
+      "reading": "しんぶん",
+      "furigana": "新聞[しんぶん]",
+      "han_viet": "TÂN VĂN",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "báo giấy",
+        "tờ báo"
+      ],
+      "meanings_en": [
+        "newspaper"
+      ],
+      "example_sentence": "父は毎朝新聞を読みます。",
+      "example_reading": "ちちはまいあさしんぶんをよみます。",
+      "example_meaning_vi": "Bố tôi đọc báo mỗi sáng.",
+      "example_meaning_en": "My father reads the newspaper every morning."
+    },
+    {
+      "entry_key": "ja:koohii",
+      "term": "コーヒー",
+      "reading": "コーヒー",
+      "furigana": "コーヒー",
+      "han_viet": "",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "cà phê"
+      ],
+      "meanings_en": [
+        "coffee"
+      ],
+      "example_sentence": "朝ごはんのあとでコーヒーを飲みます。",
+      "example_reading": "あさごはんのあとでコーヒーをのみます。",
+      "example_meaning_vi": "Tôi uống cà phê sau bữa sáng.",
+      "example_meaning_en": "I drink coffee after breakfast."
+    },
+    {
+      "entry_key": "ja:raamen",
+      "term": "ラーメン",
+      "reading": "ラーメン",
+      "furigana": "ラーメン",
+      "han_viet": "",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "mì ramen"
+      ],
+      "meanings_en": [
+        "ramen noodles"
+      ],
+      "example_sentence": "寒い日に熱いラーメンを食べたいです。",
+      "example_reading": "さむいひにあついラーメンをたべたいです。",
+      "example_meaning_vi": "Vào ngày lạnh tôi muốn ăn mì ramen nóng.",
+      "example_meaning_en": "I want to eat hot ramen on a cold day."
+    },
+    {
+      "entry_key": "ja:taberu",
+      "term": "食べる",
+      "reading": "たべる",
+      "furigana": "食[た]べる",
+      "han_viet": "THỰC",
+      "part_of_speech": "verb",
+      "level": "N5",
+      "meanings_vi": [
+        "ăn"
+      ],
+      "meanings_en": [
+        "to eat"
+      ],
+      "example_sentence": "昼ごはんにすしを食べます。",
+      "example_reading": "ひるごはんにすしをたべます。",
+      "example_meaning_vi": "Tôi ăn sushi vào bữa trưa.",
+      "example_meaning_en": "I eat sushi for lunch."
+    },
+    {
+      "entry_key": "ja:nomu",
+      "term": "飲む",
+      "reading": "のむ",
+      "furigana": "飲[の]む",
+      "han_viet": "ẨM",
+      "part_of_speech": "verb",
+      "level": "N5",
+      "meanings_vi": [
+        "uống"
+      ],
+      "meanings_en": [
+        "to drink"
+      ],
+      "example_sentence": "冷たい水を飲みました。",
+      "example_reading": "つめたいみずをのみました。",
+      "example_meaning_vi": "Tôi đã uống nước lạnh.",
+      "example_meaning_en": "I drank cold water."
+    },
+    {
+      "entry_key": "ja:yomu",
+      "term": "読む",
+      "reading": "よむ",
+      "furigana": "読[よ]む",
+      "han_viet": "ĐỘC",
+      "part_of_speech": "verb",
+      "level": "N5",
+      "meanings_vi": [
+        "đọc"
+      ],
+      "meanings_en": [
+        "to read"
+      ],
+      "example_sentence": "寝る前に本を読みます。",
+      "example_reading": "ねるまえにほんをよみます。",
+      "example_meaning_vi": "Tôi đọc sách trước khi đi ngủ.",
+      "example_meaning_en": "I read a book before going to sleep."
+    },
+    {
+      "entry_key": "ja:kaku",
+      "term": "書く",
+      "reading": "かく",
+      "furigana": "書[か]く",
+      "han_viet": "THƯ",
+      "part_of_speech": "verb",
+      "level": "N5",
+      "meanings_vi": [
+        "viết"
+      ],
+      "meanings_en": [
+        "to write"
+      ],
+      "example_sentence": "ノートに漢字を書きます。",
+      "example_reading": "ノートにかんじをかきます。",
+      "example_meaning_vi": "Tôi viết chữ Hán vào vở.",
+      "example_meaning_en": "I write kanji in my notebook."
+    },
+    {
+      "entry_key": "ja:kiku",
+      "term": "聞く",
+      "reading": "きく",
+      "furigana": "聞[き]く",
+      "han_viet": "VĂN",
+      "part_of_speech": "verb",
+      "level": "N5",
+      "meanings_vi": [
+        "nghe",
+        "hỏi"
+      ],
+      "meanings_en": [
+        "to listen",
+        "to hear",
+        "to ask"
+      ],
+      "example_sentence": "毎晩音楽を聞きます。",
+      "example_reading": "まいばんおんがくをききます。",
+      "example_meaning_vi": "Mỗi tối tôi nghe nhạc.",
+      "example_meaning_en": "I listen to music every evening."
+    },
+    {
+      "entry_key": "ja:hanasu",
+      "term": "話す",
+      "reading": "はなす",
+      "furigana": "話[はな]す",
+      "han_viet": "THOẠI",
+      "part_of_speech": "verb",
+      "level": "N5",
+      "meanings_vi": [
+        "nói",
+        "nói chuyện"
+      ],
+      "meanings_en": [
+        "to speak",
+        "to talk"
+      ],
+      "example_sentence": "友達と日本語で話します。",
+      "example_reading": "ともだちとにほんごではなします。",
+      "example_meaning_vi": "Tôi nói chuyện bằng tiếng Nhật với bạn.",
+      "example_meaning_en": "I talk in Japanese with my friend."
+    },
+    {
+      "entry_key": "ja:miru",
+      "term": "見る",
+      "reading": "みる",
+      "furigana": "見[み]る",
+      "han_viet": "KIẾN",
+      "part_of_speech": "verb",
+      "level": "N5",
+      "meanings_vi": [
+        "nhìn",
+        "xem"
+      ],
+      "meanings_en": [
+        "to see",
+        "to watch",
+        "to look at"
+      ],
+      "example_sentence": "週末に映画を見ました。",
+      "example_reading": "しゅうまつにえいがをみました。",
+      "example_meaning_vi": "Cuối tuần tôi đã xem phim.",
+      "example_meaning_en": "I watched a movie on the weekend."
+    },
+    {
+      "entry_key": "ja:iku",
+      "term": "行く",
+      "reading": "いく",
+      "furigana": "行[い]く",
+      "han_viet": "HÀNH",
+      "part_of_speech": "verb",
+      "level": "N5",
+      "meanings_vi": [
+        "đi"
+      ],
+      "meanings_en": [
+        "to go"
+      ],
+      "example_sentence": "明日、駅へ行きます。",
+      "example_reading": "あした、えきへいきます。",
+      "example_meaning_vi": "Ngày mai tôi sẽ đi đến nhà ga.",
+      "example_meaning_en": "I will go to the station tomorrow."
+    },
+    {
+      "entry_key": "ja:kuru",
+      "term": "来る",
+      "reading": "くる",
+      "furigana": "来[く]る",
+      "han_viet": "LAI",
+      "part_of_speech": "verb",
+      "level": "N5",
+      "meanings_vi": [
+        "đến",
+        "tới"
+      ],
+      "meanings_en": [
+        "to come"
+      ],
+      "example_sentence": "友達が家に来ます。",
+      "example_reading": "ともだちがいえにきます。",
+      "example_meaning_vi": "Bạn tôi sẽ đến nhà chơi.",
+      "example_meaning_en": "My friend is coming to my house."
+    },
+    {
+      "entry_key": "ja:kaeru",
+      "term": "帰る",
+      "reading": "かえる",
+      "furigana": "帰[かえ]る",
+      "han_viet": "QUY",
+      "part_of_speech": "verb",
+      "level": "N5",
+      "meanings_vi": [
+        "về",
+        "trở về"
+      ],
+      "meanings_en": [
+        "to return home",
+        "to go back"
+      ],
+      "example_sentence": "六時に家へ帰ります。",
+      "example_reading": "ろくじにいえへかえります。",
+      "example_meaning_vi": "Tôi về nhà lúc 6 giờ.",
+      "example_meaning_en": "I go home at six o'clock."
+    },
+    {
+      "entry_key": "ja:kau",
+      "term": "買う",
+      "reading": "かう",
+      "furigana": "買[か]う",
+      "han_viet": "MÃI",
+      "part_of_speech": "verb",
+      "level": "N5",
+      "meanings_vi": [
+        "mua"
+      ],
+      "meanings_en": [
+        "to buy"
+      ],
+      "example_sentence": "スーパーでりんごを買いました。",
+      "example_reading": "スーパーでりんごをかいました。",
+      "example_meaning_vi": "Tôi đã mua táo ở siêu thị.",
+      "example_meaning_en": "I bought apples at the supermarket."
+    },
+    {
+      "entry_key": "ja:benkyou",
+      "term": "勉強",
+      "reading": "べんきょう",
+      "furigana": "勉強[べんきょう]",
+      "han_viet": "MIỄN CƯỜNG",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "việc học",
+        "học tập"
+      ],
+      "meanings_en": [
+        "study",
+        "studying"
+      ],
+      "example_sentence": "日本語の勉強は楽しいです。",
+      "example_reading": "にほんごのべんきょうはたのしいです。",
+      "example_meaning_vi": "Việc học tiếng Nhật rất thú vị.",
+      "example_meaning_en": "Studying Japanese is enjoyable."
+    },
+    {
+      "entry_key": "ja:gakusei",
+      "term": "学生",
+      "reading": "がくせい",
+      "furigana": "学生[がくせい]",
+      "han_viet": "HỌC SINH",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "học sinh",
+        "sinh viên"
+      ],
+      "meanings_en": [
+        "student"
+      ],
+      "example_sentence": "私は大学の学生です。",
+      "example_reading": "わたしはだいがくのがくせいです。",
+      "example_meaning_vi": "Tôi là sinh viên đại học.",
+      "example_meaning_en": "I am a university student."
+    },
+    {
+      "entry_key": "ja:daigaku",
+      "term": "大学",
+      "reading": "だいがく",
+      "furigana": "大学[だいがく]",
+      "han_viet": "ĐẠI HỌC",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "trường đại học"
+      ],
+      "meanings_en": [
+        "university",
+        "college"
+      ],
+      "example_sentence": "兄は東京の大学に通っています。",
+      "example_reading": "あにはとうきょうのだいがくにかよっています。",
+      "example_meaning_vi": "Anh trai tôi đang học ở một trường đại học tại Tokyo.",
+      "example_meaning_en": "My older brother attends a university in Tokyo."
+    },
+    {
+      "entry_key": "ja:tomodachi",
+      "term": "友達",
+      "reading": "ともだち",
+      "furigana": "友達[ともだち]",
+      "han_viet": "HỮU ĐẠT",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "bạn bè"
+      ],
+      "meanings_en": [
+        "friend"
+      ],
+      "example_sentence": "友達と一緒に昼ごはんを食べました。",
+      "example_reading": "ともだちといっしょにひるごはんをたべました。",
+      "example_meaning_vi": "Tôi đã ăn trưa cùng với bạn.",
+      "example_meaning_en": "I ate lunch together with my friend."
+    },
+    {
+      "entry_key": "ja:kazoku",
+      "term": "家族",
+      "reading": "かぞく",
+      "furigana": "家族[かぞく]",
+      "han_viet": "GIA TỘC",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "gia đình"
+      ],
+      "meanings_en": [
+        "family"
+      ],
+      "example_sentence": "家族は四人です。",
+      "example_reading": "かぞくはよにんです。",
+      "example_meaning_vi": "Gia đình tôi có bốn người.",
+      "example_meaning_en": "There are four people in my family."
+    },
+    {
+      "entry_key": "ja:nihongo",
+      "term": "日本語",
+      "reading": "にほんご",
+      "furigana": "日本語[にほんご]",
+      "han_viet": "NHẬT BẢN NGỮ",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "tiếng Nhật"
+      ],
+      "meanings_en": [
+        "Japanese language"
+      ],
+      "example_sentence": "毎日日本語を練習しています。",
+      "example_reading": "まいにちにほんごをれんしゅうしています。",
+      "example_meaning_vi": "Mỗi ngày tôi đều luyện tập tiếng Nhật.",
+      "example_meaning_en": "I practice Japanese every day."
+    },
+    {
+      "entry_key": "ja:eigo",
+      "term": "英語",
+      "reading": "えいご",
+      "furigana": "英語[えいご]",
+      "han_viet": "ANH NGỮ",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "tiếng Anh"
+      ],
+      "meanings_en": [
+        "English language"
+      ],
+      "example_sentence": "英語で手紙を書きました。",
+      "example_reading": "えいごでてがみをかきました。",
+      "example_meaning_vi": "Tôi đã viết thư bằng tiếng Anh.",
+      "example_meaning_en": "I wrote a letter in English."
+    },
+    {
+      "entry_key": "ja:hon",
+      "term": "本",
+      "reading": "ほん",
+      "furigana": "本[ほん]",
+      "han_viet": "BẢN",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "sách",
+        "quyển sách"
+      ],
+      "meanings_en": [
+        "book"
+      ],
+      "example_sentence": "この本はとても面白いです。",
+      "example_reading": "このほんはとてもおもしろいです。",
+      "example_meaning_vi": "Quyển sách này rất thú vị.",
+      "example_meaning_en": "This book is very interesting."
+    },
+    {
+      "entry_key": "ja:zasshi",
+      "term": "雑誌",
+      "reading": "ざっし",
+      "furigana": "雑誌[ざっし]",
+      "han_viet": "TẠP CHÍ",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "tạp chí"
+      ],
+      "meanings_en": [
+        "magazine"
+      ],
+      "example_sentence": "駅で新しい雑誌を買いました。",
+      "example_reading": "えきであたらしいざっしをかいました。",
+      "example_meaning_vi": "Tôi đã mua một quyển tạp chí mới ở nhà ga.",
+      "example_meaning_en": "I bought a new magazine at the station."
+    },
+    {
+      "entry_key": "ja:kippu",
+      "term": "切符",
+      "reading": "きっぷ",
+      "furigana": "切符[きっぷ]",
+      "han_viet": "THIẾT PHÙ",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "vé",
+        "vé tàu"
+      ],
+      "meanings_en": [
+        "ticket"
+      ],
+      "example_sentence": "東京行きの切符を買いました。",
+      "example_reading": "とうきょうゆきのきっぷをかいました。",
+      "example_meaning_vi": "Tôi đã mua vé đi Tokyo.",
+      "example_meaning_en": "I bought a ticket bound for Tokyo."
+    },
+    {
+      "entry_key": "ja:eki",
+      "term": "駅",
+      "reading": "えき",
+      "furigana": "駅[えき]",
+      "han_viet": "DỊCH",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "nhà ga"
+      ],
+      "meanings_en": [
+        "train station"
+      ],
+      "example_sentence": "家から駅まで歩いて十分です。",
+      "example_reading": "いえからえきまであるいてじゅっぷんです。",
+      "example_meaning_vi": "Từ nhà đến nhà ga đi bộ mất mười phút.",
+      "example_meaning_en": "It takes ten minutes on foot from home to the station."
+    },
+    {
+      "entry_key": "ja:densha",
+      "term": "電車",
+      "reading": "でんしゃ",
+      "furigana": "電車[でんしゃ]",
+      "han_viet": "ĐIỆN XA",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "tàu điện"
+      ],
+      "meanings_en": [
+        "train",
+        "electric train"
+      ],
+      "example_sentence": "毎朝電車で会社へ行きます。",
+      "example_reading": "まいあさでんしゃでかいしゃへいきます。",
+      "example_meaning_vi": "Mỗi sáng tôi đi làm bằng tàu điện.",
+      "example_meaning_en": "I go to the company by train every morning."
+    },
+    {
+      "entry_key": "ja:byouin",
+      "term": "病院",
+      "reading": "びょういん",
+      "furigana": "病院[びょういん]",
+      "han_viet": "BỆNH VIỆN",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "bệnh viện"
+      ],
+      "meanings_en": [
+        "hospital"
+      ],
+      "example_sentence": "熱があるので病院へ行きます。",
+      "example_reading": "ねつがあるのでびょういんへいきます。",
+      "example_meaning_vi": "Vì bị sốt nên tôi đi bệnh viện.",
+      "example_meaning_en": "I am going to the hospital because I have a fever."
+    },
+    {
+      "entry_key": "ja:ginkou",
+      "term": "銀行",
+      "reading": "ぎんこう",
+      "furigana": "銀行[ぎんこう]",
+      "han_viet": "NGÂN HÀNG",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "ngân hàng"
+      ],
+      "meanings_en": [
+        "bank"
+      ],
+      "example_sentence": "銀行は三時に閉まります。",
+      "example_reading": "ぎんこうはさんじにしまります。",
+      "example_meaning_vi": "Ngân hàng đóng cửa lúc 3 giờ.",
+      "example_meaning_en": "The bank closes at three o'clock."
+    },
+    {
+      "entry_key": "ja:yuubinkyoku",
+      "term": "郵便局",
+      "reading": "ゆうびんきょく",
+      "furigana": "郵便局[ゆうびんきょく]",
+      "han_viet": "BƯU TIỆN CỤC",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "bưu điện"
+      ],
+      "meanings_en": [
+        "post office"
+      ],
+      "example_sentence": "郵便局で切手を買いました。",
+      "example_reading": "ゆうびんきょくできってをかいました。",
+      "example_meaning_vi": "Tôi đã mua tem ở bưu điện.",
+      "example_meaning_en": "I bought stamps at the post office."
+    },
+    {
+      "entry_key": "ja:kyoushitsu",
+      "term": "教室",
+      "reading": "きょうしつ",
+      "furigana": "教室[きょうしつ]",
+      "han_viet": "GIÁO THẤT",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "lớp học",
+        "phòng học"
+      ],
+      "meanings_en": [
+        "classroom"
+      ],
+      "example_sentence": "教室は二階にあります。",
+      "example_reading": "きょうしつはにかいにあります。",
+      "example_meaning_vi": "Phòng học ở trên tầng hai.",
+      "example_meaning_en": "The classroom is on the second floor."
+    },
+    {
+      "entry_key": "ja:eiga",
+      "term": "映画",
+      "reading": "えいが",
+      "furigana": "映画[えいが]",
+      "han_viet": "ÁNH HỌA",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "phim điện ảnh",
+        "bộ phim"
+      ],
+      "meanings_en": [
+        "movie",
+        "film"
+      ],
+      "example_sentence": "日本の映画が好きです。",
+      "example_reading": "にほんのえいががすきです。",
+      "example_meaning_vi": "Tôi thích phim Nhật Bản.",
+      "example_meaning_en": "I like Japanese movies."
+    },
+    {
+      "entry_key": "ja:ongaku",
+      "term": "音楽",
+      "reading": "おんがく",
+      "furigana": "音楽[おんがく]",
+      "han_viet": "ÂM NHẠC",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "âm nhạc"
+      ],
+      "meanings_en": [
+        "music"
+      ],
+      "example_sentence": "休みの日に音楽を聞きます。",
+      "example_reading": "やすみのひにおんがくをききます。",
+      "example_meaning_vi": "Tôi nghe nhạc vào ngày nghỉ.",
+      "example_meaning_en": "I listen to music on my days off."
+    },
+    {
+      "entry_key": "ja:tenki",
+      "term": "天気",
+      "reading": "てんき",
+      "furigana": "天気[てんき]",
+      "han_viet": "THIÊN KHÍ",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "thời tiết"
+      ],
+      "meanings_en": [
+        "weather"
+      ],
+      "example_sentence": "今日はいい天気ですね。",
+      "example_reading": "きょうはいいてんきですね。",
+      "example_meaning_vi": "Hôm nay thời tiết đẹp quá nhỉ.",
+      "example_meaning_en": "The weather is nice today, isn't it?"
+    },
+    {
+      "entry_key": "ja:mizu",
+      "term": "水",
+      "reading": "みず",
+      "furigana": "水[みず]",
+      "han_viet": "THỦY",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "nước",
+        "nước lạnh"
+      ],
+      "meanings_en": [
+        "water"
+      ],
+      "example_sentence": "水をもう一杯ください。",
+      "example_reading": "みずをもういっぱいください。",
+      "example_meaning_vi": "Cho tôi thêm một cốc nước nữa.",
+      "example_meaning_en": "Please give me one more glass of water."
+    },
+    {
+      "entry_key": "ja:ocha",
+      "term": "お茶",
+      "reading": "おちゃ",
+      "furigana": "お茶[ちゃ]",
+      "han_viet": "TRÀ",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "trà",
+        "trà xanh"
+      ],
+      "meanings_en": [
+        "tea",
+        "green tea"
+      ],
+      "example_sentence": "温かいお茶を飲みませんか。",
+      "example_reading": "あたたかいおちゃをのみませんか。",
+      "example_meaning_vi": "Bạn uống trà nóng nhé?",
+      "example_meaning_en": "Would you like to drink some warm tea?"
+    },
+    {
+      "entry_key": "ja:sakana",
+      "term": "魚",
+      "reading": "さかな",
+      "furigana": "魚[さかな]",
+      "han_viet": "NGƯ",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "cá"
+      ],
+      "meanings_en": [
+        "fish"
+      ],
+      "example_sentence": "新鮮な魚を買いました。",
+      "example_reading": "しんせんなさかなをかいました。",
+      "example_meaning_vi": "Tôi đã mua cá tươi.",
+      "example_meaning_en": "I bought fresh fish."
+    },
+    {
+      "entry_key": "ja:yasai",
+      "term": "野菜",
+      "reading": "やさい",
+      "furigana": "野菜[やさい]",
+      "han_viet": "DÃ THÁI",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "rau củ",
+        "rau xanh"
+      ],
+      "meanings_en": [
+        "vegetable"
+      ],
+      "example_sentence": "毎日野菜をたくさん食べます。",
+      "example_reading": "まいにちやさいをたくさんたべます。",
+      "example_meaning_vi": "Mỗi ngày tôi ăn rất nhiều rau.",
+      "example_meaning_en": "I eat lots of vegetables every day."
+    },
+    {
+      "entry_key": "ja:ookii",
+      "term": "大きい",
+      "reading": "おおきい",
+      "furigana": "大[おお]きい",
+      "han_viet": "ĐẠI",
+      "part_of_speech": "i-adjective",
+      "level": "N5",
+      "meanings_vi": [
+        "to",
+        "lớn"
+      ],
+      "meanings_en": [
+        "big",
+        "large"
+      ],
+      "example_sentence": "この公園はとても大きいです。",
+      "example_reading": "このこうえんはとてもおおきいです。",
+      "example_meaning_vi": "Công viên này rất lớn.",
+      "example_meaning_en": "This park is very large."
+    },
+    {
+      "entry_key": "ja:chiisai",
+      "term": "小さい",
+      "reading": "ちいさい",
+      "furigana": "小[ちい]さい",
+      "han_viet": "TIỂU",
+      "part_of_speech": "i-adjective",
+      "level": "N5",
+      "meanings_vi": [
+        "nhỏ",
+        "bé"
+      ],
+      "meanings_en": [
+        "small",
+        "little"
+      ],
+      "example_sentence": "小さい犬が走っています。",
+      "example_reading": "ちいさいいぬがはしっています。",
+      "example_meaning_vi": "Một chú chó nhỏ đang chạy.",
+      "example_meaning_en": "A small dog is running."
+    },
+    {
+      "entry_key": "ja:atarashii",
+      "term": "新しい",
+      "reading": "あたらしい",
+      "furigana": "新[あたら]しい",
+      "han_viet": "TÂN",
+      "part_of_speech": "i-adjective",
+      "level": "N5",
+      "meanings_vi": [
+        "mới"
+      ],
+      "meanings_en": [
+        "new"
+      ],
+      "example_sentence": "新しいパソコンを買いました。",
+      "example_reading": "あたらしいパソコンをかいました。",
+      "example_meaning_vi": "Tôi đã mua một chiếc máy tính mới.",
+      "example_meaning_en": "I bought a new computer."
+    },
+    {
+      "entry_key": "ja:furui",
+      "term": "古い",
+      "reading": "ふるい",
+      "furigana": "古[ふる]い",
+      "han_viet": "CỔ",
+      "part_of_speech": "i-adjective",
+      "level": "N5",
+      "meanings_vi": [
+        "cũ",
+        "cổ kính"
+      ],
+      "meanings_en": [
+        "old",
+        "aged"
+      ],
+      "example_sentence": "京都には古いお寺が多いです。",
+      "example_reading": "きょうとにはふるいおてらがおおいです。",
+      "example_meaning_vi": "Ở Kyoto có rất nhiều ngôi chùa cổ.",
+      "example_meaning_en": "There are many old temples in Kyoto."
+    },
+    {
+      "entry_key": "ja:oishii",
+      "term": "美味しい",
+      "reading": "おいしい",
+      "furigana": "美味[おい]しい",
+      "han_viet": "MỸ VỊ",
+      "part_of_speech": "i-adjective",
+      "level": "N5",
+      "meanings_vi": [
+        "ngon"
+      ],
+      "meanings_en": [
+        "delicious",
+        "tasty"
+      ],
+      "example_sentence": "この店のラーメンは美味しいです。",
+      "example_reading": "このみせのラーメンはおいしいです。",
+      "example_meaning_vi": "Mì ramen của quán này rất ngon.",
+      "example_meaning_en": "The ramen at this shop is delicious."
+    },
+    {
+      "entry_key": "ja:yuumei",
+      "term": "有名",
+      "reading": "ゆうめい",
+      "furigana": "有名[ゆうめい]",
+      "han_viet": "HỮU DANH",
+      "part_of_speech": "na-adjective",
+      "level": "N5",
+      "meanings_vi": [
+        "nổi tiếng"
+      ],
+      "meanings_en": [
+        "famous"
+      ],
+      "example_sentence": "富士山は世界で有名な山です。",
+      "example_reading": "ふじさんはせかいでゆうめいなやまです。",
+      "example_meaning_vi": "Núi Phú Sĩ là ngọn núi nổi tiếng trên thế giới.",
+      "example_meaning_en": "Mount Fuji is a world-famous mountain."
+    },
+    {
+      "entry_key": "ja:shizuka",
+      "term": "静か",
+      "reading": "しずか",
+      "furigana": "静[しず]か",
+      "han_viet": "TĨNH",
+      "part_of_speech": "na-adjective",
+      "level": "N5",
+      "meanings_vi": [
+        "yên tĩnh"
+      ],
+      "meanings_en": [
+        "quiet",
+        "peaceful"
+      ],
+      "example_sentence": "夜は町がとても静かになります。",
+      "example_reading": "よるはまちがとてもしずかになります。",
+      "example_meaning_vi": "Ban đêm thị trấn trở nên rất yên tĩnh.",
+      "example_meaning_en": "The town becomes very quiet at night."
+    },
+    {
+      "entry_key": "ja:obasan",
+      "term": "おばさん",
+      "reading": "おばさん",
+      "furigana": "おばさん",
+      "han_viet": "",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "cô",
+        "dì",
+        "bác gái"
+      ],
+      "meanings_en": [
+        "aunt",
+        "middle-aged woman"
+      ],
+      "example_sentence": "隣のおばさんがお菓子をくれました。",
+      "example_reading": "となりのおばさんがおかしをくれました。",
+      "example_meaning_vi": "Cô hàng xóm đã cho tôi bánh kẹo.",
+      "example_meaning_en": "The aunt next door gave me some sweets."
+    },
+    {
+      "entry_key": "ja:obaasan",
+      "term": "おばあさん",
+      "reading": "おばあさん",
+      "furigana": "おばあさん",
+      "han_viet": "",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "bà",
+        "bà ngoại",
+        "bà nội",
+        "cụ bà"
+      ],
+      "meanings_en": [
+        "grandmother",
+        "elderly woman"
+      ],
+      "example_sentence": "おばあさんは元気です。",
+      "example_reading": "おばあさんはげんきです。",
+      "example_meaning_vi": "Bà tôi vẫn rất khỏe mạnh.",
+      "example_meaning_en": "My grandmother is doing well."
+    },
+    {
+      "entry_key": "ja:ojisan",
+      "term": "おじさん",
+      "reading": "おじさん",
+      "furigana": "おじさん",
+      "han_viet": "",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "chú",
+        "cậu",
+        "bác trai"
+      ],
+      "meanings_en": [
+        "uncle",
+        "middle-aged man"
+      ],
+      "example_sentence": "おじさんは大阪に住んでいます。",
+      "example_reading": "おじさんはおおさかにすんでいます。",
+      "example_meaning_vi": "Chú tôi sống ở Osaka.",
+      "example_meaning_en": "My uncle lives in Osaka."
+    },
+    {
+      "entry_key": "ja:ojiisan",
+      "term": "おじいさん",
+      "reading": "おじいさん",
+      "furigana": "おじいさん",
+      "han_viet": "",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "ông",
+        "ông nội",
+        "ông ngoại",
+        "cụ ông"
+      ],
+      "meanings_en": [
+        "grandfather",
+        "elderly man"
+      ],
+      "example_sentence": "おじいさんは毎朝散歩します。",
+      "example_reading": "おじいさんはまいあささんぽします。",
+      "example_meaning_vi": "Ông tôi đi dạo mỗi sáng.",
+      "example_meaning_en": "My grandfather takes a walk every morning."
+    },
+    {
+      "entry_key": "ja:jisho",
+      "term": "辞書",
+      "reading": "じしょ",
+      "furigana": "辞書[じしょ]",
+      "han_viet": "TỪ THƯ",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "từ điển"
+      ],
+      "meanings_en": [
+        "dictionary"
+      ],
+      "example_sentence": "わからない言葉は辞書で調べます。",
+      "example_reading": "わからないことばはじしょでしらべます。",
+      "example_meaning_vi": "Những từ không hiểu tôi tra bằng từ điển.",
+      "example_meaning_en": "I look up unknown words in a dictionary."
+    },
+    {
+      "entry_key": "ja:shigoto",
+      "term": "仕事",
+      "reading": "しごと",
+      "furigana": "仕事[しごと]",
+      "han_viet": "SĨ SỰ",
+      "part_of_speech": "noun",
+      "level": "N5",
+      "meanings_vi": [
+        "công việc",
+        "nghề nghiệp"
+      ],
+      "meanings_en": [
+        "work",
+        "job"
+      ],
+      "example_sentence": "今日の仕事は五時に終わりました。",
+      "example_reading": "きょうのしごとはごじにおわりました。",
+      "example_meaning_vi": "Công việc hôm nay đã kết thúc lúc 5 giờ.",
+      "example_meaning_en": "Today's work finished at five o'clock."
+    },
+    {
+      "entry_key": "ja:koukou",
+      "term": "高校",
+      "reading": "こうこう",
+      "furigana": "高校[こうこう]",
+      "han_viet": "CAO HIỆU",
+      "part_of_speech": "noun",
+      "level": "N4",
+      "meanings_vi": [
+        "trường trung học phổ thông",
+        "trường cấp ba"
+      ],
+      "meanings_en": [
+        "high school",
+        "senior high school"
+      ],
+      "example_sentence": "弟は来年から高校に通います。",
+      "example_reading": "おとうとはらいねんからこうこうにかよいます。",
+      "example_meaning_vi": "Em trai tôi sẽ vào trường cấp ba từ năm sau.",
+      "example_meaning_en": "My younger brother will attend high school starting next year."
+    },
+    {
+      "entry_key": "ja:manabu",
+      "term": "学ぶ",
+      "reading": "まなぶ",
+      "furigana": "学[まな]ぶ",
+      "han_viet": "HỌC",
+      "part_of_speech": "verb",
+      "level": "N4",
+      "meanings_vi": [
+        "học hỏi",
+        "học tập"
+      ],
+      "meanings_en": [
+        "to learn",
+        "to study in depth"
+      ],
+      "example_sentence": "歴史から大切なことを学びました。",
+      "example_reading": "れきしからたいせつなことをまなびました。",
+      "example_meaning_vi": "Tôi đã học được những điều quan trọng từ lịch sử.",
+      "example_meaning_en": "I learned important lessons from history."
+    },
+    {
+      "entry_key": "ja:senpai",
+      "term": "先輩",
+      "reading": "せんぱい",
+      "furigana": "先輩[せんぱい]",
+      "han_viet": "TIÊN BỐI",
+      "part_of_speech": "noun",
+      "level": "N4",
+      "meanings_vi": [
+        "tiền bối",
+        "anh chị khóa trên"
+      ],
+      "meanings_en": [
+        "senior",
+        "upperclassman"
+      ],
+      "example_sentence": "先輩に勉強のコツを教えてもらいました。",
+      "example_reading": "せんぱいにべんきょうのこつをおしえてもらいました。",
+      "example_meaning_vi": "Tôi được tiền bối chỉ cho bí quyết học tập.",
+      "example_meaning_en": "My senior taught me tips for studying."
+    },
+    {
+      "entry_key": "ja:ryokou",
+      "term": "旅行",
+      "reading": "りょこう",
+      "furigana": "旅行[りょこう]",
+      "han_viet": "LỮ HÀNH",
+      "part_of_speech": "noun",
+      "level": "N4",
+      "meanings_vi": [
+        "du lịch",
+        "chuyến đi"
+      ],
+      "meanings_en": [
+        "travel",
+        "trip"
+      ],
+      "example_sentence": "夏休みに北海道へ旅行します。",
+      "example_reading": "なつやすみにほっかいどうへりょこうします。",
+      "example_meaning_vi": "Kỳ nghỉ hè tôi sẽ đi du lịch Hokkaido.",
+      "example_meaning_en": "I will travel to Hokkaido during summer vacation."
+    },
+    {
+      "entry_key": "ja:shousetsu",
+      "term": "小説",
+      "reading": "しょうせつ",
+      "furigana": "小説[しょうせつ]",
+      "han_viet": "TIỂU THUYẾT",
+      "part_of_speech": "noun",
+      "level": "N4",
+      "meanings_vi": [
+        "tiểu thuyết"
+      ],
+      "meanings_en": [
+        "novel",
+        "story"
+      ],
+      "example_sentence": "日本の小説を読むのが趣味です。",
+      "example_reading": "にほんのしょうせつをよむのがしゅみです。",
+      "example_meaning_vi": "Sở thích của tôi là đọc tiểu thuyết Nhật Bản.",
+      "example_meaning_en": "Reading Japanese novels is my hobby."
+    },
+    {
+      "entry_key": "ja:kekkon",
+      "term": "結婚",
+      "reading": "けっこん",
+      "furigana": "結婚[けっこん]",
+      "han_viet": "KẾT HÔN",
+      "part_of_speech": "noun",
+      "level": "N4",
+      "meanings_vi": [
+        "kết hôn",
+        "hôn nhân"
+      ],
+      "meanings_en": [
+        "marriage",
+        "wedding"
+      ],
+      "example_sentence": "姉は去年の秋に結婚しました。",
+      "example_reading": "あねはきょねんのあきにけっこんしました。",
+      "example_meaning_vi": "Chị gái tôi đã kết hôn vào mùa thu năm ngoái.",
+      "example_meaning_en": "My older sister got married last autumn."
+    },
+    {
+      "entry_key": "ja:shuppatsu",
+      "term": "出発",
+      "reading": "しゅっぱつ",
+      "furigana": "出発[しゅっぱつ]",
+      "han_viet": "XUẤT PHÁT",
+      "part_of_speech": "noun",
+      "level": "N4",
+      "meanings_vi": [
+        "khởi hành",
+        "xuất phát"
+      ],
+      "meanings_en": [
+        "departure"
+      ],
+      "example_sentence": "バスは午前七時に出発します。",
+      "example_reading": "バスはごぜんしちじにしゅっぱつします。",
+      "example_meaning_vi": "Xe buýt khởi hành lúc 7 giờ sáng.",
+      "example_meaning_en": "The bus departs at seven in the morning."
+    },
+    {
+      "entry_key": "ja:touchaku",
+      "term": "到着",
+      "reading": "とうちゃく",
+      "furigana": "到着[とうちゃく]",
+      "han_viet": "ĐÁO TRƯỚC",
+      "part_of_speech": "noun",
+      "level": "N4",
+      "meanings_vi": [
+        "đến nơi",
+        "cập bến"
+      ],
+      "meanings_en": [
+        "arrival"
+      ],
+      "example_sentence": "飛行機は予定通りに到着しました。",
+      "example_reading": "ひこうきはよていどおりにとうちゃくしました。",
+      "example_meaning_vi": "Máy bay đã đến nơi đúng theo lịch trình.",
+      "example_meaning_en": "The airplane arrived on schedule."
+    },
+    {
+      "entry_key": "ja:yoyaku",
+      "term": "予約",
+      "reading": "よやく",
+      "furigana": "予約[よやく]",
+      "han_viet": "DỰ ƯỚC",
+      "part_of_speech": "noun",
+      "level": "N4",
+      "meanings_vi": [
+        "đặt trước",
+        "đặt chỗ"
+      ],
+      "meanings_en": [
+        "reservation",
+        "booking"
+      ],
+      "example_sentence": "ホテルの部屋を予約しました。",
+      "example_reading": "ホテルのへやをよやくしました。",
+      "example_meaning_vi": "Tôi đã đặt trước phòng khách sạn.",
+      "example_meaning_en": "I reserved a hotel room."
+    },
+    {
+      "entry_key": "ja:keiken",
+      "term": "経験",
+      "reading": "けいけん",
+      "furigana": "経験[けいけん]",
+      "han_viet": "KINH NGHIỆM",
+      "part_of_speech": "noun",
+      "level": "N4",
+      "meanings_vi": [
+        "kinh nghiệm",
+        "trải nghiệm"
+      ],
+      "meanings_en": [
+        "experience"
+      ],
+      "example_sentence": "海外で働いた経験があります。",
+      "example_reading": "かいがいではたらいたけいけんがあります。",
+      "example_meaning_vi": "Tôi có kinh nghiệm làm việc ở nước ngoài.",
+      "example_meaning_en": "I have experience working overseas."
+    },
+    {
+      "entry_key": "ja:shourai",
+      "term": "将来",
+      "reading": "しょうらい",
+      "furigana": "将来[しょうらい]",
+      "han_viet": "TƯƠNG LAI",
+      "part_of_speech": "noun",
+      "level": "N4",
+      "meanings_vi": [
+        "tương lai",
+        "sau này"
+      ],
+      "meanings_en": [
+        "future",
+        "prospects"
+      ],
+      "example_sentence": "将来はソフトウェア開発者になりたいです。",
+      "example_reading": "しょうらいはソフトウェアかいはつしゃになりたいです。",
+      "example_meaning_vi": "Tương lai tôi muốn trở thành lập trình viên phần mềm.",
+      "example_meaning_en": "I want to become a software developer in the future."
+    },
+    {
+      "entry_key": "ja:junbi",
+      "term": "準備",
+      "reading": "じゅんび",
+      "furigana": "準備[じゅんび]",
+      "han_viet": "CHUẨN BỊ",
+      "part_of_speech": "noun",
+      "level": "N4",
+      "meanings_vi": [
+        "chuẩn bị"
+      ],
+      "meanings_en": [
+        "preparation"
+      ],
+      "example_sentence": "試験の準備はもう終わりました。",
+      "example_reading": "しけんのじゅんびはもうおわりました。",
+      "example_meaning_vi": "Việc chuẩn bị cho kỳ thi đã xong rồi.",
+      "example_meaning_en": "Preparation for the exam is already finished."
+    },
+    {
+      "entry_key": "ja:setsumei",
+      "term": "説明",
+      "reading": "せつめい",
+      "furigana": "説明[せつめい]",
+      "han_viet": "THUYẾT MINH",
+      "part_of_speech": "noun",
+      "level": "N4",
+      "meanings_vi": [
+        "giải thích",
+        "thuyết minh"
+      ],
+      "meanings_en": [
+        "explanation"
+      ],
+      "example_sentence": "先生の説明はとてもわかりやすかったです。",
+      "example_reading": "せんせいのせつめいはとてもわかりやすかったです。",
+      "example_meaning_vi": "Lời giải thích của thầy rất dễ hiểu.",
+      "example_meaning_en": "The teacher's explanation was very easy to understand."
+    },
+    {
+      "entry_key": "ja:shitsumon",
+      "term": "質問",
+      "reading": "しつもん",
+      "furigana": "質問[しつもん]",
+      "han_viet": "CHẤT VẤN",
+      "part_of_speech": "noun",
+      "level": "N4",
+      "meanings_vi": [
+        "câu hỏi",
+        "thắc mắc"
+      ],
+      "meanings_en": [
+        "question"
+      ],
+      "example_sentence": "質問があれば手を挙げてください。",
+      "example_reading": "しつもんがあればてをあげてください。",
+      "example_meaning_vi": "Nếu có câu hỏi xin hãy giơ tay.",
+      "example_meaning_en": "Please raise your hand if you have a question."
+    },
+    {
+      "entry_key": "ja:renshuu",
+      "term": "練習",
+      "reading": "れんしゅう",
+      "furigana": "練習[れんしゅう]",
+      "han_viet": "LUYỆN TẬP",
+      "part_of_speech": "noun",
+      "level": "N4",
+      "meanings_vi": [
+        "luyện tập",
+        "thực hành"
+      ],
+      "meanings_en": [
+        "practice",
+        "training"
+      ],
+      "example_sentence": "毎日三十分発音を練習しています。",
+      "example_reading": "まいにちさんじゅっぷんはつおんをれんしゅうしています。",
+      "example_meaning_vi": "Mỗi ngày tôi luyện phát âm ba mươi phút.",
+      "example_meaning_en": "I practice pronunciation for thirty minutes every day."
+    },
+    {
+      "entry_key": "ja:shumi",
+      "term": "趣味",
+      "reading": "しゅみ",
+      "furigana": "趣味[しゅみ]",
+      "han_viet": "THÚ VỊ",
+      "part_of_speech": "noun",
+      "level": "N4",
+      "meanings_vi": [
+        "sở thích"
+      ],
+      "meanings_en": [
+        "hobby",
+        "pastime"
+      ],
+      "example_sentence": "私の趣味は写真を撮ることです。",
+      "example_reading": "わたしのしゅみはしゃしんをとることです。",
+      "example_meaning_vi": "Sở thích của tôi là chụp ảnh.",
+      "example_meaning_en": "My hobby is taking photographs."
+    },
+    {
+      "entry_key": "ja:bunka",
+      "term": "文化",
+      "reading": "ぶんか",
+      "furigana": "文化[ぶんか]",
+      "han_viet": "VĂN HÓA",
+      "part_of_speech": "noun",
+      "level": "N4",
+      "meanings_vi": [
+        "văn hóa"
+      ],
+      "meanings_en": [
+        "culture"
+      ],
+      "example_sentence": "日本の伝統文化に興味があります。",
+      "example_reading": "にほんのでんとうぶんかにきょうみがあります。",
+      "example_meaning_vi": "Tôi có hứng thú với văn hóa truyền thống Nhật Bản.",
+      "example_meaning_en": "I am interested in traditional Japanese culture."
+    },
+    {
+      "entry_key": "ja:rekishi",
+      "term": "歴史",
+      "reading": "れきし",
+      "furigana": "歴史[れきし]",
+      "han_viet": "LỊCH SỬ",
+      "part_of_speech": "noun",
+      "level": "N4",
+      "meanings_vi": [
+        "lịch sử"
+      ],
+      "meanings_en": [
+        "history"
+      ],
+      "example_sentence": "この町には長い歴史があります。",
+      "example_reading": "このまちにはながいれきしがあります。",
+      "example_meaning_vi": "Thị trấn này có một lịch sử lâu đời.",
+      "example_meaning_en": "This town has a long history."
+    },
+    {
+      "entry_key": "ja:kagaku",
+      "term": "科学",
+      "reading": "かがく",
+      "furigana": "科学[かがく]",
+      "han_viet": "KHOA HỌC",
+      "part_of_speech": "noun",
+      "level": "N4",
+      "meanings_vi": [
+        "khoa học"
+      ],
+      "meanings_en": [
+        "science"
+      ],
+      "example_sentence": "科学博物館を見学しました。",
+      "example_reading": "かがくはくぶつかんをけんがくしました。",
+      "example_meaning_vi": "Tôi đã tham quan bảo tàng khoa học.",
+      "example_meaning_en": "I visited the science museum."
+    },
+    {
+      "entry_key": "ja:gijutsu",
+      "term": "技術",
+      "reading": "ぎじゅつ",
+      "furigana": "技術[ぎじゅつ]",
+      "han_viet": "KỸ THUẬT",
+      "part_of_speech": "noun",
+      "level": "N4",
+      "meanings_vi": [
+        "kỹ thuật",
+        "công nghệ"
+      ],
+      "meanings_en": [
+        "technology",
+        "technique",
+        "skill"
+      ],
+      "example_sentence": "新しい技術を学ぶのが好きです。",
+      "example_reading": "あたらしいぎじゅつをまなぶのがすきです。",
+      "example_meaning_vi": "Tôi thích học các công nghệ mới.",
+      "example_meaning_en": "I enjoy learning new technologies."
+    },
+    {
+      "entry_key": "ja:shiraberu",
+      "term": "調べる",
+      "reading": "しらべる",
+      "furigana": "調[しら]べる",
+      "han_viet": "ĐIỀU",
+      "part_of_speech": "verb",
+      "level": "N4",
+      "meanings_vi": [
+        "tra cứu",
+        "tìm hiểu",
+        "kiểm tra"
+      ],
+      "meanings_en": [
+        "to look up",
+        "to investigate",
+        "to check"
+      ],
+      "example_sentence": "意味を辞書で調べましょう。",
+      "example_reading": "いみをじしょでしらべましょう。",
+      "example_meaning_vi": "Hãy tra cứu nghĩa trong từ điển nhé.",
+      "example_meaning_en": "Let's look up the meaning in the dictionary."
+    },
+    {
+      "entry_key": "ja:erabu",
+      "term": "選ぶ",
+      "reading": "えらぶ",
+      "furigana": "選[えら]ぶ",
+      "han_viet": "TUYỂN",
+      "part_of_speech": "verb",
+      "level": "N4",
+      "meanings_vi": [
+        "chọn",
+        "lựa chọn"
+      ],
+      "meanings_en": [
+        "to choose",
+        "to select"
+      ],
+      "example_sentence": "好きな色を選んでください。",
+      "example_reading": "すきないろをえらんでください。",
+      "example_meaning_vi": "Xin hãy chọn màu bạn thích.",
+      "example_meaning_en": "Please choose your favorite color."
+    },
+    {
+      "entry_key": "ja:tsuzukeru",
+      "term": "続ける",
+      "reading": "つづける",
+      "furigana": "続[つづ]ける",
+      "han_viet": "TỤC",
+      "part_of_speech": "verb",
+      "level": "N4",
+      "meanings_vi": [
+        "tiếp tục",
+        "duy trì"
+      ],
+      "meanings_en": [
+        "to continue",
+        "to keep up"
+      ],
+      "example_sentence": "これからも日本語の学習を続けます。",
+      "example_reading": "これからもにほんごのがくしゅうをつづけます。",
+      "example_meaning_vi": "Từ nay về sau tôi vẫn sẽ tiếp tục học tiếng Nhật.",
+      "example_meaning_en": "I will continue studying Japanese from now on."
+    },
+    {
+      "entry_key": "ja:tetsudau",
+      "term": "手伝う",
+      "reading": "てつだう",
+      "furigana": "手伝[てつだ]う",
+      "han_viet": "THỦ TRUYỀN",
+      "part_of_speech": "verb",
+      "level": "N4",
+      "meanings_vi": [
+        "giúp đỡ",
+        "phụ giúp"
+      ],
+      "meanings_en": [
+        "to help",
+        "to assist"
+      ],
+      "example_sentence": "母の料理を手伝いました。",
+      "example_reading": "ははのりょうりをてつだいました。",
+      "example_meaning_vi": "Tôi đã phụ mẹ nấu ăn.",
+      "example_meaning_en": "I helped my mother with cooking."
+    },
+    {
+      "entry_key": "ja:matcha",
+      "term": "抹茶",
+      "reading": "まっちゃ",
+      "furigana": "抹茶[まっちゃ]",
+      "han_viet": "MẠT TRÀ",
+      "part_of_speech": "noun",
+      "level": "N4",
+      "meanings_vi": [
+        "trà xanh matcha",
+        "bột trà xanh"
+      ],
+      "meanings_en": [
+        "matcha",
+        "powdered green tea"
+      ],
+      "example_sentence": "京都で抹茶アイスクリームを食べました。",
+      "example_reading": "きょうとでまっちゃアイスクリームをたべました。",
+      "example_meaning_vi": "Tôi đã ăn kem matcha ở Kyoto.",
+      "example_meaning_en": "I ate matcha ice cream in Kyoto."
+    },
+    {
+      "entry_key": "ja:tenpura",
+      "term": "天ぷら",
+      "reading": "てんぷら",
+      "furigana": "天[てん]ぷら",
+      "han_viet": "THIÊN",
+      "part_of_speech": "noun",
+      "level": "N4",
+      "meanings_vi": [
+        "món tempura",
+        "đồ chiên kiểu Nhật"
+      ],
+      "meanings_en": [
+        "tempura"
+      ],
+      "example_sentence": "揚げたての天ぷらはおいしいです。",
+      "example_reading": "あげたてのてんぷらはおいしいです。",
+      "example_meaning_vi": "Tempura mới chiên xong rất ngon.",
+      "example_meaning_en": "Freshly fried tempura is delicious."
+    },
+    {
+      "entry_key": "ja:biyouin",
+      "term": "美容院",
+      "reading": "びよういん",
+      "furigana": "美容院[びよういん]",
+      "han_viet": "MỸ DUNG VIỆN",
+      "part_of_speech": "noun",
+      "level": "N4",
+      "meanings_vi": [
+        "tiệm làm tóc",
+        "thẩm mỹ viện"
+      ],
+      "meanings_en": [
+        "beauty salon",
+        "hair salon"
+      ],
+      "example_sentence": "週末に美容院で髪を切ります。",
+      "example_reading": "しゅうまつにびよういんでかみをきります。",
+      "example_meaning_vi": "Cuối tuần tôi sẽ đi cắt tóc ở tiệm làm tóc.",
+      "example_meaning_en": "I will get a haircut at the salon this weekend."
+    },
+    {
+      "entry_key": "ja:annai",
+      "term": "案内",
+      "reading": "あんない",
+      "furigana": "案内[あんない]",
+      "han_viet": "ÁN NỘI",
+      "part_of_speech": "noun",
+      "level": "N4",
+      "meanings_vi": [
+        "hướng dẫn",
+        "dẫn đường"
+      ],
+      "meanings_en": [
+        "guidance",
+        "leading around"
+      ],
+      "example_sentence": "東京の友達が町を案内してくれました。",
+      "example_reading": "とうきょうのともだちがまちをあんないしてくれました。",
+      "example_meaning_vi": "Người bạn ở Tokyo đã dẫn tôi đi tham quan thành phố.",
+      "example_meaning_en": "My friend in Tokyo showed me around the city."
+    },
+    {
+      "entry_key": "ja:kenkou",
+      "term": "健康",
+      "reading": "けんこう",
+      "furigana": "健康[けんこう]",
+      "han_viet": "KIỆN KHANG",
+      "part_of_speech": "noun",
+      "level": "N4",
+      "meanings_vi": [
+        "sức khỏe"
+      ],
+      "meanings_en": [
+        "health"
+      ],
+      "example_sentence": "健康のために毎日運動しています。",
+      "example_reading": "けんこうのためにまいにちうんどうしています。",
+      "example_meaning_vi": "Tôi tập thể dục mỗi ngày vì sức khỏe.",
+      "example_meaning_en": "I exercise every day for my health."
+    },
+    {
+      "entry_key": "ja:anzen",
+      "term": "安全",
+      "reading": "あんぜん",
+      "furigana": "安全[あんぜん]",
+      "han_viet": "AN TOÀN",
+      "part_of_speech": "na-adjective",
+      "level": "N4",
+      "meanings_vi": [
+        "an toàn"
+      ],
+      "meanings_en": [
+        "safe",
+        "safety"
+      ],
+      "example_sentence": "この地域は夜も安全です。",
+      "example_reading": "このちいきはよるもあんぜんです。",
+      "example_meaning_vi": "Khu vực này ban đêm cũng rất an toàn.",
+      "example_meaning_en": "This area is safe even at night."
+    },
+    {
+      "entry_key": "ja:fuben",
+      "term": "不便",
+      "reading": "ふべん",
+      "furigana": "不便[ふべん]",
+      "han_viet": "BẤT TIỆN",
+      "part_of_speech": "na-adjective",
+      "level": "N4",
+      "meanings_vi": [
+        "bất tiện"
+      ],
+      "meanings_en": [
+        "inconvenient"
+      ],
+      "example_sentence": "駅から遠くて少し不便です。",
+      "example_reading": "えきからとおくてすこしふべんです。",
+      "example_meaning_vi": "Cách xa nhà ga nên hơi bất tiện một chút.",
+      "example_meaning_en": "It is a bit inconvenient because it is far from the station."
+    },
+    {
+      "entry_key": "ja:kantan",
+      "term": "簡単",
+      "reading": "かんたん",
+      "furigana": "簡単[かんたん]",
+      "han_viet": "GIẢN ĐƠN",
+      "part_of_speech": "na-adjective",
+      "level": "N4",
+      "meanings_vi": [
+        "đơn giản",
+        "dễ dàng"
+      ],
+      "meanings_en": [
+        "simple",
+        "easy"
+      ],
+      "example_sentence": "このアプリは使い方が簡単です。",
+      "example_reading": "このアプリはつかいかたがかんたんです。",
+      "example_meaning_vi": "Ứng dụng này có cách sử dụng rất đơn giản.",
+      "example_meaning_en": "This app is simple to use."
+    },
+    {
+      "entry_key": "ja:fukuzatsu",
+      "term": "複雑",
+      "reading": "ふくざつ",
+      "furigana": "複雑[ふくざつ]",
+      "han_viet": "PHỨC TẠP",
+      "part_of_speech": "na-adjective",
+      "level": "N4",
+      "meanings_vi": [
+        "phức tạp"
+      ],
+      "meanings_en": [
+        "complex",
+        "complicated"
+      ],
+      "example_sentence": "複雑な問題も一つずつ解決できます。",
+      "example_reading": "ふくざつなもんだいもひとつずつかいけつできます。",
+      "example_meaning_vi": "Vấn đề phức tạp cũng có thể giải quyết từng bước một.",
+      "example_meaning_en": "Even complex problems can be solved one by one."
+    },
+    {
+      "entry_key": "ja:kikai",
+      "term": "機会",
+      "reading": "きかい",
+      "furigana": "機会[きかい]",
+      "han_viet": "CƠ HỘI",
+      "part_of_speech": "noun",
+      "level": "N4",
+      "meanings_vi": [
+        "cơ hội",
+        "dịp"
+      ],
+      "meanings_en": [
+        "opportunity",
+        "chance"
+      ],
+      "example_sentence": "またお会いする機会を楽しみにしています。",
+      "example_reading": "またおあいするきかいをたのしみにしています。",
+      "example_meaning_vi": "Tôi rất mong chờ dịp được gặp lại bạn.",
+      "example_meaning_en": "I look forward to another opportunity to meet you."
+    },
+    {
+      "entry_key": "ja:shakai",
+      "term": "社会",
+      "reading": "しゃかい",
+      "furigana": "社会[しゃかい]",
+      "han_viet": "XÃ HỘI",
+      "part_of_speech": "noun",
+      "level": "N4",
+      "meanings_vi": [
+        "xã hội"
+      ],
+      "meanings_en": [
+        "society"
+      ],
+      "example_sentence": "情報社会では学び続けることが大切です。",
+      "example_reading": "じょうほうしゃかいではまなびつづけることがたいせつです。",
+      "example_meaning_vi": "Trong xã hội thông tin, việc không ngừng học hỏi rất quan trọng.",
+      "example_meaning_en": "In an information society, continuous learning is important."
+    },
+    {
+      "entry_key": "ja:keizai",
+      "term": "経済",
+      "reading": "けいざい",
+      "furigana": "経済[けいざい]",
+      "han_viet": "KINH TẾ",
+      "part_of_speech": "noun",
+      "level": "N4",
+      "meanings_vi": [
+        "kinh tế"
+      ],
+      "meanings_en": [
+        "economy",
+        "economics"
+      ],
+      "example_sentence": "大学で経済を専攻しています。",
+      "example_reading": "だいがくでけいざいをせんこうしています。",
+      "example_meaning_vi": "Tôi học chuyên ngành kinh tế ở đại học.",
+      "example_meaning_en": "I am majoring in economics at university."
+    },
+    {
+      "entry_key": "ja:seiji",
+      "term": "政治",
+      "reading": "せいじ",
+      "furigana": "政治[せいじ]",
+      "han_viet": "CHÍNH TRỊ",
+      "part_of_speech": "noun",
+      "level": "N4",
+      "meanings_vi": [
+        "chính trị"
+      ],
+      "meanings_en": [
+        "politics",
+        "government"
+      ],
+      "example_sentence": "ニュースで日本の政治について知りました。",
+      "example_reading": "ニュースでにほんのせいじについてしりました。",
+      "example_meaning_vi": "Tôi biết về chính trị Nhật Bản qua bản tin.",
+      "example_meaning_en": "I learned about Japanese politics from the news."
+    },
+    {
+      "entry_key": "ja:houritsu",
+      "term": "法律",
+      "reading": "ほうりつ",
+      "furigana": "法律[ほうりつ]",
+      "han_viet": "PHÁP LUẬT",
+      "part_of_speech": "noun",
+      "level": "N4",
+      "meanings_vi": [
+        "pháp luật",
+        "luật pháp"
+      ],
+      "meanings_en": [
+        "law"
+      ],
+      "example_sentence": "新しい法律が来月から始まります。",
+      "example_reading": "あたらしいほうりつがらいげつからはじまります。",
+      "example_meaning_vi": "Bộ luật mới sẽ có hiệu lực từ tháng sau.",
+      "example_meaning_en": "The new law takes effect next month."
+    },
+    {
+      "entry_key": "ja:kankyou",
+      "term": "環境",
+      "reading": "かんきょう",
+      "furigana": "環境[かんきょう]",
+      "han_viet": "HOÀN CẢNH",
+      "part_of_speech": "noun",
+      "level": "N4",
+      "meanings_vi": [
+        "môi trường"
+      ],
+      "meanings_en": [
+        "environment"
+      ],
+      "example_sentence": "自然環境を守る活動に参加しました。",
+      "example_reading": "しぜんかんきょうをまもるかつどうにさんかしました。",
+      "example_meaning_vi": "Tôi đã tham gia hoạt động bảo vệ môi trường tự nhiên.",
+      "example_meaning_en": "I participated in an activity to protect the natural environment."
+    },
+    {
+      "entry_key": "ja:shizen",
+      "term": "自然",
+      "reading": "しぜん",
+      "furigana": "自然[しぜん]",
+      "han_viet": "TỰ NHIÊN",
+      "part_of_speech": "noun",
+      "level": "N4",
+      "meanings_vi": [
+        "thiên nhiên",
+        "tự nhiên"
+      ],
+      "meanings_en": [
+        "nature",
+        "natural"
+      ],
+      "example_sentence": "山の自然はとても美しいです。",
+      "example_reading": "やまのしぜんはとてもうつくしいです。",
+      "example_meaning_vi": "Thiên nhiên vùng núi vô cùng tươi đẹp.",
+      "example_meaning_en": "The mountain nature is very beautiful."
+    },
+    {
+      "entry_key": "ja:shijou",
+      "term": "市場",
+      "reading": "しじょう",
+      "furigana": "市場[しじょう]",
+      "han_viet": "THỊ TRƯỜNG",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "thị trường",
+        "chợ lớn"
+      ],
+      "meanings_en": [
+        "market",
+        "marketplace"
+      ],
+      "example_sentence": "世界の半導体市場が拡大しています。",
+      "example_reading": "せかいのはんどうたいしじょうがかくだいしています。",
+      "example_meaning_vi": "Thị trường bán dẫn toàn cầu đang mở rộng.",
+      "example_meaning_en": "The global semiconductor market is expanding."
+    },
+    {
+      "entry_key": "ja:kaiketsu",
+      "term": "解決",
+      "reading": "かいけつ",
+      "furigana": "解決[かいけつ]",
+      "han_viet": "GIẢI QUYẾT",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "giải quyết",
+        "xử lý xong"
+      ],
+      "meanings_en": [
+        "solution",
+        "resolution"
+      ],
+      "example_sentence": "チームで協力して問題を解決しました。",
+      "example_reading": "チームできょうりょくしてもんだいをかいけつしました。",
+      "example_meaning_vi": "Cả nhóm đã hợp tác để giải quyết vấn đề.",
+      "example_meaning_en": "The team cooperated to resolve the issue."
+    },
+    {
+      "entry_key": "ja:mokuteki",
+      "term": "目的",
+      "reading": "もくてき",
+      "furigana": "目的[もくてき]",
+      "han_viet": "MỤC ĐÍCH",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "mục đích",
+        "mục tiêu"
+      ],
+      "meanings_en": [
+        "purpose",
+        "goal",
+        "objective"
+      ],
+      "example_sentence": "日本へ行く目的は留学です。",
+      "example_reading": "にほんへいくもくてきはりゅうがくです。",
+      "example_meaning_vi": "Mục đích đi Nhật của tôi là du học.",
+      "example_meaning_en": "My purpose for going to Japan is to study abroad."
+    },
+    {
+      "entry_key": "ja:kekka",
+      "term": "結果",
+      "reading": "けっか",
+      "furigana": "結果[けっか]",
+      "han_viet": "KẾT QUẢ",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "kết quả"
+      ],
+      "meanings_en": [
+        "result",
+        "outcome"
+      ],
+      "example_sentence": "試験の結果は来週発表されます。",
+      "example_reading": "しけんのけっかはらいしゅうはっぴょうされます。",
+      "example_meaning_vi": "Kết quả kỳ thi sẽ được công bố vào tuần sau.",
+      "example_meaning_en": "The exam results will be announced next week."
+    },
+    {
+      "entry_key": "ja:genin",
+      "term": "原因",
+      "reading": "げんいん",
+      "furigana": "原因[げんいん]",
+      "han_viet": "NGUYÊN NHÂN",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "nguyên nhân",
+        "lý do"
+      ],
+      "meanings_en": [
+        "cause",
+        "origin"
+      ],
+      "example_sentence": "エラーの原因を詳しく調査しています。",
+      "example_reading": "エラーのげんいんをくわしくちょうさしています。",
+      "example_meaning_vi": "Chúng tôi đang điều tra kỹ nguyên nhân của lỗi.",
+      "example_meaning_en": "We are investigating the cause of the error in detail."
+    },
+    {
+      "entry_key": "ja:eikyou",
+      "term": "影響",
+      "reading": "えいきょう",
+      "furigana": "影響[えいきょう]",
+      "han_viet": "ẢNH HƯỞNG",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "ảnh hưởng",
+        "tác động"
+      ],
+      "meanings_en": [
+        "influence",
+        "impact",
+        "effect"
+      ],
+      "example_sentence": "台風の影響で電車が遅れています。",
+      "example_reading": "たいふうのえいきょうででんしゃがおくれています。",
+      "example_meaning_vi": "Tàu điện bị trễ do ảnh hưởng của bão.",
+      "example_meaning_en": "Trains are delayed due to the impact of the typhoon."
+    },
+    {
+      "entry_key": "ja:kankei",
+      "term": "関係",
+      "reading": "かんけい",
+      "furigana": "関係[かんけい]",
+      "han_viet": "QUAN HỆ",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "mối quan hệ",
+        "liên quan"
+      ],
+      "meanings_en": [
+        "relationship",
+        "connection"
+      ],
+      "example_sentence": "二つの出来事には深い関係があります。",
+      "example_reading": "ふたつのできごとにはふかいかんけいがあります。",
+      "example_meaning_vi": "Hai sự việc có mối quan hệ sâu sắc với nhau.",
+      "example_meaning_en": "There is a deep connection between the two events."
+    },
+    {
+      "entry_key": "ja:sekinin",
+      "term": "責任",
+      "reading": "せきにん",
+      "furigana": "責任[せきにん]",
+      "han_viet": "TRÁCH NHIỆM",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "trách nhiệm"
+      ],
+      "meanings_en": [
+        "responsibility",
+        "duty"
+      ],
+      "example_sentence": "自分の発言に責任を持つべきです。",
+      "example_reading": "じぶんのはつげんにせきにんをもつべきです。",
+      "example_meaning_vi": "Mỗi người nên chịu trách nhiệm với phát ngôn của mình.",
+      "example_meaning_en": "One should take responsibility for one's own words."
+    },
+    {
+      "entry_key": "ja:kyouryoku",
+      "term": "協力",
+      "reading": "きょうりょく",
+      "furigana": "協力[きょうりょく]",
+      "han_viet": "HỢP LỰC",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "hợp tác",
+        "chung sức"
+      ],
+      "meanings_en": [
+        "cooperation",
+        "collaboration"
+      ],
+      "example_sentence": "皆さんのご協力に感謝いたします。",
+      "example_reading": "みなさんのごきょうりょくにかんしゃいたします。",
+      "example_meaning_vi": "Xin chân thành cảm ơn sự hợp tác của mọi người.",
+      "example_meaning_en": "We appreciate everyone's cooperation."
+    },
+    {
+      "entry_key": "ja:doryoku",
+      "term": "努力",
+      "reading": "どりょく",
+      "furigana": "努力[どりょく]",
+      "han_viet": "NỖ LỰC",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "nỗ lực",
+        "cố gắng"
+      ],
+      "meanings_en": [
+        "effort",
+        "endeavor"
+      ],
+      "example_sentence": "毎日の小さな努力が大きな成果につながります。",
+      "example_reading": "まいにちのちいさなどりょくがおおきなせいかにつながります。",
+      "example_meaning_vi": "Nỗ lực nhỏ mỗi ngày sẽ dẫn đến thành quả lớn.",
+      "example_meaning_en": "Small daily efforts lead to great results."
+    },
+    {
+      "entry_key": "ja:seichou",
+      "term": "成長",
+      "reading": "せいちょう",
+      "furigana": "成長[せいちょう]",
+      "han_viet": "TRƯỞNG THÀNH",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "trưởng thành",
+        "tăng trưởng"
+      ],
+      "meanings_en": [
+        "growth",
+        "development"
+      ],
+      "example_sentence": "新しい挑戦を通して大きく成長しました。",
+      "example_reading": "あたらしいちょうせんをとおしておおきくせいちょうしました。",
+      "example_meaning_vi": "Tôi đã trưởng thành rất nhiều qua những thử thách mới.",
+      "example_meaning_en": "I grew significantly through new challenges."
+    },
+    {
+      "entry_key": "ja:kanousei",
+      "term": "可能性",
+      "reading": "かのうせい",
+      "furigana": "可能性[かのうせい]",
+      "han_viet": "KHẢ NĂNG TÍNH",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "khả năng",
+        "tiềm năng"
+      ],
+      "meanings_en": [
+        "possibility",
+        "potential"
+      ],
+      "example_sentence": "明日は雨が降る可能性が高いです。",
+      "example_reading": "あしたはあめがふるかのうせいがたかいです。",
+      "example_meaning_vi": "Ngày mai khả năng cao là trời sẽ mưa.",
+      "example_meaning_en": "There is a high possibility of rain tomorrow."
+    },
+    {
+      "entry_key": "ja:hitsuyou",
+      "term": "必要",
+      "reading": "ひつよう",
+      "furigana": "必要[ひつよう]",
+      "han_viet": "TẤT YẾU",
+      "part_of_speech": "na-adjective",
+      "level": "N3",
+      "meanings_vi": [
+        "cần thiết"
+      ],
+      "meanings_en": [
+        "necessary",
+        "essential"
+      ],
+      "example_sentence": "この作業には事前の確認が必要です。",
+      "example_reading": "このさぎょうにはじぜんのかくにんがひつようです。",
+      "example_meaning_vi": "Công việc này cần được kiểm tra trước.",
+      "example_meaning_en": "Prior confirmation is necessary for this task."
+    },
+    {
+      "entry_key": "ja:jyuuyou",
+      "term": "重要",
+      "reading": "じゅうよう",
+      "furigana": "重要[じゅうよう]",
+      "han_viet": "TRỌNG YẾU",
+      "part_of_speech": "na-adjective",
+      "level": "N3",
+      "meanings_vi": [
+        "quan trọng",
+        "trọng yếu"
+      ],
+      "meanings_en": [
+        "important",
+        "crucial"
+      ],
+      "example_sentence": "記憶の定着には復習が非常に重要です。",
+      "example_reading": "きおくのていちゃくにはふくしゅうがひじょうにじゅうようです。",
+      "example_meaning_vi": "Ôn tập vô cùng quan trọng để củng cố trí nhớ.",
+      "example_meaning_en": "Review is extremely important for memory retention."
+    },
+    {
+      "entry_key": "ja:kioku",
+      "term": "記憶",
+      "reading": "きおく",
+      "furigana": "記憶[きおく]",
+      "han_viet": "KÝ ỨC",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "trí nhớ",
+        "ký ức"
+      ],
+      "meanings_en": [
+        "memory",
+        "recollection"
+      ],
+      "example_sentence": "間隔反復は長期記憶を助けます。",
+      "example_reading": "かんかくはんぷくはちょうききおくをたすけます。",
+      "example_meaning_vi": "Lặp lại ngắt quãng hỗ trợ trí nhớ dài hạn.",
+      "example_meaning_en": "Spaced repetition supports long-term memory."
+    },
+    {
+      "entry_key": "ja:fukushuu",
+      "term": "復習",
+      "reading": "ふくしゅう",
+      "furigana": "復習[ふくしゅう]",
+      "han_viet": "PHỤC TẬP",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "ôn tập",
+        "ôn bài"
+      ],
+      "meanings_en": [
+        "review",
+        "revision"
+      ],
+      "example_sentence": "学んだ単語を毎晩復習しています。",
+      "example_reading": "まなんだたんごをまいばんふくしゅうしています。",
+      "example_meaning_vi": "Mỗi tối tôi đều ôn tập các từ vựng đã học.",
+      "example_meaning_en": "I review the vocabulary I learned every evening."
+    },
+    {
+      "entry_key": "ja:yoshuu",
+      "term": "予習",
+      "reading": "よしゅう",
+      "furigana": "予習[よしゅう]",
+      "han_viet": "DỰ TẬP",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "chuẩn bị bài trước",
+        "xem bài trước"
+      ],
+      "meanings_en": [
+        "preparation for a lesson"
+      ],
+      "example_sentence": "授業の前に新しい文法を予習しました。",
+      "example_reading": "じゅぎょうのまえにあたらしいぶんぽうをよしゅうしました。",
+      "example_meaning_vi": "Tôi đã xem trước ngữ pháp mới trước giờ học.",
+      "example_meaning_en": "I prepared the new grammar before class."
+    },
+    {
+      "entry_key": "ja:bunpou",
+      "term": "文法",
+      "reading": "ぶんぽう",
+      "furigana": "文法[ぶんぽう]",
+      "han_viet": "VĂN PHÁP",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "ngữ pháp"
+      ],
+      "meanings_en": [
+        "grammar"
+      ],
+      "example_sentence": "例文と一緒に文法を覚えると忘れにくいです。",
+      "example_reading": "れいぶんといっしょにぶんぽうをおぼえるとわすれにくいです。",
+      "example_meaning_vi": "Học ngữ pháp cùng câu ví dụ sẽ khó quên hơn.",
+      "example_meaning_en": "Learning grammar with example sentences makes it harder to forget."
+    },
+    {
+      "entry_key": "ja:tango",
+      "term": "単語",
+      "reading": "たんご",
+      "furigana": "単語[たんご]",
+      "han_viet": "ĐƠN NGỮ",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "từ vựng",
+        "từ đơn"
+      ],
+      "meanings_en": [
+        "word",
+        "vocabulary"
+      ],
+      "example_sentence": "一日二十個の新しい単語を覚えています。",
+      "example_reading": "いちにちにじゅっこのあたらしいたんごをおぼえています。",
+      "example_meaning_vi": "Mỗi ngày tôi ghi nhớ hai mươi từ vựng mới.",
+      "example_meaning_en": "I memorize twenty new words a day."
+    },
+    {
+      "entry_key": "ja:hatsuon",
+      "term": "発音",
+      "reading": "はつおん",
+      "furigana": "発音[はつおん]",
+      "han_viet": "PHÁT ÂM",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "phát âm"
+      ],
+      "meanings_en": [
+        "pronunciation"
+      ],
+      "example_sentence": "音声を聞いて正しい発音を確認します。",
+      "example_reading": "おんせいをきいてただしいはつおんをかくにんします。",
+      "example_meaning_vi": "Tôi nghe âm thanh để kiểm tra cách phát âm chuẩn.",
+      "example_meaning_en": "I listen to the audio to verify the correct pronunciation."
+    },
+    {
+      "entry_key": "ja:hyougen",
+      "term": "表現",
+      "reading": "ひょうげん",
+      "furigana": "表現[ひょうげん]",
+      "han_viet": "BIỂU HIỆN",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "cách diễn đạt",
+        "biểu hiện"
+      ],
+      "meanings_en": [
+        "expression",
+        "phrasing"
+      ],
+      "example_sentence": "自然な日本語の表現を身につけたいです。",
+      "example_reading": "しぜんなにほんごのひょうげんをみにつけたいです。",
+      "example_meaning_vi": "Tôi muốn nắm vững các cách diễn đạt tiếng Nhật tự nhiên.",
+      "example_meaning_en": "I want to master natural Japanese expressions."
+    },
+    {
+      "entry_key": "ja:jyouhou",
+      "term": "情報",
+      "reading": "じょうほう",
+      "furigana": "情報[じょうほう]",
+      "han_viet": "TÌNH BÁO",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "thông tin"
+      ],
+      "meanings_en": [
+        "information"
+      ],
+      "example_sentence": "正確な情報を集めることが大切です。",
+      "example_reading": "せいかくなじょうほうをあつめることがたいせつです。",
+      "example_meaning_vi": "Việc thu thập thông tin chính xác rất quan trọng.",
+      "example_meaning_en": "Gathering accurate information is important."
+    },
+    {
+      "entry_key": "ja:kinou",
+      "term": "機能",
+      "reading": "きのう",
+      "furigana": "機能[きのう]",
+      "han_viet": "CƠ NĂNG",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "tính năng",
+        "chức năng"
+      ],
+      "meanings_en": [
+        "function",
+        "feature"
+      ],
+      "example_sentence": "この辞書にはオフライン検索機能があります。",
+      "example_reading": "このじしょにはオフラインけんさくきのうがあります。",
+      "example_meaning_vi": "Từ điển này có tính năng tìm kiếm ngoại tuyến.",
+      "example_meaning_en": "This dictionary has an offline search feature."
+    },
+    {
+      "entry_key": "ja:kensaku",
+      "term": "検索",
+      "reading": "けんさく",
+      "furigana": "検索[けんさく]",
+      "han_viet": "KIỂM TÁC",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "tìm kiếm",
+        "tra cứu"
+      ],
+      "meanings_en": [
+        "search",
+        "lookup"
+      ],
+      "example_sentence": "ローマ字でも簡単に単語を検索できます。",
+      "example_reading": "ローマじでもかんたんにたんごをけんさくできます。",
+      "example_meaning_vi": "Bạn có thể tìm kiếm từ vựng dễ dàng ngay cả bằng Romaji.",
+      "example_meaning_en": "You can easily search for words even using Romaji."
+    },
+    {
+      "entry_key": "ja:koushin",
+      "term": "更新",
+      "reading": "こうしん",
+      "furigana": "更新[こうしん]",
+      "han_viet": "CANH TÂN",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "cập nhật",
+        "gia hạn"
+      ],
+      "meanings_en": [
+        "update",
+        "renewal"
+      ],
+      "example_sentence": "アプリを最新バージョンに更新しました。",
+      "example_reading": "アプリをさいしんバージョンにこうしんしました。",
+      "example_meaning_vi": "Tôi đã cập nhật ứng dụng lên phiên bản mới nhất.",
+      "example_meaning_en": "I updated the app to the latest version."
+    },
+    {
+      "entry_key": "ja:hozon",
+      "term": "保存",
+      "reading": "ほぞん",
+      "furigana": "保存[ほぞん]",
+      "han_viet": "BẢO TỒN",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "lưu trữ",
+        "bảo quản"
+      ],
+      "meanings_en": [
+        "saving",
+        "preservation",
+        "storage"
+      ],
+      "example_sentence": "学習データはすべてローカルに保存されます。",
+      "example_reading": "がくしゅうデータはすべてローカルにほぞんされます。",
+      "example_meaning_vi": "Toàn bộ dữ liệu học tập được lưu trữ cục bộ.",
+      "example_meaning_en": "All study data is saved locally."
+    },
+    {
+      "entry_key": "ja:kakunin",
+      "term": "確認",
+      "reading": "かくにん",
+      "furigana": "確認[かくにん]",
+      "han_viet": "XÁC NHẬN",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "xác nhận",
+        "kiểm tra lại"
+      ],
+      "meanings_en": [
+        "confirmation",
+        "verification"
+      ],
+      "example_sentence": "送信する前にもう一度内容を確認してください。",
+      "example_reading": "そうしんするまえにもういちどないようをかくにんしてください。",
+      "example_meaning_vi": "Xin hãy kiểm tra lại nội dung một lần nữa trước khi gửi.",
+      "example_meaning_en": "Please double-check the content before sending."
+    },
+    {
+      "entry_key": "ja:hikaku",
+      "term": "比較",
+      "reading": "ひかく",
+      "furigana": "比較[ひかく]",
+      "han_viet": "TỶ GIẢO",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "so sánh"
+      ],
+      "meanings_en": [
+        "comparison"
+      ],
+      "example_sentence": "二つの例文を比較してみましょう。",
+      "example_reading": "ふたつのれいぶんをひかくしてみましょう。",
+      "example_meaning_vi": "Hãy thử so sánh hai câu ví dụ nhé.",
+      "example_meaning_en": "Let's compare the two example sentences."
+    },
+    {
+      "entry_key": "ja:handan",
+      "term": "判断",
+      "reading": "はんだん",
+      "furigana": "判断[はんだん]",
+      "han_viet": "PHÁN ĐOÁN",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "phán đoán",
+        "đánh giá"
+      ],
+      "meanings_en": [
+        "judgment",
+        "decision"
+      ],
+      "example_sentence": "状況を見て冷静に判断しました。",
+      "example_reading": "じょうきょうをみてれいせいにはんだんしました。",
+      "example_meaning_vi": "Tôi đã quan sát tình hình và phán đoán bình tĩnh.",
+      "example_meaning_en": "I assessed the situation and made a calm judgment."
+    },
+    {
+      "entry_key": "ja:seikaku",
+      "term": "正確",
+      "reading": "せいかく",
+      "furigana": "正確[せいかく]",
+      "han_viet": "CHÍNH XÁC",
+      "part_of_speech": "na-adjective",
+      "level": "N3",
+      "meanings_vi": [
+        "chính xác"
+      ],
+      "meanings_en": [
+        "accurate",
+        "exact",
+        "precise"
+      ],
+      "example_sentence": "正確なデータを入力してください。",
+      "example_reading": "せいかくなデータをにゅうりょくしてください。",
+      "example_meaning_vi": "Xin hãy nhập dữ liệu chính xác.",
+      "example_meaning_en": "Please enter accurate data."
+    },
+    {
+      "entry_key": "ja:kouritsu",
+      "term": "効率",
+      "reading": "こうりつ",
+      "furigana": "効率[こうりつ]",
+      "han_viet": "HIỆU SUẤT",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "hiệu suất",
+        "hiệu quả"
+      ],
+      "meanings_en": [
+        "efficiency"
+      ],
+      "example_sentence": "復習スケジュールを使うと学習効率が上がります。",
+      "example_reading": "ふくしゅうスケジュールをつかうとがくしゅうこうりつがあがります。",
+      "example_meaning_vi": "Sử dụng lịch ôn tập giúp tăng hiệu suất học tập.",
+      "example_meaning_en": "Using a review schedule improves learning efficiency."
+    },
+    {
+      "entry_key": "ja:shuukan",
+      "term": "習慣",
+      "reading": "しゅうかん",
+      "furigana": "習慣[しゅうかん]",
+      "han_viet": "TẬP QUÁN",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "thói quen",
+        "tập quán"
+      ],
+      "meanings_en": [
+        "habit",
+        "custom"
+      ],
+      "example_sentence": "毎朝十分間読書する習慣を身につけました。",
+      "example_reading": "まいあさじゅっぷんかんどくしょするしゅうかんをみにつけました。",
+      "example_meaning_vi": "Tôi đã hình thành thói quen đọc sách mười phút mỗi sáng.",
+      "example_meaning_en": "I built a habit of reading for ten minutes every morning."
+    },
+    {
+      "entry_key": "ja:taiken",
+      "term": "体験",
+      "reading": "たいけん",
+      "furigana": "体験[たいけん]",
+      "han_viet": "THỂ NGHIỆM",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "trải nghiệm thực tế"
+      ],
+      "meanings_en": [
+        "hands-on experience"
+      ],
+      "example_sentence": "茶道を体験して日本文化をより深く理解しました。",
+      "example_reading": "さどうをたいけんしてにほんぶんかをよりふかくりかいしました。",
+      "example_meaning_vi": "Nhờ trải nghiệm trà đạo, tôi hiểu văn hóa Nhật sâu sắc hơn.",
+      "example_meaning_en": "Through experiencing tea ceremony, I understood Japanese culture more deeply."
+    },
+    {
+      "entry_key": "ja:rikai",
+      "term": "理解",
+      "reading": "りかい",
+      "furigana": "理解[りかい]",
+      "han_viet": "LÝ GIẢI",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "hiểu",
+        "thấu hiểu"
+      ],
+      "meanings_en": [
+        "understanding",
+        "comprehension"
+      ],
+      "example_sentence": "文脈を読むと意味の理解が深まります。",
+      "example_reading": "ぶんみゃくをよむといみのりかいがふかまります。",
+      "example_meaning_vi": "Đọc theo ngữ cảnh giúp hiểu sâu hơn ý nghĩa của từ.",
+      "example_meaning_en": "Reading in context deepens understanding of meaning."
+    },
+    {
+      "entry_key": "ja:kachi",
+      "term": "価値",
+      "reading": "かち",
+      "furigana": "価値[かち]",
+      "han_viet": "GIÁ TRỊ",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "giá trị"
+      ],
+      "meanings_en": [
+        "value",
+        "worth"
+      ],
+      "example_sentence": "この本は何度も読み返す価値があります。",
+      "example_reading": "このほんはなんどもよみかえすかちがあります。",
+      "example_meaning_vi": "Cuốn sách này đáng giá để đọc đi đọc lại nhiều lần.",
+      "example_meaning_en": "This book is worth rereading many times."
+    },
+    {
+      "entry_key": "ja:kyoumi",
+      "term": "興味",
+      "reading": "きょうみ",
+      "furigana": "興味[きょうみ]",
+      "han_viet": "HỨNG VỊ",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "hứng thú",
+        "sự quan tâm"
+      ],
+      "meanings_en": [
+        "interest"
+      ],
+      "example_sentence": "言語学に強い興味を持っています。",
+      "example_reading": "げんごがくにつよいきょうみをもっています。",
+      "example_meaning_vi": "Tôi có niềm hứng thú mạnh mẽ với ngôn ngữ học.",
+      "example_meaning_en": "I have a strong interest in linguistics."
+    },
+    {
+      "entry_key": "ja:keikaku",
+      "term": "計画",
+      "reading": "けいかく",
+      "furigana": "計画[けいかく]",
+      "han_viet": "KẾ HOẠCH",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "kế hoạch"
+      ],
+      "meanings_en": [
+        "plan",
+        "schedule"
+      ],
+      "example_sentence": "無理のない学習計画を立てましょう。",
+      "example_reading": "むりのないがくしゅうけいかくをたてましょう。",
+      "example_meaning_vi": "Hãy lập một kế hoạch học tập vừa sức nhé.",
+      "example_meaning_en": "Let's make a realistic study plan."
+    },
+    {
+      "entry_key": "ja:mokuhyou",
+      "term": "目標",
+      "reading": "もくひょう",
+      "furigana": "目標[もくひょう]",
+      "han_viet": "MỤC TIÊU",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "mục tiêu"
+      ],
+      "meanings_en": [
+        "target",
+        "goal"
+      ],
+      "example_sentence": "今年中にN2合格を目標にしています。",
+      "example_reading": "ことしじゅうにエヌにごうかくをもくひょうにしています。",
+      "example_meaning_vi": "Tôi đặt mục tiêu đỗ N2 trong năm nay.",
+      "example_meaning_en": "My goal is to pass JLPT N2 within this year."
+    },
+    {
+      "entry_key": "ja:tassei",
+      "term": "達成",
+      "reading": "たっせい",
+      "furigana": "達成[たっせい]",
+      "han_viet": "ĐẠT THÀNH",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "đạt được",
+        "hoàn thành mục tiêu"
+      ],
+      "meanings_en": [
+        "achievement",
+        "attainment"
+      ],
+      "example_sentence": "毎日の復習目標を達成しました。",
+      "example_reading": "まいにちのふくしゅうもくひょうをたっせいしました。",
+      "example_meaning_vi": "Tôi đã hoàn thành mục tiêu ôn tập hàng ngày.",
+      "example_meaning_en": "I achieved my daily review goal."
+    },
+    {
+      "entry_key": "ja:kaizen",
+      "term": "改善",
+      "reading": "かいぜん",
+      "furigana": "改善[かいぜん]",
+      "han_viet": "CẢI THIỆN",
+      "part_of_speech": "noun",
+      "level": "N3",
+      "meanings_vi": [
+        "cải thiện",
+        "nâng cao"
+      ],
+      "meanings_en": [
+        "improvement",
+        "kaizen"
+      ],
+      "example_sentence": "検索速度を大幅に改善しました。",
+      "example_reading": "けんさくそくどをおおはばにかいぜんしました。",
+      "example_meaning_vi": "Chúng tôi đã cải thiện đáng kể tốc độ tìm kiếm.",
+      "example_meaning_en": "We significantly improved the search speed."
+    },
+    {
+      "entry_key": "ja:bunseki",
+      "term": "分析",
+      "reading": "ぶんせき",
+      "furigana": "分析[ぶんせき]",
+      "han_viet": "PHÂN TÍCH",
+      "part_of_speech": "noun",
+      "level": "N2",
+      "meanings_vi": [
+        "phân tích"
+      ],
+      "meanings_en": [
+        "analysis"
+      ],
+      "example_sentence": "学習履歴を分析して弱点を見つけます。",
+      "example_reading": "がくしゅうりれきをぶんせきしてじゃくてんをみつけます。",
+      "example_meaning_vi": "Phân tích lịch sử học tập để tìm ra điểm yếu.",
+      "example_meaning_en": "We analyze study history to identify weak points."
+    },
+    {
+      "entry_key": "ja:kouzou",
+      "term": "構造",
+      "reading": "こうぞう",
+      "furigana": "構造[こうぞう]",
+      "han_viet": "CẤU TẠO",
+      "part_of_speech": "noun",
+      "level": "N2",
+      "meanings_vi": [
+        "cấu trúc",
+        "kết cấu"
+      ],
+      "meanings_en": [
+        "structure",
+        "construction"
+      ],
+      "example_sentence": "文章の構造を把握すると速く読めます。",
+      "example_reading": "ぶんしょうのこうぞうをはあくするとはやくよめます。",
+      "example_meaning_vi": "Nắm bắt cấu trúc câu văn giúp đọc nhanh hơn.",
+      "example_meaning_en": "Grasping sentence structure allows you to read faster."
+    },
+    {
+      "entry_key": "ja:teian",
+      "term": "提案",
+      "reading": "ていあん",
+      "furigana": "提案[ていあん]",
+      "han_viet": "ĐỀ ÁN",
+      "part_of_speech": "noun",
+      "level": "N2",
+      "meanings_vi": [
+        "đề xuất",
+        "đề nghị"
+      ],
+      "meanings_en": [
+        "proposal",
+        "suggestion"
+      ],
+      "example_sentence": "会議で新しい学習機能について提案しました。",
+      "example_reading": "かいぎであたらしいがくしゅうきのうについてていあんしました。",
+      "example_meaning_vi": "Tôi đã đề xuất về tính năng học tập mới trong cuộc họp.",
+      "example_meaning_en": "I proposed a new learning feature at the meeting."
+    },
+    {
+      "entry_key": "ja:hyouka",
+      "term": "評価",
+      "reading": "ひょうか",
+      "furigana": "評価[ひょうか]",
+      "han_viet": "BÌNH GIÁ",
+      "part_of_speech": "noun",
+      "level": "N2",
+      "meanings_vi": [
+        "đánh giá",
+        "nhận xét"
+      ],
+      "meanings_en": [
+        "evaluation",
+        "assessment"
+      ],
+      "example_sentence": "利用者から高い評価を得ました。",
+      "example_reading": "りようしゃからたかいひょうかをえました。",
+      "example_meaning_vi": "Sản phẩm nhận được đánh giá cao từ người dùng.",
+      "example_meaning_en": "It received high evaluations from users."
+    },
+    {
+      "entry_key": "ja:shouchou",
+      "term": "象徴",
+      "reading": "しょうちょう",
+      "furigana": "象徴[しょうちょう]",
+      "han_viet": "TƯỢNG TRƯNG",
+      "part_of_speech": "noun",
+      "level": "N2",
+      "meanings_vi": [
+        "biểu tượng",
+        "tượng trưng"
+      ],
+      "meanings_en": [
+        "symbol"
+      ],
+      "example_sentence": "桜は日本の春の象徴とされています。",
+      "example_reading": "さくらはにほんのはるのしょうちょうとされています。",
+      "example_meaning_vi": "Hoa anh đào được xem là biểu tượng mùa xuân của Nhật Bản.",
+      "example_meaning_en": "Cherry blossoms are regarded as a symbol of spring in Japan."
+    },
+    {
+      "entry_key": "ja:chousa",
+      "term": "調査",
+      "reading": "ちょうさ",
+      "furigana": "調査[ちょうさ]",
+      "han_viet": "ĐIỀU TRA",
+      "part_of_speech": "noun",
+      "level": "N2",
+      "meanings_vi": [
+        "điều tra",
+        "khảo sát"
+      ],
+      "meanings_en": [
+        "investigation",
+        "survey"
+      ],
+      "example_sentence": "市場動向について詳細な調査を行いました。",
+      "example_reading": "しじょうどうこうについてしょうさいなちょうさをおこないました。",
+      "example_meaning_vi": "Chúng tôi đã tiến hành khảo sát chi tiết về xu hướng thị trường.",
+      "example_meaning_en": "We conducted a detailed survey on market trends."
+    },
+    {
+      "entry_key": "ja:giron",
+      "term": "議論",
+      "reading": "ぎろん",
+      "furigana": "議論[ぎろん]",
+      "han_viet": "NGHỊ LUẬN",
+      "part_of_speech": "noun",
+      "level": "N2",
+      "meanings_vi": [
+        "thảo luận",
+        "tranh luận"
+      ],
+      "meanings_en": [
+        "discussion",
+        "debate"
+      ],
+      "example_sentence": "設計方針について活発な議論が行われました。",
+      "example_reading": "せっけいほうしんについてかっぱつなぎろんがおこなわれました。",
+      "example_meaning_vi": "Một cuộc thảo luận sôi nổi về định hướng thiết kế đã diễn ra.",
+      "example_meaning_en": "A lively discussion was held regarding the design policy."
+    },
+    {
+      "entry_key": "ja:konkyo",
+      "term": "根拠",
+      "reading": "こんきょ",
+      "furigana": "根拠[こんきょ]",
+      "han_viet": "CĂN CỨ",
+      "part_of_speech": "noun",
+      "level": "N2",
+      "meanings_vi": [
+        "căn cứ",
+        "cơ sở"
+      ],
+      "meanings_en": [
+        "basis",
+        "grounds",
+        "evidence"
+      ],
+      "example_sentence": "科学的な根拠に基づいてスケジュールを計算します。",
+      "example_reading": "かがくてきなこんきょにもとづいてスケジュールをけいさんします。",
+      "example_meaning_vi": "Lịch ôn tập được tính toán dựa trên cơ sở khoa học.",
+      "example_meaning_en": "The schedule is calculated based on scientific evidence."
+    },
+    {
+      "entry_key": "ja:seido",
+      "term": "精度",
+      "reading": "せいど",
+      "furigana": "精度[せいど]",
+      "han_viet": "TINH ĐỘ",
+      "part_of_speech": "noun",
+      "level": "N2",
+      "meanings_vi": [
+        "độ chính xác"
+      ],
+      "meanings_en": [
+        "precision",
+        "accuracy"
+      ],
+      "example_sentence": "形態素解析の精度を高めることが目標です。",
+      "example_reading": "けいたいそかいせきのせいどをたかめることがもくひょうです。",
+      "example_meaning_vi": "Mục tiêu là nâng cao độ chính xác của phân tích hình thái.",
+      "example_meaning_en": "The goal is to improve the accuracy of morphological analysis."
+    },
+    {
+      "entry_key": "ja:kijun",
+      "term": "基準",
+      "reading": "きじゅん",
+      "furigana": "基準[きじゅん]",
+      "han_viet": "CƠ CHUẨN",
+      "part_of_speech": "noun",
+      "level": "N2",
+      "meanings_vi": [
+        "tiêu chuẩn",
+        "chuẩn mực"
+      ],
+      "meanings_en": [
+        "standard",
+        "criterion"
+      ],
+      "example_sentence": "明確な基準に従って品質を検証します。",
+      "example_reading": "めいかくなきじゅんにしたがってひんしつをけんしょうします。",
+      "example_meaning_vi": "Kiểm chứng chất lượng theo các tiêu chuẩn rõ ràng.",
+      "example_meaning_en": "We verify quality according to clear criteria."
+    },
+    {
+      "entry_key": "ja:keikou",
+      "term": "傾向",
+      "reading": "けいこう",
+      "furigana": "傾向[けいこう]",
+      "han_viet": "KHUYNH HƯỚNG",
+      "part_of_speech": "noun",
+      "level": "N2",
+      "meanings_vi": [
+        "xu hướng",
+        "khuynh hướng"
+      ],
+      "meanings_en": [
+        "tendency",
+        "trend"
+      ],
+      "example_sentence": "近年、独学で語学を学ぶ人が増える傾向にあります。",
+      "example_reading": "きんねん、どくがくでごがくをまなぶひとがふえるけいこうにあります。",
+      "example_meaning_vi": "Những năm gần đây có xu hướng ngày càng nhiều người tự học ngoại ngữ.",
+      "example_meaning_en": "In recent years, there has been a trend of more people self-studying languages."
+    },
+    {
+      "entry_key": "ja:youso",
+      "term": "要素",
+      "reading": "ようそ",
+      "furigana": "要素[ようそ]",
+      "han_viet": "YẾU TỐ",
+      "part_of_speech": "noun",
+      "level": "N2",
+      "meanings_vi": [
+        "yếu tố",
+        "thành phần"
+      ],
+      "meanings_en": [
+        "element",
+        "factor"
+      ],
+      "example_sentence": "継続は語学上達に欠かせない要素です。",
+      "example_reading": "けいぞくはごがくじょうたつにかかせないようそです。",
+      "example_meaning_vi": "Sự kiên trì là yếu tố không thể thiếu để giỏi ngoại ngữ.",
+      "example_meaning_en": "Consistency is an indispensable element for language mastery."
+    },
+    {
+      "entry_key": "ja:kanten",
+      "term": "観点",
+      "reading": "かんてん",
+      "furigana": "観点[かんてん]",
+      "han_viet": "QUAN ĐIỂM",
+      "part_of_speech": "noun",
+      "level": "N2",
+      "meanings_vi": [
+        "góc nhìn",
+        "quan điểm"
+      ],
+      "meanings_en": [
+        "viewpoint",
+        "perspective"
+      ],
+      "example_sentence": "学習者の観点から画面設計を見直しました。",
+      "example_reading": "がくしゅうしゃのかんてんからがめんせっけいをみなおしました。",
+      "example_meaning_vi": "Chúng tôi đã rà soát lại thiết kế màn hình từ góc nhìn người học.",
+      "example_meaning_en": "We reviewed the screen design from the learner's perspective."
+    },
+    {
+      "entry_key": "ja:haikei",
+      "term": "背景",
+      "reading": "はいけい",
+      "furigana": "背景[はいけい]",
+      "han_viet": "BỐI CẢNH",
+      "part_of_speech": "noun",
+      "level": "N2",
+      "meanings_vi": [
+        "bối cảnh",
+        "nền"
+      ],
+      "meanings_en": [
+        "background",
+        "context"
+      ],
+      "example_sentence": "言葉の文化的背景を知ると理解が深まります。",
+      "example_reading": "ことばのぶんかてきはいけいをしるとりかいがふかまります。",
+      "example_meaning_vi": "Hiểu bối cảnh văn hóa của từ ngữ sẽ giúp nắm bắt sâu hơn.",
+      "example_meaning_en": "Knowing the cultural background of words deepens comprehension."
+    },
+    {
+      "entry_key": "ja:kadai",
+      "term": "課題",
+      "reading": "かだい",
+      "furigana": "課題[かだい]",
+      "han_viet": "KHÓA ĐỀ",
+      "part_of_speech": "noun",
+      "level": "N2",
+      "meanings_vi": [
+        "thách thức",
+        "nhiệm vụ",
+        "bài tập"
+      ],
+      "meanings_en": [
+        "challenge",
+        "task",
+        "issue"
+      ],
+      "example_sentence": "残された課題を優先順位順に整理します。",
+      "example_reading": "のこされたかだいをゆうせんじゅんいじゅんにせいりします。",
+      "example_meaning_vi": "Sắp xếp các thách thức còn lại theo thứ tự ưu tiên.",
+      "example_meaning_en": "We organize the remaining tasks in order of priority."
+    },
+    {
+      "entry_key": "ja:jissen",
+      "term": "実践",
+      "reading": "じっせん",
+      "furigana": "実践[じっせん]",
+      "han_viet": "THỰC TIỄN",
+      "part_of_speech": "noun",
+      "level": "N2",
+      "meanings_vi": [
+        "thực hành",
+        "áp dụng vào thực tiễn"
+      ],
+      "meanings_en": [
+        "practice",
+        "putting into practice"
+      ],
+      "example_sentence": "学んだ文法を会話で実践してみましょう。",
+      "example_reading": "まなんだぶんぽうをかいわでじっせんしてみましょう。",
+      "example_meaning_vi": "Hãy thử áp dụng ngữ pháp đã học vào hội thoại thực tế.",
+      "example_meaning_en": "Let's put the grammar we learned into practice in conversation."
+    },
+    {
+      "entry_key": "ja:teichaku",
+      "term": "定着",
+      "reading": "ていちゃく",
+      "furigana": "定着[ていちゃく]",
+      "han_viet": "ĐỊNH TRƯỚC",
+      "part_of_speech": "noun",
+      "level": "N2",
+      "meanings_vi": [
+        "cố định",
+        "ghi nhớ bền vững"
+      ],
+      "meanings_en": [
+        "retention",
+        "establishment"
+      ],
+      "example_sentence": "復習を重ねることで語彙が確実に定着します。",
+      "example_reading": "ふくしゅうをかさねることでごいがかくじつにていちゃくします。",
+      "example_meaning_vi": "Ôn tập lặp lại giúp từ vựng được ghi nhớ bền vững.",
+      "example_meaning_en": "Repeated review ensures solid vocabulary retention."
+    },
+    {
+      "entry_key": "ja:goi",
+      "term": "語彙",
+      "reading": "ごい",
+      "furigana": "語彙[ごい]",
+      "han_viet": "NGỮ VỰNG",
+      "part_of_speech": "noun",
+      "level": "N2",
+      "meanings_vi": [
+        "vốn từ vựng",
+        "từ vựng"
+      ],
+      "meanings_en": [
+        "vocabulary",
+        "lexicon"
+      ],
+      "example_sentence": "読書を続けると自然に語彙が増えます。",
+      "example_reading": "どくしょをつづけるとしぜんにごいがふえます。",
+      "example_meaning_vi": "Duy trì việc đọc sách sẽ giúp vốn từ vựng tăng lên tự nhiên.",
+      "example_meaning_en": "Continuing to read naturally expands your vocabulary."
+    },
+    {
+      "entry_key": "ja:bunmyaku",
+      "term": "文脈",
+      "reading": "ぶんみゃく",
+      "furigana": "文脈[ぶんみゃく]",
+      "han_viet": "VĂN MẠCH",
+      "part_of_speech": "noun",
+      "level": "N2",
+      "meanings_vi": [
+        "ngữ cảnh",
+        "mạch văn"
+      ],
+      "meanings_en": [
+        "context"
+      ],
+      "example_sentence": "文脈から未知の単語の意味を推測できます。",
+      "example_reading": "ぶんみゃくからみちのたんごのいみをすいそくできます。",
+      "example_meaning_vi": "Có thể suy đoán nghĩa của từ mới dựa vào ngữ cảnh.",
+      "example_meaning_en": "You can infer the meaning of unfamiliar words from context."
+    },
+    {
+      "entry_key": "ja:suisoku",
+      "term": "推測",
+      "reading": "すいそく",
+      "furigana": "推測[すいそく]",
+      "han_viet": "SUY TRẮC",
+      "part_of_speech": "noun",
+      "level": "N2",
+      "meanings_vi": [
+        "suy đoán",
+        "phỏng đoán"
+      ],
+      "meanings_en": [
+        "guess",
+        "inference",
+        "conjecture"
+      ],
+      "example_sentence": "前後の文章から内容を推測しました。",
+      "example_reading": "ぜんごのぶんしょうからないようをすいそくしました。",
+      "example_meaning_vi": "Tôi đã suy đoán nội dung từ các câu trước và sau.",
+      "example_meaning_en": "I inferred the content from the surrounding sentences."
+    },
+    {
+      "entry_key": "ja:kouryo",
+      "term": "考慮",
+      "reading": "こうりょ",
+      "furigana": "考慮[こうりょ]",
+      "han_viet": "KHẢO LỰ",
+      "part_of_speech": "noun",
+      "level": "N2",
+      "meanings_vi": [
+        "cân nhắc",
+        "xem xét"
+      ],
+      "meanings_en": [
+        "consideration"
+      ],
+      "example_sentence": "利用環境を考慮して完全オフライン設計にしました。",
+      "example_reading": "りようかんきょうをこうりょしてかんぜんオフラインせっけいにしました。",
+      "example_meaning_vi": "Cân nhắc môi trường sử dụng nên chúng tôi thiết kế hoàn toàn ngoại tuyến.",
+      "example_meaning_en": "Considering the usage environment, we designed it to be fully offline."
+    },
+    {
+      "entry_key": "ja:kakuchou",
+      "term": "拡張",
+      "reading": "かくちょう",
+      "furigana": "拡張[かくちょう]",
+      "han_viet": "KHUẾCH TRƯƠNG",
+      "part_of_speech": "noun",
+      "level": "N2",
+      "meanings_vi": [
+        "mở rộng"
+      ],
+      "meanings_en": [
+        "expansion",
+        "extension"
+      ],
+      "example_sentence": "将来の機能拡張を見据えて設計されています。",
+      "example_reading": "しょうらいのきのうかくちょうをみすえてせっけいされています。",
+      "example_meaning_vi": "Hệ thống được thiết kế hướng tới việc mở rộng tính năng trong tương lai.",
+      "example_meaning_en": "It is designed with future feature expansion in mind."
+    },
+    {
+      "entry_key": "ja:toushi",
+      "term": "投資",
+      "reading": "とうし",
+      "furigana": "投資[とうし]",
+      "han_viet": "ĐẦU TƯ",
+      "part_of_speech": "noun",
+      "level": "N2",
+      "meanings_vi": [
+        "đầu tư"
+      ],
+      "meanings_en": [
+        "investment"
+      ],
+      "example_sentence": "語学学習は自分の将来への良い投資です。",
+      "example_reading": "ごがくがくしゅうはじぶんのしょうらいへのよいとうしです。",
+      "example_meaning_vi": "Học ngoại ngữ là một khoản đầu tư tốt cho tương lai của bản thân.",
+      "example_meaning_en": "Language learning is a good investment in your future."
+    },
+    {
+      "entry_key": "ja:shuuchuu",
+      "term": "集中",
+      "reading": "しゅうちゅう",
+      "furigana": "集中[しゅうちゅう]",
+      "han_viet": "TẬP TRUNG",
+      "part_of_speech": "noun",
+      "level": "N2",
+      "meanings_vi": [
+        "tập trung"
+      ],
+      "meanings_en": [
+        "concentration",
+        "focus"
+      ],
+      "example_sentence": "静かな場所だと勉強に集中できます。",
+      "example_reading": "しずかなばしょだとべんきょうにしゅうちゅうできます。",
+      "example_meaning_vi": "Ở nơi yên tĩnh tôi có thể tập trung học bài.",
+      "example_meaning_en": "I can concentrate on studying in a quiet place."
+    },
+    {
+      "entry_key": "ja:keizoku",
+      "term": "継続",
+      "reading": "けいぞく",
+      "furigana": "継続[けいぞく]",
+      "han_viet": "KẾ TỤC",
+      "part_of_speech": "noun",
+      "level": "N2",
+      "meanings_vi": [
+        "duy trì liên tục",
+        "kiên trì"
+      ],
+      "meanings_en": [
+        "continuation",
+        "persistence"
+      ],
+      "example_sentence": "継続は力なりということわざがあります。",
+      "example_reading": "けいぞくはちからなりということわざがあります。",
+      "example_meaning_vi": "Có câu tục ngữ rằng kiên trì tạo nên sức mạnh.",
+      "example_meaning_en": "There is a proverb that persistence is power."
+    },
+    {
+      "entry_key": "ja:tasseikan",
+      "term": "達成感",
+      "reading": "たっせいかん",
+      "furigana": "達成感[たっせいかん]",
+      "han_viet": "ĐẠT THÀNH CẢM",
+      "part_of_speech": "noun",
+      "level": "N2",
+      "meanings_vi": [
+        "cảm giác thành tựu"
+      ],
+      "meanings_en": [
+        "sense of accomplishment"
+      ],
+      "example_sentence": "一冊の単語帳を終えると大きな達成感があります。",
+      "example_reading": "いっさつのたんごちょうをおえるとおおきなたっせいかんがあります。",
+      "example_meaning_vi": "Hoàn thành một quyển sổ từ vựng mang lại cảm giác thành tựu lớn.",
+      "example_meaning_en": "Finishing a vocabulary book brings a great sense of accomplishment."
+    },
+    {
+      "entry_key": "ja:kyoukan",
+      "term": "共感",
+      "reading": "きょうかん",
+      "furigana": "共感[きょうかん]",
+      "han_viet": "CỘNG CẢM",
+      "part_of_speech": "noun",
+      "level": "N2",
+      "meanings_vi": [
+        "đồng cảm",
+        "cảm thông"
+      ],
+      "meanings_en": [
+        "empathy",
+        "sympathy"
+      ],
+      "example_sentence": "主人公の気持ちに強く共感しました。",
+      "example_reading": "しゅじんこうのきもちにつよくきょうかんしました。",
+      "example_meaning_vi": "Tôi đồng cảm sâu sắc với cảm xúc của nhân vật chính.",
+      "example_meaning_en": "I strongly empathized with the protagonist's feelings."
+    },
+    {
+      "entry_key": "ja:shuchou",
+      "term": "主張",
+      "reading": "しゅちょう",
+      "furigana": "主張[しゅちょう]",
+      "han_viet": "CHỦ TRƯƠNG",
+      "part_of_speech": "noun",
+      "level": "N2",
+      "meanings_vi": [
+        "chủ trương",
+        "khẳng định quan điểm"
+      ],
+      "meanings_en": [
+        "assertion",
+        "claim"
+      ],
+      "example_sentence": "自分の主張を分かりやすく伝える練習をしています。",
+      "example_reading": "じぶんのしゅちょうをわかりやすくつたえるれんしゅうをしています。",
+      "example_meaning_vi": "Tôi đang luyện tập truyền đạt quan điểm của mình một cách dễ hiểu.",
+      "example_meaning_en": "I am practicing conveying my arguments clearly."
+    },
+    {
+      "entry_key": "ja:hihan",
+      "term": "批判",
+      "reading": "ひはん",
+      "furigana": "批判[ひはん]",
+      "han_viet": "PHÊ PHÁN",
+      "part_of_speech": "noun",
+      "level": "N2",
+      "meanings_vi": [
+        "phê bình",
+        "chỉ trích"
+      ],
+      "meanings_en": [
+        "criticism",
+        "critique"
+      ],
+      "example_sentence": "建設的な批判は改善のきっかけになります。",
+      "example_reading": "けんせつてきなひはんはかいぜんのきっかけになります。",
+      "example_meaning_vi": "Những lời phê bình mang tính xây dựng là động lực để cải thiện.",
+      "example_meaning_en": "Constructive criticism becomes a catalyst for improvement."
+    },
+    {
+      "entry_key": "ja:youyaku",
+      "term": "要約",
+      "reading": "ようやく",
+      "furigana": "要約[ようやく]",
+      "han_viet": "YẾU ƯỚC",
+      "part_of_speech": "noun",
+      "level": "N2",
+      "meanings_vi": [
+        "tóm tắt",
+        "tổng kết ngắn gọn"
+      ],
+      "meanings_en": [
+        "summary",
+        "abstract"
+      ],
+      "example_sentence": "長い記事の内容を三行で要約しました。",
+      "example_reading": "ながいきじのないようをさんぎょうでようやくしました。",
+      "example_meaning_vi": "Tôi đã tóm tắt nội dung bài báo dài trong ba dòng.",
+      "example_meaning_en": "I summarized the long article in three lines."
+    },
+    {
+      "entry_key": "ja:gainen",
+      "term": "概念",
+      "reading": "がいねん",
+      "furigana": "概念[がいねん]",
+      "han_viet": "KHÁI NIỆM",
+      "part_of_speech": "noun",
+      "level": "N1",
+      "meanings_vi": [
+        "khái niệm"
+      ],
+      "meanings_en": [
+        "concept",
+        "notion"
+      ],
+      "example_sentence": "抽象的な概念を図で説明すると理解しやすくなります。",
+      "example_reading": "ちゅうしょうてきながいねんをずでせつめいするとりかいしやすくなります。",
+      "example_meaning_vi": "Giải thích khái niệm trừu tượng bằng sơ đồ sẽ dễ hiểu hơn.",
+      "example_meaning_en": "Explaining abstract concepts with diagrams makes them easier to understand."
+    },
+    {
+      "entry_key": "ja:honshitsu",
+      "term": "本質",
+      "reading": "ほんしつ",
+      "furigana": "本質[ほんしつ]",
+      "han_viet": "BẢN CHẤT",
+      "part_of_speech": "noun",
+      "level": "N1",
+      "meanings_vi": [
+        "bản chất",
+        "cốt lõi"
+      ],
+      "meanings_en": [
+        "essence",
+        "true nature"
+      ],
+      "example_sentence": "表面的な現象ではなく本質を見極める必要があります。",
+      "example_reading": "ひょうめんてきなげんしょうではなくほんしつをみきわめるひつようがあります。",
+      "example_meaning_vi": "Cần nhìn thấu bản chất thay vì chỉ xem hiện tượng bề nổi.",
+      "example_meaning_en": "We need to discern the essence rather than superficial phenomena."
+    },
+    {
+      "entry_key": "ja:tousei",
+      "term": "統制",
+      "reading": "とうせい",
+      "furigana": "統制[とうせい]",
+      "han_viet": "THỐNG CHẾ",
+      "part_of_speech": "noun",
+      "level": "N1",
+      "meanings_vi": [
+        "kiểm soát",
+        "điều phối chặt chẽ"
+      ],
+      "meanings_en": [
+        "control",
+        "regulation"
+      ],
+      "example_sentence": "品質統制を徹底することで信頼性が高まります。",
+      "example_reading": "ひんしつとうせいをてっていすることでしんらいせいがたかまります。",
+      "example_meaning_vi": "Kiểm soát chất lượng triệt để giúp nâng cao độ tin cậy.",
+      "example_meaning_en": "Thorough quality control enhances reliability."
+    },
+    {
+      "entry_key": "ja:kouken",
+      "term": "貢献",
+      "reading": "こうけん",
+      "furigana": "貢献[こうけん]",
+      "han_viet": "CỐNG HIẾN",
+      "part_of_speech": "noun",
+      "level": "N1",
+      "meanings_vi": [
+        "đóng góp",
+        "cống hiến"
+      ],
+      "meanings_en": [
+        "contribution"
+      ],
+      "example_sentence": "オープンソースの辞書データが教育に大きく貢献しています。",
+      "example_reading": "オープンソースのじしょデータがきょういくにおおきくこうけんしています。",
+      "example_meaning_vi": "Dữ liệu từ điển mã nguồn mở đóng góp rất lớn cho giáo dục.",
+      "example_meaning_en": "Open-source dictionary data contributes greatly to education."
+    },
+    {
+      "entry_key": "ja:seigou",
+      "term": "整合",
+      "reading": "せいごう",
+      "furigana": "整合[せいごう]",
+      "han_viet": "CHỈNH HỢP",
+      "part_of_speech": "noun",
+      "level": "N1",
+      "meanings_vi": [
+        "nhất quán",
+        "đồng bộ khớp nhau"
+      ],
+      "meanings_en": [
+        "consistency",
+        "coherence",
+        "alignment"
+      ],
+      "example_sentence": "データベースの整合性を常に検証しています。",
+      "example_reading": "データベースのせいごうせいをつねにけんしょうしています。",
+      "example_meaning_vi": "Chúng tôi luôn kiểm chứng tính nhất quán của cơ sở dữ liệu.",
+      "example_meaning_en": "We constantly verify database consistency."
+    },
+    {
+      "entry_key": "ja:kanshuu",
+      "term": "慣習",
+      "reading": "かんしゅう",
+      "furigana": "慣習[かんしゅう]",
+      "han_viet": "QUÁN TẬP",
+      "part_of_speech": "noun",
+      "level": "N1",
+      "meanings_vi": [
+        "phong tục",
+        "tập quán lâu đời"
+      ],
+      "meanings_en": [
+        "custom",
+        "convention",
+        "practice"
+      ],
+      "example_sentence": "地域ごとの慣習を尊重することが大切です。",
+      "example_reading": "ちいきごとのかんしゅうをそんちょうすることがたいせつです。",
+      "example_meaning_vi": "Việc tôn trọng tập quán của từng địa phương rất quan trọng.",
+      "example_meaning_en": "It is important to respect local customs."
+    },
+    {
+      "entry_key": "ja:shinsa",
+      "term": "審査",
+      "reading": "しんさ",
+      "furigana": "審査[しんさ]",
+      "han_viet": "THẨM TRA",
+      "part_of_speech": "noun",
+      "level": "N1",
+      "meanings_vi": [
+        "thẩm định",
+        "xét duyệt"
+      ],
+      "meanings_en": [
+        "screening",
+        "review",
+        "examination"
+      ],
+      "example_sentence": "提出された論文は厳正な審査を受けます。",
+      "example_reading": "ていしゅつされたろんぶんはげんせいなしんさをうけます。",
+      "example_meaning_vi": "Bài luận văn được nộp sẽ trải qua quá trình thẩm định nghiêm ngặt.",
+      "example_meaning_en": "Submitted papers undergo rigorous review."
+    },
+    {
+      "entry_key": "ja:kouchiku",
+      "term": "構築",
+      "reading": "こうちく",
+      "furigana": "構築[こうちく]",
+      "han_viet": "CẤU TRÚC",
+      "part_of_speech": "noun",
+      "level": "N1",
+      "meanings_vi": [
+        "xây dựng",
+        "kiến tạo hệ thống"
+      ],
+      "meanings_en": [
+        "construction",
+        "building",
+        "architecture"
+      ],
+      "example_sentence": "高速な全文検索エンジンを構築しました。",
+      "example_reading": "こうそくなぜんぶんけんさくエンジンをこうちくしました。",
+      "example_meaning_vi": "Chúng tôi đã xây dựng một bộ máy tìm kiếm toàn văn tốc độ cao.",
+      "example_meaning_en": "We built a high-speed full-text search engine."
+    },
+    {
+      "entry_key": "ja:tougou",
+      "term": "統合",
+      "reading": "とうごう",
+      "furigana": "統合[とうごう]",
+      "han_viet": "THỐNG HỢP",
+      "part_of_speech": "noun",
+      "level": "N1",
+      "meanings_vi": [
+        "tích hợp",
+        "hợp nhất"
+      ],
+      "meanings_en": [
+        "integration",
+        "unification"
+      ],
+      "example_sentence": "漢字辞書と単語辞書を一つの画面に統合します。",
+      "example_reading": "かんじじしょとたんごじしょをひとつのがめんにとうごうします。",
+      "example_meaning_vi": "Tích hợp từ điển Kanji và từ điển từ vựng vào chung một màn hình.",
+      "example_meaning_en": "We integrate the kanji dictionary and word dictionary into a single screen."
+    },
+    {
+      "entry_key": "ja:teigi",
+      "term": "定義",
+      "reading": "ていぎ",
+      "furigana": "定義[ていぎ]",
+      "han_viet": "ĐỊNH NGHĨA",
+      "part_of_speech": "noun",
+      "level": "N1",
+      "meanings_vi": [
+        "định nghĩa"
+      ],
+      "meanings_en": [
+        "definition"
+      ],
+      "example_sentence": "用語の定義を明確にしておきましょう。",
+      "example_reading": "ようごのていぎをめいかくにしておきましょう。",
+      "example_meaning_vi": "Hãy làm rõ định nghĩa của các thuật ngữ nhé.",
+      "example_meaning_en": "Let's clarify the definitions of the terms."
+    },
+    {
+      "entry_key": "ja:kasetsu",
+      "term": "仮説",
+      "reading": "かせつ",
+      "furigana": "仮説[かせつ]",
+      "han_viet": "GIẢ THUYẾT",
+      "part_of_speech": "noun",
+      "level": "N1",
+      "meanings_vi": [
+        "giả thuyết"
+      ],
+      "meanings_en": [
+        "hypothesis"
+      ],
+      "example_sentence": "実験データを用いて仮説を検証します。",
+      "example_reading": "じっけんデータをもちいてかせつをけんしょうします。",
+      "example_meaning_vi": "Kiểm chứng giả thuyết bằng dữ liệu thực nghiệm.",
+      "example_meaning_en": "We test the hypothesis using experimental data."
+    },
+    {
+      "entry_key": "ja:kenshou",
+      "term": "検証",
+      "reading": "けんしょう",
+      "furigana": "検証[けんしょう]",
+      "han_viet": "KIỂM CHỨNG",
+      "part_of_speech": "noun",
+      "level": "N1",
+      "meanings_vi": [
+        "kiểm chứng",
+        "xác minh"
+      ],
+      "meanings_en": [
+        "verification",
+        "validation"
+      ],
+      "example_sentence": "複数の環境で動作検証を実施しました。",
+      "example_reading": "ふくすうのかんきょうでどうさけんしょうをじっししました。",
+      "example_meaning_vi": "Chúng tôi đã thực hiện kiểm chứng hoạt động trên nhiều môi trường.",
+      "example_meaning_en": "We conducted operational verification across multiple environments."
+    },
+    {
+      "entry_key": "ja:junshou",
+      "term": "遵守",
+      "reading": "じゅんしゅ",
+      "furigana": "遵守[じゅんしゅ]",
+      "han_viet": "TUÂN THỦ",
+      "part_of_speech": "noun",
+      "level": "N1",
+      "meanings_vi": [
+        "tuân thủ nghiêm ngặt"
+      ],
+      "meanings_en": [
+        "compliance",
+        "observance"
+      ],
+      "example_sentence": "規約の遵守は安全な運用の基本です。",
+      "example_reading": "きやくのじゅんしゅはあんぜんなうんようのきほんです。",
+      "example_meaning_vi": "Tuân thủ quy tắc là nền tảng của vận hành an toàn.",
+      "example_meaning_en": "Compliance with rules is the foundation of safe operation."
+    },
+    {
+      "entry_key": "ja:daitai",
+      "term": "代替",
+      "reading": "だいたい",
+      "furigana": "代替[だいたい]",
+      "han_viet": "ĐẠI THẾ",
+      "part_of_speech": "noun",
+      "level": "N1",
+      "meanings_vi": [
+        "thay thế",
+        "phương án dự phòng"
+      ],
+      "meanings_en": [
+        "substitution",
+        "alternative"
+      ],
+      "example_sentence": "通信できない場合は代替手段に切り替わります。",
+      "example_reading": "つうしんできないばあいはだいたいしゅだんにきりかわります。",
+      "example_meaning_vi": "Khi không có kết nối mạng, hệ thống sẽ chuyển sang phương án thay thế.",
+      "example_meaning_en": "When offline, it switches to an alternative method."
+    },
+    {
+      "entry_key": "ja:chouwa",
+      "term": "調和",
+      "reading": "ちょうわ",
+      "furigana": "調和[ちょうわ]",
+      "han_viet": "ĐIỀU HÒA",
+      "part_of_speech": "noun",
+      "level": "N1",
+      "meanings_vi": [
+        "hài hòa",
+        "hòa hợp"
+      ],
+      "meanings_en": [
+        "harmony",
+        "balance"
+      ],
+      "example_sentence": "デザインと使いやすさの調和を目指しています。",
+      "example_reading": "デザインとつかいやすさのちょうわをめざしています。",
+      "example_meaning_vi": "Chúng tôi hướng tới sự hài hòa giữa thẩm mỹ và tính dễ sử dụng.",
+      "example_meaning_en": "We aim for harmony between design and usability."
+    },
+    {
+      "entry_key": "ja:dousatsu",
+      "term": "洞察",
+      "reading": "どうさつ",
+      "furigana": "洞察[どうさつ]",
+      "han_viet": "ĐỘNG SÁT",
+      "part_of_speech": "noun",
+      "level": "N1",
+      "meanings_vi": [
+        "sự thấu hiểu sâu sắc",
+        "nhãn quan sắc bén"
+      ],
+      "meanings_en": [
+        "insight",
+        "penetration"
+      ],
+      "example_sentence": "鋭い洞察によって問題の核心が見えました。",
+      "example_reading": "するどいどうさつによってもんだいのかくしんがみえました。",
+      "example_meaning_vi": "Nhờ góc nhìn sắc bén, cốt lõi của vấn đề đã lộ rõ.",
+      "example_meaning_en": "Through sharp insight, the core of the issue became clear."
+    },
+    {
+      "entry_key": "ja:kakushin",
+      "term": "核心",
+      "reading": "かくしん",
+      "furigana": "核心[かくしん]",
+      "han_viet": "HẠCH TÂM",
+      "part_of_speech": "noun",
+      "level": "N1",
+      "meanings_vi": [
+        "cốt lõi",
+        "trọng tâm"
+      ],
+      "meanings_en": [
+        "core",
+        "heart of the matter"
+      ],
+      "example_sentence": "議論の核心に迫る質問が出ました。",
+      "example_reading": "ぎろんのかくしんにせまるしつもんがでました。",
+      "example_meaning_vi": "Một câu hỏi đi thẳng vào trọng tâm cuộc thảo luận đã được nêu ra.",
+      "example_meaning_en": "A question was raised that got to the heart of the discussion."
+    },
+    {
+      "entry_key": "ja:renkei",
+      "term": "連携",
+      "reading": "れんけい",
+      "furigana": "連携[れんけい]",
+      "han_viet": "LIÊN HUỀ",
+      "part_of_speech": "noun",
+      "level": "N1",
+      "meanings_vi": [
+        "liên kết",
+        "phối hợp chặt chẽ"
+      ],
+      "meanings_en": [
+        "coordination",
+        "linkage",
+        "cooperation"
+      ],
+      "example_sentence": "辞書検索とカード作成機能がスムーズに連携します。",
+      "example_reading": "じしょけんさくとカードさくせいきのうがスムーズにれんけいします。",
+      "example_meaning_vi": "Tra cứu từ điển và tạo thẻ học liên kết mượt mà với nhau.",
+      "example_meaning_en": "Dictionary search and card creation coordinate smoothly."
+    },
+    {
+      "entry_key": "ja:saiteki",
+      "term": "最適",
+      "reading": "さいてき",
+      "furigana": "最適[さいてき]",
+      "han_viet": "TỐI THÍCH",
+      "part_of_speech": "na-adjective",
+      "level": "N1",
+      "meanings_vi": [
+        "tối ưu",
+        "phù hợp nhất"
+      ],
+      "meanings_en": [
+        "optimal",
+        "best suited"
+      ],
+      "example_sentence": "各単語に最適な復習間隔を算出します。",
+      "example_reading": "かくたんごにさいてきなふくしゅうかんかくをさんしゅつします。",
+      "example_meaning_vi": "Tính toán khoảng cách ôn tập tối ưu cho từng từ vựng.",
+      "example_meaning_en": "It calculates the optimal review interval for each word."
+    },
+    {
+      "entry_key": "ja:senren",
+      "term": "洗練",
+      "reading": "せんれん",
+      "furigana": "洗練[せんれん]",
+      "han_viet": "TẨY LUYỆN",
+      "part_of_speech": "noun",
+      "level": "N1",
+      "meanings_vi": [
+        "tinh tế",
+        "trau chuốt"
+      ],
+      "meanings_en": [
+        "refinement",
+        "polish",
+        "sophistication"
+      ],
+      "example_sentence": "洗練された操作性が高く評価されています。",
+      "example_reading": "せんれんされたそうさせいがたかくひょうかされています。",
+      "example_meaning_vi": "Trải nghiệm thao tác tinh tế được đánh giá rất cao.",
+      "example_meaning_en": "The refined usability is highly praised."
+    },
+    {
+      "entry_key": "ja:jizoku",
+      "term": "持続",
+      "reading": "じぞく",
+      "furigana": "持続[じぞく]",
+      "han_viet": "TRÌ TỤC",
+      "part_of_speech": "noun",
+      "level": "N1",
+      "meanings_vi": [
+        "bền vững",
+        "duy trì lâu dài"
+      ],
+      "meanings_en": [
+        "sustainability",
+        "persistence"
+      ],
+      "example_sentence": "持続可能な学習ペースを保つことが重要です。",
+      "example_reading": "じぞくかのうながくしゅうペースをたもつことがじゅうようです。",
+      "example_meaning_vi": "Duy trì nhịp độ học tập bền vững là điều rất quan trọng.",
+      "example_meaning_en": "Maintaining a sustainable study pace is important."
+    },
+    {
+      "entry_key": "ja:shihyou",
+      "term": "指標",
+      "reading": "しひょう",
+      "furigana": "指標[しひょう]",
+      "han_viet": "CHỈ TIÊU",
+      "part_of_speech": "noun",
+      "level": "N1",
+      "meanings_vi": [
+        "chỉ số",
+        "chỉ tiêu đánh giá"
+      ],
+      "meanings_en": [
+        "indicator",
+        "metric",
+        "index"
+      ],
+      "example_sentence": "記憶定着率は学習効果の重要な指標です。",
+      "example_reading": "きおくていちゃくりつはがくしゅうこうかのじゅうようなしひょうです。",
+      "example_meaning_vi": "Tỷ lệ ghi nhớ là một chỉ số quan trọng của hiệu quả học tập.",
+      "example_meaning_en": "Retention rate is an important metric of learning effectiveness."
+    },
+    {
+      "entry_key": "ja:bunyabetsu",
+      "term": "分野",
+      "reading": "ぶんや",
+      "furigana": "分野[ぶんや]",
+      "han_viet": "PHÂN DÃ",
+      "part_of_speech": "noun",
+      "level": "N1",
+      "meanings_vi": [
+        "lĩnh vực",
+        "chuyên ngành"
+      ],
+      "meanings_en": [
+        "field",
+        "domain",
+        "branch"
+      ],
+      "example_sentence": "専門分野の語彙を効率よく整理できます。",
+      "example_reading": "せんもんぶんやのごいをこうりつよくせいりできます。",
+      "example_meaning_vi": "Có thể sắp xếp từ vựng chuyên ngành một cách hiệu quả.",
+      "example_meaning_en": "You can efficiently organize vocabulary in specialized fields."
+    },
+    {
+      "entry_key": "ja:kyouko",
+      "term": "強固",
+      "reading": "きょうこ",
+      "furigana": "強固[きょうこ]",
+      "han_viet": "CƯỜNG CỐ",
+      "part_of_speech": "na-adjective",
+      "level": "N1",
+      "meanings_vi": [
+        "vững chắc",
+        "kiên cố"
+      ],
+      "meanings_en": [
+        "firm",
+        "solid",
+        "robust"
+      ],
+      "example_sentence": "基礎を固めることで強固な語学力が身につきます。",
+      "example_reading": "きそをかためることできょうこなごがくりょくがみにつきます。",
+      "example_meaning_vi": "Củng cố nền tảng giúp xây dựng năng lực ngoại ngữ vững chắc.",
+      "example_meaning_en": "Strengthening the basics builds a solid command of the language."
+    },
+    {
+      "entry_key": "ja:kanketsu",
+      "term": "簡潔",
+      "reading": "かんけつ",
+      "furigana": "簡潔[かんけつ]",
+      "han_viet": "GIẢN KHIẾT",
+      "part_of_speech": "na-adjective",
+      "level": "N1",
+      "meanings_vi": [
+        "ngắn gọn",
+        "súc tích"
+      ],
+      "meanings_en": [
+        "concise",
+        "brief",
+        "succinct"
+      ],
+      "example_sentence": "要点を簡潔にまとめて報告しました。",
+      "example_reading": "ようてんをかんけつにまとめてほうこくしました。",
+      "example_meaning_vi": "Tôi đã tóm lược các điểm chính một cách súc tích để báo cáo.",
+      "example_meaning_en": "I summarized the key points concisely in my report."
+    }
+  ]
+}

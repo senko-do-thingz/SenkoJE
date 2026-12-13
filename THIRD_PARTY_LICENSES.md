@@ -107,6 +107,17 @@ Attribution and License:
 * **License:** Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)
 * Stroke paths are stored as SVG path `d` commands in the standard `109x109` KanjiVG coordinate space so handwritten stroke order renders and animates 100% offline.
 
+### 4.6. Bundled Offline Bilingual Dictionary Datasets (Japanese and English)
+
+* `src/main/resources/dictionary/ja_dictionary_core.json`
+* `src/main/resources/dictionary/en_dictionary_core.json`
+
+Attribution and License:
+
+* **Component:** Curated Offline Japanese (JLPT N5-N1) and English (CEFR A1-C2) Bilingual Dictionary Datasets with Vietnamese meanings, English definitions, Furigana/IPA, Han-Viet readings, and example sentences.
+* **Author / License:** Authored and curated specifically for SenkoJE by `senko-do-thingz` (referencing standard public JLPT/CEFR lexical inventories) and distributed under the repository root [LICENSE](LICENSE).
+* **Offline Execution:** Indexed locally inside SQLite FTS5 (`dictionary_entries` and `dictionary_entries_fts`) for instantaneous offline search without network access.
+
 ---
 
 ## 5. Algorithm Attribution

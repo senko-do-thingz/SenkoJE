@@ -9,6 +9,9 @@ import com.senkoje.application.service.AppSettingsService;
 import com.senkoje.persistence.migration.DatabaseMigrator;
 import com.senkoje.persistence.repository.SqliteAppSettingRepository;
 import com.senkoje.persistence.sqlite.SqliteConnectionManager;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.sql.SQLException;
 import org.junit.jupiter.api.Test;
@@ -46,5 +49,21 @@ class ThemeManagerTest {
         assertEquals(ThemeManager.DARK_THEME_STYLESHEET, ThemeManager.resolveStylesheetPath("dark"));
         assertEquals(ThemeManager.LIGHT_THEME_STYLESHEET, ThemeManager.resolveStylesheetPath("light"));
         assertEquals(ThemeManager.DARK_THEME_STYLESHEET, ThemeManager.resolveStylesheetPath("unknown"));
+    }
+
+    @Test
+    void shouldConfigureNotoSansJpAndGrayFontSmoothingInBothThemes() throws IOException {
+        // Xác minh cả hai stylesheet Dark và Light đều ưu tiên Noto Sans JP và áp dụng khử răng cưa gray
+        for (String stylesheet : new String[]{ThemeManager.DARK_THEME_STYLESHEET, ThemeManager.LIGHT_THEME_STYLESHEET}) {
+            try (InputStream stream = ThemeManager.class.getResourceAsStream(stylesheet)) {
+                assertNotNull(stream, "Stylesheet missing: " + stylesheet);
+                String css = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
+                assertTrue(css.contains("-fx-font-family: \"Noto Sans JP\";"),
+                        "Expected Noto Sans JP font family in " + stylesheet);
+                assertTrue(css.contains(".text {\n    -fx-font-smoothing-type: gray;")
+                        || css.contains(".text {\r\n    -fx-font-smoothing-type: gray;"),
+                        "Expected global gray font smoothing rule in " + stylesheet);
+            }
+        }
     }
 }

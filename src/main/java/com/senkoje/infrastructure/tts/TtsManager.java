@@ -116,6 +116,48 @@ public class TtsManager {
     }
 
     /**
+     * Đọc tốc độ phát âm TTS hiện tại từ cấu hình ứng dụng.
+     *
+     * @return tốc độ đọc hiện tại (trong khoảng 0.5 đến 2.0)
+     */
+    public double getSpeechRate() {
+        double rate = appSettingsService.getTtsPreferences().speechRate();
+        return clampSpeechRate(rate);
+    }
+
+    /**
+     * Cập nhật tốc độ phát âm TTS (tự động giới hạn trong [0.5, 2.0]) và lưu bền vững vào app_settings
+     * mà vẫn giữ nguyên trạng thái bật/tắt, nhà cung cấp và giọng đọc đã chọn.
+     *
+     * @param rate tốc độ đọc mong muốn
+     * @return tốc độ đọc hợp lệ sau khi chuẩn hóa và lưu
+     */
+    public double setSpeechRate(double rate) {
+        double clamped = clampSpeechRate(rate);
+        TtsPreferences current = appSettingsService.getTtsPreferences();
+        TtsPreferences updated = new TtsPreferences(
+                current.enabled(),
+                current.provider(),
+                clamped,
+                current.japaneseVoice(),
+                current.englishVoice()
+        );
+        appSettingsService.saveTtsPreferences(updated);
+        return clamped;
+    }
+
+    private static double clampSpeechRate(double rate) {
+        if (!Double.isFinite(rate)) {
+            return AppSettingsService.DEFAULT_TTS_SPEECH_RATE;
+        }
+        double clamped = Math.max(
+                AppSettingsService.MIN_TTS_SPEECH_RATE,
+                Math.min(AppSettingsService.MAX_TTS_SPEECH_RATE, rate)
+        );
+        return Math.round(clamped * 100.0) / 100.0;
+    }
+
+    /**
      * Dừng mọi tiến trình phát âm đang chạy trên tất cả nhà cung cấp.
      */
     public void stop() {

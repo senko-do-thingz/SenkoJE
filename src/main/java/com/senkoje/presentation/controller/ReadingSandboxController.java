@@ -18,6 +18,7 @@ import com.senkoje.infrastructure.nlp.JapaneseTokenizerService;
 import com.senkoje.infrastructure.tts.TtsManager;
 import com.senkoje.infrastructure.tts.TtsPlaybackResult;
 import com.senkoje.presentation.component.FuriganaView;
+import com.senkoje.presentation.component.TtsSpeedSelector;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.RefreshableView;
 import com.senkoje.presentation.theme.ThemeManager;
@@ -106,6 +107,11 @@ public class ReadingSandboxController implements RefreshableView {
 
     @FXML
     private Button speakTextButton;
+
+    @FXML
+    private HBox ttsSpeedHost;
+
+    private TtsSpeedSelector ttsSpeedSelector;
 
     @FXML
     private Button clearButton;
@@ -305,6 +311,7 @@ public class ReadingSandboxController implements RefreshableView {
     @FXML
     private void initialize() {
         bindStaticLocalization();
+        configureTtsSpeedSelector();
         configureLanguageSelector();
         configureFuriganaComponent();
 
@@ -315,6 +322,17 @@ public class ReadingSandboxController implements RefreshableView {
     @Override
     public void refresh() {
         refreshLocalizedState();
+        if (ttsSpeedSelector != null) {
+            ttsSpeedSelector.syncFromSettings();
+        }
+    }
+
+    private void configureTtsSpeedSelector() {
+        if (ttsSpeedHost != null) {
+            ttsSpeedSelector = new TtsSpeedSelector(ttsManager, localizationManager, backgroundTaskExecutor);
+            ttsSpeedSelector.setId("readingTtsSpeedSelector");
+            ttsSpeedHost.getChildren().setAll(ttsSpeedSelector);
+        }
     }
 
     /**

@@ -170,9 +170,16 @@
                                                     <padding>
                                                         <Insets top="11" right="16" bottom="11" left="16"/>
                                                     </padding>
-                                                    <Label fx:id="grammarExamplesHeadingLabel"
-                                                           styleClass="dictionary-section-heading"
-                                                           minHeight="-Infinity"/>
+                                                    <HBox alignment="CENTER_LEFT" spacing="8">
+                                                        <Label fx:id="grammarExamplesHeadingLabel"
+                                                               styleClass="dictionary-section-heading"
+                                                               minHeight="-Infinity"/>
+                                                        <Region HBox.hgrow="ALWAYS"/>
+                                                        <Label fx:id="ttsSpeedLabel"
+                                                               styleClass="dictionary-sub-heading"
+                                                               minWidth="-Infinity" minHeight="-Infinity"/>
+                                                        <HBox fx:id="ttsSpeedHost" alignment="CENTER_LEFT"/>
+                                                    </HBox>
                                                     <VBox fx:id="grammarExamplesContainer" spacing="8"/>
                                                 </VBox>
 

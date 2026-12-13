@@ -15,6 +15,7 @@ import com.senkoje.domain.model.DictionarySearchResult;
 import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.infrastructure.tts.TtsManager;
 import com.senkoje.infrastructure.tts.TtsPlaybackResult;
+import com.senkoje.presentation.component.TtsSpeedSelector;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.RefreshableView;
 import com.senkoje.presentation.theme.ThemeManager;
@@ -141,7 +142,12 @@ public class DictionaryController implements RefreshableView {
     private Button speakTermButton;
 
     @FXML
+    private HBox ttsSpeedHost;
+
+    @FXML
     private Button addToDeckButton;
+
+    private TtsSpeedSelector ttsSpeedSelector;
 
     @FXML
     private Label detailReadingLabel;
@@ -226,6 +232,7 @@ public class DictionaryController implements RefreshableView {
     @FXML
     private void initialize() {
         bindStaticLocalization();
+        configureTtsSpeedSelector();
         configureLanguageSelector();
         configureLevelFilterSelector();
         configureResultsListView();
@@ -240,6 +247,17 @@ public class DictionaryController implements RefreshableView {
     @Override
     public void refresh() {
         refreshLocalizedState();
+        if (ttsSpeedSelector != null) {
+            ttsSpeedSelector.syncFromSettings();
+        }
+    }
+
+    private void configureTtsSpeedSelector() {
+        if (ttsSpeedHost != null) {
+            ttsSpeedSelector = new TtsSpeedSelector(ttsManager, localizationManager, backgroundTaskExecutor);
+            ttsSpeedSelector.setId("dictionaryTtsSpeedSelector");
+            ttsSpeedHost.getChildren().setAll(ttsSpeedSelector);
+        }
     }
 
     /**

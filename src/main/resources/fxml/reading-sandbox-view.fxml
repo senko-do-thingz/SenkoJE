@@ -39,6 +39,7 @@
         <CheckBox fx:id="showFuriganaCheckBox" selected="true"/>
         <Button fx:id="analyzeButton" styleClass="primary-button" onAction="#handleAnalyze"/>
         <Button fx:id="speakTextButton" styleClass="secondary-button" onAction="#handleSpeakText"/>
+        <HBox fx:id="ttsSpeedHost" alignment="CENTER_LEFT"/>
         <Button fx:id="clearButton" styleClass="secondary-button" onAction="#handleClear"/>
         <Region HBox.hgrow="ALWAYS"/>
         <HBox fx:id="loadingBox" spacing="8" alignment="CENTER_RIGHT" visible="false" managed="false">

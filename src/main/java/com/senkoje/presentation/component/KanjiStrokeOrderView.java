@@ -20,7 +20,6 @@ import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.Priority;
-import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
@@ -55,7 +54,6 @@ public class KanjiStrokeOrderView extends VBox {
     private final Pane canvasPane;
     private final Group watermarkGroup;
     private final Group strokesGroup;
-    private final Group numbersGroup;
     private final Circle activeStrokeStartDot;
     private final Label unavailableLabel;
 
@@ -68,12 +66,12 @@ public class KanjiStrokeOrderView extends VBox {
     private final ToggleButton showStepsToggle;
     private final FlowPane controlsRow;
     private final HBox workspaceRow;
+    private final VBox stepsSection;
     private final KanjiPracticeCanvas practiceCanvas;
     private final KanjiStrokeStepsStrip stepsStrip;
 
     private List<String> strokePaths = List.of();
     private final List<SVGPath> activeStrokeNodes = new ArrayList<>();
-    private final List<StackPane> numberBadges = new ArrayList<>();
     private int visibleStrokeCount;
     private boolean playing;
     private Timeline activeTimeline;
@@ -110,9 +108,8 @@ public class KanjiStrokeOrderView extends VBox {
 
         watermarkGroup = new Group();
         strokesGroup = new Group();
-        numbersGroup = new Group();
 
-        // Chấm đỏ đánh dấu điểm bắt đầu của nét đang hoạt ảnh hoặc đang chọn trên khung xem trước
+        // Chấm đỏ duy nhất đánh dấu điểm bắt đầu của nét đang hoạt ảnh hoặc đang chọn trên khung xem trước
         activeStrokeStartDot = new Circle(ACTIVE_START_DOT_RADIUS);
         activeStrokeStartDot.getStyleClass().add("kanji-stroke-start-dot");
         activeStrokeStartDot.setMouseTransparent(true);
@@ -123,7 +120,6 @@ public class KanjiStrokeOrderView extends VBox {
                 horizontalGuide,
                 watermarkGroup,
                 strokesGroup,
-                numbersGroup,
                 activeStrokeStartDot
         );
 
@@ -155,13 +151,10 @@ public class KanjiStrokeOrderView extends VBox {
         resetButton.getStyleClass().add("secondary-button");
         resetButton.setOnAction(event -> reset());
 
-        showStepsToggle = new ToggleButton(localizationManager.get("kanji.stroke.showSteps"));
-        showStepsToggle.getStyleClass().addAll("secondary-button", "kanji-steps-toggle");
-        showStepsToggle.selectedProperty().addListener((obs, oldVal, newVal) -> updateStepsStripVisibility());
-
+        // Nhóm nút điều khiển dành riêng cho trình phát hoạt ảnh nét viết
         controlsRow = new FlowPane(6, 6);
         controlsRow.setAlignment(Pos.CENTER_LEFT);
-        controlsRow.getChildren().addAll(playPauseButton, prevButton, nextButton, resetButton, showStepsToggle);
+        controlsRow.getChildren().addAll(playPauseButton, prevButton, nextButton, resetButton);
 
         VBox previewColumn = new VBox(8, stepLabel, canvasPane, controlsRow);
         previewColumn.setAlignment(Pos.TOP_LEFT);
@@ -173,13 +166,20 @@ public class KanjiStrokeOrderView extends VBox {
         workspaceRow = new HBox(16, previewColumn, practiceCanvas);
         workspaceRow.setAlignment(Pos.TOP_LEFT);
 
-        // Dải khung bước viết kiểu Jisho.org có thể cuộn ngang, mặc định ẩn cho đến khi người dùng bật
+        // Khối dải bước viết kiểu Jisho.org tách riêng bên dưới, kèm nút bật/tắt độc lập
+        showStepsToggle = new ToggleButton(localizationManager.get("kanji.stroke.showSteps"));
+        showStepsToggle.getStyleClass().addAll("secondary-button", "kanji-steps-toggle");
+        showStepsToggle.selectedProperty().addListener((obs, oldVal, newVal) -> updateStepsStripVisibility());
+
         stepsStrip = new KanjiStrokeStepsStrip();
         stepsStrip.setOnStepSelected(this::jumpToStroke);
         stepsStrip.setVisible(false);
         stepsStrip.setManaged(false);
 
-        getChildren().addAll(headingLabel, workspaceRow, stepsStrip, unavailableLabel);
+        stepsSection = new VBox(8, showStepsToggle, stepsStrip);
+        stepsSection.setAlignment(Pos.TOP_LEFT);
+
+        getChildren().addAll(headingLabel, workspaceRow, stepsSection, unavailableLabel);
 
         setStrokePaths(List.of());
     }
@@ -195,9 +195,7 @@ public class KanjiStrokeOrderView extends VBox {
         this.strokePaths = paths == null ? List.of() : List.copyOf(paths);
         watermarkGroup.getChildren().clear();
         strokesGroup.getChildren().clear();
-        numbersGroup.getChildren().clear();
         activeStrokeNodes.clear();
-        numberBadges.clear();
         activeStrokeStartDot.setVisible(false);
 
         stepsStrip.setStrokePaths(this.strokePaths);
@@ -207,6 +205,8 @@ public class KanjiStrokeOrderView extends VBox {
             visibleStrokeCount = 0;
             workspaceRow.setVisible(false);
             workspaceRow.setManaged(false);
+            stepsSection.setVisible(false);
+            stepsSection.setManaged(false);
             unavailableLabel.setVisible(true);
             unavailableLabel.setManaged(true);
             updateStepsStripVisibility();
@@ -216,11 +216,12 @@ public class KanjiStrokeOrderView extends VBox {
 
         workspaceRow.setVisible(true);
         workspaceRow.setManaged(true);
+        stepsSection.setVisible(true);
+        stepsSection.setManaged(true);
         unavailableLabel.setVisible(false);
         unavailableLabel.setManaged(false);
 
-        for (int i = 0; i < this.strokePaths.size(); i++) {
-            String pathData = this.strokePaths.get(i);
+        for (String pathData : this.strokePaths) {
             SVGPath watermarkPath = createScaledSvgPath(pathData);
             watermarkPath.getStyleClass().add("kanji-stroke-watermark");
             watermarkGroup.getChildren().add(watermarkPath);
@@ -229,10 +230,6 @@ public class KanjiStrokeOrderView extends VBox {
             strokePath.getStyleClass().add("kanji-stroke-completed");
             strokesGroup.getChildren().add(strokePath);
             activeStrokeNodes.add(strokePath);
-
-            StackPane badge = createNumberBadge(i + 1, pathData);
-            numbersGroup.getChildren().add(badge);
-            numberBadges.add(badge);
         }
 
         visibleStrokeCount = this.strokePaths.size();
@@ -511,7 +508,6 @@ public class KanjiStrokeOrderView extends VBox {
         int total = activeStrokeNodes.size();
         for (int i = 0; i < total; i++) {
             SVGPath strokeNode = activeStrokeNodes.get(i);
-            StackPane badge = numberBadges.get(i);
             boolean visible = i < visibleStrokeCount;
             boolean isCurrent = i == visibleStrokeCount - 1;
 
@@ -521,18 +517,6 @@ public class KanjiStrokeOrderView extends VBox {
             if (!playing || !isCurrent) {
                 strokeNode.getStrokeDashArray().clear();
                 strokeNode.setStrokeDashOffset(0.0);
-            }
-
-            badge.setVisible(visible);
-            badge.getStyleClass().removeAll("kanji-stroke-number-badge-active");
-            if (isCurrent) {
-                badge.getStyleClass().add("kanji-stroke-number-badge-active");
-                // Dịch nhẹ huy hiệu số để chấm đỏ tại đúng điểm bắt đầu nét hiện rõ ràng
-                badge.setTranslateX(-10.0);
-                badge.setTranslateY(-10.0);
-            } else {
-                badge.setTranslateX(0.0);
-                badge.setTranslateY(0.0);
             }
         }
         if (total > 0 && visibleStrokeCount > 0) {
@@ -571,25 +555,6 @@ public class KanjiStrokeOrderView extends VBox {
                 new Scale(DRAW_SCALE, DRAW_SCALE)
         );
         return svgPath;
-    }
-
-    private static StackPane createNumberBadge(int strokeNumber, String pathData) {
-        double[] start = extractStartPoint(pathData);
-        double cx = clamp(CANVAS_PADDING + start[0] * DRAW_SCALE, 10.0, CANVAS_SIZE - 10.0);
-        double cy = clamp(CANVAS_PADDING + start[1] * DRAW_SCALE, 10.0, CANVAS_SIZE - 10.0);
-
-        Circle circle = new Circle(7.5);
-        circle.getStyleClass().add("kanji-stroke-number-circle");
-
-        Label numLabel = new Label(String.valueOf(strokeNumber));
-        numLabel.getStyleClass().add("kanji-stroke-number-text");
-
-        StackPane badge = new StackPane(circle, numLabel);
-        badge.getStyleClass().add("kanji-stroke-number-badge");
-        badge.setMouseTransparent(true);
-        badge.setLayoutX(cx - 7.5);
-        badge.setLayoutY(cy - 7.5);
-        return badge;
     }
 
     /**

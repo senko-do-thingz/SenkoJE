@@ -108,7 +108,8 @@ class KanjiStrokeOrderViewTest {
             KanjiStrokeOrderView view = new KanjiStrokeOrderView(i18n);
             view.setStrokePaths(eatStrokes);
 
-            // Dải bước viết mặc định ẩn cho đến khi bật nút chuyển đổi
+            // Khung phát hoạt ảnh sạch không còn huy hiệu số chồng lấn và hiển thị đúng chấm đỏ bắt đầu nét
+            assertEquals(0, view.lookupAll(".kanji-stroke-number-badge").size());
             assertFalse(view.getShowStepsToggle().isSelected());
             assertFalse(view.getStepsStrip().isVisible());
             assertFalse(view.getStepsStrip().isManaged());

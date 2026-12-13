@@ -884,27 +884,6 @@
     -fx-text-fill: -senko-text-primary;
 }
 
-.kanji-stroke-number-circle {
-    -fx-fill: #21262d;
-    -fx-stroke: #58a6ff;
-    -fx-stroke-width: 1;
-}
-
-.kanji-stroke-number-text {
-    -fx-font-size: 9px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #e6edf3;
-}
-
-.kanji-stroke-number-badge-active .kanji-stroke-number-circle {
-    -fx-fill: #58a6ff;
-    -fx-stroke: #ffffff;
-}
-
-.kanji-stroke-number-badge-active .kanji-stroke-number-text {
-    -fx-text-fill: #0d1117;
-}
-
 .kanji-stroke-start-dot {
     -fx-fill: #ef4444;
     -fx-stroke: #ffffff;

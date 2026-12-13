@@ -883,13 +883,23 @@ public class DictionaryController implements RefreshableView {
         boolean viLocale = isVietnameseLocale();
         String primary = viLocale ? joinMeanings(info.meaningsVi()) : joinMeanings(info.meanings());
         String secondary = viLocale ? joinMeanings(info.meanings()) : joinMeanings(info.meaningsVi());
-        kanjiDetailMeaningsHeadingLabel.setText(localizationManager.get(
-                viLocale ? "dictionary.detail.meaningsVi" : "dictionary.detail.meaningsEn"));
-        kanjiDetailPrimaryMeaningsLabel.setText(primary.isBlank() ? secondary : primary);
-        boolean hasSecondary = !secondary.isBlank() && !secondary.equals(primary);
-        kanjiDetailSecondaryMeaningsLabel.setText(hasSecondary ? secondary : "");
-        kanjiDetailSecondaryMeaningsLabel.setVisible(hasSecondary);
-        kanjiDetailSecondaryMeaningsLabel.setManaged(hasSecondary);
+        boolean usingFallback = primary.isBlank() && !secondary.isBlank();
+        if (usingFallback) {
+            kanjiDetailMeaningsHeadingLabel.setText(localizationManager.get(
+                    viLocale ? "dictionary.detail.meaningsEnFallback" : "dictionary.detail.meaningsViFallback"));
+            kanjiDetailPrimaryMeaningsLabel.setText(secondary);
+            kanjiDetailSecondaryMeaningsLabel.setText("");
+            kanjiDetailSecondaryMeaningsLabel.setVisible(false);
+            kanjiDetailSecondaryMeaningsLabel.setManaged(false);
+        } else {
+            kanjiDetailMeaningsHeadingLabel.setText(localizationManager.get(
+                    viLocale ? "dictionary.detail.meaningsVi" : "dictionary.detail.meaningsEn"));
+            kanjiDetailPrimaryMeaningsLabel.setText(primary);
+            boolean hasSecondary = !secondary.isBlank() && !secondary.equals(primary);
+            kanjiDetailSecondaryMeaningsLabel.setText(hasSecondary ? secondary : "");
+            kanjiDetailSecondaryMeaningsLabel.setVisible(hasSecondary);
+            kanjiDetailSecondaryMeaningsLabel.setManaged(hasSecondary);
+        }
 
         String radicals = viLocale
                 ? firstNonBlank(String.join(", ", info.radicalsVi()), String.join(", ", info.radicals()))
@@ -982,7 +992,7 @@ public class DictionaryController implements RefreshableView {
 
         updateEntrySourceBadge(entry);
 
-        // Hiển thị nghĩa chính theo ngôn ngữ giao diện hiện tại và nghĩa song ngữ phụ
+        // Hiển thị nghĩa chính theo ngôn ngữ giao diện hiện tại; nếu rỗng thì ghi rõ nhãn dự phòng tránh gắn sai ngôn ngữ
         boolean viLocale = isVietnameseLocale();
         String primaryText = viLocale
                 ? joinMeanings(entry.meaningsVi())
@@ -991,18 +1001,31 @@ public class DictionaryController implements RefreshableView {
                 ? joinMeanings(entry.meaningsEn())
                 : joinMeanings(entry.meaningsVi());
 
-        meaningsHeadingLabel.setText(localizationManager.get(
-                viLocale ? "dictionary.detail.meaningsVi" : "dictionary.detail.meaningsEn"));
-        primaryMeaningsLabel.setText(primaryText.isBlank() ? secondaryText : primaryText);
+        boolean usingFallback = primaryText.isBlank() && !secondaryText.isBlank();
+        if (usingFallback) {
+            meaningsHeadingLabel.setText(localizationManager.get(
+                    viLocale ? "dictionary.detail.meaningsEnFallback" : "dictionary.detail.meaningsViFallback"));
+            primaryMeaningsLabel.setText(secondaryText);
+            secondaryMeaningsHeadingLabel.setText("");
+            secondaryMeaningsLabel.setText("");
+            secondaryMeaningsHeadingLabel.setVisible(false);
+            secondaryMeaningsHeadingLabel.setManaged(false);
+            secondaryMeaningsLabel.setVisible(false);
+            secondaryMeaningsLabel.setManaged(false);
+        } else {
+            meaningsHeadingLabel.setText(localizationManager.get(
+                    viLocale ? "dictionary.detail.meaningsVi" : "dictionary.detail.meaningsEn"));
+            primaryMeaningsLabel.setText(primaryText);
 
-        boolean hasSecondary = !secondaryText.isBlank() && !secondaryText.equals(primaryText);
-        secondaryMeaningsHeadingLabel.setText(localizationManager.get(
-                viLocale ? "dictionary.detail.meaningsEn" : "dictionary.detail.meaningsVi"));
-        secondaryMeaningsLabel.setText(secondaryText);
-        secondaryMeaningsHeadingLabel.setVisible(hasSecondary);
-        secondaryMeaningsHeadingLabel.setManaged(hasSecondary);
-        secondaryMeaningsLabel.setVisible(hasSecondary);
-        secondaryMeaningsLabel.setManaged(hasSecondary);
+            boolean hasSecondary = !secondaryText.isBlank() && !secondaryText.equals(primaryText);
+            secondaryMeaningsHeadingLabel.setText(localizationManager.get(
+                    viLocale ? "dictionary.detail.meaningsEn" : "dictionary.detail.meaningsVi"));
+            secondaryMeaningsLabel.setText(secondaryText);
+            secondaryMeaningsHeadingLabel.setVisible(hasSecondary);
+            secondaryMeaningsHeadingLabel.setManaged(hasSecondary);
+            secondaryMeaningsLabel.setVisible(hasSecondary);
+            secondaryMeaningsLabel.setManaged(hasSecondary);
+        }
 
         // Câu ví dụ minh họa
         boolean hasExample = !entry.exampleSentence().isBlank();

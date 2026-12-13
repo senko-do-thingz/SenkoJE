@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/25"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.senkoje.presentation.controller.CurriculumLibraryController"
+      fx:id="rootPane"
+      spacing="12"
+      styleClass="page-container">
+
+    <padding>
+        <Insets top="22" right="28" bottom="22" left="28"/>
+    </padding>
+
+    <VBox spacing="4">
+        <Label fx:id="titleLabel" styleClass="page-title" minHeight="-Infinity"/>
+        <Label fx:id="subtitleLabel" styleClass="page-subtitle" wrapText="true" minHeight="-Infinity"/>
+    </VBox>
+
+    <TabPane fx:id="libraryTabPane" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS"
+             styleClass="library-tab-pane">
+        <tabs>
+            <Tab fx:id="grammarTab">
+                <content>
+                    <VBox spacing="10">
+                        <padding>
+                            <Insets top="10" right="0" bottom="0" left="0"/>
+                        </padding>
+
+                        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar-card">
+                            <padding>
+                                <Insets top="10" right="14" bottom="10" left="14"/>
+                            </padding>
+                            <ComboBox fx:id="grammarLanguageComboBox" minWidth="156" prefWidth="166"/>
+                            <ComboBox fx:id="grammarLevelComboBox" minWidth="112" prefWidth="122"/>
+                            <TextField fx:id="grammarSearchField" HBox.hgrow="ALWAYS"
+                                       styleClass="dictionary-search-field"/>
+                            <Button fx:id="grammarClearButton" styleClass="secondary-button"
+                                    minWidth="-Infinity" onAction="#handleClearGrammarFilter"/>
+                        </HBox>
+
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label fx:id="grammarCountLabel" styleClass="dictionary-status-label"
+                                   minHeight="-Infinity"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="grammarActionStatusLabel" styleClass="dictionary-status-label"
+                                   wrapText="true" minHeight="-Infinity" visible="false" managed="false"/>
+                        </HBox>
+
+                        <SplitPane fx:id="grammarSplitPane" dividerPositions="0.36" VBox.vgrow="ALWAYS"
+                                   styleClass="dictionary-split-pane">
+                            <items>
+                                <VBox spacing="6" styleClass="dictionary-results-pane" minWidth="260">
+                                    <ListView fx:id="grammarListView" VBox.vgrow="ALWAYS"
+                                              styleClass="dictionary-results-list"/>
+                                </VBox>
+
+                                <ScrollPane fx:id="grammarDetailScrollPane" fitToWidth="true"
+                                            styleClass="dictionary-detail-scroll">
+                                    <content>
+                                        <StackPane fx:id="grammarDetailHost" styleClass="dictionary-detail-host">
+                                            <VBox fx:id="grammarDetailEmptyBox" alignment="CENTER" spacing="8"
+                                                  styleClass="dictionary-empty-state">
+                                                <padding>
+                                                    <Insets top="48" right="28" bottom="48" left="28"/>
+                                                </padding>
+                                                <Label fx:id="grammarDetailEmptyTitleLabel"
+                                                       styleClass="empty-state-title"
+                                                       wrapText="true" minHeight="-Infinity"/>
+                                                <Label fx:id="grammarDetailEmptyDescLabel"
+                                                       styleClass="empty-state-description"
+                                                       wrapText="true" minHeight="-Infinity"/>
+                                            </VBox>
+
+                                            <VBox fx:id="grammarDetailContentBox" spacing="10"
+                                                  visible="false" managed="false"
+                                                  styleClass="dictionary-detail-content">
+                                                <padding>
+                                                    <Insets top="14" right="18" bottom="18" left="18"/>
+                                                </padding>
+
+                                                <VBox spacing="8" styleClass="dictionary-hero-card">
+                                                    <padding>
+                                                        <Insets top="12" right="16" bottom="12" left="16"/>
+                                                    </padding>
+                                                    <HBox alignment="CENTER_LEFT" spacing="10">
+                                                        <Label fx:id="grammarDetailTitleLabel"
+                                                               styleClass="dictionary-hero-term"
+                                                               wrapText="true" minHeight="-Infinity"
+                                                               maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                                                        <Region HBox.hgrow="SOMETIMES"/>
+                                                        <Button fx:id="addGrammarCardButton"
+                                                                styleClass="primary-button"
+                                                                minWidth="-Infinity"
+                                                                onAction="#handleAddGrammarToDeck"/>
+                                                    </HBox>
+
+                                                    <FlowPane hgap="8" vgap="6" alignment="CENTER_LEFT">
+                                                        <Label fx:id="grammarDetailLangBadge"
+                                                               styleClass="dictionary-pos-badge"
+                                                               minWidth="-Infinity" minHeight="-Infinity"/>
+                                                        <Label fx:id="grammarDetailLevelBadge"
+                                                               styleClass="dictionary-level-badge"
+                                                               minWidth="-Infinity" minHeight="-Infinity"/>
+                                                    </FlowPane>
+
+                                                    <VBox spacing="4" styleClass="library-pattern-box">
+                                                        <Label fx:id="grammarPatternHeadingLabel"
+                                                               styleClass="dictionary-sub-heading"
+                                                               minHeight="-Infinity"/>
+                                                        <Label fx:id="grammarPatternLabel"
+                                                               styleClass="library-pattern-text"
+                                                               wrapText="true" minHeight="-Infinity"/>
+                                                    </VBox>
+                                                </VBox>
+
+                                                <VBox spacing="6" styleClass="dictionary-section-card">
+                                                    <padding>
+                                                        <Insets top="11" right="16" bottom="11" left="16"/>
+                                                    </padding>
+                                                    <Label fx:id="grammarSummaryHeadingLabel"
+                                                           styleClass="dictionary-section-heading"
+                                                           minHeight="-Infinity"/>
+                                                    <Label fx:id="grammarSummaryLabel"
+                                                           styleClass="dictionary-primary-meaning"
+                                                           wrapText="true" minHeight="-Infinity"/>
+                                                </VBox>
+
+                                                <VBox spacing="6" styleClass="dictionary-section-card">
+                                                    <padding>
+                                                        <Insets top="11" right="16" bottom="11" left="16"/>
+                                                    </padding>
+                                                    <Label fx:id="grammarExplanationHeadingLabel"
+                                                           styleClass="dictionary-section-heading"
+                                                           minHeight="-Infinity"/>
+                                                    <Label fx:id="grammarExplanationLabel"
+                                                           styleClass="library-body-text"
+                                                           wrapText="true" minHeight="-Infinity"/>
+                                                </VBox>
+
+                                                <VBox fx:id="grammarUsageBox" spacing="6"
+                                                      styleClass="dictionary-section-card">
+                                                    <padding>
+                                                        <Insets top="11" right="16" bottom="11" left="16"/>
+                                                    </padding>
+                                                    <Label fx:id="grammarUsageHeadingLabel"
+                                                           styleClass="dictionary-section-heading"
+                                                           minHeight="-Infinity"/>
+                                                    <Label fx:id="grammarUsageLabel"
+                                                           styleClass="library-body-text"
+                                                           wrapText="true" minHeight="-Infinity"/>
+                                                </VBox>
+
+                                                <VBox spacing="8" styleClass="dictionary-section-card">
+                                                    <padding>
+                                                        <Insets top="11" right="16" bottom="11" left="16"/>
+                                                    </padding>
+                                                    <Label fx:id="grammarExamplesHeadingLabel"
+                                                           styleClass="dictionary-section-heading"
+                                                           minHeight="-Infinity"/>
+                                                    <VBox fx:id="grammarExamplesContainer" spacing="8"/>
+                                                </VBox>
+
+                                                <VBox fx:id="grammarKanjiSectionBox" spacing="6"
+                                                      styleClass="dictionary-section-card"
+                                                      visible="false" managed="false">
+                                                    <padding>
+                                                        <Insets top="11" right="16" bottom="11" left="16"/>
+                                                    </padding>
+                                                    <Label fx:id="grammarKanjiHeadingLabel"
+                                                           styleClass="dictionary-section-heading"
+                                                           minHeight="-Infinity"/>
+                                                    <Label fx:id="grammarKanjiHintLabel"
+                                                           styleClass="dictionary-sub-heading"
+                                                           wrapText="true" minHeight="-Infinity"/>
+                                                    <FlowPane fx:id="grammarKanjiChipsPane"
+                                                              hgap="8" vgap="8" alignment="CENTER_LEFT"/>
+                                                </VBox>
+                                            </VBox>
+                                        </StackPane>
+                                    </content>
+                                </ScrollPane>
+                            </items>
+                        </SplitPane>
+                    </VBox>
+                </content>
+            </Tab>
+
+            <Tab fx:id="packsTab">
+                <content>
+                    <VBox spacing="10">
+                        <padding>
+                            <Insets top="10" right="0" bottom="0" left="0"/>
+                        </padding>
+
+                        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar-card">
+                            <padding>
+                                <Insets top="10" right="14" bottom="10" left="14"/>
+                            </padding>
+                            <ComboBox fx:id="packLanguageComboBox" minWidth="156" prefWidth="172"/>
+                            <ComboBox fx:id="packLevelComboBox" minWidth="112" prefWidth="126"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="packsCountLabel" styleClass="dictionary-status-label"
+                                   minHeight="-Infinity"/>
+                        </HBox>
+
+                        <Label fx:id="packsStatusLabel" styleClass="dictionary-status-label"
+                               wrapText="true" minHeight="-Infinity"/>
+
+                        <ScrollPane fx:id="packsScrollPane" fitToWidth="true" VBox.vgrow="ALWAYS"
+                                    styleClass="library-packs-scroll">
+                            <content>
+                                <VBox fx:id="packsListContainer" spacing="10">
+                                    <padding>
+                                        <Insets top="2" right="4" bottom="12" left="2"/>
+                                    </padding>
+                                </VBox>
+                            </content>
+                        </ScrollPane>
+                    </VBox>
+                </content>
+            </Tab>
+        </tabs>
+    </TabPane>
+</VBox>

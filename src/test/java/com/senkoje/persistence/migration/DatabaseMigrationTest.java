@@ -27,14 +27,14 @@ class DatabaseMigrationTest {
     Path tempDir;
 
     @Test
-    void shouldApplyAllFiveMigrationsAndCreateExpectedTablesAndIndexes() throws SQLException {
+    void shouldApplyAllMigrationsAndCreateExpectedTablesAndIndexes() throws SQLException {
         SqliteConnectionManager manager = new SqliteConnectionManager(tempDir.resolve("schema.db"));
         DatabaseMigrator migrator = new DatabaseMigrator(manager);
 
         MigrateResult result = migrator.migrate();
         assertTrue(result.success);
-        assertEquals(5, result.migrationsExecuted);
-        assertEquals("5", result.targetSchemaVersion);
+        assertEquals(6, result.migrationsExecuted);
+        assertEquals("6", result.targetSchemaVersion);
 
         Set<String> tables = new HashSet<>();
         Set<String> indexes = new HashSet<>();
@@ -54,7 +54,7 @@ class DatabaseMigrationTest {
             }
         }
 
-        // Xác minh đầy đủ 9 bảng dữ liệu theo đặc tả lược đồ
+        // Xác minh đầy đủ 10 bảng dữ liệu theo đặc tả lược đồ (bao gồm kanji_cache từ V6)
         assertTrue(tables.containsAll(Set.of(
                 "decks",
                 "deck_settings",
@@ -64,7 +64,8 @@ class DatabaseMigrationTest {
                 "review_states",
                 "review_logs",
                 "study_sessions",
-                "app_settings"
+                "app_settings",
+                "kanji_cache"
         )));
 
         // Xác minh các chỉ mục cốt lõi cho thẻ và lịch ôn tập FSRS-6

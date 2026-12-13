@@ -83,6 +83,17 @@ Attribution and License:
 * **Source:** `https://github.com/notofonts/noto-cjk`
 * Permission is granted, free of charge, to use, study, copy, merge, embed, modify, redistribute, and sell modified and unmodified copies of the Font Software under the terms of SIL OFL 1.1, provided the copyright notice and license terms are retained.
 
+### 4.4. Bundled Offline Kanji Dataset (KANJIDIC2 Derived)
+
+* `src/main/resources/kanji/jouyou_kanji.json`
+
+Attribution and License:
+
+* **Component:** Jouyou Kanji Offline Dictionary Dataset (2,136 Jouyou Kanji entries derived from KANJIDIC2)
+* **Source / Copyright:** Electronic Dictionary Research and Development Group (EDRDG) - KANJIDIC2 (`https://www.edrdg.org/wiki/index.php/KANJIDIC_Project`), compiled via open Jouyou Kanji JSON mappings.
+* **License:** Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+* This dataset is bundled locally so all 2,136 Jouyou Kanji resolve instantaneously without network access.
+
 ---
 
 ## 5. Algorithm Attribution
@@ -99,3 +110,4 @@ Attribution and License:
 * Eclipse Public License 2.0: `https://www.eclipse.org/legal/epl-2.0/`
 * GPL-2.0 with Classpath Exception: `https://openjdk.org/legal/gplv2+ce.html`
 * SIL Open Font License 1.1: `https://openfontlicense.org/open-font-license-official-text/`
+* Creative Commons Attribution-ShareAlike 4.0: `https://creativecommons.org/licenses/by-sa/4.0/`

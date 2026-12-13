@@ -82,6 +82,9 @@ public class SettingsController implements RefreshableView {
     private CheckBox onlineKanjiLookupCheckBox;
 
     @FXML
+    private CheckBox onlineDictionaryLookupCheckBox;
+
+    @FXML
     private Label ttsSectionLabel;
     @FXML
     private CheckBox ttsEnabledCheckBox;
@@ -364,6 +367,7 @@ public class SettingsController implements RefreshableView {
                 appSettingsService.getInterfaceLanguage(),
                 appSettingsService.getTheme(),
                 appSettingsService.isOnlineKanjiLookupEnabled(),
+                appSettingsService.isOnlineDictionaryLookupEnabled(),
                 appSettingsService.getTtsPreferences(),
                 appSettingsService.getTypingPreferences(),
                 appSettingsService.getRawSetting(KEY_SRS_RETENTION)
@@ -390,6 +394,9 @@ public class SettingsController implements RefreshableView {
             themeComboBox.setValue(loaded.theme());
             if (onlineKanjiLookupCheckBox != null) {
                 onlineKanjiLookupCheckBox.setSelected(loaded.onlineKanjiLookupEnabled());
+            }
+            if (onlineDictionaryLookupCheckBox != null) {
+                onlineDictionaryLookupCheckBox.setSelected(loaded.onlineDictionaryLookupEnabled());
             }
 
             ttsEnabledCheckBox.setSelected(loaded.tts().enabled());
@@ -437,6 +444,9 @@ public class SettingsController implements RefreshableView {
         }
         if (onlineKanjiLookupCheckBox != null) {
             localizationManager.bind(onlineKanjiLookupCheckBox, "settings.kanji.onlineLookupEnabled");
+        }
+        if (onlineDictionaryLookupCheckBox != null) {
+            localizationManager.bind(onlineDictionaryLookupCheckBox, "settings.dictionary.onlineLookupEnabled");
         }
 
         localizationManager.bind(ttsSectionLabel, "settings.section.tts");
@@ -524,6 +534,17 @@ public class SettingsController implements RefreshableView {
                 if (!loadingControls && newVal != null) {
                     backgroundTaskExecutor.runAsyncVoid(
                             () -> appSettingsService.setOnlineKanjiLookupEnabled(newVal),
+                            () -> showStatus(localizationManager.get("settings.saved"), false),
+                            error -> showStatus(extractErrorMessage(error), true)
+                    );
+                }
+            });
+        }
+        if (onlineDictionaryLookupCheckBox != null) {
+            onlineDictionaryLookupCheckBox.selectedProperty().addListener((obs, oldVal, newVal) -> {
+                if (!loadingControls && newVal != null) {
+                    backgroundTaskExecutor.runAsyncVoid(
+                            () -> appSettingsService.setOnlineDictionaryLookupEnabled(newVal),
                             () -> showStatus(localizationManager.get("settings.saved"), false),
                             error -> showStatus(extractErrorMessage(error), true)
                     );
@@ -738,6 +759,7 @@ public class SettingsController implements RefreshableView {
             String language,
             String theme,
             boolean onlineKanjiLookupEnabled,
+            boolean onlineDictionaryLookupEnabled,
             TtsPreferences tts,
             TypingPreferences typing,
             String srsRetention,

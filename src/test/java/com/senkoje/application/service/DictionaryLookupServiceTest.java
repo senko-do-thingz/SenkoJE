@@ -5,17 +5,26 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.senkoje.application.service.DictionaryLookupService.OnlineLookupSource;
+import com.senkoje.application.service.DictionaryLookupService.OnlineSearchOutcome;
 import com.senkoje.domain.model.DictionaryEntry;
 import com.senkoje.domain.model.DictionaryLanguage;
 import com.senkoje.domain.model.DictionarySearchQuery;
 import com.senkoje.domain.model.DictionarySearchResult;
 import com.senkoje.infrastructure.dictionary.OfflineDictionaryDatasetLoader;
+import com.senkoje.infrastructure.dictionary.OnlineDictionaryApiClient;
 import com.senkoje.persistence.migration.DatabaseMigrator;
+import com.senkoje.persistence.repository.SqliteAppSettingRepository;
+import com.senkoje.persistence.repository.SqliteDictionaryOnlineCacheRepository;
 import com.senkoje.persistence.repository.SqliteDictionaryRepository;
 import com.senkoje.persistence.sqlite.SqliteConnectionManager;
 import java.nio.file.Path;
 import java.sql.SQLException;
+import java.time.Clock;
+import java.time.Instant;
+import java.time.ZoneOffset;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -147,6 +156,65 @@ class DictionaryLookupServiceTest {
         secondService.ensureInitialized();
         assertEquals(jaCount, secondService.countEntries(DictionaryLanguage.JA));
         assertEquals(enCount, secondService.countEntries(DictionaryLanguage.EN));
+    }
+
+    @Test
+    void shouldBlockOnlineCallsByDefaultAndCacheResultsWhenOptInEnabled() {
+        AppSettingsService settingsService = new AppSettingsService(new SqliteAppSettingRepository(connectionManager));
+        SqliteDictionaryOnlineCacheRepository cacheRepo = new SqliteDictionaryOnlineCacheRepository(connectionManager);
+        AtomicInteger networkCalls = new AtomicInteger(0);
+
+        OnlineDictionaryApiClient stubOnlineClient = new OnlineDictionaryApiClient() {
+            @Override
+            public List<DictionaryEntry> search(DictionaryLanguage language, String rawQuery) {
+                networkCalls.incrementAndGet();
+                return parseFreeDictionaryResponse("""
+                        [
+                          {
+                            "word": "petrichor",
+                            "phonetic": "/ˈpɛt.ɹɪ.kɔː/",
+                            "meanings": [
+                              {
+                                "partOfSpeech": "noun",
+                                "definitions": [
+                                  { "definition": "The earthy scent produced when rain falls on dry soil." }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                        """, rawQuery);
+            }
+        };
+
+        DictionaryLookupService service = new DictionaryLookupService(
+                new SqliteDictionaryRepository(connectionManager),
+                new OfflineDictionaryDatasetLoader(),
+                cacheRepo,
+                stubOnlineClient,
+                settingsService,
+                Clock.fixed(Instant.parse("2026-12-13T16:00:00Z"), ZoneOffset.UTC)
+        );
+
+        // Mặc định opt-in = false -> chặn hoàn toàn cuộc gọi mạng
+        assertFalse(service.isOnlineLookupEnabled());
+        OnlineSearchOutcome disabledOutcome = service.searchOnline(DictionaryLanguage.EN, "petrichor");
+        assertEquals(OnlineLookupSource.DISABLED, disabledOutcome.source());
+        assertEquals(0, networkCalls.get());
+
+        // Bật opt-in -> lần đầu gọi API và lưu vào SQLite cache
+        settingsService.setOnlineDictionaryLookupEnabled(true);
+        OnlineSearchOutcome onlineOutcome = service.searchOnline(DictionaryLanguage.EN, "petrichor");
+        assertEquals(OnlineLookupSource.ONLINE, onlineOutcome.source());
+        assertEquals(1, onlineOutcome.result().entries().size());
+        assertEquals("petrichor", onlineOutcome.result().entries().getFirst().term());
+        assertEquals(1, networkCalls.get());
+
+        // Lần thứ hai trả về trực tiếp từ SQLite cache với 0 cuộc gọi mạng mới
+        OnlineSearchOutcome cachedOutcome = service.searchOnline(DictionaryLanguage.EN, "petrichor");
+        assertEquals(OnlineLookupSource.CACHED, cachedOutcome.source());
+        assertEquals(1, cachedOutcome.result().entries().size());
+        assertEquals(1, networkCalls.get());
     }
 
     private static int indexOfTerm(List<DictionaryEntry> entries, String term) {

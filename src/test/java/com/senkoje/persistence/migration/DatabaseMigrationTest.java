@@ -33,8 +33,8 @@ class DatabaseMigrationTest {
 
         MigrateResult result = migrator.migrate();
         assertTrue(result.success);
-        assertEquals(8, result.migrationsExecuted);
-        assertEquals("8", result.targetSchemaVersion);
+        assertEquals(9, result.migrationsExecuted);
+        assertEquals("9", result.targetSchemaVersion);
 
         Set<String> tables = new HashSet<>();
         Set<String> indexes = new HashSet<>();
@@ -69,7 +69,8 @@ class DatabaseMigrationTest {
                 "dictionary_metadata",
                 "dictionary_entries",
                 "dictionary_entries_fts",
-                "installed_curriculum_packs"
+                "installed_curriculum_packs",
+                "dictionary_online_cache"
         )));
 
         // Xác minh các chỉ mục cốt lõi cho thẻ, lịch ôn tập FSRS-6 và từ điển ngoại tuyến
@@ -88,7 +89,8 @@ class DatabaseMigrationTest {
                 "idx_dictionary_entries_language_reading_hiragana",
                 "idx_dictionary_entries_language_collapsed_kana",
                 "idx_dictionary_entries_language_compact_romaji",
-                "idx_installed_curriculum_packs_deck_id"
+                "idx_installed_curriculum_packs_deck_id",
+                "idx_dictionary_online_cache_lang_query"
         )));
     }
 

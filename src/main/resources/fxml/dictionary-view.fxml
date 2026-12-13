@@ -41,6 +41,8 @@
                    styleClass="dictionary-search-field"/>
         <Button fx:id="searchButton" styleClass="primary-button" minWidth="-Infinity"
                 onAction="#handleSearch"/>
+        <Button fx:id="searchOnlineButton" styleClass="secondary-button" minWidth="-Infinity"
+                onAction="#handleSearchOnline"/>
         <Button fx:id="clearButton" styleClass="secondary-button" minWidth="-Infinity"
                 onAction="#handleClear"/>
     </HBox>
@@ -117,6 +119,9 @@
                                     <Label fx:id="detailPosBadge" styleClass="dictionary-pos-badge"
                                            minWidth="-Infinity" minHeight="-Infinity"/>
                                     <Label fx:id="detailHanVietBadge" styleClass="dictionary-hanviet-badge"
+                                           minWidth="-Infinity" minHeight="-Infinity"
+                                           visible="false" managed="false"/>
+                                    <Label fx:id="detailSourceBadge" styleClass="library-installed-badge"
                                            minWidth="-Infinity" minHeight="-Infinity"
                                            visible="false" managed="false"/>
                                 </FlowPane>

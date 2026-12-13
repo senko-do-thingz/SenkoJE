@@ -33,6 +33,7 @@ public class AppSettingsService {
     public static final String KEY_TYPING_EN_IGNORE_PUNCTUATION = "typing.en.ignore_punctuation";
     public static final String KEY_TYPING_STRICT_MATCHING = "typing.strict_matching";
     public static final String KEY_ONLINE_KANJI_LOOKUP_ENABLED = "kanji.online_lookup_enabled";
+    public static final String KEY_ONLINE_DICTIONARY_LOOKUP_ENABLED = "dictionary.online_lookup_enabled";
 
     public static final String THEME_DARK = "dark";
     public static final String THEME_LIGHT = "light";
@@ -54,6 +55,7 @@ public class AppSettingsService {
     public static final boolean DEFAULT_TYPING_EN_IGNORE_PUNCTUATION = true;
     public static final boolean DEFAULT_TYPING_STRICT_MATCHING = false;
     public static final boolean DEFAULT_ONLINE_KANJI_LOOKUP_ENABLED = false;
+    public static final boolean DEFAULT_ONLINE_DICTIONARY_LOOKUP_ENABLED = false;
 
     private static final Set<String> SUPPORTED_THEMES = Set.of(THEME_DARK, THEME_LIGHT);
     private static final Set<String> SUPPORTED_LANGUAGES = Set.of("vi", "en");
@@ -286,6 +288,25 @@ public class AppSettingsService {
      */
     public void setOnlineKanjiLookupEnabled(boolean enabled) {
         saveValue(KEY_ONLINE_KANJI_LOOKUP_ENABLED, Boolean.toString(enabled));
+    }
+
+    /**
+     * Kiểm tra tùy chọn tra cứu bổ sung Từ điển trực tuyến (Jisho / Free Dictionary API) có đang bật không.
+     * Mặc định luôn tắt (false) để bảo đảm hoạt động 100% ngoại tuyến.
+     *
+     * @return true nếu người dùng đã chủ động bật tra cứu Từ điển trực tuyến
+     */
+    public boolean isOnlineDictionaryLookupEnabled() {
+        return parseBoolean(KEY_ONLINE_DICTIONARY_LOOKUP_ENABLED, DEFAULT_ONLINE_DICTIONARY_LOOKUP_ENABLED);
+    }
+
+    /**
+     * Lưu lựa chọn bật hoặc tắt tra cứu bổ sung Từ điển trực tuyến.
+     *
+     * @param enabled true để cho phép gọi Jisho / Free Dictionary API khi người dùng chủ động nhấn Tìm trực tuyến
+     */
+    public void setOnlineDictionaryLookupEnabled(boolean enabled) {
+        saveValue(KEY_ONLINE_DICTIONARY_LOOKUP_ENABLED, Boolean.toString(enabled));
     }
 
     /**

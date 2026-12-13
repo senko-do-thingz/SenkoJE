@@ -48,6 +48,7 @@
                 <Label fx:id="kanjiNoteLabel" styleClass="muted-label" wrapText="true"/>
             </VBox>
             <CheckBox fx:id="onlineKanjiLookupCheckBox"/>
+            <CheckBox fx:id="onlineDictionaryLookupCheckBox"/>
         </VBox>
 
         <!-- Phát âm văn bản ngoại tuyến (TTS) -->

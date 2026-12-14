@@ -2,6 +2,7 @@ package com.senkoje.presentation.view;
 
 import com.senkoje.persistence.migration.DatabaseUpgradeException;
 import com.senkoje.presentation.i18n.LocalizationManager;
+import com.senkoje.presentation.theme.AppIconHelper;
 import com.senkoje.presentation.theme.ThemeManager;
 import java.nio.file.Path;
 import java.util.Objects;
@@ -170,6 +171,7 @@ public final class StartupRecoveryDialog {
         ThemeManager themeManager = new ThemeManager(theme);
 
         Stage dialogStage = new Stage();
+        AppIconHelper.applyAppIcons(dialogStage);
         if (ownerStage != null && ownerStage.isShowing()) {
             dialogStage.initOwner(ownerStage);
             dialogStage.initModality(Modality.WINDOW_MODAL);

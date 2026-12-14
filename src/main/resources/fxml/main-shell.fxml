@@ -3,6 +3,7 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
@@ -18,8 +19,12 @@
     <left>
         <VBox fx:id="sidebarPane" styleClass="sidebar" prefWidth="230" spacing="8">
             <HBox alignment="CENTER_LEFT" spacing="8">
-                <VBox fx:id="brandBox" spacing="2" HBox.hgrow="ALWAYS">
-                    <Label fx:id="brandLabel" styleClass="sidebar-brand"/>
+                <VBox fx:id="brandBox" spacing="4" HBox.hgrow="ALWAYS">
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <ImageView fx:id="brandLogoImageView" fitWidth="32" fitHeight="32"
+                                   preserveRatio="true" smooth="true"/>
+                        <Label fx:id="brandLabel" styleClass="sidebar-brand"/>
+                    </HBox>
                     <Label fx:id="taglineLabel" styleClass="sidebar-tagline" wrapText="true"/>
                 </VBox>
                 <Button fx:id="toggleSidebarButton" styleClass="sidebar-toggle-button"

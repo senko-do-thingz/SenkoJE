@@ -5,6 +5,7 @@ import com.senkoje.application.service.AppSettingsService;
 import com.senkoje.infrastructure.config.AppDataPathResolver;
 import com.senkoje.persistence.migration.DatabaseUpgradeException;
 import com.senkoje.presentation.controller.MainShellController;
+import com.senkoje.presentation.theme.AppIconHelper;
 import com.senkoje.presentation.theme.FontRegistry;
 import com.senkoje.presentation.theme.ThemeManager;
 import com.senkoje.presentation.view.StartupRecoveryDialog;
@@ -48,8 +49,9 @@ public class SenkoJeApplication extends Application {
     @Override
     public void start(Stage primaryStage) {
         LOGGER.info("Starting SenkoJE JavaFX application");
-        // Nạp trước bộ phông chữ tiếng Nhật Noto Sans JP đóng gói sẵn để giao diện hiển thị mượt ngay từ khung hình đầu tiên
+        // Nạp trước bộ phông chữ tiếng Nhật Noto Sans JP đóng gói sẵn và gắn biểu tượng ứng dụng cho cửa sổ chính
         FontRegistry.loadBundledFonts();
+        AppIconHelper.applyAppIcons(primaryStage);
         try {
             this.container = ApplicationContainer.createDefault();
             WindowPreferences windowPrefs = container.getAppSettingsService().getWindowPreferences();

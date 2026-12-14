@@ -4,6 +4,7 @@ import com.senkoje.app.ApplicationContainer;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.NavigationSection;
 import com.senkoje.presentation.navigation.RefreshableView;
+import com.senkoje.presentation.theme.AppIconHelper;
 import java.io.IOException;
 import java.util.EnumMap;
 import java.util.Map;
@@ -21,6 +22,8 @@ import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Tooltip;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
@@ -50,6 +53,9 @@ public class MainShellController {
 
     @FXML
     private VBox brandBox;
+
+    @FXML
+    private ImageView brandLogoImageView;
 
     @FXML
     private Label brandLabel;
@@ -104,6 +110,12 @@ public class MainShellController {
     private void initialize() {
         localizationManager.bind(brandLabel, "app.title");
         localizationManager.bind(taglineLabel, "app.tagline");
+        if (brandLogoImageView != null) {
+            Image sidebarLogo = AppIconHelper.loadSidebarLogo();
+            if (sidebarLogo != null) {
+                brandLogoImageView.setImage(sidebarLogo);
+            }
+        }
 
         navigationButtons.put(NavigationSection.DASHBOARD, navDashboardButton);
         navigationButtons.put(NavigationSection.DECKS, navDecksButton);

@@ -329,6 +329,8 @@
                                         <argument>${senkoje.app.copyright}</argument>
                                         <argument>--description</argument>
                                         <argument>${project.description}</argument>
+                                        <argument>--icon</argument>
+                                        <argument>${project.basedir}/packaging/icons/senkoje.ico</argument>
                                         <argument>--runtime-image</argument>
                                         <argument>${project.build.directory}/senkoje-runtime</argument>
                                         <argument>--input</argument>
@@ -385,6 +387,8 @@
                                         <argument>${project.description}</argument>
                                         <argument>--license-file</argument>
                                         <argument>${project.basedir}/LICENSE</argument>
+                                        <argument>--icon</argument>
+                                        <argument>${project.basedir}/packaging/icons/senkoje.ico</argument>
                                         <argument>--runtime-image</argument>
                                         <argument>${project.build.directory}/senkoje-runtime</argument>
                                         <argument>--input</argument>
@@ -445,6 +449,8 @@
                                         <argument>${project.description}</argument>
                                         <argument>--license-file</argument>
                                         <argument>${project.basedir}/LICENSE</argument>
+                                        <argument>--icon</argument>
+                                        <argument>${project.basedir}/packaging/icons/senkoje.ico</argument>
                                         <argument>--runtime-image</argument>
                                         <argument>${project.build.directory}/senkoje-runtime</argument>
                                         <argument>--input</argument>
@@ -521,6 +527,8 @@
                                         <argument>${senkoje.app.name}</argument>
                                         <argument>--mac-package-identifier</argument>
                                         <argument>com.senkoje.desktop</argument>
+                                        <argument>--icon</argument>
+                                        <argument>${project.basedir}/packaging/icons/senkoje.icns</argument>
                                         <argument>--dest</argument>
                                         <argument>${project.build.directory}/dist</argument>
                                     </arguments>
@@ -581,6 +589,8 @@
                                         <argument>${senkoje.app.name}</argument>
                                         <argument>--mac-package-identifier</argument>
                                         <argument>com.senkoje.desktop</argument>
+                                        <argument>--icon</argument>
+                                        <argument>${project.basedir}/packaging/icons/senkoje.icns</argument>
                                         <argument>--dest</argument>
                                         <argument>${project.build.directory}/dist</argument>
                                     </arguments>
@@ -642,6 +652,8 @@
                                         <argument>--linux-menu-group</argument>
                                         <argument>Education</argument>
                                         <argument>--linux-shortcut</argument>
+                                        <argument>--icon</argument>
+                                        <argument>${project.basedir}/packaging/icons/senkoje.png</argument>
                                         <argument>--dest</argument>
                                         <argument>${project.build.directory}/dist</argument>
                                     </arguments>
@@ -703,6 +715,8 @@
                                         <argument>--linux-menu-group</argument>
                                         <argument>Education</argument>
                                         <argument>--linux-shortcut</argument>
+                                        <argument>--icon</argument>
+                                        <argument>${project.basedir}/packaging/icons/senkoje.png</argument>
                                         <argument>--dest</argument>
                                         <argument>${project.build.directory}/dist</argument>
                                     </arguments>

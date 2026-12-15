@@ -6,29 +6,39 @@ import com.senkoje.application.dto.RecentSessionSummary;
 import com.senkoje.application.service.AnalyticsService;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.RefreshableView;
+import com.senkoje.presentation.theme.MotionHelper;
+import com.senkoje.presentation.theme.VectorIconHelper;
+import com.senkoje.presentation.theme.VectorIconHelper.Icon;
 import com.senkoje.presentation.util.BackgroundTaskExecutor;
+import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
-import javafx.beans.property.SimpleStringProperty;
-import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.ProgressBar;
 import javafx.scene.control.Tooltip;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Rectangle;
 
 /**
- * Bộ điều khiển màn hình Tổng quan (Dashboard) hiển thị các chỉ số học tập thực tế từ SQLite,
- * biểu đồ nhiệt 12 tuần và bảng phiên học gần đây.
+ * Bộ điều khiển màn hình Tổng quan (Dashboard) theo ngôn ngữ Hanami Studio:
+ * hiển thị 6 thẻ chỉ số KPI kèm huy hiệu biểu tượng, hàng Bento bất đối xứng gồm
+ * biểu đồ nhiệt hoa anh đào 24 tuần + thẻ Tiến độ hôm nay, và danh sách phiên học gần đây.
  */
 public class DashboardController implements RefreshableView {
 
+    private static final int DISPLAY_HEATMAP_WEEKS = 24;
+    private static final int DISPLAY_HEATMAP_DAYS = DISPLAY_HEATMAP_WEEKS * 7;
     private static final DateTimeFormatter SESSION_TIME_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
     private static final DateTimeFormatter HEATMAP_DATE_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 
@@ -37,6 +47,7 @@ public class DashboardController implements RefreshableView {
     private final BackgroundTaskExecutor backgroundTaskExecutor;
     private final ZoneId displayZone;
     private final Runnable onNavigateToDecks;
+    private final Runnable onNavigateToStudy;
 
     private DashboardSummary latestSummary;
 
@@ -55,6 +66,32 @@ public class DashboardController implements RefreshableView {
     private Label emptyDescriptionLabel;
     @FXML
     private Button emptyActionButton;
+
+    @FXML
+    private VBox kpiDecksCard;
+    @FXML
+    private VBox kpiCardsCard;
+    @FXML
+    private VBox kpiDueCard;
+    @FXML
+    private VBox kpiNewCard;
+    @FXML
+    private VBox kpiReviewsCard;
+    @FXML
+    private VBox kpiTimeCard;
+
+    @FXML
+    private StackPane kpiDecksIconHost;
+    @FXML
+    private StackPane kpiCardsIconHost;
+    @FXML
+    private StackPane kpiDueIconHost;
+    @FXML
+    private StackPane kpiNewIconHost;
+    @FXML
+    private StackPane kpiReviewsIconHost;
+    @FXML
+    private StackPane kpiTimeIconHost;
 
     @FXML
     private Label totalDecksLabel;
@@ -86,6 +123,8 @@ public class DashboardController implements RefreshableView {
     private Label currentStreakValue;
 
     @FXML
+    private VBox heatmapCard;
+    @FXML
     private Label heatmapTitleLabel;
     @FXML
     private Label heatmapSubtitleLabel;
@@ -95,26 +134,35 @@ public class DashboardController implements RefreshableView {
     private GridPane heatmapGrid;
 
     @FXML
+    private VBox todayFocusCard;
+    @FXML
+    private Label focusTitleLabel;
+    @FXML
+    private Label focusSubtitleLabel;
+    @FXML
+    private Label focusProgressTextLabel;
+    @FXML
+    private ProgressBar focusProgressBar;
+    @FXML
+    private Label focusStatusLabel;
+    @FXML
+    private Button focusStartStudyButton;
+    @FXML
+    private Button focusOpenDecksButton;
+
+    @FXML
     private Label recentTitleLabel;
     @FXML
-    private TableView<RecentSessionSummary> recentSessionsTable;
-    @FXML
-    private TableColumn<RecentSessionSummary, String> sessionDateColumn;
-    @FXML
-    private TableColumn<RecentSessionSummary, String> sessionDeckColumn;
-    @FXML
-    private TableColumn<RecentSessionSummary, String> sessionReviewedColumn;
-    @FXML
-    private TableColumn<RecentSessionSummary, String> sessionDurationColumn;
+    private VBox recentSessionsContainer;
 
     /**
-     * Khởi tạo bộ điều khiển Dashboard với dịch vụ phân tích và bộ thực thi tác vụ nền.
+     * Khởi tạo bộ điều khiển Dashboard với điều hướng mặc định sang bộ thẻ.
      *
      * @param analyticsService dịch vụ tổng hợp dữ liệu học tập
      * @param localizationManager trình quản lý đa ngôn ngữ
      * @param backgroundTaskExecutor bộ thực thi nền tránh chặn luồng JavaFX
      * @param displayZone múi giờ hiển thị (Asia/Ho_Chi_Minh)
-     * @param onNavigateToDecks hành động chuyển sang màn hình Thư viện bộ thẻ từ trạng thái rỗng
+     * @param onNavigateToDecks hành động chuyển sang màn hình Thư viện bộ thẻ
      */
     public DashboardController(
             AnalyticsService analyticsService,
@@ -123,6 +171,28 @@ public class DashboardController implements RefreshableView {
             ZoneId displayZone,
             Runnable onNavigateToDecks
     ) {
+        this(analyticsService, localizationManager, backgroundTaskExecutor, displayZone,
+                onNavigateToDecks, onNavigateToDecks);
+    }
+
+    /**
+     * Khởi tạo bộ điều khiển Dashboard đầy đủ với cả điều hướng sang Bộ thẻ và Không gian ôn tập.
+     *
+     * @param analyticsService dịch vụ tổng hợp dữ liệu học tập
+     * @param localizationManager trình quản lý đa ngôn ngữ
+     * @param backgroundTaskExecutor bộ thực thi nền tránh chặn luồng JavaFX
+     * @param displayZone múi giờ hiển thị (Asia/Ho_Chi_Minh)
+     * @param onNavigateToDecks hành động chuyển sang màn hình Thư viện bộ thẻ
+     * @param onNavigateToStudy hành động chuyển thẳng sang Không gian ôn tập
+     */
+    public DashboardController(
+            AnalyticsService analyticsService,
+            LocalizationManager localizationManager,
+            BackgroundTaskExecutor backgroundTaskExecutor,
+            ZoneId displayZone,
+            Runnable onNavigateToDecks,
+            Runnable onNavigateToStudy
+    ) {
         this.analyticsService = Objects.requireNonNull(analyticsService, "analyticsService must not be null");
         this.localizationManager = Objects.requireNonNull(
                 localizationManager, "localizationManager must not be null");
@@ -130,19 +200,20 @@ public class DashboardController implements RefreshableView {
                 backgroundTaskExecutor, "backgroundTaskExecutor must not be null");
         this.displayZone = Objects.requireNonNull(displayZone, "displayZone must not be null");
         this.onNavigateToDecks = Objects.requireNonNull(onNavigateToDecks, "onNavigateToDecks must not be null");
+        this.onNavigateToStudy = Objects.requireNonNull(onNavigateToStudy, "onNavigateToStudy must not be null");
     }
 
     @FXML
     private void initialize() {
+        configureIconsAndMotion();
         bindLocalizedLabels();
-        configureRecentSessionsTable();
         renderHeatmapLegend();
 
-        // Cập nhật lại định dạng động (ngày, phút, chú giải biểu đồ nhiệt) khi người dùng đổi ngôn ngữ
+        // Cập nhật lại định dạng động (ngày, phút, chú giải biểu đồ nhiệt, tiến độ) khi đổi ngôn ngữ
         localizationManager.localeProperty().addListener((obs, oldLocale, newLocale) -> {
             renderHeatmapLegend();
             if (latestSummary != null) {
-                renderSummary(latestSummary);
+                renderSummary(latestSummary, false);
             }
         });
     }
@@ -157,18 +228,47 @@ public class DashboardController implements RefreshableView {
         onNavigateToDecks.run();
     }
 
+    @FXML
+    private void handleStartStudy() {
+        onNavigateToStudy.run();
+    }
+
     @Override
     public void refresh() {
         backgroundTaskExecutor.runAsync(
                 analyticsService::getDashboardSummary,
                 summary -> {
                     latestSummary = summary;
-                    renderSummary(summary);
+                    renderSummary(summary, true);
                 },
                 error -> {
                     // Giữ giao diện ổn định nếu gặp lỗi đọc tạm thời
                 }
         );
+    }
+
+    private void configureIconsAndMotion() {
+        refreshButton.setGraphic(VectorIconHelper.createIcon(Icon.REFRESH, 15.0));
+        focusStartStudyButton.setGraphic(VectorIconHelper.createIcon(Icon.STUDY, 15.0, "vector-icon-white"));
+        focusOpenDecksButton.setGraphic(VectorIconHelper.createIcon(Icon.DECKS, 15.0));
+        emptyActionButton.setGraphic(VectorIconHelper.createIcon(Icon.DECKS, 15.0, "vector-icon-white"));
+
+        kpiDecksIconHost.getChildren().setAll(
+                VectorIconHelper.createKpiIconBadge(Icon.DECKS, "kpi-icon-sakura", "vector-icon-sakura"));
+        kpiCardsIconHost.getChildren().setAll(
+                VectorIconHelper.createKpiIconBadge(Icon.CARD_BROWSER, "kpi-icon-violet", "vector-icon-violet"));
+        kpiDueIconHost.getChildren().setAll(
+                VectorIconHelper.createKpiIconBadge(Icon.FLAME, "kpi-icon-amber", "vector-icon-amber"));
+        kpiNewIconHost.getChildren().setAll(
+                VectorIconHelper.createKpiIconBadge(Icon.SPARKLES, "kpi-icon-blue", "vector-icon-blue"));
+        kpiReviewsIconHost.getChildren().setAll(
+                VectorIconHelper.createKpiIconBadge(Icon.CHECK, "kpi-icon-emerald", "vector-icon-emerald"));
+        kpiTimeIconHost.getChildren().setAll(
+                VectorIconHelper.createKpiIconBadge(Icon.CLOCK, "kpi-icon-cyan", "vector-icon-cyan"));
+
+        MotionHelper.installTactileFeedback(focusStartStudyButton);
+        MotionHelper.installTactileFeedback(focusOpenDecksButton);
+        MotionHelper.installTactileFeedback(refreshButton);
     }
 
     private void bindLocalizedLabels() {
@@ -190,34 +290,14 @@ public class DashboardController implements RefreshableView {
 
         localizationManager.bind(heatmapTitleLabel, "dashboard.heatmap.title");
         localizationManager.bind(heatmapSubtitleLabel, "dashboard.heatmap.subtitle");
+        localizationManager.bind(focusTitleLabel, "dashboard.focus.title");
+        localizationManager.bind(focusSubtitleLabel, "dashboard.focus.subtitle");
+        localizationManager.bind(focusStartStudyButton, "dashboard.focus.startStudy");
+        localizationManager.bind(focusOpenDecksButton, "dashboard.focus.openDecks");
         localizationManager.bind(recentTitleLabel, "dashboard.recent.title");
-
-        localizationManager.bindColumn(sessionDateColumn, "dashboard.recent.col.date");
-        localizationManager.bindColumn(sessionDeckColumn, "dashboard.recent.col.deck");
-        localizationManager.bindColumn(sessionReviewedColumn, "dashboard.recent.col.reviewed");
-        localizationManager.bindColumn(sessionDurationColumn, "dashboard.recent.col.duration");
-
-        Label tablePlaceholder = new Label();
-        tablePlaceholder.getStyleClass().add("muted-label");
-        localizationManager.bind(tablePlaceholder, "dashboard.recent.empty");
-        recentSessionsTable.setPlaceholder(tablePlaceholder);
     }
 
-    private void configureRecentSessionsTable() {
-        recentSessionsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
-        sessionDateColumn.setCellValueFactory(cell -> new SimpleStringProperty(
-                SESSION_TIME_FORMATTER.format(cell.getValue().startedAt().atZone(displayZone))));
-        sessionDeckColumn.setCellValueFactory(cell -> new SimpleStringProperty(
-                cell.getValue().deckTitle() != null
-                        ? cell.getValue().deckTitle()
-                        : localizationManager.get("dashboard.recent.allDecks")));
-        sessionReviewedColumn.setCellValueFactory(cell -> new SimpleStringProperty(
-                Integer.toString(cell.getValue().cardsReviewed())));
-        sessionDurationColumn.setCellValueFactory(cell -> new SimpleStringProperty(
-                formatDuration(cell.getValue().durationSeconds())));
-    }
-
-    private void renderSummary(DashboardSummary summary) {
+    private void renderSummary(DashboardSummary summary, boolean animate) {
         boolean empty = summary.isEmpty();
         emptyStateBox.setVisible(empty);
         emptyStateBox.setManaged(empty);
@@ -230,18 +310,62 @@ public class DashboardController implements RefreshableView {
         studyTimeTodayValue.setText(formatDuration(summary.dailyStudyTimeSeconds()));
         currentStreakValue.setText(localizationManager.get("dashboard.metric.daysSuffix", summary.currentStreakDays()));
 
+        renderTodayFocus(summary, animate);
         renderHeatmap(summary);
-        recentSessionsTable.setItems(FXCollections.observableArrayList(summary.recentSessions()));
-        recentSessionsTable.refresh();
+        renderRecentSessions(summary);
+
+        if (animate && isShowingInWindow()) {
+            MotionHelper.animateStaggeredEntrance(List.of(
+                    kpiDecksCard, kpiCardsCard, kpiDueCard, kpiNewCard, kpiReviewsCard, kpiTimeCard,
+                    heatmapCard, todayFocusCard
+            ));
+        }
+    }
+
+    private boolean isShowingInWindow() {
+        return titleLabel != null
+                && titleLabel.getScene() != null
+                && titleLabel.getScene().getWindow() != null
+                && titleLabel.getScene().getWindow().isShowing();
+    }
+
+    private void renderTodayFocus(DashboardSummary summary, boolean animate) {
+        int reviewedToday = Math.max(0, summary.reviewsCompletedToday());
+        int dueToday = Math.max(0, summary.cardsDueToday());
+        int newAvailable = Math.max(0, summary.newCardsAvailable());
+        int dailyGoal = Math.max(1, reviewedToday + dueToday);
+
+        double progress = (reviewedToday == 0 && dueToday == 0)
+                ? (newAvailable > 0 ? 0.0 : 1.0)
+                : Math.min(1.0, (double) reviewedToday / dailyGoal);
+
+        focusProgressTextLabel.setText(localizationManager.get(
+                "dashboard.focus.progress", reviewedToday, reviewedToday + dueToday));
+
+        if (dueToday == 0 && newAvailable == 0 && reviewedToday > 0) {
+            focusStatusLabel.setText(localizationManager.get("dashboard.focus.allCaughtUp"));
+        } else {
+            focusStatusLabel.setText(localizationManager.get(
+                    "dashboard.focus.remaining", dueToday, newAvailable));
+        }
+
+        if (animate) {
+            MotionHelper.animateProgressBar(focusProgressBar, progress);
+        } else {
+            focusProgressBar.setProgress(progress);
+        }
     }
 
     private void renderHeatmap(DashboardSummary summary) {
         heatmapGrid.getChildren().clear();
+        List<HeatmapDay> sourceDays = summary.heatmapDays();
+        List<HeatmapDay> displayDays = buildExpandedHeatmapDays(sourceDays);
+
         int index = 0;
-        for (HeatmapDay day : summary.heatmapDays()) {
+        for (HeatmapDay day : displayDays) {
             int col = index / 7;
             int row = index % 7;
-            Rectangle cell = new Rectangle(16, 16);
+            Rectangle cell = new Rectangle(15, 15);
             cell.getStyleClass().add("heatmap-cell-" + day.intensityLevel());
             String tooltipText = localizationManager.get(
                     "dashboard.heatmap.tooltip",
@@ -251,6 +375,67 @@ public class DashboardController implements RefreshableView {
             Tooltip.install(cell, new Tooltip(tooltipText));
             heatmapGrid.add(cell, col, row);
             index++;
+        }
+    }
+
+    private List<HeatmapDay> buildExpandedHeatmapDays(List<HeatmapDay> sourceDays) {
+        if (sourceDays == null || sourceDays.isEmpty()) {
+            LocalDate today = LocalDate.now(displayZone);
+            List<HeatmapDay> blank = new ArrayList<>(DISPLAY_HEATMAP_DAYS);
+            for (int i = DISPLAY_HEATMAP_DAYS - 1; i >= 0; i--) {
+                blank.add(new HeatmapDay(today.minusDays(i), 0, 0));
+            }
+            return blank;
+        }
+        if (sourceDays.size() >= DISPLAY_HEATMAP_DAYS) {
+            return sourceDays.subList(sourceDays.size() - DISPLAY_HEATMAP_DAYS, sourceDays.size());
+        }
+        int missing = DISPLAY_HEATMAP_DAYS - sourceDays.size();
+        LocalDate earliestDate = sourceDays.getFirst().date();
+        List<HeatmapDay> expanded = new ArrayList<>(DISPLAY_HEATMAP_DAYS);
+        for (int i = missing; i >= 1; i--) {
+            expanded.add(new HeatmapDay(earliestDate.minusDays(i), 0, 0));
+        }
+        expanded.addAll(sourceDays);
+        return expanded;
+    }
+
+    private void renderRecentSessions(DashboardSummary summary) {
+        recentSessionsContainer.getChildren().clear();
+        List<RecentSessionSummary> sessions = summary.recentSessions();
+        if (sessions == null || sessions.isEmpty()) {
+            Label emptyLabel = new Label(localizationManager.get("dashboard.recent.empty"));
+            emptyLabel.getStyleClass().add("muted-label");
+            recentSessionsContainer.getChildren().add(emptyLabel);
+            return;
+        }
+
+        for (RecentSessionSummary session : sessions) {
+            HBox row = new HBox(12);
+            row.setAlignment(Pos.CENTER_LEFT);
+            row.getStyleClass().add("session-row-card");
+
+            Label deckBadge = new Label(session.deckTitle() != null
+                    ? session.deckTitle()
+                    : localizationManager.get("dashboard.recent.allDecks"));
+            deckBadge.getStyleClass().add("deck-card-title");
+            deckBadge.setStyle("-fx-font-size: 13.5px;");
+
+            Label dateLabel = new Label(SESSION_TIME_FORMATTER.format(session.startedAt().atZone(displayZone)));
+            dateLabel.getStyleClass().add("muted-label");
+
+            VBox leftInfo = new VBox(2, deckBadge, dateLabel);
+            HBox.setHgrow(leftInfo, Priority.ALWAYS);
+
+            Label reviewedBadge = new Label(localizationManager.get(
+                    "dashboard.recent.cardsSuffix", session.cardsReviewed()));
+            reviewedBadge.getStyleClass().addAll("badge", "badge-sakura");
+
+            Label durationBadge = new Label(formatDuration(session.durationSeconds()));
+            durationBadge.getStyleClass().addAll("badge", "badge-accent");
+
+            row.getChildren().addAll(leftInfo, reviewedBadge, durationBadge);
+            recentSessionsContainer.getChildren().add(row);
         }
     }
 

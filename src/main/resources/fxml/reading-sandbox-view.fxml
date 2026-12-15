@@ -33,14 +33,14 @@
     </VBox>
 
     <!-- Thanh công cụ chọn ngôn ngữ, bật tắt Furigana, phân tích và đọc văn bản -->
-    <HBox spacing="12" alignment="CENTER_LEFT" styleClass="reading-toolbar">
+    <HBox spacing="8" alignment="CENTER_LEFT" styleClass="reading-toolbar">
         <Label fx:id="languageLabel" styleClass="muted-label" minWidth="-Infinity"/>
-        <ComboBox fx:id="languageComboBox" prefWidth="175"/>
-        <CheckBox fx:id="showFuriganaCheckBox" selected="true"/>
-        <Button fx:id="analyzeButton" styleClass="primary-button" onAction="#handleAnalyze"/>
-        <Button fx:id="speakTextButton" styleClass="secondary-button" onAction="#handleSpeakText"/>
+        <ComboBox fx:id="languageComboBox" prefWidth="156" minWidth="148"/>
+        <CheckBox fx:id="showFuriganaCheckBox" selected="true" minWidth="-Infinity"/>
+        <Button fx:id="analyzeButton" styleClass="primary-button" minWidth="-Infinity" onAction="#handleAnalyze"/>
+        <Button fx:id="speakTextButton" styleClass="secondary-button" minWidth="-Infinity" onAction="#handleSpeakText"/>
         <HBox fx:id="ttsSpeedHost" alignment="CENTER_LEFT"/>
-        <Button fx:id="clearButton" styleClass="secondary-button" onAction="#handleClear"/>
+        <Button fx:id="clearButton" styleClass="secondary-button" minWidth="-Infinity" onAction="#handleClear"/>
         <Region HBox.hgrow="ALWAYS"/>
         <HBox fx:id="loadingBox" spacing="8" alignment="CENTER_RIGHT" visible="false" managed="false">
             <ProgressIndicator prefWidth="18" prefHeight="18"/>

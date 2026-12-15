@@ -11,6 +11,7 @@ import com.senkoje.domain.model.DefinitionLanguage;
 import com.senkoje.domain.model.ProficiencyLevel;
 import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.presentation.i18n.LocalizationManager;
+import com.senkoje.presentation.theme.MotionHelper;
 import com.senkoje.presentation.theme.ThemeManager;
 import java.util.ArrayList;
 import java.util.List;
@@ -235,6 +236,7 @@ public final class CardEditorDialog {
                 existingCard == null ? "cardEditor.createTitle" : "cardEditor.editTitle"));
         dialog.setResizable(true);
         themeManager.applyTheme(dialog.getDialogPane());
+        dialog.setOnShown(event -> MotionHelper.animateDialogOpen(dialog.getDialogPane()));
         dialog.getDialogPane().setMinWidth(660);
         dialog.getDialogPane().setPrefWidth(680);
 

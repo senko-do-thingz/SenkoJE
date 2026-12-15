@@ -22,7 +22,10 @@ import com.senkoje.presentation.component.FuriganaView;
 import com.senkoje.presentation.component.TtsSpeedSelector;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.RefreshableView;
+import com.senkoje.presentation.theme.MotionHelper;
 import com.senkoje.presentation.theme.ThemeManager;
+import com.senkoje.presentation.theme.VectorIconHelper;
+import com.senkoje.presentation.theme.VectorIconHelper.Icon;
 import com.senkoje.presentation.util.BackgroundTaskExecutor;
 import com.senkoje.presentation.util.DialogHelper;
 import com.senkoje.presentation.view.KanjiDetailDialog;
@@ -312,6 +315,13 @@ public class ReadingSandboxController implements RefreshableView {
 
     @FXML
     private void initialize() {
+        analyzeButton.setGraphic(VectorIconHelper.createIcon(Icon.SPARKLES, 15.0, "vector-icon-white"));
+        speakTextButton.setGraphic(VectorIconHelper.createIcon(Icon.SPEAKER, 15.0));
+        clearButton.setGraphic(VectorIconHelper.createIcon(Icon.CLEAR, 14.0));
+        speakTokenButton.setGraphic(VectorIconHelper.createIcon(Icon.SPEAKER, 15.0));
+        addToDeckButton.setGraphic(VectorIconHelper.createIcon(Icon.PLUS, 15.0, "vector-icon-white"));
+        MotionHelper.installTactileFeedback(analyzeButton);
+        MotionHelper.installTactileFeedback(addToDeckButton);
         bindStaticLocalization();
         configureTtsSpeedSelector();
         configureLanguageSelector();

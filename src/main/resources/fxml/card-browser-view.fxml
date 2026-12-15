@@ -27,7 +27,7 @@
         <Button fx:id="newCardButton" styleClass="primary-button" onAction="#handleCreateCard"/>
     </HBox>
 
-    <HBox styleClass="card-panel" spacing="10" alignment="CENTER_LEFT">
+    <HBox styleClass="toolbar-panel" spacing="10" alignment="CENTER_LEFT">
         <TextField fx:id="searchField" HBox.hgrow="ALWAYS"/>
         <ComboBox fx:id="deckFilterBox" prefWidth="175"/>
         <ComboBox fx:id="typeFilterBox" prefWidth="160"/>

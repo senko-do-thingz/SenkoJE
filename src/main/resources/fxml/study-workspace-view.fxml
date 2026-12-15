@@ -46,30 +46,29 @@
 
     <!-- Không gian học tập tập trung hiển thị từng thẻ một -->
     <VBox fx:id="activeSessionPane" styleClass="study-active-container" spacing="16" visible="false" managed="false">
-        <!-- Thanh trên cùng tối giản: tên bộ thẻ, tiến độ, đồng hồ, tạm dừng và thoát -->
-        <HBox styleClass="study-topbar" spacing="12" alignment="CENTER_LEFT">
-            <VBox spacing="2">
-                <HBox spacing="8" alignment="CENTER_LEFT">
-                    <Label fx:id="sessionDeckTitleLabel" styleClass="section-title"/>
-                    <Label fx:id="cardTypeBadgeLabel" styleClass="badge"/>
-                    <Label fx:id="cardLevelBadgeLabel" styleClass="badge"/>
-                </HBox>
-                <Label fx:id="progressSummaryLabel" styleClass="muted-label"/>
-            </VBox>
-
-            <Region HBox.hgrow="ALWAYS"/>
-
-            <Label fx:id="timerLabel" styleClass="study-timer-badge"/>
-            <Button fx:id="toggleDictationButton" styleClass="secondary-button" focusTraversable="false"
-                    onAction="#handleToggleDictationMode"/>
-            <Button fx:id="replayAudioButton" styleClass="secondary-button" focusTraversable="false"
-                    onAction="#handleReplayAudio"/>
-            <HBox fx:id="ttsSpeedHost" alignment="CENTER_LEFT"/>
-            <Button fx:id="pauseResumeButton" styleClass="secondary-button" focusTraversable="false"
-                    onAction="#handleTogglePause"/>
-            <Button fx:id="exitSessionButton" styleClass="secondary-button" focusTraversable="false"
-                    onAction="#handleExitSession"/>
-        </HBox>
+        <!-- Thanh trên cùng hai tầng gọn gàng không bao giờ cắt chữ tiếng Việt hay tiếng Anh -->
+        <VBox styleClass="study-topbar" spacing="10">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label fx:id="sessionDeckTitleLabel" styleClass="section-title" minWidth="-Infinity"/>
+                <Label fx:id="cardTypeBadgeLabel" styleClass="badge, badge-pos" minWidth="-Infinity"/>
+                <Label fx:id="cardLevelBadgeLabel" styleClass="badge, badge-accent" minWidth="-Infinity"/>
+                <Label fx:id="progressSummaryLabel" styleClass="muted-label" minWidth="-Infinity"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="timerLabel" styleClass="study-timer-badge" minWidth="-Infinity"/>
+            </HBox>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Button fx:id="toggleDictationButton" styleClass="secondary-button" focusTraversable="false"
+                        minWidth="-Infinity" onAction="#handleToggleDictationMode"/>
+                <Button fx:id="replayAudioButton" styleClass="secondary-button" focusTraversable="false"
+                        minWidth="-Infinity" onAction="#handleReplayAudio"/>
+                <HBox fx:id="ttsSpeedHost" alignment="CENTER_LEFT"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="pauseResumeButton" styleClass="secondary-button" focusTraversable="false"
+                        minWidth="-Infinity" onAction="#handleTogglePause"/>
+                <Button fx:id="exitSessionButton" styleClass="secondary-button" focusTraversable="false"
+                        minWidth="-Infinity" onAction="#handleExitSession"/>
+            </HBox>
+        </VBox>
 
         <!-- Thông báo trạng thái âm thanh hoặc thông báo tạm thời -->
         <Label fx:id="audioStatusLabel" styleClass="study-status-banner" visible="false" managed="false" wrapText="true"/>
@@ -81,10 +80,11 @@
             <Button fx:id="resumeFromBannerButton" styleClass="primary-button" onAction="#handleTogglePause"/>
         </HBox>
 
-        <!-- Vùng hiển thị thẻ ở trung tâm -->
-        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="study-card-scroll">
-            <VBox alignment="TOP_CENTER" spacing="16">
-                <VBox fx:id="flashcardContainer" styleClass="study-card-panel" spacing="16" maxWidth="780">
+        <!-- Vùng hiển thị thẻ ở trung tâm cân đối theo chiều dọc -->
+        <ScrollPane fitToWidth="true" fitToHeight="true" VBox.vgrow="ALWAYS" styleClass="study-card-scroll">
+            <VBox alignment="CENTER" spacing="18" fillWidth="true">
+                <VBox fx:id="flashcardContainer" styleClass="study-card-panel" spacing="18"
+                      maxWidth="680" minHeight="280" alignment="CENTER">
                     <!-- Mặt trước thẻ -->
                     <VBox fx:id="frontSectionBox" spacing="10" alignment="CENTER">
                         <Label fx:id="frontTemplateCueLabel" styleClass="study-template-cue"/>

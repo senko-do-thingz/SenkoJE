@@ -5,6 +5,9 @@ import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.NavigationSection;
 import com.senkoje.presentation.navigation.RefreshableView;
 import com.senkoje.presentation.theme.AppIconHelper;
+import com.senkoje.presentation.theme.MotionHelper;
+import com.senkoje.presentation.theme.VectorIconHelper;
+import com.senkoje.presentation.theme.VectorIconHelper.Icon;
 import java.io.IOException;
 import java.util.EnumMap;
 import java.util.Map;
@@ -20,6 +23,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
+import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.Label;
 import javafx.scene.control.Tooltip;
 import javafx.scene.image.Image;
@@ -27,15 +31,16 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.shape.Circle;
 
 /**
- * Bộ điều khiển khung ứng dụng chính với thanh điều hướng bên trái có thể thu gọn
- * và vùng hiển thị trung tâm cho 9 khu vực chức năng của SenkoJE.
+ * Bộ điều khiển khung ứng dụng chính theo ngôn ngữ thiết kế Hanami Studio,
+ * hỗ trợ thanh điều hướng thu gọn mượt mà bằng biểu tượng vector và hiệu ứng chuyển màn hình.
  */
 public class MainShellController {
 
-    private static final double EXPANDED_SIDEBAR_WIDTH = 230.0;
-    private static final double COLLAPSED_SIDEBAR_WIDTH = 68.0;
+    private static final double EXPANDED_SIDEBAR_WIDTH = 232.0;
+    private static final double COLLAPSED_SIDEBAR_WIDTH = 72.0;
 
     private final ApplicationContainer container;
     private final LocalizationManager localizationManager;
@@ -61,7 +66,7 @@ public class MainShellController {
     private Label brandLabel;
 
     @FXML
-    private Label taglineLabel;
+    private Label versionPillLabel;
 
     @FXML
     private Button toggleSidebarButton;
@@ -109,12 +114,17 @@ public class MainShellController {
     @FXML
     private void initialize() {
         localizationManager.bind(brandLabel, "app.title");
-        localizationManager.bind(taglineLabel, "app.tagline");
+        if (versionPillLabel != null) {
+            localizationManager.bind(versionPillLabel, "app.versionBadge");
+        }
         if (brandLogoImageView != null) {
             Image sidebarLogo = AppIconHelper.loadSidebarLogo();
             if (sidebarLogo != null) {
                 brandLogoImageView.setImage(sidebarLogo);
             }
+            // Bo tròn huy hiệu logo 36x36 theo phong cách Hanami Studio
+            Circle clip = new Circle(18.0, 18.0, 18.0);
+            brandLogoImageView.setClip(clip);
         }
 
         navigationButtons.put(NavigationSection.DASHBOARD, navDashboardButton);
@@ -127,16 +137,19 @@ public class MainShellController {
         navigationButtons.put(NavigationSection.IMPORT_EXPORT, navImportExportButton);
         navigationButtons.put(NavigationSection.SETTINGS, navSettingsButton);
 
+        configureNavigationIcons();
         configureSidebarBindings();
         navigateTo(NavigationSection.DASHBOARD);
     }
 
     /**
-     * Chuyển đổi trạng thái mở rộng hoặc thu gọn thanh điều hướng bên trái.
+     * Chuyển đổi trạng thái mở rộng hoặc thu gọn thanh điều hướng bên trái kèm hiệu ứng trượt mượt.
      */
     @FXML
     public void handleToggleSidebar() {
-        sidebarCollapsed.set(!sidebarCollapsed.get());
+        boolean nextCollapsed = !sidebarCollapsed.get();
+        sidebarCollapsed.set(nextCollapsed);
+        applySidebarCollapsedState(nextCollapsed, true);
     }
 
     @FXML
@@ -185,7 +198,7 @@ public class MainShellController {
     }
 
     /**
-     * Điều hướng đến một khu vực chức năng trong khung chính và làm mới dữ liệu nếu hỗ trợ.
+     * Điều hướng đến một khu vực chức năng trong khung chính, áp dụng hiệu ứng chuyển cảnh và làm mới dữ liệu.
      *
      * @param section mục điều hướng cần mở
      */
@@ -202,6 +215,12 @@ public class MainShellController {
         contentHost.getChildren().setAll(view.node());
         activeSection.set(section);
         updateActiveButtonStyles(section);
+
+        if (previous != null && previous != section) {
+            MotionHelper.animateScreenEnter(view.node());
+        } else {
+            MotionHelper.cancelAndReset(view.node());
+        }
 
         if (view.controller() instanceof RefreshableView refreshable) {
             refreshable.refresh();
@@ -257,6 +276,27 @@ public class MainShellController {
         return sidebarCollapsed.get();
     }
 
+    private void configureNavigationIcons() {
+        setNavIcon(NavigationSection.DASHBOARD, Icon.DASHBOARD);
+        setNavIcon(NavigationSection.DECKS, Icon.DECKS);
+        setNavIcon(NavigationSection.STUDY, Icon.STUDY);
+        setNavIcon(NavigationSection.READING_SANDBOX, Icon.READING);
+        setNavIcon(NavigationSection.DICTIONARY, Icon.DICTIONARY);
+        setNavIcon(NavigationSection.LIBRARY, Icon.LIBRARY);
+        setNavIcon(NavigationSection.CARD_BROWSER, Icon.CARD_BROWSER);
+        setNavIcon(NavigationSection.IMPORT_EXPORT, Icon.IMPORT_EXPORT);
+        setNavIcon(NavigationSection.SETTINGS, Icon.SETTINGS);
+    }
+
+    private void setNavIcon(NavigationSection section, Icon icon) {
+        Button button = navigationButtons.get(section);
+        if (button != null) {
+            button.setGraphic(VectorIconHelper.createIcon(icon, 16.0));
+            button.setContentDisplay(ContentDisplay.LEFT);
+            MotionHelper.installTactileFeedback(button);
+        }
+    }
+
     private void configureSidebarBindings() {
         Tooltip toggleTooltip = new Tooltip();
         toggleTooltip.textProperty().bind(Bindings.createStringBinding(
@@ -265,15 +305,8 @@ public class MainShellController {
                 localizationManager.localeProperty()
         ));
         toggleSidebarButton.setTooltip(toggleTooltip);
-        toggleSidebarButton.textProperty().bind(Bindings.when(sidebarCollapsed).then(">").otherwise("<"));
-
-        sidebarPane.prefWidthProperty().bind(
-                Bindings.when(sidebarCollapsed).then(COLLAPSED_SIDEBAR_WIDTH).otherwise(EXPANDED_SIDEBAR_WIDTH));
-        sidebarPane.minWidthProperty().bind(sidebarPane.prefWidthProperty());
-        sidebarPane.maxWidthProperty().bind(sidebarPane.prefWidthProperty());
-
-        brandBox.visibleProperty().bind(sidebarCollapsed.not());
-        brandBox.managedProperty().bind(sidebarCollapsed.not());
+        toggleSidebarButton.setText("");
+        toggleSidebarButton.setGraphic(VectorIconHelper.createIcon(Icon.CHEVRON_LEFT, 15.0));
 
         for (Map.Entry<NavigationSection, Button> entry : navigationButtons.entrySet()) {
             NavigationSection section = entry.getKey();
@@ -288,6 +321,37 @@ public class MainShellController {
             Tooltip tooltip = new Tooltip();
             localizationManager.bindTooltip(tooltip, section.getLabelKey());
             button.setTooltip(tooltip);
+        }
+
+        applySidebarCollapsedState(false, false);
+    }
+
+    private void applySidebarCollapsedState(boolean collapsed, boolean animated) {
+        double targetWidth = collapsed ? COLLAPSED_SIDEBAR_WIDTH : EXPANDED_SIDEBAR_WIDTH;
+        toggleSidebarButton.setGraphic(VectorIconHelper.createIcon(
+                collapsed ? Icon.CHEVRON_RIGHT : Icon.CHEVRON_LEFT, 15.0));
+
+        if (brandLogoImageView != null) {
+            brandLogoImageView.setVisible(!collapsed);
+            brandLogoImageView.setManaged(!collapsed);
+        }
+        brandBox.setVisible(!collapsed);
+        brandBox.setManaged(!collapsed);
+
+        for (Button button : navigationButtons.values()) {
+            button.setContentDisplay(collapsed ? ContentDisplay.GRAPHIC_ONLY : ContentDisplay.LEFT);
+            button.getStyleClass().remove("nav-button-collapsed");
+            if (collapsed) {
+                button.getStyleClass().add("nav-button-collapsed");
+            }
+        }
+
+        if (animated) {
+            MotionHelper.animateSidebarWidth(sidebarPane, targetWidth, null);
+        } else {
+            sidebarPane.setPrefWidth(targetWidth);
+            sidebarPane.setMinWidth(targetWidth);
+            sidebarPane.setMaxWidth(targetWidth);
         }
     }
 
@@ -308,7 +372,8 @@ public class MainShellController {
                     localizationManager,
                     container.getBackgroundTaskExecutor(),
                     container.getClock().getZone(),
-                    () -> navigateTo(NavigationSection.DECKS)
+                    () -> navigateTo(NavigationSection.DECKS),
+                    () -> navigateTo(NavigationSection.STUDY)
             ));
             case DECKS -> loadFxml("/fxml/deck-library-view.fxml", new DeckLibraryController(
                     container.getDeckService(),
@@ -431,12 +496,6 @@ public class MainShellController {
         } catch (IOException exception) {
             throw new IllegalStateException("Failed to load FXML view: " + fxmlPath, exception);
         }
-    }
-
-    private LoadedView loadPlaceholder(String titleKey, String subtitleKey) {
-        PlaceholderViewController controller =
-                new PlaceholderViewController(localizationManager, titleKey, subtitleKey);
-        return loadFxml("/fxml/placeholder-view.fxml", controller);
     }
 
     /**

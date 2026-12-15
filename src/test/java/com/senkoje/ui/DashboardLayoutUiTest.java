@@ -160,6 +160,11 @@ class DashboardLayoutUiTest {
                             "currentStreakValue truncated in lang=" + lang + ": '" + streakValue.getText() + "'"
                     );
 
+                    // 3. Kiểm tra thẻ Tiến độ & Hành động nhanh (Today's Focus) hiển thị cạnh biểu đồ nhiệt
+                    Node todayFocusCard = root.lookup("#todayFocusCard");
+                    assertNotNull(todayFocusCard, "todayFocusCard must exist");
+                    assertTrue(todayFocusCard.isVisible(), "todayFocusCard must be visible");
+
                     return null;
                 });
             }

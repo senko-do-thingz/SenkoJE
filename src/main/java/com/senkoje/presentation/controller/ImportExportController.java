@@ -26,7 +26,10 @@ import com.senkoje.infrastructure.importer.ImportResult;
 import com.senkoje.infrastructure.importer.VocabularyCsvImporter;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.RefreshableView;
+import com.senkoje.presentation.theme.MotionHelper;
 import com.senkoje.presentation.theme.ThemeManager;
+import com.senkoje.presentation.theme.VectorIconHelper;
+import com.senkoje.presentation.theme.VectorIconHelper.Icon;
 import com.senkoje.presentation.util.BackgroundTaskExecutor;
 import com.senkoje.presentation.util.DialogHelper;
 import java.io.File;
@@ -198,6 +201,15 @@ public class ImportExportController implements RefreshableView {
 
     @FXML
     private void initialize() {
+        chooseFileButton.setGraphic(VectorIconHelper.createIcon(Icon.FOLDER, 15.0));
+        previewButton.setGraphic(VectorIconHelper.createIcon(Icon.SEARCH, 15.0));
+        confirmImportButton.setGraphic(VectorIconHelper.createIcon(Icon.UPLOAD, 15.0, "vector-icon-white"));
+        exportButton.setGraphic(VectorIconHelper.createIcon(Icon.DOWNLOAD, 15.0, "vector-icon-white"));
+        createBackupButton.setGraphic(VectorIconHelper.createIcon(Icon.FOLDER, 15.0, "vector-icon-white"));
+        restoreBackupButton.setGraphic(VectorIconHelper.createIcon(Icon.REFRESH, 15.0));
+        MotionHelper.installTactileFeedback(confirmImportButton);
+        MotionHelper.installTactileFeedback(exportButton);
+        MotionHelper.installTactileFeedback(createBackupButton);
         bindLocalization();
         configureTableColumns();
         configureDuplicateStrategies();

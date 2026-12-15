@@ -7,6 +7,7 @@ import com.senkoje.domain.model.KanjiDataSource;
 import com.senkoje.domain.model.KanjiInfo;
 import com.senkoje.presentation.component.KanjiStrokeOrderView;
 import com.senkoje.presentation.i18n.LocalizationManager;
+import com.senkoje.presentation.theme.MotionHelper;
 import com.senkoje.presentation.theme.ThemeManager;
 import com.senkoje.presentation.util.BackgroundTaskExecutor;
 import java.util.List;
@@ -172,6 +173,7 @@ public final class KanjiDetailDialog {
         dialogPane.setMinWidth(DIALOG_MIN_WIDTH);
         dialogPane.setMinHeight(DIALOG_MIN_HEIGHT);
 
+        dialog.setOnShown(event -> MotionHelper.animateDialogOpen(dialogPane));
         dialog.setOnHidden(event -> content.strokeOrderView().stopAnimation());
         return new KanjiDialogHandle(dialog, scrollPane, content);
     }

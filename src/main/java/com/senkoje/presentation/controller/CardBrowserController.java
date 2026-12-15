@@ -13,7 +13,10 @@ import com.senkoje.domain.model.CardType;
 import com.senkoje.domain.model.Deck;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.RefreshableView;
+import com.senkoje.presentation.theme.MotionHelper;
 import com.senkoje.presentation.theme.ThemeManager;
+import com.senkoje.presentation.theme.VectorIconHelper;
+import com.senkoje.presentation.theme.VectorIconHelper.Icon;
 import com.senkoje.presentation.util.BackgroundTaskExecutor;
 import com.senkoje.presentation.util.DialogHelper;
 import com.senkoje.presentation.view.KanjiDetailDialog;
@@ -171,6 +174,11 @@ public class CardBrowserController implements RefreshableView {
 
     @FXML
     private void initialize() {
+        refreshButton.setGraphic(VectorIconHelper.createIcon(Icon.REFRESH, 15.0));
+        newCardButton.setGraphic(VectorIconHelper.createIcon(Icon.PLUS, 15.0, "vector-icon-white"));
+        editButton.setGraphic(VectorIconHelper.createIcon(Icon.EDIT, 14.0));
+        deleteButton.setGraphic(VectorIconHelper.createIcon(Icon.TRASH, 14.0));
+        MotionHelper.installTactileFeedback(newCardButton);
         bindLocalizedLabels();
         configureFilters();
         configureTable();

@@ -26,7 +26,10 @@ import com.senkoje.infrastructure.tts.TtsPlaybackResult;
 import com.senkoje.presentation.component.TtsSpeedSelector;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.RefreshableView;
+import com.senkoje.presentation.theme.MotionHelper;
 import com.senkoje.presentation.theme.ThemeManager;
+import com.senkoje.presentation.theme.VectorIconHelper;
+import com.senkoje.presentation.theme.VectorIconHelper.Icon;
 import com.senkoje.presentation.util.BackgroundTaskExecutor;
 import com.senkoje.presentation.util.DialogHelper;
 import com.senkoje.presentation.util.StudyIntervalFormatter;
@@ -357,6 +360,7 @@ public class StudyWorkspaceController implements RefreshableView {
 
     @FXML
     private void initialize() {
+        configureIconsAndMotion();
         bindLocalizedLabels();
         configureTtsSpeedSelector();
         configureDeckSelector();
@@ -396,6 +400,23 @@ public class StudyWorkspaceController implements RefreshableView {
             return;
         }
         loadLauncherDecks(null);
+    }
+
+    private void configureIconsAndMotion() {
+        startSessionButton.setGraphic(VectorIconHelper.createIcon(Icon.STUDY, 15.0, "vector-icon-white"));
+        refreshDecksButton.setGraphic(VectorIconHelper.createIcon(Icon.REFRESH, 15.0));
+        replayAudioButton.setGraphic(VectorIconHelper.createIcon(Icon.SPEAKER, 15.0));
+        pauseResumeButton.setGraphic(VectorIconHelper.createIcon(Icon.PAUSE, 15.0));
+        exitSessionButton.setGraphic(VectorIconHelper.createIcon(Icon.EXIT, 15.0));
+        studyAnotherDeckButton.setGraphic(VectorIconHelper.createIcon(Icon.STUDY, 15.0, "vector-icon-white"));
+        backToDashboardButton.setGraphic(VectorIconHelper.createIcon(Icon.DASHBOARD, 15.0));
+
+        MotionHelper.installTactileFeedback(startSessionButton);
+        MotionHelper.installTactileFeedback(revealAnswerButton);
+        MotionHelper.installTactileFeedback(againButton);
+        MotionHelper.installTactileFeedback(hardButton);
+        MotionHelper.installTactileFeedback(goodButton);
+        MotionHelper.installTactileFeedback(easyButton);
     }
 
     private void configureTtsSpeedSelector() {
@@ -524,7 +545,11 @@ public class StudyWorkspaceController implements RefreshableView {
             return;
         }
         answerRevealed = true;
-        updateRevealStateUi();
+        if (flashcardContainer.getScene() != null) {
+            MotionHelper.animateFlashcardFlip(flashcardContainer, this::updateRevealStateUi);
+        } else {
+            updateRevealStateUi();
+        }
     }
 
     @FXML
@@ -784,6 +809,7 @@ public class StudyWorkspaceController implements RefreshableView {
                         handleExitSession();
                     } else {
                         renderActiveSnapshot(nextSnapshot);
+                        MotionHelper.animateCardAdvance(flashcardContainer);
                     }
                 },
                 error -> {
@@ -1289,6 +1315,7 @@ public class StudyWorkspaceController implements RefreshableView {
         activeSessionPane.setManaged(false);
         completePane.setVisible(true);
         completePane.setManaged(true);
+        MotionHelper.animateCelebration(completePane);
     }
 
     private void setRatingButtonsDisabled(boolean disabled) {

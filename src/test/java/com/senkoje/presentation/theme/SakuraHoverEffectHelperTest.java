@@ -173,6 +173,38 @@ class SakuraHoverEffectHelperTest {
         });
     }
 
+    @Test
+    void shouldClipAmbientAuraSoContentHostNeverStealsSidebarMouseEvents() throws Exception {
+        runOnFxThread(() -> {
+            Button navBtn = new Button("Bộ thẻ");
+            navBtn.getStyleClass().add("nav-button");
+            navBtn.setPrefSize(200, 42);
+            javafx.scene.layout.VBox sidebar = new javafx.scene.layout.VBox(navBtn);
+            sidebar.setPrefWidth(232);
+
+            StackPane contentHost = new StackPane(new javafx.scene.layout.VBox(new Label("Dashboard")));
+            Region aura = SakuraHoverEffectHelper.installWorkspaceAmbientAura(contentHost);
+
+            javafx.scene.layout.BorderPane shell = new javafx.scene.layout.BorderPane();
+            shell.setLeft(sidebar);
+            shell.setCenter(contentHost);
+
+            Scene scene = new Scene(shell, 1200, 800);
+            shell.applyCss();
+            shell.layout();
+
+            // Mô phỏng di chuyển chuột sát mép trái contentHost khiến hào quang dịch về tọa độ âm (-270, -260)
+            SakuraHoverEffectHelper.updateAuraPosition(aura, 10.0, 20.0);
+            assertTrue(aura.getTranslateX() < -200.0, "Aura must translate left around pointer");
+
+            // contentHost tuyệt đối không được nhận tọa độ nằm bên trong thanh bên trái
+            javafx.geometry.Point2D pointInsideSidebar = contentHost.sceneToLocal(80.0, 20.0);
+            assertFalse(contentHost.contains(pointInsideSidebar),
+                    "Clipped contentHost must never intercept mouse hits inside sidebar");
+            return null;
+        });
+    }
+
     private static MouseEvent createMouseEvent(javafx.event.EventType<MouseEvent> type, double x, double y) {
         return new MouseEvent(
                 type,

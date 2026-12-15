@@ -42,6 +42,7 @@ import javafx.scene.control.ProgressIndicator;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.SplitPane;
 import javafx.scene.control.TextField;
+import javafx.scene.control.ToggleButton;
 import javafx.scene.control.Tooltip;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
@@ -94,6 +95,8 @@ public class DictionaryController implements RefreshableView {
     private List<DictionaryEntry> lastKanjiExampleWords = List.of();
     private KanjiInfo selectedKanjiInfo;
     private boolean updatingSelectors;
+    private boolean showEnglishMeanings;
+    private boolean updatingEnglishToggles;
     private String activeStatusKey;
     private Object[] activeStatusArgs = new Object[0];
     private boolean activeStatusError;
@@ -206,6 +209,9 @@ public class DictionaryController implements RefreshableView {
     private Label meaningsHeadingLabel;
 
     @FXML
+    private ToggleButton toggleEnglishMeaningButton;
+
+    @FXML
     private Label primaryMeaningsLabel;
 
     @FXML
@@ -284,6 +290,9 @@ public class DictionaryController implements RefreshableView {
     private Label kanjiDetailMeaningsHeadingLabel;
 
     @FXML
+    private ToggleButton toggleKanjiEnglishMeaningButton;
+
+    @FXML
     private Label kanjiDetailPrimaryMeaningsLabel;
 
     @FXML
@@ -344,6 +353,7 @@ public class DictionaryController implements RefreshableView {
         configureLevelFilterSelector();
         configureResultsListView();
         configureKanjiResultsListView();
+        configureEnglishMeaningToggles();
 
         localizationManager.localeProperty().addListener((obs, oldLocale, newLocale) -> refreshLocalizedState());
 
@@ -593,7 +603,7 @@ public class DictionaryController implements RefreshableView {
         String reading = joinNonBlank(selectedKanjiInfo.onyomi(), selectedKanjiInfo.kunyomi());
         String meaning = isVietnameseLocale()
                 ? firstNonBlank(joinMeanings(selectedKanjiInfo.meaningsVi()), joinMeanings(selectedKanjiInfo.meanings()))
-                : firstNonBlank(joinMeanings(selectedKanjiInfo.meanings()), joinMeanings(selectedKanjiInfo.meaningsVi()));
+                : joinMeanings(selectedKanjiInfo.meanings());
         String level = selectedKanjiInfo.jlptLevel() != null ? "N" + selectedKanjiInfo.jlptLevel() : "";
         CardEditorDialog.CardPrefillData prefill = new CardEditorDialog.CardPrefillData(
                 TargetLanguage.JA,
@@ -670,13 +680,15 @@ public class DictionaryController implements RefreshableView {
         String furigana = selectedEntry.language() == DictionaryLanguage.JA
                 ? selectedEntry.furigana()
                 : "";
-        String primaryMeaning = resolvePrimaryMeaningsText(selectedEntry);
+        String primaryMeaning = isVietnameseLocale()
+                ? firstNonBlank(joinMeanings(selectedEntry.meaningsVi()), joinMeanings(selectedEntry.meaningsEn()))
+                : joinMeanings(selectedEntry.meaningsEn());
 
         List<CardExample> examples = new ArrayList<>();
         if (!selectedEntry.exampleSentence().isBlank()) {
             String translation = isVietnameseLocale()
                     ? firstNonBlank(selectedEntry.exampleMeaningVi(), selectedEntry.exampleMeaningEn())
-                    : firstNonBlank(selectedEntry.exampleMeaningEn(), selectedEntry.exampleMeaningVi());
+                    : (selectedEntry.exampleMeaningEn() == null ? "" : selectedEntry.exampleMeaningEn());
             examples.add(new CardExample(
                     null,
                     null,
@@ -789,6 +801,95 @@ public class DictionaryController implements RefreshableView {
         return queryKanjiChipsPane;
     }
 
+    public ToggleButton getToggleEnglishMeaningButton() {
+        return toggleEnglishMeaningButton;
+    }
+
+    public ToggleButton getToggleKanjiEnglishMeaningButton() {
+        return toggleKanjiEnglishMeaningButton;
+    }
+
+    public boolean isShowEnglishMeanings() {
+        return showEnglishMeanings;
+    }
+
+    /**
+     * Xử lý bật/tắt hiển thị nghĩa tiếng Anh tham khảo trong khung chi tiết từ vựng (chỉ ở chế độ tiếng Việt).
+     */
+    @FXML
+    public void handleToggleEnglishMeanings() {
+        if (updatingEnglishToggles) {
+            return;
+        }
+        applyShowEnglishMeanings(isVietnameseLocale()
+                && toggleEnglishMeaningButton != null
+                && toggleEnglishMeaningButton.isSelected());
+    }
+
+    /**
+     * Xử lý bật/tắt hiển thị nghĩa tiếng Anh tham khảo trong khung chi tiết chữ Hán (chỉ ở chế độ tiếng Việt).
+     */
+    @FXML
+    public void handleToggleKanjiEnglishMeanings() {
+        if (updatingEnglishToggles) {
+            return;
+        }
+        applyShowEnglishMeanings(isVietnameseLocale()
+                && toggleKanjiEnglishMeaningButton != null
+                && toggleKanjiEnglishMeaningButton.isSelected());
+    }
+
+    private void configureEnglishMeaningToggles() {
+        if (toggleEnglishMeaningButton != null) {
+            toggleEnglishMeaningButton.selectedProperty().addListener((obs, oldVal, newVal) -> {
+                if (!updatingEnglishToggles) {
+                    applyShowEnglishMeanings(isVietnameseLocale() && Boolean.TRUE.equals(newVal));
+                }
+            });
+        }
+        if (toggleKanjiEnglishMeaningButton != null) {
+            toggleKanjiEnglishMeaningButton.selectedProperty().addListener((obs, oldVal, newVal) -> {
+                if (!updatingEnglishToggles) {
+                    applyShowEnglishMeanings(isVietnameseLocale() && Boolean.TRUE.equals(newVal));
+                }
+            });
+        }
+        syncEnglishToggleButtons();
+    }
+
+    private void applyShowEnglishMeanings(boolean enabled) {
+        showEnglishMeanings = isVietnameseLocale() && enabled;
+        syncEnglishToggleButtons();
+        if (selectedEntry != null && detailContentBox.isVisible()) {
+            updateEntryMeaningAndExampleSection(selectedEntry);
+        }
+        if (selectedKanjiInfo != null && kanjiDetailContentBox.isVisible()) {
+            updateKanjiMeaningsSection(selectedKanjiInfo);
+        }
+    }
+
+    private void syncEnglishToggleButtons() {
+        boolean viLocale = isVietnameseLocale();
+        if (!viLocale) {
+            showEnglishMeanings = false;
+        }
+        updatingEnglishToggles = true;
+        try {
+            if (toggleEnglishMeaningButton != null) {
+                toggleEnglishMeaningButton.setVisible(viLocale);
+                toggleEnglishMeaningButton.setManaged(viLocale);
+                toggleEnglishMeaningButton.setSelected(viLocale && showEnglishMeanings);
+            }
+            if (toggleKanjiEnglishMeaningButton != null) {
+                toggleKanjiEnglishMeaningButton.setVisible(viLocale);
+                toggleKanjiEnglishMeaningButton.setManaged(viLocale);
+                toggleKanjiEnglishMeaningButton.setSelected(viLocale && showEnglishMeanings);
+            }
+        } finally {
+            updatingEnglishToggles = false;
+        }
+    }
+
     private void applySearchResult(DictionarySearchResult result, List<KanjiInfo> queryKanji) {
         lastEntrySource = OnlineLookupSource.OFFLINE;
         lastSearchResult = result;
@@ -843,8 +944,9 @@ public class DictionaryController implements RefreshableView {
             queryKanjiStripBox.setManaged(false);
             return;
         }
+        boolean viLocale = isVietnameseLocale();
         for (KanjiInfo info : queryKanji) {
-            String hv = info.hanViet().isEmpty() ? "" : " - " + String.join(", ", info.hanViet());
+            String hv = (viLocale && !info.hanViet().isEmpty()) ? " - " + String.join(", ", info.hanViet()) : "";
             String strokesText = info.strokes() > 0
                     ? " (" + localizationManager.get("dictionary.kanji.strokes", info.strokes()) + ")"
                     : "";
@@ -873,8 +975,11 @@ public class DictionaryController implements RefreshableView {
 
         kanjiDetailCharLabel.setText(info.kanji());
 
+        boolean viLocale = isVietnameseLocale();
+        syncEnglishToggleButtons();
+
         String hanViet = String.join(", ", info.hanViet());
-        boolean hasHv = !hanViet.isBlank();
+        boolean hasHv = viLocale && !hanViet.isBlank();
         kanjiDetailHanVietBadge.setText(hasHv
                 ? localizationManager.get("dictionary.detail.hanVietPrefix", hanViet)
                 : "");
@@ -903,30 +1008,11 @@ public class DictionaryController implements RefreshableView {
         kanjiDetailOnyomiLabel.setText(info.onyomi().isEmpty() ? "-" : String.join(" / ", info.onyomi()));
         kanjiDetailKunyomiLabel.setText(info.kunyomi().isEmpty() ? "-" : String.join(" / ", info.kunyomi()));
 
-        boolean viLocale = isVietnameseLocale();
-        String primary = viLocale ? joinMeanings(info.meaningsVi()) : joinMeanings(info.meanings());
-        String secondary = viLocale ? joinMeanings(info.meanings()) : joinMeanings(info.meaningsVi());
-        boolean usingFallback = primary.isBlank() && !secondary.isBlank();
-        if (usingFallback) {
-            kanjiDetailMeaningsHeadingLabel.setText(localizationManager.get(
-                    viLocale ? "dictionary.detail.meaningsEnFallback" : "dictionary.detail.meaningsViFallback"));
-            kanjiDetailPrimaryMeaningsLabel.setText(secondary);
-            kanjiDetailSecondaryMeaningsLabel.setText("");
-            kanjiDetailSecondaryMeaningsLabel.setVisible(false);
-            kanjiDetailSecondaryMeaningsLabel.setManaged(false);
-        } else {
-            kanjiDetailMeaningsHeadingLabel.setText(localizationManager.get(
-                    viLocale ? "dictionary.detail.meaningsVi" : "dictionary.detail.meaningsEn"));
-            kanjiDetailPrimaryMeaningsLabel.setText(primary);
-            boolean hasSecondary = !secondary.isBlank() && !secondary.equals(primary);
-            kanjiDetailSecondaryMeaningsLabel.setText(hasSecondary ? secondary : "");
-            kanjiDetailSecondaryMeaningsLabel.setVisible(hasSecondary);
-            kanjiDetailSecondaryMeaningsLabel.setManaged(hasSecondary);
-        }
+        updateKanjiMeaningsSection(info);
 
         String radicals = viLocale
                 ? firstNonBlank(String.join(", ", info.radicalsVi()), String.join(", ", info.radicals()))
-                : firstNonBlank(String.join(", ", info.radicals()), String.join(", ", info.radicalsVi()));
+                : String.join(", ", info.radicals());
         boolean hasRadicals = !radicals.isBlank();
         kanjiDetailRadicalsBox.setVisible(hasRadicals);
         kanjiDetailRadicalsBox.setManaged(hasRadicals);
@@ -934,6 +1020,35 @@ public class DictionaryController implements RefreshableView {
 
         loadKanjiExampleWordsAsync(info.kanji());
         detailScrollPane.setVvalue(0.0);
+    }
+
+    private void updateKanjiMeaningsSection(KanjiInfo info) {
+        boolean viLocale = isVietnameseLocale();
+        if (viLocale) {
+            String viText = joinMeanings(info.meaningsVi());
+            String enText = joinMeanings(info.meanings());
+            if (viText.isBlank() && !enText.isBlank()) {
+                kanjiDetailMeaningsHeadingLabel.setText(localizationManager.get("dictionary.detail.meaningsEnFallback"));
+                kanjiDetailPrimaryMeaningsLabel.setText(enText);
+                kanjiDetailSecondaryMeaningsLabel.setText("");
+                kanjiDetailSecondaryMeaningsLabel.setVisible(false);
+                kanjiDetailSecondaryMeaningsLabel.setManaged(false);
+            } else {
+                kanjiDetailMeaningsHeadingLabel.setText(localizationManager.get("dictionary.detail.meaningsVi"));
+                kanjiDetailPrimaryMeaningsLabel.setText(viText);
+                boolean revealEn = showEnglishMeanings && !enText.isBlank();
+                kanjiDetailSecondaryMeaningsLabel.setText(revealEn ? enText : "");
+                kanjiDetailSecondaryMeaningsLabel.setVisible(revealEn);
+                kanjiDetailSecondaryMeaningsLabel.setManaged(revealEn);
+            }
+        } else {
+            // Chế độ giao diện tiếng Anh: chỉ hiển thị nghĩa tiếng Anh, tuyệt đối không hiển thị tiếng Việt
+            kanjiDetailMeaningsHeadingLabel.setText(localizationManager.get("dictionary.detail.meaningsEn"));
+            kanjiDetailPrimaryMeaningsLabel.setText(joinMeanings(info.meanings()));
+            kanjiDetailSecondaryMeaningsLabel.setText("");
+            kanjiDetailSecondaryMeaningsLabel.setVisible(false);
+            kanjiDetailSecondaryMeaningsLabel.setManaged(false);
+        }
     }
 
     private void loadKanjiExampleWordsAsync(String kanjiChar) {
@@ -1100,7 +1215,10 @@ public class DictionaryController implements RefreshableView {
         detailPosBadge.setVisible(hasPos);
         detailPosBadge.setManaged(hasPos);
 
-        boolean hasHanViet = entry.language() == DictionaryLanguage.JA && !entry.hanViet().isBlank();
+        boolean viLocale = isVietnameseLocale();
+        syncEnglishToggleButtons();
+
+        boolean hasHanViet = viLocale && entry.language() == DictionaryLanguage.JA && !entry.hanViet().isBlank();
         detailHanVietBadge.setText(hasHanViet
                 ? localizationManager.get("dictionary.detail.hanVietPrefix", entry.hanViet())
                 : "");
@@ -1109,39 +1227,57 @@ public class DictionaryController implements RefreshableView {
 
         updateEntrySourceBadge(entry);
 
-        // Hiển thị nghĩa chính theo ngôn ngữ giao diện hiện tại; nếu rỗng thì ghi rõ nhãn dự phòng tránh gắn sai ngôn ngữ
-        boolean viLocale = isVietnameseLocale();
-        String primaryText = viLocale
-                ? joinMeanings(entry.meaningsVi())
-                : joinMeanings(entry.meaningsEn());
-        String secondaryText = viLocale
-                ? joinMeanings(entry.meaningsEn())
-                : joinMeanings(entry.meaningsVi());
+        // Hiển thị nghĩa và câu ví dụ theo ngôn ngữ giao diện và trạng thái nút bật/tắt nghĩa tiếng Anh
+        updateEntryMeaningAndExampleSection(entry);
 
-        boolean usingFallback = primaryText.isBlank() && !secondaryText.isBlank();
-        if (usingFallback) {
-            meaningsHeadingLabel.setText(localizationManager.get(
-                    viLocale ? "dictionary.detail.meaningsEnFallback" : "dictionary.detail.meaningsViFallback"));
-            primaryMeaningsLabel.setText(secondaryText);
+        // Dải nút chip chữ Hán có thể nhấp mở KanjiDetailDialog (kèm nét viết tay và bảng trắng)
+        populateKanjiChips(entry);
+        detailScrollPane.setVvalue(0.0);
+    }
+
+    private void updateEntryMeaningAndExampleSection(DictionaryEntry entry) {
+        boolean viLocale = isVietnameseLocale();
+        if (viLocale) {
+            String viText = joinMeanings(entry.meaningsVi());
+            String enText = joinMeanings(entry.meaningsEn());
+
+            if (viText.isBlank() && !enText.isBlank()) {
+                // Dự phòng an toàn cho kết quả trực tuyến chưa có bản dịch tiếng Việt
+                meaningsHeadingLabel.setText(localizationManager.get("dictionary.detail.meaningsEnFallback"));
+                primaryMeaningsLabel.setText(enText);
+                secondaryMeaningsHeadingLabel.setText("");
+                secondaryMeaningsLabel.setText("");
+                secondaryMeaningsHeadingLabel.setVisible(false);
+                secondaryMeaningsHeadingLabel.setManaged(false);
+                secondaryMeaningsLabel.setVisible(false);
+                secondaryMeaningsLabel.setManaged(false);
+            } else {
+                meaningsHeadingLabel.setText(localizationManager.get("dictionary.detail.meaningsVi"));
+                primaryMeaningsLabel.setText(viText);
+
+                boolean revealEn = showEnglishMeanings && !enText.isBlank();
+                secondaryMeaningsHeadingLabel.setText(revealEn
+                        ? localizationManager.get("dictionary.detail.meaningsEn")
+                        : "");
+                secondaryMeaningsLabel.setText(revealEn ? enText : "");
+                secondaryMeaningsHeadingLabel.setVisible(revealEn);
+                secondaryMeaningsHeadingLabel.setManaged(revealEn);
+                secondaryMeaningsLabel.setVisible(revealEn);
+                secondaryMeaningsLabel.setManaged(revealEn);
+            }
+        } else {
+            // Chế độ giao diện tiếng Anh: tuyệt đối không hiển thị nghĩa tiếng Việt
+            String enText = joinMeanings(entry.meaningsEn());
+            meaningsHeadingLabel.setText(localizationManager.get("dictionary.detail.meaningsEn"));
+            primaryMeaningsLabel.setText(enText.isBlank()
+                    ? localizationManager.get("dictionary.detail.enUnavailableOffline")
+                    : enText);
             secondaryMeaningsHeadingLabel.setText("");
             secondaryMeaningsLabel.setText("");
             secondaryMeaningsHeadingLabel.setVisible(false);
             secondaryMeaningsHeadingLabel.setManaged(false);
             secondaryMeaningsLabel.setVisible(false);
             secondaryMeaningsLabel.setManaged(false);
-        } else {
-            meaningsHeadingLabel.setText(localizationManager.get(
-                    viLocale ? "dictionary.detail.meaningsVi" : "dictionary.detail.meaningsEn"));
-            primaryMeaningsLabel.setText(primaryText);
-
-            boolean hasSecondary = !secondaryText.isBlank() && !secondaryText.equals(primaryText);
-            secondaryMeaningsHeadingLabel.setText(localizationManager.get(
-                    viLocale ? "dictionary.detail.meaningsEn" : "dictionary.detail.meaningsVi"));
-            secondaryMeaningsLabel.setText(secondaryText);
-            secondaryMeaningsHeadingLabel.setVisible(hasSecondary);
-            secondaryMeaningsHeadingLabel.setManaged(hasSecondary);
-            secondaryMeaningsLabel.setVisible(hasSecondary);
-            secondaryMeaningsLabel.setManaged(hasSecondary);
         }
 
         // Câu ví dụ minh họa
@@ -1156,17 +1292,24 @@ public class DictionaryController implements RefreshableView {
             exampleReadingLabel.setVisible(hasExReading);
             exampleReadingLabel.setManaged(hasExReading);
 
-            String exMeaning = viLocale
-                    ? firstNonBlank(entry.exampleMeaningVi(), entry.exampleMeaningEn())
-                    : firstNonBlank(entry.exampleMeaningEn(), entry.exampleMeaningVi());
+            String exVi = entry.exampleMeaningVi() == null ? "" : entry.exampleMeaningVi().trim();
+            String exEn = entry.exampleMeaningEn() == null ? "" : entry.exampleMeaningEn().trim();
+            String exMeaning;
+            if (viLocale) {
+                if (exVi.isBlank()) {
+                    exMeaning = exEn;
+                } else if (showEnglishMeanings && !exEn.isBlank() && !exEn.equals(exVi)) {
+                    exMeaning = exVi + "\n" + exEn;
+                } else {
+                    exMeaning = exVi;
+                }
+            } else {
+                exMeaning = exEn;
+            }
             exampleMeaningLabel.setText(exMeaning);
             exampleMeaningLabel.setVisible(!exMeaning.isBlank());
             exampleMeaningLabel.setManaged(!exMeaning.isBlank());
         }
-
-        // Dải nút chip chữ Hán có thể nhấp mở KanjiDetailDialog (kèm nét viết tay và bảng trắng)
-        populateKanjiChips(entry);
-        detailScrollPane.setVvalue(0.0);
     }
 
     private void populateKanjiChips(DictionaryEntry entry) {
@@ -1382,6 +1525,12 @@ public class DictionaryController implements RefreshableView {
         if (kanjiExampleWordsHintLabel != null) {
             localizationManager.bind(kanjiExampleWordsHintLabel, "dictionary.kanji.exampleWordsHint");
         }
+        if (toggleEnglishMeaningButton != null) {
+            localizationManager.bind(toggleEnglishMeaningButton, "dictionary.action.showEnglish");
+        }
+        if (toggleKanjiEnglishMeaningButton != null) {
+            localizationManager.bind(toggleKanjiEnglishMeaningButton, "dictionary.action.showEnglish");
+        }
     }
 
     private void refreshLocalizedState() {
@@ -1398,6 +1547,7 @@ public class DictionaryController implements RefreshableView {
             updatingSelectors = false;
         }
 
+        syncEnglishToggleButtons();
         updatePromptAndPlaceholder();
         resultsListView.refresh();
         kanjiResultsListView.refresh();
@@ -1411,6 +1561,8 @@ public class DictionaryController implements RefreshableView {
             displayKanjiDetails(selectedKanjiInfo);
         } else if (selectedEntry != null) {
             displayEntryDetails(selectedEntry);
+        } else if (selectedKanjiInfo != null && kanjiDetailContentBox.isVisible()) {
+            displayKanjiDetails(selectedKanjiInfo);
         }
     }
 
@@ -1564,10 +1716,12 @@ public class DictionaryController implements RefreshableView {
     }
 
     private String resolvePrimaryMeaningsText(DictionaryEntry entry) {
-        List<String> primary = isVietnameseLocale() ? entry.meaningsVi() : entry.meaningsEn();
-        List<String> fallback = isVietnameseLocale() ? entry.meaningsEn() : entry.meaningsVi();
-        String joined = joinMeanings(primary);
-        return joined.isBlank() ? joinMeanings(fallback) : joined;
+        if (isVietnameseLocale()) {
+            String vi = joinMeanings(entry.meaningsVi());
+            return vi.isBlank() ? joinMeanings(entry.meaningsEn()) : vi;
+        }
+        String en = joinMeanings(entry.meaningsEn());
+        return en.isBlank() ? localizationManager.get("dictionary.detail.enUnavailableOffline") : en;
     }
 
     private String formatPartOfSpeech(String pos) {
@@ -1700,8 +1854,9 @@ public class DictionaryController implements RefreshableView {
                 setGraphic(null);
                 return;
             }
+            boolean viLocale = isVietnameseLocale();
             kanjiLabel.setText(info.kanji());
-            String hv = String.join(", ", info.hanViet());
+            String hv = viLocale ? String.join(", ", info.hanViet()) : "";
             hanVietLabel.setText(hv);
             hanVietLabel.setVisible(!hv.isBlank());
             hanVietLabel.setManaged(!hv.isBlank());
@@ -1716,9 +1871,9 @@ public class DictionaryController implements RefreshableView {
             readingsLabel.setVisible(!readings.isBlank());
             readingsLabel.setManaged(!readings.isBlank());
 
-            String meaning = isVietnameseLocale()
+            String meaning = viLocale
                     ? firstNonBlank(joinMeanings(info.meaningsVi()), joinMeanings(info.meanings()))
-                    : firstNonBlank(joinMeanings(info.meanings()), joinMeanings(info.meaningsVi()));
+                    : joinMeanings(info.meanings());
             meaningLabel.setText(meaning);
 
             setText(null);

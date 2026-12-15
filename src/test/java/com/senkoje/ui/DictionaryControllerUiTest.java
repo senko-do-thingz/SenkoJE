@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.senkoje.app.ApplicationContainer;
+import com.senkoje.domain.model.DictionaryEntry;
 import com.senkoje.domain.model.DictionaryLanguage;
 import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.infrastructure.config.AppDataPathResolver;
@@ -13,6 +14,7 @@ import com.senkoje.presentation.controller.CardEditorDialog;
 import com.senkoje.presentation.controller.DictionaryController;
 import java.nio.file.Path;
 import java.time.Clock;
+import java.time.Instant;
 import java.util.List;
 import java.util.concurrent.Callable;
 import java.util.concurrent.CountDownLatch;
@@ -25,6 +27,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ToggleButton;
 import javafx.scene.layout.VBox;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -259,6 +262,215 @@ class DictionaryControllerUiTest {
                 assertTrue(allRowText.contains("愛する"), "Expected 愛する in example words: " + allRowText);
                 assertTrue(allRowText.contains("可愛い"), "Expected 可愛い in example words: " + allRowText);
                 assertTrue(allRowText.contains("愛情"), "Expected 愛情 in example words: " + allRowText);
+                return null;
+            });
+        }
+    }
+
+    @Test
+    void shouldShowVietnameseOnlyByDefaultWithEnglishToggleInViModeAndHideBothInEnMode(@TempDir Path tempDir)
+            throws Exception {
+        Path dbPath = tempDir.resolve("dictionary-ui-vi-en-toggle.db");
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                dbPath,
+                new AppDataPathResolver(),
+                Clock.system(ApplicationContainer.DEFAULT_TIMEZONE)
+        )) {
+            LoadedDictionaryView loaded = runOnFxThread(() -> {
+                container.getLocalizationManager().setLanguage("vi");
+                return loadDictionaryView(container);
+            });
+            DictionaryController controller = loaded.controller();
+            Parent root = loaded.root();
+
+            // 1. Chế độ tiếng Việt: tìm kiếm từ "学校" -> mặc định chỉ hiển thị tiếng Việt, nút bật tiếng Anh đang tắt
+            runOnFxThread(() -> {
+                controller.search("学校");
+                return null;
+            });
+            waitUntil(() -> controller.getSelectedEntry() != null
+                    && "学校".equals(controller.getSelectedEntry().term()));
+
+            runOnFxThread(() -> {
+                ToggleButton toggleBtn = (ToggleButton) root.lookup("#toggleEnglishMeaningButton");
+                Label primaryLbl = (Label) root.lookup("#primaryMeaningsLabel");
+                Label secondaryHeadingLbl = (Label) root.lookup("#secondaryMeaningsHeadingLabel");
+                Label secondaryLbl = (Label) root.lookup("#secondaryMeaningsLabel");
+                Label hanVietBadge = (Label) root.lookup("#detailHanVietBadge");
+
+                assertNotNull(toggleBtn);
+                assertTrue(toggleBtn.isVisible() && toggleBtn.isManaged(),
+                        "English toggle must be visible and managed in vi mode");
+                assertFalse(toggleBtn.isSelected(), "English toggle must be OFF by default");
+                assertTrue(primaryLbl.getText().contains("trường học"),
+                        "Expected Vietnamese meaning in primary label: " + primaryLbl.getText());
+                assertFalse(secondaryLbl.isVisible() || secondaryLbl.isManaged(),
+                        "Secondary English meanings must be hidden by default in vi mode");
+                assertFalse(secondaryHeadingLbl.isVisible() || secondaryHeadingLbl.isManaged());
+                assertTrue(hanVietBadge.isVisible(), "Han-Viet badge should be visible in vi mode");
+
+                // Bật nút Hiện nghĩa tiếng Anh -> nghĩa tiếng Anh hiển thị ngay lập tức
+                toggleBtn.fire();
+                assertTrue(toggleBtn.isSelected());
+                assertTrue(secondaryHeadingLbl.isVisible() && secondaryHeadingLbl.isManaged());
+                assertTrue(secondaryLbl.isVisible() && secondaryLbl.isManaged());
+                assertTrue(secondaryLbl.getText().toLowerCase().contains("school"),
+                        "Expected English meaning when toggle ON: " + secondaryLbl.getText());
+
+                // Tắt lại nút -> nghĩa tiếng Anh ẩn đi gọn gàng
+                toggleBtn.fire();
+                assertFalse(toggleBtn.isSelected());
+                assertFalse(secondaryLbl.isVisible() || secondaryLbl.isManaged());
+
+                // 2. Chuyển trực tiếp sang tiếng Anh (en) -> ẩn nút toggle, ẩn Hán-Việt, chỉ hiện nghĩa tiếng Anh
+                toggleBtn.fire(); // bật thử trước khi đổi ngôn ngữ để kiểm tra tự reset
+                container.getLocalizationManager().setLanguage("en");
+                assertFalse(toggleBtn.isVisible() || toggleBtn.isManaged(),
+                        "English toggle must be hidden and unmanaged in en mode");
+                assertFalse(toggleBtn.isSelected());
+                assertTrue(primaryLbl.getText().toLowerCase().contains("school"),
+                        "Expected English primary meaning in en mode: " + primaryLbl.getText());
+                assertFalse(primaryLbl.getText().contains("trường học"),
+                        "Vietnamese meaning must never leak in en mode");
+                assertFalse(secondaryLbl.isVisible() || secondaryLbl.isManaged());
+                assertFalse(hanVietBadge.isVisible() || hanVietBadge.isManaged(),
+                        "Han-Viet badge must be hidden in en mode");
+
+                // Đổi lại tiếng Việt -> nút toggle hiện lại ở trạng thái tắt mặc định
+                container.getLocalizationManager().setLanguage("vi");
+                assertTrue(toggleBtn.isVisible() && toggleBtn.isManaged());
+                assertFalse(toggleBtn.isSelected());
+                assertTrue(primaryLbl.getText().contains("trường học"));
+                assertFalse(secondaryLbl.isVisible() || secondaryLbl.isManaged());
+                return null;
+            });
+
+            // 3. Kiểm tra chế độ Chữ Hán (Kanji) với chữ "愛" trong cả vi và en
+            runOnFxThread(() -> {
+                controller.setSearchMode(DictionaryController.SearchMode.KANJI);
+                controller.search("愛");
+                return null;
+            });
+            waitUntil(() -> controller.getSelectedKanjiInfo() != null
+                    && "愛".equals(controller.getSelectedKanjiInfo().kanji()));
+
+            runOnFxThread(() -> {
+                ToggleButton kanjiToggle = (ToggleButton) root.lookup("#toggleKanjiEnglishMeaningButton");
+                Label kanjiPrimary = (Label) root.lookup("#kanjiDetailPrimaryMeaningsLabel");
+                Label kanjiSecondary = (Label) root.lookup("#kanjiDetailSecondaryMeaningsLabel");
+                Label kanjiHvBadge = (Label) root.lookup("#kanjiDetailHanVietBadge");
+
+                assertNotNull(kanjiToggle);
+                assertTrue(kanjiToggle.isVisible() && kanjiToggle.isManaged());
+                assertFalse(kanjiToggle.isSelected());
+                assertFalse(kanjiSecondary.isVisible() || kanjiSecondary.isManaged());
+                assertTrue(kanjiHvBadge.isVisible());
+
+                kanjiToggle.fire();
+                assertTrue(kanjiSecondary.isVisible() && kanjiSecondary.isManaged());
+                assertTrue(kanjiSecondary.getText().toLowerCase().contains("love"),
+                        "Expected English Kanji meaning when toggle ON: " + kanjiSecondary.getText());
+
+                kanjiToggle.fire();
+                assertFalse(kanjiSecondary.isVisible() || kanjiSecondary.isManaged());
+
+                // Chuyển sang tiếng Anh -> ẩn toggle, ẩn Hán-Việt, chỉ hiện nghĩa tiếng Anh
+                container.getLocalizationManager().setLanguage("en");
+                assertFalse(kanjiToggle.isVisible() || kanjiToggle.isManaged());
+                assertFalse(kanjiHvBadge.isVisible() || kanjiHvBadge.isManaged());
+                assertTrue(kanjiPrimary.getText().toLowerCase().contains("love"));
+                assertFalse(kanjiSecondary.isVisible() || kanjiSecondary.isManaged());
+                return null;
+            });
+
+            // 4. Trong chế độ tiếng Anh (en), mục từ EN không có meanings_en tuyệt đối không lộ nghĩa tiếng Việt
+            runOnFxThread(() -> {
+                controller.setSearchMode(DictionaryController.SearchMode.EN);
+                controller.search("abacus");
+                return null;
+            });
+            waitUntil(() -> controller.getSelectedEntry() != null
+                    && "abacus".equalsIgnoreCase(controller.getSelectedEntry().term()));
+
+            runOnFxThread(() -> {
+                ToggleButton toggleBtn = (ToggleButton) root.lookup("#toggleEnglishMeaningButton");
+                Label primaryLbl = (Label) root.lookup("#primaryMeaningsLabel");
+                Label secondaryLbl = (Label) root.lookup("#secondaryMeaningsLabel");
+
+                assertFalse(toggleBtn.isVisible() || toggleBtn.isManaged());
+                assertEquals(
+                        container.getLocalizationManager().get("dictionary.detail.enUnavailableOffline"),
+                        primaryLbl.getText()
+                );
+                assertFalse(secondaryLbl.isVisible() || secondaryLbl.isManaged());
+                return null;
+            });
+        }
+    }
+
+    @Test
+    void shouldFallbackSafelyToEnglishForOnlineUntranslatedEntryInViMode(@TempDir Path tempDir) throws Exception {
+        Path dbPath = tempDir.resolve("dictionary-ui-online-fallback.db");
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                dbPath,
+                new AppDataPathResolver(),
+                Clock.system(ApplicationContainer.DEFAULT_TIMEZONE)
+        )) {
+            // Lưu đệm một mục từ trực tuyến Jisho chưa có nghĩa tiếng Việt để kiểm tra cơ chế dự phòng an toàn
+            DictionaryEntry onlineOnlyEntry = new DictionaryEntry(
+                    "online:jisho:テスト語",
+                    DictionaryLanguage.JA,
+                    "テスト語",
+                    "てすとご",
+                    "テスト語[てすとご]",
+                    "",
+                    "",
+                    "noun",
+                    "",
+                    List.of(),
+                    List.of("untranslated online test word"),
+                    "",
+                    "",
+                    "",
+                    "",
+                    "てすとご",
+                    "てすとご",
+                    "tesutogo",
+                    List.of("語")
+            );
+            container.getDictionaryOnlineCacheRepository().saveEntries(
+                    DictionaryLanguage.JA,
+                    "テスト語",
+                    List.of(onlineOnlyEntry),
+                    "jisho",
+                    Instant.now()
+            );
+
+            LoadedDictionaryView loaded = runOnFxThread(() -> {
+                container.getLocalizationManager().setLanguage("vi");
+                return loadDictionaryView(container);
+            });
+            DictionaryController controller = loaded.controller();
+            Parent root = loaded.root();
+
+            runOnFxThread(() -> {
+                controller.search("テスト語");
+                return null;
+            });
+            waitUntil(() -> controller.getSelectedEntry() != null
+                    && "テスト語".equals(controller.getSelectedEntry().term()));
+
+            runOnFxThread(() -> {
+                Label headingLbl = (Label) root.lookup("#meaningsHeadingLabel");
+                Label primaryLbl = (Label) root.lookup("#primaryMeaningsLabel");
+                Label secondaryLbl = (Label) root.lookup("#secondaryMeaningsLabel");
+
+                assertEquals(
+                        container.getLocalizationManager().get("dictionary.detail.meaningsEnFallback"),
+                        headingLbl.getText()
+                );
+                assertTrue(primaryLbl.getText().contains("untranslated online test word"));
+                assertFalse(secondaryLbl.isVisible() || secondaryLbl.isManaged());
                 return null;
             });
         }

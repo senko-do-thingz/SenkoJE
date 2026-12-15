@@ -31,7 +31,7 @@ class OfflineDictionaryDatasetLoaderTest {
 
         assertEquals(DictionaryLanguage.JA, dataset.language());
         assertEquals("ja_dictionary_core", dataset.datasetKey());
-        assertFalse(dataset.version().isBlank());
+        assertEquals("1.2.0-vi-complete", dataset.version());
         assertTrue(dataset.entries().size() >= 2000,
                 "Expected expanded Japanese dictionary with at least 2,000 entries");
 
@@ -39,7 +39,7 @@ class OfflineDictionaryDatasetLoaderTest {
         Map<String, Integer> countsByLevel = new HashMap<>();
         Map<String, DictionaryEntry> byTerm = new HashMap<>();
 
-        int jaWithVietnameseCount = 0;
+        int missingViCount = 0;
         for (DictionaryEntry entry : dataset.entries()) {
             assertTrue(seenKeys.add(entry.entryKey()), "Duplicate JA entryKey: " + entry.entryKey());
             assertEquals(DictionaryLanguage.JA, entry.language());
@@ -50,16 +50,33 @@ class OfflineDictionaryDatasetLoaderTest {
             assertFalse(entry.compactRomajiKey().isBlank(), "JA compactRomajiKey must not be blank for " + entry.term());
             assertTrue(!entry.meaningsVi().isEmpty() || !entry.meaningsEn().isEmpty(),
                     "JA entry must have at least one non-empty meaning: " + entry.term());
-            if (!entry.meaningsVi().isEmpty()) {
-                jaWithVietnameseCount++;
+            if (entry.meaningsVi().isEmpty()) {
+                missingViCount++;
+            } else {
+                for (String viMeaning : entry.meaningsVi()) {
+                    assertFalse(viMeaning.isBlank(), "Blank Vietnamese meaning on " + entry.term());
+                    assertFalse(viMeaning.contains("\u2014") || viMeaning.contains("\u2013"),
+                            "Em/en-dash detected in Vietnamese meaning for " + entry.term() + ": " + viMeaning);
+                }
             }
 
             countsByLevel.merge(entry.level(), 1, Integer::sum);
             byTerm.putIfAbsent(entry.term(), entry);
         }
 
-        assertTrue(jaWithVietnameseCount >= 229,
-                "Expected at least 229 curated JA entries with verified Vietnamese meanings");
+        assertEquals(0, missingViCount,
+                "Expected 100% of Japanese dictionary entries to have non-empty meanings_vi");
+
+        // Xác minh mẫu từ đại diện xuyên suốt N5-N1 đều có nghĩa tiếng Việt chuẩn khác với tiếng Anh
+        for (String spotTerm : List.of("愛", "撃つ", "憂鬱", "学校", "経験", "影響", "把握", "概念", "妥当")) {
+            DictionaryEntry spot = byTerm.get(spotTerm);
+            assertNotNull(spot, "Missing spot-check JA entry: " + spotTerm);
+            assertFalse(spot.meaningsVi().isEmpty(), "Missing meanings_vi for " + spotTerm);
+            String viJoined = String.join("; ", spot.meaningsVi()).toLowerCase();
+            String enJoined = String.join("; ", spot.meaningsEn()).toLowerCase();
+            assertFalse(viJoined.equals(enJoined),
+                    "Vietnamese meaning must not be an untranslated English copy for " + spotTerm);
+        }
 
         // Xác minh đủ cả 5 trình độ JLPT N5-N1
         for (String level : List.of("N5", "N4", "N3", "N2", "N1")) {

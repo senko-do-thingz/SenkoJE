@@ -87,6 +87,28 @@ class KanjiDetailDialogUiTest {
                 assertTrue(viDarkContent.hanVietBadge().getText().contains("HỌC"));
                 assertFalse(viDarkContent.radicalsValue().getText().contains("Viking"));
                 assertFalse(viDarkContent.meaningsValue().getText().contains("Study"));
+                assertTrue(viDarkContent.toggleEnglishButton().isVisible()
+                        && viDarkContent.toggleEnglishButton().isManaged(),
+                        "English toggle must be visible in vi mode");
+                assertFalse(viDarkContent.toggleEnglishButton().isSelected(),
+                        "English toggle must be OFF by default");
+                assertFalse(viDarkContent.englishMeaningsValue().isVisible()
+                        || viDarkContent.englishMeaningsValue().isManaged(),
+                        "English meanings must be hidden by default in vi mode");
+
+                // Bật nút Hiện nghĩa tiếng Anh trong KanjiDetailDialog
+                viDarkContent.toggleEnglishButton().fire();
+                assertTrue(viDarkContent.englishMeaningsValue().isVisible()
+                        && viDarkContent.englishMeaningsValue().isManaged());
+                assertTrue(viDarkContent.englishMeaningsValue().getText().toLowerCase().contains("study"),
+                        "Expected English Kanji meaning when toggle ON: "
+                                + viDarkContent.englishMeaningsValue().getText());
+
+                // Tắt lại nút -> nghĩa tiếng Anh ẩn đi
+                viDarkContent.toggleEnglishButton().fire();
+                assertFalse(viDarkContent.englishMeaningsValue().isVisible()
+                        || viDarkContent.englishMeaningsValue().isManaged());
+
                 assertEquals(8, viDarkContent.strokeOrderView().getTotalStrokes());
                 assertEquals(8, viDarkContent.strokeOrderView().getVisibleStrokeCount());
                 viDarkContent.strokeOrderView().reset();
@@ -123,6 +145,11 @@ class KanjiDetailDialogUiTest {
                 assertEquals("4 strokes", enLightContent.strokesBadge().getText());
                 assertEquals("JLPT N5", enLightContent.jlptBadge().getText());
                 assertTrue(enLightContent.hanVietBadge().getText().isBlank());
+                assertFalse(enLightContent.toggleEnglishButton().isVisible()
+                        || enLightContent.toggleEnglishButton().isManaged(),
+                        "English toggle must be hidden and unmanaged in en mode");
+                assertFalse(enLightContent.englishMeaningsValue().isVisible()
+                        || enLightContent.englishMeaningsValue().isManaged());
                 assertTrue(enLightContent.radicalsValue().getText().contains("Sun"));
                 assertTrue(enLightContent.meaningsValue().getText().contains("Day"));
                 assertEquals(4, enLightContent.strokeOrderView().getTotalStrokes());

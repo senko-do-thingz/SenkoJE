@@ -1177,6 +1177,34 @@
     -fx-text-fill: -senko-text-secondary;
 }
 
+.dictionary-toggle-button {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-text-fill: -senko-text-secondary;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 4 10 4 10;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.dictionary-toggle-button:hover {
+    -fx-background-color: -senko-bg-hover;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.dictionary-toggle-button:selected {
+    -fx-background-color: rgba(88, 166, 255, 0.2);
+    -fx-text-fill: #79c0ff;
+    -fx-border-color: #58a6ff;
+}
+
+.dictionary-toggle-button:selected:hover {
+    -fx-background-color: rgba(88, 166, 255, 0.28);
+}
+
 /* Thư viện học liệu và Lý thuyết ngữ pháp (Dark Mode) */
 .library-tab-pane {
     -fx-background-color: transparent;

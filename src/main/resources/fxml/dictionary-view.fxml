@@ -9,6 +9,7 @@
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.SplitPane?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
@@ -131,14 +132,21 @@
                                 <padding>
                                     <Insets top="11" right="16" bottom="11" left="16"/>
                                 </padding>
-                                <Label fx:id="meaningsHeadingLabel" styleClass="dictionary-section-heading"
-                                       minHeight="-Infinity"/>
+                                <HBox alignment="CENTER_LEFT" spacing="8">
+                                    <Label fx:id="meaningsHeadingLabel" styleClass="dictionary-section-heading"
+                                           minHeight="-Infinity"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <ToggleButton fx:id="toggleEnglishMeaningButton"
+                                                  styleClass="dictionary-toggle-button"
+                                                  minWidth="-Infinity"
+                                                  onAction="#handleToggleEnglishMeanings"/>
+                                </HBox>
                                 <Label fx:id="primaryMeaningsLabel" styleClass="dictionary-primary-meaning"
                                        wrapText="true" minHeight="-Infinity"/>
                                 <Label fx:id="secondaryMeaningsHeadingLabel" styleClass="dictionary-sub-heading"
-                                       minHeight="-Infinity"/>
+                                       minHeight="-Infinity" visible="false" managed="false"/>
                                 <Label fx:id="secondaryMeaningsLabel" styleClass="dictionary-secondary-meaning"
-                                       wrapText="true" minHeight="-Infinity"/>
+                                       wrapText="true" minHeight="-Infinity" visible="false" managed="false"/>
                             </VBox>
 
                             <VBox fx:id="exampleSectionBox" spacing="6" styleClass="dictionary-section-card">
@@ -222,12 +230,19 @@
                                 <padding>
                                     <Insets top="11" right="16" bottom="11" left="16"/>
                                 </padding>
-                                <Label fx:id="kanjiDetailMeaningsHeadingLabel" styleClass="dictionary-section-heading"
-                                       minHeight="-Infinity"/>
+                                <HBox alignment="CENTER_LEFT" spacing="8">
+                                    <Label fx:id="kanjiDetailMeaningsHeadingLabel" styleClass="dictionary-section-heading"
+                                           minHeight="-Infinity"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <ToggleButton fx:id="toggleKanjiEnglishMeaningButton"
+                                                  styleClass="dictionary-toggle-button"
+                                                  minWidth="-Infinity"
+                                                  onAction="#handleToggleKanjiEnglishMeanings"/>
+                                </HBox>
                                 <Label fx:id="kanjiDetailPrimaryMeaningsLabel" styleClass="dictionary-primary-meaning"
                                        wrapText="true" minHeight="-Infinity"/>
                                 <Label fx:id="kanjiDetailSecondaryMeaningsLabel" styleClass="dictionary-secondary-meaning"
-                                       wrapText="true" minHeight="-Infinity"/>
+                                       wrapText="true" minHeight="-Infinity" visible="false" managed="false"/>
                             </VBox>
 
                             <VBox fx:id="kanjiDetailRadicalsBox" spacing="6" styleClass="dictionary-section-card">

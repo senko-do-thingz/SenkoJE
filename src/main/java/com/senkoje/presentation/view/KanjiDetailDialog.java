@@ -12,6 +12,7 @@ import com.senkoje.presentation.util.BackgroundTaskExecutor;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Supplier;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -23,6 +24,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ProgressIndicator;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Separator;
+import javafx.scene.control.ToggleButton;
 import javafx.scene.control.Tooltip;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.FlowPane;
@@ -297,13 +299,50 @@ public final class KanjiDetailDialog {
         VBox kunyomiBlock = new VBox(4, kunyomiHeading, kunyomiValue);
         kunyomiBlock.getStyleClass().add("study-detail-block");
 
+        boolean initialViLocale = "vi".equalsIgnoreCase(localizationManager.getLocale().getLanguage());
+
         Label meaningsHeading = new Label(localizationManager.get("kanji.dialog.meanings"));
         meaningsHeading.getStyleClass().add("study-detail-heading");
+        Region meaningsHeaderSpacer = new Region();
+        HBox.setHgrow(meaningsHeaderSpacer, Priority.ALWAYS);
+
+        // Nút bật/tắt nghĩa tiếng Anh tham khảo (mặc định tắt ở chế độ tiếng Việt, ẩn hoàn toàn ở chế độ tiếng Anh)
+        ToggleButton toggleEnglishButton = new ToggleButton(localizationManager.get("dictionary.action.showEnglish"));
+        toggleEnglishButton.setId("kanjiDialogToggleEnglishButton");
+        toggleEnglishButton.getStyleClass().add("dictionary-toggle-button");
+        toggleEnglishButton.setMinWidth(Region.USE_PREF_SIZE);
+        toggleEnglishButton.setSelected(false);
+        toggleEnglishButton.setVisible(initialViLocale);
+        toggleEnglishButton.setManaged(initialViLocale);
+
+        HBox meaningsHeaderRow = new HBox(8, meaningsHeading, meaningsHeaderSpacer, toggleEnglishButton);
+        meaningsHeaderRow.setAlignment(Pos.CENTER_LEFT);
+
         Label meaningsValue = new Label();
         meaningsValue.getStyleClass().add("study-detail-body");
         meaningsValue.setWrapText(true);
         meaningsValue.setMinHeight(Region.USE_PREF_SIZE);
-        VBox meaningsBlock = new VBox(4, meaningsHeading, meaningsValue);
+
+        Label englishMeaningsHeading = new Label(localizationManager.get("kanji.dialog.meaningsEn"));
+        englishMeaningsHeading.getStyleClass().add("dictionary-sub-heading");
+        englishMeaningsHeading.setVisible(false);
+        englishMeaningsHeading.setManaged(false);
+
+        Label englishMeaningsValue = new Label();
+        englishMeaningsValue.setId("kanjiDialogEnglishMeaningsValue");
+        englishMeaningsValue.getStyleClass().add("dictionary-secondary-meaning");
+        englishMeaningsValue.setWrapText(true);
+        englishMeaningsValue.setMinHeight(Region.USE_PREF_SIZE);
+        englishMeaningsValue.setVisible(false);
+        englishMeaningsValue.setManaged(false);
+
+        VBox meaningsBlock = new VBox(
+                4,
+                meaningsHeaderRow,
+                meaningsValue,
+                englishMeaningsHeading,
+                englishMeaningsValue
+        );
         meaningsBlock.getStyleClass().add("study-detail-block");
 
         // Bố trí 4 khối thông tin theo lưới 2x2 gọn gàng để hiển thị đầy đủ không bị cắt xén
@@ -357,7 +396,9 @@ public final class KanjiDetailDialog {
                         for (DictionaryEntry word : words) {
                             String meaning = viLocale
                                     ? (!word.meaningsVi().isEmpty() ? String.join("; ", word.meaningsVi()) : String.join("; ", word.meaningsEn()))
-                                    : (!word.meaningsEn().isEmpty() ? String.join("; ", word.meaningsEn()) : String.join("; ", word.meaningsVi()));
+                                    : (!word.meaningsEn().isEmpty()
+                                            ? String.join("; ", word.meaningsEn())
+                                            : localizationManager.get("dictionary.detail.enUnavailableOffline"));
                             String readingPart = word.reading().equals(word.term()) ? "" : " (" + word.reading() + ")";
                             String levelPart = word.level().isBlank() ? "" : " [" + word.level() + "]";
                             Label rowLbl = new Label(word.term() + readingPart + levelPart + " - " + meaning);
@@ -413,12 +454,63 @@ public final class KanjiDetailDialog {
             }
         };
 
+        AtomicReference<KanjiInfo> currentInfoRef = new AtomicReference<>();
+
+        Runnable updateMeaningsDisplay = () -> {
+            KanjiInfo info = currentInfoRef.get();
+            if (info == null) {
+                return;
+            }
+            boolean isVietnamese = "vi".equalsIgnoreCase(localizationManager.getLocale().getLanguage());
+            String none = localizationManager.get("common.none");
+            toggleEnglishButton.setVisible(isVietnamese);
+            toggleEnglishButton.setManaged(isVietnamese);
+            if (!isVietnamese) {
+                toggleEnglishButton.setSelected(false);
+                meaningsValue.setText(formatList(info.meanings(), ", ", none));
+                englishMeaningsValue.setText("");
+                englishMeaningsHeading.setVisible(false);
+                englishMeaningsHeading.setManaged(false);
+                englishMeaningsValue.setVisible(false);
+                englishMeaningsValue.setManaged(false);
+                return;
+            }
+
+            if (!info.meaningsVi().isEmpty()) {
+                meaningsValue.setText(formatList(info.meaningsVi(), ", ", none));
+                boolean showEn = toggleEnglishButton.isSelected() && !info.meanings().isEmpty();
+                englishMeaningsValue.setText(showEn ? formatList(info.meanings(), ", ", none) : "");
+                englishMeaningsHeading.setVisible(showEn);
+                englishMeaningsHeading.setManaged(showEn);
+                englishMeaningsValue.setVisible(showEn);
+                englishMeaningsValue.setManaged(showEn);
+            } else if (!info.meanings().isEmpty()) {
+                meaningsValue.setText(formatList(info.meanings(), ", ", none)
+                        + " " + localizationManager.get("kanji.dialog.englishFallbackNote"));
+                englishMeaningsValue.setText("");
+                englishMeaningsHeading.setVisible(false);
+                englishMeaningsHeading.setManaged(false);
+                englishMeaningsValue.setVisible(false);
+                englishMeaningsValue.setManaged(false);
+            } else {
+                meaningsValue.setText(none);
+                englishMeaningsValue.setText("");
+                englishMeaningsHeading.setVisible(false);
+                englishMeaningsHeading.setManaged(false);
+                englishMeaningsValue.setVisible(false);
+                englishMeaningsValue.setManaged(false);
+            }
+        };
+
+        toggleEnglishButton.selectedProperty().addListener((obs, oldVal, newVal) -> updateMeaningsDisplay.run());
+
         java.util.function.Consumer<Optional<KanjiInfo>> applyResult = resultOpt -> {
             loadingRow.setVisible(false);
             loadingRow.setManaged(false);
             fetchOnlineButton.setDisable(!kanjiLookupService.isOnlineLookupEnabled());
 
             if (resultOpt.isEmpty()) {
+                currentInfoRef.set(null);
                 strokeOrderView.setStrokePaths(List.of());
                 detailsBox.setVisible(false);
                 detailsBox.setManaged(false);
@@ -430,6 +522,7 @@ public final class KanjiDetailDialog {
             }
 
             KanjiInfo info = resultOpt.get();
+            currentInfoRef.set(info);
             badgeFlow.getChildren().clear();
 
             applySourceBadge(sourceBadge, info.source(), localizationManager);
@@ -463,19 +556,10 @@ public final class KanjiDetailDialog {
             if (isVietnamese) {
                 List<String> displayRadicals = info.radicalsVi().isEmpty() ? info.radicals() : info.radicalsVi();
                 radicalsValue.setText(formatList(displayRadicals, ", ", none));
-
-                if (!info.meaningsVi().isEmpty()) {
-                    meaningsValue.setText(formatList(info.meaningsVi(), ", ", none));
-                } else if (!info.meanings().isEmpty()) {
-                    meaningsValue.setText(formatList(info.meanings(), ", ", none)
-                            + " " + localizationManager.get("kanji.dialog.englishFallbackNote"));
-                } else {
-                    meaningsValue.setText(none);
-                }
             } else {
                 radicalsValue.setText(formatList(info.radicals(), ", ", none));
-                meaningsValue.setText(formatList(info.meanings(), ", ", none));
             }
+            updateMeaningsDisplay.run();
             onyomiValue.setText(formatList(info.onyomi(), " / ", none));
             kunyomiValue.setText(formatList(info.kunyomi(), " / ", none));
 
@@ -533,6 +617,8 @@ public final class KanjiDetailDialog {
                 onyomiValue,
                 kunyomiValue,
                 meaningsValue,
+                toggleEnglishButton,
+                englishMeaningsValue,
                 fetchOnlineButton,
                 detailsBox,
                 statusMessageLabel
@@ -671,6 +757,8 @@ public final class KanjiDetailDialog {
             Label onyomiValue,
             Label kunyomiValue,
             Label meaningsValue,
+            ToggleButton toggleEnglishButton,
+            Label englishMeaningsValue,
             Button fetchOnlineButton,
             VBox detailsBox,
             Label statusMessageLabel

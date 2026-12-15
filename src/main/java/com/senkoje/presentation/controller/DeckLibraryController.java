@@ -10,6 +10,7 @@ import com.senkoje.domain.repository.ReviewStateRepository;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.RefreshableView;
 import com.senkoje.presentation.theme.MotionHelper;
+import com.senkoje.presentation.theme.SakuraHoverEffectHelper;
 import com.senkoje.presentation.theme.ThemeManager;
 import com.senkoje.presentation.theme.VectorIconHelper;
 import com.senkoje.presentation.theme.VectorIconHelper.Icon;
@@ -459,6 +460,11 @@ public class DeckLibraryController implements RefreshableView {
         VBox cardBox = new VBox(12, headerRow, descriptionLabel, statsRow, masteryBar, verticalSpacer, actionsRow);
         cardBox.getStyleClass().add("deck-bento-card");
         cardBox.setMaxWidth(Double.MAX_VALUE);
+        SakuraHoverEffectHelper.installCursorGlow(cardBox);
+        SakuraHoverEffectHelper.installCursorGlow(settingsButton);
+        SakuraHoverEffectHelper.installCursorGlow(editButton);
+        SakuraHoverEffectHelper.installCursorGlow(renameButton);
+        SakuraHoverEffectHelper.installCursorGlow(duplicateButton);
         return cardBox;
     }
 

@@ -14,6 +14,7 @@ import com.senkoje.domain.model.Deck;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.RefreshableView;
 import com.senkoje.presentation.theme.MotionHelper;
+import com.senkoje.presentation.theme.SakuraHoverEffectHelper;
 import com.senkoje.presentation.theme.ThemeManager;
 import com.senkoje.presentation.theme.VectorIconHelper;
 import com.senkoje.presentation.theme.VectorIconHelper.Icon;
@@ -36,6 +37,7 @@ import javafx.scene.control.ListCell;
 import javafx.scene.control.SelectionMode;
 import javafx.scene.control.Separator;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
@@ -605,6 +607,11 @@ public class CardBrowserController implements RefreshableView {
     private void configureTable() {
         cardsTable.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
         cardsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
+        cardsTable.setRowFactory(table -> {
+            TableRow<Card> row = new TableRow<>();
+            SakuraHoverEffectHelper.installCursorGlow(row);
+            return row;
+        });
 
         termColumn.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().term()));
         readingColumn.setCellValueFactory(cell -> new SimpleStringProperty(

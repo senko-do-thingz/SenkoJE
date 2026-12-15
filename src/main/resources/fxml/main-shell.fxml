@@ -33,28 +33,32 @@
 
             <Region styleClass="sidebar-divider"/>
 
-            <VBox fx:id="navigationList" spacing="5" VBox.vgrow="ALWAYS">
-                <Button fx:id="navDashboardButton" styleClass="nav-button" maxWidth="Infinity"
-                        onAction="#handleNavigateDashboard"/>
-                <Button fx:id="navDecksButton" styleClass="nav-button" maxWidth="Infinity"
-                        onAction="#handleNavigateDecks"/>
-                <Button fx:id="navStudyButton" styleClass="nav-button" maxWidth="Infinity"
-                        onAction="#handleNavigateStudy"/>
-                <Button fx:id="navReadingButton" styleClass="nav-button" maxWidth="Infinity"
-                        onAction="#handleNavigateReading"/>
-                <Button fx:id="navDictionaryButton" styleClass="nav-button" maxWidth="Infinity"
-                        onAction="#handleNavigateDictionary"/>
-                <Button fx:id="navLibraryButton" styleClass="nav-button" maxWidth="Infinity"
-                        onAction="#handleNavigateLibrary"/>
-                <Button fx:id="navCardsButton" styleClass="nav-button" maxWidth="Infinity"
-                        onAction="#handleNavigateCards"/>
-                <Button fx:id="navImportExportButton" styleClass="nav-button" maxWidth="Infinity"
-                        onAction="#handleNavigateImportExport"/>
-                <Region VBox.vgrow="ALWAYS"/>
-                <Region styleClass="sidebar-divider"/>
-                <Button fx:id="navSettingsButton" styleClass="nav-button" maxWidth="Infinity"
-                        onAction="#handleNavigateSettings"/>
-            </VBox>
+            <StackPane fx:id="navLayerHost" VBox.vgrow="ALWAYS">
+                <Region fx:id="sidebarHoverPill" styleClass="sidebar-hover-pill"
+                        mouseTransparent="true" managed="false" opacity="0.0"/>
+                <VBox fx:id="navigationList" spacing="5">
+                    <Button fx:id="navDashboardButton" styleClass="nav-button" maxWidth="Infinity"
+                            onAction="#handleNavigateDashboard"/>
+                    <Button fx:id="navDecksButton" styleClass="nav-button" maxWidth="Infinity"
+                            onAction="#handleNavigateDecks"/>
+                    <Button fx:id="navStudyButton" styleClass="nav-button" maxWidth="Infinity"
+                            onAction="#handleNavigateStudy"/>
+                    <Button fx:id="navReadingButton" styleClass="nav-button" maxWidth="Infinity"
+                            onAction="#handleNavigateReading"/>
+                    <Button fx:id="navDictionaryButton" styleClass="nav-button" maxWidth="Infinity"
+                            onAction="#handleNavigateDictionary"/>
+                    <Button fx:id="navLibraryButton" styleClass="nav-button" maxWidth="Infinity"
+                            onAction="#handleNavigateLibrary"/>
+                    <Button fx:id="navCardsButton" styleClass="nav-button" maxWidth="Infinity"
+                            onAction="#handleNavigateCards"/>
+                    <Button fx:id="navImportExportButton" styleClass="nav-button" maxWidth="Infinity"
+                            onAction="#handleNavigateImportExport"/>
+                    <Region VBox.vgrow="ALWAYS"/>
+                    <Region styleClass="sidebar-divider"/>
+                    <Button fx:id="navSettingsButton" styleClass="nav-button" maxWidth="Infinity"
+                            onAction="#handleNavigateSettings"/>
+                </VBox>
+            </StackPane>
         </VBox>
     </left>
 

@@ -2,6 +2,7 @@ package com.senkoje.presentation.component;
 
 import com.senkoje.infrastructure.nlp.FuriganaPart;
 import com.senkoje.infrastructure.nlp.FuriganaSegment;
+import com.senkoje.presentation.theme.SakuraHoverEffectHelper;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -205,6 +206,7 @@ public class FuriganaView extends VBox {
 
         if (segment.isInspectable()) {
             tokenBox.getStyleClass().add("furigana-token");
+            SakuraHoverEffectHelper.installCursorGlow(tokenBox);
             if (segment.customEdited()) {
                 tokenBox.getStyleClass().add("furigana-token-edited");
             }

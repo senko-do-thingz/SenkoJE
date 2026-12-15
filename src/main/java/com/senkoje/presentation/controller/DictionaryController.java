@@ -23,6 +23,7 @@ import com.senkoje.presentation.component.TtsSpeedSelector;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.RefreshableView;
 import com.senkoje.presentation.theme.MotionHelper;
+import com.senkoje.presentation.theme.SakuraHoverEffectHelper;
 import com.senkoje.presentation.theme.ThemeManager;
 import com.senkoje.presentation.theme.VectorIconHelper;
 import com.senkoje.presentation.theme.VectorIconHelper.Icon;
@@ -993,6 +994,7 @@ public class DictionaryController implements RefreshableView {
             cardBtn.setMinWidth(Region.USE_PREF_SIZE);
             cardBtn.setOnAction(event -> openKanjiInspector(info.kanji()));
             MotionHelper.installTactileFeedback(cardBtn);
+            SakuraHoverEffectHelper.installCursorGlow(cardBtn);
             queryKanjiChipsPane.getChildren().add(cardBtn);
         }
         queryKanjiStripBox.setVisible(true);
@@ -1129,6 +1131,7 @@ public class DictionaryController implements RefreshableView {
             HBox row = new HBox(10);
             row.setAlignment(Pos.CENTER_LEFT);
             row.getStyleClass().add("dictionary-example-word-row");
+            SakuraHoverEffectHelper.installCursorGlow(row);
 
             VBox textCol = new VBox(2);
             HBox.setHgrow(textCol, Priority.ALWAYS);
@@ -1803,6 +1806,7 @@ public class DictionaryController implements RefreshableView {
 
         private DictionaryEntryListCell() {
             container.getStyleClass().addAll("dictionary-result-cell", "dictionary-list-card");
+            SakuraHoverEffectHelper.installCursorGlow(container);
             topRow.setAlignment(Pos.CENTER_LEFT);
             HBox.setHgrow(spacer, Priority.ALWAYS);
 
@@ -1864,6 +1868,7 @@ public class DictionaryController implements RefreshableView {
 
         private KanjiInfoListCell() {
             container.getStyleClass().addAll("dictionary-result-cell", "dictionary-list-card");
+            SakuraHoverEffectHelper.installCursorGlow(container);
             topRow.setAlignment(Pos.CENTER_LEFT);
             HBox.setHgrow(spacer, Priority.ALWAYS);
 

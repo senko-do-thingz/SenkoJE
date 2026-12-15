@@ -22,6 +22,7 @@ import com.senkoje.presentation.component.TtsSpeedSelector;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.RefreshableView;
 import com.senkoje.presentation.theme.MotionHelper;
+import com.senkoje.presentation.theme.SakuraHoverEffectHelper;
 import com.senkoje.presentation.theme.ThemeManager;
 import com.senkoje.presentation.theme.VectorIconHelper;
 import com.senkoje.presentation.theme.VectorIconHelper.Icon;
@@ -517,6 +518,7 @@ public class CurriculumLibraryController implements RefreshableView {
                 }
                 VBox cellBox = new VBox(4);
                 cellBox.getStyleClass().add("dictionary-list-card");
+                SakuraHoverEffectHelper.installCursorGlow(cellBox);
                 cellBox.prefWidthProperty().bind(listView.widthProperty().subtract(24));
                 cellBox.maxWidthProperty().bind(listView.widthProperty().subtract(24));
 
@@ -728,6 +730,7 @@ public class CurriculumLibraryController implements RefreshableView {
                 chip.setMinWidth(Region.USE_PREF_SIZE);
                 chip.setOnAction(event -> openKanjiInspector(kanji));
                 MotionHelper.installTactileFeedback(chip);
+                SakuraHoverEffectHelper.installCursorGlow(chip);
                 grammarKanjiChipsPane.getChildren().add(chip);
             }
             grammarKanjiSectionBox.setVisible(true);
@@ -779,6 +782,7 @@ public class CurriculumLibraryController implements RefreshableView {
             HBox card = new HBox(16);
             card.setAlignment(Pos.CENTER_LEFT);
             card.getStyleClass().add("library-pack-card");
+            SakuraHoverEffectHelper.installCursorGlow(card);
 
             VBox infoBox = new VBox(6);
             HBox.setHgrow(infoBox, Priority.ALWAYS);

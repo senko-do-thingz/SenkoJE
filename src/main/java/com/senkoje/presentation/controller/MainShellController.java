@@ -6,10 +6,12 @@ import com.senkoje.presentation.navigation.NavigationSection;
 import com.senkoje.presentation.navigation.RefreshableView;
 import com.senkoje.presentation.theme.AppIconHelper;
 import com.senkoje.presentation.theme.MotionHelper;
+import com.senkoje.presentation.theme.SakuraHoverEffectHelper;
 import com.senkoje.presentation.theme.VectorIconHelper;
 import com.senkoje.presentation.theme.VectorIconHelper.Icon;
 import java.io.IOException;
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import javafx.beans.binding.Bindings;
@@ -29,8 +31,10 @@ import javafx.scene.control.Tooltip;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.Parent;
 import javafx.scene.shape.Circle;
 
 /**
@@ -99,7 +103,15 @@ public class MainShellController {
     private Button navSettingsButton;
 
     @FXML
+    private StackPane navLayerHost;
+
+    @FXML
+    private Region sidebarHoverPill;
+
+    @FXML
     private StackPane contentHost;
+
+    private Region cursorAmbientAura;
 
     /**
      * Khởi tạo bộ điều khiển khung chính với bộ chứa phụ thuộc của ứng dụng.
@@ -139,6 +151,12 @@ public class MainShellController {
 
         configureNavigationIcons();
         configureSidebarBindings();
+        SakuraHoverEffectHelper.bindThemeReset(container.getThemeManager());
+        if (navLayerHost != null && sidebarHoverPill != null) {
+            SakuraHoverEffectHelper.installSidebarHoverPill(
+                    navLayerHost, sidebarHoverPill, List.copyOf(navigationButtons.values()));
+        }
+        cursorAmbientAura = SakuraHoverEffectHelper.installWorkspaceAmbientAura(contentHost);
         navigateTo(NavigationSection.DASHBOARD);
     }
 
@@ -212,9 +230,14 @@ public class MainShellController {
             }
         }
         LoadedView view = loadedViews.computeIfAbsent(section, this::loadSectionView);
-        contentHost.getChildren().setAll(view.node());
+        if (cursorAmbientAura != null) {
+            contentHost.getChildren().setAll(cursorAmbientAura, view.node());
+        } else {
+            contentHost.getChildren().setAll(view.node());
+        }
         activeSection.set(section);
         updateActiveButtonStyles(section);
+        SakuraHoverEffectHelper.fadeOutSidebarPill(sidebarHoverPill, false);
 
         if (previous != null && previous != section) {
             MotionHelper.animateScreenEnter(view.node());
@@ -492,6 +515,22 @@ public class MainShellController {
         loader.setControllerFactory(type -> controller);
         try {
             Node root = loader.load();
+            if (root instanceof Parent parentRoot) {
+                SakuraHoverEffectHelper.installCursorGlowInSubtree(
+                        parentRoot,
+                        "metric-card",
+                        "card-panel",
+                        "focus-card",
+                        "session-row-card",
+                        "deck-bento-card",
+                        "dictionary-section-card",
+                        "dictionary-list-card",
+                        "library-pack-card",
+                        "kanji-chip",
+                        "secondary-button",
+                        "study-rate-button"
+                );
+            }
             return new LoadedView(root, controller);
         } catch (IOException exception) {
             throw new IllegalStateException("Failed to load FXML view: " + fxmlPath, exception);

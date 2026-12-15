@@ -21,7 +21,10 @@ import com.senkoje.infrastructure.tts.TtsPlaybackResult;
 import com.senkoje.presentation.component.TtsSpeedSelector;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.RefreshableView;
+import com.senkoje.presentation.theme.MotionHelper;
 import com.senkoje.presentation.theme.ThemeManager;
+import com.senkoje.presentation.theme.VectorIconHelper;
+import com.senkoje.presentation.theme.VectorIconHelper.Icon;
 import com.senkoje.presentation.util.BackgroundTaskExecutor;
 import com.senkoje.presentation.util.DialogHelper;
 import com.senkoje.presentation.view.KanjiDetailDialog;
@@ -265,6 +268,8 @@ public class CurriculumLibraryController implements RefreshableView {
 
     @FXML
     private void initialize() {
+        grammarClearButton.setGraphic(VectorIconHelper.createIcon(Icon.CLEAR, 14.0));
+        MotionHelper.installTactileFeedback(addGrammarCardButton);
         bindStaticLocalization();
         configureTtsSpeedSelector();
         configureGrammarControls();
@@ -510,9 +515,10 @@ public class CurriculumLibraryController implements RefreshableView {
                     setText(null);
                     return;
                 }
-                VBox cellBox = new VBox(3);
-                cellBox.prefWidthProperty().bind(listView.widthProperty().subtract(30));
-                cellBox.maxWidthProperty().bind(listView.widthProperty().subtract(30));
+                VBox cellBox = new VBox(4);
+                cellBox.getStyleClass().add("dictionary-list-card");
+                cellBox.prefWidthProperty().bind(listView.widthProperty().subtract(24));
+                cellBox.maxWidthProperty().bind(listView.widthProperty().subtract(24));
 
                 HBox topRow = new HBox(8);
                 topRow.setAlignment(Pos.CENTER_LEFT);
@@ -718,9 +724,10 @@ public class CurriculumLibraryController implements RefreshableView {
         if (point.language() == TargetLanguage.JA && !allKanji.isEmpty() && kanjiLookupService != null) {
             for (String kanji : allKanji) {
                 Button chip = new Button(kanji);
-                chip.getStyleClass().add("kanji-chip-button");
+                chip.getStyleClass().add("kanji-chip");
                 chip.setMinWidth(Region.USE_PREF_SIZE);
                 chip.setOnAction(event -> openKanjiInspector(kanji));
+                MotionHelper.installTactileFeedback(chip);
                 grammarKanjiChipsPane.getChildren().add(chip);
             }
             grammarKanjiSectionBox.setVisible(true);
@@ -731,6 +738,7 @@ public class CurriculumLibraryController implements RefreshableView {
         }
 
         grammarDetailScrollPane.setVvalue(0.0);
+        MotionHelper.animateContentSwap(grammarDetailContentBox);
     }
 
     private void showEmptyGrammarDetail() {

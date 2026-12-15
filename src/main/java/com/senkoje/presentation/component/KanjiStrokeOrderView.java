@@ -1,6 +1,7 @@
 package com.senkoje.presentation.component;
 
 import com.senkoje.presentation.i18n.LocalizationManager;
+import com.senkoje.presentation.theme.MotionHelper;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -455,8 +456,7 @@ public class KanjiStrokeOrderView extends VBox {
 
     private void updateStepsStripVisibility() {
         boolean show = showStepsToggle.isSelected() && !strokePaths.isEmpty();
-        stepsStrip.setVisible(show);
-        stepsStrip.setManaged(show);
+        MotionHelper.animateVisibility(stepsStrip, show);
     }
 
     private void animateNextStroke() {

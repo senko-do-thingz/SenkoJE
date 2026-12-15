@@ -22,7 +22,10 @@ import com.senkoje.infrastructure.tts.TtsPlaybackResult;
 import com.senkoje.presentation.component.TtsSpeedSelector;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.RefreshableView;
+import com.senkoje.presentation.theme.MotionHelper;
 import com.senkoje.presentation.theme.ThemeManager;
+import com.senkoje.presentation.theme.VectorIconHelper;
+import com.senkoje.presentation.theme.VectorIconHelper.Icon;
 import com.senkoje.presentation.util.BackgroundTaskExecutor;
 import com.senkoje.presentation.util.DialogHelper;
 import com.senkoje.presentation.view.KanjiDetailDialog;
@@ -347,6 +350,7 @@ public class DictionaryController implements RefreshableView {
 
     @FXML
     private void initialize() {
+        configureActionIconsAndMotion();
         bindStaticLocalization();
         configureTtsSpeedSelector();
         configureLanguageSelector();
@@ -368,6 +372,28 @@ public class DictionaryController implements RefreshableView {
         if (ttsSpeedSelector != null) {
             ttsSpeedSelector.syncFromSettings();
         }
+    }
+
+    private void configureActionIconsAndMotion() {
+        searchButton.setGraphic(VectorIconHelper.createIcon(Icon.SEARCH, 15.0, "vector-icon-white"));
+        if (searchOnlineButton != null) {
+            searchOnlineButton.setGraphic(VectorIconHelper.createIcon(Icon.GLOBE, 15.0));
+        }
+        clearButton.setGraphic(VectorIconHelper.createIcon(Icon.CLEAR, 14.0));
+        speakTermButton.setGraphic(VectorIconHelper.createIcon(Icon.SPEAKER, 15.0));
+        openKanjiBoardButton.setGraphic(VectorIconHelper.createIcon(Icon.EDIT, 15.0));
+
+        // Nút phát âm câu ví dụ dạng tròn nổi bật theo phong cách Hanami Studio
+        speakExampleButton.setText("");
+        speakExampleButton.setGraphic(VectorIconHelper.createIcon(Icon.PLAY_SOLID, 14.0, "vector-icon-solid-white"));
+        Tooltip exampleTip = new Tooltip();
+        localizationManager.bindTooltip(exampleTip, "dictionary.action.listenExample");
+        speakExampleButton.setTooltip(exampleTip);
+
+        MotionHelper.installTactileFeedback(searchButton);
+        MotionHelper.installTactileFeedback(addToDeckButton);
+        MotionHelper.installTactileFeedback(addKanjiToDeckButton);
+        MotionHelper.installTactileFeedback(speakExampleButton);
     }
 
     private void configureTtsSpeedSelector() {
@@ -946,14 +972,27 @@ public class DictionaryController implements RefreshableView {
         }
         boolean viLocale = isVietnameseLocale();
         for (KanjiInfo info : queryKanji) {
-            String hv = (viLocale && !info.hanViet().isEmpty()) ? " - " + String.join(", ", info.hanViet()) : "";
+            String hv = (viLocale && !info.hanViet().isEmpty()) ? String.join(", ", info.hanViet()) : "";
             String strokesText = info.strokes() > 0
-                    ? " (" + localizationManager.get("dictionary.kanji.strokes", info.strokes()) + ")"
+                    ? localizationManager.get("dictionary.kanji.strokes", info.strokes())
                     : "";
-            Button cardBtn = new Button(info.kanji() + hv + strokesText);
+            String meta = hv.isBlank()
+                    ? strokesText
+                    : (strokesText.isBlank() ? hv : hv + " - " + strokesText);
+
+            Label glyphLbl = new Label(info.kanji());
+            glyphLbl.getStyleClass().add("dictionary-kanji-glyph");
+            Label metaLbl = new Label(meta);
+            metaLbl.getStyleClass().add("dictionary-kanji-meta");
+            HBox cardContent = new HBox(10, glyphLbl, metaLbl);
+            cardContent.setAlignment(Pos.CENTER_LEFT);
+
+            Button cardBtn = new Button();
+            cardBtn.setGraphic(cardContent);
             cardBtn.getStyleClass().add("dictionary-kanji-card-button");
             cardBtn.setMinWidth(Region.USE_PREF_SIZE);
             cardBtn.setOnAction(event -> openKanjiInspector(info.kanji()));
+            MotionHelper.installTactileFeedback(cardBtn);
             queryKanjiChipsPane.getChildren().add(cardBtn);
         }
         queryKanjiStripBox.setVisible(true);
@@ -1020,6 +1059,7 @@ public class DictionaryController implements RefreshableView {
 
         loadKanjiExampleWordsAsync(info.kanji());
         detailScrollPane.setVvalue(0.0);
+        MotionHelper.animateContentSwap(kanjiDetailContentBox);
     }
 
     private void updateKanjiMeaningsSection(KanjiInfo info) {
@@ -1233,6 +1273,7 @@ public class DictionaryController implements RefreshableView {
         // Dải nút chip chữ Hán có thể nhấp mở KanjiDetailDialog (kèm nét viết tay và bảng trắng)
         populateKanjiChips(entry);
         detailScrollPane.setVvalue(0.0);
+        MotionHelper.animateContentSwap(detailContentBox);
     }
 
     private void updateEntryMeaningAndExampleSection(DictionaryEntry entry) {
@@ -1506,7 +1547,6 @@ public class DictionaryController implements RefreshableView {
         localizationManager.bind(detailEmptyTitleLabel, "dictionary.empty.detailTitle");
         localizationManager.bind(detailEmptyDescriptionLabel, "dictionary.empty.detailDescription");
         localizationManager.bind(speakTermButton, "dictionary.action.listen");
-        localizationManager.bind(speakExampleButton, "dictionary.action.listenExample");
         localizationManager.bind(addToDeckButton, "dictionary.action.addToDeck");
         localizationManager.bind(exampleHeadingLabel, "dictionary.detail.exampleHeading");
         localizationManager.bind(kanjiSectionHeadingLabel, "dictionary.detail.kanjiHeading");
@@ -1762,7 +1802,7 @@ public class DictionaryController implements RefreshableView {
         private final Label meaningLabel = new Label();
 
         private DictionaryEntryListCell() {
-            container.getStyleClass().add("dictionary-result-cell");
+            container.getStyleClass().addAll("dictionary-result-cell", "dictionary-list-card");
             topRow.setAlignment(Pos.CENTER_LEFT);
             HBox.setHgrow(spacer, Priority.ALWAYS);
 
@@ -1823,7 +1863,7 @@ public class DictionaryController implements RefreshableView {
         private final Label meaningLabel = new Label();
 
         private KanjiInfoListCell() {
-            container.getStyleClass().add("dictionary-result-cell");
+            container.getStyleClass().addAll("dictionary-result-cell", "dictionary-list-card");
             topRow.setAlignment(Pos.CENTER_LEFT);
             HBox.setHgrow(spacer, Priority.ALWAYS);
 

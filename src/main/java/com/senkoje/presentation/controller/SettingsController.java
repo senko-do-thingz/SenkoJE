@@ -12,7 +12,10 @@ import com.senkoje.infrastructure.tts.TtsManager;
 import com.senkoje.infrastructure.tts.TtsVoice;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.RefreshableView;
+import com.senkoje.presentation.theme.MotionHelper;
 import com.senkoje.presentation.theme.ThemeManager;
+import com.senkoje.presentation.theme.VectorIconHelper;
+import com.senkoje.presentation.theme.VectorIconHelper.Icon;
 import com.senkoje.presentation.util.BackgroundTaskExecutor;
 import com.senkoje.presentation.util.DialogHelper;
 import java.nio.file.Path;
@@ -237,6 +240,15 @@ public class SettingsController implements RefreshableView {
 
     @FXML
     private void initialize() {
+        testTtsButton.setGraphic(VectorIconHelper.createIcon(Icon.SPEAKER, 15.0));
+        saveTtsButton.setGraphic(VectorIconHelper.createIcon(Icon.CHECK, 15.0, "vector-icon-white"));
+        saveTypingButton.setGraphic(VectorIconHelper.createIcon(Icon.CHECK, 15.0, "vector-icon-white"));
+        saveSrsButton.setGraphic(VectorIconHelper.createIcon(Icon.CHECK, 15.0, "vector-icon-white"));
+        backupButton.setGraphic(VectorIconHelper.createIcon(Icon.FOLDER, 15.0));
+        restoreButton.setGraphic(VectorIconHelper.createIcon(Icon.REFRESH, 15.0));
+        MotionHelper.installTactileFeedback(saveTtsButton);
+        MotionHelper.installTactileFeedback(saveTypingButton);
+        MotionHelper.installTactileFeedback(saveSrsButton);
         bindLocalizedLabels();
         configureSelectors();
         databasePathValueLabel.setText(databasePath.toString());

@@ -65,7 +65,7 @@
 
                 <Label fx:id="speechRateFieldLabel" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
                 <Slider fx:id="speechRateSlider" min="0.5" max="2.0" value="1.0" majorTickUnit="0.5"
-                        minorTickCount="4" showTickLabels="true" showTickMarks="true"
+                        minorTickCount="4" showTickLabels="true" showTickMarks="true" maxWidth="320"
                         GridPane.columnIndex="1" GridPane.rowIndex="1"/>
 
                 <Label fx:id="jaVoiceFieldLabel" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
@@ -156,7 +156,7 @@
                 <Label text="SenkoJE" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
 
                 <Label fx:id="aboutVersionLabel" styleClass="muted-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
-                <Label text="0.1.0-SNAPSHOT" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <Label text="1.2.0" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
 
                 <Label fx:id="aboutAuthorLabel" styleClass="muted-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
                 <Label text="senko-do-thingz" GridPane.columnIndex="1" GridPane.rowIndex="2"/>

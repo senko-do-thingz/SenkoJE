@@ -3,6 +3,7 @@ package com.senkoje.presentation.view;
 import com.senkoje.persistence.migration.DatabaseUpgradeException;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.theme.AppIconHelper;
+import com.senkoje.presentation.theme.MotionHelper;
 import com.senkoje.presentation.theme.ThemeManager;
 import java.nio.file.Path;
 import java.util.Objects;
@@ -186,6 +187,7 @@ public final class StartupRecoveryDialog {
 
         dialogStage.setScene(scene);
         dialogStage.setResizable(false);
+        dialogStage.setOnShown(event -> MotionHelper.animateDialogOpen(content));
         dialogStage.showAndWait();
     }
 

@@ -9,7 +9,10 @@ import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.domain.repository.ReviewStateRepository;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.RefreshableView;
+import com.senkoje.presentation.theme.MotionHelper;
 import com.senkoje.presentation.theme.ThemeManager;
+import com.senkoje.presentation.theme.VectorIconHelper;
+import com.senkoje.presentation.theme.VectorIconHelper.Icon;
 import com.senkoje.presentation.util.BackgroundTaskExecutor;
 import com.senkoje.presentation.util.DialogHelper;
 import java.time.Clock;
@@ -24,8 +27,12 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
+import javafx.scene.control.ProgressBar;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
@@ -157,6 +164,11 @@ public class DeckLibraryController implements RefreshableView {
 
     @FXML
     private void initialize() {
+        refreshButton.setGraphic(VectorIconHelper.createIcon(Icon.REFRESH, 15.0));
+        newDeckButton.setGraphic(VectorIconHelper.createIcon(Icon.PLUS, 15.0, "vector-icon-white"));
+        emptyCreateButton.setGraphic(VectorIconHelper.createIcon(Icon.PLUS, 15.0, "vector-icon-white"));
+        MotionHelper.installTactileFeedback(newDeckButton);
+        MotionHelper.installTactileFeedback(emptyCreateButton);
         bindLocalizedLabels();
         configureFilters();
         localizationManager.localeProperty().addListener((obs, oldVal, newVal) -> {
@@ -336,85 +348,117 @@ public class DeckLibraryController implements RefreshableView {
         deckScrollPane.setManaged(!empty);
 
         deckListContainer.getChildren().clear();
-        for (DeckRowItem item : rows) {
-            deckListContainer.getChildren().add(createDeckCardNode(item));
+        if (rows.isEmpty()) {
+            return;
         }
+        GridPane bentoGrid = new GridPane();
+        bentoGrid.setHgap(16);
+        bentoGrid.setVgap(16);
+        ColumnConstraints leftCol = new ColumnConstraints();
+        leftCol.setPercentWidth(50.0);
+        leftCol.setHgrow(Priority.ALWAYS);
+        ColumnConstraints rightCol = new ColumnConstraints();
+        rightCol.setPercentWidth(50.0);
+        rightCol.setHgrow(Priority.ALWAYS);
+        bentoGrid.getColumnConstraints().addAll(leftCol, rightCol);
+
+        List<VBox> createdCards = new ArrayList<>(rows.size());
+        for (int i = 0; i < rows.size(); i++) {
+            VBox cardNode = createDeckCardNode(rows.get(i));
+            bentoGrid.add(cardNode, i % 2, i / 2);
+            createdCards.add(cardNode);
+        }
+        deckListContainer.getChildren().add(bentoGrid);
+        MotionHelper.animateStaggeredEntrance(createdCards);
     }
 
     private VBox createDeckCardNode(DeckRowItem item) {
         Deck deck = item.deck();
 
         Label nameLabel = new Label(deck.title());
-        nameLabel.getStyleClass().add("section-title");
+        nameLabel.getStyleClass().add("deck-card-title");
+        nameLabel.setWrapText(true);
+        HBox.setHgrow(nameLabel, Priority.ALWAYS);
 
         Label langBadge = new Label(deck.targetLanguage().name());
         langBadge.getStyleClass().addAll("badge", "badge-accent");
+        langBadge.setMinWidth(Region.USE_PREF_SIZE);
 
         Label levelBadge = new Label(deck.level().code());
-        levelBadge.getStyleClass().add("badge");
+        levelBadge.getStyleClass().addAll("badge", "badge-pos");
+        levelBadge.setMinWidth(Region.USE_PREF_SIZE);
 
-        Label defLangLabel = new Label(
-                localizationManager.get("decks.field.definitionLanguage") + ": "
-                        + deck.definitionLanguage().getCode());
-        defLangLabel.getStyleClass().add("muted-label");
+        HBox headerRow = new HBox(8, nameLabel, langBadge, levelBadge);
+        headerRow.setAlignment(Pos.CENTER_LEFT);
 
-        Region spacer = new Region();
-        HBox.setHgrow(spacer, Priority.ALWAYS);
+        String descriptionText = deck.description() == null || deck.description().isBlank()
+                ? localizationManager.get("decks.field.definitionLanguage") + ": " + deck.definitionLanguage().getCode()
+                : deck.description();
+        Label descriptionLabel = new Label(descriptionText);
+        descriptionLabel.getStyleClass().add("muted-label");
+        descriptionLabel.setWrapText(true);
 
         Label cardCountBadge = new Label(localizationManager.get("decks.cardCount", item.totalCards()));
         cardCountBadge.getStyleClass().add("badge");
         Label dueCountBadge = new Label(localizationManager.get("decks.dueCount", item.dueCards()));
         dueCountBadge.getStyleClass().addAll("badge", "badge-warning");
         Label newCountBadge = new Label(localizationManager.get("decks.newCount", item.newCards()));
-        newCountBadge.getStyleClass().addAll("badge", "badge-accent");
+        newCountBadge.getStyleClass().addAll("badge", "badge-sakura");
+        FlowPane statsRow = new FlowPane(8, 6, cardCountBadge, dueCountBadge, newCountBadge);
+        statsRow.setAlignment(Pos.CENTER_LEFT);
 
-        HBox headerRow = new HBox(8, nameLabel, langBadge, levelBadge, spacer,
-                cardCountBadge, dueCountBadge, newCountBadge);
-        headerRow.setAlignment(Pos.CENTER_LEFT);
-
-        String descriptionText = deck.description() == null || deck.description().isBlank()
-                ? "-"
-                : deck.description();
-        Label descriptionLabel = new Label(descriptionText);
-        descriptionLabel.getStyleClass().add("muted-label");
-        descriptionLabel.setWrapText(true);
+        double learnedRatio = item.totalCards() <= 0
+                ? 0.0
+                : Math.max(0.0, Math.min(1.0, (double) (item.totalCards() - item.newCards()) / item.totalCards()));
+        ProgressBar masteryBar = new ProgressBar(learnedRatio);
+        masteryBar.getStyleClass().add("focus-progress-bar");
+        masteryBar.setMaxWidth(Double.MAX_VALUE);
 
         Button studyButton = new Button(localizationManager.get("decks.action.study"));
         studyButton.getStyleClass().add("primary-button");
+        studyButton.setGraphic(VectorIconHelper.createIcon(Icon.STUDY, 14.0, "vector-icon-white"));
         studyButton.setDisable(onStudyDeck == null);
         studyButton.setOnAction(event -> {
             if (onStudyDeck != null) {
                 onStudyDeck.accept(deck.id());
             }
         });
+        MotionHelper.installTactileFeedback(studyButton);
+
+        Button settingsButton = new Button(localizationManager.get("decks.action.settings"));
+        settingsButton.getStyleClass().add("secondary-button");
+        settingsButton.setGraphic(VectorIconHelper.createIcon(Icon.SETTINGS, 14.0));
+        settingsButton.setOnAction(event -> handleDeckSettings(deck));
+
+        Button editButton = new Button(localizationManager.get("common.edit"));
+        editButton.getStyleClass().add("secondary-button");
+        editButton.setGraphic(VectorIconHelper.createIcon(Icon.EDIT, 14.0));
+        editButton.setOnAction(event -> handleEditDeck(deck));
 
         Button renameButton = new Button(localizationManager.get("common.rename"));
         renameButton.getStyleClass().add("secondary-button");
         renameButton.setOnAction(event -> handleRenameDeck(deck));
 
-        Button editButton = new Button(localizationManager.get("common.edit"));
-        editButton.getStyleClass().add("secondary-button");
-        editButton.setOnAction(event -> handleEditDeck(deck));
-
         Button duplicateButton = new Button(localizationManager.get("common.duplicate"));
         duplicateButton.getStyleClass().add("secondary-button");
+        duplicateButton.setGraphic(VectorIconHelper.createIcon(Icon.COPY, 14.0));
         duplicateButton.setOnAction(event -> handleDuplicateDeck(deck));
-
-        Button settingsButton = new Button(localizationManager.get("decks.action.settings"));
-        settingsButton.getStyleClass().add("secondary-button");
-        settingsButton.setOnAction(event -> handleDeckSettings(deck));
 
         Button deleteButton = new Button(localizationManager.get("common.delete"));
         deleteButton.getStyleClass().add("danger-button");
+        deleteButton.setGraphic(VectorIconHelper.createIcon(Icon.TRASH, 14.0));
         deleteButton.setOnAction(event -> handleDeleteDeck(deck));
 
-        HBox footerRow = new HBox(8, defLangLabel, new Region(),
-                studyButton, renameButton, editButton, duplicateButton, settingsButton, deleteButton);
-        HBox.setHgrow(footerRow.getChildren().get(1), Priority.ALWAYS);
-        footerRow.setAlignment(Pos.CENTER_LEFT);
+        FlowPane actionsRow = new FlowPane(8, 8,
+                studyButton, settingsButton, editButton, renameButton, duplicateButton, deleteButton);
+        actionsRow.setAlignment(Pos.CENTER_LEFT);
 
-        VBox cardBox = new VBox(8, headerRow, descriptionLabel, footerRow);
-        cardBox.getStyleClass().add("card-panel");
+        Region verticalSpacer = new Region();
+        VBox.setVgrow(verticalSpacer, Priority.ALWAYS);
+
+        VBox cardBox = new VBox(12, headerRow, descriptionLabel, statsRow, masteryBar, verticalSpacer, actionsRow);
+        cardBox.getStyleClass().add("deck-bento-card");
+        cardBox.setMaxWidth(Double.MAX_VALUE);
         return cardBox;
     }
 

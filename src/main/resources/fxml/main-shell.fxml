@@ -2,7 +2,6 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Separator?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
@@ -17,24 +16,24 @@
             styleClass="app-root">
 
     <left>
-        <VBox fx:id="sidebarPane" styleClass="sidebar" prefWidth="230" spacing="8">
-            <HBox alignment="CENTER_LEFT" spacing="8">
-                <VBox fx:id="brandBox" spacing="4" HBox.hgrow="ALWAYS">
-                    <HBox alignment="CENTER_LEFT" spacing="8">
-                        <ImageView fx:id="brandLogoImageView" fitWidth="32" fitHeight="32"
-                                   preserveRatio="true" smooth="true"/>
-                        <Label fx:id="brandLabel" styleClass="sidebar-brand"/>
+        <VBox fx:id="sidebarPane" styleClass="sidebar" prefWidth="232" minWidth="232" maxWidth="232" spacing="10">
+            <HBox alignment="CENTER_LEFT" spacing="10" styleClass="sidebar-brand-box">
+                <ImageView fx:id="brandLogoImageView" fitWidth="36" fitHeight="36"
+                           preserveRatio="true" smooth="true"/>
+                <VBox fx:id="brandBox" spacing="3" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT">
+                    <Label fx:id="brandLabel" styleClass="sidebar-brand"/>
+                    <HBox alignment="CENTER_LEFT" spacing="6">
+                        <Label fx:id="versionPillLabel" styleClass="sidebar-version-pill"/>
                     </HBox>
-                    <Label fx:id="taglineLabel" styleClass="sidebar-tagline" wrapText="true"/>
                 </VBox>
                 <Button fx:id="toggleSidebarButton" styleClass="sidebar-toggle-button"
-                        minWidth="32" prefWidth="32" minHeight="30" prefHeight="30"
+                        minWidth="30" prefWidth="30" minHeight="30" prefHeight="30"
                         onAction="#handleToggleSidebar"/>
             </HBox>
 
-            <Separator/>
+            <Region styleClass="sidebar-divider"/>
 
-            <VBox fx:id="navigationList" spacing="4" VBox.vgrow="ALWAYS">
+            <VBox fx:id="navigationList" spacing="5" VBox.vgrow="ALWAYS">
                 <Button fx:id="navDashboardButton" styleClass="nav-button" maxWidth="Infinity"
                         onAction="#handleNavigateDashboard"/>
                 <Button fx:id="navDecksButton" styleClass="nav-button" maxWidth="Infinity"
@@ -52,7 +51,7 @@
                 <Button fx:id="navImportExportButton" styleClass="nav-button" maxWidth="Infinity"
                         onAction="#handleNavigateImportExport"/>
                 <Region VBox.vgrow="ALWAYS"/>
-                <Separator/>
+                <Region styleClass="sidebar-divider"/>
                 <Button fx:id="navSettingsButton" styleClass="nav-button" maxWidth="Infinity"
                         onAction="#handleNavigateSettings"/>
             </VBox>

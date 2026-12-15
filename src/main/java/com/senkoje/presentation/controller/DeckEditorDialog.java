@@ -5,6 +5,7 @@ import com.senkoje.domain.model.DefinitionLanguage;
 import com.senkoje.domain.model.ProficiencyLevel;
 import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.presentation.i18n.LocalizationManager;
+import com.senkoje.presentation.theme.MotionHelper;
 import com.senkoje.presentation.theme.ThemeManager;
 import java.util.List;
 import java.util.Optional;
@@ -89,6 +90,7 @@ public final class DeckEditorDialog {
         dialog.setTitle(localizationManager.get(
                 existingDeck == null ? "decks.dialog.createTitle" : "decks.dialog.editTitle"));
         themeManager.applyTheme(dialog.getDialogPane());
+        dialog.setOnShown(event -> MotionHelper.animateDialogOpen(dialog.getDialogPane()));
         dialog.getDialogPane().setMinWidth(520);
         dialog.getDialogPane().setPrefWidth(540);
 

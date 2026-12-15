@@ -5,6 +5,7 @@ import com.senkoje.domain.model.DeckSettings;
 import com.senkoje.domain.service.DeckSettingsValidator;
 import com.senkoje.domain.service.DomainValidationException;
 import com.senkoje.presentation.i18n.LocalizationManager;
+import com.senkoje.presentation.theme.MotionHelper;
 import com.senkoje.presentation.theme.ThemeManager;
 import java.util.Optional;
 import javafx.event.ActionEvent;
@@ -79,6 +80,7 @@ public final class DeckSettingsDialog {
         }
         dialog.setTitle(localizationManager.get("deckSettings.title", deck.title()));
         themeManager.applyTheme(dialog.getDialogPane());
+        dialog.setOnShown(event -> MotionHelper.animateDialogOpen(dialog.getDialogPane()));
         dialog.getDialogPane().setMinWidth(560);
         dialog.getDialogPane().setPrefWidth(580);
 

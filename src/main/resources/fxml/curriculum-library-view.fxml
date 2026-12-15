@@ -21,15 +21,11 @@
       fx:controller="com.senkoje.presentation.controller.CurriculumLibraryController"
       fx:id="rootPane"
       spacing="12"
-      styleClass="page-container">
-
-    <padding>
-        <Insets top="22" right="28" bottom="22" left="28"/>
-    </padding>
+      styleClass="screen-container">
 
     <VBox spacing="4">
-        <Label fx:id="titleLabel" styleClass="page-title" minHeight="-Infinity"/>
-        <Label fx:id="subtitleLabel" styleClass="page-subtitle" wrapText="true" minHeight="-Infinity"/>
+        <Label fx:id="titleLabel" styleClass="screen-title" minHeight="-Infinity"/>
+        <Label fx:id="subtitleLabel" styleClass="screen-subtitle" wrapText="true" minHeight="-Infinity"/>
     </VBox>
 
     <TabPane fx:id="libraryTabPane" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS"
@@ -42,10 +38,7 @@
                             <Insets top="10" right="0" bottom="0" left="0"/>
                         </padding>
 
-                        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar-card">
-                            <padding>
-                                <Insets top="10" right="14" bottom="10" left="14"/>
-                            </padding>
+                        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar-panel">
                             <ComboBox fx:id="grammarLanguageComboBox" minWidth="156" prefWidth="166"/>
                             <ComboBox fx:id="grammarLevelComboBox" minWidth="112" prefWidth="122"/>
                             <TextField fx:id="grammarSearchField" HBox.hgrow="ALWAYS"
@@ -215,10 +208,7 @@
                             <Insets top="10" right="0" bottom="0" left="0"/>
                         </padding>
 
-                        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar-card">
-                            <padding>
-                                <Insets top="10" right="14" bottom="10" left="14"/>
-                            </padding>
+                        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar-panel">
                             <ComboBox fx:id="packLanguageComboBox" minWidth="156" prefWidth="172"/>
                             <ComboBox fx:id="packLevelComboBox" minWidth="112" prefWidth="126"/>
                             <Region HBox.hgrow="ALWAYS"/>

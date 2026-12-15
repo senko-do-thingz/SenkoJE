@@ -23,7 +23,7 @@
         <Button fx:id="newDeckButton" styleClass="primary-button" onAction="#handleCreateDeck"/>
     </HBox>
 
-    <HBox styleClass="card-panel" spacing="12" alignment="CENTER_LEFT">
+    <HBox styleClass="toolbar-panel" spacing="12" alignment="CENTER_LEFT">
         <TextField fx:id="searchField" HBox.hgrow="ALWAYS"/>
         <Label fx:id="languageFilterLabel" styleClass="muted-label"/>
         <ComboBox fx:id="languageFilterBox" prefWidth="150"/>

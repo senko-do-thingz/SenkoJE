@@ -1,37 +1,49 @@
-/* Định kiểu giao diện chế độ sáng (Light Mode) cho ứng dụng SenkoJE */
+/* Hệ thống giao diện Hanami Studio - Chế độ sáng (Light Mode) cho SenkoJE */
+
 .root {
-    -fx-base: #f3f5f8;
-    -fx-background: #f8fafc;
-    -fx-control-inner-background: #ffffff;
-    -fx-text-fill: #0f172a;
+    -fx-base: #FFFFFF;
+    -fx-background: #F8F5FA;
+    -fx-control-inner-background: #FFFFFF;
+    -fx-text-fill: #1E1630;
+    -fx-selection-bar: #FFF1F6;
+    -fx-selection-bar-non-focused: #FDF2F8;
+    -fx-selection-bar-text: #1E1630;
+    -fx-focus-color: #EC4899;
+    -fx-faint-focus-color: rgba(236, 72, 153, 0.14);
     -fx-font-family: "Noto Sans JP";
     -fx-font-size: 13px;
 
-    -senko-bg-app: #f8fafc;
-    -senko-bg-surface: #ffffff;
-    -senko-bg-elevated: #f1f5f9;
-    -senko-bg-hover: #e2e8f0;
-    -senko-bg-selected: #dbeafe;
-    -senko-border: #cbd5e1;
-    -senko-text-primary: #0f172a;
-    -senko-text-secondary: #475569;
-    -senko-accent: #1d4ed8;
-    -senko-accent-hover: #2563eb;
-    -senko-success: #15803d;
-    -senko-warning: #b45309;
-    -senko-danger: #b91c1c;
+    -senko-bg-app: #F8F5FA;
+    -senko-bg-sidebar: #F1EAF6;
+    -senko-bg-surface: #FFFFFF;
+    -senko-bg-elevated: #F5EFFA;
+    -senko-bg-hover: #EDE4F5;
+    -senko-bg-selected: #FFF1F6;
+    -senko-border: #E7DDF0;
+    -senko-border-strong: #D6C6E4;
+    -senko-border-accent: #FF5C93;
+    -senko-text-primary: #1E1630;
+    -senko-text-secondary: #5F5378;
+    -senko-text-muted: #8B7FA6;
+    -senko-accent: #DB2777;
+    -senko-accent-hover: #BE185D;
+    -senko-accent-violet: #9333EA;
+    -senko-cta-gradient: linear-gradient(to right, #EC4899, #A855F7);
+    -senko-cta-gradient-hover: linear-gradient(to right, #DB2777, #9333EA);
+    -senko-success: #047857;
+    -senko-warning: #B45309;
+    -senko-danger: #BE123C;
 }
 
 .app-root {
     -fx-background-color: -senko-bg-app;
 }
 
-/* Áp dụng khử răng cưa mượt kiểu gray cho toàn bộ văn bản JavaFX (Kanji, Kana, Furigana và tiếng Việt) */
+/* Khử răng cưa mượt kiểu gray cho toàn bộ văn bản Kanji, Kana, Furigana và tiếng Việt */
 .text {
     -fx-font-smoothing-type: gray;
 }
 
-/* Đảm bảo mọi nhãn mặc định luôn giữ màu chữ tối rõ nét ngay cả khi nằm trong ScrollPane */
 .label {
     -fx-text-fill: -senko-text-primary;
     -fx-font-smoothing-type: gray;
@@ -42,88 +54,195 @@
     -fx-font-smoothing-type: gray;
 }
 
-.app-title {
-    -fx-font-size: 28px;
-    -fx-font-weight: bold;
-    -fx-text-fill: -senko-text-primary;
+/* Biểu tượng vector SVG sắc nét thích ứng theo chủ đề sáng */
+.vector-icon {
+    -fx-fill: transparent;
+    -fx-stroke: -senko-text-secondary;
+    -fx-stroke-width: 1.7;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
 }
 
-.app-subtitle {
-    -fx-font-size: 14px;
-    -fx-text-fill: -senko-text-secondary;
+.vector-icon-solid {
+    -fx-fill: -senko-text-secondary;
+    -fx-stroke: transparent;
 }
 
-/* Thanh điều hướng bên trái có thể thu gọn */
+.vector-icon-primary {
+    -fx-stroke: -senko-text-primary;
+}
+
+.vector-icon-white {
+    -fx-stroke: #FFFFFF;
+}
+
+.vector-icon-solid-white {
+    -fx-fill: #FFFFFF;
+    -fx-stroke: transparent;
+}
+
+.vector-icon-accent {
+    -fx-stroke: -senko-accent;
+}
+
+.vector-icon-sakura {
+    -fx-stroke: #DB2777;
+}
+
+.vector-icon-violet {
+    -fx-stroke: #7C3AED;
+}
+
+.vector-icon-blue {
+    -fx-stroke: #2563EB;
+}
+
+.vector-icon-amber {
+    -fx-stroke: #D97706;
+}
+
+.vector-icon-emerald {
+    -fx-stroke: #059669;
+}
+
+.vector-icon-cyan {
+    -fx-stroke: #0891B2;
+}
+
+.nav-button:hover .vector-icon {
+    -fx-stroke: -senko-text-primary;
+}
+
+.nav-button-active .vector-icon,
+.nav-button-active:hover .vector-icon {
+    -fx-stroke: #FFFFFF;
+}
+
+.primary-button .vector-icon {
+    -fx-stroke: #FFFFFF;
+}
+
+.primary-button .vector-icon-solid {
+    -fx-fill: #FFFFFF;
+}
+
+.secondary-button .vector-icon {
+    -fx-stroke: -senko-text-primary;
+}
+
+.danger-button .vector-icon {
+    -fx-stroke: #BE123C;
+}
+
+/* Thanh điều hướng bên trái Hanami Studio Light */
 .sidebar {
-    -fx-background-color: -senko-bg-surface;
+    -fx-background-color: -senko-bg-sidebar;
     -fx-border-color: transparent -senko-border transparent transparent;
     -fx-border-width: 0 1 0 0;
-    -fx-padding: 16 10 16 10;
+    -fx-padding: 18 12 16 12;
+}
+
+.sidebar-brand-box {
+    -fx-padding: 2 4 10 4;
 }
 
 .sidebar-brand {
-    -fx-font-size: 18px;
+    -fx-font-size: 17px;
     -fx-font-weight: bold;
     -fx-text-fill: -senko-text-primary;
 }
 
 .sidebar-tagline {
     -fx-font-size: 11px;
+    -fx-text-fill: -senko-text-muted;
+}
+
+.sidebar-version-pill {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: -senko-border;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 1 8 1 8;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
     -fx-text-fill: -senko-text-secondary;
 }
 
+.sidebar-divider {
+    -fx-background-color: -senko-border;
+    -fx-pref-height: 1;
+    -fx-max-height: 1;
+}
+
 .sidebar-toggle-button {
-    -fx-background-color: -senko-bg-elevated;
-    -fx-text-fill: -senko-text-primary;
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: -senko-text-secondary;
     -fx-border-color: -senko-border;
-    -fx-border-radius: 6;
-    -fx-background-radius: 6;
-    -fx-padding: 4 0 4 0;
-    -fx-min-width: 32;
-    -fx-pref-width: 32;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 5 0 5 0;
+    -fx-min-width: 30;
+    -fx-pref-width: 30;
+    -fx-min-height: 30;
+    -fx-pref-height: 30;
     -fx-alignment: CENTER;
-    -fx-font-weight: bold;
     -fx-cursor: hand;
 }
 
 .sidebar-toggle-button:hover {
     -fx-background-color: -senko-bg-hover;
+    -fx-text-fill: -senko-text-primary;
+    -fx-border-color: -senko-border-strong;
 }
 
 .nav-button {
     -fx-background-color: transparent;
     -fx-text-fill: -senko-text-secondary;
     -fx-alignment: CENTER_LEFT;
-    -fx-padding: 10 12 10 12;
-    -fx-background-radius: 8;
-    -fx-font-size: 13px;
+    -fx-padding: 10 14 10 14;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: transparent;
+    -fx-font-size: 13.5px;
     -fx-font-weight: 600;
+    -fx-graphic-text-gap: 11;
     -fx-cursor: hand;
 }
 
 .nav-button:hover {
-    -fx-background-color: -senko-bg-hover;
+    -fx-background-color: rgba(255, 255, 255, 0.72);
     -fx-text-fill: -senko-text-primary;
 }
 
-.nav-button-active {
-    -fx-background-color: -senko-bg-selected;
-    -fx-text-fill: -senko-accent;
+.nav-button-active,
+.nav-button-active:hover {
+    -fx-background-color: -senko-cta-gradient;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(236, 72, 153, 0.28), 12, 0, 0, 3);
 }
 
-/* Vùng nội dung chính và tiêu đề màn hình */
+.nav-button-collapsed {
+    -fx-alignment: CENTER;
+    -fx-padding: 10 0 10 0;
+    -fx-graphic-text-gap: 0;
+}
+
+/* Vùng nội dung chính với ánh nền anh đào sứ dịu nhẹ */
 .content-host {
-    -fx-background-color: -senko-bg-app;
+    -fx-background-color:
+        -senko-bg-app,
+        linear-gradient(from 0% 0% to 55% 60%, rgba(255, 107, 157, 0.09), rgba(168, 85, 247, 0.04) 45%, transparent 100%);
 }
 
 .screen-container {
-    -fx-background-color: -senko-bg-app;
-    -fx-padding: 24;
+    -fx-background-color: transparent;
+    -fx-padding: 24 28 24 28;
     -fx-spacing: 18;
 }
 
 .screen-title {
-    -fx-font-size: 22px;
+    -fx-font-size: 24px;
     -fx-font-weight: bold;
     -fx-text-fill: -senko-text-primary;
 }
@@ -141,25 +260,55 @@
 
 .muted-label {
     -fx-text-fill: -senko-text-secondary;
-    -fx-font-size: 12px;
+    -fx-font-size: 12.5px;
 }
 
-/* Khối thẻ nội dung và thẻ chỉ số */
+.app-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.app-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+/* Hệ thống thẻ Bento và bề mặt Hanami Studio Light */
 .card-panel {
     -fx-background-color: -senko-bg-surface;
     -fx-border-color: -senko-border;
-    -fx-border-radius: 10;
-    -fx-background-radius: 10;
-    -fx-padding: 16;
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 18;
+    -fx-effect: dropshadow(gaussian, rgba(36, 20, 62, 0.06), 12, 0, 0, 3);
+}
+
+.toolbar-panel {
+    -fx-background-color: -senko-bg-surface;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 12 16 12 16;
+    -fx-effect: dropshadow(gaussian, rgba(36, 20, 62, 0.05), 10, 0, 0, 2);
 }
 
 .metric-card {
     -fx-background-color: -senko-bg-surface;
     -fx-border-color: -senko-border;
-    -fx-border-radius: 10;
-    -fx-background-radius: 10;
-    -fx-padding: 12 10 12 10;
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 14 14 14 14;
     -fx-min-width: 120;
+    -fx-effect: dropshadow(gaussian, rgba(36, 20, 62, 0.06), 10, 0, 0, 2);
+}
+
+.metric-card:hover {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #F472B6;
 }
 
 .metric-value {
@@ -173,13 +322,53 @@
     -fx-text-fill: -senko-text-secondary;
 }
 
-/* Huy hiệu chuỗi ngày học tích hợp trong khối biểu đồ nhiệt */
+.kpi-icon-badge {
+    -fx-min-width: 32;
+    -fx-min-height: 32;
+    -fx-max-width: 32;
+    -fx-max-height: 32;
+    -fx-alignment: CENTER;
+    -fx-background-radius: 9;
+    -fx-border-radius: 9;
+}
+
+.kpi-icon-sakura {
+    -fx-background-color: #FCE7F3;
+    -fx-border-color: #FBCFE8;
+}
+
+.kpi-icon-violet {
+    -fx-background-color: #F3E8FF;
+    -fx-border-color: #E9D5FF;
+}
+
+.kpi-icon-blue {
+    -fx-background-color: #DBEAFE;
+    -fx-border-color: #BFDBFE;
+}
+
+.kpi-icon-amber {
+    -fx-background-color: #FEF3C7;
+    -fx-border-color: #FDE68A;
+}
+
+.kpi-icon-emerald {
+    -fx-background-color: #D1FAE5;
+    -fx-border-color: #A7F3D0;
+}
+
+.kpi-icon-cyan {
+    -fx-background-color: #CFFAFE;
+    -fx-border-color: #A5F3FC;
+}
+
+/* Huy hiệu chuỗi ngày học */
 .streak-badge {
-    -fx-background-color: #ecfdf5;
-    -fx-border-color: #86efac;
-    -fx-border-radius: 8;
-    -fx-background-radius: 8;
-    -fx-padding: 6 12 6 12;
+    -fx-background-color: #ECFDF5;
+    -fx-border-color: #6EE7B7;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 5 14 5 14;
 }
 
 .streak-badge-label {
@@ -188,87 +377,197 @@
 }
 
 .streak-badge-value {
-    -fx-font-size: 14px;
+    -fx-font-size: 13.5px;
     -fx-font-weight: bold;
-    -fx-text-fill: -senko-success;
+    -fx-text-fill: #047857;
 }
 
-/* Nhãn phân loại (Badge) */
+/* Khối tiến độ hôm nay và hành động nhanh */
+.focus-card {
+    -fx-background-color:
+        #FFFFFF,
+        linear-gradient(from 0% 0% to 100% 100%, rgba(236, 72, 153, 0.08), rgba(168, 85, 247, 0.05) 55%, transparent 100%);
+    -fx-border-color: #FBCFE8;
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 18;
+    -fx-effect: dropshadow(gaussian, rgba(36, 20, 62, 0.07), 12, 0, 0, 3);
+}
+
+.focus-stat-highlight {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.focus-progress-bar {
+    -fx-pref-height: 10;
+    -fx-min-height: 10;
+    -fx-max-height: 10;
+}
+
+.focus-progress-bar > .track {
+    -fx-background-color: #EFE6F7;
+    -fx-background-radius: 999;
+    -fx-background-insets: 0;
+}
+
+.focus-progress-bar > .bar {
+    -fx-background-color: -senko-cta-gradient;
+    -fx-background-radius: 999;
+    -fx-background-insets: 0;
+}
+
+/* Hàng phiên ôn tập gần đây */
+.session-row-card {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 11;
+    -fx-background-radius: 11;
+    -fx-padding: 11 16 11 16;
+}
+
+.session-row-card:hover {
+    -fx-background-color: -senko-bg-hover;
+    -fx-border-color: #F472B6;
+}
+
+/* Nhãn phân loại dạng viên thuốc tương phản cao */
 .badge {
     -fx-background-color: -senko-bg-elevated;
     -fx-text-fill: -senko-text-primary;
     -fx-border-color: -senko-border;
     -fx-border-radius: 999;
     -fx-background-radius: 999;
-    -fx-padding: 2 8 2 8;
+    -fx-padding: 3 10 3 10;
     -fx-font-size: 11px;
     -fx-font-weight: bold;
 }
 
 .badge-accent {
-    -fx-background-color: -senko-bg-selected;
-    -fx-text-fill: -senko-accent;
-    -fx-border-color: #93c5fd;
+    -fx-background-color: #EEF2FF;
+    -fx-text-fill: #3730A3;
+    -fx-border-color: #C7D2FE;
+}
+
+.badge-sakura {
+    -fx-background-color: #FCE7F3;
+    -fx-text-fill: #BE185D;
+    -fx-border-color: #FBCFE8;
+}
+
+.badge-pos {
+    -fx-background-color: #F3E8FF;
+    -fx-text-fill: #6B21A8;
+    -fx-border-color: #E9D5FF;
 }
 
 .badge-warning {
-    -fx-background-color: #fef3c7;
-    -fx-text-fill: -senko-warning;
-    -fx-border-color: #f59e0b;
+    -fx-background-color: #FEF3C7;
+    -fx-text-fill: #92400E;
+    -fx-border-color: #FCD34D;
 }
 
-/* Nút thao tác */
+.badge-success {
+    -fx-background-color: #ECFDF5;
+    -fx-text-fill: #047857;
+    -fx-border-color: #6EE7B7;
+}
+
+/* Hệ thống nút bấm Hanami Studio Light */
 .primary-button {
-    -fx-background-color: #2563eb;
-    -fx-text-fill: #ffffff;
+    -fx-background-color: -senko-cta-gradient;
+    -fx-text-fill: #FFFFFF;
     -fx-font-weight: bold;
-    -fx-background-radius: 6;
-    -fx-padding: 7 14 7 14;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: transparent;
+    -fx-padding: 8 16 8 16;
+    -fx-graphic-text-gap: 7;
     -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(236, 72, 153, 0.25), 12, 0, 0, 3);
 }
 
 .primary-button:hover {
-    -fx-background-color: #1d4ed8;
+    -fx-background-color: -senko-cta-gradient-hover;
+    -fx-effect: dropshadow(gaussian, rgba(236, 72, 153, 0.36), 14, 0, 0, 4);
+}
+
+.primary-button:disabled {
+    -fx-opacity: 0.45;
+    -fx-effect: none;
 }
 
 .secondary-button {
-    -fx-background-color: -senko-bg-surface;
+    -fx-background-color: #FFFFFF;
     -fx-text-fill: -senko-text-primary;
-    -fx-border-color: -senko-border;
-    -fx-border-radius: 6;
-    -fx-background-radius: 6;
-    -fx-padding: 6 12 6 12;
+    -fx-border-color: -senko-border-strong;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 7 14 7 14;
+    -fx-font-weight: 600;
+    -fx-graphic-text-gap: 7;
     -fx-cursor: hand;
 }
 
 .secondary-button:hover {
     -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: #EC4899;
+}
+
+.secondary-button:disabled {
+    -fx-opacity: 0.45;
 }
 
 .danger-button {
-    -fx-background-color: #fee2e2;
-    -fx-text-fill: #991b1b;
-    -fx-border-color: #fca5a5;
-    -fx-border-radius: 6;
-    -fx-background-radius: 6;
-    -fx-padding: 6 12 6 12;
+    -fx-background-color: #FFF1F2;
+    -fx-text-fill: #BE123C;
+    -fx-border-color: #FDA4AF;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 7 14 7 14;
+    -fx-font-weight: 600;
+    -fx-graphic-text-gap: 7;
     -fx-cursor: hand;
 }
 
 .danger-button:hover {
-    -fx-background-color: #fecaca;
+    -fx-background-color: #FFE4E6;
 }
 
-/* Trạng thái rỗng và thông báo */
+.circular-play-button {
+    -fx-background-color: -senko-cta-gradient;
+    -fx-text-fill: #FFFFFF;
+    -fx-min-width: 34;
+    -fx-min-height: 34;
+    -fx-max-width: 34;
+    -fx-max-height: 34;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-padding: 0;
+    -fx-alignment: CENTER;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(236, 72, 153, 0.28), 10, 0, 0, 2);
+}
+
+.circular-play-button:hover {
+    -fx-background-color: -senko-cta-gradient-hover;
+}
+
+/* Trạng thái rỗng và nhãn trạng thái */
 .empty-state {
     -fx-background-color: -senko-bg-surface;
-    -fx-border-color: -senko-border;
+    -fx-border-color: -senko-border-strong;
     -fx-border-style: dashed;
-    -fx-border-radius: 10;
-    -fx-background-radius: 10;
-    -fx-padding: 28;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 32;
     -fx-alignment: CENTER;
-    -fx-spacing: 10;
+    -fx-spacing: 12;
 }
 
 .status-success {
@@ -281,85 +580,290 @@
     -fx-font-weight: bold;
 }
 
-/* Ô biểu đồ nhiệt học tập */
+/* Biểu đồ nhiệt học tập theo thang màu hoa anh đào (Light Mode) */
 .heatmap-cell-0 {
-    -fx-fill: #ebedf0;
-    -fx-stroke: #d0d7de;
+    -fx-fill: #EDE7F3;
+    -fx-stroke: #E2D8EC;
     -fx-arc-width: 4;
     -fx-arc-height: 4;
 }
 
 .heatmap-cell-1 {
-    -fx-fill: #9be9a8;
-    -fx-stroke: #7ee787;
+    -fx-fill: #FBCFE8;
+    -fx-stroke: #F9A8D4;
     -fx-arc-width: 4;
     -fx-arc-height: 4;
 }
 
 .heatmap-cell-2 {
-    -fx-fill: #40c463;
-    -fx-stroke: #2da44e;
+    -fx-fill: #F472B6;
+    -fx-stroke: #EC4899;
     -fx-arc-width: 4;
     -fx-arc-height: 4;
 }
 
 .heatmap-cell-3 {
-    -fx-fill: #30a14e;
-    -fx-stroke: #216e39;
+    -fx-fill: #DB2777;
+    -fx-stroke: #BE185D;
     -fx-arc-width: 4;
     -fx-arc-height: 4;
 }
 
 .heatmap-cell-4 {
-    -fx-fill: #216e39;
-    -fx-stroke: #1b4b29;
+    -fx-fill: #9D174D;
+    -fx-stroke: #831843;
     -fx-arc-width: 4;
     -fx-arc-height: 4;
 }
 
-/* Điều khiển nhập liệu, bảng và cuộn */
+/* Điều khiển nhập liệu, lựa chọn và thanh cuộn hiện đại */
 .text-field, .text-area, .combo-box, .spinner {
-    -fx-background-color: #ffffff;
+    -fx-background-color: #FFFFFF;
     -fx-text-fill: -senko-text-primary;
-    -fx-border-color: -senko-border;
-    -fx-border-radius: 6;
-    -fx-background-radius: 6;
+    -fx-border-color: -senko-border-strong;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
 }
 
+.text-field {
+    -fx-padding: 8 12 8 12;
+    -fx-prompt-text-fill: -senko-text-muted;
+}
+
+.text-field:focused, .text-area:focused, .combo-box:focused, .spinner:focused {
+    -fx-border-color: #EC4899;
+    -fx-effect: dropshadow(gaussian, rgba(236, 72, 153, 0.18), 8, 0, 0, 0);
+}
+
+.text-area {
+    -fx-prompt-text-fill: -senko-text-muted;
+    -fx-padding: 4;
+}
+
+.text-area .content {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 9;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: -senko-text-primary;
+    -fx-background-color: transparent;
+    -fx-padding: 4 8 4 8;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: -senko-border-strong;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 4;
+    -fx-effect: dropshadow(gaussian, rgba(36, 20, 62, 0.14), 16, 0, 0, 6);
+}
+
+.combo-box-popup .list-view .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -senko-text-primary;
+    -fx-background-radius: 7;
+    -fx-padding: 6 10 6 10;
+}
+
+.combo-box-popup .list-view .list-cell:hover,
+.combo-box-popup .list-view .list-cell:filled:selected {
+    -fx-background-color: #FFF1F6;
+    -fx-text-fill: #1E1630;
+}
+
+.combo-box .arrow-button .arrow {
+    -fx-background-color: -senko-text-secondary;
+}
+
+.check-box {
+    -fx-text-fill: -senko-text-primary;
+    -fx-cursor: hand;
+}
+
+.check-box .box {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: -senko-border-strong;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-pref-width: 17;
+    -fx-pref-height: 17;
+}
+
+.check-box:selected .box {
+    -fx-background-color: #EC4899;
+    -fx-border-color: #EC4899;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: #FFFFFF;
+}
+
+.radio-button {
+    -fx-text-fill: -senko-text-primary;
+    -fx-cursor: hand;
+}
+
+.radio-button .radio {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: -senko-border-strong;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+}
+
+.radio-button:selected .radio {
+    -fx-border-color: #EC4899;
+}
+
+.radio-button:selected .dot {
+    -fx-background-color: #EC4899;
+}
+
+.slider .track {
+    -fx-background-color: -senko-border-strong;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4;
+}
+
+.slider .thumb {
+    -fx-background-color: #EC4899;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(236, 72, 153, 0.35), 8, 0, 0, 1);
+}
+
+/* Thanh cuộn mỏng hiện đại không mũi tên */
+.scroll-bar:vertical,
+.scroll-bar:horizontal {
+    -fx-background-color: transparent;
+    -fx-padding: 2;
+}
+
+.scroll-bar:vertical {
+    -fx-pref-width: 9;
+}
+
+.scroll-bar:horizontal {
+    -fx-pref-height: 9;
+}
+
+.scroll-bar .track {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: rgba(95, 83, 120, 0.24);
+    -fx-background-radius: 999;
+    -fx-background-insets: 1;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: rgba(236, 72, 153, 0.55);
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-pref-height: 0;
+    -fx-pref-width: 0;
+}
+
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}
+
+.split-pane {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.split-pane > .split-pane-divider {
+    -fx-background-color: -senko-border;
+    -fx-padding: 0 1 0 1;
+}
+
+/* Bảng dữ liệu hiện đại không có dòng trống kẻ sọc */
 .table-view {
     -fx-background-color: -senko-bg-surface;
     -fx-border-color: -senko-border;
-    -fx-border-radius: 8;
-    -fx-background-radius: 8;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 2;
+    -fx-table-cell-border-color: transparent;
 }
 
-.table-view .column-header-background,
+.table-view .column-header-background {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-background-radius: 10 10 0 0;
+    -fx-padding: 4 0 4 0;
+}
+
 .table-view .column-header,
 .table-view .filler {
-    -fx-background-color: -senko-bg-elevated;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent -senko-border transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-size: 36;
 }
 
 .table-view .column-header .label,
 .table-view .column-header-background .label {
-    -fx-text-fill: #1f2328;
+    -fx-text-fill: -senko-text-secondary;
+    -fx-font-size: 12px;
     -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 8 0 8;
+}
+
+.table-row-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent #F2EBF8 transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-cell-size: 40;
+}
+
+.table-row-cell:empty {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.table-row-cell:filled:hover {
+    -fx-background-color: #FAF5FD;
+}
+
+.table-row-cell .table-cell {
+    -fx-text-fill: -senko-text-primary;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 8 0 8;
 }
 
 .table-row-cell:filled:selected,
-.table-row-cell:filled:selected:focused {
-    -fx-background-color: -senko-bg-selected;
+.table-row-cell:filled:selected:focused,
+.table-row-cell:filled:selected:hover {
+    -fx-background-color: #FFF1F6;
+    -fx-background: #FFF1F6;
+    -fx-border-color: transparent transparent #FBCFE8 transparent;
 }
 
 .table-row-cell:filled:selected .table-cell,
 .table-row-cell:filled:selected:focused .table-cell,
 .table-row-cell:filled:selected .text,
 .table-row-cell:filled:selected:focused .text {
-    -fx-text-fill: #0f172a;
-    -fx-fill: #0f172a;
+    -fx-text-fill: #1E1630;
+    -fx-fill: #1E1630;
 }
 
 .scroll-pane {
     -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
 }
 
 .scroll-pane > .viewport {
@@ -368,59 +872,122 @@
 
 .dialog-pane {
     -fx-background-color: -senko-bg-surface;
+    -fx-border-color: -senko-border-strong;
+    -fx-border-width: 1;
 }
 
+.dialog-pane .header-panel {
+    -fx-background-color: -senko-bg-elevated;
+}
 
-/* Không gian ôn tập thẻ ghi nhớ (Study Workspace - Light Mode) */
+.dialog-pane .content.label {
+    -fx-text-fill: -senko-text-primary;
+}
+
+.dialog-pane .button-bar .button {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: -senko-text-primary;
+    -fx-border-color: -senko-border-strong;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-padding: 7 16 7 16;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.dialog-pane .button-bar .button:default {
+    -fx-background-color: -senko-cta-gradient;
+    -fx-text-fill: #FFFFFF;
+    -fx-border-color: transparent;
+    -fx-font-weight: bold;
+}
+
+/* Lưới thẻ Bộ thẻ (Deck Bento Cards) */
+.deck-bento-card {
+    -fx-background-color: -senko-bg-surface;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 18;
+    -fx-effect: dropshadow(gaussian, rgba(36, 20, 62, 0.06), 12, 0, 0, 3);
+}
+
+.deck-bento-card:hover {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #F472B6;
+}
+
+.deck-card-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.deck-stat-pill {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: -senko-border;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 6 10 6 10;
+}
+
+/* Không gian ôn tập thẻ ghi nhớ (Study Workspace - Hanami Light) */
 .study-workspace-root {
-    -fx-background-color: -senko-bg-app;
+    -fx-background-color: transparent;
 }
 
 .study-active-container {
-    -fx-background-color: -senko-bg-app;
-    -fx-padding: 20 28 20 28;
+    -fx-background-color: transparent;
+    -fx-padding: 20 28 24 28;
 }
 
 .study-topbar {
     -fx-background-color: -senko-bg-surface;
     -fx-border-color: -senko-border;
-    -fx-border-radius: 10;
-    -fx-background-radius: 10;
-    -fx-padding: 12 16 12 16;
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 12 18 12 18;
+    -fx-effect: dropshadow(gaussian, rgba(36, 20, 62, 0.05), 10, 0, 0, 2);
 }
 
 .study-timer-badge {
     -fx-background-color: -senko-bg-elevated;
     -fx-text-fill: -senko-text-primary;
-    -fx-border-color: -senko-border;
-    -fx-border-radius: 6;
-    -fx-background-radius: 6;
-    -fx-padding: 5 10 5 10;
+    -fx-border-color: -senko-border-strong;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 5 12 5 12;
     -fx-font-weight: bold;
 }
 
 .study-status-banner {
-    -fx-background-color: -senko-bg-elevated;
-    -fx-border-color: -senko-border;
-    -fx-border-radius: 8;
-    -fx-background-radius: 8;
+    -fx-background-color: #FFF1F6;
+    -fx-border-color: #FBCFE8;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
     -fx-padding: 8 14 8 14;
 }
 
 .study-paused-banner {
-    -fx-background-color: #fef3c7;
-    -fx-border-color: #f59e0b;
-    -fx-border-radius: 8;
-    -fx-background-radius: 8;
+    -fx-background-color: #FEF3C7;
+    -fx-border-color: #FCD34D;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
     -fx-padding: 10 16 10 16;
 }
 
 .study-card-panel {
-    -fx-background-color: -senko-bg-surface;
-    -fx-border-color: -senko-border;
-    -fx-border-radius: 14;
-    -fx-background-radius: 14;
-    -fx-padding: 28 32 28 32;
+    -fx-background-color:
+        #FFFFFF,
+        linear-gradient(from 0% 0% to 100% 0%, rgba(236, 72, 153, 0.05), rgba(168, 85, 247, 0.04));
+    -fx-border-color: #FBCFE8;
+    -fx-border-width: 1.2;
+    -fx-border-radius: 18;
+    -fx-background-radius: 18;
+    -fx-padding: 32 36 32 36;
+    -fx-effect: dropshadow(gaussian, rgba(36, 20, 62, 0.10), 22, 0, 0, 6);
 }
 
 .study-card-panel .text {
@@ -434,7 +1001,7 @@
 }
 
 .study-front-term {
-    -fx-font-size: 36px;
+    -fx-font-size: 44px;
     -fx-font-weight: bold;
     -fx-text-fill: -senko-text-primary;
     -fx-text-alignment: CENTER;
@@ -442,7 +1009,7 @@
 }
 
 .study-front-secondary {
-    -fx-font-size: 15px;
+    -fx-font-size: 16px;
     -fx-text-fill: -senko-text-secondary;
     -fx-font-smoothing-type: gray;
 }
@@ -455,7 +1022,7 @@
 }
 
 .study-back-meaning {
-    -fx-font-size: 22px;
+    -fx-font-size: 24px;
     -fx-font-weight: bold;
     -fx-text-fill: -senko-text-primary;
     -fx-font-smoothing-type: gray;
@@ -464,9 +1031,9 @@
 .study-detail-block {
     -fx-background-color: -senko-bg-elevated;
     -fx-border-color: -senko-border;
-    -fx-border-radius: 8;
-    -fx-background-radius: 8;
-    -fx-padding: 10 14 10 14;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 12 16 12 16;
 }
 
 .study-detail-heading {
@@ -476,7 +1043,7 @@
 }
 
 .study-detail-body {
-    -fx-font-size: 14px;
+    -fx-font-size: 14.5px;
     -fx-text-fill: -senko-text-primary;
     -fx-font-smoothing-type: gray;
 }
@@ -484,134 +1051,135 @@
 .study-example-row {
     -fx-background-color: -senko-bg-elevated;
     -fx-border-color: -senko-border;
-    -fx-border-radius: 8;
-    -fx-background-radius: 8;
-    -fx-padding: 8 12 8 12;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 10 14 10 14;
 }
 
 .study-example-sentence {
-    -fx-font-size: 14px;
+    -fx-font-size: 14.5px;
     -fx-text-fill: -senko-text-primary;
     -fx-font-weight: 600;
     -fx-font-smoothing-type: gray;
 }
 
 .study-controls-bar {
-    -fx-padding: 6 0 4 0;
+    -fx-padding: 8 0 4 0;
 }
 
 .study-reveal-button {
-    -fx-min-width: 240;
-    -fx-padding: 12 24 12 24;
-    -fx-font-size: 14px;
+    -fx-min-width: 260;
+    -fx-padding: 13 28 13 28;
+    -fx-font-size: 14.5px;
+    -fx-background-radius: 12;
 }
 
 .study-rate-button {
-    -fx-min-width: 168;
-    -fx-min-height: 44;
+    -fx-min-width: 158;
+    -fx-min-height: 46;
     -fx-padding: 10 16 10 16;
-    -fx-background-radius: 8;
-    -fx-border-radius: 8;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-width: 1.2;
     -fx-font-weight: bold;
     -fx-text-alignment: CENTER;
     -fx-cursor: hand;
 }
 
 .study-rate-again {
-    -fx-background-color: #fee2e2;
-    -fx-text-fill: #991b1b;
-    -fx-border-color: #f87171;
+    -fx-background-color: #FFF1F2;
+    -fx-text-fill: #BE123C;
+    -fx-border-color: #FDA4AF;
 }
 
 .study-rate-again:hover {
-    -fx-background-color: #fecaca;
+    -fx-background-color: #FFE4E6;
 }
 
 .study-rate-hard {
-    -fx-background-color: #fef3c7;
-    -fx-text-fill: #92400e;
-    -fx-border-color: #f59e0b;
+    -fx-background-color: #FEF3C7;
+    -fx-text-fill: #92400E;
+    -fx-border-color: #FCD34D;
 }
 
 .study-rate-hard:hover {
-    -fx-background-color: #fde68a;
+    -fx-background-color: #FDE68A;
 }
 
 .study-rate-good {
-    -fx-background-color: #dcfce7;
-    -fx-text-fill: #166534;
-    -fx-border-color: #4ade80;
+    -fx-background-color: #ECFDF5;
+    -fx-text-fill: #047857;
+    -fx-border-color: #6EE7B7;
 }
 
 .study-rate-good:hover {
-    -fx-background-color: #bbf7d0;
+    -fx-background-color: #D1FAE5;
 }
 
 .study-rate-easy {
-    -fx-background-color: #dbeafe;
-    -fx-text-fill: #1e40af;
-    -fx-border-color: #60a5fa;
+    -fx-background-color: #EEF2FF;
+    -fx-text-fill: #3730A3;
+    -fx-border-color: #A5B4FC;
 }
 
 .study-rate-easy:hover {
-    -fx-background-color: #bfdbfe;
+    -fx-background-color: #E0E7FF;
 }
 
-
-/* Chế độ luyện nghe chép / gõ đáp án (Dictation - Light Mode) */
+/* Chế độ luyện nghe chép (Dictation) */
 .study-dictation-input {
     -fx-font-size: 16px;
-    -fx-padding: 10 14 10 14;
+    -fx-padding: 11 16 11 16;
     -fx-font-smoothing-type: gray;
 }
 
 .dictation-feedback-correct {
-    -fx-background-color: #dcfce7;
-    -fx-border-color: #16a34a;
-    -fx-border-radius: 8;
-    -fx-background-radius: 8;
+    -fx-background-color: #ECFDF5;
+    -fx-border-color: #6EE7B7;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
     -fx-padding: 10 14 10 14;
 }
 
 .dictation-feedback-correct .label {
-    -fx-text-fill: #14532d;
+    -fx-text-fill: #065F46;
     -fx-font-smoothing-type: gray;
 }
 
 .dictation-feedback-incorrect {
-    -fx-background-color: #fee2e2;
-    -fx-border-color: #dc2626;
-    -fx-border-radius: 8;
-    -fx-background-radius: 8;
+    -fx-background-color: #FFF1F2;
+    -fx-border-color: #FDA4AF;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
     -fx-padding: 10 14 10 14;
 }
 
 .dictation-feedback-incorrect .label {
-    -fx-text-fill: #7f1d1d;
+    -fx-text-fill: #9F1239;
     -fx-font-smoothing-type: gray;
 }
 
-
-/* Thành phần hiển thị Furigana và phân đoạn đọc (Light Mode) */
+/* Thành phần hiển thị Furigana và phân đoạn đọc */
 .furigana-view {
-    -fx-padding: 6 4 6 4;
+    -fx-padding: 8 6 8 6;
 }
 
 .furigana-token {
-    -fx-padding: 3 4 3 4;
-    -fx-background-radius: 6;
-    -fx-border-radius: 6;
+    -fx-padding: 4 6 4 6;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
     -fx-border-color: transparent;
     -fx-border-width: 1;
 }
 
 .furigana-token:hover {
-    -fx-background-color: -senko-bg-hover;
+    -fx-background-color: #FFF1F6;
+    -fx-border-color: #FBCFE8;
 }
 
 .furigana-token-selected {
-    -fx-background-color: -senko-bg-selected;
-    -fx-border-color: -senko-accent;
+    -fx-background-color: #FCE7F3;
+    -fx-border-color: #EC4899;
 }
 
 .furigana-token-edited {
@@ -622,7 +1190,7 @@
 .furigana-ruby {
     -fx-font-family: "Noto Sans JP";
     -fx-font-size: 11.5px;
-    -fx-text-fill: -senko-accent;
+    -fx-text-fill: #DB2777;
     -fx-font-smoothing-type: gray;
 }
 
@@ -634,17 +1202,17 @@
 }
 
 .furigana-punctuation {
-    -fx-padding: 3 1 3 1;
+    -fx-padding: 4 1 4 1;
 }
 
-
-/* Không gian thực hành đọc (Reading Sandbox - Light Mode) */
+/* Không gian thực hành đọc (Reading Sandbox) */
 .reading-toolbar {
     -fx-background-color: -senko-bg-surface;
     -fx-border-color: -senko-border;
-    -fx-border-radius: 10;
-    -fx-background-radius: 10;
-    -fx-padding: 10 14 10 14;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 12 16 12 16;
+    -fx-effect: dropshadow(gaussian, rgba(36, 20, 62, 0.05), 10, 0, 0, 2);
 }
 
 .reading-input-area {
@@ -655,21 +1223,21 @@
 .reading-en-sentence {
     -fx-background-color: -senko-bg-elevated;
     -fx-border-color: -senko-border;
-    -fx-border-radius: 8;
-    -fx-background-radius: 8;
-    -fx-padding: 10 12 10 12;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 12 14 12 14;
 }
 
 .reading-en-sentence-header {
     -fx-font-size: 11px;
     -fx-font-weight: bold;
-    -fx-text-fill: -senko-text-secondary;
+    -fx-text-fill: -senko-text-muted;
 }
 
 .reading-en-token {
-    -fx-padding: 2 5 2 5;
-    -fx-background-radius: 5;
-    -fx-border-radius: 5;
+    -fx-padding: 3 6 3 6;
+    -fx-background-radius: 7;
+    -fx-border-radius: 7;
     -fx-border-color: transparent;
     -fx-border-width: 1;
     -fx-font-size: 16px;
@@ -679,22 +1247,23 @@
 }
 
 .reading-en-token:hover {
-    -fx-background-color: -senko-bg-hover;
+    -fx-background-color: #FFF1F6;
+    -fx-border-color: #FBCFE8;
 }
 
 .reading-en-token-selected {
-    -fx-background-color: -senko-bg-selected;
-    -fx-border-color: -senko-accent;
+    -fx-background-color: #FCE7F3;
+    -fx-border-color: #EC4899;
 }
 
 .reading-en-punctuation {
     -fx-font-size: 16px;
     -fx-text-fill: -senko-text-secondary;
-    -fx-padding: 2 0 2 0;
+    -fx-padding: 3 0 3 0;
 }
 
 .reading-inspector-surface {
-    -fx-font-size: 26px;
+    -fx-font-size: 28px;
     -fx-font-weight: bold;
     -fx-text-fill: -senko-text-primary;
     -fx-font-smoothing-type: gray;
@@ -707,68 +1276,54 @@
 }
 
 .reading-inspector-value {
-    -fx-font-size: 13px;
+    -fx-font-size: 13.5px;
     -fx-text-fill: -senko-text-primary;
     -fx-font-smoothing-type: gray;
 }
 
 /* Nhãn trạng thái xem trước cho màn hình Nhập và Xuất dữ liệu */
 .status-badge-valid {
-    -fx-background-color: #dcfce7;
-    -fx-text-fill: #15803d;
-    -fx-border-color: #86efac;
-    -fx-border-radius: 4;
-    -fx-background-radius: 4;
-    -fx-padding: 2 6 2 6;
+    -fx-background-color: #ECFDF5;
+    -fx-text-fill: #047857;
+    -fx-border-color: #6EE7B7;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 2 9 2 9;
     -fx-font-weight: bold;
     -fx-font-size: 11px;
 }
 
 .status-badge-duplicate {
-    -fx-background-color: #fef9c3;
-    -fx-text-fill: #a16207;
-    -fx-border-color: #fde047;
-    -fx-border-radius: 4;
-    -fx-background-radius: 4;
-    -fx-padding: 2 6 2 6;
+    -fx-background-color: #FEF3C7;
+    -fx-text-fill: #92400E;
+    -fx-border-color: #FCD34D;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 2 9 2 9;
     -fx-font-weight: bold;
     -fx-font-size: 11px;
 }
 
 .status-badge-invalid {
-    -fx-background-color: #fee2e2;
-    -fx-text-fill: #b91c1c;
-    -fx-border-color: #fca5a5;
-    -fx-border-radius: 4;
-    -fx-background-radius: 4;
-    -fx-padding: 2 6 2 6;
+    -fx-background-color: #FFF1F2;
+    -fx-text-fill: #BE123C;
+    -fx-border-color: #FDA4AF;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 2 9 2 9;
     -fx-font-weight: bold;
     -fx-font-size: 11px;
 }
 
-.danger-button {
-    -fx-background-color: #fee2e2;
-    -fx-text-fill: #b91c1c;
-    -fx-border-color: #fca5a5;
-    -fx-border-radius: 8;
-    -fx-background-radius: 8;
-    -fx-padding: 7 14 7 14;
-    -fx-font-weight: 600;
-    -fx-cursor: hand;
-}
-
-.danger-button:hover {
-    -fx-background-color: #fecaca;
-}
-
-/* Thẻ chip chữ Hán và hộp thoại tra cứu chi tiết Kanji (Light Mode) */
+/* Thẻ chip chữ Hán và hộp thoại tra cứu chi tiết Kanji */
 .kanji-chip {
-    -fx-background-color: -senko-bg-surface;
+    -fx-background-color: #FFFFFF;
     -fx-text-fill: -senko-text-primary;
-    -fx-border-color: -senko-accent;
-    -fx-border-radius: 8;
-    -fx-background-radius: 8;
-    -fx-padding: 4 10 4 10;
+    -fx-border-color: #F472B6;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 5 12 5 12;
     -fx-font-family: "Noto Sans JP";
     -fx-font-size: 18px;
     -fx-font-weight: bold;
@@ -777,13 +1332,14 @@
 }
 
 .kanji-chip:hover {
-    -fx-background-color: -senko-bg-selected;
-    -fx-text-fill: -senko-accent;
+    -fx-background-color: #FFF1F6;
+    -fx-border-color: #DB2777;
+    -fx-text-fill: #DB2777;
 }
 
 .kanji-dialog-root {
-    -fx-background-color: -senko-bg-surface;
-    -fx-padding: 18 20 18 20;
+    -fx-background-color: -senko-bg-app;
+    -fx-padding: 20 22 20 22;
 }
 
 .kanji-dialog-hero {
@@ -791,68 +1347,69 @@
     -fx-font-size: 56px;
     -fx-font-weight: bold;
     -fx-text-fill: -senko-text-primary;
-    -fx-background-color: -senko-bg-elevated;
-    -fx-border-color: -senko-border;
-    -fx-border-radius: 12;
-    -fx-background-radius: 12;
-    -fx-min-width: 92;
-    -fx-min-height: 92;
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #FBCFE8;
+    -fx-border-width: 1.2;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-min-width: 96;
+    -fx-min-height: 96;
     -fx-alignment: CENTER;
     -fx-font-smoothing-type: gray;
 }
 
 .kanji-badge-offline {
-    -fx-background-color: #dcfce7;
-    -fx-text-fill: #15803d;
-    -fx-border-color: #86efac;
+    -fx-background-color: #ECFDF5;
+    -fx-text-fill: #047857;
+    -fx-border-color: #6EE7B7;
 }
 
 .kanji-badge-cache {
-    -fx-background-color: -senko-bg-selected;
-    -fx-text-fill: -senko-accent;
-    -fx-border-color: #93c5fd;
+    -fx-background-color: #EEF2FF;
+    -fx-text-fill: #3730A3;
+    -fx-border-color: #C7D2FE;
 }
 
 .kanji-badge-online {
-    -fx-background-color: #f3e8ff;
-    -fx-text-fill: #7e22ce;
-    -fx-border-color: #c084fc;
+    -fx-background-color: #F3E8FF;
+    -fx-text-fill: #6B21A8;
+    -fx-border-color: #E9D5FF;
 }
 
 .kanji-dialog-scroll {
-    -fx-background-color: -senko-bg-surface;
-    -fx-background: -senko-bg-surface;
+    -fx-background-color: transparent;
+    -fx-background: transparent;
     -fx-border-color: transparent;
 }
 
 .kanji-dialog-scroll > .viewport {
-    -fx-background-color: -senko-bg-surface;
+    -fx-background-color: transparent;
 }
 
-/* Trình xem thứ tự nét viết tay chữ Hán (Light Mode) */
+/* Trình xem thứ tự nét viết tay chữ Hán */
 .kanji-stroke-canvas {
-    -fx-background-color: #ffffff;
-    -fx-border-color: -senko-border;
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: -senko-border-strong;
     -fx-border-width: 1.5;
-    -fx-border-radius: 10;
-    -fx-background-radius: 10;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
 }
 
 .kanji-stroke-guide {
-    -fx-stroke: #d0d7de;
+    -fx-stroke: #E7DDF0;
     -fx-stroke-width: 1;
 }
 
 .kanji-stroke-watermark {
-    -fx-stroke: #d8dee4;
+    -fx-stroke: #DDD1EB;
 }
 
 .kanji-stroke-completed {
-    -fx-stroke: #1f2328;
+    -fx-stroke: #1E1630;
 }
 
 .kanji-stroke-active {
-    -fx-stroke: -senko-accent;
+    -fx-stroke: #DB2777;
 }
 
 .kanji-stroke-step-label {
@@ -862,15 +1419,15 @@
 }
 
 .kanji-stroke-start-dot {
-    -fx-fill: #e11d48;
-    -fx-stroke: #ffffff;
+    -fx-fill: #E11D48;
+    -fx-stroke: #FFFFFF;
     -fx-stroke-width: 1;
 }
 
 .kanji-steps-toggle:selected {
-    -fx-background-color: -senko-bg-selected;
-    -fx-text-fill: -senko-accent;
-    -fx-border-color: -senko-accent;
+    -fx-background-color: #FFF1F6;
+    -fx-text-fill: #DB2777;
+    -fx-border-color: #EC4899;
 }
 
 .kanji-steps-scroll {
@@ -885,7 +1442,7 @@
 
 .kanji-step-frame {
     -fx-cursor: hand;
-    -fx-padding: 2;
+    -fx-padding: 3;
     -fx-border-color: transparent;
     -fx-border-width: 1.5;
     -fx-border-radius: 10;
@@ -893,16 +1450,16 @@
 }
 
 .kanji-step-frame:hover {
-    -fx-border-color: -senko-accent;
+    -fx-border-color: #F472B6;
 }
 
 .kanji-step-frame-active {
-    -fx-border-color: -senko-accent;
-    -fx-background-color: -senko-bg-selected;
+    -fx-border-color: #EC4899;
+    -fx-background-color: #FFF1F6;
 }
 
 .kanji-step-frame-canvas {
-    -fx-background-color: #ffffff;
+    -fx-background-color: #FFFFFF;
     -fx-border-color: -senko-border;
     -fx-border-width: 1;
     -fx-border-radius: 8;
@@ -910,11 +1467,11 @@
 }
 
 .kanji-step-stroke-prior {
-    -fx-stroke: #94a3b8;
+    -fx-stroke: #9C8EB8;
 }
 
 .kanji-step-stroke-current {
-    -fx-stroke: #0f172a;
+    -fx-stroke: #1E1630;
 }
 
 .kanji-step-frame-number {
@@ -923,26 +1480,26 @@
     -fx-text-fill: -senko-text-secondary;
 }
 
-/* Bảng trắng luyện viết tay chữ Hán (Light Mode) */
+/* Bảng trắng luyện viết tay chữ Hán */
 .kanji-practice-canvas {
-    -fx-background-color: #ffffff;
-    -fx-border-color: -senko-border;
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: -senko-border-strong;
     -fx-border-width: 1.5;
-    -fx-border-radius: 10;
-    -fx-background-radius: 10;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
 }
 
 .kanji-practice-guide {
-    -fx-stroke: #cbd5e1;
+    -fx-stroke: #E7DDF0;
     -fx-stroke-width: 1;
 }
 
 .kanji-practice-watermark {
-    -fx-stroke: #d8dee4;
+    -fx-stroke: #DDD1EB;
 }
 
 .kanji-practice-ink {
-    -fx-stroke: #111827;
+    -fx-stroke: #1E1630;
 }
 
 .kanji-practice-trace-toggle {
@@ -950,7 +1507,7 @@
     -fx-text-fill: -senko-text-secondary;
 }
 
-/* Không gian Từ điển song ngữ ngoại tuyến (Light Mode) */
+/* Không gian Từ điển song ngữ (Hanami Studio Light) */
 .dictionary-search-field {
     -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
     -fx-font-smoothing-type: gray;
@@ -958,24 +1515,24 @@
 }
 
 .dictionary-status-label {
-    -fx-font-size: 13px;
+    -fx-font-size: 12.5px;
     -fx-text-fill: -senko-text-secondary;
 }
 
 .dictionary-status-error {
-    -fx-text-fill: #cf222e;
+    -fx-text-fill: #BE123C;
     -fx-font-weight: bold;
 }
 
 .dictionary-hint-badge {
-    -fx-background-color: #ddf4ff;
-    -fx-border-color: #54aeff;
+    -fx-background-color: #FFF1F6;
+    -fx-border-color: #FBCFE8;
     -fx-border-width: 1;
-    -fx-border-radius: 12;
-    -fx-background-radius: 12;
-    -fx-padding: 3 10 3 10;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 3 12 3 12;
     -fx-font-size: 12px;
-    -fx-text-fill: #0969da;
+    -fx-text-fill: #BE185D;
 }
 
 .dictionary-split-pane {
@@ -984,41 +1541,53 @@
 }
 
 .dictionary-split-pane > .split-pane-divider {
-    -fx-background-color: -senko-border;
-    -fx-padding: 0 1 0 1;
+    -fx-background-color: transparent;
+    -fx-padding: 0 6 0 6;
 }
 
 .dictionary-results-pane {
-    -fx-background-color: -senko-bg-surface;
-    -fx-border-color: -senko-border;
-    -fx-border-width: 1;
-    -fx-border-radius: 10;
-    -fx-background-radius: 10;
-    -fx-padding: 6;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
 }
 
 .dictionary-results-list {
     -fx-background-color: transparent;
     -fx-border-color: transparent;
+    -fx-padding: 0;
 }
 
 .dictionary-results-list .list-cell {
     -fx-background-color: transparent;
-    -fx-padding: 8 10 8 10;
+    -fx-padding: 0 2 10 0;
     -fx-border-color: transparent;
 }
 
-.dictionary-results-list .list-cell:filled {
-    -fx-border-color: transparent transparent -senko-border transparent;
-    -fx-border-width: 0 0 1 0;
+.dictionary-results-list .list-cell:empty {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
 }
 
-.dictionary-results-list .list-cell:filled:hover {
-    -fx-background-color: -senko-bg-elevated;
+.dictionary-list-card {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 12 14 12 14;
+    -fx-effect: dropshadow(gaussian, rgba(36, 20, 62, 0.04), 8, 0, 0, 2);
 }
 
-.dictionary-results-list .list-cell:filled:selected {
-    -fx-background-color: -senko-bg-selected;
+.dictionary-results-list .list-cell:filled:hover .dictionary-list-card {
+    -fx-background-color: #FDF9FF;
+    -fx-border-color: #F472B6;
+}
+
+.dictionary-results-list .list-cell:filled:selected .dictionary-list-card {
+    -fx-background-color: #FFF1F6;
+    -fx-border-color: #FF5C93;
+    -fx-border-width: 1.4;
+    -fx-effect: dropshadow(gaussian, rgba(236, 72, 153, 0.16), 10, 0, 0, 2);
 }
 
 .dictionary-cell-term {
@@ -1032,8 +1601,8 @@
 .dictionary-cell-reading {
     -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
     -fx-font-smoothing-type: gray;
-    -fx-font-size: 12.5px;
-    -fx-text-fill: -senko-text-secondary;
+    -fx-font-size: 12px;
+    -fx-text-fill: -senko-text-muted;
 }
 
 .dictionary-cell-meaning {
@@ -1042,39 +1611,45 @@
 }
 
 .dictionary-list-placeholder {
-    -fx-padding: 24;
+    -fx-padding: 28;
 }
 
 .dictionary-detail-scroll {
-    -fx-background-color: -senko-bg-surface;
-    -fx-background: -senko-bg-surface;
+    -fx-background-color: #FFFFFF;
+    -fx-background: #FFFFFF;
     -fx-border-color: -senko-border;
     -fx-border-width: 1;
-    -fx-border-radius: 10;
-    -fx-background-radius: 10;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(36, 20, 62, 0.06), 12, 0, 0, 3);
 }
 
 .dictionary-detail-scroll > .viewport {
-    -fx-background-color: -senko-bg-surface;
+    -fx-background-color: #FFFFFF;
 }
 
 .dictionary-detail-host {
-    -fx-background-color: -senko-bg-surface;
+    -fx-background-color: #FFFFFF;
 }
 
-.dictionary-hero-card,
+.dictionary-hero-card {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 4 4 8 4;
+}
+
 .dictionary-section-card {
-    -fx-background-color: #ffffff;
+    -fx-background-color: -senko-bg-elevated;
     -fx-border-color: -senko-border;
     -fx-border-width: 1;
-    -fx-border-radius: 10;
-    -fx-background-radius: 10;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
 }
 
 .dictionary-hero-term {
     -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
     -fx-font-smoothing-type: gray;
-    -fx-font-size: 30px;
+    -fx-font-size: 36px;
     -fx-font-weight: bold;
     -fx-text-fill: -senko-text-primary;
 }
@@ -1083,62 +1658,69 @@
     -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
     -fx-font-smoothing-type: gray;
     -fx-font-size: 15px;
-    -fx-text-fill: -senko-accent;
+    -fx-text-fill: -senko-text-secondary;
 }
 
 .dictionary-level-badge {
-    -fx-background-color: #ddf4ff;
-    -fx-text-fill: #0969da;
+    -fx-background-color: #EEF2FF;
+    -fx-text-fill: #3730A3;
+    -fx-border-color: #C7D2FE;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
     -fx-font-size: 11.5px;
     -fx-font-weight: bold;
-    -fx-padding: 2 8 2 8;
-    -fx-background-radius: 10;
+    -fx-padding: 3 10 3 10;
 }
 
 .dictionary-pos-badge {
-    -fx-background-color: #eaeef2;
-    -fx-text-fill: #57606a;
+    -fx-background-color: #F3E8FF;
+    -fx-text-fill: #6B21A8;
+    -fx-border-color: #E9D5FF;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
     -fx-font-size: 11.5px;
     -fx-font-weight: bold;
-    -fx-padding: 2 8 2 8;
-    -fx-background-radius: 10;
+    -fx-padding: 3 10 3 10;
 }
 
 .dictionary-hanviet-badge {
-    -fx-background-color: #fff8c5;
-    -fx-text-fill: #9a6700;
+    -fx-background-color: #FEF3C7;
+    -fx-text-fill: #92400E;
+    -fx-border-color: #FCD34D;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
     -fx-font-size: 11.5px;
     -fx-font-weight: bold;
-    -fx-padding: 2 8 2 8;
-    -fx-background-radius: 10;
+    -fx-padding: 3 10 3 10;
 }
 
 .dictionary-section-heading {
     -fx-font-size: 13px;
     -fx-font-weight: bold;
-    -fx-text-fill: -senko-text-primary;
+    -fx-text-fill: -senko-text-secondary;
 }
 
 .dictionary-sub-heading {
     -fx-font-size: 12px;
-    -fx-text-fill: -senko-text-secondary;
+    -fx-text-fill: -senko-text-muted;
 }
 
 .dictionary-primary-meaning {
-    -fx-font-size: 15px;
+    -fx-font-size: 17px;
     -fx-font-weight: bold;
     -fx-text-fill: -senko-text-primary;
 }
 
 .dictionary-secondary-meaning {
-    -fx-font-size: 13.5px;
+    -fx-font-size: 14px;
     -fx-text-fill: -senko-text-secondary;
 }
 
 .dictionary-example-sentence {
     -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
     -fx-font-smoothing-type: gray;
-    -fx-font-size: 15px;
+    -fx-font-size: 15.5px;
+    -fx-font-weight: 600;
     -fx-text-fill: -senko-text-primary;
 }
 
@@ -1146,7 +1728,7 @@
     -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
     -fx-font-smoothing-type: gray;
     -fx-font-size: 13px;
-    -fx-text-fill: -senko-text-secondary;
+    -fx-text-fill: -senko-text-muted;
 }
 
 .dictionary-example-meaning {
@@ -1155,87 +1737,152 @@
 }
 
 .dictionary-toggle-button {
-    -fx-background-color: #f6f8fa;
-    -fx-text-fill: #57606a;
-    -fx-border-color: #d0d7de;
+    -fx-background-color: #FFF1F6;
+    -fx-text-fill: #BE185D;
+    -fx-border-color: #FBCFE8;
     -fx-border-width: 1;
-    -fx-border-radius: 6;
-    -fx-background-radius: 6;
-    -fx-padding: 4 10 4 10;
-    -fx-font-size: 12px;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 4 12 4 12;
+    -fx-font-size: 11.5px;
     -fx-font-weight: bold;
     -fx-cursor: hand;
 }
 
 .dictionary-toggle-button:hover {
-    -fx-background-color: #eaeef2;
-    -fx-text-fill: #24292f;
+    -fx-background-color: #FCE7F3;
 }
 
 .dictionary-toggle-button:selected {
-    -fx-background-color: #ddf4ff;
-    -fx-text-fill: #0969da;
-    -fx-border-color: #0969da;
+    -fx-background-color: -senko-cta-gradient;
+    -fx-text-fill: #FFFFFF;
+    -fx-border-color: transparent;
 }
 
-.dictionary-toggle-button:selected:hover {
-    -fx-background-color: #cceaff;
+/* Dải chữ Hán khớp trực tiếp truy vấn trong Từ điển */
+.dictionary-query-kanji-strip {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 10 16 10 16;
+    -fx-effect: dropshadow(gaussian, rgba(36, 20, 62, 0.05), 10, 0, 0, 2);
 }
 
-/* Thư viện học liệu và Lý thuyết ngữ pháp (Light Mode) */
+.dictionary-kanji-card-button {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: #FBCFE8;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 8 14 8 14;
+    -fx-text-fill: -senko-text-primary;
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-smoothing-type: gray;
+    -fx-font-size: 13.5px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.dictionary-kanji-card-button:hover {
+    -fx-border-color: #EC4899;
+    -fx-background-color: #FFF1F6;
+}
+
+.dictionary-kanji-glyph {
+    -fx-font-family: "Noto Sans JP";
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.dictionary-kanji-meta {
+    -fx-font-size: 11px;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+.dictionary-example-word-row {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 10 14 10 14;
+    -fx-cursor: hand;
+}
+
+.dictionary-example-word-row:hover {
+    -fx-border-color: #EC4899;
+    -fx-background-color: #FFF1F6;
+}
+
+/* Thư viện học liệu và Lý thuyết ngữ pháp (Tab dạng viên thuốc) */
 .library-tab-pane {
     -fx-background-color: transparent;
 }
 
 .library-tab-pane .tab-header-area {
-    -fx-padding: 0 0 8 0;
+    -fx-padding: 0 0 12 0;
 }
 
 .library-tab-pane .tab-header-background {
     -fx-background-color: transparent;
-    -fx-border-color: transparent transparent -senko-border transparent;
-    -fx-border-width: 0 0 1 0;
+    -fx-border-color: transparent;
+}
+
+.library-tab-pane .headers-region {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: -senko-border;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 4;
 }
 
 .library-tab-pane .tab {
-    -fx-background-color: #f6f8fa;
-    -fx-border-color: -senko-border;
-    -fx-border-width: 1 1 0 1;
-    -fx-border-radius: 8 8 0 0;
-    -fx-background-radius: 8 8 0 0;
-    -fx-padding: 6 16 6 16;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-background-radius: 9;
+    -fx-border-radius: 9;
+    -fx-padding: 6 18 6 18;
+    -fx-cursor: hand;
 }
 
 .library-tab-pane .tab:selected {
-    -fx-background-color: #ffffff;
-    -fx-border-color: -senko-accent -senko-accent transparent -senko-accent;
+    -fx-background-color: -senko-cta-gradient;
+    -fx-effect: dropshadow(gaussian, rgba(236, 72, 153, 0.24), 10, 0, 0, 2);
 }
 
 .library-tab-pane .tab .tab-label {
     -fx-text-fill: -senko-text-secondary;
-    -fx-font-size: 13.5px;
+    -fx-font-size: 13px;
     -fx-font-weight: bold;
 }
 
 .library-tab-pane .tab:selected .tab-label {
-    -fx-text-fill: -senko-text-primary;
+    -fx-text-fill: #FFFFFF;
+}
+
+.library-tab-pane .tab:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
 }
 
 .library-pattern-box {
-    -fx-background-color: #ddf4ff;
-    -fx-border-color: #54aeff;
+    -fx-background-color: #FFF1F6;
+    -fx-border-color: #FBCFE8;
     -fx-border-width: 1;
-    -fx-border-radius: 8;
-    -fx-background-radius: 8;
-    -fx-padding: 8 12 8 12;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 12 16 12 16;
 }
 
 .library-pattern-text {
     -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
     -fx-font-smoothing-type: gray;
-    -fx-font-size: 15px;
+    -fx-font-size: 16px;
     -fx-font-weight: bold;
-    -fx-text-fill: #0969da;
+    -fx-text-fill: #BE185D;
 }
 
 .library-body-text {
@@ -1246,12 +1893,12 @@
 }
 
 .library-example-card {
-    -fx-background-color: #f6f8fa;
+    -fx-background-color: #FFFFFF;
     -fx-border-color: -senko-border;
     -fx-border-width: 1;
-    -fx-border-radius: 8;
-    -fx-background-radius: 8;
-    -fx-padding: 10 12 10 12;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 12 14 12 14;
 }
 
 .library-packs-scroll {
@@ -1265,12 +1912,18 @@
 }
 
 .library-pack-card {
-    -fx-background-color: #ffffff;
+    -fx-background-color: #FFFFFF;
     -fx-border-color: -senko-border;
     -fx-border-width: 1;
-    -fx-border-radius: 10;
-    -fx-background-radius: 10;
-    -fx-padding: 14 16 14 16;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 16 18 16 18;
+    -fx-effect: dropshadow(gaussian, rgba(36, 20, 62, 0.05), 10, 0, 0, 2);
+}
+
+.library-pack-card:hover {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #F472B6;
 }
 
 .library-pack-title {
@@ -1287,74 +1940,29 @@
 }
 
 .library-installed-badge {
-    -fx-background-color: #dafbe1;
-    -fx-border-color: #4ac26b;
+    -fx-background-color: #ECFDF5;
+    -fx-border-color: #6EE7B7;
     -fx-border-width: 1;
-    -fx-border-radius: 10;
-    -fx-background-radius: 10;
-    -fx-padding: 2 10 2 10;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 3 11 3 11;
     -fx-font-size: 11.5px;
     -fx-font-weight: bold;
-    -fx-text-fill: #1a7f37;
+    -fx-text-fill: #047857;
 }
 
 .library-count-badge {
-    -fx-background-color: #eaeef2;
-    -fx-text-fill: #57606a;
+    -fx-background-color: -senko-bg-elevated;
+    -fx-text-fill: -senko-text-secondary;
     -fx-font-size: 11.5px;
     -fx-font-weight: bold;
-    -fx-padding: 2 8 2 8;
-    -fx-background-radius: 10;
+    -fx-padding: 3 10 3 10;
+    -fx-background-radius: 999;
 }
 
-/* Bộ chọn tốc độ phát âm TTS nhỏ gọn (Light Mode) */
+/* Bộ chọn tốc độ phát âm TTS nhỏ gọn */
 .tts-speed-selector {
     -fx-font-size: 12.5px;
     -fx-font-weight: bold;
-    -fx-pref-height: 30;
-}
-
-/* Dải chữ Hán khớp trực tiếp truy vấn trong Từ điển (Light Mode) */
-.dictionary-query-kanji-strip {
-    -fx-background-color: #ffffff;
-    -fx-border-color: #54aeff;
-    -fx-border-width: 1;
-    -fx-border-radius: 10;
-    -fx-background-radius: 10;
-    -fx-padding: 10 14 10 14;
-}
-
-.dictionary-kanji-card-button {
-    -fx-background-color: #f6f8fa;
-    -fx-border-color: -senko-border;
-    -fx-border-width: 1;
-    -fx-border-radius: 8;
-    -fx-background-radius: 8;
-    -fx-padding: 6 12 6 12;
-    -fx-text-fill: -senko-text-primary;
-    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
-    -fx-font-smoothing-type: gray;
-    -fx-font-size: 14px;
-    -fx-font-weight: bold;
-    -fx-cursor: hand;
-}
-
-.dictionary-kanji-card-button:hover {
-    -fx-border-color: -senko-accent;
-    -fx-background-color: -senko-bg-selected;
-}
-
-.dictionary-example-word-row {
-    -fx-background-color: #f6f8fa;
-    -fx-border-color: -senko-border;
-    -fx-border-width: 1;
-    -fx-border-radius: 8;
-    -fx-background-radius: 8;
-    -fx-padding: 8 12 8 12;
-    -fx-cursor: hand;
-}
-
-.dictionary-example-word-row:hover {
-    -fx-border-color: -senko-accent;
-    -fx-background-color: -senko-bg-selected;
+    -fx-pref-height: 32;
 }

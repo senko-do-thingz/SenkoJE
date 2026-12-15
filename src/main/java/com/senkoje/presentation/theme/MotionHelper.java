@@ -13,6 +13,7 @@ import javafx.animation.Timeline;
 import javafx.animation.TranslateTransition;
 import javafx.scene.Node;
 import javafx.scene.control.ProgressBar;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Region;
 import javafx.util.Duration;
 
@@ -416,9 +417,9 @@ public final class MotionHelper {
             return;
         }
         node.getProperties().put(TACTILE_INSTALLED_KEY, Boolean.TRUE);
-        node.setOnMousePressed(event -> playTactileScale(node, 0.985, 80));
-        node.setOnMouseReleased(event -> playTactileScale(node, 1.0, 120));
-        node.setOnMouseExited(event -> {
+        node.addEventHandler(MouseEvent.MOUSE_PRESSED, event -> playTactileScale(node, 0.985, 80));
+        node.addEventHandler(MouseEvent.MOUSE_RELEASED, event -> playTactileScale(node, 1.0, 120));
+        node.addEventHandler(MouseEvent.MOUSE_EXITED, event -> {
             if (node.getScaleX() != 1.0 || node.getScaleY() != 1.0) {
                 playTactileScale(node, 1.0, 120);
             }

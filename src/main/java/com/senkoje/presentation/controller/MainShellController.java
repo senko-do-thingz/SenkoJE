@@ -351,6 +351,7 @@ public class MainShellController {
 
     private void applySidebarCollapsedState(boolean collapsed, boolean animated) {
         double targetWidth = collapsed ? COLLAPSED_SIDEBAR_WIDTH : EXPANDED_SIDEBAR_WIDTH;
+        SakuraHoverEffectHelper.fadeOutSidebarPill(sidebarHoverPill, false);
         toggleSidebarButton.setGraphic(VectorIconHelper.createIcon(
                 collapsed ? Icon.CHEVRON_RIGHT : Icon.CHEVRON_LEFT, 15.0));
 

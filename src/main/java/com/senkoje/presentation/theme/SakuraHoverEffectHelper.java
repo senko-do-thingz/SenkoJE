@@ -33,6 +33,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.paint.CycleMethod;
 import javafx.scene.paint.RadialGradient;
 import javafx.scene.paint.Stop;
+import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
 
 /**
@@ -50,6 +51,7 @@ public final class SakuraHoverEffectHelper {
     private static final String PILL_ANIMATION_KEY = "senko.sakura.pillAnimation";
     private static final String AURA_FADE_KEY = "senko.sakura.auraFade";
     private static final String SCENE_WATCHED_KEY = "senko.sakura.sceneStylesheetWatched";
+    private static final String BOUNDS_CLIP_INSTALLED_KEY = "senko.sakura.boundsClipInstalled";
 
     private static final double DEFAULT_CORNER_RADIUS = 12.0;
     private static final double AURA_DIAMETER = 560.0;
@@ -121,6 +123,12 @@ public final class SakuraHoverEffectHelper {
         });
         target.addEventHandler(MouseEvent.MOUSE_MOVED, event -> {
             if (!target.isDisabled()) {
+                applyCursorGlowAt(target, event.getX(), event.getY());
+            }
+        });
+        target.addEventHandler(MouseEvent.MOUSE_PRESSED, event -> clearCursorGlow(target));
+        target.addEventHandler(MouseEvent.MOUSE_RELEASED, event -> {
+            if (!target.isDisabled() && target.isHover()) {
                 applyCursorGlowAt(target, event.getX(), event.getY());
             }
         });
@@ -245,6 +253,8 @@ public final class SakuraHoverEffectHelper {
         hoverPill.setMouseTransparent(true);
         hoverPill.setManaged(false);
         hoverPill.setOpacity(0.0);
+        // Cắt vùng hiển thị/bắt sự kiện chuột gọn trong navLayerHost để viên thuốc trượt không bao giờ tràn biên
+        installBoundsClip(navLayerHost);
 
         // Đảm bảo tuyệt đối viên thuốc trượt luôn nằm ở chỉ số 0 phía sau mọi nút điều hướng
         if (!navLayerHost.getChildren().contains(hoverPill)) {
@@ -370,6 +380,9 @@ public final class SakuraHoverEffectHelper {
         stopStoredAnimation(hoverPill, PILL_ANIMATION_KEY);
         if (!animated || !isShowingInWindow(hoverPill)) {
             hoverPill.setOpacity(0.0);
+            hoverPill.setMinWidth(0.0);
+            hoverPill.setPrefWidth(0.0);
+            hoverPill.resize(0.0, hoverPill.getHeight());
             return;
         }
         FadeTransition fadeOut = new FadeTransition(Duration.millis(125), hoverPill);
@@ -399,10 +412,14 @@ public final class SakuraHoverEffectHelper {
             aura.getStyleClass().add("cursor-ambient-aura");
         }
         aura.setMouseTransparent(true);
+        aura.setPickOnBounds(false);
         aura.setManaged(false);
         aura.resize(AURA_DIAMETER, AURA_DIAMETER);
         aura.setPrefSize(AURA_DIAMETER, AURA_DIAMETER);
         aura.setOpacity(0.0);
+
+        // Bắt buộc cắt vùng giới hạn của contentHost để hào quang nền không mở rộng bounds sang chặn chuột thanh bên
+        installBoundsClip(contentHost);
 
         if (!contentHost.getChildren().contains(aura)) {
             contentHost.getChildren().add(0, aura);
@@ -451,6 +468,17 @@ public final class SakuraHoverEffectHelper {
             clearStoredAnimation(aura, AURA_FADE_KEY, fade);
         });
         storeAndPlay(aura, AURA_FADE_KEY, fade);
+    }
+
+    private static void installBoundsClip(Region container) {
+        if (container == null || Boolean.TRUE.equals(container.getProperties().get(BOUNDS_CLIP_INSTALLED_KEY))) {
+            return;
+        }
+        container.getProperties().put(BOUNDS_CLIP_INSTALLED_KEY, Boolean.TRUE);
+        Rectangle clip = new Rectangle();
+        clip.widthProperty().bind(container.widthProperty());
+        clip.heightProperty().bind(container.heightProperty());
+        container.setClip(clip);
     }
 
     private static Region findExistingAura(StackPane contentHost) {

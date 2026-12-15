@@ -7,6 +7,7 @@ import com.senkoje.application.service.AnalyticsService;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.RefreshableView;
 import com.senkoje.presentation.theme.MotionHelper;
+import com.senkoje.presentation.theme.SakuraHoverEffectHelper;
 import com.senkoje.presentation.theme.VectorIconHelper;
 import com.senkoje.presentation.theme.VectorIconHelper.Icon;
 import com.senkoje.presentation.util.BackgroundTaskExecutor;
@@ -435,6 +436,7 @@ public class DashboardController implements RefreshableView {
             durationBadge.getStyleClass().addAll("badge", "badge-accent");
 
             row.getChildren().addAll(leftInfo, reviewedBadge, durationBadge);
+            SakuraHoverEffectHelper.installCursorGlow(row);
             recentSessionsContainer.getChildren().add(row);
         }
     }

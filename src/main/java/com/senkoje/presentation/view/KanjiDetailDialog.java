@@ -8,6 +8,7 @@ import com.senkoje.domain.model.KanjiInfo;
 import com.senkoje.presentation.component.KanjiStrokeOrderView;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.theme.MotionHelper;
+import com.senkoje.presentation.theme.SakuraHoverEffectHelper;
 import com.senkoje.presentation.theme.ThemeManager;
 import com.senkoje.presentation.util.BackgroundTaskExecutor;
 import java.util.List;
@@ -168,6 +169,8 @@ public final class KanjiDetailDialog {
         scrollPane.getStyleClass().add("kanji-dialog-scroll");
 
         dialogPane.setContent(scrollPane);
+        SakuraHoverEffectHelper.installCursorGlowInSubtree(
+                content.root(), "study-detail-block", "secondary-button", "kanji-step-frame");
         dialogPane.setPrefWidth(DIALOG_PREF_WIDTH);
         dialogPane.setPrefHeight(DIALOG_PREF_HEIGHT);
         dialogPane.setMinWidth(DIALOG_MIN_WIDTH);

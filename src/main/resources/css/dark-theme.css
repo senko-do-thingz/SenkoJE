@@ -210,8 +210,21 @@
 }
 
 .nav-button:hover {
-    -fx-background-color: rgba(255, 255, 255, 0.05);
-    -fx-text-fill: -senko-text-primary;
+    -fx-background-color: transparent;
+    -fx-text-fill: #F6F2FF;
+}
+
+.sidebar-hover-pill {
+    -fx-background-color: rgba(255, 107, 157, 0.16);
+    -fx-border-color: rgba(255, 107, 157, 0.35);
+    -fx-border-width: 1;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+}
+
+.cursor-ambient-aura {
+    -fx-background-color: radial-gradient(center 50% 50%, radius 50%, rgba(255, 107, 157, 0.07), rgba(192, 132, 252, 0.03) 48%, transparent 100%);
+    -fx-background-radius: 999;
 }
 
 .nav-button-active,
@@ -305,7 +318,7 @@
 
 .metric-card:hover {
     -fx-background-color: -senko-bg-elevated;
-    -fx-border-color: rgba(255, 107, 157, 0.28);
+    -fx-border-color: rgba(255, 107, 157, 0.42);
 }
 
 .metric-value {
@@ -832,7 +845,7 @@
 }
 
 .table-row-cell:filled:hover {
-    -fx-background-color: rgba(255, 255, 255, 0.04);
+    -fx-background-color: rgba(255, 107, 157, 0.09);
 }
 
 .table-row-cell .table-cell {
@@ -911,7 +924,7 @@
 
 .deck-bento-card:hover {
     -fx-background-color: -senko-bg-elevated;
-    -fx-border-color: rgba(255, 107, 157, 0.36);
+    -fx-border-color: rgba(255, 107, 157, 0.44);
 }
 
 .deck-card-title {
@@ -1573,7 +1586,7 @@
 
 .dictionary-results-list .list-cell:filled:hover .dictionary-list-card {
     -fx-background-color: -senko-bg-elevated;
-    -fx-border-color: rgba(255, 107, 157, 0.32);
+    -fx-border-color: rgba(255, 107, 157, 0.42);
 }
 
 .dictionary-results-list .list-cell:filled:selected .dictionary-list-card {

@@ -1,0 +1,211 @@
+package com.senkoje.presentation.theme;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.List;
+import java.util.concurrent.Callable;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicReference;
+import javafx.application.Platform;
+import javafx.event.Event;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.input.MouseButton;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
+import javafx.scene.paint.RadialGradient;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
+/**
+ * Kiểm thử đơn vị cho SakuraHoverEffectHelper: xác minh vầng sáng hồng theo con trỏ không che khuất chữ,
+ * viên thuốc trượt nền thanh bên nằm ở chỉ số 0 phía sau nút điều hướng, và đổi chủ đề xóa sạch nền đệm cũ.
+ */
+class SakuraHoverEffectHelperTest {
+
+    @BeforeAll
+    static void initJavaFxToolkit() throws InterruptedException {
+        CountDownLatch latch = new CountDownLatch(1);
+        try {
+            Platform.startup(latch::countDown);
+        } catch (IllegalStateException alreadyStarted) {
+            latch.countDown();
+        }
+        assertTrue(latch.await(15, TimeUnit.SECONDS), "JavaFX toolkit failed to start");
+    }
+
+    @Test
+    void shouldApplyNonOccludingCursorGlowOnHoverAndResetOnExit() throws Exception {
+        runOnFxThread(() -> {
+            Label title = new Label("JLPT N5");
+            VBox card = new VBox(title);
+            card.getStyleClass().add("metric-card");
+            card.setPrefSize(180, 96);
+
+            StackPane root = new StackPane(card);
+            Scene scene = new Scene(root, 400, 300);
+            ThemeManager themeManager = new ThemeManager("dark");
+            themeManager.registerScene(scene);
+
+            SakuraHoverEffectHelper.installCursorGlow(card);
+            root.applyCss();
+            root.layout();
+
+            // Mô phỏng di chuột vào và di chuyển trên thẻ
+            Event.fireEvent(card, createMouseEvent(MouseEvent.MOUSE_ENTERED, 60, 36));
+            Event.fireEvent(card, createMouseEvent(MouseEvent.MOUSE_MOVED, 90, 48));
+
+            Background activeBg = card.getBackground();
+            assertNotNull(activeBg, "Hover background with radial glow must be applied");
+            assertTrue(
+                    activeBg.getFills().stream().map(BackgroundFill::getFill).anyMatch(f -> f instanceof RadialGradient),
+                    "Background must contain a cursor-centered RadialGradient fill"
+            );
+
+            // Đảm bảo văn bản phía trước không bao giờ bị che khuất hay mờ đi
+            assertTrue(title.isVisible(), "Foreground label must remain visible");
+            assertEquals(1.0, title.getOpacity(), 1e-6, "Foreground label opacity must remain 1.0");
+            assertEquals(1, card.getChildren().size(), "No foreground overlay child may be inserted above text");
+
+            // Mô phỏng rời chuột khỏi thẻ -> nền trả về null để CSS quản lý
+            Event.fireEvent(card, createMouseEvent(MouseEvent.MOUSE_EXITED, 200, 120));
+            assertNull(card.getBackground(), "Background must reset to null on MOUSE_EXITED");
+            return null;
+        });
+    }
+
+    @Test
+    void shouldKeepSidebarHoverPillBehindNavButtonsAndTrackHoveredItem() throws Exception {
+        runOnFxThread(() -> {
+            Button navActive = new Button("Tổng quan");
+            navActive.getStyleClass().addAll("nav-button", "nav-button-active");
+            Button navDecks = new Button("Bộ thẻ");
+            navDecks.getStyleClass().add("nav-button");
+            Button navDict = new Button("Từ điển");
+            navDict.getStyleClass().add("nav-button");
+
+            VBox navList = new VBox(6, navActive, navDecks, navDict);
+            Region pill = new Region();
+            StackPane navHost = new StackPane(navList);
+
+            SakuraHoverEffectHelper.installSidebarHoverPill(navHost, pill, List.of(navActive, navDecks, navDict));
+
+            Scene scene = new Scene(navHost, 232, 400);
+            ThemeManager themeManager = new ThemeManager("dark");
+            themeManager.registerScene(scene);
+            navHost.applyCss();
+            navHost.layout();
+
+            // Viên thuốc phải nằm ở chỉ số 0 phía sau toàn bộ nút và bỏ qua sự kiện chuột
+            assertEquals(0, navHost.getChildren().indexOf(pill), "sidebarHoverPill must be at index 0 behind nav list");
+            assertTrue(pill.isMouseTransparent(), "sidebarHoverPill must be mouseTransparent");
+            assertFalse(pill.isManaged(), "sidebarHoverPill must be unmanaged");
+            assertEquals(0.0, pill.getOpacity(), 1e-6);
+
+            // Di chuột sang nút chưa kích hoạt -> viên thuốc hiện lên và bám theo vị trí nút
+            Event.fireEvent(navDecks, createMouseEvent(MouseEvent.MOUSE_ENTERED, 40, 18));
+            assertEquals(1.0, pill.getOpacity(), 1e-6, "sidebarHoverPill must become visible on inactive nav hover");
+            double decksY = pill.getTranslateY();
+
+            Event.fireEvent(navDict, createMouseEvent(MouseEvent.MOUSE_ENTERED, 40, 18));
+            assertTrue(pill.getTranslateY() > decksY, "sidebarHoverPill must move downward to follow hovered item");
+
+            // Di chuột lên nút đang kích hoạt -> viên thuốc ẩn đi
+            Event.fireEvent(navActive, createMouseEvent(MouseEvent.MOUSE_ENTERED, 40, 18));
+            assertEquals(0.0, pill.getOpacity(), 1e-6, "sidebarHoverPill must hide on active nav button");
+
+            // Di chuột lại nút chưa kích hoạt rồi rời khỏi thanh bên -> viên thuốc ẩn đi
+            Event.fireEvent(navDecks, createMouseEvent(MouseEvent.MOUSE_ENTERED, 40, 18));
+            assertEquals(1.0, pill.getOpacity(), 1e-6);
+            Event.fireEvent(navHost, createMouseEvent(MouseEvent.MOUSE_EXITED, -10, 10));
+            assertEquals(0.0, pill.getOpacity(), 1e-6, "sidebarHoverPill must fade out on MOUSE_EXITED");
+            return null;
+        });
+    }
+
+    @Test
+    void shouldResetCachedGlowBackgroundsCleanlyOnThemeSwitch() throws Exception {
+        runOnFxThread(() -> {
+            VBox card = new VBox(new Label("Dictionary Card"));
+            card.getStyleClass().add("dictionary-list-card");
+            card.setPrefSize(240, 80);
+
+            StackPane contentHost = new StackPane(card);
+            Region aura = SakuraHoverEffectHelper.installWorkspaceAmbientAura(contentHost);
+            assertEquals(0, contentHost.getChildren().indexOf(aura), "cursorAmbientAura must be at index 0");
+            assertTrue(aura.isMouseTransparent(), "cursorAmbientAura must be mouseTransparent");
+
+            Scene scene = new Scene(contentHost, 600, 400);
+            ThemeManager themeManager = new ThemeManager("dark");
+            themeManager.registerScene(scene);
+            SakuraHoverEffectHelper.bindThemeReset(themeManager);
+            SakuraHoverEffectHelper.installCursorGlow(card);
+
+            contentHost.applyCss();
+            contentHost.layout();
+
+            Event.fireEvent(card, createMouseEvent(MouseEvent.MOUSE_MOVED, 80, 30));
+            assertNotNull(card.getBackground(), "Dark mode cursor glow must be active");
+
+            // Chuyển từ Dark sang Light -> xóa sạch nền đệm cũ ngay lập tức
+            themeManager.setTheme("light");
+            assertNull(card.getBackground(), "Cached dark background must be cleared immediately on theme switch");
+
+            // Chuyển lại Light -> Dark sau khi di chuột ở Light Mode
+            contentHost.applyCss();
+            contentHost.layout();
+            Event.fireEvent(card, createMouseEvent(MouseEvent.MOUSE_MOVED, 90, 35));
+            assertNotNull(card.getBackground(), "Light mode cursor glow must be applied cleanly");
+
+            themeManager.setTheme("dark");
+            assertNull(card.getBackground(), "Cached light background must be cleared on switch back to dark");
+            return null;
+        });
+    }
+
+    private static MouseEvent createMouseEvent(javafx.event.EventType<MouseEvent> type, double x, double y) {
+        return new MouseEvent(
+                type,
+                x, y, x, y,
+                MouseButton.NONE,
+                0,
+                false, false, false, false,
+                false, false, false,
+                true, false, false,
+                null
+        );
+    }
+
+    private static <T> T runOnFxThread(Callable<T> action) throws Exception {
+        CountDownLatch latch = new CountDownLatch(1);
+        AtomicReference<T> result = new AtomicReference<>();
+        AtomicReference<Throwable> failure = new AtomicReference<>();
+        Platform.runLater(() -> {
+            try {
+                result.set(action.call());
+            } catch (Throwable throwable) {
+                failure.set(throwable);
+            } finally {
+                latch.countDown();
+            }
+        });
+        assertTrue(latch.await(15, TimeUnit.SECONDS), "Timed out waiting for FX Application Thread");
+        if (failure.get() != null) {
+            if (failure.get() instanceof Exception exception) {
+                throw exception;
+            }
+            throw new AssertionError(failure.get());
+        }
+        return result.get();
+    }
+}

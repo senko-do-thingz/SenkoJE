@@ -23,6 +23,7 @@ import com.senkoje.presentation.component.TtsSpeedSelector;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.RefreshableView;
 import com.senkoje.presentation.theme.MotionHelper;
+import com.senkoje.presentation.theme.SakuraHoverEffectHelper;
 import com.senkoje.presentation.theme.ThemeManager;
 import com.senkoje.presentation.theme.VectorIconHelper;
 import com.senkoje.presentation.theme.VectorIconHelper.Icon;
@@ -694,6 +695,7 @@ public class ReadingSandboxController implements RefreshableView {
                 Label tokenLabel = new Label(token.text());
                 if (token.word()) {
                     tokenLabel.getStyleClass().add("reading-en-token");
+                    SakuraHoverEffectHelper.installCursorGlow(tokenLabel);
                     tokenLabel.setCursor(Cursor.HAND);
                     tokenLabel.setOnMouseClicked(event -> selectEnglishToken(token, tokenLabel));
                 } else {

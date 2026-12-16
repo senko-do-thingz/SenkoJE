@@ -12,6 +12,7 @@ import com.senkoje.domain.model.ProficiencyLevel;
 import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.theme.MotionHelper;
+import com.senkoje.presentation.theme.SmoothScrollHelper;
 import com.senkoje.presentation.theme.ThemeManager;
 import java.util.ArrayList;
 import java.util.List;
@@ -495,6 +496,8 @@ public final class CardEditorDialog {
         scrollPane.setPrefViewportWidth(640);
         scrollPane.setPrefViewportHeight(540);
         dialog.getDialogPane().setContent(scrollPane);
+        MotionHelper.installSmoothDropdownsInSubtree(dialog.getDialogPane());
+        SmoothScrollHelper.installInSubtree(dialog.getDialogPane());
 
         Button saveButton = (Button) dialog.getDialogPane().lookupButton(saveButtonType);
         saveButton.getStyleClass().add("primary-button");
@@ -597,6 +600,7 @@ public final class CardEditorDialog {
         langBox.getItems().setAll(DefinitionLanguage.values());
         langBox.setValue(language == null ? DefinitionLanguage.VI : language);
         langBox.setPrefWidth(90);
+        MotionHelper.installSmoothDropdown(langBox);
 
         TextField textField = new TextField(nullToEmpty(meaning));
         textField.setPromptText(localizationManager.get("cardEditor.meanings.placeholder"));
@@ -631,6 +635,7 @@ public final class CardEditorDialog {
         langBox.getItems().setAll(DefinitionLanguage.values());
         langBox.setValue(translationLanguage == null ? DefinitionLanguage.VI : translationLanguage);
         langBox.setPrefWidth(90);
+        MotionHelper.installSmoothDropdown(langBox);
 
         TextField translationField = new TextField(nullToEmpty(translation));
         translationField.setPromptText(localizationManager.get("cardEditor.examples.translationPrompt"));

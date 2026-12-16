@@ -664,21 +664,26 @@
 
 .combo-box-popup .list-view {
     -fx-background-color: -senko-bg-surface;
-    -fx-border-color: -senko-border-strong;
-    -fx-border-radius: 10;
-    -fx-background-radius: 10;
-    -fx-padding: 4;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 18, 0, 0, 6);
+    -fx-border-color: rgba(255, 107, 157, 0.24);
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 5;
+    -fx-effect: dropshadow(gaussian, rgba(8, 5, 18, 0.52), 20, 0, 0, 8);
 }
 
 .combo-box-popup .list-view .list-cell {
     -fx-background-color: transparent;
     -fx-text-fill: -senko-text-primary;
-    -fx-background-radius: 7;
-    -fx-padding: 6 10 6 10;
+    -fx-background-radius: 8;
+    -fx-padding: 7 11 7 11;
 }
 
-.combo-box-popup .list-view .list-cell:hover,
+.combo-box-popup .list-view .list-cell:filled {
+    -fx-cursor: hand;
+}
+
+.combo-box-popup .list-view .list-cell:filled:hover,
 .combo-box-popup .list-view .list-cell:filled:selected {
     -fx-background-color: -senko-bg-selected;
     -fx-text-fill: -senko-text-primary;
@@ -2015,6 +2020,7 @@
     -fx-font-size: 13.5px;
 }
 
+.context-menu,
 .senko-context-menu {
     -fx-background-color: #211B33;
     -fx-border-color: rgba(255, 107, 157, 0.28);
@@ -2022,9 +2028,10 @@
     -fx-border-radius: 12;
     -fx-background-radius: 12;
     -fx-padding: 6;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 22, 0, 0, 8);
+    -fx-effect: dropshadow(gaussian, rgba(8, 5, 18, 0.55), 22, 0, 0, 8);
 }
 
+.context-menu .menu-item,
 .senko-context-menu .menu-item {
     -fx-background-color: transparent;
     -fx-background-radius: 8;
@@ -2032,11 +2039,14 @@
     -fx-cursor: hand;
 }
 
+.context-menu .menu-item .label,
 .senko-context-menu .menu-item .label {
     -fx-text-fill: -senko-text-primary;
     -fx-font-size: 13px;
 }
 
+.context-menu .menu-item:focused,
+.context-menu .menu-item:hover,
 .senko-context-menu .menu-item:focused,
 .senko-context-menu .menu-item:hover {
     -fx-background-color: rgba(255, 107, 157, 0.16);

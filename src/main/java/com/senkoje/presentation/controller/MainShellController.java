@@ -7,6 +7,7 @@ import com.senkoje.presentation.navigation.RefreshableView;
 import com.senkoje.presentation.theme.AppIconHelper;
 import com.senkoje.presentation.theme.MotionHelper;
 import com.senkoje.presentation.theme.SakuraHoverEffectHelper;
+import com.senkoje.presentation.theme.SmoothScrollHelper;
 import com.senkoje.presentation.theme.VectorIconHelper;
 import com.senkoje.presentation.theme.VectorIconHelper.Icon;
 import java.io.IOException;
@@ -531,6 +532,8 @@ public class MainShellController {
                         "secondary-button",
                         "study-rate-button"
                 );
+                MotionHelper.installSmoothDropdownsInSubtree(parentRoot);
+                SmoothScrollHelper.installInSubtree(parentRoot);
             }
             return new LoadedView(root, controller);
         } catch (IOException exception) {

@@ -485,6 +485,7 @@ public class DeckLibraryController implements RefreshableView {
                 deleteItem
         );
         menu.getStyleClass().add("senko-context-menu");
+        MotionHelper.installSmoothContextMenu(menu);
         return menu;
     }
 

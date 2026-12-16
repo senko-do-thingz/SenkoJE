@@ -6,6 +6,7 @@ import com.senkoje.domain.model.ProficiencyLevel;
 import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.theme.MotionHelper;
+import com.senkoje.presentation.theme.SmoothScrollHelper;
 import com.senkoje.presentation.theme.ThemeManager;
 import java.util.List;
 import java.util.Optional;
@@ -160,6 +161,8 @@ public final class DeckEditorDialog {
 
         VBox content = new VBox(8, grid, errorLabel);
         dialog.getDialogPane().setContent(content);
+        MotionHelper.installSmoothDropdownsInSubtree(dialog.getDialogPane());
+        SmoothScrollHelper.installInSubtree(dialog.getDialogPane());
 
         // Chặn đóng hộp thoại nếu dữ liệu nhập chưa hợp lệ và áp dụng kiểu nút đồng nhất theo chủ đề
         Button saveButton = (Button) dialog.getDialogPane().lookupButton(saveButtonType);

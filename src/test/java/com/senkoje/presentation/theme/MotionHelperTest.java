@@ -15,9 +15,13 @@ import java.util.concurrent.atomic.AtomicReference;
 import javafx.application.Platform;
 import javafx.scene.Node;
 import javafx.scene.Scene;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.ContextMenu;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.util.StringConverter;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -141,6 +145,83 @@ class MotionHelperTest {
             themeManager.setTheme("dark");
             assertTrue(scene.getStylesheets().stream().anyMatch(s -> s.endsWith("dark-theme.css")));
             root.applyCss();
+            return null;
+        });
+    }
+
+    @Test
+    void shouldInstallSmoothDropdownAndContextMenuIdempotentlyAndFinishCleanly() throws Exception {
+        ComboBox<String> comboBox = runOnFxThread(() -> {
+            ComboBox<String> box = new ComboBox<>();
+            box.getItems().setAll("N5", "N4", "N3");
+            box.setValue("N5");
+            box.setConverter(new StringConverter<>() {
+                @Override
+                public String toString(String value) {
+                    return value == null ? "" : "JLPT " + value;
+                }
+
+                @Override
+                public String fromString(String string) {
+                    return string;
+                }
+            });
+
+            ContextMenu menu = new ContextMenu(new MenuItem("Edit"), new MenuItem("Delete"));
+            box.setContextMenu(menu);
+
+            VBox root = new VBox(box);
+            new Scene(root, 400, 300);
+            root.applyCss();
+            root.layout();
+
+            // Kiểm tra tính idempotent khi gắn nhiều lần và duyệt theo cây con
+            MotionHelper.installSmoothDropdown(box);
+            MotionHelper.installSmoothDropdown(box);
+            MotionHelper.installSmoothContextMenu(menu);
+            MotionHelper.installSmoothContextMenu(menu);
+            MotionHelper.installSmoothDropdownsInSubtree(root);
+
+            assertEquals("JLPT N5", box.getConverter().toString(box.getValue()),
+                    "Existing StringConverter must remain intact");
+
+            // Kích hoạt xoay mũi tên mở (0 -> 180)
+            MotionHelper.animateDropdownArrow(box, true);
+            return box;
+        });
+
+        Thread.sleep(220);
+
+        VBox popupNode = runOnFxThread(() -> {
+            Node arrow = comboBox.lookup(".arrow-button > .arrow");
+            if (arrow == null) {
+                arrow = comboBox.lookup(".arrow");
+            }
+            assertNotNull(arrow, "ComboBox arrow node must exist after layout");
+            assertEquals(180.0, arrow.getRotate(), 1e-2, "Arrow must rotate to 180 degrees when shown");
+
+            // Đóng lại về 0 độ
+            MotionHelper.animateDropdownArrow(comboBox, false);
+
+            // Chạy hiệu ứng trượt hiện popup và xác minh trạng thái sạch sau khi hoàn tất
+            VBox popup = new VBox();
+            MotionHelper.animatePopupReveal(popup, 140.0, 0.94);
+            return popup;
+        });
+
+        Thread.sleep(220);
+
+        runOnFxThread(() -> {
+            Node arrow = comboBox.lookup(".arrow-button > .arrow");
+            if (arrow == null) {
+                arrow = comboBox.lookup(".arrow");
+            }
+            assertNotNull(arrow);
+            assertEquals(0.0, arrow.getRotate(), 1e-2, "Arrow must return to 0 degrees when hidden");
+
+            assertEquals(1.0, popupNode.getOpacity(), 1e-6);
+            assertEquals(0.0, popupNode.getTranslateY(), 1e-6);
+            assertEquals(1.0, popupNode.getScaleY(), 1e-6);
             return null;
         });
     }

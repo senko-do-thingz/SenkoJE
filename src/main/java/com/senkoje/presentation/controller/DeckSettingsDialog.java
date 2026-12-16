@@ -6,6 +6,7 @@ import com.senkoje.domain.service.DeckSettingsValidator;
 import com.senkoje.domain.service.DomainValidationException;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.theme.MotionHelper;
+import com.senkoje.presentation.theme.SmoothScrollHelper;
 import com.senkoje.presentation.theme.ThemeManager;
 import java.util.Optional;
 import javafx.event.ActionEvent;
@@ -141,6 +142,8 @@ public final class DeckSettingsDialog {
 
         VBox content = new VBox(8, grid, errorLabel);
         dialog.getDialogPane().setContent(content);
+        MotionHelper.installSmoothDropdownsInSubtree(dialog.getDialogPane());
+        SmoothScrollHelper.installInSubtree(dialog.getDialogPane());
 
         // Kiểm tra tính hợp lệ của toàn bộ thông số FSRS-6 trước khi đóng hộp thoại và áp dụng kiểu nút chủ đề
         Button saveButton = (Button) dialog.getDialogPane().lookupButton(saveButtonType);

@@ -2,6 +2,7 @@ package com.senkoje.presentation.component;
 
 import com.senkoje.infrastructure.tts.TtsManager;
 import com.senkoje.presentation.i18n.LocalizationManager;
+import com.senkoje.presentation.theme.MotionHelper;
 import com.senkoje.presentation.util.BackgroundTaskExecutor;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -72,6 +73,7 @@ public class TtsSpeedSelector extends ComboBox<Double> {
 
         getItems().setAll(PRESET_RATES);
         applySelectedRate(ttsManager.getSpeechRate());
+        MotionHelper.installSmoothDropdown(this);
 
         valueProperty().addListener((obs, oldRate, newRate) -> {
             if (syncing || newRate == null) {

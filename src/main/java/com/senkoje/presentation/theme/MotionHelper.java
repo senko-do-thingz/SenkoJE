@@ -1,6 +1,9 @@
 package com.senkoje.presentation.theme;
 
+import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Set;
 import javafx.animation.Animation;
 import javafx.animation.FadeTransition;
 import javafx.animation.Interpolator;
@@ -12,9 +15,24 @@ import javafx.animation.SequentialTransition;
 import javafx.animation.Timeline;
 import javafx.animation.TranslateTransition;
 import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.ContextMenu;
+import javafx.scene.control.Control;
+import javafx.scene.control.DialogPane;
+import javafx.scene.control.ListCell;
+import javafx.scene.control.ListView;
 import javafx.scene.control.ProgressBar;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.control.SplitPane;
+import javafx.scene.control.Tab;
+import javafx.scene.control.TabPane;
+import javafx.scene.control.TitledPane;
+import javafx.scene.control.skin.ComboBoxListViewSkin;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Region;
+import javafx.stage.WindowEvent;
+import javafx.util.Callback;
 import javafx.util.Duration;
 
 /**
@@ -30,6 +48,10 @@ public final class MotionHelper {
     private static final String ACTIVE_ANIMATION_KEY = "senko.motion.activeAnimation";
     private static final String TACTILE_ANIMATION_KEY = "senko.motion.tactileAnimation";
     private static final String TACTILE_INSTALLED_KEY = "senko.motion.tactileInstalled";
+    private static final String SMOOTH_DROPDOWN_INSTALLED_KEY = "senko.motion.smoothDropdownInstalled";
+    private static final String SMOOTH_CONTEXT_MENU_INSTALLED_KEY = "senko.motion.smoothContextMenuInstalled";
+    private static final String POPUP_LIST_ENHANCED_KEY = "senko.motion.popupListEnhanced";
+    private static final String ARROW_ROTATION_KEY = "senko.motion.arrowRotation";
 
     private MotionHelper() {
     }
@@ -425,6 +447,243 @@ public final class MotionHelper {
                 playTactileScale(node, 1.0, 120);
             }
         });
+    }
+
+    /**
+     * Gắn hiệu ứng mở/đóng mượt cho ComboBox: xoay mũi tên 0 độ <-> 180 độ (150ms) và trượt hiện popup mượt,
+     * đồng thời giữ nguyên hoàn toàn cellFactory, buttonCell và StringConverter hiện có.
+     * An toàn khi gọi nhiều lần (idempotent).
+     *
+     * @param comboBox hộp chọn cần gắn chuyển động mượt
+     */
+    public static void installSmoothDropdown(ComboBox<?> comboBox) {
+        if (comboBox == null || Boolean.TRUE.equals(comboBox.getProperties().get(SMOOTH_DROPDOWN_INSTALLED_KEY))) {
+            return;
+        }
+        comboBox.getProperties().put(SMOOTH_DROPDOWN_INSTALLED_KEY, Boolean.TRUE);
+
+        comboBox.showingProperty().addListener((obs, wasShowing, isShowing) ->
+                animateDropdownArrow(comboBox, Boolean.TRUE.equals(isShowing)));
+
+        comboBox.skinProperty().addListener((obs, oldSkin, newSkin) -> {
+            if (newSkin != null) {
+                syncDropdownArrowRotation(comboBox);
+                enhanceComboBoxPopup(comboBox);
+            }
+        });
+
+        comboBox.addEventHandler(ComboBox.ON_SHOWN, event -> {
+            animateDropdownArrow(comboBox, true);
+            Node popupNode = enhanceComboBoxPopup(comboBox);
+            if (popupNode != null) {
+                animatePopupReveal(popupNode, 150.0, 0.94);
+            }
+        });
+
+        if (comboBox.getSkin() != null) {
+            syncDropdownArrowRotation(comboBox);
+            enhanceComboBoxPopup(comboBox);
+        }
+    }
+
+    /**
+     * Gắn hiệu ứng mở mượt (140ms) cho ContextMenu bằng cách làm mượt độ mờ, vị trí trượt và tỷ lệ dọc của popup.
+     * An toàn khi gọi nhiều lần (idempotent) và không ghi đè bộ lắng nghe onShown hiện có.
+     *
+     * @param menu trình đơn ngữ cảnh cần gắn hiệu ứng mượt
+     */
+    public static void installSmoothContextMenu(ContextMenu menu) {
+        if (menu == null || Boolean.TRUE.equals(menu.getProperties().get(SMOOTH_CONTEXT_MENU_INSTALLED_KEY))) {
+            return;
+        }
+        menu.getProperties().put(SMOOTH_CONTEXT_MENU_INSTALLED_KEY, Boolean.TRUE);
+
+        menu.addEventHandler(WindowEvent.WINDOW_SHOWN, event -> {
+            Node popupRoot = resolveContextMenuNode(menu);
+            if (popupRoot != null) {
+                animatePopupReveal(popupRoot, 140.0, 0.95);
+            }
+        });
+    }
+
+    /**
+     * Duyệt đệ quy toàn bộ cây giao diện con (kể cả nội dung bên trong ScrollPane, SplitPane, TabPane,
+     * TitledPane và DialogPane) để gắn tự động hiệu ứng mượt cho mọi ComboBox và ContextMenu.
+     *
+     * @param root nút gốc cần duyệt
+     */
+    public static void installSmoothDropdownsInSubtree(Parent root) {
+        if (root == null) {
+            return;
+        }
+        Set<Node> visited = Collections.newSetFromMap(new IdentityHashMap<>());
+        walkDropdownSubtree(root, visited);
+    }
+
+    /**
+     * Xoay mượt mũi tên của ComboBox giữa 0 độ (đóng) và 180 độ (mở) trong 150ms.
+     */
+    static void animateDropdownArrow(ComboBox<?> comboBox, boolean showing) {
+        if (comboBox == null) {
+            return;
+        }
+        Node arrow = resolveComboBoxArrow(comboBox);
+        if (arrow == null) {
+            return;
+        }
+        double targetAngle = showing ? 180.0 : 0.0;
+        stopStoredAnimation(arrow, ARROW_ROTATION_KEY);
+
+        double startAngle = arrow.getRotate();
+        if (Math.abs(targetAngle - startAngle) < 0.01) {
+            arrow.setRotate(targetAngle);
+            return;
+        }
+
+        Timeline timeline = new Timeline(
+                new KeyFrame(Duration.ZERO, new KeyValue(arrow.rotateProperty(), startAngle)),
+                new KeyFrame(Duration.millis(150), new KeyValue(arrow.rotateProperty(), targetAngle, EASE_OUT_CUBIC))
+        );
+        timeline.setOnFinished(event -> {
+            arrow.setRotate(targetAngle);
+            clearStoredAnimation(arrow, ARROW_ROTATION_KEY, timeline);
+        });
+        storeAndPlay(arrow, ARROW_ROTATION_KEY, timeline);
+    }
+
+    /**
+     * Chạy hiệu ứng trượt hiện mượt cho khung popup của ComboBox hoặc ContextMenu,
+     * luôn đặt lại sạch sẽ opacity, translateY và scaleY khi hoàn tất.
+     */
+    static void animatePopupReveal(Node popupNode, double durationMs, double startScaleY) {
+        if (popupNode == null) {
+            return;
+        }
+        stopStoredAnimation(popupNode, ACTIVE_ANIMATION_KEY);
+
+        popupNode.setOpacity(0.0);
+        popupNode.setTranslateX(0.0);
+        popupNode.setTranslateY(-6.0);
+        popupNode.setScaleX(1.0);
+        popupNode.setScaleY(startScaleY);
+
+        FadeTransition fade = new FadeTransition(Duration.millis(durationMs), popupNode);
+        fade.setFromValue(0.0);
+        fade.setToValue(1.0);
+        fade.setInterpolator(EASE_OUT_CUBIC);
+
+        TranslateTransition glide = new TranslateTransition(Duration.millis(durationMs), popupNode);
+        glide.setFromY(-6.0);
+        glide.setToY(0.0);
+        glide.setInterpolator(EASE_OUT_CUBIC);
+
+        ScaleTransition scale = new ScaleTransition(Duration.millis(durationMs), popupNode);
+        scale.setFromY(startScaleY);
+        scale.setToY(1.0);
+        scale.setInterpolator(EASE_OUT_CUBIC);
+
+        ParallelTransition transition = new ParallelTransition(fade, glide, scale);
+        transition.setOnFinished(event -> {
+            resetVisualState(popupNode);
+            clearStoredAnimation(popupNode, ACTIVE_ANIMATION_KEY, transition);
+        });
+        storeAndPlay(popupNode, ACTIVE_ANIMATION_KEY, transition);
+    }
+
+    private static void syncDropdownArrowRotation(ComboBox<?> comboBox) {
+        Node arrow = resolveComboBoxArrow(comboBox);
+        if (arrow != null) {
+            stopStoredAnimation(arrow, ARROW_ROTATION_KEY);
+            arrow.setRotate(comboBox.isShowing() ? 180.0 : 0.0);
+        }
+    }
+
+    private static Node resolveComboBoxArrow(ComboBox<?> comboBox) {
+        Node arrow = comboBox.lookup(".arrow-button > .arrow");
+        if (arrow != null) {
+            return arrow;
+        }
+        return comboBox.lookup(".arrow");
+    }
+
+    private static Node enhanceComboBoxPopup(ComboBox<?> comboBox) {
+        if (!(comboBox.getSkin() instanceof ComboBoxListViewSkin<?> skin)) {
+            return null;
+        }
+        Node popupContent = skin.getPopupContent();
+        if (popupContent instanceof ListView<?> popupListView) {
+            enhancePopupListView(popupListView);
+        }
+        return popupContent;
+    }
+
+    private static <T> void enhancePopupListView(ListView<T> popupListView) {
+        if (popupListView == null || Boolean.TRUE.equals(popupListView.getProperties().get(POPUP_LIST_ENHANCED_KEY))) {
+            return;
+        }
+        popupListView.getProperties().put(POPUP_LIST_ENHANCED_KEY, Boolean.TRUE);
+        SmoothScrollHelper.install(popupListView);
+
+        Callback<ListView<T>, ListCell<T>> existingFactory = popupListView.getCellFactory();
+        if (existingFactory != null) {
+            popupListView.setCellFactory(listView -> {
+                ListCell<T> cell = existingFactory.call(listView);
+                if (cell != null) {
+                    SakuraHoverEffectHelper.installCellCursorGlow(cell);
+                }
+                return cell;
+            });
+        }
+    }
+
+    private static Node resolveContextMenuNode(ContextMenu menu) {
+        if (menu.getSkin() != null && menu.getSkin().getNode() != null) {
+            return menu.getSkin().getNode();
+        }
+        if (menu.getScene() != null) {
+            return menu.getScene().getRoot();
+        }
+        return null;
+    }
+
+    private static void walkDropdownSubtree(Node node, Set<Node> visited) {
+        if (node == null || !visited.add(node)) {
+            return;
+        }
+        if (node instanceof ComboBox<?> comboBox) {
+            installSmoothDropdown(comboBox);
+        }
+        if (node instanceof Control control && control.getContextMenu() != null) {
+            installSmoothContextMenu(control.getContextMenu());
+        }
+        if (node instanceof ScrollPane scrollPane && scrollPane.getContent() != null) {
+            walkDropdownSubtree(scrollPane.getContent(), visited);
+        }
+        if (node instanceof SplitPane splitPane) {
+            for (Node item : splitPane.getItems()) {
+                walkDropdownSubtree(item, visited);
+            }
+        }
+        if (node instanceof TabPane tabPane) {
+            for (Tab tab : tabPane.getTabs()) {
+                if (tab != null && tab.getContent() != null) {
+                    walkDropdownSubtree(tab.getContent(), visited);
+                }
+            }
+        }
+        if (node instanceof TitledPane titledPane && titledPane.getContent() != null) {
+            walkDropdownSubtree(titledPane.getContent(), visited);
+        }
+        if (node instanceof DialogPane dialogPane) {
+            walkDropdownSubtree(dialogPane.getHeader(), visited);
+            walkDropdownSubtree(dialogPane.getContent(), visited);
+            walkDropdownSubtree(dialogPane.getExpandableContent(), visited);
+        }
+        if (node instanceof Parent parent) {
+            for (Node child : parent.getChildrenUnmodifiable()) {
+                walkDropdownSubtree(child, visited);
+            }
+        }
     }
 
     private static void playTactileScale(Node node, double targetScale, double durationMs) {

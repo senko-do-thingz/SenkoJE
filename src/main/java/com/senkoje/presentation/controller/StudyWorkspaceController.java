@@ -28,6 +28,7 @@ import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.RefreshableView;
 import com.senkoje.presentation.theme.MotionHelper;
 import com.senkoje.presentation.theme.SakuraHoverEffectHelper;
+import com.senkoje.presentation.theme.SelectableTextHelper;
 import com.senkoje.presentation.theme.ThemeManager;
 import com.senkoje.presentation.theme.VectorIconHelper;
 import com.senkoje.presentation.theme.VectorIconHelper.Icon;
@@ -367,6 +368,7 @@ public class StudyWorkspaceController implements RefreshableView {
     @FXML
     private void initialize() {
         configureIconsAndMotion();
+        SelectableTextHelper.makeSelectable(frontPrimaryLabel, frontSecondaryLabel);
         bindLocalizedLabels();
         configureTtsSpeedSelector();
         configureLauncherModeToggle();
@@ -701,9 +703,10 @@ public class StudyWorkspaceController implements RefreshableView {
         if (!activeSessionPane.isVisible() || rootPane.getScene() == null || !rootPane.isVisible()) {
             return;
         }
-        // Không kích hoạt phím tắt học tập khi con trỏ đang nhập liệu trong ô văn bản (trừ phím Esc)
+        // Không kích hoạt phím tắt học tập khi con trỏ đang nhập liệu trong ô văn bản chỉnh sửa được (trừ phím Esc)
+        // hoặc khi người dùng nhấn tổ hợp phím hệ thống như Ctrl+C / Cmd+C để sao chép văn bản bôi đen
         Node focusOwner = attachedScene == null ? null : attachedScene.getFocusOwner();
-        boolean typingInInput = focusOwner instanceof TextInputControl;
+        boolean typingInInput = focusOwner instanceof TextInputControl input && input.isEditable();
 
         if (event.getCode() == KeyCode.ESCAPE) {
             event.consume();
@@ -715,7 +718,8 @@ public class StudyWorkspaceController implements RefreshableView {
             }
             return;
         }
-        if (typingInInput || currentSnapshot == null || currentSnapshot.isCompleted()) {
+        if (typingInInput || event.isControlDown() || event.isMetaDown() || event.isShortcutDown()
+                || currentSnapshot == null || currentSnapshot.isCompleted()) {
             return;
         }
         if (currentSnapshot.status() == StudySessionStatus.PAUSED || submittingReview) {
@@ -1102,6 +1106,7 @@ public class StudyWorkspaceController implements RefreshableView {
             Label expectedTermLabel = new Label(card.term());
             expectedTermLabel.getStyleClass().add("study-back-meaning");
             expectedTermLabel.setWrapText(true);
+            SelectableTextHelper.makeSelectable(expectedTermLabel);
             answerContentBox.getChildren().add(expectedTermLabel);
         }
 
@@ -1155,12 +1160,14 @@ public class StudyWorkspaceController implements RefreshableView {
                 Label sentenceLabel = new Label(example.sentence());
                 sentenceLabel.getStyleClass().add("study-example-sentence");
                 sentenceLabel.setWrapText(true);
+                SelectableTextHelper.makeSelectable(sentenceLabel);
                 exRow.getChildren().add(sentenceLabel);
 
                 if (example.translation() != null && !example.translation().isBlank()) {
                     Label transLabel = new Label(example.translation());
                     transLabel.getStyleClass().add("muted-label");
                     transLabel.setWrapText(true);
+                    SelectableTextHelper.makeSelectable(transLabel);
                     exRow.getChildren().add(transLabel);
                 }
                 examplesBox.getChildren().add(exRow);
@@ -1209,6 +1216,7 @@ public class StudyWorkspaceController implements RefreshableView {
         Label meaningLabel = new Label(card.meaning());
         meaningLabel.getStyleClass().add("study-back-meaning");
         meaningLabel.setWrapText(true);
+        SelectableTextHelper.makeSelectable(meaningLabel);
         answerContentBox.getChildren().add(meaningLabel);
 
         if (extra.formationRules() != null && !extra.formationRules().isBlank()) {
@@ -1237,12 +1245,14 @@ public class StudyWorkspaceController implements RefreshableView {
             Label readingLabel = new Label(readingText);
             readingLabel.getStyleClass().add("study-back-reading");
             readingLabel.setWrapText(true);
+            SelectableTextHelper.makeSelectable(readingLabel);
             answerContentBox.getChildren().add(readingLabel);
         }
 
         Label meaningLabel = new Label(card.meaning());
         meaningLabel.getStyleClass().add("study-back-meaning");
         meaningLabel.setWrapText(true);
+        SelectableTextHelper.makeSelectable(meaningLabel);
         answerContentBox.getChildren().add(meaningLabel);
     }
 
@@ -1254,6 +1264,7 @@ public class StudyWorkspaceController implements RefreshableView {
         Label body = new Label(bodyText);
         body.getStyleClass().add("study-detail-body");
         body.setWrapText(true);
+        SelectableTextHelper.makeSelectable(body);
         section.getChildren().addAll(heading, body);
         answerContentBox.getChildren().add(section);
     }

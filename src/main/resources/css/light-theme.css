@@ -659,6 +659,41 @@
     -fx-background-radius: 9;
 }
 
+/* Văn bản nội dung chỉ đọc hỗ trợ bôi đen và sao chép mà không làm thay đổi bố cục hay chặn cuộn */
+.selectable-text-area,
+.selectable-text-area:focused {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-padding: 0;
+    -fx-effect: none;
+    -fx-highlight-fill: rgba(236, 72, 153, 0.24);
+    -fx-highlight-text-fill: #1E1630;
+    -fx-cursor: text;
+}
+
+.selectable-text-area .scroll-pane,
+.selectable-text-area .scroll-pane .viewport,
+.selectable-text-area .content {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+
+.selectable-text-area .scroll-bar:vertical,
+.selectable-text-area .scroll-bar:horizontal {
+    -fx-pref-width: 0;
+    -fx-max-width: 0;
+    -fx-pref-height: 0;
+    -fx-max-height: 0;
+    -fx-opacity: 0;
+}
+
 .combo-box .list-cell {
     -fx-text-fill: -senko-text-primary;
     -fx-background-color: transparent;

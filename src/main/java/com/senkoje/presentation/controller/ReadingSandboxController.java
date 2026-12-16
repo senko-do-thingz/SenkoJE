@@ -24,6 +24,7 @@ import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.RefreshableView;
 import com.senkoje.presentation.theme.MotionHelper;
 import com.senkoje.presentation.theme.SakuraHoverEffectHelper;
+import com.senkoje.presentation.theme.SelectableTextHelper;
 import com.senkoje.presentation.theme.ThemeManager;
 import com.senkoje.presentation.theme.VectorIconHelper;
 import com.senkoje.presentation.theme.VectorIconHelper.Icon;
@@ -323,6 +324,16 @@ public class ReadingSandboxController implements RefreshableView {
         addToDeckButton.setGraphic(VectorIconHelper.createIcon(Icon.PLUS, 15.0, "vector-icon-white"));
         MotionHelper.installTactileFeedback(analyzeButton);
         MotionHelper.installTactileFeedback(addToDeckButton);
+        SelectableTextHelper.makeSelectable(
+                inspectorSurfaceLabel,
+                surfaceValueLabel,
+                baseFormValueLabel,
+                hiraganaValueLabel,
+                katakanaValueLabel,
+                posValueLabel,
+                furiganaPreviewValueLabel,
+                contextSentenceValueLabel
+        );
         bindStaticLocalization();
         configureTtsSpeedSelector();
         configureLanguageSelector();

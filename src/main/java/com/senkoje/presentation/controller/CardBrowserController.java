@@ -15,6 +15,7 @@ import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.RefreshableView;
 import com.senkoje.presentation.theme.MotionHelper;
 import com.senkoje.presentation.theme.SakuraHoverEffectHelper;
+import com.senkoje.presentation.theme.SelectableTextHelper;
 import com.senkoje.presentation.theme.ThemeManager;
 import com.senkoje.presentation.theme.VectorIconHelper;
 import com.senkoje.presentation.theme.VectorIconHelper.Icon;
@@ -643,6 +644,7 @@ public class CardBrowserController implements RefreshableView {
         Label termLabel = new Label(card.term());
         termLabel.getStyleClass().add("screen-title");
         termLabel.setWrapText(true);
+        SelectableTextHelper.makeSelectable(termLabel);
 
         HBox badges = new HBox(6);
         Label typeBadge = new Label(localizationManager.get("cardType." + card.cardType().name()));
@@ -664,11 +666,13 @@ public class CardBrowserController implements RefreshableView {
             Label readingLabel = new Label(card.reading());
             readingLabel.getStyleClass().add("section-title");
             readingLabel.setWrapText(true);
+            SelectableTextHelper.makeSelectable(readingLabel);
             previewContentBox.getChildren().add(readingLabel);
         }
 
         Label meaningLabel = new Label(card.meaning());
         meaningLabel.setWrapText(true);
+        SelectableTextHelper.makeSelectable(meaningLabel);
         previewContentBox.getChildren().add(meaningLabel);
 
         // Hiển thị dải chip chữ Hán có thể nhấp để tra cứu Kanji ngay trong khung xem trước thẻ
@@ -719,6 +723,7 @@ public class CardBrowserController implements RefreshableView {
             for (CardMeaning meaning : details.meanings()) {
                 Label item = new Label("[" + meaning.languageCode().getCode() + "] " + meaning.meaning());
                 item.setWrapText(true);
+                SelectableTextHelper.makeSelectable(item);
                 previewContentBox.getChildren().add(item);
             }
         }
@@ -731,11 +736,13 @@ public class CardBrowserController implements RefreshableView {
             for (CardExample example : details.examples()) {
                 Label sentence = new Label(example.sentence());
                 sentence.setWrapText(true);
+                SelectableTextHelper.makeSelectable(sentence);
                 previewContentBox.getChildren().add(sentence);
                 if (example.translation() != null && !example.translation().isBlank()) {
                     Label translation = new Label("  - " + example.translation());
                     translation.getStyleClass().add("muted-label");
                     translation.setWrapText(true);
+                    SelectableTextHelper.makeSelectable(translation);
                     previewContentBox.getChildren().add(translation);
                 }
             }
@@ -759,6 +766,7 @@ public class CardBrowserController implements RefreshableView {
         keyLabel.getStyleClass().add("muted-label");
         Label valueLabel = new Label(valueText);
         valueLabel.setWrapText(true);
+        SelectableTextHelper.makeSelectable(valueLabel);
         return new VBox(2, keyLabel, valueLabel);
     }
 

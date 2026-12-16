@@ -23,6 +23,7 @@ import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.RefreshableView;
 import com.senkoje.presentation.theme.MotionHelper;
 import com.senkoje.presentation.theme.SakuraHoverEffectHelper;
+import com.senkoje.presentation.theme.SelectableTextHelper;
 import com.senkoje.presentation.theme.ThemeManager;
 import com.senkoje.presentation.theme.VectorIconHelper;
 import com.senkoje.presentation.theme.VectorIconHelper.Icon;
@@ -271,6 +272,13 @@ public class CurriculumLibraryController implements RefreshableView {
     private void initialize() {
         grammarClearButton.setGraphic(VectorIconHelper.createIcon(Icon.CLEAR, 14.0));
         MotionHelper.installTactileFeedback(addGrammarCardButton);
+        SelectableTextHelper.makeSelectable(
+                grammarDetailTitleLabel,
+                grammarPatternLabel,
+                grammarSummaryLabel,
+                grammarExplanationLabel,
+                grammarUsageLabel
+        );
         bindStaticLocalization();
         configureTtsSpeedSelector();
         configureGrammarControls();
@@ -691,6 +699,7 @@ public class CurriculumLibraryController implements RefreshableView {
             sentenceLabel.setWrapText(true);
             sentenceLabel.setMinHeight(Region.USE_PREF_SIZE);
             HBox.setHgrow(sentenceLabel, Priority.ALWAYS);
+            SelectableTextHelper.makeSelectable(sentenceLabel);
 
             Button listenBtn = new Button(localizationManager.get("library.grammar.action.listenExample"));
             listenBtn.getStyleClass().add("secondary-button");
@@ -705,6 +714,7 @@ public class CurriculumLibraryController implements RefreshableView {
                 readingLabel.getStyleClass().add("dictionary-example-reading");
                 readingLabel.setWrapText(true);
                 readingLabel.setMinHeight(Region.USE_PREF_SIZE);
+                SelectableTextHelper.makeSelectable(readingLabel);
                 exCard.getChildren().add(readingLabel);
             }
 
@@ -712,6 +722,7 @@ public class CurriculumLibraryController implements RefreshableView {
             meaningLabel.getStyleClass().add("dictionary-example-meaning");
             meaningLabel.setWrapText(true);
             meaningLabel.setMinHeight(Region.USE_PREF_SIZE);
+            SelectableTextHelper.makeSelectable(meaningLabel);
             exCard.getChildren().add(meaningLabel);
 
             grammarExamplesContainer.getChildren().add(exCard);

@@ -19,7 +19,6 @@
             <Label fx:id="titleLabel" styleClass="screen-title"/>
             <Label fx:id="subtitleLabel" styleClass="screen-subtitle"/>
         </VBox>
-        <Button fx:id="refreshButton" styleClass="secondary-button" onAction="#handleRefresh"/>
         <Button fx:id="newDeckButton" styleClass="primary-button" onAction="#handleCreateDeck"/>
     </HBox>
 

@@ -62,8 +62,13 @@
             <!-- Tóm tắt số lượng xem trước -->
             <Label fx:id="previewSummaryLabel" visible="false" managed="false"/>
 
-            <!-- Bảng xem trước dữ liệu chi tiết -->
-            <TableView fx:id="previewTable" prefHeight="260" minHeight="180">
+            <!-- Khung gợi ý gọn khi chưa nạp dữ liệu xem trước -->
+            <VBox fx:id="previewEmptyPlaceholder" styleClass="empty-state, import-dropzone" spacing="6">
+                <Label fx:id="previewEmptyPlaceholderLabel" styleClass="muted-label" wrapText="true" textAlignment="CENTER"/>
+            </VBox>
+
+            <!-- Bảng xem trước dữ liệu chi tiết (chỉ mở khi có dữ liệu xem trước) -->
+            <TableView fx:id="previewTable" prefHeight="260" minHeight="180" visible="false" managed="false">
                 <columns>
                     <TableColumn fx:id="colIndex" minWidth="40" prefWidth="50" text="#"/>
                     <TableColumn fx:id="colStatus" minWidth="80" prefWidth="90" text="Status"/>

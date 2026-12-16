@@ -27,6 +27,7 @@ import com.senkoje.presentation.component.TtsSpeedSelector;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.RefreshableView;
 import com.senkoje.presentation.theme.MotionHelper;
+import com.senkoje.presentation.theme.SakuraHoverEffectHelper;
 import com.senkoje.presentation.theme.ThemeManager;
 import com.senkoje.presentation.theme.VectorIconHelper;
 import com.senkoje.presentation.theme.VectorIconHelper.Icon;
@@ -44,22 +45,24 @@ import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
-import javafx.scene.control.ListCell;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextInputControl;
+import javafx.scene.control.ToggleButton;
+import javafx.scene.control.ToggleGroup;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Window;
-import javafx.util.StringConverter;
 
 /**
  * Bộ điều khiển Không gian ôn tập thẻ ghi nhớ tối giản:
@@ -81,6 +84,8 @@ public class StudyWorkspaceController implements RefreshableView {
     private final TypingEvaluator typingEvaluator = new TypingEvaluator();
 
     private List<DeckOption> availableDecks = List.of();
+    private DeckOption selectedLauncherDeck;
+    private final ToggleGroup launcherModeGroup = new ToggleGroup();
     private StudySessionSnapshot currentSnapshot;
     private boolean answerRevealed = false;
     private boolean submittingReview = false;
@@ -92,7 +97,6 @@ public class StudyWorkspaceController implements RefreshableView {
     private int displayedSeconds = 0;
     private Timeline sessionTimer;
     private Scene attachedScene;
-    private boolean updatingDeckDisplay = false;
 
     private final EventHandler<KeyEvent> shortcutHandler = this::handleKeyPressed;
 
@@ -106,19 +110,21 @@ public class StudyWorkspaceController implements RefreshableView {
     @FXML
     private Label launcherSubtitleLabel;
     @FXML
-    private Label deckPickerLabel;
+    private VBox launcherFocusCard;
     @FXML
-    private ComboBox<DeckOption> deckSelectorBox;
+    private ToggleButton flashcardModeButton;
+    @FXML
+    private ToggleButton dictationModeButton;
+    @FXML
+    private ScrollPane launcherDeckScrollPane;
+    @FXML
+    private VBox launcherDeckListBox;
     @FXML
     private Button startSessionButton;
     @FXML
-    private Button refreshDecksButton;
-    @FXML
-    private CheckBox launcherDictationCheckBox;
-    @FXML
     private Label queueSummaryLabel;
     @FXML
-    private Label shortcutHintLabel;
+    private HBox shortcutKeycapsBox;
     @FXML
     private VBox launcherEmptyBox;
     @FXML
@@ -363,7 +369,7 @@ public class StudyWorkspaceController implements RefreshableView {
         configureIconsAndMotion();
         bindLocalizedLabels();
         configureTtsSpeedSelector();
-        configureDeckSelector();
+        configureLauncherModeToggle();
         configureSessionTimer();
 
         rootPane.sceneProperty().addListener((obs, oldScene, newScene) -> {
@@ -377,7 +383,9 @@ public class StudyWorkspaceController implements RefreshableView {
         });
 
         localizationManager.localeProperty().addListener((obs, oldVal, newVal) -> {
-            refreshDeckSelectorDisplays();
+            renderLauncherDeckList();
+            renderShortcutKeycaps();
+            updateLauncherQueueSummary();
             if (currentSnapshot != null) {
                 if (currentSnapshot.isCompleted()) {
                     renderCompletedSummary(currentSnapshot);
@@ -403,8 +411,7 @@ public class StudyWorkspaceController implements RefreshableView {
     }
 
     private void configureIconsAndMotion() {
-        startSessionButton.setGraphic(VectorIconHelper.createIcon(Icon.STUDY, 15.0, "vector-icon-white"));
-        refreshDecksButton.setGraphic(VectorIconHelper.createIcon(Icon.REFRESH, 15.0));
+        startSessionButton.setGraphic(VectorIconHelper.createIcon(Icon.PLAY_SOLID, 13.0, "vector-icon-solid-white"));
         replayAudioButton.setGraphic(VectorIconHelper.createIcon(Icon.SPEAKER, 15.0));
         pauseResumeButton.setGraphic(VectorIconHelper.createIcon(Icon.PAUSE, 15.0));
         exitSessionButton.setGraphic(VectorIconHelper.createIcon(Icon.EXIT, 15.0));
@@ -469,16 +476,9 @@ public class StudyWorkspaceController implements RefreshableView {
     }
 
     @FXML
-    private void handleRefreshLauncher() {
-        DeckOption selected = deckSelectorBox.getValue();
-        loadLauncherDecks(selected == null ? null : selected.deckId());
-    }
-
-    @FXML
     private void handleStartSelectedDeck() {
-        dictationMode = launcherDictationCheckBox != null && launcherDictationCheckBox.isSelected();
-        DeckOption selected = deckSelectorBox.getValue();
-        Long deckId = selected == null ? null : selected.deckId();
+        dictationMode = dictationModeButton != null && dictationModeButton.isSelected();
+        Long deckId = selectedLauncherDeck == null ? null : selectedLauncherDeck.deckId();
         startNewSessionAsync(deckId);
     }
 
@@ -489,9 +489,7 @@ public class StudyWorkspaceController implements RefreshableView {
      */
     public void setDictationMode(boolean enabled) {
         this.dictationMode = enabled;
-        if (launcherDictationCheckBox != null) {
-            launcherDictationCheckBox.setSelected(enabled);
-        }
+        syncLauncherModeToggle(enabled);
         resetDictationInputState();
         if (currentSnapshot != null && !currentSnapshot.isCompleted()) {
             renderActiveSnapshot(currentSnapshot);
@@ -862,53 +860,167 @@ public class StudyWorkspaceController implements RefreshableView {
         backgroundTaskExecutor.runAsync(() -> {
             List<Deck> decks = deckService.searchDecks(null, null, null);
             List<DeckOption> options = new ArrayList<>();
-            int allDueCount = studySessionService.countAvailableStudyCards(null);
-            options.add(new DeckOption(null, null, allDueCount));
             for (Deck deck : decks) {
                 int available = studySessionService.countAvailableStudyCards(deck.id());
                 options.add(new DeckOption(deck.id(), deck, available));
             }
+            int allDueCount = studySessionService.countAvailableStudyCards(null);
+            options.add(new DeckOption(null, null, allDueCount));
             return List.copyOf(options);
         }, options -> {
             availableDecks = options;
-            updatingDeckDisplay = true;
-            try {
-                deckSelectorBox.getItems().setAll(options);
-                DeckOption toSelect = options.getFirst();
-                if (preferredDeckId != null) {
-                    for (DeckOption option : options) {
-                        if (Objects.equals(option.deckId(), preferredDeckId)) {
-                            toSelect = option;
-                            break;
-                        }
+            DeckOption toSelect = options.isEmpty() ? null : options.getFirst();
+            if (preferredDeckId != null) {
+                for (DeckOption option : options) {
+                    if (Objects.equals(option.deckId(), preferredDeckId)) {
+                        toSelect = option;
+                        break;
                     }
                 }
-                deckSelectorBox.setValue(toSelect);
-            } finally {
-                updatingDeckDisplay = false;
+            } else if (selectedLauncherDeck != null) {
+                for (DeckOption option : options) {
+                    if (Objects.equals(option.deckId(), selectedLauncherDeck.deckId())) {
+                        toSelect = option;
+                        break;
+                    }
+                }
+            } else {
+                // Ưu tiên chọn sẵn bộ thẻ đầu tiên đang có thẻ sẵn sàng ôn tập
+                for (DeckOption option : options) {
+                    if (option.availableCards() > 0) {
+                        toSelect = option;
+                        break;
+                    }
+                }
             }
+            selectedLauncherDeck = toSelect;
+            renderLauncherDeckList();
             updateLauncherQueueSummary();
         }, this::showError);
     }
 
     private void updateLauncherQueueSummary() {
-        DeckOption selected = deckSelectorBox.getValue();
         boolean hasDecks = availableDecks.size() > 1;
         launcherEmptyBox.setVisible(!hasDecks);
         launcherEmptyBox.setManaged(!hasDecks);
+        if (launcherFocusCard != null) {
+            launcherFocusCard.setVisible(hasDecks);
+            launcherFocusCard.setManaged(hasDecks);
+        }
 
-        if (selected == null) {
+        if (selectedLauncherDeck == null) {
             queueSummaryLabel.setText("");
+            queueSummaryLabel.setVisible(false);
+            queueSummaryLabel.setManaged(false);
+            startSessionButton.setText(localizationManager.get("study.launcher.start"));
             startSessionButton.setDisable(true);
             return;
         }
-        if (selected.availableCards() <= 0) {
+        if (selectedLauncherDeck.availableCards() <= 0) {
             queueSummaryLabel.setText(localizationManager.get("study.launcher.noCardsReady"));
+            queueSummaryLabel.setVisible(true);
+            queueSummaryLabel.setManaged(true);
+            startSessionButton.setText(localizationManager.get("study.launcher.start"));
             startSessionButton.setDisable(true);
         } else {
-            queueSummaryLabel.setText(
-                    localizationManager.get("study.launcher.cardsReady", selected.availableCards()));
+            queueSummaryLabel.setText("");
+            queueSummaryLabel.setVisible(false);
+            queueSummaryLabel.setManaged(false);
+            startSessionButton.setText(localizationManager.get(
+                    "study.launcher.startWithCount", selectedLauncherDeck.availableCards()));
             startSessionButton.setDisable(false);
+        }
+    }
+
+    private void renderLauncherDeckList() {
+        if (launcherDeckListBox == null) {
+            return;
+        }
+        launcherDeckListBox.getChildren().clear();
+        for (DeckOption option : availableDecks) {
+            boolean isSelected = selectedLauncherDeck != null
+                    && Objects.equals(option.deckId(), selectedLauncherDeck.deckId());
+            HBox row = createLauncherDeckRow(option, isSelected);
+            launcherDeckListBox.getChildren().add(row);
+        }
+    }
+
+    private HBox createLauncherDeckRow(DeckOption option, boolean isSelected) {
+        String title = option.deck() == null
+                ? localizationManager.get("study.launcher.allDecks")
+                : option.deck().title();
+        Label titleLbl = new Label(title);
+        titleLbl.getStyleClass().add("launcher-deck-title");
+
+        HBox row = new HBox(8);
+        row.setAlignment(Pos.CENTER_LEFT);
+        row.getStyleClass().add("launcher-deck-row");
+        if (isSelected) {
+            row.getStyleClass().add("launcher-deck-row-selected");
+        }
+        row.getChildren().add(titleLbl);
+
+        if (option.deck() != null) {
+            Label langBadge = new Label(option.deck().targetLanguage().name());
+            langBadge.getStyleClass().addAll("badge", "badge-accent");
+            langBadge.setMinWidth(Region.USE_PREF_SIZE);
+
+            Label levelBadge = new Label(option.deck().level().code());
+            levelBadge.getStyleClass().addAll("badge", "badge-pos");
+            levelBadge.setMinWidth(Region.USE_PREF_SIZE);
+            row.getChildren().addAll(langBadge, levelBadge);
+        }
+
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+
+        Label countBadge = new Label(localizationManager.get("study.launcher.optionCount", option.availableCards()));
+        countBadge.getStyleClass().add("badge");
+        if (option.availableCards() > 0) {
+            countBadge.getStyleClass().add(isSelected ? "badge-sakura" : "badge-warning");
+        }
+        countBadge.setMinWidth(Region.USE_PREF_SIZE);
+
+        row.getChildren().addAll(spacer, countBadge);
+        row.setOnMouseClicked(event -> {
+            selectedLauncherDeck = option;
+            renderLauncherDeckList();
+            updateLauncherQueueSummary();
+        });
+        SakuraHoverEffectHelper.installCursorGlow(row);
+        return row;
+    }
+
+    private void renderShortcutKeycaps() {
+        if (shortcutKeycapsBox == null) {
+            return;
+        }
+        shortcutKeycapsBox.getChildren().setAll(
+                createKeycapHint("Space", localizationManager.get("study.launcher.shortcutFlip")),
+                createKeycapHint("1-4", localizationManager.get("study.launcher.shortcutRate")),
+                createKeycapHint("R", localizationManager.get("study.launcher.shortcutReplay")),
+                createKeycapHint("Esc", localizationManager.get("study.launcher.shortcutExit"))
+        );
+    }
+
+    private HBox createKeycapHint(String keyText, String description) {
+        Label keyCap = new Label(keyText);
+        keyCap.getStyleClass().add("shortcut-keycap");
+        Label desc = new Label(description);
+        desc.getStyleClass().add("muted-label");
+        HBox item = new HBox(6, keyCap, desc);
+        item.setAlignment(Pos.CENTER);
+        return item;
+    }
+
+    private void syncLauncherModeToggle(boolean dictation) {
+        if (flashcardModeButton == null || dictationModeButton == null) {
+            return;
+        }
+        if (dictation) {
+            dictationModeButton.setSelected(true);
+        } else {
+            flashcardModeButton.setSelected(true);
         }
     }
 
@@ -1204,57 +1316,22 @@ public class StudyWorkspaceController implements RefreshableView {
         }
     }
 
-    private void configureDeckSelector() {
-        deckSelectorBox.setConverter(new StringConverter<>() {
-            @Override
-            public String toString(DeckOption option) {
-                return formatDeckOption(option);
+    private void configureLauncherModeToggle() {
+        flashcardModeButton.setToggleGroup(launcherModeGroup);
+        dictationModeButton.setToggleGroup(launcherModeGroup);
+        flashcardModeButton.setSelected(true);
+        // Luôn đảm bảo có đúng một chế độ được chọn trên thanh chuyển dạng viên thuốc
+        launcherModeGroup.selectedToggleProperty().addListener((obs, oldToggle, newToggle) -> {
+            if (newToggle == null) {
+                if (oldToggle != null) {
+                    oldToggle.setSelected(true);
+                } else {
+                    flashcardModeButton.setSelected(true);
+                }
+                return;
             }
-
-            @Override
-            public DeckOption fromString(String string) {
-                return null;
-            }
+            dictationMode = newToggle == dictationModeButton;
         });
-        deckSelectorBox.setCellFactory(listView -> createDeckOptionCell());
-        deckSelectorBox.setButtonCell(createDeckOptionCell());
-        deckSelectorBox.valueProperty().addListener((obs, oldVal, newVal) -> {
-            if (!updatingDeckDisplay) {
-                updateLauncherQueueSummary();
-            }
-        });
-    }
-
-    private ListCell<DeckOption> createDeckOptionCell() {
-        return new ListCell<>() {
-            @Override
-            protected void updateItem(DeckOption item, boolean empty) {
-                super.updateItem(item, empty);
-                setText(empty || item == null ? null : formatDeckOption(item));
-            }
-        };
-    }
-
-    private String formatDeckOption(DeckOption option) {
-        if (option == null) {
-            return "";
-        }
-        String name = option.deck() == null
-                ? localizationManager.get("dashboard.recent.allDecks")
-                : option.deck().title() + " (" + option.deck().targetLanguage().name() + ")";
-        return name + " - " + localizationManager.get("study.launcher.optionCount", option.availableCards());
-    }
-
-    private void refreshDeckSelectorDisplays() {
-        updatingDeckDisplay = true;
-        try {
-            DeckOption current = deckSelectorBox.getValue();
-            deckSelectorBox.setValue(null);
-            deckSelectorBox.setValue(current);
-        } finally {
-            updatingDeckDisplay = false;
-        }
-        updateLauncherQueueSummary();
     }
 
     private void configureSessionTimer() {
@@ -1355,13 +1432,11 @@ public class StudyWorkspaceController implements RefreshableView {
     private void bindLocalizedLabels() {
         localizationManager.bind(launcherTitleLabel, "study.launcher.title");
         localizationManager.bind(launcherSubtitleLabel, "study.launcher.subtitle");
-        localizationManager.bind(deckPickerLabel, "study.launcher.selectDeck");
-        localizationManager.bind(startSessionButton, "study.launcher.start");
-        localizationManager.bind(refreshDecksButton, "common.refresh");
-        localizationManager.bind(launcherDictationCheckBox, "study.mode.dictationToggle");
-        localizationManager.bind(shortcutHintLabel, "study.shortcuts.summary");
+        localizationManager.bind(flashcardModeButton, "study.launcher.modeFlashcard");
+        localizationManager.bind(dictationModeButton, "study.launcher.modeDictation");
         localizationManager.bind(launcherEmptyTitleLabel, "study.launcher.emptyTitle");
         localizationManager.bind(launcherEmptyDescriptionLabel, "study.launcher.emptyDescription");
+        renderShortcutKeycaps();
 
         localizationManager.bind(replayAudioButton, "study.action.replayAudio");
         localizationManager.bind(exitSessionButton, "study.action.exit");

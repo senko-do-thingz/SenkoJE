@@ -94,22 +94,22 @@ class CardBrowserLayoutUiTest {
 
                 TableView<?> table = (TableView<?>) root.lookup("#cardsTable");
                 assertNotNull(table, "Card browser TableView must exist");
-                assertEquals(7, table.getColumns().size(), "Expected 7 columns in card browser table");
+                assertEquals(5, table.getColumns().size(), "Expected 5 streamlined columns in card browser table");
 
-                TableColumn<?, ?> levelColumn = table.getColumns().get(4);
-                TableColumn<?, ?> statusColumn = table.getColumns().get(6);
+                TableColumn<?, ?> levelColumn = table.getColumns().get(3);
+                TableColumn<?, ?> statusColumn = table.getColumns().get(4);
                 assertTrue(
-                        levelColumn.getWidth() >= 78.0,
+                        levelColumn.getWidth() >= 84.0,
                         "Level column too narrow for Vietnamese header: " + levelColumn.getWidth()
                 );
                 assertTrue(
-                        statusColumn.getWidth() >= 115.0,
+                        statusColumn.getWidth() >= 120.0,
                         "Status column too narrow for Vietnamese active label: " + statusColumn.getWidth()
                 );
 
                 // Xác minh không có nhãn tiêu đề cột nào bị thu hẹp nhỏ hơn chiều rộng ưu tiên
                 Set<Node> headerLabels = table.lookupAll(".column-header .label");
-                assertTrue(headerLabels.size() >= 7, "Expected header labels for all 7 columns");
+                assertTrue(headerLabels.size() >= 5, "Expected header labels for all 5 columns");
                 for (Node node : headerLabels) {
                     if (node instanceof Label label && label.getText() != null && !label.getText().isBlank()) {
                         double prefWidth = label.prefWidth(-1);

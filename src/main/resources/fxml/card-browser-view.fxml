@@ -23,43 +23,43 @@
             <Label fx:id="titleLabel" styleClass="screen-title"/>
             <Label fx:id="subtitleLabel" styleClass="screen-subtitle"/>
         </VBox>
-        <Button fx:id="refreshButton" styleClass="secondary-button" onAction="#handleRefresh"/>
         <Button fx:id="newCardButton" styleClass="primary-button" onAction="#handleCreateCard"/>
     </HBox>
 
     <HBox styleClass="toolbar-panel" spacing="10" alignment="CENTER_LEFT">
         <TextField fx:id="searchField" HBox.hgrow="ALWAYS"/>
         <ComboBox fx:id="deckFilterBox" prefWidth="175"/>
-        <ComboBox fx:id="typeFilterBox" prefWidth="160"/>
-        <ComboBox fx:id="levelFilterBox" prefWidth="145"/>
-        <ComboBox fx:id="statusFilterBox" prefWidth="165"/>
+        <ComboBox fx:id="typeFilterBox" prefWidth="150"/>
+        <ComboBox fx:id="levelFilterBox" prefWidth="140"/>
+        <ComboBox fx:id="statusFilterBox" prefWidth="160"/>
     </HBox>
 
-    <HBox spacing="8" alignment="CENTER_LEFT">
-        <Label fx:id="selectionCountLabel" styleClass="muted-label"/>
-        <Region HBox.hgrow="ALWAYS"/>
-        <Button fx:id="editButton" styleClass="secondary-button" onAction="#handleEditSelected" disable="true"/>
-        <Button fx:id="suspendButton" styleClass="secondary-button" onAction="#handleSuspendSelected" disable="true"/>
-        <Button fx:id="unsuspendButton" styleClass="secondary-button" onAction="#handleUnsuspendSelected" disable="true"/>
-        <Button fx:id="deleteButton" styleClass="danger-button" onAction="#handleDeleteSelected" disable="true"/>
-    </HBox>
-
-    <SplitPane dividerPositions="0.69" VBox.vgrow="ALWAYS">
+    <SplitPane dividerPositions="0.67" VBox.vgrow="ALWAYS">
         <TableView fx:id="cardsTable">
             <columns>
-                <TableColumn fx:id="termColumn" minWidth="90" prefWidth="110"/>
-                <TableColumn fx:id="readingColumn" minWidth="85" prefWidth="100"/>
-                <TableColumn fx:id="meaningColumn" minWidth="110" prefWidth="135"/>
-                <TableColumn fx:id="typeColumn" minWidth="78" prefWidth="86"/>
-                <TableColumn fx:id="levelColumn" minWidth="78" prefWidth="80"/>
-                <TableColumn fx:id="deckColumn" minWidth="95" prefWidth="110"/>
-                <TableColumn fx:id="statusColumn" minWidth="115" prefWidth="120"/>
+                <TableColumn fx:id="termColumn" minWidth="115" prefWidth="145"/>
+                <TableColumn fx:id="readingColumn" minWidth="105" prefWidth="135"/>
+                <TableColumn fx:id="meaningColumn" minWidth="155" prefWidth="205"/>
+                <TableColumn fx:id="levelColumn" minWidth="84" prefWidth="92"/>
+                <TableColumn fx:id="statusColumn" minWidth="124" prefWidth="138"/>
             </columns>
         </TableView>
 
         <ScrollPane fitToWidth="true">
-            <VBox fx:id="previewPane" styleClass="card-panel" spacing="10">
-                <Label fx:id="previewTitleLabel" styleClass="section-title"/>
+            <VBox fx:id="previewPane" styleClass="card-panel" spacing="12">
+                <!-- Thanh thao tác ngữ cảnh gọn gàng đặt ngay đầu khung Xem trước thẻ -->
+                <HBox fx:id="previewActionBar" spacing="8" alignment="CENTER_LEFT">
+                    <Button fx:id="editButton" styleClass="secondary-button, compact-action-button"
+                            minWidth="-Infinity" HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                            onAction="#handleEditSelected" disable="true"/>
+                    <Button fx:id="toggleSuspendButton" styleClass="secondary-button, compact-action-button"
+                            minWidth="-Infinity" HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                            onAction="#handleToggleSuspendSelected" disable="true"/>
+                    <Button fx:id="deleteButton" styleClass="danger-button, compact-action-button"
+                            minWidth="-Infinity" HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                            onAction="#handleDeleteSelected" disable="true"/>
+                </HBox>
+                <Label fx:id="selectionCountLabel" styleClass="muted-label" visible="false" managed="false"/>
                 <Label fx:id="previewEmptyLabel" styleClass="muted-label" wrapText="true"/>
                 <VBox fx:id="previewContentBox" spacing="10" visible="false" managed="false"/>
             </VBox>

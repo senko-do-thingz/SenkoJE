@@ -24,13 +24,18 @@ import java.util.Objects;
 import java.util.function.LongConsumer;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
+import javafx.geometry.Side;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.control.SeparatorMenuItem;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Tooltip;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
@@ -66,8 +71,6 @@ public class DeckLibraryController implements RefreshableView {
     private Label titleLabel;
     @FXML
     private Label subtitleLabel;
-    @FXML
-    private Button refreshButton;
     @FXML
     private Button newDeckButton;
 
@@ -165,7 +168,6 @@ public class DeckLibraryController implements RefreshableView {
 
     @FXML
     private void initialize() {
-        refreshButton.setGraphic(VectorIconHelper.createIcon(Icon.REFRESH, 15.0));
         newDeckButton.setGraphic(VectorIconHelper.createIcon(Icon.PLUS, 15.0, "vector-icon-white"));
         emptyCreateButton.setGraphic(VectorIconHelper.createIcon(Icon.PLUS, 15.0, "vector-icon-white"));
         MotionHelper.installTactileFeedback(newDeckButton);
@@ -176,11 +178,6 @@ public class DeckLibraryController implements RefreshableView {
             refreshFilterComboBoxDisplays();
             renderDecks(latestRows);
         });
-    }
-
-    @FXML
-    private void handleRefresh() {
-        refresh();
     }
 
     @FXML
@@ -236,7 +233,6 @@ public class DeckLibraryController implements RefreshableView {
     private void bindLocalizedLabels() {
         localizationManager.bind(titleLabel, "decks.title");
         localizationManager.bind(subtitleLabel, "decks.subtitle");
-        localizationManager.bind(refreshButton, "common.refresh");
         localizationManager.bind(newDeckButton, "decks.action.new");
 
         localizationManager.bindPrompt(searchField, "decks.search.prompt");
@@ -379,7 +375,6 @@ public class DeckLibraryController implements RefreshableView {
         Label nameLabel = new Label(deck.title());
         nameLabel.getStyleClass().add("deck-card-title");
         nameLabel.setWrapText(true);
-        HBox.setHgrow(nameLabel, Priority.ALWAYS);
 
         Label langBadge = new Label(deck.targetLanguage().name());
         langBadge.getStyleClass().addAll("badge", "badge-accent");
@@ -389,7 +384,24 @@ public class DeckLibraryController implements RefreshableView {
         levelBadge.getStyleClass().addAll("badge", "badge-pos");
         levelBadge.setMinWidth(Region.USE_PREF_SIZE);
 
-        HBox headerRow = new HBox(8, nameLabel, langBadge, levelBadge);
+        Region headerSpacer = new Region();
+        HBox.setHgrow(headerSpacer, Priority.ALWAYS);
+
+        // Nút ba chấm ngang mở menu thao tác phụ (Cài đặt, Chỉnh sửa & Đổi tên, Nhân bản, Xóa)
+        Button overflowButton = new Button();
+        overflowButton.getStyleClass().add("deck-overflow-button");
+        overflowButton.setGraphic(VectorIconHelper.createIcon(Icon.MORE_HORIZONTAL, 16.0));
+        overflowButton.setTooltip(new Tooltip(localizationManager.get("decks.action.moreTooltip")));
+        ContextMenu overflowMenu = createDeckOverflowMenu(deck);
+        overflowButton.setOnAction(event -> {
+            if (overflowMenu.isShowing()) {
+                overflowMenu.hide();
+            } else {
+                overflowMenu.show(overflowButton, Side.BOTTOM, -138, 6);
+            }
+        });
+
+        HBox headerRow = new HBox(8, nameLabel, langBadge, levelBadge, headerSpacer, overflowButton);
         headerRow.setAlignment(Pos.CENTER_LEFT);
 
         String descriptionText = deck.description() == null || deck.description().isBlank()
@@ -415,9 +427,11 @@ public class DeckLibraryController implements RefreshableView {
         masteryBar.getStyleClass().add("focus-progress-bar");
         masteryBar.setMaxWidth(Double.MAX_VALUE);
 
-        Button studyButton = new Button(localizationManager.get("decks.action.study"));
-        studyButton.getStyleClass().add("primary-button");
-        studyButton.setGraphic(VectorIconHelper.createIcon(Icon.STUDY, 14.0, "vector-icon-white"));
+        // Duy nhất 1 nút CTA chính kéo giãn toàn chiều rộng thẻ theo bố cục tinh giản
+        Button studyButton = new Button(localizationManager.get("decks.action.studyNow"));
+        studyButton.getStyleClass().addAll("primary-button", "deck-primary-cta");
+        studyButton.setGraphic(VectorIconHelper.createIcon(Icon.PLAY_SOLID, 13.0, "vector-icon-solid-white"));
+        studyButton.setMaxWidth(Double.MAX_VALUE);
         studyButton.setDisable(onStudyDeck == null);
         studyButton.setOnAction(event -> {
             if (onStudyDeck != null) {
@@ -426,46 +440,52 @@ public class DeckLibraryController implements RefreshableView {
         });
         MotionHelper.installTactileFeedback(studyButton);
 
-        Button settingsButton = new Button(localizationManager.get("decks.action.settings"));
-        settingsButton.getStyleClass().add("secondary-button");
-        settingsButton.setGraphic(VectorIconHelper.createIcon(Icon.SETTINGS, 14.0));
-        settingsButton.setOnAction(event -> handleDeckSettings(deck));
-
-        Button editButton = new Button(localizationManager.get("common.edit"));
-        editButton.getStyleClass().add("secondary-button");
-        editButton.setGraphic(VectorIconHelper.createIcon(Icon.EDIT, 14.0));
-        editButton.setOnAction(event -> handleEditDeck(deck));
-
-        Button renameButton = new Button(localizationManager.get("common.rename"));
-        renameButton.getStyleClass().add("secondary-button");
-        renameButton.setOnAction(event -> handleRenameDeck(deck));
-
-        Button duplicateButton = new Button(localizationManager.get("common.duplicate"));
-        duplicateButton.getStyleClass().add("secondary-button");
-        duplicateButton.setGraphic(VectorIconHelper.createIcon(Icon.COPY, 14.0));
-        duplicateButton.setOnAction(event -> handleDuplicateDeck(deck));
-
-        Button deleteButton = new Button(localizationManager.get("common.delete"));
-        deleteButton.getStyleClass().add("danger-button");
-        deleteButton.setGraphic(VectorIconHelper.createIcon(Icon.TRASH, 14.0));
-        deleteButton.setOnAction(event -> handleDeleteDeck(deck));
-
-        FlowPane actionsRow = new FlowPane(8, 8,
-                studyButton, settingsButton, editButton, renameButton, duplicateButton, deleteButton);
-        actionsRow.setAlignment(Pos.CENTER_LEFT);
-
         Region verticalSpacer = new Region();
         VBox.setVgrow(verticalSpacer, Priority.ALWAYS);
 
-        VBox cardBox = new VBox(12, headerRow, descriptionLabel, statsRow, masteryBar, verticalSpacer, actionsRow);
+        VBox cardBox = new VBox(12, headerRow, descriptionLabel, statsRow, masteryBar, verticalSpacer, studyButton);
         cardBox.getStyleClass().add("deck-bento-card");
         cardBox.setMaxWidth(Double.MAX_VALUE);
         SakuraHoverEffectHelper.installCursorGlow(cardBox);
-        SakuraHoverEffectHelper.installCursorGlow(settingsButton);
-        SakuraHoverEffectHelper.installCursorGlow(editButton);
-        SakuraHoverEffectHelper.installCursorGlow(renameButton);
-        SakuraHoverEffectHelper.installCursorGlow(duplicateButton);
+        SakuraHoverEffectHelper.installCursorGlow(overflowButton);
         return cardBox;
+    }
+
+    private ContextMenu createDeckOverflowMenu(Deck deck) {
+        MenuItem settingsItem = new MenuItem(
+                localizationManager.get("decks.action.settings"),
+                VectorIconHelper.createIcon(Icon.SETTINGS, 14.0)
+        );
+        settingsItem.setOnAction(event -> handleDeckSettings(deck));
+
+        MenuItem editItem = new MenuItem(
+                localizationManager.get("decks.action.editAndRename"),
+                VectorIconHelper.createIcon(Icon.EDIT, 14.0)
+        );
+        editItem.setOnAction(event -> handleEditDeck(deck));
+
+        MenuItem duplicateItem = new MenuItem(
+                localizationManager.get("decks.action.duplicate"),
+                VectorIconHelper.createIcon(Icon.COPY, 14.0)
+        );
+        duplicateItem.setOnAction(event -> handleDuplicateDeck(deck));
+
+        MenuItem deleteItem = new MenuItem(
+                localizationManager.get("decks.action.delete"),
+                VectorIconHelper.createIcon(Icon.TRASH, 14.0, "vector-icon-danger")
+        );
+        deleteItem.getStyleClass().add("danger-menu-item");
+        deleteItem.setOnAction(event -> handleDeleteDeck(deck));
+
+        ContextMenu menu = new ContextMenu(
+                settingsItem,
+                editItem,
+                duplicateItem,
+                new SeparatorMenuItem(),
+                deleteItem
+        );
+        menu.getStyleClass().add("senko-context-menu");
+        return menu;
     }
 
     private void handleRenameDeck(Deck deck) {

@@ -12,6 +12,7 @@ import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.infrastructure.config.AppDataPathResolver;
 import com.senkoje.presentation.controller.CardEditorDialog;
 import com.senkoje.presentation.controller.DictionaryController;
+import com.senkoje.presentation.theme.SelectableTextHelper;
 import java.nio.file.Path;
 import java.time.Clock;
 import java.time.Instant;
@@ -27,6 +28,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.layout.VBox;
 import org.junit.jupiter.api.BeforeAll;
@@ -84,6 +86,25 @@ class DictionaryControllerUiTest {
                 assertNotNull(hanVietBadge);
                 assertTrue(hanVietBadge.isVisible());
                 assertTrue(hanVietBadge.getText().contains("ĐÔNG KINH"));
+
+                // Xác minh văn bản chi tiết Từ điển hỗ trợ bôi đen trong khi vẫn giữ nguyên thực thể Label
+                Label primaryMeaningsLabel = (Label) root.lookup("#primaryMeaningsLabel");
+                assertNotNull(primaryMeaningsLabel);
+                assertFalse(primaryMeaningsLabel.getText().isBlank());
+                TextArea primaryArea = SelectableTextHelper.getSelectableTextArea(primaryMeaningsLabel);
+                assertNotNull(primaryArea);
+                assertFalse(primaryArea.isEditable());
+                primaryArea.selectAll();
+                assertEquals(primaryMeaningsLabel.getText(), primaryArea.getSelectedText());
+
+                Label exampleSentenceLabel = (Label) root.lookup("#exampleSentenceLabel");
+                assertNotNull(exampleSentenceLabel);
+                if (!exampleSentenceLabel.getText().isBlank()) {
+                    TextArea exampleArea = SelectableTextHelper.getSelectableTextArea(exampleSentenceLabel);
+                    assertNotNull(exampleArea);
+                    exampleArea.selectAll();
+                    assertEquals(exampleSentenceLabel.getText(), exampleArea.getSelectedText());
+                }
 
                 // Xác minh 2 chip chữ Hán 東 và 京 được tạo sẵn
                 List<String> chipTexts = controller.getKanjiChipsPane().getChildren().stream()

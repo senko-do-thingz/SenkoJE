@@ -24,6 +24,7 @@ import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.RefreshableView;
 import com.senkoje.presentation.theme.MotionHelper;
 import com.senkoje.presentation.theme.SakuraHoverEffectHelper;
+import com.senkoje.presentation.theme.SelectableTextHelper;
 import com.senkoje.presentation.theme.ThemeManager;
 import com.senkoje.presentation.theme.VectorIconHelper;
 import com.senkoje.presentation.theme.VectorIconHelper.Icon;
@@ -409,6 +410,23 @@ public class DictionaryController implements RefreshableView {
         MotionHelper.installTactileFeedback(addToDeckButton);
         MotionHelper.installTactileFeedback(addKanjiToDeckButton);
         MotionHelper.installTactileFeedback(speakExampleButton);
+
+        // Cho phép bôi đen và sao chép toàn bộ nội dung từ vựng và chữ Hán trong Từ điển
+        SelectableTextHelper.makeSelectable(
+                detailTermLabel,
+                detailReadingLabel,
+                primaryMeaningsLabel,
+                secondaryMeaningsLabel,
+                exampleSentenceLabel,
+                exampleReadingLabel,
+                exampleMeaningLabel,
+                kanjiDetailCharLabel,
+                kanjiDetailOnyomiLabel,
+                kanjiDetailKunyomiLabel,
+                kanjiDetailPrimaryMeaningsLabel,
+                kanjiDetailSecondaryMeaningsLabel,
+                kanjiDetailRadicalsLabel
+        );
     }
 
     private void configureTtsSpeedSelector() {
@@ -1174,6 +1192,8 @@ public class DictionaryController implements RefreshableView {
             meaningLbl.setWrapText(true);
             meaningLbl.setMinHeight(Region.USE_PREF_SIZE);
 
+            SelectableTextHelper.makeSelectable(termLbl, readingLbl, meaningLbl);
+
             textCol.getChildren().addAll(topLine, meaningLbl);
 
             Button speakBtn = new Button(localizationManager.get("dictionary.action.listen"));
@@ -1185,7 +1205,9 @@ public class DictionaryController implements RefreshableView {
             });
 
             row.setOnMouseClicked(event -> {
-                if (event.getTarget() instanceof Button) {
+                if (event.getTarget() instanceof Button
+                        || !event.isStillSincePress()
+                        || SelectableTextHelper.hasActiveSelection(row)) {
                     return;
                 }
                 setSearchMode(SearchMode.JA);

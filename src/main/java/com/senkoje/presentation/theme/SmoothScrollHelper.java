@@ -265,6 +265,10 @@ public final class SmoothScrollHelper {
         Node current = node;
         while (current != null && current != ancestorBoundary) {
             if (current instanceof TextArea textArea) {
+                if (textArea.getStyleClass().contains(SelectableTextHelper.SELECTABLE_TEXT_AREA_STYLE_CLASS)) {
+                    current = current.getParent();
+                    continue;
+                }
                 if (canTextAreaScroll(textArea, deltaY)) {
                     return true;
                 }

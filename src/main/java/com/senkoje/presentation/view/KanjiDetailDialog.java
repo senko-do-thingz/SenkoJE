@@ -9,6 +9,7 @@ import com.senkoje.presentation.component.KanjiStrokeOrderView;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.theme.MotionHelper;
 import com.senkoje.presentation.theme.SakuraHoverEffectHelper;
+import com.senkoje.presentation.theme.SelectableTextHelper;
 import com.senkoje.presentation.theme.SmoothScrollHelper;
 import com.senkoje.presentation.theme.ThemeManager;
 import com.senkoje.presentation.util.BackgroundTaskExecutor;
@@ -226,6 +227,7 @@ public final class KanjiDetailDialog {
         // Khối tiêu đề: chữ Hán lớn bằng Noto Sans JP bên trái và nhóm huy hiệu siêu dữ liệu bên phải
         Label heroLabel = new Label(trimmedKanji);
         heroLabel.getStyleClass().add("kanji-dialog-hero");
+        SelectableTextHelper.makeSelectable(heroLabel);
 
         FlowPane badgeFlow = new FlowPane(8, 8);
         badgeFlow.setAlignment(Pos.CENTER_LEFT);
@@ -353,6 +355,14 @@ public final class KanjiDetailDialog {
         );
         meaningsBlock.getStyleClass().add("study-detail-block");
 
+        SelectableTextHelper.makeSelectable(
+                radicalsValue,
+                onyomiValue,
+                kunyomiValue,
+                meaningsValue,
+                englishMeaningsValue
+        );
+
         // Bố trí 4 khối thông tin theo lưới 2x2 gọn gàng để hiển thị đầy đủ không bị cắt xén
         GridPane infoGrid = new GridPane();
         infoGrid.setHgap(10);
@@ -413,6 +423,7 @@ public final class KanjiDetailDialog {
                             rowLbl.getStyleClass().addAll("study-detail-body", "japanese-text");
                             rowLbl.setWrapText(true);
                             rowLbl.setMinHeight(Region.USE_PREF_SIZE);
+                            SelectableTextHelper.makeSelectable(rowLbl);
                             exampleWordsRows.getChildren().add(rowLbl);
                         }
                         exampleWordsBox.setVisible(true);

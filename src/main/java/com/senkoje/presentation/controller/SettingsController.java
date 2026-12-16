@@ -31,6 +31,10 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.Slider;
 import javafx.scene.control.TextField;
+import javafx.scene.control.ToggleButton;
+import javafx.scene.control.ToggleGroup;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
 import javafx.stage.Window;
 import javafx.util.StringConverter;
 
@@ -58,6 +62,32 @@ public class SettingsController implements RefreshableView {
     private final Path databasePath;
 
     private boolean loadingControls = false;
+    private final ToggleGroup tabGroup = new ToggleGroup();
+
+    @FXML
+    private ToggleButton appearanceTabButton;
+    @FXML
+    private ToggleButton dictionaryTabButton;
+    @FXML
+    private ToggleButton ttsTabButton;
+    @FXML
+    private ToggleButton srsTabButton;
+
+    @FXML
+    private VBox appearanceTabPane;
+    @FXML
+    private VBox dictionaryTabPane;
+    @FXML
+    private VBox ttsTabPane;
+    @FXML
+    private VBox srsTabPane;
+
+    @FXML
+    private Region statusDot;
+    @FXML
+    private Button resetDefaultsButton;
+    @FXML
+    private Button saveAllButton;
 
     @FXML
     private Label titleLabel;
@@ -111,8 +141,6 @@ public class SettingsController implements RefreshableView {
     private Label ttsAvailabilityStatusLabel;
     @FXML
     private Button testTtsButton;
-    @FXML
-    private Button saveTtsButton;
 
     @FXML
     private Label typingSectionLabel;
@@ -124,8 +152,6 @@ public class SettingsController implements RefreshableView {
     private CheckBox typingEnIgnorePunctuationCheckBox;
     @FXML
     private CheckBox typingStrictMatchingCheckBox;
-    @FXML
-    private Button saveTypingButton;
 
     @FXML
     private Label srsSectionLabel;
@@ -157,8 +183,6 @@ public class SettingsController implements RefreshableView {
     private TextField relearningStepsField;
     @FXML
     private CheckBox fuzzingCheckBox;
-    @FXML
-    private Button saveSrsButton;
 
     @FXML
     private Label backupSectionLabel;
@@ -241,14 +265,11 @@ public class SettingsController implements RefreshableView {
     @FXML
     private void initialize() {
         testTtsButton.setGraphic(VectorIconHelper.createIcon(Icon.SPEAKER, 15.0));
-        saveTtsButton.setGraphic(VectorIconHelper.createIcon(Icon.CHECK, 15.0, "vector-icon-white"));
-        saveTypingButton.setGraphic(VectorIconHelper.createIcon(Icon.CHECK, 15.0, "vector-icon-white"));
-        saveSrsButton.setGraphic(VectorIconHelper.createIcon(Icon.CHECK, 15.0, "vector-icon-white"));
+        saveAllButton.setGraphic(VectorIconHelper.createIcon(Icon.CHECK, 15.0, "vector-icon-white"));
         backupButton.setGraphic(VectorIconHelper.createIcon(Icon.FOLDER, 15.0));
         restoreButton.setGraphic(VectorIconHelper.createIcon(Icon.REFRESH, 15.0));
-        MotionHelper.installTactileFeedback(saveTtsButton);
-        MotionHelper.installTactileFeedback(saveTypingButton);
-        MotionHelper.installTactileFeedback(saveSrsButton);
+        MotionHelper.installTactileFeedback(saveAllButton);
+        configureTabs();
         bindLocalizedLabels();
         configureSelectors();
         databasePathValueLabel.setText(databasePath.toString());
@@ -262,6 +283,122 @@ public class SettingsController implements RefreshableView {
             refreshComboBoxDisplays();
         });
         updateSpeechRateLabel();
+        showStatus(localizationManager.get("settings.status.ready"), false);
+    }
+
+    private void configureTabs() {
+        appearanceTabButton.setToggleGroup(tabGroup);
+        dictionaryTabButton.setToggleGroup(tabGroup);
+        ttsTabButton.setToggleGroup(tabGroup);
+        srsTabButton.setToggleGroup(tabGroup);
+        tabGroup.selectedToggleProperty().addListener((obs, oldToggle, newToggle) -> {
+            if (newToggle == null) {
+                if (oldToggle != null) {
+                    oldToggle.setSelected(true);
+                } else {
+                    ttsTabButton.setSelected(true);
+                }
+                return;
+            }
+            updateActiveTabPane();
+        });
+        ttsTabButton.setSelected(true);
+        updateActiveTabPane();
+    }
+
+    private void updateActiveTabPane() {
+        setPaneVisible(appearanceTabPane, appearanceTabButton.isSelected());
+        setPaneVisible(dictionaryTabPane, dictionaryTabButton.isSelected());
+        setPaneVisible(ttsTabPane, ttsTabButton.isSelected());
+        setPaneVisible(srsTabPane, srsTabButton.isSelected());
+    }
+
+    private void setPaneVisible(VBox pane, boolean visible) {
+        if (pane != null) {
+            pane.setVisible(visible);
+            pane.setManaged(visible);
+        }
+    }
+
+    @FXML
+    private void handleSaveAll() {
+        try {
+            DeckSettings candidate = new DeckSettings(
+                    null,
+                    Double.parseDouble(retentionField.getText().trim()),
+                    Integer.parseInt(maxIntervalField.getText().trim()),
+                    Integer.parseInt(newCardsField.getText().trim()),
+                    Integer.parseInt(maxReviewsField.getText().trim()),
+                    learningStepsField.getText().trim(),
+                    relearningStepsField.getText().trim(),
+                    fuzzingCheckBox.isSelected()
+            );
+            SRS_VALIDATOR.validate(candidate);
+
+            double roundedRate = Math.round(speechRateSlider.getValue() * 10.0) / 10.0;
+            String selectedJaVoice = jaVoiceComboBox.getValue() == null ? "" : jaVoiceComboBox.getValue().id();
+            String selectedEnVoice = enVoiceComboBox.getValue() == null ? "" : enVoiceComboBox.getValue().id();
+            TtsPreferences ttsPrefs = new TtsPreferences(
+                    ttsEnabledCheckBox.isSelected(),
+                    ttsProviderComboBox.getValue(),
+                    roundedRate,
+                    selectedJaVoice,
+                    selectedEnVoice
+            );
+            TypingPreferences typingPrefs = new TypingPreferences(
+                    typingEnCaseInsensitiveCheckBox.isSelected(),
+                    typingEnIgnorePunctuationCheckBox.isSelected(),
+                    typingStrictMatchingCheckBox.isSelected()
+            );
+
+            backgroundTaskExecutor.runAsyncVoid(() -> {
+                appSettingsService.saveTtsPreferences(ttsPrefs);
+                appSettingsService.saveTypingPreferences(typingPrefs);
+                appSettingsService.setRawSetting(KEY_SRS_RETENTION, Double.toString(candidate.desiredRetention()));
+                appSettingsService.setRawSetting(KEY_SRS_MAX_INTERVAL, Integer.toString(candidate.maximumInterval()));
+                appSettingsService.setRawSetting(KEY_SRS_NEW_CARDS, Integer.toString(candidate.newCardsPerDay()));
+                appSettingsService.setRawSetting(KEY_SRS_MAX_REVIEWS,
+                        Integer.toString(candidate.maximumReviewsPerDay()));
+                appSettingsService.setRawSetting(KEY_SRS_LEARNING_STEPS, candidate.learningSteps());
+                appSettingsService.setRawSetting(KEY_SRS_RELEARNING_STEPS, candidate.relearningSteps());
+                appSettingsService.setRawSetting(KEY_SRS_ENABLE_FUZZING, Boolean.toString(candidate.enableFuzzing()));
+            }, () -> {
+                showStatus(localizationManager.get("settings.saved"), false);
+                refreshTtsAvailabilityStatus();
+            }, error -> showStatus(extractErrorMessage(error), true));
+        } catch (NumberFormatException exception) {
+            showStatus(localizationManager.get("deckSettings.validation.invalidNumber"), true);
+        } catch (DomainValidationException exception) {
+            showStatus(String.join("; ", exception.getErrors()), true);
+        }
+    }
+
+    @FXML
+    private void handleResetDefaults() {
+        loadingControls = true;
+        try {
+            ttsEnabledCheckBox.setSelected(true);
+            ttsProviderComboBox.setValue("system");
+            speechRateSlider.setValue(1.0);
+            applyVoiceChoices(jaVoiceComboBox, List.of(), "");
+            applyVoiceChoices(enVoiceComboBox, List.of(), "");
+
+            typingEnCaseInsensitiveCheckBox.setSelected(true);
+            typingEnIgnorePunctuationCheckBox.setSelected(true);
+            typingStrictMatchingCheckBox.setSelected(false);
+
+            retentionField.setText(Double.toString(DeckSettings.DEFAULT_DESIRED_RETENTION));
+            maxIntervalField.setText(Integer.toString(DeckSettings.DEFAULT_MAXIMUM_INTERVAL));
+            newCardsField.setText(Integer.toString(DeckSettings.DEFAULT_NEW_CARDS_PER_DAY));
+            maxReviewsField.setText(Integer.toString(DeckSettings.DEFAULT_MAXIMUM_REVIEWS_PER_DAY));
+            learningStepsField.setText(DeckSettings.DEFAULT_LEARNING_STEPS);
+            relearningStepsField.setText(DeckSettings.DEFAULT_RELEARNING_STEPS);
+            fuzzingCheckBox.setSelected(DeckSettings.DEFAULT_ENABLE_FUZZING);
+            updateSpeechRateLabel();
+        } finally {
+            loadingControls = false;
+        }
+        handleSaveAll();
     }
 
     @FXML
@@ -444,6 +581,13 @@ public class SettingsController implements RefreshableView {
         localizationManager.bind(titleLabel, "settings.title");
         localizationManager.bind(subtitleLabel, "settings.subtitle");
 
+        localizationManager.bind(appearanceTabButton, "settings.tab.appearance");
+        localizationManager.bind(dictionaryTabButton, "settings.tab.dictionary");
+        localizationManager.bind(ttsTabButton, "settings.tab.tts");
+        localizationManager.bind(srsTabButton, "settings.tab.srs");
+        localizationManager.bind(resetDefaultsButton, "settings.action.resetDefaults");
+        localizationManager.bind(saveAllButton, "settings.action.saveAll");
+
         localizationManager.bind(appearanceSectionLabel, "settings.section.appearance");
         localizationManager.bind(languageFieldLabel, "settings.field.language");
         localizationManager.bind(themeFieldLabel, "settings.field.theme");
@@ -467,14 +611,12 @@ public class SettingsController implements RefreshableView {
         localizationManager.bind(jaVoiceFieldLabel, "settings.field.jaVoice");
         localizationManager.bind(enVoiceFieldLabel, "settings.field.enVoice");
         localizationManager.bind(testTtsButton, "settings.tts.test");
-        localizationManager.bind(saveTtsButton, "common.save");
 
         localizationManager.bind(typingSectionLabel, "settings.section.typing");
         localizationManager.bind(typingNoteLabel, "settings.typing.note");
         localizationManager.bind(typingEnCaseInsensitiveCheckBox, "settings.typing.enCaseInsensitive");
         localizationManager.bind(typingEnIgnorePunctuationCheckBox, "settings.typing.enIgnorePunctuation");
         localizationManager.bind(typingStrictMatchingCheckBox, "settings.typing.strictMatching");
-        localizationManager.bind(saveTypingButton, "common.save");
 
         localizationManager.bind(srsSectionLabel, "settings.section.srs");
         localizationManager.bind(srsNoteLabel, "settings.srs.note");
@@ -485,7 +627,6 @@ public class SettingsController implements RefreshableView {
         localizationManager.bind(learningStepsFieldLabel, "deckSettings.learningSteps");
         localizationManager.bind(relearningStepsFieldLabel, "deckSettings.relearningSteps");
         localizationManager.bind(fuzzingCheckBox, "deckSettings.enableFuzzing");
-        localizationManager.bind(saveSrsButton, "common.save");
 
         localizationManager.bind(backupSectionLabel, "settings.section.backup");
         localizationManager.bind(databasePathFieldLabel, "settings.backup.databasePath");
@@ -726,20 +867,26 @@ public class SettingsController implements RefreshableView {
     }
 
     private void applyTtsAvailability(TtsAvailability availability) {
-        if (ttsAvailabilityStatusLabel == null || availability == null) {
+        if (availability == null) {
             return;
         }
-        ttsAvailabilityStatusLabel.setText(localizationManager.get(availability.reasonCode()));
-        ttsAvailabilityStatusLabel.getStyleClass().removeAll("status-success", "status-error", "muted-label");
-        ttsAvailabilityStatusLabel.getStyleClass().add(availability.available() ? "status-success" : "status-error");
+        String text = localizationManager.get(availability.reasonCode());
+        if (ttsAvailabilityStatusLabel != null) {
+            ttsAvailabilityStatusLabel.setText(text);
+        }
+        showStatus(text, !availability.available());
     }
 
     private void showStatus(String message, boolean error) {
         statusMessageLabel.setText(message);
         statusMessageLabel.getStyleClass().removeAll("status-success", "status-error");
         statusMessageLabel.getStyleClass().add(error ? "status-error" : "status-success");
-        statusMessageLabel.setVisible(true);
-        statusMessageLabel.setManaged(true);
+        if (statusDot != null) {
+            statusDot.getStyleClass().removeAll("settings-status-dot-error");
+            if (error) {
+                statusDot.getStyleClass().add("settings-status-dot-error");
+            }
+        }
     }
 
     private String extractErrorMessage(Throwable error) {

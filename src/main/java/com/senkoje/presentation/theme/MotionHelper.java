@@ -132,18 +132,19 @@ public final class MotionHelper {
                 continue;
             }
             stopStoredAnimation(node, ACTIVE_ANIMATION_KEY);
-            node.setOpacity(0.0);
-            node.setTranslateY(10.0);
+            // Bắt đầu từ opacity 0.88 và dịch nhẹ 6px để thẻ luôn hiển thị sắc nét ngay khi khởi động, không nhấp nháy rỗng
+            node.setOpacity(0.88);
+            node.setTranslateY(6.0);
             node.setScaleX(1.0);
             node.setScaleY(1.0);
 
-            FadeTransition fade = new FadeTransition(Duration.millis(170), node);
-            fade.setFromValue(0.0);
+            FadeTransition fade = new FadeTransition(Duration.millis(150), node);
+            fade.setFromValue(0.88);
             fade.setToValue(1.0);
             fade.setInterpolator(EASE_OUT_CUBIC);
 
-            TranslateTransition slide = new TranslateTransition(Duration.millis(170), node);
-            slide.setFromY(10.0);
+            TranslateTransition slide = new TranslateTransition(Duration.millis(150), node);
+            slide.setFromY(6.0);
             slide.setToY(0.0);
             slide.setInterpolator(EASE_OUT_CUBIC);
 

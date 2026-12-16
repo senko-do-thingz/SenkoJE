@@ -114,6 +114,10 @@ public class ImportExportController implements RefreshableView {
     private Label importProgressLabel;
     @FXML
     private Label previewSummaryLabel;
+    @FXML
+    private javafx.scene.layout.VBox previewEmptyPlaceholder;
+    @FXML
+    private Label previewEmptyPlaceholderLabel;
 
     @FXML
     private TableView<ImportPreviewItem> previewTable;
@@ -251,6 +255,10 @@ public class ImportExportController implements RefreshableView {
         emptyTableLabel.getStyleClass().add("muted-label");
         localizationManager.bind(emptyTableLabel, "importExport.previewTableEmpty");
         previewTable.setPlaceholder(emptyTableLabel);
+        if (previewEmptyPlaceholderLabel != null) {
+            localizationManager.bind(previewEmptyPlaceholderLabel, "importExport.previewTableEmpty");
+        }
+        updatePreviewTableVisibility(false);
 
         localizationManager.bind(exportSectionTitleLabel, "importExport.exportSection");
         localizationManager.bind(exportSectionDescLabel, "importExport.exportSectionDesc");
@@ -477,6 +485,15 @@ public class ImportExportController implements RefreshableView {
         return null;
     }
 
+    private void updatePreviewTableVisibility(boolean hasRows) {
+        previewTable.setVisible(hasRows);
+        previewTable.setManaged(hasRows);
+        if (previewEmptyPlaceholder != null) {
+            previewEmptyPlaceholder.setVisible(!hasRows);
+            previewEmptyPlaceholder.setManaged(!hasRows);
+        }
+    }
+
     private void updatePreviewSummary() {
         if (activePreviewReport == null) {
             return;
@@ -519,6 +536,7 @@ public class ImportExportController implements RefreshableView {
         filePathField.setText(selectedSourcePath.toAbsolutePath().toString());
         activePreviewReport = null;
         previewTable.getItems().clear();
+        updatePreviewTableVisibility(false);
         confirmImportButton.setDisable(true);
         previewSummaryLabel.setVisible(false);
         previewSummaryLabel.setManaged(false);
@@ -555,6 +573,7 @@ public class ImportExportController implements RefreshableView {
                     importProgressLabel.setText("");
                     activePreviewReport = report;
                     previewTable.setItems(FXCollections.observableArrayList(report.items()));
+                    updatePreviewTableVisibility(!report.items().isEmpty());
 
                     updatePreviewSummary();
                     previewSummaryLabel.setVisible(true);

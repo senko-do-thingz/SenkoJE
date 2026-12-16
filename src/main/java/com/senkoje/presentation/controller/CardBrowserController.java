@@ -73,8 +73,6 @@ public class CardBrowserController implements RefreshableView {
     @FXML
     private Label subtitleLabel;
     @FXML
-    private Button refreshButton;
-    @FXML
     private Button newCardButton;
 
     @FXML
@@ -93,9 +91,7 @@ public class CardBrowserController implements RefreshableView {
     @FXML
     private Button editButton;
     @FXML
-    private Button suspendButton;
-    @FXML
-    private Button unsuspendButton;
+    private Button toggleSuspendButton;
     @FXML
     private Button deleteButton;
 
@@ -108,18 +104,12 @@ public class CardBrowserController implements RefreshableView {
     @FXML
     private TableColumn<Card, String> meaningColumn;
     @FXML
-    private TableColumn<Card, String> typeColumn;
-    @FXML
     private TableColumn<Card, String> levelColumn;
-    @FXML
-    private TableColumn<Card, String> deckColumn;
     @FXML
     private TableColumn<Card, String> statusColumn;
 
     @FXML
     private VBox previewPane;
-    @FXML
-    private Label previewTitleLabel;
     @FXML
     private Label previewEmptyLabel;
     @FXML
@@ -176,9 +166,9 @@ public class CardBrowserController implements RefreshableView {
 
     @FXML
     private void initialize() {
-        refreshButton.setGraphic(VectorIconHelper.createIcon(Icon.REFRESH, 15.0));
         newCardButton.setGraphic(VectorIconHelper.createIcon(Icon.PLUS, 15.0, "vector-icon-white"));
         editButton.setGraphic(VectorIconHelper.createIcon(Icon.EDIT, 14.0));
+        toggleSuspendButton.setGraphic(VectorIconHelper.createIcon(Icon.PAUSE, 14.0));
         deleteButton.setGraphic(VectorIconHelper.createIcon(Icon.TRASH, 14.0));
         MotionHelper.installTactileFeedback(newCardButton);
         bindLocalizedLabels();
@@ -194,11 +184,6 @@ public class CardBrowserController implements RefreshableView {
                 loadCardPreview(selected);
             }
         });
-    }
-
-    @FXML
-    private void handleRefresh() {
-        refresh();
     }
 
     @FXML
@@ -270,27 +255,19 @@ public class CardBrowserController implements RefreshableView {
     }
 
     @FXML
-    private void handleSuspendSelected() {
+    private void handleToggleSuspendSelected() {
         List<Card> selectedCards = List.copyOf(cardsTable.getSelectionModel().getSelectedItems());
         if (selectedCards.isEmpty()) {
             return;
         }
+        boolean allSuspended = selectedCards.stream().allMatch(Card::suspended);
         backgroundTaskExecutor.runAsyncVoid(() -> {
             for (Card card : selectedCards) {
-                cardService.suspendCard(card.id());
-            }
-        }, this::loadCards, this::showError);
-    }
-
-    @FXML
-    private void handleUnsuspendSelected() {
-        List<Card> selectedCards = List.copyOf(cardsTable.getSelectionModel().getSelectedItems());
-        if (selectedCards.isEmpty()) {
-            return;
-        }
-        backgroundTaskExecutor.runAsyncVoid(() -> {
-            for (Card card : selectedCards) {
-                cardService.unsuspendCard(card.id());
+                if (allSuspended) {
+                    cardService.unsuspendCard(card.id());
+                } else {
+                    cardService.suspendCard(card.id());
+                }
             }
         }, this::loadCards, this::showError);
     }
@@ -383,25 +360,19 @@ public class CardBrowserController implements RefreshableView {
     private void bindLocalizedLabels() {
         localizationManager.bind(titleLabel, "cards.title");
         localizationManager.bind(subtitleLabel, "cards.subtitle");
-        localizationManager.bind(refreshButton, "common.refresh");
         localizationManager.bind(newCardButton, "cards.action.new");
 
         localizationManager.bindPrompt(searchField, "cards.search.prompt");
 
         localizationManager.bind(editButton, "common.edit");
-        localizationManager.bind(suspendButton, "cards.action.suspend");
-        localizationManager.bind(unsuspendButton, "cards.action.unsuspend");
         localizationManager.bind(deleteButton, "common.delete");
 
         localizationManager.bindColumn(termColumn, "cards.col.term");
         localizationManager.bindColumn(readingColumn, "cards.col.reading");
         localizationManager.bindColumn(meaningColumn, "cards.col.meaning");
-        localizationManager.bindColumn(typeColumn, "cards.col.type");
         localizationManager.bindColumn(levelColumn, "cards.col.level");
-        localizationManager.bindColumn(deckColumn, "cards.col.deck");
         localizationManager.bindColumn(statusColumn, "cards.col.status");
 
-        localizationManager.bind(previewTitleLabel, "cards.preview.title");
         localizationManager.bind(previewEmptyLabel, "cards.preview.empty");
 
         Label emptyTableLabel = new Label();
@@ -609,7 +580,7 @@ public class CardBrowserController implements RefreshableView {
         cardsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         cardsTable.setRowFactory(table -> {
             TableRow<Card> row = new TableRow<>();
-            SakuraHoverEffectHelper.installCursorGlow(row);
+            SakuraHoverEffectHelper.installCellCursorGlow(row);
             return row;
         });
 
@@ -617,12 +588,8 @@ public class CardBrowserController implements RefreshableView {
         readingColumn.setCellValueFactory(cell -> new SimpleStringProperty(
                 cell.getValue().reading() == null ? "" : cell.getValue().reading()));
         meaningColumn.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().meaning()));
-        typeColumn.setCellValueFactory(cell -> new SimpleStringProperty(
-                localizationManager.get("cardType." + cell.getValue().cardType().name())));
         levelColumn.setCellValueFactory(cell -> new SimpleStringProperty(
                 cell.getValue().level() == null ? "-" : cell.getValue().level().code()));
-        deckColumn.setCellValueFactory(cell -> new SimpleStringProperty(
-                deckTitlesById.getOrDefault(cell.getValue().deckId(), "-")));
         statusColumn.setCellValueFactory(cell -> new SimpleStringProperty(
                 localizationManager.get(cell.getValue().suspended() ? "common.suspended" : "common.active")));
 
@@ -635,15 +602,26 @@ public class CardBrowserController implements RefreshableView {
                 loadCardPreview(newCard);
             }
         });
+        updateSelectionState();
     }
 
     private void updateSelectionState() {
-        int count = cardsTable.getSelectionModel().getSelectedItems().size();
+        List<Card> selectedItems = List.copyOf(cardsTable.getSelectionModel().getSelectedItems());
+        int count = selectedItems.size();
+        boolean multiSelected = count > 1;
         selectionCountLabel.setText(localizationManager.get("cards.selectionCount", count));
+        selectionCountLabel.setVisible(multiSelected);
+        selectionCountLabel.setManaged(multiSelected);
+
         editButton.setDisable(count != 1);
-        suspendButton.setDisable(count == 0);
-        unsuspendButton.setDisable(count == 0);
+        toggleSuspendButton.setDisable(count == 0);
         deleteButton.setDisable(count == 0);
+
+        boolean allSuspended = count > 0 && selectedItems.stream().allMatch(Card::suspended);
+        toggleSuspendButton.setText(localizationManager.get(
+                allSuspended ? "cards.action.activate" : "cards.action.suspend"));
+        toggleSuspendButton.setGraphic(VectorIconHelper.createIcon(
+                allSuspended ? Icon.CHECK : Icon.PAUSE, 14.0));
     }
 
     private void loadCardPreview(Card card) {

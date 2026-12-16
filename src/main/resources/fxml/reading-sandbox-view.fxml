@@ -32,14 +32,12 @@
         <Label fx:id="subtitleLabel" styleClass="screen-subtitle" wrapText="true"/>
     </VBox>
 
-    <!-- Thanh công cụ chọn ngôn ngữ, bật tắt Furigana, phân tích và đọc văn bản -->
+    <!-- Thanh công cụ chọn ngôn ngữ, bật tắt Furigana, phân tích và xóa -->
     <HBox spacing="8" alignment="CENTER_LEFT" styleClass="reading-toolbar">
         <Label fx:id="languageLabel" styleClass="muted-label" minWidth="-Infinity"/>
         <ComboBox fx:id="languageComboBox" prefWidth="156" minWidth="148"/>
         <CheckBox fx:id="showFuriganaCheckBox" selected="true" minWidth="-Infinity"/>
         <Button fx:id="analyzeButton" styleClass="primary-button" minWidth="-Infinity" onAction="#handleAnalyze"/>
-        <Button fx:id="speakTextButton" styleClass="secondary-button" minWidth="-Infinity" onAction="#handleSpeakText"/>
-        <HBox fx:id="ttsSpeedHost" alignment="CENTER_LEFT"/>
         <Button fx:id="clearButton" styleClass="secondary-button" minWidth="-Infinity" onAction="#handleClear"/>
         <Region HBox.hgrow="ALWAYS"/>
         <HBox fx:id="loadingBox" spacing="8" alignment="CENTER_RIGHT" visible="false" managed="false">
@@ -70,8 +68,12 @@
             <VBox spacing="10" styleClass="card-panel" VBox.vgrow="ALWAYS">
                 <HBox spacing="10" alignment="CENTER_LEFT">
                     <Label fx:id="outputSectionLabel" styleClass="section-title"/>
-                    <Region HBox.hgrow="ALWAYS"/>
                     <Label fx:id="outputStatsLabel" styleClass="badge" visible="false" managed="false"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <HBox alignment="CENTER_LEFT" styleClass="audio-control-group">
+                        <Button fx:id="speakTextButton" styleClass="audio-group-button" minWidth="-Infinity" onAction="#handleSpeakText"/>
+                        <HBox fx:id="ttsSpeedHost" alignment="CENTER_LEFT" styleClass="audio-group-speed"/>
+                    </HBox>
                 </HBox>
 
                 <ScrollPane fx:id="outputScrollPane" fitToWidth="true" VBox.vgrow="ALWAYS">

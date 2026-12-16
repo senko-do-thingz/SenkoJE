@@ -23,6 +23,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.IndexedCell;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
@@ -89,8 +90,19 @@ public final class SakuraHoverEffectHelper {
     }
 
     /**
+     * Gắn hiệu ứng vầng sáng hồng xuyên tâm theo con trỏ cho ô danh sách hoặc hàng bảng ({@link IndexedCell}).
+     * Tự động bỏ qua và xóa nền ánh hồng ngay lập tức khi ô trống hoặc không có dữ liệu.
+     *
+     * @param cell hàng bảng hoặc ô danh sách cần gắn hiệu ứng ánh hồng
+     */
+    public static void installCellCursorGlow(IndexedCell<?> cell) {
+        installCursorGlow(cell);
+    }
+
+    /**
      * Gắn hiệu ứng vầng sáng hồng xuyên tâm chạy theo con trỏ chuột vào lớp Background phía sau nội dung của Region.
      * An toàn khi gọi nhiều lần (idempotent) và không ghi đè các bộ lắng nghe chuột hiện có của Region.
+     * Tự động chặn hiệu ứng đối với các ô/hàng rỗng ({@link IndexedCell}) để không bao giờ phát sáng vùng trống.
      *
      * @param target thẻ, nút hoặc hàng giao diện cần gắn ánh hồng theo con trỏ
      */
@@ -100,6 +112,23 @@ public final class SakuraHoverEffectHelper {
         }
         target.getProperties().put(CURSOR_GLOW_INSTALLED_KEY, Boolean.TRUE);
         TRACKED_GLOW_REGIONS.add(target);
+
+        // Nếu là TableRow, TableCell hoặc ListCell thì tự động xóa ánh hồng ngay khi ô bị tái chế thành rỗng
+        if (target instanceof IndexedCell<?> cell) {
+            cell.emptyProperty().addListener((obs, wasEmpty, isNowEmpty) -> {
+                if (Boolean.TRUE.equals(isNowEmpty) || cell.getItem() == null) {
+                    clearCursorGlow(cell);
+                }
+            });
+            cell.itemProperty().addListener((obs, oldItem, newItem) -> {
+                if (newItem == null || cell.isEmpty()) {
+                    clearCursorGlow(cell);
+                }
+            });
+            if (cell.isEmpty() || cell.getItem() == null) {
+                clearCursorGlow(cell);
+            }
+        }
 
         // Theo dõi thay đổi stylesheet trên Scene để tự động xóa nền đệm khi đổi Dark/Light Mode
         WeakReference<Region> targetRef = new WeakReference<>(target);
@@ -159,6 +188,10 @@ public final class SakuraHoverEffectHelper {
      */
     public static void applyCursorGlowAt(Region target, double localX, double localY) {
         if (target == null) {
+            return;
+        }
+        if (isEmptyCell(target)) {
+            clearCursorGlow(target);
             return;
         }
         Background baseBackground = (Background) target.getProperties().get(BASE_BACKGROUND_KEY);
@@ -521,6 +554,10 @@ public final class SakuraHoverEffectHelper {
             }
         }
         return false;
+    }
+
+    private static boolean isEmptyCell(Region target) {
+        return target instanceof IndexedCell<?> cell && (cell.isEmpty() || cell.getItem() == null);
     }
 
     private static boolean isLightThemeActive(Node node) {

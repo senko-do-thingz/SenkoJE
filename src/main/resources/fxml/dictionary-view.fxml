@@ -31,14 +31,16 @@
     <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar-panel">
         <ComboBox fx:id="languageComboBox" minWidth="156" prefWidth="166"/>
         <ComboBox fx:id="levelFilterComboBox" minWidth="112" prefWidth="120"/>
-        <TextField fx:id="searchField" HBox.hgrow="ALWAYS" onAction="#handleSearch"
-                   styleClass="dictionary-search-field"/>
+        <StackPane HBox.hgrow="ALWAYS" styleClass="inline-search-container">
+            <TextField fx:id="searchField" onAction="#handleSearch"
+                       styleClass="dictionary-search-field inline-search-field"/>
+            <Button fx:id="clearButton" styleClass="inline-clear-button"
+                    StackPane.alignment="CENTER_RIGHT"
+                    visible="false" managed="false"
+                    onAction="#handleClear"/>
+        </StackPane>
         <Button fx:id="searchButton" styleClass="primary-button" minWidth="-Infinity"
                 onAction="#handleSearch"/>
-        <Button fx:id="searchOnlineButton" styleClass="secondary-button" minWidth="-Infinity"
-                onAction="#handleSearchOnline"/>
-        <Button fx:id="clearButton" styleClass="secondary-button" minWidth="-Infinity"
-                onAction="#handleClear"/>
     </HBox>
 
     <HBox fx:id="statusBar" spacing="10" alignment="CENTER_LEFT">
@@ -48,6 +50,9 @@
                wrapText="true" minHeight="-Infinity"/>
         <Label fx:id="relaxedMatchHintLabel" styleClass="dictionary-hint-badge"
                wrapText="true" minHeight="-Infinity" visible="false" managed="false"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="searchOnlineButton" styleClass="secondary-button subtle-online-button" minWidth="-Infinity"
+                onAction="#handleSearchOnline"/>
     </HBox>
 
     <VBox fx:id="queryKanjiStripBox" spacing="6" styleClass="dictionary-query-kanji-strip"
@@ -91,30 +96,37 @@
                                 <Insets top="14" right="18" bottom="16" left="18"/>
                             </padding>
 
-                            <VBox spacing="8" styleClass="dictionary-hero-card">
-                                <Label fx:id="detailReadingLabel" styleClass="dictionary-hero-reading"
-                                       wrapText="true" minHeight="-Infinity"/>
-                                <Label fx:id="detailTermLabel" styleClass="dictionary-hero-term"
-                                       wrapText="true" minHeight="-Infinity"/>
-                                <HBox alignment="CENTER_LEFT" spacing="8">
-                                    <FlowPane hgap="8" vgap="6" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
-                                        <Label fx:id="detailLevelBadge" styleClass="dictionary-level-badge"
-                                               minWidth="-Infinity" minHeight="-Infinity"/>
-                                        <Label fx:id="detailPosBadge" styleClass="dictionary-pos-badge"
-                                               minWidth="-Infinity" minHeight="-Infinity"/>
-                                        <Label fx:id="detailHanVietBadge" styleClass="dictionary-hanviet-badge"
-                                               minWidth="-Infinity" minHeight="-Infinity"
-                                               visible="false" managed="false"/>
-                                        <Label fx:id="detailSourceBadge" styleClass="library-installed-badge"
-                                               minWidth="-Infinity" minHeight="-Infinity"
-                                               visible="false" managed="false"/>
-                                    </FlowPane>
-                                    <Button fx:id="speakTermButton" styleClass="secondary-button"
-                                            minWidth="-Infinity" onAction="#handleSpeakTerm"/>
-                                    <HBox fx:id="ttsSpeedHost" alignment="CENTER_LEFT"/>
-                                    <Button fx:id="addToDeckButton" styleClass="primary-button"
-                                            minWidth="-Infinity" onAction="#handleAddToDeck"/>
+                            <VBox spacing="10" styleClass="dictionary-hero-card">
+                                <HBox alignment="TOP_LEFT" spacing="12">
+                                    <VBox spacing="2" HBox.hgrow="ALWAYS">
+                                        <Label fx:id="detailReadingLabel" styleClass="dictionary-hero-reading"
+                                               wrapText="true" minHeight="-Infinity"/>
+                                        <Label fx:id="detailTermLabel" styleClass="dictionary-hero-term"
+                                               wrapText="true" minHeight="-Infinity"/>
+                                    </VBox>
+                                    <HBox alignment="CENTER_RIGHT" spacing="8" maxHeight="-Infinity">
+                                        <HBox alignment="CENTER_LEFT" styleClass="audio-control-group" maxHeight="-Infinity">
+                                            <Button fx:id="speakTermButton" styleClass="audio-group-button"
+                                                    minWidth="-Infinity" onAction="#handleSpeakTerm"/>
+                                            <HBox fx:id="ttsSpeedHost" alignment="CENTER_LEFT"
+                                                  styleClass="audio-group-speed"/>
+                                        </HBox>
+                                        <Button fx:id="addToDeckButton" styleClass="primary-button"
+                                                minWidth="-Infinity" onAction="#handleAddToDeck"/>
+                                    </HBox>
                                 </HBox>
+                                <FlowPane hgap="8" vgap="6" alignment="CENTER_LEFT">
+                                    <Label fx:id="detailLevelBadge" styleClass="dictionary-level-badge"
+                                           minWidth="-Infinity" minHeight="-Infinity"/>
+                                    <Label fx:id="detailPosBadge" styleClass="dictionary-pos-badge"
+                                           minWidth="-Infinity" minHeight="-Infinity"/>
+                                    <Label fx:id="detailHanVietBadge" styleClass="dictionary-hanviet-badge"
+                                           minWidth="-Infinity" minHeight="-Infinity"
+                                           visible="false" managed="false"/>
+                                    <Label fx:id="detailSourceBadge" styleClass="library-installed-badge"
+                                           minWidth="-Infinity" minHeight="-Infinity"
+                                           visible="false" managed="false"/>
+                                </FlowPane>
                             </VBox>
 
                             <VBox spacing="6" styleClass="dictionary-section-card">

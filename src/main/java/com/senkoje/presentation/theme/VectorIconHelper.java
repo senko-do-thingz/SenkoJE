@@ -53,7 +53,8 @@ public final class VectorIconHelper {
         CLOCK("M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2", false),
         FLAME("M12 2c.5 3.5-2 5.5-2 8.5a4 4 0 0 0 8 0c0-2.5-1.5-4.5-2.5-5.5-.2 1.5-1 2.5-2 2.5.5-2.5-.5-4.5-1.5-5.5zM8.5 11.5C7 13 6 14.8 6 16.5a6 6 0 0 0 12 0", false),
         GRADUATION("M22 10L12 5 2 10l10 5 10-5zM6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5", false),
-        COPY("M8 8h12v12H8zM4 16V4h12", false);
+        COPY("M8 8h12v12H8zM4 16V4h12", false),
+        MORE_HORIZONTAL("M5 12m-1.6 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M12 12m-1.6 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M19 12m-1.6 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0", true);
 
         private final String svgPath;
         private final boolean solid;

@@ -16,6 +16,8 @@ import javafx.event.Event;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListCell;
+import javafx.scene.control.TableRow;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Background;
@@ -201,6 +203,57 @@ class SakuraHoverEffectHelperTest {
             javafx.geometry.Point2D pointInsideSidebar = contentHost.sceneToLocal(80.0, 20.0);
             assertFalse(contentHost.contains(pointInsideSidebar),
                     "Clipped contentHost must never intercept mouse hits inside sidebar");
+            return null;
+        });
+    }
+
+    @Test
+    void shouldNeverApplyPinkCursorGlowOnEmptyTableRowOrListCell() throws Exception {
+        runOnFxThread(() -> {
+            // Tạo hàng bảng rỗng (empty == true, item == null)
+            var row = new TableRow<String>() {
+                void assign(String value, boolean empty) {
+                    updateItem(value, empty);
+                }
+            };
+            row.setPrefSize(420, 40);
+
+            // Tạo ô danh sách rỗng
+            var listCell = new ListCell<String>() {
+                void assign(String value, boolean empty) {
+                    updateItem(value, empty);
+                }
+            };
+            listCell.setPrefSize(280, 56);
+
+            VBox container = new VBox(row, listCell);
+            Scene scene = new Scene(container, 500, 300);
+            ThemeManager themeManager = new ThemeManager("dark");
+            themeManager.registerScene(scene);
+
+            SakuraHoverEffectHelper.installCellCursorGlow(row);
+            SakuraHoverEffectHelper.installCellCursorGlow(listCell);
+            container.applyCss();
+            container.layout();
+
+            // Mô phỏng di chuột vào hàng bảng và ô danh sách đang trống -> nền phải luôn là null
+            Event.fireEvent(row, createMouseEvent(MouseEvent.MOUSE_ENTERED, 100, 20));
+            Event.fireEvent(row, createMouseEvent(MouseEvent.MOUSE_MOVED, 150, 22));
+            assertNull(row.getBackground(), "Empty TableRow must never receive pink hover background");
+
+            Event.fireEvent(listCell, createMouseEvent(MouseEvent.MOUSE_ENTERED, 80, 24));
+            Event.fireEvent(listCell, createMouseEvent(MouseEvent.MOUSE_MOVED, 120, 28));
+            assertNull(listCell.getBackground(), "Empty ListCell must never receive pink hover background");
+
+            // Khi hàng có dữ liệu -> ánh hồng được áp dụng bình thường
+            row.assign("学校", false);
+            Event.fireEvent(row, createMouseEvent(MouseEvent.MOUSE_ENTERED, 100, 20));
+            Event.fireEvent(row, createMouseEvent(MouseEvent.MOUSE_MOVED, 150, 22));
+            assertNotNull(row.getBackground(), "Filled TableRow must receive radial hover glow");
+
+            // Khi hàng được tái chế thành rỗng (empty = true) -> ánh hồng phải bị xóa ngay lập tức
+            row.assign(null, true);
+            assertNull(row.getBackground(), "Recycled TableRow transitioning to empty must clear glow immediately");
             return null;
         });
     }

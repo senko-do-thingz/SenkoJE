@@ -378,9 +378,23 @@ public class DictionaryController implements RefreshableView {
     private void configureActionIconsAndMotion() {
         searchButton.setGraphic(VectorIconHelper.createIcon(Icon.SEARCH, 15.0, "vector-icon-white"));
         if (searchOnlineButton != null) {
-            searchOnlineButton.setGraphic(VectorIconHelper.createIcon(Icon.GLOBE, 15.0));
+            searchOnlineButton.setGraphic(VectorIconHelper.createIcon(Icon.GLOBE, 14.0));
         }
-        clearButton.setGraphic(VectorIconHelper.createIcon(Icon.CLEAR, 14.0));
+        // Nút xóa tích hợp bên trong ô tìm kiếm, chỉ hiển thị khi ô có văn bản
+        clearButton.setText("");
+        clearButton.setGraphic(VectorIconHelper.createIcon(Icon.CLEAR, 13.0));
+        Tooltip clearTip = new Tooltip();
+        localizationManager.bindTooltip(clearTip, "dictionary.action.clear");
+        clearButton.setTooltip(clearTip);
+        searchField.textProperty().addListener((obs, oldText, newText) -> {
+            boolean hasText = newText != null && !newText.isEmpty();
+            clearButton.setVisible(hasText);
+            clearButton.setManaged(hasText);
+        });
+        boolean initialHasText = searchField.getText() != null && !searchField.getText().isEmpty();
+        clearButton.setVisible(initialHasText);
+        clearButton.setManaged(initialHasText);
+
         speakTermButton.setGraphic(VectorIconHelper.createIcon(Icon.SPEAKER, 15.0));
         openKanjiBoardButton.setGraphic(VectorIconHelper.createIcon(Icon.EDIT, 15.0));
 
@@ -1546,7 +1560,6 @@ public class DictionaryController implements RefreshableView {
         if (searchOnlineButton != null) {
             localizationManager.bind(searchOnlineButton, "dictionary.action.searchOnline");
         }
-        localizationManager.bind(clearButton, "dictionary.action.clear");
         localizationManager.bind(detailEmptyTitleLabel, "dictionary.empty.detailTitle");
         localizationManager.bind(detailEmptyDescriptionLabel, "dictionary.empty.detailDescription");
         localizationManager.bind(speakTermButton, "dictionary.action.listen");

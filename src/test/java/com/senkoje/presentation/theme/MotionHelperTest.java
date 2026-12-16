@@ -184,15 +184,19 @@ class MotionHelperTest {
 
             assertEquals("JLPT N5", box.getConverter().toString(box.getValue()),
                     "Existing StringConverter must remain intact");
+            assertEquals(240.0, MotionHelper.DROPDOWN_ANIMATION_MS, 1e-6,
+                    "Dropdown animation duration must use smooth 240ms timing");
+            assertEquals(220.0, MotionHelper.CONTEXT_MENU_ANIMATION_MS, 1e-6,
+                    "ContextMenu animation duration must use smooth 220ms timing");
 
             // Kích hoạt xoay mũi tên mở (0 -> 180)
             MotionHelper.animateDropdownArrow(box, true);
             return box;
         });
 
-        Thread.sleep(220);
+        Thread.sleep(380);
 
-        VBox popupNode = runOnFxThread(() -> {
+        VBox[] popupNodes = runOnFxThread(() -> {
             Node arrow = comboBox.lookup(".arrow-button > .arrow");
             if (arrow == null) {
                 arrow = comboBox.lookup(".arrow");
@@ -203,13 +207,15 @@ class MotionHelperTest {
             // Đóng lại về 0 độ
             MotionHelper.animateDropdownArrow(comboBox, false);
 
-            // Chạy hiệu ứng trượt hiện popup và xác minh trạng thái sạch sau khi hoàn tất
-            VBox popup = new VBox();
-            MotionHelper.animatePopupReveal(popup, 140.0, 0.94);
-            return popup;
+            // Chạy hiệu ứng trượt hiện popup cho cả ComboBox (240ms) và ContextMenu (220ms)
+            VBox comboPopup = new VBox();
+            VBox contextPopup = new VBox();
+            MotionHelper.animatePopupReveal(comboPopup, MotionHelper.DROPDOWN_ANIMATION_MS, 0.92);
+            MotionHelper.animatePopupReveal(contextPopup, MotionHelper.CONTEXT_MENU_ANIMATION_MS, 0.94);
+            return new VBox[] { comboPopup, contextPopup };
         });
 
-        Thread.sleep(220);
+        Thread.sleep(380);
 
         runOnFxThread(() -> {
             Node arrow = comboBox.lookup(".arrow-button > .arrow");
@@ -219,9 +225,11 @@ class MotionHelperTest {
             assertNotNull(arrow);
             assertEquals(0.0, arrow.getRotate(), 1e-2, "Arrow must return to 0 degrees when hidden");
 
-            assertEquals(1.0, popupNode.getOpacity(), 1e-6);
-            assertEquals(0.0, popupNode.getTranslateY(), 1e-6);
-            assertEquals(1.0, popupNode.getScaleY(), 1e-6);
+            for (VBox popupNode : popupNodes) {
+                assertEquals(1.0, popupNode.getOpacity(), 1e-6);
+                assertEquals(0.0, popupNode.getTranslateY(), 1e-6);
+                assertEquals(1.0, popupNode.getScaleY(), 1e-6);
+            }
             return null;
         });
     }

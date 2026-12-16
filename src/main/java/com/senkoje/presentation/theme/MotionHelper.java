@@ -45,6 +45,16 @@ public final class MotionHelper {
     /** Đường cong giảm tốc mượt kiểu cubic ease-out cho cảm giác phản hồi sắc nét trên desktop. */
     public static final Interpolator EASE_OUT_CUBIC = Interpolator.SPLINE(0.22, 1.0, 0.36, 1.0);
 
+    /** Thời lượng mặc định (ms) cho hiệu ứng xoay mũi tên và mở popup của ComboBox. */
+    static final double DROPDOWN_ANIMATION_MS = 240.0;
+
+    /** Thời lượng mặc định (ms) cho hiệu ứng mở mượt của ContextMenu. */
+    static final double CONTEXT_MENU_ANIMATION_MS = 220.0;
+
+    private static final double DROPDOWN_REVEAL_OFFSET_Y = -8.0;
+    private static final double COMBO_BOX_START_SCALE_Y = 0.92;
+    private static final double CONTEXT_MENU_START_SCALE_Y = 0.94;
+
     private static final String ACTIVE_ANIMATION_KEY = "senko.motion.activeAnimation";
     private static final String TACTILE_ANIMATION_KEY = "senko.motion.tactileAnimation";
     private static final String TACTILE_INSTALLED_KEY = "senko.motion.tactileInstalled";
@@ -450,7 +460,7 @@ public final class MotionHelper {
     }
 
     /**
-     * Gắn hiệu ứng mở/đóng mượt cho ComboBox: xoay mũi tên 0 độ <-> 180 độ (150ms) và trượt hiện popup mượt,
+     * Gắn hiệu ứng mở/đóng mượt cho ComboBox: xoay mũi tên 0 độ <-> 180 độ (240ms) và trượt hiện popup mượt,
      * đồng thời giữ nguyên hoàn toàn cellFactory, buttonCell và StringConverter hiện có.
      * An toàn khi gọi nhiều lần (idempotent).
      *
@@ -476,7 +486,7 @@ public final class MotionHelper {
             animateDropdownArrow(comboBox, true);
             Node popupNode = enhanceComboBoxPopup(comboBox);
             if (popupNode != null) {
-                animatePopupReveal(popupNode, 150.0, 0.94);
+                animatePopupReveal(popupNode, DROPDOWN_ANIMATION_MS, COMBO_BOX_START_SCALE_Y);
             }
         });
 
@@ -487,7 +497,7 @@ public final class MotionHelper {
     }
 
     /**
-     * Gắn hiệu ứng mở mượt (140ms) cho ContextMenu bằng cách làm mượt độ mờ, vị trí trượt và tỷ lệ dọc của popup.
+     * Gắn hiệu ứng mở mượt (220ms) cho ContextMenu bằng cách làm mượt độ mờ, vị trí trượt và tỷ lệ dọc của popup.
      * An toàn khi gọi nhiều lần (idempotent) và không ghi đè bộ lắng nghe onShown hiện có.
      *
      * @param menu trình đơn ngữ cảnh cần gắn hiệu ứng mượt
@@ -501,7 +511,7 @@ public final class MotionHelper {
         menu.addEventHandler(WindowEvent.WINDOW_SHOWN, event -> {
             Node popupRoot = resolveContextMenuNode(menu);
             if (popupRoot != null) {
-                animatePopupReveal(popupRoot, 140.0, 0.95);
+                animatePopupReveal(popupRoot, CONTEXT_MENU_ANIMATION_MS, CONTEXT_MENU_START_SCALE_Y);
             }
         });
     }
@@ -521,7 +531,7 @@ public final class MotionHelper {
     }
 
     /**
-     * Xoay mượt mũi tên của ComboBox giữa 0 độ (đóng) và 180 độ (mở) trong 150ms.
+     * Xoay mượt mũi tên của ComboBox giữa 0 độ (đóng) và 180 độ (mở) trong 240ms.
      */
     static void animateDropdownArrow(ComboBox<?> comboBox, boolean showing) {
         if (comboBox == null) {
@@ -542,7 +552,8 @@ public final class MotionHelper {
 
         Timeline timeline = new Timeline(
                 new KeyFrame(Duration.ZERO, new KeyValue(arrow.rotateProperty(), startAngle)),
-                new KeyFrame(Duration.millis(150), new KeyValue(arrow.rotateProperty(), targetAngle, EASE_OUT_CUBIC))
+                new KeyFrame(Duration.millis(DROPDOWN_ANIMATION_MS),
+                        new KeyValue(arrow.rotateProperty(), targetAngle, EASE_OUT_CUBIC))
         );
         timeline.setOnFinished(event -> {
             arrow.setRotate(targetAngle);
@@ -563,7 +574,7 @@ public final class MotionHelper {
 
         popupNode.setOpacity(0.0);
         popupNode.setTranslateX(0.0);
-        popupNode.setTranslateY(-6.0);
+        popupNode.setTranslateY(DROPDOWN_REVEAL_OFFSET_Y);
         popupNode.setScaleX(1.0);
         popupNode.setScaleY(startScaleY);
 
@@ -573,7 +584,7 @@ public final class MotionHelper {
         fade.setInterpolator(EASE_OUT_CUBIC);
 
         TranslateTransition glide = new TranslateTransition(Duration.millis(durationMs), popupNode);
-        glide.setFromY(-6.0);
+        glide.setFromY(DROPDOWN_REVEAL_OFFSET_Y);
         glide.setToY(0.0);
         glide.setInterpolator(EASE_OUT_CUBIC);
 

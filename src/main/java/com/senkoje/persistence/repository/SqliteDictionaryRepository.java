@@ -160,6 +160,74 @@ public class SqliteDictionaryRepository implements DictionaryRepository {
     }
 
     @Override
+    public Optional<DictionaryEntry> findRandomEntry(
+            DictionaryLanguage language,
+            String levelCode,
+            String excludeEntryKey
+    ) {
+        Objects.requireNonNull(language, "language must not be null");
+        String normalizedLevel = (levelCode == null || levelCode.isBlank() || "ALL".equalsIgnoreCase(levelCode.trim()))
+                ? null
+                : levelCode.trim().toUpperCase(Locale.ROOT);
+        String normalizedExclude = (excludeEntryKey == null || excludeEntryKey.isBlank())
+                ? null
+                : excludeEntryKey.trim();
+
+        try (Connection connection = connectionManager.openConnection()) {
+            // Ưu tiên loại trừ mục từ đang hiển thị để tránh lặp lại liên tiếp khi có >= 2 mục từ khớp
+            if (normalizedExclude != null) {
+                Optional<DictionaryEntry> distinct = querySingleRandomEntry(
+                        connection, language, normalizedLevel, normalizedExclude);
+                if (distinct.isPresent()) {
+                    return distinct;
+                }
+            }
+            // Dự phòng khi tập lọc chỉ có duy nhất 1 mục từ hoặc không truyền khóa loại trừ
+            return querySingleRandomEntry(connection, language, normalizedLevel, null);
+        } catch (SQLException exception) {
+            throw new PersistenceException(
+                    "Failed to pick random dictionary entry for language " + language, exception);
+        }
+    }
+
+    private Optional<DictionaryEntry> querySingleRandomEntry(
+            Connection connection,
+            DictionaryLanguage language,
+            String levelCode,
+            String excludeEntryKey
+    ) throws SQLException {
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT ").append(SELECT_COLUMNS)
+                .append("FROM dictionary_entries e ")
+                .append("WHERE e.language = ? ");
+
+        List<String> params = new ArrayList<>();
+        params.add(language.name());
+
+        if (levelCode != null) {
+            sql.append("AND e.level = ? ");
+            params.add(levelCode);
+        }
+        if (excludeEntryKey != null) {
+            sql.append("AND e.entry_key <> ? ");
+            params.add(excludeEntryKey);
+        }
+        sql.append("ORDER BY RANDOM() LIMIT 1");
+
+        try (PreparedStatement statement = connection.prepareStatement(sql.toString())) {
+            for (int i = 0; i < params.size(); i++) {
+                statement.setString(i + 1, params.get(i));
+            }
+            try (ResultSet rs = statement.executeQuery()) {
+                if (rs.next()) {
+                    return Optional.of(mapRow(rs));
+                }
+                return Optional.empty();
+            }
+        }
+    }
+
+    @Override
     public long countByLanguage(DictionaryLanguage language) {
         Objects.requireNonNull(language, "language must not be null");
         String sql = "SELECT COUNT(*) FROM dictionary_entries WHERE language = ?";

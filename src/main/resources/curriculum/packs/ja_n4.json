@@ -513,6 +513,996 @@
           "display_order": 1
         }
       ]
+    },
+    {
+      "term": "高校",
+      "reading": "こうこう",
+      "meaning": "trường trung học phổ thông, trường cấp ba",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: CAO HIỆU",
+      "extra_data": {
+        "furigana": "こうこう",
+        "kanjiComponents": "CAO HIỆU"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "trường trung học phổ thông, trường cấp ba",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "high school, senior high school",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "弟は来年から高校に通います。",
+          "translation": "Em trai tôi sẽ vào trường cấp ba từ năm sau.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "学ぶ",
+      "reading": "まなぶ",
+      "meaning": "học hỏi, học tập",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Động từ",
+      "notes": "Hán-Việt: HỌC",
+      "extra_data": {
+        "furigana": "まなぶ",
+        "kanjiComponents": "HỌC"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "học hỏi, học tập",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to learn, to study in depth",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "歴史から大切なことを学びました。",
+          "translation": "Tôi đã học được những điều quan trọng từ lịch sử.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "先輩",
+      "reading": "せんぱい",
+      "meaning": "tiền bối, anh chị khóa trên",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: TIÊN BỐI",
+      "extra_data": {
+        "furigana": "せんぱい",
+        "kanjiComponents": "TIÊN BỐI"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tiền bối, anh chị khóa trên",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "senior, upperclassman",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "先輩に勉強のコツを教えてもらいました。",
+          "translation": "Tôi được tiền bối chỉ cho bí quyết học tập.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "旅行",
+      "reading": "りょこう",
+      "meaning": "du lịch, chuyến đi",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: LỮ HÀNH",
+      "extra_data": {
+        "furigana": "りょこう",
+        "kanjiComponents": "LỮ HÀNH"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "du lịch, chuyến đi",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "travel, trip",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "夏休みに北海道へ旅行します。",
+          "translation": "Kỳ nghỉ hè tôi sẽ đi du lịch Hokkaido.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "小説",
+      "reading": "しょうせつ",
+      "meaning": "tiểu thuyết",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: TIỂU THUYẾT",
+      "extra_data": {
+        "furigana": "しょうせつ",
+        "kanjiComponents": "TIỂU THUYẾT"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tiểu thuyết",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "novel, story",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "日本の小説を読むのが趣味です。",
+          "translation": "Sở thích của tôi là đọc tiểu thuyết Nhật Bản.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "結婚",
+      "reading": "けっこん",
+      "meaning": "kết hôn, hôn nhân",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: KẾT HÔN",
+      "extra_data": {
+        "furigana": "けっこん",
+        "kanjiComponents": "KẾT HÔN"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "kết hôn, hôn nhân",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "marriage, wedding",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "姉は去年の秋に結婚しました。",
+          "translation": "Chị gái tôi đã kết hôn vào mùa thu năm ngoái.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "出発",
+      "reading": "しゅっぱつ",
+      "meaning": "khởi hành, xuất phát",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: XUẤT PHÁT",
+      "extra_data": {
+        "furigana": "しゅっぱつ",
+        "kanjiComponents": "XUẤT PHÁT"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "khởi hành, xuất phát",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "departure",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "バスは午前七時に出発します。",
+          "translation": "Xe buýt khởi hành lúc 7 giờ sáng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "到着",
+      "reading": "とうちゃく",
+      "meaning": "đến nơi, cập bến",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: ĐÁO TRƯỚC",
+      "extra_data": {
+        "furigana": "とうちゃく",
+        "kanjiComponents": "ĐÁO TRƯỚC"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "đến nơi, cập bến",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "arrival",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "飛行機は予定通りに到着しました。",
+          "translation": "Máy bay đã đến nơi đúng theo lịch trình.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "予約",
+      "reading": "よやく",
+      "meaning": "đặt trước, đặt chỗ",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: DỰ ƯỚC",
+      "extra_data": {
+        "furigana": "よやく",
+        "kanjiComponents": "DỰ ƯỚC"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "đặt trước, đặt chỗ",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "reservation, booking",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "ホテルの部屋を予約しました。",
+          "translation": "Tôi đã đặt trước phòng khách sạn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "将来",
+      "reading": "しょうらい",
+      "meaning": "tương lai, sau này",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: TƯƠNG LAI",
+      "extra_data": {
+        "furigana": "しょうらい",
+        "kanjiComponents": "TƯƠNG LAI"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tương lai, sau này",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "future, prospects",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "将来はソフトウェア開発者になりたいです。",
+          "translation": "Tương lai tôi muốn trở thành lập trình viên phần mềm.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "質問",
+      "reading": "しつもん",
+      "meaning": "câu hỏi, thắc mắc",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: CHẤT VẤN",
+      "extra_data": {
+        "furigana": "しつもん",
+        "kanjiComponents": "CHẤT VẤN"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "câu hỏi, thắc mắc",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "question",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "質問があれば手を挙げてください。",
+          "translation": "Nếu có câu hỏi xin hãy giơ tay.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "趣味",
+      "reading": "しゅみ",
+      "meaning": "sở thích",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: THÚ VỊ",
+      "extra_data": {
+        "furigana": "しゅみ",
+        "kanjiComponents": "THÚ VỊ"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "sở thích",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "hobby, pastime",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "私の趣味は写真を撮ることです。",
+          "translation": "Sở thích của tôi là chụp ảnh.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "文化",
+      "reading": "ぶんか",
+      "meaning": "văn hóa",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: VĂN HÓA",
+      "extra_data": {
+        "furigana": "ぶんか",
+        "kanjiComponents": "VĂN HÓA"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "văn hóa",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "culture",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "日本の伝統文化に興味があります。",
+          "translation": "Tôi có hứng thú với văn hóa truyền thống Nhật Bản.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "歴史",
+      "reading": "れきし",
+      "meaning": "lịch sử",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: LỊCH SỬ",
+      "extra_data": {
+        "furigana": "れきし",
+        "kanjiComponents": "LỊCH SỬ"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "lịch sử",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "history",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "この町には長い歴史があります。",
+          "translation": "Thị trấn này có một lịch sử lâu đời.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "科学",
+      "reading": "かがく",
+      "meaning": "khoa học",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: KHOA HỌC",
+      "extra_data": {
+        "furigana": "かがく",
+        "kanjiComponents": "KHOA HỌC"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "khoa học",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "science",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "科学博物館を見学しました。",
+          "translation": "Tôi đã tham quan bảo tàng khoa học.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "技術",
+      "reading": "ぎじゅつ",
+      "meaning": "kỹ thuật, công nghệ",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: KỸ THUẬT",
+      "extra_data": {
+        "furigana": "ぎじゅつ",
+        "kanjiComponents": "KỸ THUẬT"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "kỹ thuật, công nghệ",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "technology, technique",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "新しい技術を学ぶのが好きです。",
+          "translation": "Tôi thích học các công nghệ mới.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "選ぶ",
+      "reading": "えらぶ",
+      "meaning": "chọn, lựa chọn",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Động từ",
+      "notes": "Hán-Việt: TUYỂN",
+      "extra_data": {
+        "furigana": "えらぶ",
+        "kanjiComponents": "TUYỂN"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "chọn, lựa chọn",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to choose, to select",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "好きな色を選んでください。",
+          "translation": "Xin hãy chọn màu bạn thích.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "手伝う",
+      "reading": "てつだう",
+      "meaning": "giúp đỡ, phụ giúp",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Động từ",
+      "notes": "Hán-Việt: THỦ TRUYỀN",
+      "extra_data": {
+        "furigana": "てつだう",
+        "kanjiComponents": "THỦ TRUYỀN"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "giúp đỡ, phụ giúp",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to help, to assist",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "母の料理を手伝いました。",
+          "translation": "Tôi đã phụ mẹ nấu ăn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "抹茶",
+      "reading": "まっちゃ",
+      "meaning": "trà xanh matcha, bột trà xanh",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: MẠT TRÀ",
+      "extra_data": {
+        "furigana": "まっちゃ",
+        "kanjiComponents": "MẠT TRÀ"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "trà xanh matcha, bột trà xanh",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "matcha, powdered green tea",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "京都で抹茶アイスクリームを食べました。",
+          "translation": "Tôi đã ăn kem matcha ở Kyoto.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "天ぷら",
+      "reading": "てんぷら",
+      "meaning": "món tempura, đồ chiên kiểu Nhật",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: THIÊN",
+      "extra_data": {
+        "furigana": "てんぷら",
+        "kanjiComponents": "THIÊN"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "món tempura, đồ chiên kiểu Nhật",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "tempura",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "揚げたての天ぷらはおいしいです。",
+          "translation": "Tempura mới chiên xong rất ngon.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "美容院",
+      "reading": "びよういん",
+      "meaning": "tiệm làm tóc, thẩm mỹ viện",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: MỸ DUNG VIỆN",
+      "extra_data": {
+        "furigana": "びよういん",
+        "kanjiComponents": "MỸ DUNG VIỆN"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tiệm làm tóc, thẩm mỹ viện",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "beauty salon, hair salon",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "週末に美容院で髪を切ります。",
+          "translation": "Cuối tuần tôi sẽ đi cắt tóc ở tiệm làm tóc.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "案内",
+      "reading": "あんない",
+      "meaning": "hướng dẫn, dẫn đường",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: ÁN NỘI",
+      "extra_data": {
+        "furigana": "あんない",
+        "kanjiComponents": "ÁN NỘI"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "hướng dẫn, dẫn đường",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "guidance, leading around",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "東京の友達が町を案内してくれました。",
+          "translation": "Người bạn ở Tokyo đã dẫn tôi đi tham quan thành phố.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "健康",
+      "reading": "けんこう",
+      "meaning": "sức khỏe",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: KIỆN KHANG",
+      "extra_data": {
+        "furigana": "けんこう",
+        "kanjiComponents": "KIỆN KHANG"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "sức khỏe",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "health",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "健康のために毎日運動しています。",
+          "translation": "Tôi tập thể dục mỗi ngày vì sức khỏe.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "安全",
+      "reading": "あんぜん",
+      "meaning": "an toàn",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Tính từ đuôi na",
+      "notes": "Hán-Việt: AN TOÀN",
+      "extra_data": {
+        "furigana": "あんぜん",
+        "kanjiComponents": "AN TOÀN"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "an toàn",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "safe, safety",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "この地域は夜も安全です。",
+          "translation": "Khu vực này ban đêm cũng rất an toàn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "不便",
+      "reading": "ふべん",
+      "meaning": "bất tiện",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Tính từ đuôi na",
+      "notes": "Hán-Việt: BẤT TIỆN",
+      "extra_data": {
+        "furigana": "ふべん",
+        "kanjiComponents": "BẤT TIỆN"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "bất tiện",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "inconvenient",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "駅から遠くて少し不便です。",
+          "translation": "Cách xa nhà ga nên hơi bất tiện một chút.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "簡単",
+      "reading": "かんたん",
+      "meaning": "đơn giản, dễ dàng",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Tính từ đuôi na",
+      "notes": "Hán-Việt: GIẢN ĐƠN",
+      "extra_data": {
+        "furigana": "かんたん",
+        "kanjiComponents": "GIẢN ĐƠN"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "đơn giản, dễ dàng",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "simple, easy",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "このアプリは使い方が簡単です。",
+          "translation": "Ứng dụng này có cách sử dụng rất đơn giản.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "機会",
+      "reading": "きかい",
+      "meaning": "cơ hội, dịp",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: CƠ HỘI",
+      "extra_data": {
+        "furigana": "きかい",
+        "kanjiComponents": "CƠ HỘI"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "cơ hội, dịp",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "opportunity, chance",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "またお会いする機会を楽しみにしています。",
+          "translation": "Tôi rất mong chờ dịp được gặp lại bạn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "社会",
+      "reading": "しゃかい",
+      "meaning": "xã hội",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: XÃ HỘI",
+      "extra_data": {
+        "furigana": "しゃかい",
+        "kanjiComponents": "XÃ HỘI"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "xã hội",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "society",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "情報社会では学び続けることが大切です。",
+          "translation": "Trong xã hội thông tin, việc không ngừng học hỏi rất quan trọng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "経済",
+      "reading": "けいざい",
+      "meaning": "kinh tế",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: KINH TẾ",
+      "extra_data": {
+        "furigana": "けいざい",
+        "kanjiComponents": "KINH TẾ"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "kinh tế",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "economy, economics",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "大学で経済を専攻しています。",
+          "translation": "Tôi học chuyên ngành kinh tế ở đại học.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "政治",
+      "reading": "せいじ",
+      "meaning": "chính trị",
+      "card_type": "VOCABULARY",
+      "level": "N4",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: CHÍNH TRỊ",
+      "extra_data": {
+        "furigana": "せいじ",
+        "kanjiComponents": "CHÍNH TRỊ"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "chính trị",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "politics, government",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "ニュースで日本の政治について知りました。",
+          "translation": "Tôi biết về chính trị Nhật Bản qua bản tin.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
     }
   ]
 }

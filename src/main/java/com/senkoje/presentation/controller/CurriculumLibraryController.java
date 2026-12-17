@@ -2,6 +2,7 @@ package com.senkoje.presentation.controller;
 
 import com.senkoje.application.service.CardService;
 import com.senkoje.application.service.CurriculumLibraryService;
+import com.senkoje.application.service.CurriculumLibraryService.CurriculumPackCardPreview;
 import com.senkoje.application.service.CurriculumLibraryService.CurriculumPackStatus;
 import com.senkoje.application.service.CurriculumLibraryService.PackInstallResult;
 import com.senkoje.application.service.DeckService;
@@ -15,6 +16,7 @@ import com.senkoje.domain.model.DefinitionLanguage;
 import com.senkoje.domain.model.GrammarExample;
 import com.senkoje.domain.model.GrammarPoint;
 import com.senkoje.domain.model.TargetLanguage;
+import com.senkoje.domain.repository.ReviewStateRepository;
 import com.senkoje.infrastructure.dictionary.OfflineDictionaryDatasetLoader;
 import com.senkoje.infrastructure.tts.TtsManager;
 import com.senkoje.infrastructure.tts.TtsPlaybackResult;
@@ -31,9 +33,12 @@ import com.senkoje.presentation.util.BackgroundTaskExecutor;
 import com.senkoje.presentation.util.DialogHelper;
 import com.senkoje.presentation.view.KanjiDetailDialog;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
@@ -86,16 +91,32 @@ public class CurriculumLibraryController implements RefreshableView {
     private final ThemeManager themeManager;
     private final BackgroundTaskExecutor backgroundTaskExecutor;
     private final LongConsumer openStudyHandler;
+    private LongConsumer openBrowserHandler;
+    private ReviewStateRepository reviewStateRepository;
 
     private final AtomicLong ttsPlaybackGeneration = new AtomicLong(0);
+    private final AtomicLong packLoadSequence = new AtomicLong(0);
+    private final AtomicLong packPreviewSequence = new AtomicLong(0);
     private final Set<String> installingPackIds = new LinkedHashSet<>();
 
     private boolean updatingSelectors;
     private GrammarPoint selectedGrammarPoint;
     private List<CurriculumPackStatus> lastLoadedPacks = List.of();
+    private Map<Long, PackDeckProgress> deckProgressById = Map.of();
+    private CurriculumPackStatus selectedPackStatus;
+    private List<CurriculumPackCardPreview> selectedPackCards = List.of();
     private String packStatusKey = "library.packs.status.ready";
     private Object[] packStatusArgs = new Object[0];
     private boolean packStatusError;
+
+    private record PackDeckProgress(int totalCards, int studiedCards, boolean hasStudyTracking) {
+    }
+
+    private record LoadedPacksPayload(
+            List<CurriculumPackStatus> packs,
+            Map<Long, PackDeckProgress> progressByDeckId
+    ) {
+    }
 
     @FXML
     private VBox rootPane;
@@ -229,16 +250,87 @@ public class CurriculumLibraryController implements RefreshableView {
     private ComboBox<String> packLevelComboBox;
 
     @FXML
+    private TextField packSearchField;
+
+    @FXML
+    private Button packClearButton;
+
+    @FXML
     private Label packsCountLabel;
 
     @FXML
     private Label packsStatusLabel;
 
     @FXML
-    private ScrollPane packsScrollPane;
+    private SplitPane packsSplitPane;
 
     @FXML
-    private VBox packsListContainer;
+    private ListView<CurriculumPackStatus> packsListView;
+
+    @FXML
+    private ScrollPane packDetailScrollPane;
+
+    @FXML
+    private StackPane packDetailHost;
+
+    @FXML
+    private VBox packDetailEmptyBox;
+
+    @FXML
+    private Label packDetailEmptyTitleLabel;
+
+    @FXML
+    private Label packDetailEmptyDescLabel;
+
+    @FXML
+    private VBox packDetailContentBox;
+
+    @FXML
+    private Label packDetailTitleLabel;
+
+    @FXML
+    private FlowPane packDetailBadgesPane;
+
+    @FXML
+    private HBox packDetailActionsBox;
+
+    @FXML
+    private Button packInstallButton;
+
+    @FXML
+    private Button packOpenStudyButton;
+
+    @FXML
+    private Button packBrowseCardsButton;
+
+    @FXML
+    private Label packDetailDescLabel;
+
+    @FXML
+    private Label packDetailProgressLabel;
+
+    @FXML
+    private VBox packBreakdownBox;
+
+    @FXML
+    private Label packBreakdownHeadingLabel;
+
+    @FXML
+    private FlowPane packBreakdownPane;
+
+    @FXML
+    private Label packWordsHeadingLabel;
+
+    @FXML
+    private Label packTtsSpeedLabel;
+
+    @FXML
+    private HBox packTtsSpeedHost;
+
+    @FXML
+    private VBox packWordsContainer;
+
+    private TtsSpeedSelector packTtsSpeedSelector;
 
     /**
      * Khởi tạo bộ điều khiển Thư viện học liệu và Lý thuyết ngữ pháp.
@@ -271,13 +363,28 @@ public class CurriculumLibraryController implements RefreshableView {
     @FXML
     private void initialize() {
         grammarClearButton.setGraphic(VectorIconHelper.createIcon(Icon.CLEAR, 14.0));
+        if (packClearButton != null) {
+            packClearButton.setGraphic(VectorIconHelper.createIcon(Icon.CLEAR, 14.0));
+        }
         MotionHelper.installTactileFeedback(addGrammarCardButton);
+        if (packInstallButton != null) {
+            MotionHelper.installTactileFeedback(packInstallButton);
+        }
+        if (packOpenStudyButton != null) {
+            MotionHelper.installTactileFeedback(packOpenStudyButton);
+        }
+        if (packBrowseCardsButton != null) {
+            MotionHelper.installTactileFeedback(packBrowseCardsButton);
+        }
         SelectableTextHelper.makeSelectable(
                 grammarDetailTitleLabel,
                 grammarPatternLabel,
                 grammarSummaryLabel,
                 grammarExplanationLabel,
-                grammarUsageLabel
+                grammarUsageLabel,
+                packDetailTitleLabel,
+                packDetailDescLabel,
+                packDetailProgressLabel
         );
         bindStaticLocalization();
         configureTtsSpeedSelector();
@@ -296,6 +403,9 @@ public class CurriculumLibraryController implements RefreshableView {
         if (ttsSpeedSelector != null) {
             ttsSpeedSelector.syncFromSettings();
         }
+        if (packTtsSpeedSelector != null) {
+            packTtsSpeedSelector.syncFromSettings();
+        }
         loadPacksAsync();
     }
 
@@ -304,6 +414,11 @@ public class CurriculumLibraryController implements RefreshableView {
             ttsSpeedSelector = new TtsSpeedSelector(ttsManager, localizationManager, backgroundTaskExecutor);
             ttsSpeedSelector.setId("libraryTtsSpeedSelector");
             ttsSpeedHost.getChildren().setAll(ttsSpeedSelector);
+        }
+        if (packTtsSpeedHost != null) {
+            packTtsSpeedSelector = new TtsSpeedSelector(ttsManager, localizationManager, backgroundTaskExecutor);
+            packTtsSpeedSelector.setId("libraryPackTtsSpeedSelector");
+            packTtsSpeedHost.getChildren().setAll(packTtsSpeedSelector);
         }
     }
 
@@ -368,6 +483,70 @@ public class CurriculumLibraryController implements RefreshableView {
     }
 
     /**
+     * Đặt từ khóa tìm kiếm trên thẻ Kho bộ thẻ có sẵn (khớp tên gói, mô tả hoặc từ vựng bên trong).
+     *
+     * @param keyword chuỗi tìm kiếm
+     */
+    public void setPackSearchText(String keyword) {
+        if (packSearchField != null) {
+            packSearchField.setText(keyword == null ? "" : keyword);
+        }
+    }
+
+    /**
+     * Chọn một gói bộ thẻ theo mã gói trong danh sách bên trái (thuận tiện cho kiểm thử và gọi lập trình).
+     *
+     * @param packId mã gói cần chọn
+     */
+    public void selectPackById(String packId) {
+        if (packId == null || packsListView == null) {
+            return;
+        }
+        for (CurriculumPackStatus status : packsListView.getItems()) {
+            if (status.pack().packId().equals(packId)) {
+                packsListView.getSelectionModel().select(status);
+                return;
+            }
+        }
+    }
+
+    /**
+     * Lấy trạng thái gói bộ thẻ đang được chọn xem trước ở khung bên phải.
+     *
+     * @return trạng thái gói đang chọn (hoặc null nếu chưa chọn)
+     */
+    public CurriculumPackStatus getSelectedPackStatus() {
+        return selectedPackStatus;
+    }
+
+    /**
+     * Lấy danh sách thẻ xem trước của gói bộ thẻ đang được chọn.
+     *
+     * @return danh sách bất biến các thẻ xem trước hiện tại
+     */
+    public List<CurriculumPackCardPreview> getDisplayedPackPreviewCards() {
+        return selectedPackCards;
+    }
+
+    /**
+     * Gắn bộ xử lý điều hướng sang Trình duyệt thẻ khi người dùng nhấn Duyệt thẻ trên gói đã cài đặt.
+     *
+     * @param openBrowserHandler hàm nhận mã bộ thẻ để mở trong Trình duyệt thẻ (có thể null)
+     */
+    public void setOpenBrowserHandler(LongConsumer openBrowserHandler) {
+        this.openBrowserHandler = openBrowserHandler;
+    }
+
+    /**
+     * Gắn kho lưu trữ trạng thái ôn tập tùy chọn để hiển thị tiến độ học thực tế (số thẻ đã học / tổng thẻ).
+     *
+     * @param reviewStateRepository kho lưu trữ trạng thái ôn tập FSRS-6 (có thể null)
+     */
+    public void setReviewStateRepository(ReviewStateRepository reviewStateRepository) {
+        this.reviewStateRepository = reviewStateRepository;
+    }
+
+    /**
      * Kích hoạt cài đặt bất đồng bộ một gói học liệu theo mã gói.
      *
      * @param packId mã gói học liệu cần cài đặt
@@ -377,7 +556,10 @@ public class CurriculumLibraryController implements RefreshableView {
             return;
         }
         installingPackIds.add(packId);
-        renderPackCards(lastLoadedPacks);
+        packsListView.refresh();
+        if (selectedPackStatus != null && selectedPackStatus.pack().packId().equals(packId)) {
+            updateSelectedPackHeaderActions(selectedPackStatus);
+        }
 
         backgroundTaskExecutor.runAsync(
                 () -> curriculumLibraryService.installPack(packId),
@@ -388,9 +570,55 @@ public class CurriculumLibraryController implements RefreshableView {
                 error -> {
                     installingPackIds.remove(packId);
                     showPackStatus("library.packs.status.installFailed", true);
-                    renderPackCards(lastLoadedPacks);
+                    packsListView.refresh();
+                    if (selectedPackStatus != null) {
+                        updateSelectedPackHeaderActions(selectedPackStatus);
+                    }
                 }
         );
+    }
+
+    @FXML
+    private void handleClearPackFilter() {
+        updatingSelectors = true;
+        try {
+            packLanguageComboBox.setValue(LANG_ALL);
+            packLevelComboBox.getItems().setAll(ALL_LEVELS);
+            packLevelComboBox.setValue(LEVEL_ALL);
+            if (packSearchField != null) {
+                packSearchField.clear();
+            }
+        } finally {
+            updatingSelectors = false;
+        }
+        loadPacksAsync();
+    }
+
+    @FXML
+    private void handleInstallSelectedPack() {
+        if (selectedPackStatus != null && !selectedPackStatus.installed()) {
+            installPackAsync(selectedPackStatus.pack().packId());
+        }
+    }
+
+    @FXML
+    private void handleOpenSelectedPackStudy() {
+        if (selectedPackStatus != null
+                && selectedPackStatus.installed()
+                && selectedPackStatus.installedDeckId() != null
+                && openStudyHandler != null) {
+            openStudyHandler.accept(selectedPackStatus.installedDeckId());
+        }
+    }
+
+    @FXML
+    private void handleBrowseSelectedPackCards() {
+        if (selectedPackStatus != null
+                && selectedPackStatus.installed()
+                && selectedPackStatus.installedDeckId() != null
+                && openBrowserHandler != null) {
+            openBrowserHandler.accept(selectedPackStatus.installedDeckId());
+        }
     }
 
     @FXML
@@ -463,6 +691,27 @@ public class CurriculumLibraryController implements RefreshableView {
         }
         localizationManager.bind(grammarKanjiHeadingLabel, "library.grammar.heading.kanji");
         localizationManager.bind(grammarKanjiHintLabel, "library.grammar.kanjiHint");
+        if (packClearButton != null) {
+            localizationManager.bind(packClearButton, "dictionary.action.clear");
+        }
+        if (packDetailEmptyTitleLabel != null) {
+            localizationManager.bind(packDetailEmptyTitleLabel, "library.packs.detailEmptyTitle");
+        }
+        if (packDetailEmptyDescLabel != null) {
+            localizationManager.bind(packDetailEmptyDescLabel, "library.packs.detailEmptyDescription");
+        }
+        if (packOpenStudyButton != null) {
+            localizationManager.bind(packOpenStudyButton, "library.packs.action.openStudy");
+        }
+        if (packBrowseCardsButton != null) {
+            localizationManager.bind(packBrowseCardsButton, "library.packs.action.browseCards");
+        }
+        if (packBreakdownHeadingLabel != null) {
+            localizationManager.bind(packBreakdownHeadingLabel, "library.packs.heading.breakdown");
+        }
+        if (packTtsSpeedLabel != null) {
+            localizationManager.bind(packTtsSpeedLabel, "tts.speed.label");
+        }
     }
 
     private void configureGrammarControls() {
@@ -623,6 +872,94 @@ public class CurriculumLibraryController implements RefreshableView {
             }
         });
 
+        if (packSearchField != null) {
+            packSearchField.textProperty().addListener((obs, oldText, newText) -> {
+                if (!updatingSelectors) {
+                    loadPacksAsync();
+                }
+            });
+        }
+
+        if (packsListView != null) {
+            packsListView.setCellFactory(listView -> new ListCell<>() {
+                @Override
+                protected void updateItem(CurriculumPackStatus status, boolean empty) {
+                    super.updateItem(status, empty);
+                    if (empty || status == null) {
+                        setGraphic(null);
+                        setText(null);
+                        return;
+                    }
+                    CurriculumPack pack = status.pack();
+                    boolean useEnglish = isEnglishUi();
+
+                    VBox cellBox = new VBox(5);
+                    cellBox.getStyleClass().add("dictionary-list-card");
+                    SakuraHoverEffectHelper.installCursorGlow(cellBox);
+                    cellBox.prefWidthProperty().bind(listView.widthProperty().subtract(24));
+                    cellBox.maxWidthProperty().bind(listView.widthProperty().subtract(24));
+
+                    Label title = new Label(useEnglish ? pack.titleEn() : pack.titleVi());
+                    title.getStyleClass().add("dictionary-cell-term");
+                    title.setWrapText(true);
+                    title.setMinHeight(Region.USE_PREF_SIZE);
+
+                    FlowPane badgesRow = new FlowPane(6, 4);
+                    badgesRow.setAlignment(Pos.CENTER_LEFT);
+
+                    Label langBadge = new Label(formatLanguage(pack.language()));
+                    langBadge.getStyleClass().add("dictionary-pos-badge");
+                    langBadge.setMinWidth(Region.USE_PREF_SIZE);
+                    langBadge.setMinHeight(Region.USE_PREF_SIZE);
+
+                    Label levelBadge = new Label(pack.level().code());
+                    levelBadge.getStyleClass().add("dictionary-level-badge");
+                    levelBadge.setMinWidth(Region.USE_PREF_SIZE);
+                    levelBadge.setMinHeight(Region.USE_PREF_SIZE);
+
+                    Label countBadge = new Label(localizationManager.get("library.packs.cardCount", pack.cardCount()));
+                    countBadge.getStyleClass().add("library-count-badge");
+                    countBadge.setMinWidth(Region.USE_PREF_SIZE);
+                    countBadge.setMinHeight(Region.USE_PREF_SIZE);
+
+                    badgesRow.getChildren().addAll(langBadge, levelBadge, countBadge);
+
+                    if (status.installed()) {
+                        Label installedBadge = new Label(localizationManager.get("library.packs.badge.installed"));
+                        installedBadge.getStyleClass().add("library-installed-badge");
+                        installedBadge.setMinWidth(Region.USE_PREF_SIZE);
+                        installedBadge.setMinHeight(Region.USE_PREF_SIZE);
+                        badgesRow.getChildren().add(installedBadge);
+                    }
+
+                    cellBox.getChildren().addAll(title, badgesRow);
+
+                    if (status.installed()) {
+                        String progressText = formatInstalledProgressText(status);
+                        Label progressLbl = new Label(progressText);
+                        progressLbl.getStyleClass().add("dictionary-cell-meaning");
+                        progressLbl.setWrapText(true);
+                        progressLbl.setMinHeight(Region.USE_PREF_SIZE);
+                        cellBox.getChildren().add(progressLbl);
+                    }
+
+                    setGraphic(cellBox);
+                    setText(null);
+                }
+            });
+
+            packsListView.getSelectionModel().selectedItemProperty().addListener((obs, oldItem, newItem) -> {
+                selectedPackStatus = newItem;
+                if (newItem == null) {
+                    showEmptyPackDetail();
+                } else {
+                    displayPackDetail(newItem);
+                }
+            });
+        }
+
+        updatePackSearchPrompt();
+        updatePacksListPlaceholder();
         showPackStatus("library.packs.status.ready", false);
     }
 
@@ -654,14 +991,42 @@ public class CurriculumLibraryController implements RefreshableView {
                 : TargetLanguage.fromCode(langCode);
         String level = packLevelComboBox.getValue();
         String levelFilter = (level == null || LEVEL_ALL.equals(level)) ? null : level;
+        String searchQuery = packSearchField == null ? null : packSearchField.getText();
+        long requestId = packLoadSequence.incrementAndGet();
 
         backgroundTaskExecutor.runAsync(
-                () -> curriculumLibraryService.listCurriculumPacks(language, levelFilter),
-                packs -> {
-                    lastLoadedPacks = packs;
-                    renderPackCards(packs);
+                () -> {
+                    List<CurriculumPackStatus> packs = curriculumLibraryService.listCurriculumPacks(
+                            language, levelFilter, searchQuery);
+                    Map<Long, PackDeckProgress> progressMap = new HashMap<>();
+                    for (CurriculumPackStatus status : packs) {
+                        if (status.installed() && status.installedDeckId() != null) {
+                            long deckId = status.installedDeckId();
+                            int totalCards = cardService.listCardsByDeck(deckId).size();
+                            if (reviewStateRepository != null) {
+                                int newCards = reviewStateRepository.findNewByDeckId(deckId, Integer.MAX_VALUE).size();
+                                int studiedCards = Math.max(0, totalCards - newCards);
+                                progressMap.put(deckId, new PackDeckProgress(totalCards, studiedCards, true));
+                            } else {
+                                progressMap.put(deckId, new PackDeckProgress(totalCards, 0, false));
+                            }
+                        }
+                    }
+                    return new LoadedPacksPayload(packs, Map.copyOf(progressMap));
                 },
-                error -> showPackStatus("library.packs.status.installFailed", true)
+                payload -> {
+                    if (requestId != packLoadSequence.get()) {
+                        return;
+                    }
+                    lastLoadedPacks = payload.packs();
+                    deckProgressById = payload.progressByDeckId();
+                    renderPackCards(payload.packs());
+                },
+                error -> {
+                    if (requestId == packLoadSequence.get()) {
+                        showPackStatus("library.packs.status.installFailed", true);
+                    }
+                }
         );
     }
 
@@ -763,109 +1128,391 @@ public class CurriculumLibraryController implements RefreshableView {
     }
 
     private void renderPackCards(List<CurriculumPackStatus> packs) {
-        packsListContainer.getChildren().clear();
         long installedCount = packs.stream().filter(CurriculumPackStatus::installed).count();
         packsCountLabel.setText(localizationManager.get("library.packs.count", packs.size(), installedCount));
 
+        String previousPackId = selectedPackStatus == null ? null : selectedPackStatus.pack().packId();
+        packsListView.getItems().setAll(packs);
+        updatePacksListPlaceholder();
+
         if (packs.isEmpty()) {
-            VBox emptyBox = new VBox(6);
-            emptyBox.setAlignment(Pos.CENTER);
-            emptyBox.getStyleClass().add("dictionary-list-placeholder");
-
-            Label title = new Label(localizationManager.get("library.packs.emptyTitle"));
-            title.getStyleClass().add("empty-state-title");
-            title.setWrapText(true);
-            title.setMinHeight(Region.USE_PREF_SIZE);
-
-            Label desc = new Label(localizationManager.get("library.packs.emptyDescription"));
-            desc.getStyleClass().add("empty-state-description");
-            desc.setWrapText(true);
-            desc.setMinHeight(Region.USE_PREF_SIZE);
-
-            emptyBox.getChildren().addAll(title, desc);
-            packsListContainer.getChildren().add(emptyBox);
+            selectedPackStatus = null;
+            selectedPackCards = List.of();
+            showEmptyPackDetail();
             return;
         }
 
-        boolean useEnglish = isEnglishUi();
-        for (CurriculumPackStatus status : packs) {
-            CurriculumPack pack = status.pack();
-            HBox card = new HBox(16);
-            card.setAlignment(Pos.CENTER_LEFT);
-            card.getStyleClass().add("library-pack-card");
-            SakuraHoverEffectHelper.installCursorGlow(card);
-
-            VBox infoBox = new VBox(6);
-            HBox.setHgrow(infoBox, Priority.ALWAYS);
-
-            Label title = new Label(useEnglish ? pack.titleEn() : pack.titleVi());
-            title.getStyleClass().add("library-pack-title");
-            title.setWrapText(true);
-            title.setMinHeight(Region.USE_PREF_SIZE);
-
-            FlowPane badgesRow = new FlowPane(8, 6);
-            badgesRow.setAlignment(Pos.CENTER_LEFT);
-
-            Label langBadge = new Label(formatLanguage(pack.language()));
-            langBadge.getStyleClass().add("dictionary-pos-badge");
-            langBadge.setMinWidth(Region.USE_PREF_SIZE);
-            langBadge.setMinHeight(Region.USE_PREF_SIZE);
-
-            Label levelBadge = new Label(pack.level().code());
-            levelBadge.getStyleClass().add("dictionary-level-badge");
-            levelBadge.setMinWidth(Region.USE_PREF_SIZE);
-            levelBadge.setMinHeight(Region.USE_PREF_SIZE);
-
-            Label countBadge = new Label(localizationManager.get("library.packs.cardCount", pack.cardCount()));
-            countBadge.getStyleClass().add("library-count-badge");
-            countBadge.setMinWidth(Region.USE_PREF_SIZE);
-            countBadge.setMinHeight(Region.USE_PREF_SIZE);
-
-            badgesRow.getChildren().addAll(langBadge, levelBadge, countBadge);
-
-            if (status.installed()) {
-                Label installedBadge = new Label(localizationManager.get("library.packs.badge.installed"));
-                installedBadge.getStyleClass().add("library-installed-badge");
-                installedBadge.setMinWidth(Region.USE_PREF_SIZE);
-                installedBadge.setMinHeight(Region.USE_PREF_SIZE);
-                badgesRow.getChildren().add(installedBadge);
+        CurriculumPackStatus toSelect = packs.getFirst();
+        if (previousPackId != null) {
+            for (CurriculumPackStatus candidate : packs) {
+                if (candidate.pack().packId().equals(previousPackId)) {
+                    toSelect = candidate;
+                    break;
+                }
             }
-
-            Label description = new Label(useEnglish ? pack.descriptionEn() : pack.descriptionVi());
-            description.getStyleClass().add("library-pack-description");
-            description.setWrapText(true);
-            description.setMinHeight(Region.USE_PREF_SIZE);
-
-            infoBox.getChildren().addAll(title, badgesRow, description);
-
-            VBox actionBox = new VBox(6);
-            actionBox.setAlignment(Pos.CENTER_RIGHT);
-            boolean isInstalling = installingPackIds.contains(pack.packId());
-
-            if (status.installed()) {
-                Button openStudyBtn = new Button(localizationManager.get("library.packs.action.openStudy"));
-                openStudyBtn.getStyleClass().add("primary-button");
-                openStudyBtn.setMinWidth(Region.USE_PREF_SIZE);
-                openStudyBtn.setDisable(openStudyHandler == null || status.installedDeckId() == null);
-                openStudyBtn.setOnAction(event -> {
-                    if (openStudyHandler != null && status.installedDeckId() != null) {
-                        openStudyHandler.accept(status.installedDeckId());
-                    }
-                });
-                actionBox.getChildren().add(openStudyBtn);
-            } else {
-                Button installBtn = new Button(localizationManager.get(
-                        isInstalling ? "library.packs.action.installing" : "library.packs.action.install"));
-                installBtn.getStyleClass().add("primary-button");
-                installBtn.setMinWidth(Region.USE_PREF_SIZE);
-                installBtn.setDisable(isInstalling);
-                installBtn.setOnAction(event -> installPackAsync(pack.packId()));
-                actionBox.getChildren().add(installBtn);
-            }
-
-            card.getChildren().addAll(infoBox, actionBox);
-            packsListContainer.getChildren().add(card);
         }
+        boolean alreadySelected = packsListView.getSelectionModel().getSelectedItem() == toSelect;
+        packsListView.getSelectionModel().select(toSelect);
+        selectedPackStatus = toSelect;
+        if (alreadySelected) {
+            displayPackDetail(toSelect);
+        }
+    }
+
+    private void showEmptyPackDetail() {
+        packDetailEmptyBox.setVisible(true);
+        packDetailEmptyBox.setManaged(true);
+        packDetailContentBox.setVisible(false);
+        packDetailContentBox.setManaged(false);
+    }
+
+    private void displayPackDetail(CurriculumPackStatus status) {
+        if (status == null) {
+            showEmptyPackDetail();
+            return;
+        }
+        packDetailEmptyBox.setVisible(false);
+        packDetailEmptyBox.setManaged(false);
+        packDetailContentBox.setVisible(true);
+        packDetailContentBox.setManaged(true);
+
+        CurriculumPack pack = status.pack();
+        boolean useEnglish = isEnglishUi();
+
+        packDetailTitleLabel.setText(useEnglish ? pack.titleEn() : pack.titleVi());
+        packDetailDescLabel.setText(useEnglish ? pack.descriptionEn() : pack.descriptionVi());
+
+        packDetailBadgesPane.getChildren().clear();
+        Label langBadge = new Label(formatLanguage(pack.language()));
+        langBadge.getStyleClass().add("dictionary-pos-badge");
+        langBadge.setMinWidth(Region.USE_PREF_SIZE);
+
+        Label levelBadge = new Label(pack.level().code());
+        levelBadge.getStyleClass().add("dictionary-level-badge");
+        levelBadge.setMinWidth(Region.USE_PREF_SIZE);
+
+        Label countBadge = new Label(localizationManager.get("library.packs.cardCount", pack.cardCount()));
+        countBadge.getStyleClass().add("library-count-badge");
+        countBadge.setMinWidth(Region.USE_PREF_SIZE);
+
+        Label categoryBadge = new Label(localizationManager.get("library.packs.category.vocabulary"));
+        categoryBadge.getStyleClass().add("badge");
+        categoryBadge.setMinWidth(Region.USE_PREF_SIZE);
+
+        packDetailBadgesPane.getChildren().addAll(langBadge, levelBadge, countBadge, categoryBadge);
+        if (status.installed()) {
+            Label installedBadge = new Label(localizationManager.get("library.packs.badge.installed"));
+            installedBadge.getStyleClass().add("library-installed-badge");
+            installedBadge.setMinWidth(Region.USE_PREF_SIZE);
+            packDetailBadgesPane.getChildren().add(installedBadge);
+        }
+
+        if (status.installed()) {
+            packDetailProgressLabel.setText(formatInstalledProgressText(status));
+            packDetailProgressLabel.setVisible(true);
+            packDetailProgressLabel.setManaged(true);
+        } else {
+            packDetailProgressLabel.setText("");
+            packDetailProgressLabel.setVisible(false);
+            packDetailProgressLabel.setManaged(false);
+        }
+
+        updateSelectedPackHeaderActions(status);
+
+        // Nạp bất đồng bộ danh sách từ vựng xem trước trong gói (có lưu đệm lười ở CurriculumLibraryService)
+        long previewRequestId = packPreviewSequence.incrementAndGet();
+        packWordsHeadingLabel.setText(localizationManager.get("library.packs.heading.words", pack.cardCount()));
+        packBreakdownPane.getChildren().clear();
+        packWordsContainer.getChildren().clear();
+
+        Label loadingLabel = new Label(localizationManager.get("library.packs.status.loadingPreview"));
+        loadingLabel.getStyleClass().add("muted-label");
+        packWordsContainer.getChildren().add(loadingLabel);
+
+        backgroundTaskExecutor.runAsync(
+                () -> curriculumLibraryService.loadPackCardsPreview(pack.packId()),
+                cards -> {
+                    if (previewRequestId != packPreviewSequence.get()) {
+                        return;
+                    }
+                    selectedPackCards = cards;
+                    renderPackBreakdown(cards);
+                    renderPackWordPreviewCards(pack, cards);
+                },
+                error -> {
+                    if (previewRequestId == packPreviewSequence.get()) {
+                        packWordsContainer.getChildren().clear();
+                        showPackStatus("library.packs.status.installFailed", true);
+                    }
+                }
+        );
+
+        packDetailScrollPane.setVvalue(0.0);
+        MotionHelper.animateContentSwap(packDetailContentBox);
+    }
+
+    private void updateSelectedPackHeaderActions(CurriculumPackStatus status) {
+        if (status == null) {
+            return;
+        }
+        boolean installed = status.installed();
+        boolean isInstalling = installingPackIds.contains(status.pack().packId());
+
+        packInstallButton.setVisible(!installed);
+        packInstallButton.setManaged(!installed);
+        packInstallButton.setDisable(isInstalling);
+        packInstallButton.setText(localizationManager.get(
+                isInstalling ? "library.packs.action.installing" : "library.packs.action.install"));
+
+        packOpenStudyButton.setVisible(installed);
+        packOpenStudyButton.setManaged(installed);
+        packOpenStudyButton.setDisable(openStudyHandler == null || status.installedDeckId() == null);
+
+        boolean canBrowse = installed && openBrowserHandler != null && status.installedDeckId() != null;
+        packBrowseCardsButton.setVisible(canBrowse);
+        packBrowseCardsButton.setManaged(canBrowse);
+    }
+
+    private void renderPackBreakdown(List<CurriculumPackCardPreview> cards) {
+        packBreakdownPane.getChildren().clear();
+        Label totalChip = new Label(localizationManager.get("library.packs.breakdown.total", cards.size()));
+        totalChip.getStyleClass().addAll("badge", "badge-accent");
+        totalChip.setMinWidth(Region.USE_PREF_SIZE);
+        packBreakdownPane.getChildren().add(totalChip);
+
+        Map<String, Integer> posCounts = new LinkedHashMap<>();
+        for (CurriculumPackCardPreview card : cards) {
+            String pos = card.partOfSpeech() == null || card.partOfSpeech().isBlank()
+                    ? "-"
+                    : card.partOfSpeech().trim();
+            posCounts.merge(pos, 1, Integer::sum);
+        }
+        for (Map.Entry<String, Integer> entry : posCounts.entrySet()) {
+            Label chip = new Label(localizationManager.get(
+                    "library.packs.breakdown.pos", entry.getKey(), entry.getValue()));
+            chip.getStyleClass().add("badge");
+            chip.setMinWidth(Region.USE_PREF_SIZE);
+            packBreakdownPane.getChildren().add(chip);
+        }
+    }
+
+    private void renderPackWordPreviewCards(CurriculumPack pack, List<CurriculumPackCardPreview> cards) {
+        packWordsHeadingLabel.setText(localizationManager.get("library.packs.heading.words", cards.size()));
+        packWordsContainer.getChildren().clear();
+
+        boolean useEnglish = isEnglishUi();
+        boolean isJapanese = pack.language() == TargetLanguage.JA;
+
+        for (CurriculumPackCardPreview card : cards) {
+            VBox wordCard = new VBox(6);
+            wordCard.getStyleClass().add("library-example-card");
+
+            HBox topRow = new HBox(8);
+            topRow.setAlignment(Pos.CENTER_LEFT);
+
+            VBox termColumn = new VBox(2);
+            HBox.setHgrow(termColumn, Priority.ALWAYS);
+
+            HBox termLine = new HBox(8);
+            termLine.setAlignment(Pos.CENTER_LEFT);
+
+            Label termLabel = new Label(card.term());
+            termLabel.getStyleClass().add("dictionary-cell-term");
+            if (isJapanese) {
+                termLabel.getStyleClass().add("japanese-text");
+            }
+            termLabel.setWrapText(true);
+            termLabel.setMinHeight(Region.USE_PREF_SIZE);
+            SelectableTextHelper.makeSelectable(termLabel);
+            termLine.getChildren().add(termLabel);
+
+            if (!card.reading().isBlank() && !card.reading().equals(card.term())) {
+                Label readingLabel = new Label(card.reading());
+                readingLabel.getStyleClass().add("dictionary-cell-reading");
+                if (isJapanese) {
+                    readingLabel.getStyleClass().add("japanese-text");
+                }
+                readingLabel.setWrapText(true);
+                readingLabel.setMinHeight(Region.USE_PREF_SIZE);
+                SelectableTextHelper.makeSelectable(readingLabel);
+                termLine.getChildren().add(readingLabel);
+            }
+
+            if (!card.partOfSpeech().isBlank()) {
+                Label posBadge = new Label(card.partOfSpeech());
+                posBadge.getStyleClass().add("dictionary-pos-badge");
+                posBadge.setMinWidth(Region.USE_PREF_SIZE);
+                posBadge.setMinHeight(Region.USE_PREF_SIZE);
+                termLine.getChildren().add(posBadge);
+            }
+
+            String primaryMeaning = useEnglish && !card.meaningEn().isBlank()
+                    ? card.meaningEn()
+                    : card.meaningVi();
+            Label meaningLabel = new Label(primaryMeaning);
+            meaningLabel.getStyleClass().add("dictionary-primary-meaning");
+            meaningLabel.setWrapText(true);
+            meaningLabel.setMinHeight(Region.USE_PREF_SIZE);
+            SelectableTextHelper.makeSelectable(meaningLabel);
+
+            termColumn.getChildren().addAll(termLine, meaningLabel);
+
+            Button listenBtn = new Button(localizationManager.get("library.packs.action.listenWord"));
+            listenBtn.getStyleClass().addAll("secondary-button", "compact-action-button");
+            listenBtn.setGraphic(VectorIconHelper.createIcon(Icon.SPEAKER, 13.0));
+            listenBtn.setMinWidth(Region.USE_PREF_SIZE);
+            listenBtn.setOnAction(event -> speakOffline(card.term(), pack.language()));
+            SakuraHoverEffectHelper.installCursorGlow(listenBtn);
+
+            Button addWordBtn = new Button(localizationManager.get("library.packs.action.addWord"));
+            addWordBtn.getStyleClass().addAll("secondary-button", "compact-action-button");
+            addWordBtn.setMinWidth(Region.USE_PREF_SIZE);
+            addWordBtn.setOnAction(event -> handleAddSinglePackWord(pack, card));
+            SakuraHoverEffectHelper.installCursorGlow(addWordBtn);
+
+            HBox actionsBox = new HBox(6, listenBtn, addWordBtn);
+            actionsBox.setAlignment(Pos.CENTER_RIGHT);
+
+            topRow.getChildren().addAll(termColumn, actionsBox);
+            wordCard.getChildren().add(topRow);
+
+            if (!card.exampleSentence().isBlank()) {
+                Label exSentence = new Label(card.exampleSentence());
+                exSentence.getStyleClass().add("dictionary-example-sentence");
+                if (isJapanese) {
+                    exSentence.getStyleClass().add("japanese-text");
+                }
+                exSentence.setWrapText(true);
+                exSentence.setMinHeight(Region.USE_PREF_SIZE);
+                SelectableTextHelper.makeSelectable(exSentence);
+                wordCard.getChildren().add(exSentence);
+
+                if (!card.exampleTranslation().isBlank()) {
+                    Label exTrans = new Label(card.exampleTranslation());
+                    exTrans.getStyleClass().add("dictionary-example-meaning");
+                    exTrans.setWrapText(true);
+                    exTrans.setMinHeight(Region.USE_PREF_SIZE);
+                    SelectableTextHelper.makeSelectable(exTrans);
+                    wordCard.getChildren().add(exTrans);
+                }
+            }
+
+            if (isJapanese && kanjiLookupService != null) {
+                List<String> kanjiChars = OfflineDictionaryDatasetLoader.extractUniqueKanji(card.term());
+                if (!kanjiChars.isEmpty()) {
+                    FlowPane kanjiPane = new FlowPane(6, 6);
+                    kanjiPane.setAlignment(Pos.CENTER_LEFT);
+                    for (String kanji : kanjiChars) {
+                        Button chip = new Button(kanji);
+                        chip.getStyleClass().add("kanji-chip");
+                        chip.setMinWidth(Region.USE_PREF_SIZE);
+                        chip.setOnAction(event -> openKanjiInspector(kanji));
+                        MotionHelper.installTactileFeedback(chip);
+                        SakuraHoverEffectHelper.installCursorGlow(chip);
+                        kanjiPane.getChildren().add(chip);
+                    }
+                    wordCard.getChildren().add(kanjiPane);
+                }
+            }
+
+            packWordsContainer.getChildren().add(wordCard);
+        }
+    }
+
+    private void handleAddSinglePackWord(CurriculumPack pack, CurriculumPackCardPreview card) {
+        boolean useEnglish = isEnglishUi();
+        String meaning = useEnglish && !card.meaningEn().isBlank() ? card.meaningEn() : card.meaningVi();
+        CardEditorDialog.CardPrefillData prefill = new CardEditorDialog.CardPrefillData(
+                pack.language(),
+                CardType.VOCABULARY,
+                card.term(),
+                card.reading(),
+                meaning,
+                card.partOfSpeech(),
+                card.notes(),
+                card.levelCode(),
+                card.examples()
+        );
+        backgroundTaskExecutor.runAsync(
+                deckService::listAllDecks,
+                decks -> openAddPackWordDialog(decks, prefill),
+                error -> showPackStatus("library.packs.status.wordSaveFailed", true)
+        );
+    }
+
+    private void openAddPackWordDialog(List<Deck> availableDecks, CardEditorDialog.CardPrefillData prefill) {
+        Window owner = rootPane.getScene() == null ? null : rootPane.getScene().getWindow();
+        Optional<CardEditorDialog.CardFormData> formResult = CardEditorDialog.showForNewCard(
+                owner,
+                availableDecks,
+                prefill,
+                () -> createNewDeckOnTheFly(owner),
+                localizationManager,
+                themeManager
+        );
+        formResult.ifPresent(this::savePackWordCard);
+    }
+
+    private void savePackWordCard(CardEditorDialog.CardFormData form) {
+        backgroundTaskExecutor.runAsync(
+                () -> {
+                    cardService.createCard(
+                            form.deckId(),
+                            form.cardType(),
+                            form.term(),
+                            form.reading(),
+                            form.meaning(),
+                            form.partOfSpeech(),
+                            form.level(),
+                            form.extraDataJson(),
+                            form.notes(),
+                            form.meanings(),
+                            form.examples()
+                    );
+                    return deckService.getDeck(form.deckId()).map(Deck::title).orElse("#" + form.deckId());
+                },
+                deckTitle -> showPackStatus("library.packs.status.wordSaved", false, form.term(), deckTitle),
+                error -> showPackStatus("library.packs.status.wordSaveFailed", true)
+        );
+    }
+
+    private String formatInstalledProgressText(CurriculumPackStatus status) {
+        Long deckId = status.installedDeckId();
+        PackDeckProgress progress = deckId == null ? null : deckProgressById.get(deckId);
+        if (progress != null && progress.hasStudyTracking()) {
+            return localizationManager.get(
+                    "library.packs.progress.studied", progress.studiedCards(), progress.totalCards());
+        }
+        int total = progress != null ? progress.totalCards() : status.installedCardCount();
+        return localizationManager.get("library.packs.progress.total", total);
+    }
+
+    private void updatePackSearchPrompt() {
+        if (packSearchField != null) {
+            packSearchField.setPromptText(localizationManager.get("library.packs.searchPrompt"));
+        }
+    }
+
+    private void updatePacksListPlaceholder() {
+        if (packsListView == null) {
+            return;
+        }
+        VBox placeholder = new VBox(6);
+        placeholder.setAlignment(Pos.CENTER);
+        placeholder.getStyleClass().add("dictionary-list-placeholder");
+
+        Label title = new Label(localizationManager.get("library.packs.emptyTitle"));
+        title.getStyleClass().add("empty-state-title");
+        title.setWrapText(true);
+        title.setMinHeight(Region.USE_PREF_SIZE);
+
+        Label desc = new Label(localizationManager.get("library.packs.emptyDescription"));
+        desc.getStyleClass().add("empty-state-description");
+        desc.setWrapText(true);
+        desc.setMinHeight(Region.USE_PREF_SIZE);
+
+        placeholder.getChildren().addAll(title, desc);
+        packsListView.setPlaceholder(placeholder);
     }
 
     private void handlePackInstallSuccess(PackInstallResult result) {
@@ -1022,7 +1669,10 @@ public class CurriculumLibraryController implements RefreshableView {
             displayGrammarDetail(selectedGrammarPoint);
         }
 
+        updatePackSearchPrompt();
+        updatePacksListPlaceholder();
         showPackStatus(packStatusKey, packStatusError, packStatusArgs);
+        packsListView.refresh();
         renderPackCards(lastLoadedPacks);
     }
 

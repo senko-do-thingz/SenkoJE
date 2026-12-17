@@ -498,6 +498,966 @@
           "display_order": 1
         }
       ]
+    },
+    {
+      "term": "practice",
+      "reading": "/ˈpræk.tɪs/",
+      "meaning": "sự luyện tập, thực hành",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈpræk.tɪs/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "sự luyện tập, thực hành",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "repeated exercise in an activity to acquire or maintain proficiency",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Regular listening practice improves your comprehension quickly.",
+          "translation": "Luyện nghe thường xuyên giúp cải thiện khả năng hiểu nhanh chóng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "journey",
+      "reading": "/ˈdʒɜː.ni/",
+      "meaning": "hành trình, chuyến đi",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈdʒɜː.ni/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "hành trình, chuyến đi",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "an act of traveling from one place to another",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Learning a new language is a rewarding lifelong journey.",
+          "translation": "Học một ngôn ngữ mới là một hành trình trọn đời đầy ý nghĩa.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "hobby",
+      "reading": "/ˈhɒb.i/",
+      "meaning": "sở thích",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈhɒb.i/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "sở thích",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "an activity done regularly in one's leisure time for pleasure",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Drawing kanji strokes has become my favorite hobby.",
+          "translation": "Luyện viết nét chữ Hán đã trở thành sở thích yêu thích của tôi.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "simple",
+      "reading": "/ˈsɪm.pəl/",
+      "meaning": "đơn giản, dễ hiểu",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈsɪm.pəl/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "đơn giản, dễ hiểu",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "easily understood or done; presenting no difficulty",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Keep your study routine simple and consistent.",
+          "translation": "Hãy giữ thói quen học tập đơn giản và đều đặn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "mistake",
+      "reading": "/mɪˈsteɪk/",
+      "meaning": "lỗi sai, sai lầm",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/mɪˈsteɪk/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "lỗi sai, sai lầm",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "an action or judgment that is misguided or wrong",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Do not be afraid of making mistakes when speaking English.",
+          "translation": "Đừng ngại mắc lỗi khi nói tiếng Anh.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "pronunciation",
+      "reading": "/prəˌnʌn.siˈeɪ.ʃən/",
+      "meaning": "cách phát âm",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/prəˌnʌn.siˈeɪ.ʃən/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "cách phát âm",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "the way in which a word is pronounced",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Checking the IPA helps you master English pronunciation.",
+          "translation": "Xem phiên âm IPA giúp bạn làm chủ cách phát âm tiếng Anh.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "grammar",
+      "reading": "/ˈɡræm.ər/",
+      "meaning": "ngữ pháp",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈɡræm.ər/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "ngữ pháp",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "the whole system and structure of a language",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Clear grammar notes make sentence building much easier.",
+          "translation": "Ghi chú ngữ pháp rõ ràng giúp việc đặt câu dễ dàng hơn nhiều.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "vocabulary",
+      "reading": "/vəˈkæb.jə.lər.i/",
+      "meaning": "từ vựng, vốn từ",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/vəˈkæb.jə.lər.i/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "từ vựng, vốn từ",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "the body of words used in a particular language",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Spaced repetition helps expand your active vocabulary.",
+          "translation": "Lặp lại ngắt quãng giúp mở rộng vốn từ vựng chủ động của bạn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "take a break",
+      "reading": "/teɪk ə breɪk/",
+      "meaning": "nghỉ giải lao, tạm nghỉ một chút",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/teɪk ə breɪk/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "nghỉ giải lao, tạm nghỉ một chút",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to pause work or study for a short period of rest",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Let us take a break after finishing this review session.",
+          "translation": "Hãy nghỉ giải lao sau khi hoàn thành phiên ôn tập này nhé.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "make a mistake",
+      "reading": "/meɪk ə mɪˈsteɪk/",
+      "meaning": "mắc lỗi, phạm sai lầm",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/meɪk ə mɪˈsteɪk/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "mắc lỗi, phạm sai lầm",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to do something incorrectly",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Everyone can make a mistake when learning a new grammar rule.",
+          "translation": "Ai cũng có thể mắc lỗi khi học một quy tắc ngữ pháp mới.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "pay attention",
+      "reading": "/peɪ əˈten.ʃən/",
+      "meaning": "chú ý, tập trung lắng nghe",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/peɪ əˈten.ʃən/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "chú ý, tập trung lắng nghe",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to focus one's mind and notice something carefully",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Pay attention to the stress mark in English pronunciation.",
+          "translation": "Hãy chú ý đến dấu trọng âm trong phát âm tiếng Anh.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "look up",
+      "reading": "/lʊk ʌp/",
+      "meaning": "tra cứu, tìm kiếm thông tin",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/lʊk ʌp/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tra cứu, tìm kiếm thông tin",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to search for information or a word in a dictionary or reference",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "You can look up any unfamiliar word in the built-in dictionary.",
+          "translation": "Bạn có thể tra cứu bất kỳ từ lạ nào trong từ điển tích hợp.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "appointment",
+      "reading": "/əˈpɔɪnt.mənt/",
+      "meaning": "cuộc hẹn",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/əˈpɔɪnt.mənt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "cuộc hẹn",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a formal arrangement to meet someone at a particular time",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "I have a dental appointment at three o'clock.",
+          "translation": "Tôi có một cuộc hẹn khám răng lúc ba giờ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "luggage",
+      "reading": "/ˈlʌɡ.ɪdʒ/",
+      "meaning": "hành lý",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈlʌɡ.ɪdʒ/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "hành lý",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "bags and suitcases that you take when you travel",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Please keep your luggage near your seat.",
+          "translation": "Vui lòng giữ hành lý gần chỗ ngồi của bạn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "neighbor",
+      "reading": "/ˈneɪ.bər/",
+      "meaning": "hàng xóm",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈneɪ.bər/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "hàng xóm",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a person who lives next to or near your home",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Our neighbor kindly watered our plants.",
+          "translation": "Người hàng xóm tốt bụng đã tưới cây giúp chúng tôi.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "recipe",
+      "reading": "/ˈres.ə.pi/",
+      "meaning": "công thức nấu ăn",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈres.ə.pi/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "công thức nấu ăn",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a set of instructions for preparing a particular dish",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "She shared her grandmother's soup recipe.",
+          "translation": "Cô ấy chia sẻ công thức nấu súp của bà mình.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "receipt",
+      "reading": "/rɪˈsiːt/",
+      "meaning": "hóa đơn, biên lai",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/rɪˈsiːt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "hóa đơn, biên lai",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a piece of paper showing that you have paid for something",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Keep the receipt in case you need to return the shirt.",
+          "translation": "Hãy giữ biên lai phòng khi bạn cần đổi trả chiếc áo.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "discount",
+      "reading": "/ˈdɪs.kaʊnt/",
+      "meaning": "giảm giá, chiết khấu",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈdɪs.kaʊnt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "giảm giá, chiết khấu",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a reduction in the usual price of something",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Students receive a twenty percent discount here.",
+          "translation": "Sinh viên được giảm giá hai mươi phần trăm tại đây.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "borrow",
+      "reading": "/ˈbɒr.oʊ/",
+      "meaning": "mượn",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈbɒr.oʊ/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "mượn",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to take and use something that belongs to someone else for a time",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "May I borrow your dictionary for a minute?",
+          "translation": "Tôi có thể mượn từ điển của bạn một lát được không?",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "invite",
+      "reading": "/ɪnˈvaɪt/",
+      "meaning": "mời",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ɪnˈvaɪt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "mời",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to ask someone to come to an event or place",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "We invited all our classmates to the picnic.",
+          "translation": "Chúng tôi đã mời tất cả bạn cùng lớp đi dã ngoại.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "promise",
+      "reading": "/ˈprɒm.ɪs/",
+      "meaning": "hứa",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈprɒm.ɪs/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "hứa",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to tell someone that you will certainly do something",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "I promise to call you as soon as I arrive.",
+          "translation": "Tôi hứa sẽ gọi cho bạn ngay khi tôi đến nơi.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "repair",
+      "reading": "/rɪˈper/",
+      "meaning": "sửa chữa",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/rɪˈper/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "sửa chữa",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to fix something that is broken or damaged",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "He knows how to repair old bicycles.",
+          "translation": "Anh ấy biết cách sửa chữa xe đạp cũ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "crowded",
+      "reading": "/ˈkraʊ.dɪd/",
+      "meaning": "đông đúc",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈkraʊ.dɪd/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "đông đúc",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "filled with too many people or things",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The subway is always crowded during rush hour.",
+          "translation": "Tàu điện ngầm luôn đông đúc vào giờ cao điểm.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "polite",
+      "reading": "/pəˈlaɪt/",
+      "meaning": "lịch sự",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/pəˈlaɪt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "lịch sự",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "behaving in a respectful and considerate way",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "It is polite to say thank you when receiving help.",
+          "translation": "Nói lời cảm ơn khi nhận sự giúp đỡ là phép lịch sự.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "probably",
+      "reading": "/ˈprɒb.ə.bli/",
+      "meaning": "có lẽ, nhiều khả năng",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Adverb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈprɒb.ə.bli/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "có lẽ, nhiều khả năng",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "almost certainly; very likely to happen",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "It will probably rain later this evening.",
+          "translation": "Trời có lẽ sẽ mưa vào tối muộn hôm nay.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "recently",
+      "reading": "/ˈriː.sənt.li/",
+      "meaning": "gần đây",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Adverb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈriː.sənt.li/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "gần đây",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "at a time not long ago",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "I recently started learning Japanese kanji.",
+          "translation": "Gần đây tôi mới bắt đầu học chữ Hán tiếng Nhật.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "passenger",
+      "reading": "/ˈpæs.ən.dʒər/",
+      "meaning": "hành khách",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈpæs.ən.dʒər/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "hành khách",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a person who travels in a vehicle, train, or plane",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Every passenger must fasten their seat belt before takeoff.",
+          "translation": "Mọi hành khách phải thắt dây an toàn trước khi cất cánh.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "calendar",
+      "reading": "/ˈkæl.ən.dər/",
+      "meaning": "lịch",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈkæl.ən.dər/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "lịch",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a chart or system showing the days, weeks, and months of a year",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Mark the exam date on your desk calendar.",
+          "translation": "Hãy đánh dấu ngày thi lên lịch để bàn của bạn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "organize",
+      "reading": "/ˈɔːr.ɡə.naɪz/",
+      "meaning": "sắp xếp, tổ chức",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈɔːr.ɡə.naɪz/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "sắp xếp, tổ chức",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to arrange things neatly or plan an event carefully",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "She likes to organize her vocabulary decks by topic.",
+          "translation": "Cô ấy thích sắp xếp các bộ thẻ từ vựng theo chủ đề.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "celebrate",
+      "reading": "/ˈsel.ə.breɪt/",
+      "meaning": "ăn mừng, kỷ niệm",
+      "card_type": "VOCABULARY",
+      "level": "A2",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈsel.ə.breɪt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "ăn mừng, kỷ niệm",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to do something enjoyable because of a special occasion",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "We went out for noodles to celebrate passing the test.",
+          "translation": "Chúng tôi đi ăn mì để ăn mừng việc đỗ kỳ thi.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
     }
   ]
 }

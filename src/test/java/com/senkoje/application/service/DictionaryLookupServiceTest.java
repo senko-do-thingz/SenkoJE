@@ -3,6 +3,7 @@ package com.senkoje.application.service;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.senkoje.application.service.DictionaryLookupService.OnlineLookupSource;
@@ -241,6 +242,27 @@ class DictionaryLookupServiceTest {
         assertTrue(lookupService.findWordsContainingKanji(null, 10).isEmpty());
         assertTrue(lookupService.findWordsContainingKanji("   ", 10).isEmpty());
         assertTrue(lookupService.findWordsContainingKanji("愛", 0).isEmpty());
+    }
+
+    @Test
+    void shouldPickRandomEntriesRespectingLanguageLevelAndNonRepeat() {
+        var firstJaN5 = lookupService.pickRandomEntry(DictionaryLanguage.JA, "N5", null);
+        assertTrue(firstJaN5.isPresent());
+        assertEquals(DictionaryLanguage.JA, firstJaN5.get().language());
+        assertEquals("N5", firstJaN5.get().level());
+
+        var secondJaN5 = lookupService.pickRandomEntry(DictionaryLanguage.JA, "N5", firstJaN5.get().entryKey());
+        assertTrue(secondJaN5.isPresent());
+        assertEquals("N5", secondJaN5.get().level());
+        assertNotEquals(firstJaN5.get().entryKey(), secondJaN5.get().entryKey());
+
+        var enB1 = lookupService.pickRandomEntry(DictionaryLanguage.EN, "B1", null);
+        assertTrue(enB1.isPresent());
+        assertEquals(DictionaryLanguage.EN, enB1.get().language());
+        assertEquals("B1", enB1.get().level());
+
+        // Bộ lọc trình độ không tồn tại trả về rỗng an toàn
+        assertTrue(lookupService.pickRandomEntry(DictionaryLanguage.EN, "Z9", null).isEmpty());
     }
 
     private static int indexOfTerm(List<DictionaryEntry> entries, String term) {

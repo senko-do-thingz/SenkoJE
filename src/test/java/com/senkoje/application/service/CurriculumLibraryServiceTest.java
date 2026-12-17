@@ -165,4 +165,34 @@ class CurriculumLibraryServiceTest {
         assertEquals(2, container.getCardService().getExamples(created.id()).size());
         assertEquals(2, container.getCardService().getMeanings(created.id()).size());
     }
+
+    @Test
+    void shouldValidateExpandedBuiltInPacksAndLoadPreviewCards() {
+        List<CurriculumPackStatus> allPacks = curriculumService.listCurriculumPacks(null, null);
+        assertEquals(11, allPacks.size());
+
+        for (CurriculumPackStatus status : allPacks) {
+            var pack = status.pack();
+            assertTrue(pack.cardCount() >= 40,
+                    "Expected >= 40 cards in catalog for " + pack.packId() + ", got " + pack.cardCount());
+
+            var previews = curriculumService.loadPackCardsPreview(pack.packId());
+            assertEquals(pack.cardCount(), previews.size(),
+                    "Catalog cardCount must match parsed JSON cards for " + pack.packId());
+
+            java.util.Set<String> uniqueTerms = new java.util.HashSet<>();
+            for (var card : previews) {
+                assertFalse(card.term().isBlank(), "Blank term in " + pack.packId());
+                assertFalse(card.meaningVi().isBlank(), "Blank VI meaning for " + card.term() + " in " + pack.packId());
+                assertFalse(card.meaningEn().isBlank(), "Blank EN meaning for " + card.term() + " in " + pack.packId());
+                assertFalse(card.exampleSentence().isBlank(), "Blank example for " + card.term() + " in " + pack.packId());
+                assertTrue(uniqueTerms.add(card.term().trim().toLowerCase(java.util.Locale.ROOT)),
+                        "Duplicate term " + card.term() + " in " + pack.packId());
+            }
+        }
+
+        // Tìm kiếm theo từ vựng bên trong gói phải khớp đúng gói chứa từ đó
+        List<CurriculumPackStatus> byInnerWord = curriculumService.listCurriculumPacks(null, null, "学生");
+        assertTrue(byInnerWord.stream().anyMatch(s -> "pack_ja_n5_vocab".equals(s.pack().packId())));
+    }
 }

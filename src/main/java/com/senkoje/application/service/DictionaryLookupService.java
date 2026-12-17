@@ -18,6 +18,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -200,6 +201,30 @@ public class DictionaryLookupService {
         }
         ensureInitialized();
         return dictionaryRepository.findWordsContainingKanji(kanjiChar.trim(), limit);
+    }
+
+    /**
+     * Chọn ngẫu nhiên một mục từ trong từ điển ngoại tuyến theo ngôn ngữ và trình độ tùy chọn.
+     *
+     * @param language ngôn ngữ cần chọn (mặc định JA nếu null)
+     * @param levelCode mã trình độ (null, rỗng hoặc ALL sẽ chọn mọi trình độ)
+     * @param excludeEntryKey khóa mục từ cần loại trừ để tránh lặp lại khi có >= 2 kết quả
+     * @return mục từ ngẫu nhiên nếu tìm thấy
+     */
+    public Optional<DictionaryEntry> pickRandomEntry(
+            DictionaryLanguage language,
+            String levelCode,
+            String excludeEntryKey
+    ) {
+        DictionaryLanguage safeLanguage = language == null ? DictionaryLanguage.JA : language;
+        ensureInitialized();
+        String normalizedLevel = (levelCode == null || levelCode.isBlank() || "ALL".equalsIgnoreCase(levelCode.trim()))
+                ? null
+                : levelCode.trim().toUpperCase(Locale.ROOT);
+        String normalizedExclude = (excludeEntryKey == null || excludeEntryKey.isBlank())
+                ? null
+                : excludeEntryKey.trim();
+        return dictionaryRepository.findRandomEntry(safeLanguage, normalizedLevel, normalizedExclude);
     }
 
     /**

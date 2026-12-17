@@ -498,6 +498,966 @@
           "display_order": 1
         }
       ]
+    },
+    {
+      "term": "confident",
+      "reading": "/ˈkɒn.fɪ.dənt/",
+      "meaning": "tự tin",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈkɒn.fɪ.dənt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tự tin",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "feeling or showing certainty about one's own abilities",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Regular speaking practice makes learners more confident.",
+          "translation": "Luyện nói thường xuyên giúp người học tự tin hơn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "develop",
+      "reading": "/dɪˈvel.əp/",
+      "meaning": "phát triển, hình thành",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/dɪˈvel.əp/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "phát triển, hình thành",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to grow or cause to grow and become more advanced",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Try to develop a daily reading habit.",
+          "translation": "Hãy cố gắng hình thành thói quen đọc sách hằng ngày.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "effective",
+      "reading": "/ɪˈfek.tɪv/",
+      "meaning": "hiệu quả, có tác dụng",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ɪˈfek.tɪv/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "hiệu quả, có tác dụng",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "successful in producing a desired or intended result",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Active recall is one of the most effective study methods.",
+          "translation": "Gợi nhớ chủ động là một trong những phương pháp học hiệu quả nhất.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "encourage",
+      "reading": "/ɪnˈkʌr.ɪdʒ/",
+      "meaning": "khuyến khích, động viên",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ɪnˈkʌr.ɪdʒ/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "khuyến khích, động viên",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to give support, confidence, or hope to someone",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Small daily milestones encourage learners to keep going.",
+          "translation": "Những cột mốc nhỏ hằng ngày khuyến khích người học tiếp tục cố gắng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "environment",
+      "reading": "/ɪnˈvaɪ.rən.mənt/",
+      "meaning": "môi trường",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ɪnˈvaɪ.rən.mənt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "môi trường",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "the surroundings or conditions in which a person lives or operates",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "A distraction-free environment helps you focus better.",
+          "translation": "Một môi trường không xao nhãng giúp bạn tập trung tốt hơn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "fluent",
+      "reading": "/ˈfluː.ənt/",
+      "meaning": "trôi chảy, lưu loát",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈfluː.ənt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "trôi chảy, lưu loát",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "able to express oneself easily and accurately in a language",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "She became fluent in Japanese after three years of dedicated practice.",
+          "translation": "Cô ấy đã nói tiếng Nhật trôi chảy sau ba năm kiên trì luyện tập.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "habit",
+      "reading": "/ˈhæb.ɪt/",
+      "meaning": "thói quen",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈhæb.ɪt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "thói quen",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a settled or regular tendency or practice",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Building a morning study habit makes review effortless.",
+          "translation": "Xây dựng thói quen học buổi sáng giúp việc ôn tập trở nên nhẹ nhàng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "memory",
+      "reading": "/ˈmem.ər.i/",
+      "meaning": "trí nhớ, ký ức",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈmem.ər.i/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "trí nhớ, ký ức",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "the faculty by which the mind stores and remembers information",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Spaced repetition strengthens long-term memory.",
+          "translation": "Lặp lại ngắt quãng củng cố trí nhớ dài hạn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "method",
+      "reading": "/ˈmeθ.əd/",
+      "meaning": "phương pháp, cách thức",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈmeθ.əd/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "phương pháp, cách thức",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a particular form of procedure for accomplishing something",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Find a study method that fits your daily schedule.",
+          "translation": "Hãy tìm một phương pháp học phù hợp với lịch trình hằng ngày của bạn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "opportunity",
+      "reading": "/ˌɒp.əˈtʃuː.nə.ti/",
+      "meaning": "cơ hội",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˌɒp.əˈtʃuː.nə.ti/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "cơ hội",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a set of circumstances that makes it possible to do something",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Every conversation is an opportunity to practice listening.",
+          "translation": "Mỗi cuộc trò chuyện đều là một cơ hội để luyện nghe.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "progress",
+      "reading": "/ˈprəʊ.ɡres/",
+      "meaning": "sự tiến bộ, tiến trình",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈprəʊ.ɡres/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "sự tiến bộ, tiến trình",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "forward or onward movement toward a destination or goal",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Tracking your daily streak helps you see steady progress.",
+          "translation": "Theo dõi chuỗi ngày học giúp bạn thấy rõ sự tiến bộ đều đặn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "make progress",
+      "reading": "/meɪk ˈprəʊ.ɡres/",
+      "meaning": "tiến bộ, đạt được tiến triển",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/meɪk ˈprəʊ.ɡres/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tiến bộ, đạt được tiến triển",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to move forward or improve toward a goal",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "You will make progress faster if you review every day.",
+          "translation": "Bạn sẽ tiến bộ nhanh hơn nếu ôn tập mỗi ngày.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "keep in mind",
+      "reading": "/kiːp ɪn maɪnd/",
+      "meaning": "ghi nhớ, lưu ý",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/kiːp ɪn maɪnd/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "ghi nhớ, lưu ý",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to remember and consider a piece of information",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Keep in mind that short daily sessions beat cramming.",
+          "translation": "Hãy lưu ý rằng các buổi học ngắn hằng ngày hiệu quả hơn học nhồi nhét.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "take advantage of",
+      "reading": "/teɪk ədˈvɑːn.tɪdʒ əv/",
+      "meaning": "tận dụng, khai thác tốt",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/teɪk ədˈvɑːn.tɪdʒ əv/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tận dụng, khai thác tốt",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to make good use of an opportunity or resource",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Take advantage of offline mode to study during your commute.",
+          "translation": "Hãy tận dụng chế độ ngoại tuyến để học trong lúc di chuyển.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "come up with",
+      "reading": "/kʌm ʌp wɪð/",
+      "meaning": "nghĩ ra, đề xuất ý tưởng",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/kʌm ʌp wɪð/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "nghĩ ra, đề xuất ý tưởng",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to produce or think of an idea, plan, or solution",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Try to come up with your own example sentence for each card.",
+          "translation": "Hãy thử tự nghĩ ra câu ví dụ của riêng bạn cho mỗi thẻ học.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "figure out",
+      "reading": "/ˈfɪɡ.ər aʊt/",
+      "meaning": "tìm ra, hiểu ra vấn đề",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈfɪɡ.ər aʊt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tìm ra, hiểu ra vấn đề",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to understand or solve something through careful thought",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "She managed to figure out the meaning from the surrounding text.",
+          "translation": "Cô ấy đã tìm ra nghĩa của từ dựa vào đoạn văn xung quanh.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "achievement",
+      "reading": "/əˈtʃiːv.mənt/",
+      "meaning": "thành tựu, thành tích",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/əˈtʃiːv.mənt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "thành tựu, thành tích",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "something important that you succeed in doing through effort",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Finishing the marathon was a proud achievement.",
+          "translation": "Hoàn thành cuộc chạy marathon là một thành tựu đáng tự hào.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "advantage",
+      "reading": "/ədˈvæn.tɪdʒ/",
+      "meaning": "lợi thế, ưu điểm",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ədˈvæn.tɪdʒ/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "lợi thế, ưu điểm",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a condition or feature that puts you in a favorable position",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Speaking two languages is a big advantage at work.",
+          "translation": "Nói được hai ngôn ngữ là một lợi thế lớn trong công việc.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "attitude",
+      "reading": "/ˈæt.ɪ.tuːd/",
+      "meaning": "thái độ, quan điểm",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈæt.ɪ.tuːd/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "thái độ, quan điểm",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "the way you think and feel about someone or something",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "A positive attitude helps you overcome setbacks.",
+          "translation": "Thái độ tích cực giúp bạn vượt qua những trở ngại.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "deadline",
+      "reading": "/ˈded.laɪn/",
+      "meaning": "hạn chót",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈded.laɪn/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "hạn chót",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "the latest time or date by which something must be completed",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "We submitted the project report before the deadline.",
+          "translation": "Chúng tôi đã nộp báo cáo dự án trước hạn chót.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "improve",
+      "reading": "/ɪmˈpruːv/",
+      "meaning": "cải thiện, nâng cao",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ɪmˈpruːv/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "cải thiện, nâng cao",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to become better or make something better",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Daily listening practice will quickly improve your accent.",
+          "translation": "Luyện nghe hằng ngày sẽ nhanh chóng cải thiện phát âm của bạn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "manage",
+      "reading": "/ˈmæn.ɪdʒ/",
+      "meaning": "quản lý, xoay xở",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈmæn.ɪdʒ/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "quản lý, xoay xở",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to be in charge of something or succeed in doing something difficult",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "She manages her study time very effectively.",
+          "translation": "Cô ấy quản lý thời gian học tập của mình rất hiệu quả.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "gradually",
+      "reading": "/ˈɡrædʒ.u.ə.li/",
+      "meaning": "dần dần, từng bước",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Adverb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈɡrædʒ.u.ə.li/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "dần dần, từng bước",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "slowly over a period of time",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Her vocabulary grew gradually over six months.",
+          "translation": "Vốn từ vựng của cô ấy tăng dần trong sáu tháng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "feedback",
+      "reading": "/ˈfiːd.bæk/",
+      "meaning": "phản hồi, nhận xét",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈfiːd.bæk/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "phản hồi, nhận xét",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "information or opinions about how well someone did something",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Constructive feedback helps writers polish their drafts.",
+          "translation": "Phản hồi mang tính xây dựng giúp người viết trau chuốt bản nháp.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "solution",
+      "reading": "/səˈluː.ʃən/",
+      "meaning": "giải pháp",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/səˈluː.ʃən/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "giải pháp",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a way of solving a problem or dealing with a difficult situation",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "They discussed a practical solution to the scheduling conflict.",
+          "translation": "Họ đã thảo luận một giải pháp thực tế cho xung đột lịch trình.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "concentrate",
+      "reading": "/ˈkɒn.sən.treɪt/",
+      "meaning": "tập trung cao độ",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈkɒn.sən.treɪt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tập trung cao độ",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to give all your attention to the thing you are doing",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Soft instrumental music helps me concentrate while studying.",
+          "translation": "Nhạc không lời nhẹ nhàng giúp tôi tập trung khi học.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "participate",
+      "reading": "/pɑːrˈtɪs.ɪ.peɪt/",
+      "meaning": "tham gia",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/pɑːrˈtɪs.ɪ.peɪt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tham gia",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to take part in an activity or event",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Over forty learners participated in the weekend speaking club.",
+          "translation": "Hơn bốn mươi người học đã tham gia câu lạc bộ nói cuối tuần.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "flexible",
+      "reading": "/ˈflek.sə.bəl/",
+      "meaning": "linh hoạt",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈflek.sə.bəl/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "linh hoạt",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "able to change or be adapted easily to suit different situations",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "A flexible study plan works better for busy professionals.",
+          "translation": "Một kế hoạch học linh hoạt phù hợp hơn với người đi làm bận rộn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "creative",
+      "reading": "/kriˈeɪ.tɪv/",
+      "meaning": "sáng tạo",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/kriˈeɪ.tɪv/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "sáng tạo",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "involving the use of imagination and original ideas",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Writing short dialogues is a creative way to review verbs.",
+          "translation": "Viết đoạn hội thoại ngắn là một cách sáng tạo để ôn động từ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "motivate",
+      "reading": "/ˈmoʊ.tɪ.veɪt/",
+      "meaning": "tạo động lực, khích lệ",
+      "card_type": "VOCABULARY",
+      "level": "B1",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈmoʊ.tɪ.veɪt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tạo động lực, khích lệ",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to make someone eager and determined to do something",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Small daily milestones motivate learners to keep going.",
+          "translation": "Những cột mốc nhỏ mỗi ngày tạo động lực cho người học tiếp tục.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
     }
   ]
 }

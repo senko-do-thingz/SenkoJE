@@ -172,7 +172,7 @@ public final class KanjiDetailDialog {
 
         dialogPane.setContent(scrollPane);
         SakuraHoverEffectHelper.installCursorGlowInSubtree(
-                content.root(), "study-detail-block", "secondary-button", "kanji-step-frame");
+                content.root(), "secondary-button", "kanji-step-frame", "kanji-chip");
         MotionHelper.installSmoothDropdownsInSubtree(dialogPane);
         SmoothScrollHelper.installInSubtree(dialogPane);
         dialogPane.setPrefWidth(DIALOG_PREF_WIDTH);

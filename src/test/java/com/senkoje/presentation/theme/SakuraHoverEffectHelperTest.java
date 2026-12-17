@@ -258,6 +258,47 @@ class SakuraHoverEffectHelperTest {
         });
     }
 
+    @Test
+    void shouldSuppressLibraryTabFocusIndicatorAndExcludeStaticDetailCardsFromCursorGlow() throws Exception {
+        // 1. Xác minh cả dark-theme.css và light-theme.css đều triệt tiêu viền .focus-indicator trên .library-tab-pane
+        for (String cssPath : List.of("/css/dark-theme.css", "/css/light-theme.css")) {
+            try (var stream = SakuraHoverEffectHelper.class.getResourceAsStream(cssPath)) {
+                assertNotNull(stream, "Missing stylesheet: " + cssPath);
+                String css = new String(stream.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+                assertTrue(css.contains(".library-tab-pane:focused > .tab-header-area > .headers-region > .tab:selected .focus-indicator"),
+                        "Expected explicit .focus-indicator suppression in " + cssPath);
+            }
+        }
+
+        // 2. Xác minh khối tĩnh (study-detail-block, dictionary-section-card) không bị gắn ánh hồng khi duyệt cây con
+        runOnFxThread(() -> {
+            VBox detailBlock = new VBox(new Label("Meanings"));
+            detailBlock.getStyleClass().add("study-detail-block");
+            VBox dictSection = new VBox(new Label("Example"));
+            dictSection.getStyleClass().add("dictionary-section-card");
+            Button clickableBtn = new Button("Action");
+            clickableBtn.getStyleClass().add("secondary-button");
+
+            VBox root = new VBox(detailBlock, dictSection, clickableBtn);
+            SakuraHoverEffectHelper.installCursorGlowInSubtree(
+                    root, "secondary-button", "kanji-step-frame", "kanji-chip");
+
+            assertFalse(SakuraHoverEffectHelper.isCursorGlowInstalled(detailBlock),
+                    "Static study-detail-block must not install cursor glow");
+            assertFalse(SakuraHoverEffectHelper.isCursorGlowInstalled(dictSection),
+                    "Static dictionary-section-card must not install cursor glow");
+            assertTrue(SakuraHoverEffectHelper.isCursorGlowInstalled(clickableBtn),
+                    "Clickable secondary-button must retain cursor glow");
+
+            // Khi Region bị vô hiệu hóa hoặc mở menu ngữ cảnh -> ánh hồng phải được xóa sạch ngay lập tức
+            SakuraHoverEffectHelper.applyCursorGlowAt(clickableBtn, 20.0, 12.0);
+            assertNotNull(clickableBtn.getBackground());
+            clickableBtn.setDisable(true);
+            assertNull(clickableBtn.getBackground(), "Disabling Region must clear cursor glow immediately");
+            return null;
+        });
+    }
+
     private static MouseEvent createMouseEvent(javafx.event.EventType<MouseEvent> type, double x, double y) {
         return new MouseEvent(
                 type,

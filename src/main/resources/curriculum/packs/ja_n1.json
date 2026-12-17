@@ -513,6 +513,996 @@
           "display_order": 1
         }
       ]
+    },
+    {
+      "term": "本質",
+      "reading": "ほんしつ",
+      "meaning": "bản chất, cốt lõi",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: BẢN CHẤT",
+      "extra_data": {
+        "furigana": "ほんしつ",
+        "kanjiComponents": "BẢN CHẤT"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "bản chất, cốt lõi",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "essence, true nature",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "表面的な現象ではなく本質を見極める必要があります。",
+          "translation": "Cần nhìn thấu bản chất thay vì chỉ xem hiện tượng bề nổi.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "統制",
+      "reading": "とうせい",
+      "meaning": "kiểm soát, điều phối chặt chẽ",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: THỐNG CHẾ",
+      "extra_data": {
+        "furigana": "とうせい",
+        "kanjiComponents": "THỐNG CHẾ"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "kiểm soát, điều phối chặt chẽ",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "control, regulation",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "品質統制を徹底することで信頼性が高まります。",
+          "translation": "Kiểm soát chất lượng triệt để giúp nâng cao độ tin cậy.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "貢献",
+      "reading": "こうけん",
+      "meaning": "đóng góp, cống hiến",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: CỐNG HIẾN",
+      "extra_data": {
+        "furigana": "こうけん",
+        "kanjiComponents": "CỐNG HIẾN"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "đóng góp, cống hiến",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "contribution",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "オープンソースの辞書データが教育に大きく貢献しています。",
+          "translation": "Dữ liệu từ điển mã nguồn mở đóng góp rất lớn cho giáo dục.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "整合",
+      "reading": "せいごう",
+      "meaning": "nhất quán, đồng bộ khớp nhau",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: CHỈNH HỢP",
+      "extra_data": {
+        "furigana": "せいごう",
+        "kanjiComponents": "CHỈNH HỢP"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "nhất quán, đồng bộ khớp nhau",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "consistency, coherence",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "データベースの整合性を常に検証しています。",
+          "translation": "Chúng tôi luôn kiểm chứng tính nhất quán của cơ sở dữ liệu.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "慣習",
+      "reading": "かんしゅう",
+      "meaning": "phong tục, tập quán lâu đời",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: QUÁN TẬP",
+      "extra_data": {
+        "furigana": "かんしゅう",
+        "kanjiComponents": "QUÁN TẬP"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "phong tục, tập quán lâu đời",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "custom, convention",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "地域ごとの慣習を尊重することが大切です。",
+          "translation": "Việc tôn trọng tập quán của từng địa phương rất quan trọng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "審査",
+      "reading": "しんさ",
+      "meaning": "thẩm định, xét duyệt",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: THẨM TRA",
+      "extra_data": {
+        "furigana": "しんさ",
+        "kanjiComponents": "THẨM TRA"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "thẩm định, xét duyệt",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "screening, review",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "提出された論文は厳正な審査を受けます。",
+          "translation": "Bài luận văn được nộp sẽ trải qua quá trình thẩm định nghiêm ngặt.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "構築",
+      "reading": "こうちく",
+      "meaning": "xây dựng, kiến tạo hệ thống",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: CẤU TRÚC",
+      "extra_data": {
+        "furigana": "こうちく",
+        "kanjiComponents": "CẤU TRÚC"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "xây dựng, kiến tạo hệ thống",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "construction, building",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "高速な全文検索エンジンを構築しました。",
+          "translation": "Chúng tôi đã xây dựng một bộ máy tìm kiếm toàn văn tốc độ cao.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "統合",
+      "reading": "とうごう",
+      "meaning": "tích hợp, hợp nhất",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: THỐNG HỢP",
+      "extra_data": {
+        "furigana": "とうごう",
+        "kanjiComponents": "THỐNG HỢP"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tích hợp, hợp nhất",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "integration, unification",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "漢字辞書と単語辞書を一つの画面に統合します。",
+          "translation": "Tích hợp từ điển Kanji và từ điển từ vựng vào chung một màn hình.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "定義",
+      "reading": "ていぎ",
+      "meaning": "định nghĩa",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: ĐỊNH NGHĨA",
+      "extra_data": {
+        "furigana": "ていぎ",
+        "kanjiComponents": "ĐỊNH NGHĨA"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "định nghĩa",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "definition",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "用語の定義を明確にしておきましょう。",
+          "translation": "Hãy làm rõ định nghĩa của các thuật ngữ nhé.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "仮説",
+      "reading": "かせつ",
+      "meaning": "giả thuyết",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: GIẢ THUYẾT",
+      "extra_data": {
+        "furigana": "かせつ",
+        "kanjiComponents": "GIẢ THUYẾT"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "giả thuyết",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "hypothesis",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "実験データを用いて仮説を検証します。",
+          "translation": "Kiểm chứng giả thuyết bằng dữ liệu thực nghiệm.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "検証",
+      "reading": "けんしょう",
+      "meaning": "kiểm chứng, xác minh",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: KIỂM CHỨNG",
+      "extra_data": {
+        "furigana": "けんしょう",
+        "kanjiComponents": "KIỂM CHỨNG"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "kiểm chứng, xác minh",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "verification, validation",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "複数の環境で動作検証を実施しました。",
+          "translation": "Chúng tôi đã thực hiện kiểm chứng hoạt động trên nhiều môi trường.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "遵守",
+      "reading": "じゅんしゅ",
+      "meaning": "tuân thủ nghiêm ngặt",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: TUÂN THỦ",
+      "extra_data": {
+        "furigana": "じゅんしゅ",
+        "kanjiComponents": "TUÂN THỦ"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tuân thủ nghiêm ngặt",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "compliance, observance",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "規約の遵守は安全な運用の基本です。",
+          "translation": "Tuân thủ quy tắc là nền tảng của vận hành an toàn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "代替",
+      "reading": "だいたい",
+      "meaning": "thay thế, phương án dự phòng",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: ĐẠI THẾ",
+      "extra_data": {
+        "furigana": "だいたい",
+        "kanjiComponents": "ĐẠI THẾ"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "thay thế, phương án dự phòng",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "substitution, alternative",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "通信できない場合は代替手段に切り替わります。",
+          "translation": "Khi không có kết nối mạng, hệ thống sẽ chuyển sang phương án thay thế.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "調和",
+      "reading": "ちょうわ",
+      "meaning": "hài hòa, hòa hợp",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: ĐIỀU HÒA",
+      "extra_data": {
+        "furigana": "ちょうわ",
+        "kanjiComponents": "ĐIỀU HÒA"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "hài hòa, hòa hợp",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "harmony, balance",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "デザインと使いやすさの調和を目指しています。",
+          "translation": "Chúng tôi hướng tới sự hài hòa giữa thẩm mỹ và tính dễ sử dụng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "核心",
+      "reading": "かくしん",
+      "meaning": "cốt lõi, trọng tâm",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: HẠCH TÂM",
+      "extra_data": {
+        "furigana": "かくしん",
+        "kanjiComponents": "HẠCH TÂM"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "cốt lõi, trọng tâm",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "core, heart of the matter",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "議論の核心に迫る質問が出ました。",
+          "translation": "Một câu hỏi đi thẳng vào trọng tâm cuộc thảo luận đã được nêu ra.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "連携",
+      "reading": "れんけい",
+      "meaning": "liên kết, phối hợp chặt chẽ",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: LIÊN HUỀ",
+      "extra_data": {
+        "furigana": "れんけい",
+        "kanjiComponents": "LIÊN HUỀ"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "liên kết, phối hợp chặt chẽ",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "coordination, linkage",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "辞書検索とカード作成機能がスムーズに連携します。",
+          "translation": "Tra cứu từ điển và tạo thẻ học liên kết mượt mà với nhau.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "最適",
+      "reading": "さいてき",
+      "meaning": "tối ưu, phù hợp nhất",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Tính từ đuôi na",
+      "notes": "Hán-Việt: TỐI THÍCH",
+      "extra_data": {
+        "furigana": "さいてき",
+        "kanjiComponents": "TỐI THÍCH"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tối ưu, phù hợp nhất",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "optimal, best suited",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "各単語に最適な復習間隔を算出します。",
+          "translation": "Tính toán khoảng cách ôn tập tối ưu cho từng từ vựng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "持続",
+      "reading": "じぞく",
+      "meaning": "bền vững, duy trì lâu dài",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: TRÌ TỤC",
+      "extra_data": {
+        "furigana": "じぞく",
+        "kanjiComponents": "TRÌ TỤC"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "bền vững, duy trì lâu dài",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "sustainability, persistence",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "持続可能な学習ペースを保つことが重要です。",
+          "translation": "Duy trì nhịp độ học tập bền vững là điều rất quan trọng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "指標",
+      "reading": "しひょう",
+      "meaning": "chỉ số, chỉ tiêu đánh giá",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: CHỈ TIÊU",
+      "extra_data": {
+        "furigana": "しひょう",
+        "kanjiComponents": "CHỈ TIÊU"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "chỉ số, chỉ tiêu đánh giá",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "indicator, metric",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "記憶定着率は学習効果の重要な指標です。",
+          "translation": "Tỷ lệ ghi nhớ là một chỉ số quan trọng của hiệu quả học tập.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "分野",
+      "reading": "ぶんや",
+      "meaning": "lĩnh vực, chuyên ngành",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: PHÂN DÃ",
+      "extra_data": {
+        "furigana": "ぶんや",
+        "kanjiComponents": "PHÂN DÃ"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "lĩnh vực, chuyên ngành",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "field, domain",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "専門分野の語彙を効率よく整理できます。",
+          "translation": "Có thể sắp xếp từ vựng chuyên ngành một cách hiệu quả.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "強固",
+      "reading": "きょうこ",
+      "meaning": "vững chắc, kiên cố",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Tính từ đuôi na",
+      "notes": "Hán-Việt: CƯỜNG CỐ",
+      "extra_data": {
+        "furigana": "きょうこ",
+        "kanjiComponents": "CƯỜNG CỐ"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "vững chắc, kiên cố",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "firm, solid",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "基礎を固めることで強固な語学力が身につきます。",
+          "translation": "Củng cố nền tảng giúp xây dựng năng lực ngoại ngữ vững chắc.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "簡潔",
+      "reading": "かんけつ",
+      "meaning": "ngắn gọn, súc tích",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Tính từ đuôi na",
+      "notes": "Hán-Việt: GIẢN KHIẾT",
+      "extra_data": {
+        "furigana": "かんけつ",
+        "kanjiComponents": "GIẢN KHIẾT"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "ngắn gọn, súc tích",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "concise, brief",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "要点を簡潔にまとめて報告しました。",
+          "translation": "Tôi đã tóm lược các điểm chính một cách súc tích để báo cáo.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "撃つ",
+      "reading": "うつ",
+      "meaning": "bắn (súng), đánh",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Động từ",
+      "notes": "Hán-Việt: KÍCH",
+      "extra_data": {
+        "furigana": "うつ",
+        "kanjiComponents": "KÍCH"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "bắn (súng), đánh",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to shoot (a gun, person, etc.), to fire",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "犯人に向かって拳銃を撃った。",
+          "translation": "Đã bắn súng ngắn về phía kẻ phạm tội.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "一撃",
+      "reading": "いちげき",
+      "meaning": "một đòn, một cú đánh",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: NHẤT KÍCH",
+      "extra_data": {
+        "furigana": "いちげき",
+        "kanjiComponents": "NHẤT KÍCH"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "một đòn, một cú đánh",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "one blow, one hit",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "強烈な一撃で勝負が決まった。",
+          "translation": "Trận đấu được định đoạt chỉ bằng một cú đánh uy lực.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "迎撃",
+      "reading": "げいげき",
+      "meaning": "đánh chặn, phản kích đánh chặn",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: NGHÊNH KÍCH",
+      "extra_data": {
+        "furigana": "げいげき",
+        "kanjiComponents": "NGHÊNH KÍCH"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "đánh chặn, phản kích đánh chặn",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "interception, counterattack",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "防衛システムがミサイルを迎撃した。",
+          "translation": "Hệ thống phòng thủ đã đánh chặn tên lửa.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "襲撃",
+      "reading": "しゅうげき",
+      "meaning": "tập kích, tấn công bất ngờ",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: TẬP KÍCH",
+      "extra_data": {
+        "furigana": "しゅうげき",
+        "kanjiComponents": "TẬP KÍCH"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tập kích, tấn công bất ngờ",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "attack, raid",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "夜間に基地への襲撃があった。",
+          "translation": "Đã xảy ra một cuộc tập kích vào căn cứ trong đêm.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "出撃",
+      "reading": "しゅつげき",
+      "meaning": "xuất kích, xuất quân tấn công",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: XUẤT KÍCH",
+      "extra_data": {
+        "furigana": "しゅつげき",
+        "kanjiComponents": "XUẤT KÍCH"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "xuất kích, xuất quân tấn công",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "sortie, sally",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "早朝に部隊が出撃した。",
+          "translation": "Đơn vị đã xuất kích vào sáng sớm.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "追撃",
+      "reading": "ついげき",
+      "meaning": "truy kích, đuổi đánh",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: TRUY KÍCH",
+      "extra_data": {
+        "furigana": "ついげき",
+        "kanjiComponents": "TRUY KÍCH"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "truy kích, đuổi đánh",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "pursuit, chase",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "逃げる敵を追撃した。",
+          "translation": "Đã truy kích quân địch đang tháo chạy.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "突撃",
+      "reading": "とつげき",
+      "meaning": "đột kích, xung phong",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: ĐỘT KÍCH",
+      "extra_data": {
+        "furigana": "とつげき",
+        "kanjiComponents": "ĐỘT KÍCH"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "đột kích, xung phong",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "charge, assault",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "合図とともに先頭部隊が突撃した。",
+          "translation": "Cùng với hiệu lệnh, đội tiên phong đã xung phong.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "砲撃",
+      "reading": "ほうげき",
+      "meaning": "pháo kích, nã pháo",
+      "card_type": "VOCABULARY",
+      "level": "N1",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: PHÁO KÍCH",
+      "extra_data": {
+        "furigana": "ほうげき",
+        "kanjiComponents": "PHÁO KÍCH"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "pháo kích, nã pháo",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "shelling, bombardment",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "遠方から激しい砲撃の音が聞こえた。",
+          "translation": "Từ đằng xa vang lên tiếng pháo kích dữ dội.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
     }
   ]
 }

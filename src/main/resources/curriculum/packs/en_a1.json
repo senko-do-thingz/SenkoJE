@@ -498,6 +498,966 @@
           "display_order": 1
         }
       ]
+    },
+    {
+      "term": "book",
+      "reading": "/bʊk/",
+      "meaning": "quyển sách, cuốn sách",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/bʊk/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "quyển sách, cuốn sách",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a written or printed work consisting of pages bound together",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "I read a book every evening before sleep.",
+          "translation": "Tôi đọc một quyển sách mỗi tối trước khi ngủ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "school",
+      "reading": "/skuːl/",
+      "meaning": "trường học",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/skuːl/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "trường học",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "an institution for educating children or learners",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The children walk to school together every morning.",
+          "translation": "Bọn trẻ đi bộ đến trường cùng nhau mỗi sáng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "teacher",
+      "reading": "/ˈtiː.tʃər/",
+      "meaning": "giáo viên, thầy cô giáo",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈtiː.tʃər/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "giáo viên, thầy cô giáo",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a person who teaches, especially in a school",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Our English teacher explains new words very clearly.",
+          "translation": "Giáo viên tiếng Anh của chúng tôi giải thích từ mới rất rõ ràng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "student",
+      "reading": "/ˈstjuː.dənt/",
+      "meaning": "học sinh, sinh viên",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈstjuː.dənt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "học sinh, sinh viên",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a person who is studying at a school or university",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "He is a diligent university student.",
+          "translation": "Cậu ấy là một sinh viên đại học chăm chỉ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "coffee",
+      "reading": "/ˈkɒf.i/",
+      "meaning": "cà phê",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈkɒf.i/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "cà phê",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a hot drink made from roasted and ground coffee beans",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Would you like a cup of black coffee?",
+          "translation": "Bạn có muốn một tách cà phê đen không?",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "water",
+      "reading": "/ˈwɔː.tər/",
+      "meaning": "nước",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈwɔː.tər/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "nước",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a clear liquid essential for all forms of life",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Please drink enough water throughout the day.",
+          "translation": "Hãy uống đủ nước suốt cả ngày nhé.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "learn",
+      "reading": "/lɜːn/",
+      "meaning": "học hỏi, tiếp thu",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/lɜːn/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "học hỏi, tiếp thu",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to gain knowledge or skill through study or experience",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "You can learn twenty new words a week easily.",
+          "translation": "Bạn có thể học hai mươi từ mới mỗi tuần một cách dễ dàng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "read",
+      "reading": "/riːd/",
+      "meaning": "đọc",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/riːd/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "đọc",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to look at and comprehend the meaning of written or printed matter",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "She likes to read short stories in English.",
+          "translation": "Cô ấy thích đọc truyện ngắn bằng tiếng Anh.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "write",
+      "reading": "/raɪt/",
+      "meaning": "viết",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/raɪt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "viết",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to mark letters or words on paper or a screen",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Write a short example sentence for each new word.",
+          "translation": "Hãy viết một câu ví dụ ngắn cho mỗi từ mới.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "dictionary",
+      "reading": "/ˈdɪk.ʃən.ər.i/",
+      "meaning": "từ điển",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈdɪk.ʃən.ər.i/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "từ điển",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a reference book or tool listing words with their meanings and pronunciation",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "An offline dictionary helps you look up words anytime.",
+          "translation": "Một cuốn từ điển ngoại tuyến giúp bạn tra từ bất cứ lúc nào.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "breakfast",
+      "reading": "/ˈbrek.fəst/",
+      "meaning": "bữa sáng",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈbrek.fəst/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "bữa sáng",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "the first meal of the day eaten in the morning",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "I eat bread and eggs for breakfast.",
+          "translation": "Tôi ăn bánh mì và trứng vào bữa sáng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "dinner",
+      "reading": "/ˈdɪn.ər/",
+      "meaning": "bữa tối",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈdɪn.ər/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "bữa tối",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "the main meal of the day eaten in the evening",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "We cook dinner together every Friday.",
+          "translation": "Chúng tôi nấu bữa tối cùng nhau mỗi thứ Sáu.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "kitchen",
+      "reading": "/ˈkɪtʃ.ən/",
+      "meaning": "nhà bếp",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈkɪtʃ.ən/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "nhà bếp",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a room where food is prepared and cooked",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "My mother is making soup in the kitchen.",
+          "translation": "Mẹ tôi đang nấu súp trong nhà bếp.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "window",
+      "reading": "/ˈwɪn.doʊ/",
+      "meaning": "cửa sổ",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈwɪn.doʊ/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "cửa sổ",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "an opening in a wall fitted with glass to let in light and air",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Please open the window for some fresh air.",
+          "translation": "Làm ơn mở cửa sổ để đón không khí trong lành.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "garden",
+      "reading": "/ˈɡɑːr.dən/",
+      "meaning": "khu vườn",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈɡɑːr.dən/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "khu vườn",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a piece of land next to a house where flowers or vegetables grow",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "There are many pink flowers in our garden.",
+          "translation": "Có rất nhiều bông hoa màu hồng trong vườn nhà chúng tôi.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "market",
+      "reading": "/ˈmɑːr.kɪt/",
+      "meaning": "chợ, siêu thị nhỏ",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈmɑːr.kɪt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "chợ, siêu thị nhỏ",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a place where people buy and sell fresh food and goods",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "She buys fresh vegetables at the local market.",
+          "translation": "Cô ấy mua rau tươi ở chợ địa phương.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "station",
+      "reading": "/ˈsteɪ.ʃən/",
+      "meaning": "nhà ga, trạm xe",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈsteɪ.ʃən/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "nhà ga, trạm xe",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a place where trains or buses stop for passengers",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The train station is ten minutes from here.",
+          "translation": "Nhà ga cách đây mười phút đi bộ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "ticket",
+      "reading": "/ˈtɪk.ɪt/",
+      "meaning": "vé",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈtɪk.ɪt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "vé",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a small piece of paper or card showing you paid for travel or entry",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "I bought a return ticket to the city.",
+          "translation": "Tôi đã mua một vé khứ hồi vào thành phố.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "weekend",
+      "reading": "/ˌwiːkˈend/",
+      "meaning": "cuối tuần",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˌwiːkˈend/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "cuối tuần",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "Saturday and Sunday when many people do not work",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "We plan to visit the museum this weekend.",
+          "translation": "Chúng tôi dự định thăm bảo tàng vào cuối tuần này.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "early",
+      "reading": "/ˈɜːr.li/",
+      "meaning": "sớm",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈɜːr.li/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "sớm",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "happening or arriving before the usual or expected time",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "He wakes up early to study before work.",
+          "translation": "Anh ấy dậy sớm để học bài trước khi đi làm.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "clean",
+      "reading": "/kliːn/",
+      "meaning": "sạch sẽ",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/kliːn/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "sạch sẽ",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "free from dirt, marks, or mess",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Keep your study desk clean and tidy.",
+          "translation": "Hãy giữ bàn học của bạn sạch sẽ và gọn gàng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "hungry",
+      "reading": "/ˈhʌŋ.ɡri/",
+      "meaning": "đói bụng",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈhʌŋ.ɡri/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "đói bụng",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "feeling that you want or need to eat food",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "I am hungry after a long morning class.",
+          "translation": "Tôi thấy đói bụng sau một buổi học sáng dài.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "tired",
+      "reading": "/ˈtaɪərd/",
+      "meaning": "mệt mỏi",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈtaɪərd/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "mệt mỏi",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "feeling that you need to rest or sleep",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "She felt tired after walking all afternoon.",
+          "translation": "Cô ấy cảm thấy mệt mỏi sau khi đi bộ cả buổi chiều.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "together",
+      "reading": "/təˈɡeð.ər/",
+      "meaning": "cùng nhau",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Adverb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/təˈɡeð.ər/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "cùng nhau",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "with or near another person or people",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Let us practice speaking English together.",
+          "translation": "Chúng ta hãy cùng nhau luyện nói tiếng Anh nhé.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "classroom",
+      "reading": "/ˈklæs.ruːm/",
+      "meaning": "phòng học",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈklæs.ruːm/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "phòng học",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a room in a school where lessons take place",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Our classroom has large windows and bright lights.",
+          "translation": "Phòng học của chúng tôi có cửa sổ lớn và ánh sáng tốt.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "umbrella",
+      "reading": "/ʌmˈbrel.ə/",
+      "meaning": "cái ô, cây dù",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ʌmˈbrel.ə/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "cái ô, cây dù",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a folding canopy held over the head to protect against rain or sun",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Take an umbrella because it looks cloudy outside.",
+          "translation": "Hãy mang theo một cái ô vì ngoài trời nhiều mây.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "hospital",
+      "reading": "/ˈhɒs.pɪ.təl/",
+      "meaning": "bệnh viện",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈhɒs.pɪ.təl/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "bệnh viện",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a place where sick or injured people receive medical care",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The new hospital is located near the central park.",
+          "translation": "Bệnh viện mới nằm gần công viên trung tâm.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "remember",
+      "reading": "/rɪˈmem.bər/",
+      "meaning": "ghi nhớ, nhớ lại",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/rɪˈmem.bər/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "ghi nhớ, nhớ lại",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to keep a fact or memory in your mind",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "It is easier to remember words with example sentences.",
+          "translation": "Sẽ dễ nhớ từ vựng hơn khi có câu ví dụ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "understand",
+      "reading": "/ˌʌn.dərˈstænd/",
+      "meaning": "hiểu",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˌʌn.dərˈstænd/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "hiểu",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to know the meaning of something that someone says or writes",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "I understand the main idea of this short story.",
+          "translation": "Tôi hiểu ý chính của câu chuyện ngắn này.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "beautiful",
+      "reading": "/ˈbjuː.tɪ.fəl/",
+      "meaning": "đẹp, xinh đẹp",
+      "card_type": "VOCABULARY",
+      "level": "A1",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈbjuː.tɪ.fəl/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "đẹp, xinh đẹp",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "very pleasing to look at, listen to, or experience",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The cherry blossoms look beautiful in April.",
+          "translation": "Hoa anh đào trông thật đẹp vào tháng Tư.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
     }
   ]
 }

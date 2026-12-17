@@ -513,6 +513,993 @@
           "display_order": 1
         }
       ]
+    },
+    {
+      "term": "東京",
+      "reading": "とうきょう",
+      "meaning": "Tokyo, thủ đô Tokyo",
+      "card_type": "VOCABULARY",
+      "level": "N5",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: ĐÔNG KINH",
+      "extra_data": {
+        "furigana": "とうきょう",
+        "kanjiComponents": "ĐÔNG KINH"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "Tokyo, thủ đô Tokyo",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "Tokyo",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "来月、東京へ行きます。",
+          "translation": "Tháng sau tôi sẽ đi Tokyo.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "ここ",
+      "reading": "ここ",
+      "meaning": "ở đây, chỗ này",
+      "card_type": "VOCABULARY",
+      "level": "N5",
+      "part_of_speech": "Đại từ",
+      "notes": null,
+      "extra_data": {
+        "furigana": "ここ"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "ở đây, chỗ này",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "here, this place",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "ここは静かな部屋です。",
+          "translation": "Ở đây là một căn phòng yên tĩnh.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "新聞",
+      "reading": "しんぶん",
+      "meaning": "báo giấy, tờ báo",
+      "card_type": "VOCABULARY",
+      "level": "N5",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: TÂN VĂN",
+      "extra_data": {
+        "furigana": "しんぶん",
+        "kanjiComponents": "TÂN VĂN"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "báo giấy, tờ báo",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "newspaper",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "父は毎朝新聞を読みます。",
+          "translation": "Bố tôi đọc báo mỗi sáng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "コーヒー",
+      "reading": "コーヒー",
+      "meaning": "cà phê",
+      "card_type": "VOCABULARY",
+      "level": "N5",
+      "part_of_speech": "Danh từ",
+      "notes": null,
+      "extra_data": {
+        "furigana": "コーヒー"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "cà phê",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "coffee",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "朝ごはんのあとでコーヒーを飲みます。",
+          "translation": "Tôi uống cà phê sau bữa sáng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "ラーメン",
+      "reading": "ラーメン",
+      "meaning": "mì ramen",
+      "card_type": "VOCABULARY",
+      "level": "N5",
+      "part_of_speech": "Danh từ",
+      "notes": null,
+      "extra_data": {
+        "furigana": "ラーメン"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "mì ramen",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "ramen noodles",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "寒い日に熱いラーメンを食べたいです。",
+          "translation": "Vào ngày lạnh tôi muốn ăn mì ramen nóng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "読む",
+      "reading": "よむ",
+      "meaning": "đọc",
+      "card_type": "VOCABULARY",
+      "level": "N5",
+      "part_of_speech": "Động từ",
+      "notes": "Hán-Việt: ĐỘC",
+      "extra_data": {
+        "furigana": "よむ",
+        "kanjiComponents": "ĐỘC"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "đọc",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to read",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "寝る前に本を読みます。",
+          "translation": "Tôi đọc sách trước khi đi ngủ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "聞く",
+      "reading": "きく",
+      "meaning": "nghe, hỏi",
+      "card_type": "VOCABULARY",
+      "level": "N5",
+      "part_of_speech": "Động từ",
+      "notes": "Hán-Việt: VĂN",
+      "extra_data": {
+        "furigana": "きく",
+        "kanjiComponents": "VĂN"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "nghe, hỏi",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to listen, to hear",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "毎晩音楽を聞きます。",
+          "translation": "Mỗi tối tôi nghe nhạc.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "話す",
+      "reading": "はなす",
+      "meaning": "nói, nói chuyện",
+      "card_type": "VOCABULARY",
+      "level": "N5",
+      "part_of_speech": "Động từ",
+      "notes": "Hán-Việt: THOẠI",
+      "extra_data": {
+        "furigana": "はなす",
+        "kanjiComponents": "THOẠI"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "nói, nói chuyện",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to speak, to talk",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "友達と日本語で話します。",
+          "translation": "Tôi nói chuyện bằng tiếng Nhật với bạn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "来る",
+      "reading": "くる",
+      "meaning": "đến, tới",
+      "card_type": "VOCABULARY",
+      "level": "N5",
+      "part_of_speech": "Động từ",
+      "notes": "Hán-Việt: LAI",
+      "extra_data": {
+        "furigana": "くる",
+        "kanjiComponents": "LAI"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "đến, tới",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to come",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "友達が家に来ます。",
+          "translation": "Bạn tôi sẽ đến nhà chơi.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "帰る",
+      "reading": "かえる",
+      "meaning": "về, trở về",
+      "card_type": "VOCABULARY",
+      "level": "N5",
+      "part_of_speech": "Động từ",
+      "notes": "Hán-Việt: QUY",
+      "extra_data": {
+        "furigana": "かえる",
+        "kanjiComponents": "QUY"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "về, trở về",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to return home, to go back",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "六時に家へ帰ります。",
+          "translation": "Tôi về nhà lúc 6 giờ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "買う",
+      "reading": "かう",
+      "meaning": "mua",
+      "card_type": "VOCABULARY",
+      "level": "N5",
+      "part_of_speech": "Động từ",
+      "notes": "Hán-Việt: MÃI",
+      "extra_data": {
+        "furigana": "かう",
+        "kanjiComponents": "MÃI"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "mua",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to buy",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "スーパーでりんごを買いました。",
+          "translation": "Tôi đã mua táo ở siêu thị.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "勉強",
+      "reading": "べんきょう",
+      "meaning": "việc học, học tập",
+      "card_type": "VOCABULARY",
+      "level": "N5",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: MIỄN CƯỜNG",
+      "extra_data": {
+        "furigana": "べんきょう",
+        "kanjiComponents": "MIỄN CƯỜNG"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "việc học, học tập",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "study, studying",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "日本語の勉強は楽しいです。",
+          "translation": "Việc học tiếng Nhật rất thú vị.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "大学",
+      "reading": "だいがく",
+      "meaning": "trường đại học",
+      "card_type": "VOCABULARY",
+      "level": "N5",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: ĐẠI HỌC",
+      "extra_data": {
+        "furigana": "だいがく",
+        "kanjiComponents": "ĐẠI HỌC"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "trường đại học",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "university, college",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "兄は東京の大学に通っています。",
+          "translation": "Anh trai tôi đang học ở một trường đại học tại Tokyo.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "友達",
+      "reading": "ともだち",
+      "meaning": "bạn bè",
+      "card_type": "VOCABULARY",
+      "level": "N5",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: HỮU ĐẠT",
+      "extra_data": {
+        "furigana": "ともだち",
+        "kanjiComponents": "HỮU ĐẠT"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "bạn bè",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "friend",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "友達と一緒に昼ごはんを食べました。",
+          "translation": "Tôi đã ăn trưa cùng với bạn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "日本語",
+      "reading": "にほんご",
+      "meaning": "tiếng Nhật",
+      "card_type": "VOCABULARY",
+      "level": "N5",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: NHẬT BẢN NGỮ",
+      "extra_data": {
+        "furigana": "にほんご",
+        "kanjiComponents": "NHẬT BẢN NGỮ"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tiếng Nhật",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "Japanese language",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "毎日日本語を練習しています。",
+          "translation": "Mỗi ngày tôi đều luyện tập tiếng Nhật.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "英語",
+      "reading": "えいご",
+      "meaning": "tiếng Anh",
+      "card_type": "VOCABULARY",
+      "level": "N5",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: ANH NGỮ",
+      "extra_data": {
+        "furigana": "えいご",
+        "kanjiComponents": "ANH NGỮ"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tiếng Anh",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "English language",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "英語で手紙を書きました。",
+          "translation": "Tôi đã viết thư bằng tiếng Anh.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "本",
+      "reading": "ほん",
+      "meaning": "sách, quyển sách",
+      "card_type": "VOCABULARY",
+      "level": "N5",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: BẢN",
+      "extra_data": {
+        "furigana": "ほん",
+        "kanjiComponents": "BẢN"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "sách, quyển sách",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "book",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "この本はとても面白いです。",
+          "translation": "Quyển sách này rất thú vị.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "雑誌",
+      "reading": "ざっし",
+      "meaning": "tạp chí",
+      "card_type": "VOCABULARY",
+      "level": "N5",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: TẠP CHÍ",
+      "extra_data": {
+        "furigana": "ざっし",
+        "kanjiComponents": "TẠP CHÍ"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tạp chí",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "magazine",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "駅で新しい雑誌を買いました。",
+          "translation": "Tôi đã mua một quyển tạp chí mới ở nhà ga.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "切符",
+      "reading": "きっぷ",
+      "meaning": "vé, vé tàu",
+      "card_type": "VOCABULARY",
+      "level": "N5",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: THIẾT PHÙ",
+      "extra_data": {
+        "furigana": "きっぷ",
+        "kanjiComponents": "THIẾT PHÙ"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "vé, vé tàu",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "ticket",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "東京行きの切符を買いました。",
+          "translation": "Tôi đã mua vé đi Tokyo.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "駅",
+      "reading": "えき",
+      "meaning": "nhà ga",
+      "card_type": "VOCABULARY",
+      "level": "N5",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: DỊCH",
+      "extra_data": {
+        "furigana": "えき",
+        "kanjiComponents": "DỊCH"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "nhà ga",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "train station",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "家から駅まで歩いて十分です。",
+          "translation": "Từ nhà đến nhà ga đi bộ mất mười phút.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "電車",
+      "reading": "でんしゃ",
+      "meaning": "tàu điện",
+      "card_type": "VOCABULARY",
+      "level": "N5",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: ĐIỆN XA",
+      "extra_data": {
+        "furigana": "でんしゃ",
+        "kanjiComponents": "ĐIỆN XA"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tàu điện",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "train, electric train",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "毎朝電車で会社へ行きます。",
+          "translation": "Mỗi sáng tôi đi làm bằng tàu điện.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "病院",
+      "reading": "びょういん",
+      "meaning": "bệnh viện",
+      "card_type": "VOCABULARY",
+      "level": "N5",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: BỆNH VIỆN",
+      "extra_data": {
+        "furigana": "びょういん",
+        "kanjiComponents": "BỆNH VIỆN"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "bệnh viện",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "hospital",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "熱があるので病院へ行きます。",
+          "translation": "Vì bị sốt nên tôi đi bệnh viện.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "銀行",
+      "reading": "ぎんこう",
+      "meaning": "ngân hàng",
+      "card_type": "VOCABULARY",
+      "level": "N5",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: NGÂN HÀNG",
+      "extra_data": {
+        "furigana": "ぎんこう",
+        "kanjiComponents": "NGÂN HÀNG"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "ngân hàng",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "bank",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "銀行は三時に閉まります。",
+          "translation": "Ngân hàng đóng cửa lúc 3 giờ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "郵便局",
+      "reading": "ゆうびんきょく",
+      "meaning": "bưu điện",
+      "card_type": "VOCABULARY",
+      "level": "N5",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: BƯU TIỆN CỤC",
+      "extra_data": {
+        "furigana": "ゆうびんきょく",
+        "kanjiComponents": "BƯU TIỆN CỤC"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "bưu điện",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "post office",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "郵便局で切手を買いました。",
+          "translation": "Tôi đã mua tem ở bưu điện.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "教室",
+      "reading": "きょうしつ",
+      "meaning": "lớp học, phòng học",
+      "card_type": "VOCABULARY",
+      "level": "N5",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: GIÁO THẤT",
+      "extra_data": {
+        "furigana": "きょうしつ",
+        "kanjiComponents": "GIÁO THẤT"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "lớp học, phòng học",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "classroom",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "教室は二階にあります。",
+          "translation": "Phòng học ở trên tầng hai.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "映画",
+      "reading": "えいが",
+      "meaning": "phim điện ảnh, bộ phim",
+      "card_type": "VOCABULARY",
+      "level": "N5",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: ÁNH HỌA",
+      "extra_data": {
+        "furigana": "えいが",
+        "kanjiComponents": "ÁNH HỌA"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "phim điện ảnh, bộ phim",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "movie, film",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "日本の映画が好きです。",
+          "translation": "Tôi thích phim Nhật Bản.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "音楽",
+      "reading": "おんがく",
+      "meaning": "âm nhạc",
+      "card_type": "VOCABULARY",
+      "level": "N5",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: ÂM NHẠC",
+      "extra_data": {
+        "furigana": "おんがく",
+        "kanjiComponents": "ÂM NHẠC"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "âm nhạc",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "music",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "休みの日に音楽を聞きます。",
+          "translation": "Tôi nghe nhạc vào ngày nghỉ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "天気",
+      "reading": "てんき",
+      "meaning": "thời tiết",
+      "card_type": "VOCABULARY",
+      "level": "N5",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: THIÊN KHÍ",
+      "extra_data": {
+        "furigana": "てんき",
+        "kanjiComponents": "THIÊN KHÍ"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "thời tiết",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "weather",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "今日はいい天気ですね。",
+          "translation": "Hôm nay thời tiết đẹp quá nhỉ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "水",
+      "reading": "みず",
+      "meaning": "nước, nước lạnh",
+      "card_type": "VOCABULARY",
+      "level": "N5",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: THỦY",
+      "extra_data": {
+        "furigana": "みず",
+        "kanjiComponents": "THỦY"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "nước, nước lạnh",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "water",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "水をもう一杯ください。",
+          "translation": "Cho tôi thêm một cốc nước nữa.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "お茶",
+      "reading": "おちゃ",
+      "meaning": "trà, trà xanh",
+      "card_type": "VOCABULARY",
+      "level": "N5",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: TRÀ",
+      "extra_data": {
+        "furigana": "おちゃ",
+        "kanjiComponents": "TRÀ"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "trà, trà xanh",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "tea, green tea",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "温かいお茶を飲みませんか。",
+          "translation": "Bạn uống trà nóng nhé?",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
     }
   ]
 }

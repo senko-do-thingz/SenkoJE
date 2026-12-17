@@ -209,26 +209,128 @@
                         </padding>
 
                         <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar-panel">
-                            <ComboBox fx:id="packLanguageComboBox" minWidth="156" prefWidth="172"/>
-                            <ComboBox fx:id="packLevelComboBox" minWidth="112" prefWidth="126"/>
-                            <Region HBox.hgrow="ALWAYS"/>
-                            <Label fx:id="packsCountLabel" styleClass="dictionary-status-label"
-                                   minHeight="-Infinity"/>
+                            <ComboBox fx:id="packLanguageComboBox" minWidth="156" prefWidth="166"/>
+                            <ComboBox fx:id="packLevelComboBox" minWidth="112" prefWidth="122"/>
+                            <TextField fx:id="packSearchField" HBox.hgrow="ALWAYS"
+                                       styleClass="dictionary-search-field"/>
+                            <Button fx:id="packClearButton" styleClass="secondary-button"
+                                    minWidth="-Infinity" onAction="#handleClearPackFilter"/>
                         </HBox>
 
-                        <Label fx:id="packsStatusLabel" styleClass="dictionary-status-label"
-                               wrapText="true" minHeight="-Infinity"/>
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label fx:id="packsCountLabel" styleClass="dictionary-status-label"
+                                   minHeight="-Infinity"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="packsStatusLabel" styleClass="dictionary-status-label"
+                                   wrapText="true" minHeight="-Infinity"/>
+                        </HBox>
 
-                        <ScrollPane fx:id="packsScrollPane" fitToWidth="true" VBox.vgrow="ALWAYS"
-                                    styleClass="library-packs-scroll">
-                            <content>
-                                <VBox fx:id="packsListContainer" spacing="10">
-                                    <padding>
-                                        <Insets top="2" right="4" bottom="12" left="2"/>
-                                    </padding>
+                        <SplitPane fx:id="packsSplitPane" dividerPositions="0.36" VBox.vgrow="ALWAYS"
+                                   styleClass="dictionary-split-pane">
+                            <items>
+                                <VBox spacing="6" styleClass="dictionary-results-pane" minWidth="270">
+                                    <ListView fx:id="packsListView" VBox.vgrow="ALWAYS"
+                                              styleClass="dictionary-results-list"/>
                                 </VBox>
-                            </content>
-                        </ScrollPane>
+
+                                <ScrollPane fx:id="packDetailScrollPane" fitToWidth="true"
+                                            styleClass="dictionary-detail-scroll">
+                                    <content>
+                                        <StackPane fx:id="packDetailHost" styleClass="dictionary-detail-host">
+                                            <VBox fx:id="packDetailEmptyBox" alignment="CENTER" spacing="8"
+                                                  styleClass="dictionary-empty-state">
+                                                <padding>
+                                                    <Insets top="48" right="28" bottom="48" left="28"/>
+                                                </padding>
+                                                <Label fx:id="packDetailEmptyTitleLabel"
+                                                       styleClass="empty-state-title"
+                                                       wrapText="true" minHeight="-Infinity"/>
+                                                <Label fx:id="packDetailEmptyDescLabel"
+                                                       styleClass="empty-state-description"
+                                                       wrapText="true" minHeight="-Infinity"/>
+                                            </VBox>
+
+                                            <VBox fx:id="packDetailContentBox" spacing="10"
+                                                  visible="false" managed="false"
+                                                  styleClass="dictionary-detail-content">
+                                                <padding>
+                                                    <Insets top="14" right="18" bottom="18" left="18"/>
+                                                </padding>
+
+                                                <VBox spacing="10" styleClass="dictionary-hero-card">
+                                                    <padding>
+                                                        <Insets top="14" right="16" bottom="14" left="16"/>
+                                                    </padding>
+                                                    <HBox alignment="TOP_LEFT" spacing="12">
+                                                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                                            <Label fx:id="packDetailTitleLabel"
+                                                                   styleClass="dictionary-hero-term"
+                                                                   wrapText="true" minHeight="-Infinity"/>
+                                                            <FlowPane fx:id="packDetailBadgesPane"
+                                                                      hgap="8" vgap="6" alignment="CENTER_LEFT"/>
+                                                        </VBox>
+                                                        <HBox fx:id="packDetailActionsBox" spacing="8"
+                                                              alignment="CENTER_RIGHT" maxHeight="-Infinity">
+                                                            <Button fx:id="packInstallButton"
+                                                                    styleClass="primary-button"
+                                                                    minWidth="-Infinity"
+                                                                    onAction="#handleInstallSelectedPack"/>
+                                                            <Button fx:id="packOpenStudyButton"
+                                                                    styleClass="primary-button"
+                                                                    minWidth="-Infinity"
+                                                                    visible="false" managed="false"
+                                                                    onAction="#handleOpenSelectedPackStudy"/>
+                                                            <Button fx:id="packBrowseCardsButton"
+                                                                    styleClass="secondary-button"
+                                                                    minWidth="-Infinity"
+                                                                    visible="false" managed="false"
+                                                                    onAction="#handleBrowseSelectedPackCards"/>
+                                                        </HBox>
+                                                    </HBox>
+
+                                                    <Label fx:id="packDetailDescLabel"
+                                                           styleClass="library-body-text"
+                                                           wrapText="true" minHeight="-Infinity"/>
+                                                    <Label fx:id="packDetailProgressLabel"
+                                                           styleClass="dictionary-sub-heading"
+                                                           wrapText="true" minHeight="-Infinity"
+                                                           visible="false" managed="false"/>
+                                                </VBox>
+
+                                                <VBox fx:id="packBreakdownBox" spacing="6"
+                                                      styleClass="dictionary-section-card">
+                                                    <padding>
+                                                        <Insets top="11" right="16" bottom="11" left="16"/>
+                                                    </padding>
+                                                    <Label fx:id="packBreakdownHeadingLabel"
+                                                           styleClass="dictionary-section-heading"
+                                                           minHeight="-Infinity"/>
+                                                    <FlowPane fx:id="packBreakdownPane"
+                                                              hgap="8" vgap="6" alignment="CENTER_LEFT"/>
+                                                </VBox>
+
+                                                <VBox spacing="8" styleClass="dictionary-section-card">
+                                                    <padding>
+                                                        <Insets top="11" right="16" bottom="11" left="16"/>
+                                                    </padding>
+                                                    <HBox alignment="CENTER_LEFT" spacing="8">
+                                                        <Label fx:id="packWordsHeadingLabel"
+                                                               styleClass="dictionary-section-heading"
+                                                               minHeight="-Infinity"/>
+                                                        <Region HBox.hgrow="ALWAYS"/>
+                                                        <Label fx:id="packTtsSpeedLabel"
+                                                               styleClass="dictionary-sub-heading"
+                                                               minWidth="-Infinity" minHeight="-Infinity"/>
+                                                        <HBox fx:id="packTtsSpeedHost" alignment="CENTER_LEFT"/>
+                                                    </HBox>
+                                                    <VBox fx:id="packWordsContainer" spacing="8"/>
+                                                </VBox>
+                                            </VBox>
+                                        </StackPane>
+                                    </content>
+                                </ScrollPane>
+                            </items>
+                        </SplitPane>
                     </VBox>
                 </content>
             </Tab>

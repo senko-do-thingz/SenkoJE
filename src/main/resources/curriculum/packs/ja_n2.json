@@ -513,6 +513,996 @@
           "display_order": 1
         }
       ]
+    },
+    {
+      "term": "分析",
+      "reading": "ぶんせき",
+      "meaning": "phân tích",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: PHÂN TÍCH",
+      "extra_data": {
+        "furigana": "ぶんせき",
+        "kanjiComponents": "PHÂN TÍCH"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "phân tích",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "analysis",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "学習履歴を分析して弱点を見つけます。",
+          "translation": "Phân tích lịch sử học tập để tìm ra điểm yếu.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "構造",
+      "reading": "こうぞう",
+      "meaning": "cấu trúc, kết cấu",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: CẤU TẠO",
+      "extra_data": {
+        "furigana": "こうぞう",
+        "kanjiComponents": "CẤU TẠO"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "cấu trúc, kết cấu",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "structure, construction",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "文章の構造を把握すると速く読めます。",
+          "translation": "Nắm bắt cấu trúc câu văn giúp đọc nhanh hơn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "提案",
+      "reading": "ていあん",
+      "meaning": "đề xuất, đề nghị",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: ĐỀ ÁN",
+      "extra_data": {
+        "furigana": "ていあん",
+        "kanjiComponents": "ĐỀ ÁN"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "đề xuất, đề nghị",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "proposal, suggestion",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "会議で新しい学習機能について提案しました。",
+          "translation": "Tôi đã đề xuất về tính năng học tập mới trong cuộc họp.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "評価",
+      "reading": "ひょうか",
+      "meaning": "đánh giá, nhận xét",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: BÌNH GIÁ",
+      "extra_data": {
+        "furigana": "ひょうか",
+        "kanjiComponents": "BÌNH GIÁ"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "đánh giá, nhận xét",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "evaluation, assessment",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "利用者から高い評価を得ました。",
+          "translation": "Sản phẩm nhận được đánh giá cao từ người dùng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "象徴",
+      "reading": "しょうちょう",
+      "meaning": "biểu tượng, tượng trưng",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: TƯỢNG TRƯNG",
+      "extra_data": {
+        "furigana": "しょうちょう",
+        "kanjiComponents": "TƯỢNG TRƯNG"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "biểu tượng, tượng trưng",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "symbol",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "桜は日本の春の象徴とされています。",
+          "translation": "Hoa anh đào được xem là biểu tượng mùa xuân của Nhật Bản.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "調査",
+      "reading": "ちょうさ",
+      "meaning": "điều tra, khảo sát",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: ĐIỀU TRA",
+      "extra_data": {
+        "furigana": "ちょうさ",
+        "kanjiComponents": "ĐIỀU TRA"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "điều tra, khảo sát",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "investigation, survey",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "市場動向について詳細な調査を行いました。",
+          "translation": "Chúng tôi đã tiến hành khảo sát chi tiết về xu hướng thị trường.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "議論",
+      "reading": "ぎろん",
+      "meaning": "thảo luận, tranh luận",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: NGHỊ LUẬN",
+      "extra_data": {
+        "furigana": "ぎろん",
+        "kanjiComponents": "NGHỊ LUẬN"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "thảo luận, tranh luận",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "discussion, debate",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "設計方針について活発な議論が行われました。",
+          "translation": "Một cuộc thảo luận sôi nổi về định hướng thiết kế đã diễn ra.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "精度",
+      "reading": "せいど",
+      "meaning": "độ chính xác",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: TINH ĐỘ",
+      "extra_data": {
+        "furigana": "せいど",
+        "kanjiComponents": "TINH ĐỘ"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "độ chính xác",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "precision, accuracy",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "形態素解析の精度を高めることが目標です。",
+          "translation": "Mục tiêu là nâng cao độ chính xác của phân tích hình thái.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "基準",
+      "reading": "きじゅん",
+      "meaning": "tiêu chuẩn, chuẩn mực",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: CƠ CHUẨN",
+      "extra_data": {
+        "furigana": "きじゅん",
+        "kanjiComponents": "CƠ CHUẨN"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tiêu chuẩn, chuẩn mực",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "standard, criterion",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "明確な基準に従って品質を検証します。",
+          "translation": "Kiểm chứng chất lượng theo các tiêu chuẩn rõ ràng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "要素",
+      "reading": "ようそ",
+      "meaning": "yếu tố, thành phần",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: YẾU TỐ",
+      "extra_data": {
+        "furigana": "ようそ",
+        "kanjiComponents": "YẾU TỐ"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "yếu tố, thành phần",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "element, factor",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "継続は語学上達に欠かせない要素です。",
+          "translation": "Sự kiên trì là yếu tố không thể thiếu để giỏi ngoại ngữ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "観点",
+      "reading": "かんてん",
+      "meaning": "góc nhìn, quan điểm",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: QUAN ĐIỂM",
+      "extra_data": {
+        "furigana": "かんてん",
+        "kanjiComponents": "QUAN ĐIỂM"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "góc nhìn, quan điểm",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "viewpoint, perspective",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "学習者の観点から画面設計を見直しました。",
+          "translation": "Chúng tôi đã rà soát lại thiết kế màn hình từ góc nhìn người học.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "背景",
+      "reading": "はいけい",
+      "meaning": "bối cảnh, nền",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: BỐI CẢNH",
+      "extra_data": {
+        "furigana": "はいけい",
+        "kanjiComponents": "BỐI CẢNH"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "bối cảnh, nền",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "background, context",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "言葉の文化的背景を知ると理解が深まります。",
+          "translation": "Hiểu bối cảnh văn hóa của từ ngữ sẽ giúp nắm bắt sâu hơn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "課題",
+      "reading": "かだい",
+      "meaning": "thách thức, nhiệm vụ",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: KHÓA ĐỀ",
+      "extra_data": {
+        "furigana": "かだい",
+        "kanjiComponents": "KHÓA ĐỀ"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "thách thức, nhiệm vụ",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "challenge, task",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "残された課題を優先順位順に整理します。",
+          "translation": "Sắp xếp các thách thức còn lại theo thứ tự ưu tiên.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "実践",
+      "reading": "じっせん",
+      "meaning": "thực hành, áp dụng vào thực tiễn",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: THỰC TIỄN",
+      "extra_data": {
+        "furigana": "じっせん",
+        "kanjiComponents": "THỰC TIỄN"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "thực hành, áp dụng vào thực tiễn",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "practice, putting into practice",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "学んだ文法を会話で実践してみましょう。",
+          "translation": "Hãy thử áp dụng ngữ pháp đã học vào hội thoại thực tế.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "語彙",
+      "reading": "ごい",
+      "meaning": "vốn từ vựng, từ vựng",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: NGỮ VỰNG",
+      "extra_data": {
+        "furigana": "ごい",
+        "kanjiComponents": "NGỮ VỰNG"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "vốn từ vựng, từ vựng",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "vocabulary, lexicon",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "読書を続けると自然に語彙が増えます。",
+          "translation": "Duy trì việc đọc sách sẽ giúp vốn từ vựng tăng lên tự nhiên.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "文脈",
+      "reading": "ぶんみゃく",
+      "meaning": "ngữ cảnh, mạch văn",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: VĂN MẠCH",
+      "extra_data": {
+        "furigana": "ぶんみゃく",
+        "kanjiComponents": "VĂN MẠCH"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "ngữ cảnh, mạch văn",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "context",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "文脈から未知の単語の意味を推測できます。",
+          "translation": "Có thể suy đoán nghĩa của từ mới dựa vào ngữ cảnh.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "推測",
+      "reading": "すいそく",
+      "meaning": "suy đoán, phỏng đoán",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: SUY TRẮC",
+      "extra_data": {
+        "furigana": "すいそく",
+        "kanjiComponents": "SUY TRẮC"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "suy đoán, phỏng đoán",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "guess, inference",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "前後の文章から内容を推測しました。",
+          "translation": "Tôi đã suy đoán nội dung từ các câu trước và sau.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "考慮",
+      "reading": "こうりょ",
+      "meaning": "cân nhắc, xem xét",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: KHẢO LỰ",
+      "extra_data": {
+        "furigana": "こうりょ",
+        "kanjiComponents": "KHẢO LỰ"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "cân nhắc, xem xét",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "consideration",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "利用環境を考慮して完全オフライン設計にしました。",
+          "translation": "Cân nhắc môi trường sử dụng nên chúng tôi thiết kế hoàn toàn ngoại tuyến.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "拡張",
+      "reading": "かくちょう",
+      "meaning": "mở rộng",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: KHUẾCH TRƯƠNG",
+      "extra_data": {
+        "furigana": "かくちょう",
+        "kanjiComponents": "KHUẾCH TRƯƠNG"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "mở rộng",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "expansion, extension",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "将来の機能拡張を見据えて設計されています。",
+          "translation": "Hệ thống được thiết kế hướng tới việc mở rộng tính năng trong tương lai.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "投資",
+      "reading": "とうし",
+      "meaning": "đầu tư",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: ĐẦU TƯ",
+      "extra_data": {
+        "furigana": "とうし",
+        "kanjiComponents": "ĐẦU TƯ"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "đầu tư",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "investment",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "語学学習は自分の将来への良い投資です。",
+          "translation": "Học ngoại ngữ là một khoản đầu tư tốt cho tương lai của bản thân.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "集中",
+      "reading": "しゅうちゅう",
+      "meaning": "tập trung",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: TẬP TRUNG",
+      "extra_data": {
+        "furigana": "しゅうちゅう",
+        "kanjiComponents": "TẬP TRUNG"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tập trung",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "concentration, focus",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "静かな場所だと勉強に集中できます。",
+          "translation": "Ở nơi yên tĩnh tôi có thể tập trung học bài.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "継続",
+      "reading": "けいぞく",
+      "meaning": "duy trì liên tục, kiên trì",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: KẾ TỤC",
+      "extra_data": {
+        "furigana": "けいぞく",
+        "kanjiComponents": "KẾ TỤC"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "duy trì liên tục, kiên trì",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "continuation, persistence",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "継続は力なりということわざがあります。",
+          "translation": "Có câu tục ngữ rằng kiên trì tạo nên sức mạnh.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "達成感",
+      "reading": "たっせいかん",
+      "meaning": "cảm giác thành tựu",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: ĐẠT THÀNH CẢM",
+      "extra_data": {
+        "furigana": "たっせいかん",
+        "kanjiComponents": "ĐẠT THÀNH CẢM"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "cảm giác thành tựu",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "sense of accomplishment",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "一冊の単語帳を終えると大きな達成感があります。",
+          "translation": "Hoàn thành một quyển sổ từ vựng mang lại cảm giác thành tựu lớn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "共感",
+      "reading": "きょうかん",
+      "meaning": "đồng cảm, cảm thông",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: CỘNG CẢM",
+      "extra_data": {
+        "furigana": "きょうかん",
+        "kanjiComponents": "CỘNG CẢM"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "đồng cảm, cảm thông",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "empathy, sympathy",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "主人公の気持ちに強く共感しました。",
+          "translation": "Tôi đồng cảm sâu sắc với cảm xúc của nhân vật chính.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "主張",
+      "reading": "しゅちょう",
+      "meaning": "chủ trương, khẳng định quan điểm",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: CHỦ TRƯƠNG",
+      "extra_data": {
+        "furigana": "しゅちょう",
+        "kanjiComponents": "CHỦ TRƯƠNG"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "chủ trương, khẳng định quan điểm",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "assertion, claim",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "自分の主張を分かりやすく伝える練習をしています。",
+          "translation": "Tôi đang luyện tập truyền đạt quan điểm của mình một cách dễ hiểu.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "批判",
+      "reading": "ひはん",
+      "meaning": "phê bình, chỉ trích",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: PHÊ PHÁN",
+      "extra_data": {
+        "furigana": "ひはん",
+        "kanjiComponents": "PHÊ PHÁN"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "phê bình, chỉ trích",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "criticism, critique",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "建設的な批判は改善のきっかけになります。",
+          "translation": "Những lời phê bình mang tính xây dựng là động lực để cải thiện.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "要約",
+      "reading": "ようやく",
+      "meaning": "tóm tắt, tổng kết ngắn gọn",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: YẾU ƯỚC",
+      "extra_data": {
+        "furigana": "ようやく",
+        "kanjiComponents": "YẾU ƯỚC"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tóm tắt, tổng kết ngắn gọn",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "summary, abstract",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "長い記事の内容を三行で要約しました。",
+          "translation": "Tôi đã tóm tắt nội dung bài báo dài trong ba dòng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "攻撃",
+      "reading": "こうげき",
+      "meaning": "tấn công, công kích",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: CÔNG KÍCH",
+      "extra_data": {
+        "furigana": "こうげき",
+        "kanjiComponents": "CÔNG KÍCH"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tấn công, công kích",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "attack, strike",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "相手の攻撃をうまく防いだ。",
+          "translation": "Đã phòng thủ thành công đòn tấn công của đối phương.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "射撃",
+      "reading": "しゃげき",
+      "meaning": "bắn súng, xạ kích",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: XẠ KÍCH",
+      "extra_data": {
+        "furigana": "しゃげき",
+        "kanjiComponents": "XẠ KÍCH"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "bắn súng, xạ kích",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "shooting, firing",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "オリンピックの射撃競技を観戦した。",
+          "translation": "Tôi đã xem môn thi đấu bắn súng Olympic.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "反撃",
+      "reading": "はんげき",
+      "meaning": "phản kích, đánh trả",
+      "card_type": "VOCABULARY",
+      "level": "N2",
+      "part_of_speech": "Danh từ",
+      "notes": "Hán-Việt: PHẢN KÍCH",
+      "extra_data": {
+        "furigana": "はんげき",
+        "kanjiComponents": "PHẢN KÍCH"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "phản kích, đánh trả",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "counterattack, counteroffensive",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "後半に入ってチームが反撃を開始した。",
+          "translation": "Bước sang hiệp hai, đội bóng bắt đầu phản công.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
     }
   ]
 }

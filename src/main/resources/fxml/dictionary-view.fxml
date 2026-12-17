@@ -41,6 +41,8 @@
         </StackPane>
         <Button fx:id="searchButton" styleClass="primary-button" minWidth="-Infinity"
                 onAction="#handleSearch"/>
+        <Button fx:id="randomWordButton" styleClass="secondary-button" minWidth="-Infinity"
+                onAction="#handleRandomWord"/>
     </HBox>
 
     <HBox fx:id="statusBar" spacing="10" alignment="CENTER_LEFT">

@@ -49,6 +49,12 @@
           "translation": "Tôi là sinh viên đại học.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "私は大学の学生です。",
+          "translation": "I am a university student.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -82,6 +88,12 @@
           "translation": "Thầy Tanaka rất tốt bụng.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "田中先生はとても親切です。",
+          "translation": "Teacher Tanaka is very kind.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -115,6 +127,12 @@
           "translation": "Mỗi sáng lúc 8 giờ tôi đến trường.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "毎朝八時に学校へ行きます。",
+          "translation": "I go to school at eight o'clock every morning.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -148,6 +166,12 @@
           "translation": "Tôi đọc sách yên tĩnh ở thư viện.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "図書館で静かに本を読みます。",
+          "translation": "I read books quietly in the library.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -181,6 +205,12 @@
           "translation": "Hôm nay tôi không có nhiều thời gian.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "今日はあまり時間がありません。",
+          "translation": "I do not have much time today.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -214,6 +244,12 @@
           "translation": "Mỗi ngày tôi học tiếng Nhật 30 phút.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "毎日三十分日本語を勉強します。",
+          "translation": "I study Japanese for thirty minutes every day.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -247,6 +283,12 @@
           "translation": "Tôi ăn bánh mì vào bữa sáng.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "朝ご飯にパンを食べます。",
+          "translation": "I eat bread for breakfast.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -280,6 +322,12 @@
           "translation": "Hãy uống trà nóng nào.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "熱いお茶を飲みましょう。",
+          "translation": "Let us drink some hot tea.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -313,6 +361,12 @@
           "translation": "Tuần sau tôi sẽ đi Kyoto.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "来週、京都へ行きます。",
+          "translation": "I am going to Kyoto next week.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -346,6 +400,12 @@
           "translation": "Cuối tuần tôi đã xem một bộ phim Nhật Bản.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "週末に日本の映画を見ました。",
+          "translation": "I watched a Japanese movie over the weekend.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -379,6 +439,12 @@
           "translation": "Tôi viết chữ Kanji mới vào vở.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "ノートに新しい漢字を書きます。",
+          "translation": "I write new kanji in my notebook.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -412,6 +478,12 @@
           "translation": "Tôi đã mua một cuốn từ điển mới.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "新しい辞書を買いました。",
+          "translation": "I bought a new dictionary.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -445,6 +517,12 @@
           "translation": "Món ramen này rất ngon.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "このラーメンはとても美味しいです。",
+          "translation": "This ramen is very delicious.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -478,6 +556,12 @@
           "translation": "Bà tôi lúc nào cũng khỏe mạnh.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "おばあさんはいつも元気です。",
+          "translation": "My grandmother is always energetic and healthy.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -511,6 +595,12 @@
           "translation": "Tôi ăn bữa tối cùng với gia đình.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "家族と一緒に晩ご飯を食べます。",
+          "translation": "I eat dinner together with my family.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -544,6 +634,12 @@
           "translation": "Tháng sau tôi sẽ đi Tokyo.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "来月、東京へ行きます。",
+          "translation": "I will go to Tokyo next month.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -576,6 +672,12 @@
           "translation": "Ở đây là một căn phòng yên tĩnh.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "ここは静かな部屋です。",
+          "translation": "This place is a quiet room.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -609,6 +711,12 @@
           "translation": "Bố tôi đọc báo mỗi sáng.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "父は毎朝新聞を読みます。",
+          "translation": "My father reads the newspaper every morning.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -641,6 +749,12 @@
           "translation": "Tôi uống cà phê sau bữa sáng.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "朝ごはんのあとでコーヒーを飲みます。",
+          "translation": "I drink coffee after breakfast.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -673,6 +787,12 @@
           "translation": "Vào ngày lạnh tôi muốn ăn mì ramen nóng.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "寒い日に熱いラーメンを食べたいです。",
+          "translation": "I want to eat hot ramen on a cold day.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -706,6 +826,12 @@
           "translation": "Tôi đọc sách trước khi đi ngủ.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "寝る前に本を読みます。",
+          "translation": "I read a book before going to sleep.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -739,6 +865,12 @@
           "translation": "Mỗi tối tôi nghe nhạc.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "毎晩音楽を聞きます。",
+          "translation": "I listen to music every evening.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -772,6 +904,12 @@
           "translation": "Tôi nói chuyện bằng tiếng Nhật với bạn.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "友達と日本語で話します。",
+          "translation": "I talk in Japanese with my friend.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -805,6 +943,12 @@
           "translation": "Bạn tôi sẽ đến nhà chơi.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "友達が家に来ます。",
+          "translation": "My friend is coming to my house.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -838,6 +982,12 @@
           "translation": "Tôi về nhà lúc 6 giờ.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "六時に家へ帰ります。",
+          "translation": "I go home at six o'clock.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -871,6 +1021,12 @@
           "translation": "Tôi đã mua táo ở siêu thị.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "スーパーでりんごを買いました。",
+          "translation": "I bought apples at the supermarket.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -904,6 +1060,12 @@
           "translation": "Việc học tiếng Nhật rất thú vị.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "日本語の勉強は楽しいです。",
+          "translation": "Studying Japanese is enjoyable.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -937,6 +1099,12 @@
           "translation": "Anh trai tôi đang học ở một trường đại học tại Tokyo.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "兄は東京の大学に通っています。",
+          "translation": "My older brother attends a university in Tokyo.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -970,6 +1138,12 @@
           "translation": "Tôi đã ăn trưa cùng với bạn.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "友達と一緒に昼ごはんを食べました。",
+          "translation": "I ate lunch together with my friend.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1003,6 +1177,12 @@
           "translation": "Mỗi ngày tôi đều luyện tập tiếng Nhật.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "毎日日本語を練習しています。",
+          "translation": "I practice Japanese every day.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1036,6 +1216,12 @@
           "translation": "Tôi đã viết thư bằng tiếng Anh.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "英語で手紙を書きました。",
+          "translation": "I wrote a letter in English.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1069,6 +1255,12 @@
           "translation": "Quyển sách này rất thú vị.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "この本はとても面白いです。",
+          "translation": "This book is very interesting.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1102,6 +1294,12 @@
           "translation": "Tôi đã mua một quyển tạp chí mới ở nhà ga.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "駅で新しい雑誌を買いました。",
+          "translation": "I bought a new magazine at the station.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1135,6 +1333,12 @@
           "translation": "Tôi đã mua vé đi Tokyo.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "東京行きの切符を買いました。",
+          "translation": "I bought a ticket bound for Tokyo.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1168,6 +1372,12 @@
           "translation": "Từ nhà đến nhà ga đi bộ mất mười phút.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "家から駅まで歩いて十分です。",
+          "translation": "It takes ten minutes on foot from home to the station.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1201,6 +1411,12 @@
           "translation": "Mỗi sáng tôi đi làm bằng tàu điện.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "毎朝電車で会社へ行きます。",
+          "translation": "I go to the company by train every morning.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1234,6 +1450,12 @@
           "translation": "Vì bị sốt nên tôi đi bệnh viện.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "熱があるので病院へ行きます。",
+          "translation": "I am going to the hospital because I have a fever.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1267,6 +1489,12 @@
           "translation": "Ngân hàng đóng cửa lúc 3 giờ.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "銀行は三時に閉まります。",
+          "translation": "The bank closes at three o'clock.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1300,6 +1528,12 @@
           "translation": "Tôi đã mua tem ở bưu điện.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "郵便局で切手を買いました。",
+          "translation": "I bought stamps at the post office.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1333,6 +1567,12 @@
           "translation": "Phòng học ở trên tầng hai.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "教室は二階にあります。",
+          "translation": "The classroom is on the second floor.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1366,6 +1606,12 @@
           "translation": "Tôi thích phim Nhật Bản.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "日本の映画が好きです。",
+          "translation": "I like Japanese movies.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1399,6 +1645,12 @@
           "translation": "Tôi nghe nhạc vào ngày nghỉ.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "休みの日に音楽を聞きます。",
+          "translation": "I listen to music on my days off.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1432,6 +1684,12 @@
           "translation": "Hôm nay thời tiết đẹp quá nhỉ.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "今日はいい天気ですね。",
+          "translation": "The weather is nice today, isn't it?",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1465,6 +1723,12 @@
           "translation": "Cho tôi thêm một cốc nước nữa.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "水をもう一杯ください。",
+          "translation": "Please give me one more glass of water.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1498,6 +1762,12 @@
           "translation": "Bạn uống trà nóng nhé?",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "温かいお茶を飲みませんか。",
+          "translation": "Would you like to drink some warm tea?",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     }

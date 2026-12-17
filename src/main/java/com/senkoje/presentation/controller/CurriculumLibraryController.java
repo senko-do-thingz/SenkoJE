@@ -776,8 +776,9 @@ public class CurriculumLibraryController implements RefreshableView {
                 VBox cellBox = new VBox(4);
                 cellBox.getStyleClass().add("dictionary-list-card");
                 SakuraHoverEffectHelper.installCursorGlow(cellBox);
-                cellBox.prefWidthProperty().bind(listView.widthProperty().subtract(24));
-                cellBox.maxWidthProperty().bind(listView.widthProperty().subtract(24));
+                cellBox.setMinWidth(0.0);
+                cellBox.prefWidthProperty().bind(Bindings.max(0.0, listView.widthProperty().subtract(32)));
+                cellBox.maxWidthProperty().bind(Bindings.max(0.0, listView.widthProperty().subtract(32)));
 
                 HBox topRow = new HBox(8);
                 topRow.setAlignment(Pos.CENTER_LEFT);
@@ -896,8 +897,9 @@ public class CurriculumLibraryController implements RefreshableView {
                     VBox cellBox = new VBox(5);
                     cellBox.getStyleClass().add("dictionary-list-card");
                     SakuraHoverEffectHelper.installCursorGlow(cellBox);
-                    cellBox.prefWidthProperty().bind(listView.widthProperty().subtract(24));
-                    cellBox.maxWidthProperty().bind(listView.widthProperty().subtract(24));
+                    cellBox.setMinWidth(0.0);
+                    cellBox.prefWidthProperty().bind(Bindings.max(0.0, listView.widthProperty().subtract(32)));
+                    cellBox.maxWidthProperty().bind(Bindings.max(0.0, listView.widthProperty().subtract(32)));
 
                     Label title = new Label(useEnglish ? pack.titleEn() : pack.titleVi());
                     title.getStyleClass().add("dictionary-cell-term");
@@ -1280,11 +1282,13 @@ public class CurriculumLibraryController implements RefreshableView {
         totalChip.setMinWidth(Region.USE_PREF_SIZE);
         packBreakdownPane.getChildren().add(totalChip);
 
+        boolean useEnglish = isEnglishUi();
         Map<String, Integer> posCounts = new LinkedHashMap<>();
         for (CurriculumPackCardPreview card : cards) {
-            String pos = card.partOfSpeech() == null || card.partOfSpeech().isBlank()
-                    ? "-"
-                    : card.partOfSpeech().trim();
+            String pos = localizePartOfSpeech(card.partOfSpeech(), useEnglish);
+            if (pos.isBlank()) {
+                pos = "-";
+            }
             posCounts.merge(pos, 1, Integer::sum);
         }
         for (Map.Entry<String, Integer> entry : posCounts.entrySet()) {
@@ -1338,8 +1342,9 @@ public class CurriculumLibraryController implements RefreshableView {
                 termLine.getChildren().add(readingLabel);
             }
 
-            if (!card.partOfSpeech().isBlank()) {
-                Label posBadge = new Label(card.partOfSpeech());
+            String localizedPos = localizePartOfSpeech(card.partOfSpeech(), useEnglish);
+            if (!localizedPos.isBlank()) {
+                Label posBadge = new Label(localizedPos);
                 posBadge.getStyleClass().add("dictionary-pos-badge");
                 posBadge.setMinWidth(Region.USE_PREF_SIZE);
                 posBadge.setMinHeight(Region.USE_PREF_SIZE);
@@ -1387,8 +1392,22 @@ public class CurriculumLibraryController implements RefreshableView {
                 SelectableTextHelper.makeSelectable(exSentence);
                 wordCard.getChildren().add(exSentence);
 
-                if (!card.exampleTranslation().isBlank()) {
-                    Label exTrans = new Label(card.exampleTranslation());
+                String displayExampleTrans;
+                if (useEnglish) {
+                    // Ở giao diện tiếng Anh: gói tiếng Nhật hiển thị bản dịch tiếng Anh; gói tiếng Anh không lộ bản dịch tiếng Việt
+                    displayExampleTrans = isJapanese
+                            ? (!card.exampleTranslationEn().isBlank()
+                                    ? card.exampleTranslationEn()
+                                    : card.exampleTranslationVi())
+                            : "";
+                } else {
+                    displayExampleTrans = !card.exampleTranslationVi().isBlank()
+                            ? card.exampleTranslationVi()
+                            : card.exampleTranslationEn();
+                }
+
+                if (!displayExampleTrans.isBlank()) {
+                    Label exTrans = new Label(displayExampleTrans);
                     exTrans.getStyleClass().add("dictionary-example-meaning");
                     exTrans.setWrapText(true);
                     exTrans.setMinHeight(Region.USE_PREF_SIZE);
@@ -1422,16 +1441,34 @@ public class CurriculumLibraryController implements RefreshableView {
     private void handleAddSinglePackWord(CurriculumPack pack, CurriculumPackCardPreview card) {
         boolean useEnglish = isEnglishUi();
         String meaning = useEnglish && !card.meaningEn().isBlank() ? card.meaningEn() : card.meaningVi();
+        String localizedPos = localizePartOfSpeech(card.partOfSpeech(), useEnglish);
+        DefinitionLanguage preferredLang = useEnglish ? DefinitionLanguage.EN : DefinitionLanguage.VI;
+        List<CardExample> filteredExamples = new ArrayList<>();
+        Map<String, CardExample> uniqueBySentence = new LinkedHashMap<>();
+        for (CardExample ex : card.examples()) {
+            String key = ex.sentence() == null ? "" : ex.sentence().trim();
+            CardExample existing = uniqueBySentence.get(key);
+            if (existing == null || (ex.translationLanguage() == preferredLang
+                    && existing.translationLanguage() != preferredLang)) {
+                uniqueBySentence.put(key, ex);
+            }
+        }
+        int order = 1;
+        for (CardExample ex : uniqueBySentence.values()) {
+            filteredExamples.add(new CardExample(
+                    null, null, ex.sentence(), ex.translation(), ex.translationLanguage(), order++));
+        }
+
         CardEditorDialog.CardPrefillData prefill = new CardEditorDialog.CardPrefillData(
                 pack.language(),
                 CardType.VOCABULARY,
                 card.term(),
                 card.reading(),
                 meaning,
-                card.partOfSpeech(),
+                localizedPos,
                 card.notes(),
                 card.levelCode(),
-                card.examples()
+                filteredExamples
         );
         backgroundTaskExecutor.runAsync(
                 deckService::listAllDecks,
@@ -1743,6 +1780,36 @@ public class CurriculumLibraryController implements RefreshableView {
         return language == TargetLanguage.JA
                 ? localizationManager.get("targetLang.JA")
                 : localizationManager.get("targetLang.EN");
+    }
+
+    /**
+     * Bản địa hóa nhãn từ loại (Danh từ <-> Noun, Động từ <-> Verb, ...) theo ngôn ngữ giao diện hiện tại.
+     *
+     * @param rawPos chuỗi từ loại gốc từ dữ liệu gói học liệu
+     * @param englishUi true nếu đang hiển thị giao diện tiếng Anh, false nếu tiếng Việt
+     * @return nhãn từ loại đã bản địa hóa sạch sẽ
+     */
+    public static String localizePartOfSpeech(String rawPos, boolean englishUi) {
+        if (rawPos == null || rawPos.isBlank()) {
+            return "";
+        }
+        String normalized = rawPos.trim().toLowerCase(Locale.ROOT);
+        return switch (normalized) {
+            case "danh từ", "noun" -> englishUi ? "Noun" : "Danh từ";
+            case "động từ", "verb" -> englishUi ? "Verb" : "Động từ";
+            case "tính từ -i", "tính từ đuôi i", "i-adjective" -> englishUi ? "i-Adjective" : "Tính từ đuôi i";
+            case "tính từ -na", "tính từ đuôi na", "na-adjective" -> englishUi ? "na-Adjective" : "Tính từ đuôi na";
+            case "tính từ", "adjective" -> englishUi ? "Adjective" : "Tính từ";
+            case "phó từ", "trạng từ", "adverb" -> englishUi ? "Adverb" : "Phó từ";
+            case "liên từ", "conjunction" -> englishUi ? "Conjunction" : "Liên từ";
+            case "trợ từ", "particle" -> englishUi ? "Particle" : "Trợ từ";
+            case "cụm từ", "phrase", "expression" -> englishUi ? "Phrase" : "Cụm từ";
+            case "giới từ", "preposition" -> englishUi ? "Preposition" : "Giới từ";
+            case "đại từ", "pronoun" -> englishUi ? "Pronoun" : "Đại từ";
+            case "số từ", "numeral" -> englishUi ? "Numeral" : "Số từ";
+            case "thán từ", "interjection" -> englishUi ? "Interjection" : "Thán từ";
+            default -> rawPos.trim();
+        };
     }
 
     private boolean isEnglishUi() {

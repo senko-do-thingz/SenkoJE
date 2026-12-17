@@ -49,6 +49,12 @@
           "translation": "Thiếu ngủ gây ảnh hưởng lớn đến khả năng tập trung.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "睡眠不足は集中力に大きな影響を与える。",
+          "translation": "Lack of sleep has a major impact on concentration.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -82,6 +88,12 @@
           "translation": "Mọi người đã cùng thảo luận để giải quyết vấn đề.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "みんなで話し合って問題を解決した。",
+          "translation": "Everyone discussed together and solved the problem.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -115,6 +127,12 @@
           "translation": "Học trong môi trường yên tĩnh sẽ nâng cao hiệu suất.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "静かな環境で勉強すると効率が上がる。",
+          "translation": "Studying in a quiet environment improves efficiency.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -148,6 +166,12 @@
           "translation": "Ôn tập mỗi ngày có hiệu quả cao trong việc củng cố trí nhớ.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "毎日の復習は記憶定着に高い効果がある。",
+          "translation": "Daily review is highly effective for memory retention.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -181,6 +205,12 @@
           "translation": "Hãy kiểm tra lại nội dung thêm một lần trước khi nộp.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "提出する前に内容をもう一度確認してください。",
+          "translation": "Please check the contents once more before submitting.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -214,6 +244,12 @@
           "translation": "Tôi đã so sánh hai phương pháp và chọn cách tối ưu.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "二つの方法を比較して最適な方を選んだ。",
+          "translation": "I compared the two methods and chose the optimal one.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -247,6 +283,12 @@
           "translation": "Tôi dùng đồng hồ bấm giờ để tập trung trong 25 phút.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "タイマーを使って二十五分間集中する。",
+          "translation": "I use a timer to focus for twenty-five minutes.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -280,6 +322,12 @@
           "translation": "Tôi ghi lại thời gian học mỗi ngày vào ứng dụng.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "毎日の学習時間をアプリに記録している。",
+          "translation": "I record my daily study time in the app.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -313,6 +361,12 @@
           "translation": "Điều quan trọng là phán đoán tình huống một cách bình tĩnh.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "状況を冷静に判断することが大切だ。",
+          "translation": "It is important to judge the situation calmly.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -346,6 +400,12 @@
           "translation": "Nhờ sự hợp tác của cả nhóm mà việc xong sớm hơn dự kiến.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "チームの協力のおかげで予定より早く終わった。",
+          "translation": "Thanks to the team's cooperation, we finished ahead of schedule.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -379,6 +439,12 @@
           "translation": "Chọn trang phục phù hợp với sự thay đổi của mùa.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "季節の変化に合わせて服装を選ぶ。",
+          "translation": "Choose your clothes according to the change of seasons.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -412,6 +478,12 @@
           "translation": "Tôi đang nhớ dần các cách diễn đạt tiếng Nhật tự nhiên.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "自然な日本語の表現を少しずつ覚えている。",
+          "translation": "I am gradually learning natural Japanese expressions.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -445,6 +517,12 @@
           "translation": "Cuối cùng tôi đã có thể biến giấc mơ nhiều năm thành hiện thực.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "長年の夢をついに実現することができた。",
+          "translation": "I was finally able to realize my longtime dream.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -478,6 +556,12 @@
           "translation": "Tôi đã tìm cách cải tiến câu ví dụ để dễ nhớ hơn.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "覚えやすいように例文を工夫してみた。",
+          "translation": "I refined the example sentences so they are easier to remember.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -511,6 +595,12 @@
           "translation": "Giữ lời hứa giúp nhận được sự tin cậy từ đối phương.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "約束を守ることで相手からの信頼を得る。",
+          "translation": "Keeping promises earns trust from the other person.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -544,6 +634,12 @@
           "translation": "Thị trường bán dẫn toàn cầu đang mở rộng.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "世界の半導体市場が拡大しています。",
+          "translation": "The global semiconductor market is expanding.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -577,6 +673,12 @@
           "translation": "Mục đích đi Nhật của tôi là du học.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "日本へ行く目的は留学です。",
+          "translation": "My purpose for going to Japan is to study abroad.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -610,6 +712,12 @@
           "translation": "Kết quả kỳ thi sẽ được công bố vào tuần sau.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "試験の結果は来週発表されます。",
+          "translation": "The exam results will be announced next week.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -643,6 +751,12 @@
           "translation": "Chúng tôi đang điều tra kỹ nguyên nhân của lỗi.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "エラーの原因を詳しく調査しています。",
+          "translation": "We are investigating the cause of the error in detail.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -676,6 +790,12 @@
           "translation": "Hai sự việc có mối quan hệ sâu sắc với nhau.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "二つの出来事には深い関係があります。",
+          "translation": "There is a deep connection between the two events.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -709,6 +829,12 @@
           "translation": "Mỗi người nên chịu trách nhiệm với phát ngôn của mình.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "自分の発言に責任を持つべきです。",
+          "translation": "One should take responsibility for one's own words.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -742,6 +868,12 @@
           "translation": "Nỗ lực nhỏ mỗi ngày sẽ dẫn đến thành quả lớn.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "毎日の小さな努力が大きな成果につながります。",
+          "translation": "Small daily efforts lead to great results.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -775,6 +907,12 @@
           "translation": "Tôi đã trưởng thành rất nhiều qua những thử thách mới.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "新しい挑戦を通して大きく成長しました。",
+          "translation": "I grew significantly through new challenges.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -808,6 +946,12 @@
           "translation": "Ngày mai khả năng cao là trời sẽ mưa.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "明日は雨が降る可能性が高いです。",
+          "translation": "There is a high possibility of rain tomorrow.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -841,6 +985,12 @@
           "translation": "Công việc này cần được kiểm tra trước.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "この作業には事前の確認が必要です。",
+          "translation": "Prior confirmation is necessary for this task.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -874,6 +1024,12 @@
           "translation": "Ôn tập vô cùng quan trọng để củng cố trí nhớ.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "記憶の定着には復習が非常に重要です。",
+          "translation": "Review is extremely important for memory retention.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -907,6 +1063,12 @@
           "translation": "Lặp lại ngắt quãng hỗ trợ trí nhớ dài hạn.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "間隔反復は長期記憶を助けます。",
+          "translation": "Spaced repetition supports long-term memory.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -940,6 +1102,12 @@
           "translation": "Mỗi tối tôi đều ôn tập các từ vựng đã học.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "学んだ単語を毎晩復習しています。",
+          "translation": "I review the vocabulary I learned every evening.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -973,6 +1141,12 @@
           "translation": "Tôi đã xem trước ngữ pháp mới trước giờ học.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "授業の前に新しい文法を予習しました。",
+          "translation": "I prepared the new grammar before class.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1006,6 +1180,12 @@
           "translation": "Học ngữ pháp cùng câu ví dụ sẽ khó quên hơn.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "例文と一緒に文法を覚えると忘れにくいです。",
+          "translation": "Learning grammar with example sentences makes it harder to forget.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1039,6 +1219,12 @@
           "translation": "Mỗi ngày tôi ghi nhớ hai mươi từ vựng mới.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "一日二十個の新しい単語を覚えています。",
+          "translation": "I memorize twenty new words a day.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1072,6 +1258,12 @@
           "translation": "Tôi nghe âm thanh để kiểm tra cách phát âm chuẩn.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "音声を聞いて正しい発音を確認します。",
+          "translation": "I listen to the audio to verify the correct pronunciation.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1105,6 +1297,12 @@
           "translation": "Việc thu thập thông tin chính xác rất quan trọng.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "正確な情報を集めることが大切です。",
+          "translation": "Gathering accurate information is important.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1138,6 +1336,12 @@
           "translation": "Từ điển này có tính năng tìm kiếm ngoại tuyến.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "この辞書にはオフライン検索機能があります。",
+          "translation": "This dictionary has an offline search feature.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1171,6 +1375,12 @@
           "translation": "Bạn có thể tìm kiếm từ vựng dễ dàng ngay cả bằng Romaji.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "ローマ字でも簡単に単語を検索できます。",
+          "translation": "You can easily search for words even using Romaji.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1204,6 +1414,12 @@
           "translation": "Tôi đã cập nhật ứng dụng lên phiên bản mới nhất.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "アプリを最新バージョンに更新しました。",
+          "translation": "I updated the app to the latest version.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1237,6 +1453,12 @@
           "translation": "Toàn bộ dữ liệu học tập được lưu trữ cục bộ.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "学習データはすべてローカルに保存されます。",
+          "translation": "All study data is saved locally.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1270,6 +1492,12 @@
           "translation": "Xin hãy nhập dữ liệu chính xác.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "正確なデータを入力してください。",
+          "translation": "Please enter accurate data.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1303,6 +1531,12 @@
           "translation": "Sử dụng lịch ôn tập giúp tăng hiệu suất học tập.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "復習スケジュールを使うと学習効率が上がります。",
+          "translation": "Using a review schedule improves learning efficiency.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1336,6 +1570,12 @@
           "translation": "Tôi đã hình thành thói quen đọc sách mười phút mỗi sáng.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "毎朝十分間読書する習慣を身につけました。",
+          "translation": "I built a habit of reading for ten minutes every morning.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1369,6 +1609,12 @@
           "translation": "Nhờ trải nghiệm trà đạo, tôi hiểu văn hóa Nhật sâu sắc hơn.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "茶道を体験して日本文化をより深く理解しました。",
+          "translation": "Through experiencing tea ceremony, I understood Japanese culture more deeply.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1402,6 +1648,12 @@
           "translation": "Đọc theo ngữ cảnh giúp hiểu sâu hơn ý nghĩa của từ.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "文脈を読むと意味の理解が深まります。",
+          "translation": "Reading in context deepens understanding of meaning.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1435,6 +1687,12 @@
           "translation": "Cuốn sách này đáng giá để đọc đi đọc lại nhiều lần.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "この本は何度も読み返す価値があります。",
+          "translation": "This book is worth rereading many times.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1468,6 +1726,12 @@
           "translation": "Tôi có niềm hứng thú mạnh mẽ với ngôn ngữ học.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "言語学に強い興味を持っています。",
+          "translation": "I have a strong interest in linguistics.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1501,6 +1765,12 @@
           "translation": "Hãy lập một kế hoạch học tập vừa sức nhé.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "無理のない学習計画を立てましょう。",
+          "translation": "Let's make a realistic study plan.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     }

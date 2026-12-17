@@ -3,6 +3,7 @@ package com.senkoje.ui;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.senkoje.app.ApplicationContainer;
@@ -278,6 +279,13 @@ class KanjiDetailDialogUiTest {
                 assertTrue(section.isVisible());
                 assertTrue(rows.getChildren().size() >= 3,
                         "Expected at least 3 example words for 愛 in KanjiDetailDialog, got " + rows.getChildren().size());
+
+                // Xác minh ô chữ Hán tiêu đề (heroLabel) căn giữa thuần Label, không bị bọc TextArea
+                assertEquals(javafx.geometry.Pos.CENTER, content.heroLabel().getAlignment());
+                assertNull(com.senkoje.presentation.theme.SelectableTextHelper.getSelectableTextArea(content.heroLabel()),
+                        "Kanji heroLabel must remain a centered Label without embedded TextArea");
+                assertNotNull(content.heroLabel().getContextMenu(),
+                        "Kanji heroLabel should expose a right-click Copy context menu");
                 return null;
             });
         }

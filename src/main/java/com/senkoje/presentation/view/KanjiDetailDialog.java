@@ -22,14 +22,18 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Dialog;
 import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.ProgressIndicator;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Separator;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.Tooltip;
+import javafx.scene.input.Clipboard;
+import javafx.scene.input.ClipboardContent;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
@@ -224,10 +228,19 @@ public final class KanjiDetailDialog {
         root.getStyleClass().add("kanji-dialog-root");
         root.setMaxWidth(Double.MAX_VALUE);
 
-        // Khối tiêu đề: chữ Hán lớn bằng Noto Sans JP bên trái và nhóm huy hiệu siêu dữ liệu bên phải
+        // Khối tiêu đề: chữ Hán lớn căn giữa trong khung vuông 84x84, hỗ trợ sao chép qua menu chuột phải
         Label heroLabel = new Label(trimmedKanji);
         heroLabel.getStyleClass().add("kanji-dialog-hero");
-        SelectableTextHelper.makeSelectable(heroLabel);
+        heroLabel.setAlignment(Pos.CENTER);
+        if (!trimmedKanji.isEmpty()) {
+            MenuItem copyKanjiItem = new MenuItem(localizationManager.get("common.copy"));
+            copyKanjiItem.setOnAction(event -> {
+                ClipboardContent clipboardContent = new ClipboardContent();
+                clipboardContent.putString(trimmedKanji);
+                Clipboard.getSystemClipboard().setContent(clipboardContent);
+            });
+            heroLabel.setContextMenu(new ContextMenu(copyKanjiItem));
+        }
 
         FlowPane badgeFlow = new FlowPane(8, 8);
         badgeFlow.setAlignment(Pos.CENTER_LEFT);

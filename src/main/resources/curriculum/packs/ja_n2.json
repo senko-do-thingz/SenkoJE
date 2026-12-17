@@ -49,6 +49,12 @@
           "translation": "Cần phải nắm bắt chính xác dòng chảy tổng thể.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "全体の流れを正確に把握する必要がある。",
+          "translation": "It is necessary to grasp the overall flow accurately.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -82,6 +88,12 @@
           "translation": "Duy trì động lực học tập không phải chuyện dễ dàng.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "学習のモチベーションを維持するのは簡単ではない。",
+          "translation": "Maintaining study motivation is not easy.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -115,6 +127,12 @@
           "translation": "Chúng tôi đã cải thiện trải nghiệm thao tác dựa trên ý kiến người dùng.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "利用者の意見をもとに操作性を改善した。",
+          "translation": "We improved usability based on user feedback.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -148,6 +166,12 @@
           "translation": "Đề xuất mới sẽ được xem xét trong cuộc họp tuần tới.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "新しい提案については来週の会議で検討します。",
+          "translation": "We will review the new proposal at next week's meeting.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -181,6 +205,12 @@
           "translation": "Xây dựng lập luận dựa trên căn cứ rõ ràng.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "明確な根拠に基づいて主張を組み立てる。",
+          "translation": "Build your argument based on clear evidence.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -214,6 +244,12 @@
           "translation": "Đọc thành tiếng có tác dụng thúc đẩy việc ghi nhớ sâu.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "音読は記憶の定着を促進する効果がある。",
+          "translation": "Reading aloud helps promote memory retention.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -247,6 +283,12 @@
           "translation": "Phần mềm này hỗ trợ cả tiếng Nhật lẫn tiếng Anh.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "このソフトは日本語と英語の両方に対応している。",
+          "translation": "This software supports both Japanese and English.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -280,6 +322,12 @@
           "translation": "Nhờ lặp lại ngắt quãng, từ vựng được ghi nhớ vững chắc vào trí nhớ dài hạn.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "間隔反復によって語彙が長期記憶に定着する。",
+          "translation": "Spaced repetition anchors vocabulary in long-term memory.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -313,6 +361,12 @@
           "translation": "Cả nhóm đã thống nhất về định hướng phát triển sắp tới.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "今後の開発方針についてチームで合意した。",
+          "translation": "The team agreed on the future development policy.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -346,6 +400,12 @@
           "translation": "Đã phát hiện ra một điểm mâu thuẫn rõ ràng trong phần giải thích.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "説明の中に明らかな矛盾が見つかった。",
+          "translation": "An obvious contradiction was found in the explanation.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -379,6 +439,12 @@
           "translation": "Làm rõ mục tiêu giúp xác định hành động mỗi ngày.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "目標を明確にすることで毎日の行動が決まる。",
+          "translation": "Clarifying your goal determines your daily actions.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -412,6 +478,12 @@
           "translation": "Tự động tạo lịch ôn tập có hiệu suất cao.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "効率的な復習スケジュールを自動で作成する。",
+          "translation": "Automatically create an efficient review schedule.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -445,6 +517,12 @@
           "translation": "Cần có năng lực ứng phó linh hoạt trước sự thay đổi.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "変化に対して柔軟に対応する力が求められる。",
+          "translation": "The ability to respond flexibly to change is required.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -478,6 +556,12 @@
           "translation": "Gần đây có xu hướng gia tăng sự ưa chuộng các công cụ học tập ngoại tuyến.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "最近はオフラインで使える学習ツールの人気が高まる傾向にある。",
+          "translation": "Recently, offline learning tools have been trending upward in popularity.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -511,6 +595,12 @@
           "translation": "Bù đắp sắc thái từ vựng bằng cách đọc câu ví dụ.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "例文を読むことで語彙のニュアンスを補う。",
+          "translation": "Supplement vocabulary nuances by reading example sentences.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -544,6 +634,12 @@
           "translation": "Phân tích lịch sử học tập để tìm ra điểm yếu.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "学習履歴を分析して弱点を見つけます。",
+          "translation": "We analyze study history to identify weak points.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -577,6 +673,12 @@
           "translation": "Nắm bắt cấu trúc câu văn giúp đọc nhanh hơn.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "文章の構造を把握すると速く読めます。",
+          "translation": "Grasping sentence structure allows you to read faster.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -610,6 +712,12 @@
           "translation": "Tôi đã đề xuất về tính năng học tập mới trong cuộc họp.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "会議で新しい学習機能について提案しました。",
+          "translation": "I proposed a new learning feature at the meeting.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -643,6 +751,12 @@
           "translation": "Sản phẩm nhận được đánh giá cao từ người dùng.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "利用者から高い評価を得ました。",
+          "translation": "It received high evaluations from users.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -676,6 +790,12 @@
           "translation": "Hoa anh đào được xem là biểu tượng mùa xuân của Nhật Bản.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "桜は日本の春の象徴とされています。",
+          "translation": "Cherry blossoms are regarded as a symbol of spring in Japan.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -709,6 +829,12 @@
           "translation": "Chúng tôi đã tiến hành khảo sát chi tiết về xu hướng thị trường.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "市場動向について詳細な調査を行いました。",
+          "translation": "We conducted a detailed survey on market trends.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -742,6 +868,12 @@
           "translation": "Một cuộc thảo luận sôi nổi về định hướng thiết kế đã diễn ra.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "設計方針について活発な議論が行われました。",
+          "translation": "A lively discussion was held regarding the design policy.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -775,6 +907,12 @@
           "translation": "Mục tiêu là nâng cao độ chính xác của phân tích hình thái.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "形態素解析の精度を高めることが目標です。",
+          "translation": "The goal is to improve the accuracy of morphological analysis.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -808,6 +946,12 @@
           "translation": "Kiểm chứng chất lượng theo các tiêu chuẩn rõ ràng.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "明確な基準に従って品質を検証します。",
+          "translation": "We verify quality according to clear criteria.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -841,6 +985,12 @@
           "translation": "Sự kiên trì là yếu tố không thể thiếu để giỏi ngoại ngữ.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "継続は語学上達に欠かせない要素です。",
+          "translation": "Consistency is an indispensable element for language mastery.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -874,6 +1024,12 @@
           "translation": "Chúng tôi đã rà soát lại thiết kế màn hình từ góc nhìn người học.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "学習者の観点から画面設計を見直しました。",
+          "translation": "We reviewed the screen design from the learner's perspective.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -907,6 +1063,12 @@
           "translation": "Hiểu bối cảnh văn hóa của từ ngữ sẽ giúp nắm bắt sâu hơn.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "言葉の文化的背景を知ると理解が深まります。",
+          "translation": "Knowing the cultural background of words deepens comprehension.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -940,6 +1102,12 @@
           "translation": "Sắp xếp các thách thức còn lại theo thứ tự ưu tiên.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "残された課題を優先順位順に整理します。",
+          "translation": "We organize the remaining tasks in order of priority.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -973,6 +1141,12 @@
           "translation": "Hãy thử áp dụng ngữ pháp đã học vào hội thoại thực tế.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "学んだ文法を会話で実践してみましょう。",
+          "translation": "Let's put the grammar we learned into practice in conversation.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1006,6 +1180,12 @@
           "translation": "Duy trì việc đọc sách sẽ giúp vốn từ vựng tăng lên tự nhiên.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "読書を続けると自然に語彙が増えます。",
+          "translation": "Continuing to read naturally expands your vocabulary.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1039,6 +1219,12 @@
           "translation": "Có thể suy đoán nghĩa của từ mới dựa vào ngữ cảnh.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "文脈から未知の単語の意味を推測できます。",
+          "translation": "You can infer the meaning of unfamiliar words from context.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1072,6 +1258,12 @@
           "translation": "Tôi đã suy đoán nội dung từ các câu trước và sau.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "前後の文章から内容を推測しました。",
+          "translation": "I inferred the content from the surrounding sentences.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1105,6 +1297,12 @@
           "translation": "Cân nhắc môi trường sử dụng nên chúng tôi thiết kế hoàn toàn ngoại tuyến.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "利用環境を考慮して完全オフライン設計にしました。",
+          "translation": "Considering the usage environment, we designed it to be fully offline.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1138,6 +1336,12 @@
           "translation": "Hệ thống được thiết kế hướng tới việc mở rộng tính năng trong tương lai.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "将来の機能拡張を見据えて設計されています。",
+          "translation": "It is designed with future feature expansion in mind.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1171,6 +1375,12 @@
           "translation": "Học ngoại ngữ là một khoản đầu tư tốt cho tương lai của bản thân.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "語学学習は自分の将来への良い投資です。",
+          "translation": "Language learning is a good investment in your future.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1204,6 +1414,12 @@
           "translation": "Ở nơi yên tĩnh tôi có thể tập trung học bài.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "静かな場所だと勉強に集中できます。",
+          "translation": "I can concentrate on studying in a quiet place.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1237,6 +1453,12 @@
           "translation": "Có câu tục ngữ rằng kiên trì tạo nên sức mạnh.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "継続は力なりということわざがあります。",
+          "translation": "There is a proverb that persistence is power.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1270,6 +1492,12 @@
           "translation": "Hoàn thành một quyển sổ từ vựng mang lại cảm giác thành tựu lớn.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "一冊の単語帳を終えると大きな達成感があります。",
+          "translation": "Finishing a vocabulary book brings a great sense of accomplishment.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1303,6 +1531,12 @@
           "translation": "Tôi đồng cảm sâu sắc với cảm xúc của nhân vật chính.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "主人公の気持ちに強く共感しました。",
+          "translation": "I strongly empathized with the protagonist's feelings.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1336,6 +1570,12 @@
           "translation": "Tôi đang luyện tập truyền đạt quan điểm của mình một cách dễ hiểu.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "自分の主張を分かりやすく伝える練習をしています。",
+          "translation": "I am practicing conveying my arguments clearly.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1369,6 +1609,12 @@
           "translation": "Những lời phê bình mang tính xây dựng là động lực để cải thiện.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "建設的な批判は改善のきっかけになります。",
+          "translation": "Constructive criticism becomes a catalyst for improvement.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1402,6 +1648,12 @@
           "translation": "Tôi đã tóm tắt nội dung bài báo dài trong ba dòng.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "長い記事の内容を三行で要約しました。",
+          "translation": "I summarized the long article in three lines.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1435,6 +1687,12 @@
           "translation": "Đã phòng thủ thành công đòn tấn công của đối phương.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "相手の攻撃をうまく防いだ。",
+          "translation": "Successfully defended against the opponent's attack.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1468,6 +1726,12 @@
           "translation": "Tôi đã xem môn thi đấu bắn súng Olympic.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "オリンピックの射撃競技を観戦した。",
+          "translation": "I watched the Olympic shooting competition.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1501,6 +1765,12 @@
           "translation": "Bước sang hiệp hai, đội bóng bắt đầu phản công.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "後半に入ってチームが反撃を開始した。",
+          "translation": "Entering the second half, the team launched a counterattack.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     }

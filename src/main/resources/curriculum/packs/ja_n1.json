@@ -49,6 +49,12 @@
           "translation": "Giải thích khái niệm trừu tượng một cách dễ hiểu bằng ví dụ cụ thể.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "抽象的な概念を具体例で分かりやすく解説する。",
+          "translation": "Explain abstract concepts clearly using concrete examples.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -82,6 +88,12 @@
           "translation": "Tài liệu này bao quát toàn bộ ngữ pháp trọng tâm từ N5 đến N1.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "この教材はN5からN1までの重要文法を網羅している。",
+          "translation": "This textbook covers all essential grammar from N5 to N1.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -115,6 +127,12 @@
           "translation": "Xét theo dữ liệu, kết luận đó vô cùng thỏa đáng.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "データを見る限り、その結論は極めて妥当だ。",
+          "translation": "Judging from the data, that conclusion is extremely sound.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -148,6 +166,12 @@
           "translation": "Thiết kế chặt chẽ nâng đỡ độ ổn định lâu dài của hệ thống.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "緻密な設計がシステムの長期的な安定性を支える。",
+          "translation": "Meticulous design supports the system's long-term stability.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -181,6 +205,12 @@
           "translation": "Nhờ học liên tục, sự tiến bộ về đọc hiểu thể hiện rõ rệt.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "継続的な学習により読解力の向上が顕著に現れた。",
+          "translation": "Continuous study produced a remarkable improvement in reading comprehension.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -214,6 +244,12 @@
           "translation": "Nhờ cái nhìn sắc bén, nguyên nhân gốc rễ của vấn đề đã được làm sáng tỏ.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "鋭い洞察によって問題の根本原因が明らかになった。",
+          "translation": "Sharp insight revealed the root cause of the problem.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -247,6 +283,12 @@
           "translation": "Áp dụng định dạng dữ liệu có tính phổ quát cao để giữ độ tương thích.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "汎用性の高いデータ形式を採用して互換性を保つ。",
+          "translation": "Adopt a versatile data format to preserve compatibility.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -280,6 +322,12 @@
           "translation": "Hướng tới bố cục màn hình tinh gọn và trau chuốt.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "無駄を省いた洗練された画面構成を目指す。",
+          "translation": "Aim for a refined screen layout free of clutter.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -313,6 +361,12 @@
           "translation": "Vun đắp vốn từ vựng phong phú thông qua việc đọc sách hằng ngày.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "日々の読書を通じて豊かな語彙力を培う。",
+          "translation": "Cultivate a rich vocabulary through daily reading.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -346,6 +400,12 @@
           "translation": "Nhìn thấu bản chất để xác định thứ tự ưu tiên.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "本質を見極めて優先順位を決定する。",
+          "translation": "Discern the essence and determine priorities.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -379,6 +439,12 @@
           "translation": "Thiết kế cơ chế mới dựa trên các bài học quá khứ.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "過去の教訓を踏まえて新しい仕組みを設計した。",
+          "translation": "We designed the new mechanism based on lessons from the past.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -412,6 +478,12 @@
           "translation": "Kiểm thử tự động là yếu tố không thể thiếu trong bảo đảm chất lượng.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "自動テストは品質保証に不可欠な要素である。",
+          "translation": "Automated testing is an indispensable part of quality assurance.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -445,6 +517,12 @@
           "translation": "Tiến hành rà soát tận gốc và cải thiện đáng kể tốc độ xử lý.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "抜本的な見直しを行い、処理速度を大幅に改善した。",
+          "translation": "We conducted a fundamental overhaul and dramatically improved processing speed.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -478,6 +556,12 @@
           "translation": "Kết quả thí nghiệm mang lại gợi ý quan trọng cho nghiên cứu tương lai.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "実験結果は今後の研究に重要な示唆を与えている。",
+          "translation": "The experimental results offer important implications for future research.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -511,6 +595,12 @@
           "translation": "Thiết kế cơ sở dữ liệu vững chắc giúp ngăn ngừa mất mát dữ liệu.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "堅牢なデータベース設計によりデータ損失を防ぐ。",
+          "translation": "Robust database design prevents data loss.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -544,6 +634,12 @@
           "translation": "Cần nhìn thấu bản chất thay vì chỉ xem hiện tượng bề nổi.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "表面的な現象ではなく本質を見極める必要があります。",
+          "translation": "We need to discern the essence rather than superficial phenomena.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -577,6 +673,12 @@
           "translation": "Kiểm soát chất lượng triệt để giúp nâng cao độ tin cậy.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "品質統制を徹底することで信頼性が高まります。",
+          "translation": "Thorough quality control enhances reliability.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -610,6 +712,12 @@
           "translation": "Dữ liệu từ điển mã nguồn mở đóng góp rất lớn cho giáo dục.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "オープンソースの辞書データが教育に大きく貢献しています。",
+          "translation": "Open-source dictionary data contributes greatly to education.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -643,6 +751,12 @@
           "translation": "Chúng tôi luôn kiểm chứng tính nhất quán của cơ sở dữ liệu.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "データベースの整合性を常に検証しています。",
+          "translation": "We constantly verify database consistency.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -676,6 +790,12 @@
           "translation": "Việc tôn trọng tập quán của từng địa phương rất quan trọng.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "地域ごとの慣習を尊重することが大切です。",
+          "translation": "It is important to respect local customs.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -709,6 +829,12 @@
           "translation": "Bài luận văn được nộp sẽ trải qua quá trình thẩm định nghiêm ngặt.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "提出された論文は厳正な審査を受けます。",
+          "translation": "Submitted papers undergo rigorous review.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -742,6 +868,12 @@
           "translation": "Chúng tôi đã xây dựng một bộ máy tìm kiếm toàn văn tốc độ cao.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "高速な全文検索エンジンを構築しました。",
+          "translation": "We built a high-speed full-text search engine.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -775,6 +907,12 @@
           "translation": "Tích hợp từ điển Kanji và từ điển từ vựng vào chung một màn hình.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "漢字辞書と単語辞書を一つの画面に統合します。",
+          "translation": "We integrate the kanji dictionary and word dictionary into a single screen.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -808,6 +946,12 @@
           "translation": "Hãy làm rõ định nghĩa của các thuật ngữ nhé.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "用語の定義を明確にしておきましょう。",
+          "translation": "Let's clarify the definitions of the terms.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -841,6 +985,12 @@
           "translation": "Kiểm chứng giả thuyết bằng dữ liệu thực nghiệm.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "実験データを用いて仮説を検証します。",
+          "translation": "We test the hypothesis using experimental data.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -874,6 +1024,12 @@
           "translation": "Chúng tôi đã thực hiện kiểm chứng hoạt động trên nhiều môi trường.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "複数の環境で動作検証を実施しました。",
+          "translation": "We conducted operational verification across multiple environments.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -907,6 +1063,12 @@
           "translation": "Tuân thủ quy tắc là nền tảng của vận hành an toàn.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "規約の遵守は安全な運用の基本です。",
+          "translation": "Compliance with rules is the foundation of safe operation.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -940,6 +1102,12 @@
           "translation": "Khi không có kết nối mạng, hệ thống sẽ chuyển sang phương án thay thế.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "通信できない場合は代替手段に切り替わります。",
+          "translation": "When offline, it switches to an alternative method.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -973,6 +1141,12 @@
           "translation": "Chúng tôi hướng tới sự hài hòa giữa thẩm mỹ và tính dễ sử dụng.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "デザインと使いやすさの調和を目指しています。",
+          "translation": "We aim for harmony between design and usability.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1006,6 +1180,12 @@
           "translation": "Một câu hỏi đi thẳng vào trọng tâm cuộc thảo luận đã được nêu ra.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "議論の核心に迫る質問が出ました。",
+          "translation": "A question was raised that got to the heart of the discussion.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1039,6 +1219,12 @@
           "translation": "Tra cứu từ điển và tạo thẻ học liên kết mượt mà với nhau.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "辞書検索とカード作成機能がスムーズに連携します。",
+          "translation": "Dictionary search and card creation coordinate smoothly.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1072,6 +1258,12 @@
           "translation": "Tính toán khoảng cách ôn tập tối ưu cho từng từ vựng.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "各単語に最適な復習間隔を算出します。",
+          "translation": "It calculates the optimal review interval for each word.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1105,6 +1297,12 @@
           "translation": "Duy trì nhịp độ học tập bền vững là điều rất quan trọng.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "持続可能な学習ペースを保つことが重要です。",
+          "translation": "Maintaining a sustainable study pace is important.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1138,6 +1336,12 @@
           "translation": "Tỷ lệ ghi nhớ là một chỉ số quan trọng của hiệu quả học tập.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "記憶定着率は学習効果の重要な指標です。",
+          "translation": "Retention rate is an important metric of learning effectiveness.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1171,6 +1375,12 @@
           "translation": "Có thể sắp xếp từ vựng chuyên ngành một cách hiệu quả.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "専門分野の語彙を効率よく整理できます。",
+          "translation": "You can efficiently organize vocabulary in specialized fields.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1204,6 +1414,12 @@
           "translation": "Củng cố nền tảng giúp xây dựng năng lực ngoại ngữ vững chắc.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "基礎を固めることで強固な語学力が身につきます。",
+          "translation": "Strengthening the basics builds a solid command of the language.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1237,6 +1453,12 @@
           "translation": "Tôi đã tóm lược các điểm chính một cách súc tích để báo cáo.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "要点を簡潔にまとめて報告しました。",
+          "translation": "I summarized the key points concisely in my report.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1270,6 +1492,12 @@
           "translation": "Đã bắn súng ngắn về phía kẻ phạm tội.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "犯人に向かって拳銃を撃った。",
+          "translation": "Fired a handgun toward the culprit.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1303,6 +1531,12 @@
           "translation": "Trận đấu được định đoạt chỉ bằng một cú đánh uy lực.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "強烈な一撃で勝負が決まった。",
+          "translation": "The match was decided by a single powerful blow.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1336,6 +1570,12 @@
           "translation": "Hệ thống phòng thủ đã đánh chặn tên lửa.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "防衛システムがミサイルを迎撃した。",
+          "translation": "The defense system intercepted the missile.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1369,6 +1609,12 @@
           "translation": "Đã xảy ra một cuộc tập kích vào căn cứ trong đêm.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "夜間に基地への襲撃があった。",
+          "translation": "There was a night raid on the base.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1402,6 +1648,12 @@
           "translation": "Đơn vị đã xuất kích vào sáng sớm.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "早朝に部隊が出撃した。",
+          "translation": "The unit sortied early in the morning.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1435,6 +1687,12 @@
           "translation": "Đã truy kích quân địch đang tháo chạy.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "逃げる敵を追撃した。",
+          "translation": "Pursued the retreating enemy.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1468,6 +1726,12 @@
           "translation": "Cùng với hiệu lệnh, đội tiên phong đã xung phong.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "合図とともに先頭部隊が突撃した。",
+          "translation": "At the signal, the vanguard charged.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     },
@@ -1501,6 +1765,12 @@
           "translation": "Từ đằng xa vang lên tiếng pháo kích dữ dội.",
           "translation_language": "vi",
           "display_order": 1
+        },
+        {
+          "sentence": "遠方から激しい砲撃の音が聞こえた。",
+          "translation": "The sound of heavy shelling was heard from afar.",
+          "translation_language": "en",
+          "display_order": 2
         }
       ]
     }

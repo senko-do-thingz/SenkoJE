@@ -63,7 +63,7 @@
                                               styleClass="dictionary-results-list"/>
                                 </VBox>
 
-                                <ScrollPane fx:id="grammarDetailScrollPane" fitToWidth="true"
+                                <ScrollPane fx:id="grammarDetailScrollPane" fitToWidth="true" hbarPolicy="NEVER"
                                             styleClass="dictionary-detail-scroll">
                                     <content>
                                         <StackPane fx:id="grammarDetailHost" styleClass="dictionary-detail-host">
@@ -84,7 +84,7 @@
                                                   visible="false" managed="false"
                                                   styleClass="dictionary-detail-content">
                                                 <padding>
-                                                    <Insets top="14" right="18" bottom="18" left="18"/>
+                                                    <Insets top="14" right="22" bottom="18" left="18"/>
                                                 </padding>
 
                                                 <VBox spacing="8" styleClass="dictionary-hero-card">
@@ -233,7 +233,7 @@
                                               styleClass="dictionary-results-list"/>
                                 </VBox>
 
-                                <ScrollPane fx:id="packDetailScrollPane" fitToWidth="true"
+                                <ScrollPane fx:id="packDetailScrollPane" fitToWidth="true" hbarPolicy="NEVER"
                                             styleClass="dictionary-detail-scroll">
                                     <content>
                                         <StackPane fx:id="packDetailHost" styleClass="dictionary-detail-host">
@@ -254,7 +254,7 @@
                                                   visible="false" managed="false"
                                                   styleClass="dictionary-detail-content">
                                                 <padding>
-                                                    <Insets top="14" right="18" bottom="18" left="18"/>
+                                                    <Insets top="14" right="22" bottom="18" left="18"/>
                                                 </padding>
 
                                                 <VBox spacing="10" styleClass="dictionary-hero-card">

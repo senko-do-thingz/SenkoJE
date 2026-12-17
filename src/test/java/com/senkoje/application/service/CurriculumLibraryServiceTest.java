@@ -186,10 +186,22 @@ class CurriculumLibraryServiceTest {
                 assertFalse(card.meaningVi().isBlank(), "Blank VI meaning for " + card.term() + " in " + pack.packId());
                 assertFalse(card.meaningEn().isBlank(), "Blank EN meaning for " + card.term() + " in " + pack.packId());
                 assertFalse(card.exampleSentence().isBlank(), "Blank example for " + card.term() + " in " + pack.packId());
+                assertFalse(card.exampleTranslationVi().isBlank(),
+                        "Blank VI example translation for " + card.term() + " in " + pack.packId());
+                if (pack.language() == TargetLanguage.JA) {
+                    assertFalse(card.exampleTranslationEn().isBlank(),
+                            "Blank EN example translation for JA card " + card.term() + " in " + pack.packId());
+                }
                 assertTrue(uniqueTerms.add(card.term().trim().toLowerCase(java.util.Locale.ROOT)),
                         "Duplicate term " + card.term() + " in " + pack.packId());
             }
         }
+
+        // Cài đặt gói JA N5 phải khử trùng lặp câu ví dụ (mỗi thẻ chỉ lưu 1 câu ví dụ thay vì 2 dòng trùng câu Nhật)
+        PackInstallResult installed = curriculumService.installPack("pack_ja_n5_vocab");
+        List<Card> installedCards = container.getCardService().listCardsByDeck(installed.deckId());
+        assertEquals(45, installedCards.size());
+        assertEquals(1, container.getCardService().getExamples(installedCards.getFirst().id()).size());
 
         // Tìm kiếm theo từ vựng bên trong gói phải khớp đúng gói chứa từ đó
         List<CurriculumPackStatus> byInnerWord = curriculumService.listCurriculumPacks(null, null, "学生");

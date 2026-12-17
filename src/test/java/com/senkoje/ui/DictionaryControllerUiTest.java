@@ -555,6 +555,36 @@ class DictionaryControllerUiTest {
             waitUntil(() -> controller.getSelectedEntry() != null
                     && controller.getSelectedEntry().language() == DictionaryLanguage.EN
                     && "B1".equals(controller.getSelectedEntry().level()));
+
+            // 4. Xác minh định dạng dòng cách đọc không lặp (愛[あい]) và SelectableTextHelper giữ nguyên 1 dòng gọn
+            runOnFxThread(() -> {
+                controller.setSearchMode(DictionaryController.SearchMode.JA);
+                @SuppressWarnings("unchecked")
+                javafx.scene.control.ComboBox<String> levelBox =
+                        (javafx.scene.control.ComboBox<String>) root.lookup("#levelFilterComboBox");
+                levelBox.setValue(DictionaryController.LEVEL_ALL);
+                controller.search("ai");
+                return null;
+            });
+            waitUntil(() -> controller.getSelectedEntry() != null
+                    && "愛".equals(controller.getSelectedEntry().term()));
+
+            runOnFxThread(() -> {
+                Label readingLbl = (Label) root.lookup("#detailReadingLabel");
+                assertNotNull(readingLbl);
+                assertEquals("あい", readingLbl.getText(),
+                        "Single-kanji redundant furigana (愛[あい]) must collapse to clean reading あい");
+                javafx.scene.control.TextArea ta =
+                        com.senkoje.presentation.theme.SelectableTextHelper.getSelectableTextArea(readingLbl);
+                assertNotNull(ta);
+                assertTrue(ta.getPrefHeight() <= 40.0,
+                        "Short reading line must stay on a single line without 3-line wrapping, got height " + ta.getPrefHeight());
+
+                javafx.scene.control.ScrollPane detailScroll =
+                        (javafx.scene.control.ScrollPane) root.lookup("#detailScrollPane");
+                assertEquals(javafx.scene.control.ScrollPane.ScrollBarPolicy.NEVER, detailScroll.getHbarPolicy());
+                return null;
+            });
         }
     }
 

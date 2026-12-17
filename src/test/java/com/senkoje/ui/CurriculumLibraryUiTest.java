@@ -174,8 +174,56 @@ class CurriculumLibraryUiTest {
                 assertNotNull(packTitle);
                 assertTrue(packTitle.getGraphic() instanceof javafx.scene.control.TextArea,
                         "Pack detail title must be selectable via SelectableTextHelper");
+
+                // 7. Chuyển sang tiếng Anh (en): nhãn từ loại và bản dịch ví dụ phải 100% tiếng Anh (không lộ Danh từ / Động từ)
+                container.getLocalizationManager().setLanguage("en");
                 return null;
             });
+
+            waitUntil(() -> runOnFxThread(() -> {
+                TabPane tabPane = (TabPane) rootRef.get().lookup("#libraryTabPane");
+                javafx.scene.layout.FlowPane breakdown = (javafx.scene.layout.FlowPane) tabPane.getTabs().get(1)
+                        .getContent().lookup("#packBreakdownPane");
+                return breakdown != null && breakdown.getChildren().stream()
+                        .filter(javafx.scene.control.Label.class::isInstance)
+                        .map(n -> ((javafx.scene.control.Label) n).getText())
+                        .anyMatch(t -> t.contains("Noun"));
+            }), 10_000);
+
+            runOnFxThread(() -> {
+                TabPane tabPane = (TabPane) rootRef.get().lookup("#libraryTabPane");
+                javafx.scene.layout.FlowPane breakdown = (javafx.scene.layout.FlowPane) tabPane.getTabs().get(1)
+                        .getContent().lookup("#packBreakdownPane");
+                String breakdownText = breakdown.getChildren().stream()
+                        .filter(javafx.scene.control.Label.class::isInstance)
+                        .map(n -> ((javafx.scene.control.Label) n).getText())
+                        .reduce("", (a, b) -> a + " " + b);
+                assertTrue(breakdownText.contains("Noun"), "Expected English POS 'Noun' in breakdown: " + breakdownText);
+                assertFalse(breakdownText.contains("Danh từ"), "Must not leak Vietnamese 'Danh từ' in EN UI: " + breakdownText);
+
+                VBox wordsBox = (VBox) tabPane.getTabs().get(1).getContent().lookup("#packWordsContainer");
+                String wordsText = wordsBox.lookupAll(".label").stream()
+                        .filter(javafx.scene.control.Label.class::isInstance)
+                        .map(n -> ((javafx.scene.control.Label) n).getText())
+                        .reduce("", (a, b) -> a + " " + b);
+                assertFalse(wordsText.contains("Danh từ"), "Must not leak Vietnamese POS in EN word cards");
+                assertFalse(wordsText.contains("Tôi là sinh viên đại học"), "Must not leak Vietnamese example in EN UI");
+                assertTrue(wordsText.contains("student"), "Expected English meaning/translation in EN UI");
+
+                // Chuyển lại tiếng Việt (vi): hiển thị Danh từ và bản dịch tiếng Việt có dấu
+                container.getLocalizationManager().setLanguage("vi");
+                return null;
+            });
+
+            waitUntil(() -> runOnFxThread(() -> {
+                TabPane tabPane = (TabPane) rootRef.get().lookup("#libraryTabPane");
+                javafx.scene.layout.FlowPane breakdown = (javafx.scene.layout.FlowPane) tabPane.getTabs().get(1)
+                        .getContent().lookup("#packBreakdownPane");
+                return breakdown != null && breakdown.getChildren().stream()
+                        .filter(javafx.scene.control.Label.class::isInstance)
+                        .map(n -> ((javafx.scene.control.Label) n).getText())
+                        .anyMatch(t -> t.contains("Danh từ"));
+            }), 10_000);
             assertEquals(1, container.getDeckService().listAllDecks().size());
         }
     }

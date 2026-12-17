@@ -1,5 +1,6 @@
 package com.senkoje.presentation.controller;
 
+import com.senkoje.application.service.AppSettingsService;
 import com.senkoje.application.service.CardService;
 import com.senkoje.application.service.DeckService;
 import com.senkoje.domain.model.Deck;
@@ -63,6 +64,7 @@ public class DeckLibraryController implements RefreshableView {
     private final BackgroundTaskExecutor backgroundTaskExecutor;
     private final Clock clock;
     private final LongConsumer onStudyDeck;
+    private AppSettingsService appSettingsService;
 
     private List<DeckRowItem> latestRows = List.of();
     private boolean updatingFilterDisplays = false;
@@ -180,9 +182,41 @@ public class DeckLibraryController implements RefreshableView {
         });
     }
 
+    /**
+     * Gắn dịch vụ cài đặt để khóa Thư viện bộ thẻ theo Ngôn ngữ đang học hiện hành (JA hoặc EN).
+     *
+     * @param appSettingsService dịch vụ cài đặt ứng dụng (có thể null)
+     */
+    public void setAppSettingsService(AppSettingsService appSettingsService) {
+        this.appSettingsService = appSettingsService;
+        applyActiveLearningLanguageControl();
+    }
+
+    private void applyActiveLearningLanguageControl() {
+        if (appSettingsService == null || languageFilterBox == null) {
+            return;
+        }
+        TargetLanguage activeLang = appSettingsService.getLearningLanguage();
+        languageFilterBox.setVisible(false);
+        languageFilterBox.setManaged(false);
+        if (languageFilterLabel != null) {
+            languageFilterLabel.setVisible(false);
+            languageFilterLabel.setManaged(false);
+        }
+        updatingFilterDisplays = true;
+        try {
+            languageFilterBox.setValue(activeLang.name());
+        } finally {
+            updatingFilterDisplays = false;
+        }
+    }
+
     @FXML
     private void handleCreateDeck() {
-        DeckEditorDialog.showAndWait(getWindow(), null, localizationManager, themeManager)
+        TargetLanguage defaultLang = appSettingsService == null
+                ? TargetLanguage.JA
+                : appSettingsService.getLearningLanguage();
+        DeckEditorDialog.showAndWait(getWindow(), null, defaultLang, localizationManager, themeManager)
                 .ifPresent(form -> backgroundTaskExecutor.runAsync(
                         () -> deckService.createDeck(
                                 form.title(),
@@ -198,8 +232,11 @@ public class DeckLibraryController implements RefreshableView {
 
     @Override
     public void refresh() {
+        applyActiveLearningLanguageControl();
         String query = searchField.getText();
-        String langFilter = languageFilterBox.getValue();
+        String langFilter = appSettingsService != null
+                ? appSettingsService.getLearningLanguage().name()
+                : languageFilterBox.getValue();
         String levelFilter = levelFilterBox.getValue();
 
         TargetLanguage targetLanguage = FILTER_ALL.equals(langFilter) || langFilter == null

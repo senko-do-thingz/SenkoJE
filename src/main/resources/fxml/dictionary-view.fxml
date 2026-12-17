@@ -77,7 +77,7 @@
                           styleClass="dictionary-results-list"/>
             </VBox>
 
-            <ScrollPane fx:id="detailScrollPane" fitToWidth="true" hbarPolicy="NEVER"
+            <ScrollPane fx:id="detailScrollPane" fitToWidth="true" hbarPolicy="NEVER" minWidth="380"
                         styleClass="dictionary-detail-scroll">
                 <content>
                     <StackPane fx:id="detailHostPane" styleClass="dictionary-detail-host">

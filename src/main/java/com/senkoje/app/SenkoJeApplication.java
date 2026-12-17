@@ -8,6 +8,7 @@ import com.senkoje.presentation.controller.MainShellController;
 import com.senkoje.presentation.theme.AppIconHelper;
 import com.senkoje.presentation.theme.FontRegistry;
 import com.senkoje.presentation.theme.ThemeManager;
+import com.senkoje.presentation.view.KanjiDetailDialog;
 import com.senkoje.presentation.view.StartupRecoveryDialog;
 import java.io.IOException;
 import java.sql.SQLException;
@@ -70,7 +71,11 @@ public class SenkoJeApplication extends Application {
             primaryStage.setScene(scene);
             primaryStage.setMaximized(windowPrefs.maximized());
 
-            primaryStage.setOnCloseRequest(event -> saveWindowPreferencesAsync(primaryStage));
+            primaryStage.setOnCloseRequest(event -> {
+                saveWindowPreferencesAsync(primaryStage);
+                KanjiDetailDialog.closeAllOpenDialogs();
+            });
+            primaryStage.setOnHidden(event -> KanjiDetailDialog.closeAllOpenDialogs());
             primaryStage.show();
 
             LOGGER.info("Primary stage displayed with theme={} and language={}",

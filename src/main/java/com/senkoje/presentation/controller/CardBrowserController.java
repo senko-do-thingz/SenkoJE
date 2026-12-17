@@ -2,6 +2,7 @@ package com.senkoje.presentation.controller;
 
 import com.senkoje.application.dto.CardExtraData;
 import com.senkoje.application.mapper.CardExtraDataCodec;
+import com.senkoje.application.service.AppSettingsService;
 import com.senkoje.application.service.CardService;
 import com.senkoje.application.service.DeckService;
 import com.senkoje.application.service.DictionaryLookupService;
@@ -11,6 +12,7 @@ import com.senkoje.domain.model.CardExample;
 import com.senkoje.domain.model.CardMeaning;
 import com.senkoje.domain.model.CardType;
 import com.senkoje.domain.model.Deck;
+import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.RefreshableView;
 import com.senkoje.presentation.theme.MotionHelper;
@@ -61,6 +63,7 @@ public class CardBrowserController implements RefreshableView {
     private final CardService cardService;
     private final KanjiLookupService kanjiLookupService;
     private DictionaryLookupService dictionaryLookupService;
+    private AppSettingsService appSettingsService;
     private final LocalizationManager localizationManager;
     private final ThemeManager themeManager;
     private final BackgroundTaskExecutor backgroundTaskExecutor;
@@ -164,6 +167,15 @@ public class CardBrowserController implements RefreshableView {
      */
     public void setDictionaryLookupService(DictionaryLookupService dictionaryLookupService) {
         this.dictionaryLookupService = dictionaryLookupService;
+    }
+
+    /**
+     * Gắn dịch vụ cài đặt để lọc Trình duyệt thẻ theo Ngôn ngữ đang học hiện hành (JA hoặc EN).
+     *
+     * @param appSettingsService dịch vụ cài đặt ứng dụng (có thể null)
+     */
+    public void setAppSettingsService(AppSettingsService appSettingsService) {
+        this.appSettingsService = appSettingsService;
     }
 
     /**
@@ -309,7 +321,16 @@ public class CardBrowserController implements RefreshableView {
 
     @Override
     public void refresh() {
-        backgroundTaskExecutor.runAsync(deckService::listAllDecks, decks -> {
+        backgroundTaskExecutor.runAsync(() -> {
+            List<Deck> allDecks = deckService.listAllDecks();
+            if (appSettingsService == null) {
+                return allDecks;
+            }
+            TargetLanguage activeLang = appSettingsService.getLearningLanguage();
+            return allDecks.stream()
+                    .filter(d -> d.targetLanguage() == activeLang)
+                    .toList();
+        }, decks -> {
             cachedDecks = decks;
             deckTitlesById = new HashMap<>();
             for (Deck deck : decks) {
@@ -334,8 +355,16 @@ public class CardBrowserController implements RefreshableView {
                 : (FILTER_SUSPENDED.equals(statusValue) ? Boolean.TRUE : null);
         String levelValue = levelFilterBox.getValue();
 
+        java.util.Set<Long> allowedDeckIds = new java.util.HashSet<>(deckTitlesById.keySet());
+        boolean filterByLanguage = appSettingsService != null;
+
         backgroundTaskExecutor.runAsync(() -> {
             List<Card> rawCards = cardService.searchCards(deckId, query, cardType, suspendedFilter);
+            if (filterByLanguage) {
+                rawCards = rawCards.stream()
+                        .filter(c -> c.deckId() != null && allowedDeckIds.contains(c.deckId()))
+                        .toList();
+            }
             if (levelValue == null || FILTER_ALL.equals(levelValue)) {
                 return rawCards;
             }
@@ -689,16 +718,20 @@ public class CardBrowserController implements RefreshableView {
         SelectableTextHelper.makeSelectable(meaningLabel);
         previewContentBox.getChildren().add(meaningLabel);
 
-        // Hiển thị dải chip chữ Hán có thể nhấp để tra cứu Kanji ngay trong khung xem trước thẻ
-        VBox kanjiChipSection = KanjiDetailDialog.createKanjiChipSection(
-                card.term(),
-                this::getWindow,
-                kanjiLookupService,
-                dictionaryLookupService,
-                localizationManager,
-                themeManager,
-                backgroundTaskExecutor
-        );
+        // Chỉ hiển thị dải chip chữ Hán khi đang ở chế độ tiếng Nhật (ẩn hoàn toàn trong chế độ tiếng Anh)
+        boolean allowKanjiChips = appSettingsService == null
+                || appSettingsService.getLearningLanguage() == TargetLanguage.JA;
+        VBox kanjiChipSection = allowKanjiChips
+                ? KanjiDetailDialog.createKanjiChipSection(
+                        card.term(),
+                        this::getWindow,
+                        kanjiLookupService,
+                        dictionaryLookupService,
+                        localizationManager,
+                        themeManager,
+                        backgroundTaskExecutor
+                )
+                : null;
         if (kanjiChipSection != null) {
             previewContentBox.getChildren().add(kanjiChipSection);
         }

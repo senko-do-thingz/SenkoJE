@@ -77,6 +77,47 @@ class TtsManagerTest {
         assertEquals(2.0, persisted.speechRate(), 0.001);
         assertEquals("ja-voice-1", persisted.japaneseVoice());
         assertEquals("en-voice-2", persisted.englishVoice());
+
+        // Xác minh previewVoice gọi stop() trước và dùng đúng giọng/tốc độ chưa lưu
+        java.util.concurrent.atomic.AtomicReference<TtsPlaybackRequest> captured =
+                new java.util.concurrent.atomic.AtomicReference<>();
+        java.util.concurrent.atomic.AtomicInteger stopCalls = new java.util.concurrent.atomic.AtomicInteger(0);
+        TtsService recordingProvider = new TtsService() {
+            @Override
+            public String getProviderId() {
+                return "system";
+            }
+
+            @Override
+            public TtsAvailability checkAvailability() {
+                return new TtsAvailability(true, "system", "tts.status.ready", "");
+            }
+
+            @Override
+            public List<TtsVoice> listVoices(TargetLanguage language) {
+                return List.of();
+            }
+
+            @Override
+            public TtsPlaybackResult speak(TtsPlaybackRequest request) {
+                captured.set(request);
+                return new TtsPlaybackResult(true, "system", "tts.status.played", "");
+            }
+
+            @Override
+            public void stop() {
+                stopCalls.incrementAndGet();
+            }
+        };
+        TtsManager previewManager = new TtsManager(
+                settingsService, recordingProvider, new UnsupportedTtsProvider(), new UnsupportedTtsProvider());
+        TtsPlaybackResult previewResult = previewManager.previewVoice(
+                "system", "Hello, I am Microsoft Zira, nice to meet you.", TargetLanguage.EN, 1.4, "Microsoft Zira");
+        assertTrue(previewResult.succeeded());
+        assertEquals(1, stopCalls.get(), "previewVoice must call stop() first to avoid overlapping audio");
+        assertEquals("Hello, I am Microsoft Zira, nice to meet you.", captured.get().text());
+        assertEquals("Microsoft Zira", captured.get().preferredVoice());
+        assertEquals(1.4, captured.get().speechRate(), 0.001);
     }
 
     private record StubTtsService(String providerId, boolean available) implements TtsService {

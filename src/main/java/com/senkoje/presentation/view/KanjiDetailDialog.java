@@ -7,18 +7,25 @@ import com.senkoje.domain.model.KanjiDataSource;
 import com.senkoje.domain.model.KanjiInfo;
 import com.senkoje.presentation.component.KanjiStrokeOrderView;
 import com.senkoje.presentation.i18n.LocalizationManager;
+import com.senkoje.presentation.theme.AppIconHelper;
 import com.senkoje.presentation.theme.MotionHelper;
 import com.senkoje.presentation.theme.SakuraHoverEffectHelper;
 import com.senkoje.presentation.theme.SelectableTextHelper;
 import com.senkoje.presentation.theme.SmoothScrollHelper;
 import com.senkoje.presentation.theme.ThemeManager;
 import com.senkoje.presentation.util.BackgroundTaskExecutor;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Supplier;
+import javafx.beans.value.ChangeListener;
 import javafx.geometry.Pos;
+import javafx.geometry.Rectangle2D;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
@@ -41,7 +48,10 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import javafx.stage.Modality;
+import javafx.stage.Screen;
+import javafx.stage.Stage;
 import javafx.stage.Window;
 
 /**
@@ -55,6 +65,12 @@ public final class KanjiDetailDialog {
     public static final double DIALOG_PREF_HEIGHT = 680.0;
     public static final double DIALOG_MIN_WIDTH = 480.0;
     public static final double DIALOG_MIN_HEIGHT = 460.0;
+    public static final String DIALOG_PANE_STYLE_CLASS = "kanji-detail-dialog-pane";
+
+    private static final double CASCADE_OFFSET_PX = 28.0;
+    private static final Color DARK_CANVAS_FILL = Color.web("#12101B");
+    private static final Color LIGHT_CANVAS_FILL = Color.web("#FAF7FB");
+    private static final Map<String, KanjiDialogHandle> OPEN_DIALOGS = new LinkedHashMap<>();
 
     private KanjiDetailDialog() {
     }
@@ -81,7 +97,9 @@ public final class KanjiDetailDialog {
     }
 
     /**
-     * Mở hộp thoại chi tiết chữ Hán kèm danh sách từ vựng ví dụ từ từ điển ngoại tuyến (nếu được cung cấp).
+     * Mở cửa sổ chi tiết chữ Hán ở chế độ không khóa cửa sổ chính (non-modal multi-window).
+     * Nếu chữ Hán đã có cửa sổ đang mở, tự động đưa cửa sổ đó lên phía trước thay vì tạo bản sao;
+     * nếu là chữ Hán mới, mở cửa sổ riêng biệt lệch bậc gọn gàng để đối chiếu song song.
      */
     public static void show(
             Window owner,
@@ -92,17 +110,73 @@ public final class KanjiDetailDialog {
             BackgroundTaskExecutor backgroundTaskExecutor,
             DictionaryLookupService dictionaryLookupService
     ) {
+        if (kanjiChar == null || kanjiChar.isBlank()) {
+            return;
+        }
+        String trimmedKanji = kanjiChar.trim();
+        KanjiDialogHandle existing = OPEN_DIALOGS.get(trimmedKanji);
+        if (existing != null && existing.dialog().isShowing()) {
+            bringDialogToFront(existing.dialog());
+            return;
+        }
+        OPEN_DIALOGS.remove(trimmedKanji);
+
+        int cascadeIndex = OPEN_DIALOGS.size();
+        Window anchorWindow = findLastOpenWindow(owner);
+
         KanjiDialogHandle handle = createDialog(
                 owner,
-                kanjiChar,
+                trimmedKanji,
                 kanjiLookupService,
                 localizationManager,
                 themeManager,
                 backgroundTaskExecutor,
                 dictionaryLookupService
         );
-        if (handle != null) {
-            handle.dialog().showAndWait();
+        if (handle == null) {
+            return;
+        }
+
+        OPEN_DIALOGS.put(trimmedKanji, handle);
+        if (cascadeIndex > 0) {
+            applyCascadePosition(handle.dialog(), anchorWindow, cascadeIndex);
+        }
+        handle.dialog().show();
+    }
+
+    /**
+     * Trả về số lượng cửa sổ chi tiết chữ Hán đang mở đồng thời.
+     *
+     * @return số cửa sổ Kanji đang hiển thị trong bộ theo dõi
+     */
+    public static int getOpenDialogCount() {
+        return OPEN_DIALOGS.size();
+    }
+
+    /**
+     * Tra cứu thực thể cửa sổ chi tiết chữ Hán đang mở theo ký tự Kanji.
+     *
+     * @param kanjiChar ký tự chữ Hán cần tra cứu
+     * @return tay cầm cửa sổ đang mở nếu tồn tại
+     */
+    public static Optional<KanjiDialogHandle> getOpenDialog(String kanjiChar) {
+        if (kanjiChar == null || kanjiChar.isBlank()) {
+            return Optional.empty();
+        }
+        return Optional.ofNullable(OPEN_DIALOGS.get(kanjiChar.trim()));
+    }
+
+    /**
+     * Đóng sạch toàn bộ cửa sổ chi tiết chữ Hán đang mở (thuận tiện cho dọn dẹp kiểm thử hoặc thoát ứng dụng).
+     */
+    public static void closeAllOpenDialogs() {
+        List<KanjiDialogHandle> snapshot = new ArrayList<>(OPEN_DIALOGS.values());
+        OPEN_DIALOGS.clear();
+        for (KanjiDialogHandle handle : snapshot) {
+            handle.content().strokeOrderView().stopAnimation();
+            if (handle.dialog().isShowing()) {
+                handle.dialog().close();
+            }
         }
     }
 
@@ -147,13 +221,37 @@ public final class KanjiDetailDialog {
         Dialog<Void> dialog = new Dialog<>();
         dialog.setTitle(localizationManager.get("kanji.dialog.title", trimmedKanji));
         dialog.setResizable(true);
-        dialog.initModality(Modality.WINDOW_MODAL);
-        if (owner != null) {
-            dialog.initOwner(owner);
-        }
+        // Không gọi initOwner để mỗi cửa sổ Kanji là cửa sổ độc lập có nút Thu nhỏ (-) và thẻ phụ riêng trên thanh tác vụ
+        dialog.initModality(Modality.NONE);
 
         DialogPane dialogPane = dialog.getDialogPane();
+        if (!dialogPane.getStyleClass().contains(DIALOG_PANE_STYLE_CLASS)) {
+            dialogPane.getStyleClass().add(DIALOG_PANE_STYLE_CLASS);
+        }
         themeManager.applyTheme(dialogPane);
+
+        // Đồng bộ ngay màu nền Scene và biểu tượng ứng dụng để tránh nháy trắng khi mở cửa sổ mới
+        Runnable syncSceneAndIcons = () -> {
+            Scene dialogScene = dialogPane.getScene();
+            if (dialogScene != null) {
+                dialogScene.setFill(resolveThemeCanvasFill(themeManager));
+                if (dialogScene.getWindow() instanceof Stage stage) {
+                    AppIconHelper.applyAppIcons(stage);
+                }
+            }
+        };
+        dialogPane.sceneProperty().addListener((obs, oldScene, newScene) -> {
+            if (newScene != null) {
+                newScene.setFill(resolveThemeCanvasFill(themeManager));
+                newScene.windowProperty().addListener((wObs, oldWin, newWin) -> {
+                    if (newWin instanceof Stage stage) {
+                        AppIconHelper.applyAppIcons(stage);
+                    }
+                });
+                syncSceneAndIcons.run();
+            }
+        });
+        syncSceneAndIcons.run();
 
         ButtonType closeType = new ButtonType(
                 localizationManager.get("common.close"), ButtonBar.ButtonData.CANCEL_CLOSE);
@@ -176,7 +274,7 @@ public final class KanjiDetailDialog {
 
         dialogPane.setContent(scrollPane);
         SakuraHoverEffectHelper.installCursorGlowInSubtree(
-                content.root(), "secondary-button", "kanji-step-frame", "kanji-chip");
+                content.root(), "study-detail-block", "secondary-button", "kanji-step-frame", "kanji-chip");
         MotionHelper.installSmoothDropdownsInSubtree(dialogPane);
         SmoothScrollHelper.installInSubtree(dialogPane);
         dialogPane.setPrefWidth(DIALOG_PREF_WIDTH);
@@ -184,9 +282,79 @@ public final class KanjiDetailDialog {
         dialogPane.setMinWidth(DIALOG_MIN_WIDTH);
         dialogPane.setMinHeight(DIALOG_MIN_HEIGHT);
 
-        dialog.setOnShown(event -> MotionHelper.animateDialogOpen(dialogPane));
-        dialog.setOnHidden(event -> content.strokeOrderView().stopAnimation());
-        return new KanjiDialogHandle(dialog, scrollPane, content);
+        KanjiDialogHandle handle = new KanjiDialogHandle(dialog, scrollPane, content);
+
+        // Cập nhật chủ đề Sáng/Tối trực tiếp cho các cửa sổ Kanji đang mở và tự gỡ bỏ khi đóng
+        ChangeListener<String> themeListener = (obs, oldTheme, newTheme) -> {
+            themeManager.applyTheme(dialogPane);
+            syncSceneAndIcons.run();
+            SakuraHoverEffectHelper.resetAllTrackedGlows();
+        };
+        themeManager.themeProperty().addListener(themeListener);
+
+        dialog.setOnShowing(event -> syncSceneAndIcons.run());
+        dialog.setOnShown(event -> {
+            syncSceneAndIcons.run();
+            MotionHelper.animateDialogOpen(dialogPane);
+        });
+        dialog.setOnHidden(event -> {
+            content.strokeOrderView().stopAnimation();
+            themeManager.themeProperty().removeListener(themeListener);
+            OPEN_DIALOGS.remove(trimmedKanji, handle);
+        });
+        return handle;
+    }
+
+    private static Color resolveThemeCanvasFill(ThemeManager themeManager) {
+        return themeManager != null && "light".equalsIgnoreCase(themeManager.getCurrentTheme())
+                ? LIGHT_CANVAS_FILL
+                : DARK_CANVAS_FILL;
+    }
+
+    private static void bringDialogToFront(Dialog<Void> dialog) {
+        if (dialog == null || dialog.getDialogPane() == null || dialog.getDialogPane().getScene() == null) {
+            return;
+        }
+        Window window = dialog.getDialogPane().getScene().getWindow();
+        if (window instanceof Stage stage) {
+            if (stage.isIconified()) {
+                stage.setIconified(false);
+            }
+            stage.toFront();
+            stage.requestFocus();
+        } else if (window != null) {
+            window.requestFocus();
+        }
+    }
+
+    private static Window findLastOpenWindow(Window fallbackOwner) {
+        Window latest = null;
+        for (KanjiDialogHandle handle : OPEN_DIALOGS.values()) {
+            if (handle.dialog().isShowing()
+                    && handle.dialog().getDialogPane() != null
+                    && handle.dialog().getDialogPane().getScene() != null) {
+                latest = handle.dialog().getDialogPane().getScene().getWindow();
+            }
+        }
+        return latest != null ? latest : fallbackOwner;
+    }
+
+    private static void applyCascadePosition(Dialog<Void> dialog, Window anchorWindow, int cascadeIndex) {
+        Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
+        double baseX = anchorWindow != null && !Double.isNaN(anchorWindow.getX())
+                ? anchorWindow.getX() + CASCADE_OFFSET_PX
+                : bounds.getMinX() + 80.0 + (cascadeIndex * CASCADE_OFFSET_PX);
+        double baseY = anchorWindow != null && !Double.isNaN(anchorWindow.getY())
+                ? anchorWindow.getY() + CASCADE_OFFSET_PX
+                : bounds.getMinY() + 60.0 + (cascadeIndex * CASCADE_OFFSET_PX);
+
+        double maxX = Math.max(bounds.getMinX(), bounds.getMaxX() - DIALOG_PREF_WIDTH);
+        double maxY = Math.max(bounds.getMinY(), bounds.getMaxY() - DIALOG_PREF_HEIGHT);
+        double clampedX = Math.max(bounds.getMinX() + 16.0, Math.min(baseX, maxX));
+        double clampedY = Math.max(bounds.getMinY() + 16.0, Math.min(baseY, maxY));
+
+        dialog.setX(clampedX);
+        dialog.setY(clampedY);
     }
 
     /**

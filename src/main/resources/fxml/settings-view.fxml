@@ -45,6 +45,14 @@
                 <VBox fx:id="appearanceTabPane" spacing="0" visible="false" managed="false">
                     <HBox styleClass="settings-row" alignment="CENTER_LEFT" spacing="16">
                         <VBox spacing="2" HBox.hgrow="ALWAYS">
+                            <Label fx:id="learningLanguageFieldLabel" styleClass="settings-row-title"/>
+                            <Label fx:id="learningLanguageHintLabel" styleClass="muted-label" wrapText="true"/>
+                        </VBox>
+                        <ComboBox fx:id="learningLanguageComboBox" prefWidth="240"/>
+                    </HBox>
+
+                    <HBox styleClass="settings-row" alignment="CENTER_LEFT" spacing="16">
+                        <VBox spacing="2" HBox.hgrow="ALWAYS">
                             <Label fx:id="languageFieldLabel" styleClass="settings-row-title"/>
                             <Label fx:id="appearanceSectionLabel" styleClass="muted-label"/>
                         </VBox>
@@ -98,12 +106,12 @@
 
                 <!-- Tab 2: Từ điển & Kanji -->
                 <VBox fx:id="dictionaryTabPane" spacing="0" visible="false" managed="false">
-                    <VBox styleClass="settings-row" spacing="4">
+                    <VBox fx:id="kanjiHeaderRow" styleClass="settings-row" spacing="4">
                         <Label fx:id="kanjiSectionLabel" styleClass="settings-row-title"/>
                         <Label fx:id="kanjiNoteLabel" styleClass="muted-label" wrapText="true"/>
                     </VBox>
 
-                    <HBox styleClass="settings-row" alignment="CENTER_LEFT" spacing="16">
+                    <HBox fx:id="kanjiToggleRow" styleClass="settings-row" alignment="CENTER_LEFT" spacing="16">
                         <CheckBox fx:id="onlineKanjiLookupCheckBox" styleClass="settings-switch" HBox.hgrow="ALWAYS"/>
                     </HBox>
 
@@ -133,14 +141,18 @@
                                 minorTickCount="4" showTickLabels="true" showTickMarks="true" prefWidth="280"/>
                     </HBox>
 
-                    <HBox styleClass="settings-row" alignment="CENTER_LEFT" spacing="16">
+                    <HBox fx:id="jaVoiceRow" styleClass="settings-row" alignment="CENTER_LEFT" spacing="12">
                         <Label fx:id="jaVoiceFieldLabel" styleClass="settings-row-title" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-                        <ComboBox fx:id="jaVoiceComboBox" prefWidth="280"/>
+                        <ComboBox fx:id="jaVoiceComboBox" prefWidth="240"/>
+                        <Button fx:id="previewJaVoiceButton" styleClass="secondary-button" minWidth="-Infinity"
+                                onAction="#handlePreviewJaVoice"/>
                     </HBox>
 
-                    <HBox styleClass="settings-row" alignment="CENTER_LEFT" spacing="16">
+                    <HBox fx:id="enVoiceRow" styleClass="settings-row" alignment="CENTER_LEFT" spacing="12">
                         <Label fx:id="enVoiceFieldLabel" styleClass="settings-row-title" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-                        <ComboBox fx:id="enVoiceComboBox" prefWidth="280"/>
+                        <ComboBox fx:id="enVoiceComboBox" prefWidth="240"/>
+                        <Button fx:id="previewEnVoiceButton" styleClass="secondary-button" minWidth="-Infinity"
+                                onAction="#handlePreviewEnVoice"/>
                     </HBox>
 
                     <VBox styleClass="settings-row-last" spacing="8">

@@ -1399,6 +1399,29 @@
     -fx-text-fill: #DB2777;
 }
 
+.kanji-detail-dialog-pane {
+    -fx-background-color: -senko-bg-app;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+
+.kanji-detail-dialog-pane > .content {
+    -fx-background-color: -senko-bg-app;
+    -fx-padding: 0;
+}
+
+.kanji-detail-dialog-pane > .button-bar {
+    -fx-background-color: -senko-bg-app;
+    -fx-padding: 10 22 14 22;
+}
+
+.kanji-detail-dialog-pane .kanji-dialog-scroll,
+.kanji-detail-dialog-pane .kanji-dialog-scroll > .viewport {
+    -fx-background-color: -senko-bg-app;
+    -fx-background: -senko-bg-app;
+}
+
 .kanji-dialog-root {
     -fx-background-color: -senko-bg-app;
     -fx-padding: 20 22 20 22;
@@ -2171,29 +2194,58 @@
     -fx-border-width: 1;
     -fx-border-radius: 10;
     -fx-background-radius: 10;
-    -fx-padding: 0 2 0 2;
+    -fx-padding: 0;
+    -fx-min-height: 36;
+    -fx-pref-height: 36;
 }
 
 .audio-group-button {
-    -fx-background-color: transparent;
-    -fx-border-color: transparent -senko-border transparent transparent;
+    -fx-background-color: #FFF5F9;
+    -fx-background-insets: 0;
+    -fx-background-radius: 9 0 0 9;
+    -fx-border-color: transparent -senko-border-strong transparent transparent;
     -fx-border-width: 0 1 0 0;
+    -fx-border-insets: 0;
     -fx-text-fill: -senko-text-primary;
     -fx-font-weight: 600;
-    -fx-padding: 6 12 6 12;
+    -fx-padding: 0 13 0 13;
+    -fx-min-height: 34;
+    -fx-pref-height: 34;
+    -fx-max-height: Infinity;
     -fx-graphic-text-gap: 6;
     -fx-cursor: hand;
 }
 
 .audio-group-button:hover {
-    -fx-background-color: #FFF1F6;
+    -fx-background-color: #FFE4F0;
     -fx-background-radius: 9 0 0 9;
+}
+
+.audio-group-button:pressed {
+    -fx-background-color: #FBCFE8;
+    -fx-background-radius: 9 0 0 9;
+}
+
+.audio-group-speed {
+    -fx-padding: 0;
+    -fx-min-height: 34;
+    -fx-pref-height: 34;
 }
 
 .audio-group-speed .tts-speed-selector {
     -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0 9 9 0;
     -fx-border-color: transparent;
-    -fx-pref-height: 30;
+    -fx-border-width: 0;
+    -fx-min-height: 34;
+    -fx-pref-height: 34;
+    -fx-max-height: Infinity;
+}
+
+.audio-group-speed .tts-speed-selector:hover {
+    -fx-background-color: #FFF1F6;
+    -fx-background-radius: 0 9 9 0;
 }
 
 /* Layout 3: Thẻ khởi động ôn tập căn giữa trọng tâm */

@@ -116,6 +116,37 @@ public class TtsManager {
     }
 
     /**
+     * Nghe thử trực tiếp một giọng đọc và tốc độ cụ thể (kể cả khi chưa nhấn Lưu cài đặt),
+     * tự động dừng phát âm đang chạy trước đó để tránh chồng âm thanh.
+     *
+     * @param providerId mã nhà cung cấp ("system", "bundled", "unsupported")
+     * @param text câu mẫu cần phát thử
+     * @param language ngôn ngữ đích (JA hoặc EN)
+     * @param speechRate tốc độ đọc mong muốn (sẽ tự chuẩn hóa trong [0.5, 2.0])
+     * @param voiceId mã giọng đọc cần thử (rỗng nếu dùng giọng mặc định hệ thống)
+     * @return kết quả phát âm thử
+     */
+    public TtsPlaybackResult previewVoice(
+            String providerId,
+            String text,
+            TargetLanguage language,
+            double speechRate,
+            String voiceId
+    ) {
+        Objects.requireNonNull(language, "language must not be null");
+        stop();
+        String normalized = providerId == null ? "" : providerId.trim().toLowerCase(Locale.ROOT);
+        TtsService provider = switch (normalized) {
+            case SystemTtsProvider.PROVIDER_ID -> systemProvider;
+            case BundledOfflineTtsProvider.PROVIDER_ID -> bundledProvider;
+            default -> unsupportedProvider;
+        };
+        double clampedRate = clampSpeechRate(speechRate);
+        String safeVoiceId = voiceId == null ? "" : voiceId.trim();
+        return provider.speak(new TtsPlaybackRequest(text, language, clampedRate, safeVoiceId));
+    }
+
+    /**
      * Đọc tốc độ phát âm TTS hiện tại từ cấu hình ứng dụng.
      *
      * @return tốc độ đọc hiện tại (trong khoảng 0.5 đến 2.0)

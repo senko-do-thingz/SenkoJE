@@ -7,6 +7,7 @@ import com.senkoje.domain.model.Deck;
 import com.senkoje.domain.model.DeckSettings;
 import com.senkoje.domain.model.ReviewLog;
 import com.senkoje.domain.model.StudySession;
+import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.domain.repository.CardRepository;
 import com.senkoje.domain.repository.DeckRepository;
 import com.senkoje.domain.repository.ReviewLogRepository;
@@ -74,7 +75,17 @@ public class AnalyticsService {
      * @return đối tượng DashboardSummary
      */
     public DashboardSummary getDashboardSummary() {
-        return getDashboardSummary(clock.instant());
+        return getDashboardSummary(clock.instant(), null);
+    }
+
+    /**
+     * Tổng hợp chỉ số Dashboard theo ngôn ngữ đang học hiện hành (JA hoặc EN, hoặc null để tổng hợp toàn bộ).
+     *
+     * @param languageFilter ngôn ngữ cần lọc (null để tính tất cả)
+     * @return đối tượng DashboardSummary
+     */
+    public DashboardSummary getDashboardSummary(TargetLanguage languageFilter) {
+        return getDashboardSummary(clock.instant(), languageFilter);
     }
 
     /**
@@ -84,6 +95,17 @@ public class AnalyticsService {
      * @return đối tượng DashboardSummary
      */
     public DashboardSummary getDashboardSummary(Instant asOf) {
+        return getDashboardSummary(asOf, null);
+    }
+
+    /**
+     * Tổng hợp chỉ số Dashboard tại mốc thời gian tường minh kèm tùy chọn lọc theo ngôn ngữ đang học.
+     *
+     * @param asOf mốc thời gian tính toán
+     * @param languageFilter ngôn ngữ cần lọc (null để tính tất cả)
+     * @return đối tượng DashboardSummary
+     */
+    public DashboardSummary getDashboardSummary(Instant asOf, TargetLanguage languageFilter) {
         Objects.requireNonNull(asOf, "asOf must not be null");
         ZoneId zone = clock.getZone();
         LocalDate today = asOf.atZone(zone).toLocalDate();
@@ -91,11 +113,14 @@ public class AnalyticsService {
         Instant todayEndExclusive = today.plusDays(1).atStartOfDay(zone).toInstant();
         Instant todayEndInclusive = todayEndExclusive.minusNanos(1);
 
-        List<Deck> allDecks = deckRepository.findAll();
+        List<Deck> allDecks = deckRepository.findAll().stream()
+                .filter(d -> languageFilter == null || d.targetLanguage() == languageFilter)
+                .toList();
         Map<Long, String> deckTitlesById = new HashMap<>();
         int totalDecks = allDecks.size();
         int cardsDueToday = 0;
         int newCardsAvailable = 0;
+        int totalCards = 0;
 
         for (Deck deck : allDecks) {
             if (deck.id() == null) {
@@ -103,6 +128,7 @@ public class AnalyticsService {
             }
             deckTitlesById.put(deck.id(), deck.title());
             cardsDueToday += reviewStateRepository.findDueByDeckId(deck.id(), asOf).size();
+            totalCards += cardRepository.findByDeckId(deck.id()).size();
 
             int newLimit = deckRepository.findSettingsByDeckId(deck.id())
                     .map(DeckSettings::newCardsPerDay)
@@ -114,8 +140,6 @@ public class AnalyticsService {
                 newCardsAvailable += reviewStateRepository.findNewByDeckId(deck.id(), remainingNewQuota).size();
             }
         }
-
-        int totalCards = cardRepository.search(null, null, null, null).size();
 
         // Đọc toàn bộ nhật ký ôn tập trong 365 ngày gần nhất một lần duy nhất để tính lượt hôm nay, chuỗi ngày và biểu đồ nhiệt
         LocalDate lookbackStartDate = today.minusDays(STREAK_LOOKBACK_DAYS - 1L);

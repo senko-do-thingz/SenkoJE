@@ -583,6 +583,30 @@ class DictionaryControllerUiTest {
                 javafx.scene.control.ScrollPane detailScroll =
                         (javafx.scene.control.ScrollPane) root.lookup("#detailScrollPane");
                 assertEquals(javafx.scene.control.ScrollPane.ScrollBarPolicy.NEVER, detailScroll.getHbarPolicy());
+                assertTrue(detailScroll.getMinWidth() >= 380.0,
+                        "Dictionary right detailScrollPane must enforce minWidth >= 380");
+
+                // 5. Khi tra từ tiếng Anh trong giao diện tiếng Việt, nút Hiện nghĩa tiếng Anh phải ẩn hoàn toàn
+                container.getLocalizationManager().setLanguage("vi");
+                controller.setSearchMode(DictionaryController.SearchMode.EN);
+                controller.search("book");
+                return null;
+            });
+            waitUntil(() -> controller.getSelectedEntry() != null
+                    && controller.getSelectedEntry().language() == DictionaryLanguage.EN);
+
+            runOnFxThread(() -> {
+                ToggleButton toggleBtn = (ToggleButton) root.lookup("#toggleEnglishMeaningButton");
+                assertNotNull(toggleBtn);
+                assertFalse(toggleBtn.isVisible() || toggleBtn.isManaged(),
+                        "toggleEnglishMeaningButton must be hidden when inspecting English dictionary entries");
+
+                // 6. Xác minh chế độ Ngôn ngữ đang học (EN) khóa giao diện Từ điển hoàn toàn sang tiếng Anh
+                container.getAppSettingsService().setLearningLanguage(com.senkoje.domain.model.TargetLanguage.EN);
+                controller.setAppSettingsService(container.getAppSettingsService());
+                assertFalse(root.lookup("#languageComboBox").isVisible(),
+                        "Redundant JA/EN languageComboBox should hide in focused EN learning mode");
+                assertEquals(DictionaryController.SearchMode.EN, controller.getSelectedSearchMode());
                 return null;
             });
         }

@@ -1,6 +1,7 @@
 package com.senkoje.ui;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -138,6 +139,28 @@ class SettingsVoiceUiTest {
                 assertEquals("", enBox.getItems().getFirst().id());
                 assertEquals(3, enBox.getItems().size());
                 assertEquals("Saved Custom Voice", enBox.getValue().id());
+
+                // Kiểm tra mẫu câu nghe thử giọng đọc chính xác
+                assertEquals(
+                        "Hello, I am Microsoft Zira, nice to meet you.",
+                        SettingsController.buildVoicePreviewText(
+                                TargetLanguage.EN,
+                                new VoiceOption("zira", "Microsoft Zira"),
+                                "default voice"
+                        )
+                );
+
+                // Kiểm tra bộ chọn Ngôn ngữ đang học ẩn đúng hàng giọng đọc không thuộc ngôn ngữ đang chọn
+                ComboBox<TargetLanguage> learningBox =
+                        (ComboBox<TargetLanguage>) root.lookup("#learningLanguageComboBox");
+                assertNotNull(learningBox);
+                assertEquals(TargetLanguage.JA, learningBox.getValue());
+                assertTrue(root.lookup("#jaVoiceRow").isVisible());
+                assertFalse(root.lookup("#enVoiceRow").isVisible());
+
+                learningBox.setValue(TargetLanguage.EN);
+                assertFalse(root.lookup("#jaVoiceRow").isVisible());
+                assertTrue(root.lookup("#enVoiceRow").isVisible());
                 return null;
             });
         }

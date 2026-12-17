@@ -66,21 +66,38 @@ public final class DeckEditorDialog {
             LocalizationManager localizationManager,
             ThemeManager themeManager
     ) {
-        return createDialog(owner, existingDeck, localizationManager, themeManager).showAndWait();
+        return createDialog(owner, existingDeck, null, localizationManager, themeManager).showAndWait();
     }
 
     /**
-     * Tạo đối tượng Dialog chỉnh sửa bộ thẻ với bố cục cột rõ ràng và nút theo chủ đề hiện tại.
-     *
-     * @param owner cửa sổ cha
-     * @param existingDeck bộ thẻ hiện có nếu đang chỉnh sửa (null nếu tạo mới)
-     * @param localizationManager trình quản lý đa ngôn ngữ
-     * @param themeManager trình quản lý chủ đề
-     * @return đối tượng Dialog sẵn sàng hiển thị hoặc kiểm thử bố cục
+     * Mở hộp thoại tạo mới hoặc chỉnh sửa bộ thẻ với ngôn ngữ mặc định theo Ngôn ngữ đang học.
+     */
+    public static Optional<DeckFormData> showAndWait(
+            Window owner,
+            Deck existingDeck,
+            TargetLanguage defaultTargetLanguage,
+            LocalizationManager localizationManager,
+            ThemeManager themeManager
+    ) {
+        return createDialog(owner, existingDeck, defaultTargetLanguage, localizationManager, themeManager).showAndWait();
+    }
+
+    public static Dialog<DeckFormData> createDialog(
+            Window owner,
+            Deck existingDeck,
+            LocalizationManager localizationManager,
+            ThemeManager themeManager
+    ) {
+        return createDialog(owner, existingDeck, null, localizationManager, themeManager);
+    }
+
+    /**
+     * Tạo đối tượng Dialog chỉnh sửa bộ thẻ với bố cục cột rõ ràng, ngôn ngữ mặc định tùy chọn và nút theo chủ đề hiện tại.
      */
     public static Dialog<DeckFormData> createDialog(
             Window owner,
             Deck existingDeck,
+            TargetLanguage defaultTargetLanguage,
             LocalizationManager localizationManager,
             ThemeManager themeManager
     ) {
@@ -102,9 +119,12 @@ public final class DeckEditorDialog {
         dialog.getDialogPane().getButtonTypes().setAll(saveButtonType, cancelButtonType);
 
         TextField titleField = new TextField(existingDeck == null ? "" : existingDeck.title());
+        TargetLanguage initialLang = existingDeck != null
+                ? existingDeck.targetLanguage()
+                : (defaultTargetLanguage != null ? defaultTargetLanguage : TargetLanguage.JA);
         ComboBox<TargetLanguage> targetLangBox = new ComboBox<>();
         targetLangBox.getItems().setAll(TargetLanguage.values());
-        targetLangBox.setValue(existingDeck == null ? TargetLanguage.JA : existingDeck.targetLanguage());
+        targetLangBox.setValue(initialLang);
         targetLangBox.setMaxWidth(Double.MAX_VALUE);
 
         ComboBox<DefinitionLanguage> defLangBox = new ComboBox<>();
@@ -115,7 +135,9 @@ public final class DeckEditorDialog {
         ComboBox<String> levelBox = new ComboBox<>();
         levelBox.setEditable(true);
         levelBox.getItems().setAll(STANDARD_LEVEL_CODES);
-        levelBox.setValue(existingDeck == null ? "N5" : existingDeck.level().code());
+        levelBox.setValue(existingDeck == null
+                ? (initialLang == TargetLanguage.EN ? "A1" : "N5")
+                : existingDeck.level().code());
         levelBox.setMaxWidth(Double.MAX_VALUE);
 
         TextArea descriptionArea = new TextArea(

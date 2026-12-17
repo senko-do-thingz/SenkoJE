@@ -224,6 +224,20 @@ class CurriculumLibraryUiTest {
                         .map(n -> ((javafx.scene.control.Label) n).getText())
                         .anyMatch(t -> t.contains("Danh từ"));
             }), 10_000);
+
+            // 8. Xác minh SplitPane bảo vệ minWidth >= 380 cho khung chi tiết bên phải
+            runOnFxThread(() -> {
+                TabPane tabPane = (TabPane) rootRef.get().lookup("#libraryTabPane");
+                javafx.scene.control.ScrollPane grammarDetail = (javafx.scene.control.ScrollPane) tabPane.getTabs().get(0)
+                        .getContent().lookup("#grammarDetailScrollPane");
+                javafx.scene.control.ScrollPane packDetail = (javafx.scene.control.ScrollPane) tabPane.getTabs().get(1)
+                        .getContent().lookup("#packDetailScrollPane");
+                assertNotNull(grammarDetail);
+                assertNotNull(packDetail);
+                assertTrue(grammarDetail.getMinWidth() >= 380.0);
+                assertTrue(packDetail.getMinWidth() >= 380.0);
+                return null;
+            });
             assertEquals(1, container.getDeckService().listAllDecks().size());
         }
     }

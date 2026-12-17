@@ -172,18 +172,19 @@ public final class SakuraHoverEffectHelper {
         });
         target.addEventFilter(ContextMenuEvent.CONTEXT_MENU_REQUESTED, event -> clearCursorGlow(target));
 
-        target.addEventHandler(MouseEvent.MOUSE_ENTERED, event -> {
+        // Dùng bộ lọc sự kiện (addEventFilter) để các nút/vùng con không nuốt sự kiện nhấn hoặc thả chuột
+        target.addEventFilter(MouseEvent.MOUSE_ENTERED, event -> {
             if (!target.isDisabled() && isWindowFocusedOrDetached(target)) {
                 applyCursorGlowAt(target, event.getX(), event.getY());
             }
         });
-        target.addEventHandler(MouseEvent.MOUSE_MOVED, event -> {
+        target.addEventFilter(MouseEvent.MOUSE_MOVED, event -> {
             if (!target.isDisabled() && target.isHover() && isWindowFocusedOrDetached(target)) {
                 applyCursorGlowAt(target, event.getX(), event.getY());
             }
         });
         // Giữ vầng sáng hồng xuyên suốt thao tác nhấn/kéo bôi đen văn bản (không giật về nền xám phẳng)
-        target.addEventHandler(MouseEvent.MOUSE_PRESSED, event -> {
+        target.addEventFilter(MouseEvent.MOUSE_PRESSED, event -> {
             if (!target.isDisabled()
                     && !event.isPopupTrigger()
                     && target.isHover()
@@ -191,14 +192,14 @@ public final class SakuraHoverEffectHelper {
                 applyCursorGlowAt(target, event.getX(), event.getY());
             }
         });
-        target.addEventHandler(MouseEvent.MOUSE_DRAGGED, event -> {
+        target.addEventFilter(MouseEvent.MOUSE_DRAGGED, event -> {
             if (!target.isDisabled()
                     && target.isHover()
                     && isWindowFocusedOrDetached(target)) {
                 applyCursorGlowAt(target, event.getX(), event.getY());
             }
         });
-        target.addEventHandler(MouseEvent.MOUSE_RELEASED, event -> {
+        target.addEventFilter(MouseEvent.MOUSE_RELEASED, event -> {
             if (!target.isDisabled()
                     && target.isHover()
                     && !event.isPopupTrigger()
@@ -208,7 +209,7 @@ public final class SakuraHoverEffectHelper {
                 clearCursorGlow(target);
             }
         });
-        target.addEventHandler(MouseEvent.MOUSE_EXITED, event -> clearCursorGlow(target));
+        target.addEventFilter(MouseEvent.MOUSE_EXITED, event -> clearCursorGlow(target));
     }
 
     /**

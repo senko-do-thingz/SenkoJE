@@ -25,6 +25,7 @@ import java.util.function.Supplier;
 import javafx.beans.value.ChangeListener;
 import javafx.geometry.Pos;
 import javafx.geometry.Rectangle2D;
+import javafx.geometry.VPos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
@@ -273,8 +274,9 @@ public final class KanjiDetailDialog {
         scrollPane.getStyleClass().add("kanji-dialog-scroll");
 
         dialogPane.setContent(scrollPane);
+        // Chỉ gắn vầng sáng con trỏ lên nút và khung tương tác, giữ các hộp chi tiết chỉ đọc nền đen sạch tuyệt đối
         SakuraHoverEffectHelper.installCursorGlowInSubtree(
-                content.root(), "study-detail-block", "secondary-button", "kanji-step-frame", "kanji-chip");
+                content.root(), "secondary-button", "kanji-step-frame", "kanji-chip");
         MotionHelper.installSmoothDropdownsInSubtree(dialogPane);
         SmoothScrollHelper.installInSubtree(dialogPane);
         dialogPane.setPrefWidth(DIALOG_PREF_WIDTH);
@@ -514,8 +516,10 @@ public final class KanjiDetailDialog {
         meaningsValue.setWrapText(true);
         meaningsValue.setMinHeight(Region.USE_PREF_SIZE);
 
-        Label englishMeaningsHeading = new Label(localizationManager.get("kanji.dialog.meaningsEn"));
-        englishMeaningsHeading.getStyleClass().add("dictionary-sub-heading");
+        Label englishMeaningsHeading = new Label("EN");
+        englishMeaningsHeading.getStyleClass().add("inline-meaning-lang-tag");
+        englishMeaningsHeading.setMinWidth(Region.USE_PREF_SIZE);
+        englishMeaningsHeading.setMinHeight(Region.USE_PREF_SIZE);
         englishMeaningsHeading.setVisible(false);
         englishMeaningsHeading.setManaged(false);
 
@@ -527,14 +531,31 @@ public final class KanjiDetailDialog {
         englishMeaningsValue.setVisible(false);
         englishMeaningsValue.setManaged(false);
 
+        // Gom nhãn EN và nghĩa tiếng Anh thành một nhóm để nằm cùng hàng với nghĩa tiếng Việt và chỉ xuống dòng khi thiếu chỗ
+        HBox englishMeaningsBox = new HBox(6, englishMeaningsHeading, englishMeaningsValue);
+        englishMeaningsBox.setId("kanjiDialogEnglishMeaningsBox");
+        englishMeaningsBox.setAlignment(Pos.CENTER_LEFT);
+        englishMeaningsBox.setVisible(false);
+        englishMeaningsBox.setManaged(false);
+
+        FlowPane meaningsFlowPane = new FlowPane(12, 6, meaningsValue, englishMeaningsBox);
+        meaningsFlowPane.setId("kanjiDialogMeaningsFlowPane");
+        meaningsFlowPane.setAlignment(Pos.CENTER_LEFT);
+        meaningsFlowPane.setRowValignment(VPos.CENTER);
+
         VBox meaningsBlock = new VBox(
-                4,
+                6,
                 meaningsHeaderRow,
-                meaningsValue,
-                englishMeaningsHeading,
-                englishMeaningsValue
+                meaningsFlowPane
         );
+        meaningsBlock.setId("kanjiDialogMeaningsBlock");
         meaningsBlock.getStyleClass().add("study-detail-block");
+        meaningsBlock.widthProperty().addListener((obs, oldW, newW) -> {
+            double inner = newW.doubleValue() - meaningsBlock.snappedLeftInset() - meaningsBlock.snappedRightInset();
+            if (inner > 20.0) {
+                meaningsFlowPane.setPrefWrapLength(inner);
+            }
+        });
 
         SelectableTextHelper.makeSelectable(
                 radicalsValue,
@@ -544,7 +565,7 @@ public final class KanjiDetailDialog {
                 englishMeaningsValue
         );
 
-        // Bố trí 4 khối thông tin theo lưới 2x2 gọn gàng để hiển thị đầy đủ không bị cắt xén
+        // Bố trí Âm On/Âm Kun song song hàng đầu, Bộ thủ và Nghĩa toàn chiều rộng để nghĩa Việt/Anh nằm cạnh nhau gọn gàng
         GridPane infoGrid = new GridPane();
         infoGrid.setHgap(10);
         infoGrid.setVgap(10);
@@ -561,10 +582,10 @@ public final class KanjiDetailDialog {
         GridPane.setHgrow(kunyomiBlock, Priority.ALWAYS);
         GridPane.setHgrow(meaningsBlock, Priority.ALWAYS);
 
-        infoGrid.add(radicalsBlock, 0, 0);
-        infoGrid.add(onyomiBlock, 1, 0);
-        infoGrid.add(kunyomiBlock, 0, 1);
-        infoGrid.add(meaningsBlock, 1, 1);
+        infoGrid.add(onyomiBlock, 0, 0);
+        infoGrid.add(kunyomiBlock, 1, 0);
+        infoGrid.add(radicalsBlock, 0, 1, 2, 1);
+        infoGrid.add(meaningsBlock, 0, 2, 2, 1);
 
         // Khối từ vựng ví dụ chứa chữ Hán này (hiển thị khi có DictionaryLookupService)
         VBox exampleWordsBox = new VBox(6);
@@ -669,6 +690,8 @@ public final class KanjiDetailDialog {
                 toggleEnglishButton.setSelected(false);
                 meaningsValue.setText(formatList(info.meanings(), ", ", none));
                 englishMeaningsValue.setText("");
+                englishMeaningsBox.setVisible(false);
+                englishMeaningsBox.setManaged(false);
                 englishMeaningsHeading.setVisible(false);
                 englishMeaningsHeading.setManaged(false);
                 englishMeaningsValue.setVisible(false);
@@ -680,6 +703,8 @@ public final class KanjiDetailDialog {
                 meaningsValue.setText(formatList(info.meaningsVi(), ", ", none));
                 boolean showEn = toggleEnglishButton.isSelected() && !info.meanings().isEmpty();
                 englishMeaningsValue.setText(showEn ? formatList(info.meanings(), ", ", none) : "");
+                englishMeaningsBox.setVisible(showEn);
+                englishMeaningsBox.setManaged(showEn);
                 englishMeaningsHeading.setVisible(showEn);
                 englishMeaningsHeading.setManaged(showEn);
                 englishMeaningsValue.setVisible(showEn);
@@ -688,6 +713,8 @@ public final class KanjiDetailDialog {
                 meaningsValue.setText(formatList(info.meanings(), ", ", none)
                         + " " + localizationManager.get("kanji.dialog.englishFallbackNote"));
                 englishMeaningsValue.setText("");
+                englishMeaningsBox.setVisible(false);
+                englishMeaningsBox.setManaged(false);
                 englishMeaningsHeading.setVisible(false);
                 englishMeaningsHeading.setManaged(false);
                 englishMeaningsValue.setVisible(false);
@@ -695,6 +722,8 @@ public final class KanjiDetailDialog {
             } else {
                 meaningsValue.setText(none);
                 englishMeaningsValue.setText("");
+                englishMeaningsBox.setVisible(false);
+                englishMeaningsBox.setManaged(false);
                 englishMeaningsHeading.setVisible(false);
                 englishMeaningsHeading.setManaged(false);
                 englishMeaningsValue.setVisible(false);

@@ -9,7 +9,10 @@ import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
 import javafx.scene.text.Font;
@@ -92,14 +95,10 @@ public final class SelectableTextHelper {
         label.widthProperty().addListener((obs, oldWidth, newWidth) -> updateMetrics.run());
         label.wrapTextProperty().addListener((obs, oldWrap, newWrap) -> updateMetrics.run());
         label.parentProperty().addListener((obs, oldParent, newParent) -> {
-            if (newParent instanceof Region parentRegion) {
-                parentRegion.widthProperty().addListener((pObs, oldPw, newPw) -> updateMetrics.run());
-                updateMetrics.run();
-            }
+            attachParentMetricListeners(newParent, updateMetrics);
+            updateMetrics.run();
         });
-        if (label.getParent() instanceof Region parentRegion) {
-            parentRegion.widthProperty().addListener((pObs, oldPw, newPw) -> updateMetrics.run());
-        }
+        attachParentMetricListeners(label.getParent(), updateMetrics);
         label.visibleProperty().addListener((obs, oldVisible, newVisible) -> {
             if (Boolean.TRUE.equals(newVisible)) {
                 updateMetrics.run();
@@ -195,37 +194,122 @@ public final class SelectableTextHelper {
         }
     }
 
+    private static void attachParentMetricListeners(Parent parent, Runnable updateMetrics) {
+        if (parent instanceof FlowPane parentFlow) {
+            parentFlow.widthProperty().addListener((obs, oldW, newW) -> updateMetrics.run());
+            parentFlow.prefWrapLengthProperty().addListener((obs, oldWrap, newWrap) -> updateMetrics.run());
+            return;
+        }
+        if (parent instanceof HBox parentHBox) {
+            parentHBox.widthProperty().addListener((obs, oldW, newW) -> updateMetrics.run());
+            parentHBox.parentProperty().addListener((obs, oldGp, newGp) -> {
+                if (newGp instanceof FlowPane ancestorFlow) {
+                    ancestorFlow.widthProperty().addListener((fObs, oldW, newW) -> updateMetrics.run());
+                    ancestorFlow.prefWrapLengthProperty().addListener((fObs, oldWrap, newWrap) -> updateMetrics.run());
+                    updateMetrics.run();
+                }
+            });
+            if (parentHBox.getParent() instanceof FlowPane ancestorFlow) {
+                ancestorFlow.widthProperty().addListener((fObs, oldW, newW) -> updateMetrics.run());
+                ancestorFlow.prefWrapLengthProperty().addListener((fObs, oldWrap, newWrap) -> updateMetrics.run());
+            }
+            return;
+        }
+        if (parent instanceof Region parentRegion) {
+            parentRegion.widthProperty().addListener((obs, oldW, newW) -> updateMetrics.run());
+        }
+    }
+
+    private static double resolveFlowPaneAvailableWidth(FlowPane flowPane, Node child) {
+        double flowWidth = flowPane.getWidth();
+        if (flowWidth <= 20.0) {
+            flowWidth = flowPane.getPrefWrapLength();
+        }
+        if (flowWidth <= 20.0) {
+            return 0.0;
+        }
+        double insets = flowPane.snappedLeftInset() + flowPane.snappedRightInset();
+        if (child instanceof Region childRegion) {
+            insets += childRegion.snappedLeftInset() + childRegion.snappedRightInset();
+        }
+        return Math.max(0.0, flowWidth - insets);
+    }
+
+    private static double resolveInlineFlowCap(Label label) {
+        Parent parent = label.getParent();
+        if (parent instanceof FlowPane parentFlow) {
+            return resolveFlowPaneAvailableWidth(parentFlow, label);
+        }
+        if (parent instanceof HBox parentHBox && parentHBox.getParent() instanceof FlowPane ancestorFlow) {
+            double cap = resolveFlowPaneAvailableWidth(ancestorFlow, parentHBox);
+            if (cap <= 20.0) {
+                return 0.0;
+            }
+            double siblingsWidth = 0.0;
+            int visibleCount = 0;
+            for (Node sibling : parentHBox.getChildren()) {
+                if (!sibling.isManaged() || !sibling.isVisible()) {
+                    continue;
+                }
+                visibleCount++;
+                if (sibling != label) {
+                    double width = sibling.getLayoutBounds().getWidth();
+                    if (width <= 0.0) {
+                        width = sibling.prefWidth(-1);
+                    }
+                    siblingsWidth += Math.max(0.0, width);
+                }
+            }
+            double spacing = visibleCount > 1 ? parentHBox.getSpacing() * (visibleCount - 1) : 0.0;
+            return Math.max(24.0, cap - siblingsWidth - spacing
+                    - label.snappedLeftInset() - label.snappedRightInset());
+        }
+        return 0.0;
+    }
+
     private static void updateAutoMetrics(Label label, TextArea textArea) {
         String content = label.getText();
         Font font = label.getFont() != null ? label.getFont() : Font.getDefault();
 
-        // Đo chiều rộng tự nhiên trên một dòng để các nhãn ngắn nằm trong HBox không đẩy huy hiệu ra xa
+        // Đo chiều rộng tự nhiên trên một dòng để các nhãn ngắn nằm trong FlowPane/HBox không chiếm hết hàng
         Text singleLineProbe = new Text(content == null || content.isEmpty() ? " " : content);
         singleLineProbe.setFont(font);
         double singleLineWidth = Math.ceil(singleLineProbe.getLayoutBounds().getWidth()) + HORIZONTAL_TEXT_PADDING;
 
-        double availableWidth = label.getWidth() - label.snappedLeftInset() - label.snappedRightInset();
-        if (availableWidth <= 20.0 && label.getPrefWidth() > 20.0) {
-            availableWidth = label.getPrefWidth() - label.snappedLeftInset() - label.snappedRightInset();
-        }
-        // Khi nhãn nằm trong VBox, ưu tiên chiều rộng thực tế của VBox cha để không bị khóa ở chiều rộng hẹp cũ
-        if (label.isWrapText() && label.getParent() instanceof javafx.scene.layout.VBox parentVBox) {
-            double parentWidth = parentVBox.getWidth()
-                    - parentVBox.snappedLeftInset()
-                    - parentVBox.snappedRightInset()
-                    - label.snappedLeftInset()
-                    - label.snappedRightInset();
-            if (parentWidth > Math.max(20.0, availableWidth)) {
-                availableWidth = parentWidth;
-            }
-        }
-
+        double inlineFlowCap = resolveInlineFlowCap(label);
         double effectiveWrapWidth = 0.0;
-        if (label.isWrapText() && availableWidth > 20.0 && singleLineWidth > availableWidth) {
-            effectiveWrapWidth = Math.max(24.0, availableWidth - HORIZONTAL_TEXT_PADDING);
-            textArea.setPrefWidth(availableWidth);
+
+        if (inlineFlowCap > 20.0) {
+            // Trong FlowPane/HBox nội tuyến: giữ chiều rộng gọn theo chữ khi đủ chỗ, chỉ xuống dòng khi vượt khung cha
+            if (label.isWrapText() && singleLineWidth > inlineFlowCap) {
+                effectiveWrapWidth = Math.max(24.0, inlineFlowCap - HORIZONTAL_TEXT_PADDING);
+                textArea.setPrefWidth(inlineFlowCap);
+            } else {
+                textArea.setPrefWidth(singleLineWidth);
+            }
         } else {
-            textArea.setPrefWidth(singleLineWidth);
+            double availableWidth = label.getWidth() - label.snappedLeftInset() - label.snappedRightInset();
+            if (availableWidth <= 20.0 && label.getPrefWidth() > 20.0) {
+                availableWidth = label.getPrefWidth() - label.snappedLeftInset() - label.snappedRightInset();
+            }
+            // Khi nhãn nằm trong VBox, ưu tiên chiều rộng thực tế của VBox cha để không bị khóa ở chiều rộng hẹp cũ
+            if (label.isWrapText() && label.getParent() instanceof VBox parentVBox) {
+                double parentWidth = parentVBox.getWidth()
+                        - parentVBox.snappedLeftInset()
+                        - parentVBox.snappedRightInset()
+                        - label.snappedLeftInset()
+                        - label.snappedRightInset();
+                if (parentWidth > Math.max(20.0, availableWidth)) {
+                    availableWidth = parentWidth;
+                }
+            }
+
+            if (label.isWrapText() && availableWidth > 20.0 && singleLineWidth > availableWidth) {
+                effectiveWrapWidth = Math.max(24.0, availableWidth - HORIZONTAL_TEXT_PADDING);
+                textArea.setPrefWidth(availableWidth);
+            } else {
+                textArea.setPrefWidth(singleLineWidth);
+            }
         }
 
         Text heightProbe = new Text(content == null || content.isEmpty() ? " " : content);

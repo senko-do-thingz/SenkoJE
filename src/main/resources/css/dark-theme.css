@@ -657,9 +657,13 @@
 }
 
 /* Văn bản nội dung chỉ đọc hỗ trợ bôi đen và sao chép mà không làm thay đổi bố cục hay chặn cuộn */
+.text-area.selectable-text-area,
+.text-area.selectable-text-area:focused,
 .selectable-text-area,
 .selectable-text-area:focused {
     -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-control-inner-background: transparent;
     -fx-border-color: transparent;
     -fx-border-width: 0;
     -fx-focus-color: transparent;
@@ -673,10 +677,18 @@
     -fx-cursor: text;
 }
 
+.text-area.selectable-text-area .scroll-pane,
+.text-area.selectable-text-area:focused .scroll-pane,
+.text-area.selectable-text-area .scroll-pane .viewport,
+.text-area.selectable-text-area:focused .scroll-pane .viewport,
+.text-area.selectable-text-area .content,
+.text-area.selectable-text-area:focused .content,
 .selectable-text-area .scroll-pane,
 .selectable-text-area .scroll-pane .viewport,
 .selectable-text-area .content {
     -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-control-inner-background: transparent;
     -fx-background-insets: 0;
     -fx-background-radius: 0;
     -fx-border-color: transparent;
@@ -1086,11 +1098,17 @@
 }
 
 .study-detail-block {
-    -fx-background-color: -senko-bg-elevated;
+    -fx-background-color: #151220;
     -fx-border-color: -senko-border;
+    -fx-border-width: 1;
     -fx-border-radius: 12;
     -fx-background-radius: 12;
     -fx-padding: 12 16 12 16;
+}
+
+.study-detail-block:hover {
+    -fx-background-color: #151220;
+    -fx-border-color: rgba(255, 107, 157, 0.42);
 }
 
 .study-detail-heading {
@@ -1725,11 +1743,16 @@
 }
 
 .dictionary-section-card {
-    -fx-background-color: -senko-bg-elevated;
+    -fx-background-color: #151220;
     -fx-border-color: -senko-border;
     -fx-border-width: 1;
     -fx-border-radius: 12;
     -fx-background-radius: 12;
+}
+
+.dictionary-section-card:hover {
+    -fx-background-color: #151220;
+    -fx-border-color: rgba(255, 107, 157, 0.42);
 }
 
 .dictionary-hero-term {
@@ -1800,6 +1823,19 @@
 .dictionary-secondary-meaning {
     -fx-font-size: 14px;
     -fx-text-fill: -senko-text-secondary;
+}
+
+/* Nhãn nhỏ gắn kèm nghĩa tiếng Anh đặt cạnh nghĩa tiếng Việt trên cùng hàng */
+.inline-meaning-lang-tag {
+    -fx-background-color: rgba(255, 255, 255, 0.06);
+    -fx-border-color: -senko-border-strong;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 1 6 1 6;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-muted;
 }
 
 .dictionary-example-sentence {

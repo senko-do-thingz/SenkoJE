@@ -330,13 +330,40 @@ class DictionaryControllerUiTest {
                 assertFalse(secondaryHeadingLbl.isVisible() || secondaryHeadingLbl.isManaged());
                 assertTrue(hanVietBadge.isVisible(), "Han-Viet badge should be visible in vi mode");
 
-                // Bật nút Hiện nghĩa tiếng Anh -> nghĩa tiếng Anh hiển thị ngay lập tức
+                // Bật nút Hiện nghĩa tiếng Anh -> nghĩa tiếng Anh hiển thị ngay lập tức và nằm cạnh nghĩa tiếng Việt khi đủ chỗ
                 toggleBtn.fire();
                 assertTrue(toggleBtn.isSelected());
                 assertTrue(secondaryHeadingLbl.isVisible() && secondaryHeadingLbl.isManaged());
                 assertTrue(secondaryLbl.isVisible() && secondaryLbl.isManaged());
                 assertTrue(secondaryLbl.getText().toLowerCase().contains("school"),
                         "Expected English meaning when toggle ON: " + secondaryLbl.getText());
+
+                root.applyCss();
+                root.layout();
+                javafx.geometry.Bounds dictViBounds = primaryLbl.localToScene(primaryLbl.getBoundsInLocal());
+                javafx.geometry.Bounds dictEnBounds = secondaryLbl.localToScene(secondaryLbl.getBoundsInLocal());
+                assertTrue(Math.abs(dictViBounds.getMinY() - dictEnBounds.getMinY()) < 10.0,
+                        "Short Dictionary VI and EN meanings must sit side-by-side on the same row: viY="
+                                + dictViBounds.getMinY() + ", enY=" + dictEnBounds.getMinY());
+                assertTrue(dictEnBounds.getMinX() > dictViBounds.getMaxX(),
+                        "Dictionary EN meaning must be positioned to the right of VI meaning");
+
+                // Kiểm tra xuống dòng khi nghĩa quá dài không đủ chỗ trên một hàng
+                String originalVi = primaryLbl.getText();
+                String originalEn = secondaryLbl.getText();
+                primaryLbl.setText("Trường học, cơ sở giáo dục đào tạo phổ thông và đại học công lập hoặc tư thục");
+                secondaryLbl.setText("School, educational institution, academy, learning center, training college");
+                root.applyCss();
+                root.layout();
+                javafx.geometry.Bounds longDictVi = primaryLbl.localToScene(primaryLbl.getBoundsInLocal());
+                javafx.geometry.Bounds longDictEn = secondaryLbl.localToScene(secondaryLbl.getBoundsInLocal());
+                assertTrue(longDictEn.getMinY() >= longDictVi.getMaxY() - 2.0,
+                        "Long Dictionary meanings must wrap cleanly onto a second row: viMaxY="
+                                + longDictVi.getMaxY() + ", enMinY=" + longDictEn.getMinY());
+                primaryLbl.setText(originalVi);
+                secondaryLbl.setText(originalEn);
+                root.applyCss();
+                root.layout();
 
                 // Tắt lại nút -> nghĩa tiếng Anh ẩn đi gọn gàng
                 toggleBtn.fire();

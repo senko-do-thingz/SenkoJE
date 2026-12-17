@@ -131,7 +131,7 @@
                                 </FlowPane>
                             </VBox>
 
-                            <VBox spacing="6" styleClass="dictionary-section-card">
+                            <VBox fx:id="meaningsSectionCard" spacing="6" styleClass="dictionary-section-card">
                                 <padding>
                                     <Insets top="11" right="16" bottom="11" left="16"/>
                                 </padding>
@@ -144,12 +144,22 @@
                                                   minWidth="-Infinity"
                                                   onAction="#handleToggleEnglishMeanings"/>
                                 </HBox>
-                                <Label fx:id="primaryMeaningsLabel" styleClass="dictionary-primary-meaning"
-                                       wrapText="true" minHeight="-Infinity"/>
-                                <Label fx:id="secondaryMeaningsHeadingLabel" styleClass="dictionary-sub-heading"
-                                       minHeight="-Infinity" visible="false" managed="false"/>
-                                <Label fx:id="secondaryMeaningsLabel" styleClass="dictionary-secondary-meaning"
-                                       wrapText="true" minHeight="-Infinity" visible="false" managed="false"/>
+                                <FlowPane fx:id="meaningsFlowPane" hgap="12" vgap="6"
+                                          alignment="CENTER_LEFT" rowValignment="CENTER">
+                                    <Label fx:id="primaryMeaningsLabel" styleClass="dictionary-primary-meaning"
+                                           wrapText="true" minHeight="-Infinity"/>
+                                    <HBox fx:id="secondaryMeaningsBox" spacing="6" alignment="CENTER_LEFT"
+                                          visible="false" managed="false">
+                                        <Label fx:id="secondaryMeaningsHeadingLabel"
+                                               styleClass="inline-meaning-lang-tag"
+                                               minWidth="-Infinity" minHeight="-Infinity"
+                                               visible="false" managed="false"/>
+                                        <Label fx:id="secondaryMeaningsLabel"
+                                               styleClass="dictionary-secondary-meaning"
+                                               wrapText="true" minHeight="-Infinity"
+                                               visible="false" managed="false"/>
+                                    </HBox>
+                                </FlowPane>
                             </VBox>
 
                             <VBox fx:id="exampleSectionBox" spacing="6" styleClass="dictionary-section-card">
@@ -230,7 +240,7 @@
                                        wrapText="true" minHeight="-Infinity"/>
                             </VBox>
 
-                            <VBox spacing="6" styleClass="dictionary-section-card">
+                            <VBox fx:id="kanjiDetailMeaningsCard" spacing="6" styleClass="dictionary-section-card">
                                 <padding>
                                     <Insets top="11" right="16" bottom="11" left="16"/>
                                 </padding>
@@ -243,10 +253,23 @@
                                                   minWidth="-Infinity"
                                                   onAction="#handleToggleKanjiEnglishMeanings"/>
                                 </HBox>
-                                <Label fx:id="kanjiDetailPrimaryMeaningsLabel" styleClass="dictionary-primary-meaning"
-                                       wrapText="true" minHeight="-Infinity"/>
-                                <Label fx:id="kanjiDetailSecondaryMeaningsLabel" styleClass="dictionary-secondary-meaning"
-                                       wrapText="true" minHeight="-Infinity" visible="false" managed="false"/>
+                                <FlowPane fx:id="kanjiDetailMeaningsFlowPane" hgap="12" vgap="6"
+                                          alignment="CENTER_LEFT" rowValignment="CENTER">
+                                    <Label fx:id="kanjiDetailPrimaryMeaningsLabel"
+                                           styleClass="dictionary-primary-meaning"
+                                           wrapText="true" minHeight="-Infinity"/>
+                                    <HBox fx:id="kanjiDetailSecondaryMeaningsBox" spacing="6" alignment="CENTER_LEFT"
+                                          visible="false" managed="false">
+                                        <Label fx:id="kanjiDetailSecondaryMeaningsHeadingLabel"
+                                               styleClass="inline-meaning-lang-tag"
+                                               minWidth="-Infinity" minHeight="-Infinity"
+                                               visible="false" managed="false"/>
+                                        <Label fx:id="kanjiDetailSecondaryMeaningsLabel"
+                                               styleClass="dictionary-secondary-meaning"
+                                               wrapText="true" minHeight="-Infinity"
+                                               visible="false" managed="false"/>
+                                    </HBox>
+                                </FlowPane>
                             </VBox>
 
                             <VBox fx:id="kanjiDetailRadicalsBox" spacing="6" styleClass="dictionary-section-card">

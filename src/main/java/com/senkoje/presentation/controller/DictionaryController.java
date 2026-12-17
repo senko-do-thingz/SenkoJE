@@ -222,10 +222,19 @@ public class DictionaryController implements RefreshableView {
     private Label meaningsHeadingLabel;
 
     @FXML
+    private VBox meaningsSectionCard;
+
+    @FXML
+    private FlowPane meaningsFlowPane;
+
+    @FXML
     private ToggleButton toggleEnglishMeaningButton;
 
     @FXML
     private Label primaryMeaningsLabel;
+
+    @FXML
+    private HBox secondaryMeaningsBox;
 
     @FXML
     private Label secondaryMeaningsHeadingLabel;
@@ -303,10 +312,22 @@ public class DictionaryController implements RefreshableView {
     private Label kanjiDetailMeaningsHeadingLabel;
 
     @FXML
+    private VBox kanjiDetailMeaningsCard;
+
+    @FXML
+    private FlowPane kanjiDetailMeaningsFlowPane;
+
+    @FXML
     private ToggleButton toggleKanjiEnglishMeaningButton;
 
     @FXML
     private Label kanjiDetailPrimaryMeaningsLabel;
+
+    @FXML
+    private HBox kanjiDetailSecondaryMeaningsBox;
+
+    @FXML
+    private Label kanjiDetailSecondaryMeaningsHeadingLabel;
 
     @FXML
     private Label kanjiDetailSecondaryMeaningsLabel;
@@ -505,6 +526,10 @@ public class DictionaryController implements RefreshableView {
         MotionHelper.installTactileFeedback(addToDeckButton);
         MotionHelper.installTactileFeedback(addKanjiToDeckButton);
         MotionHelper.installTactileFeedback(speakExampleButton);
+
+        // Đồng bộ độ rộng quấn dòng của FlowPane nghĩa Việt/Anh theo kích thước thẻ chứa
+        bindInlineMeaningsWrapLength(meaningsSectionCard, meaningsFlowPane);
+        bindInlineMeaningsWrapLength(kanjiDetailMeaningsCard, kanjiDetailMeaningsFlowPane);
 
         // Cho phép bôi đen và sao chép toàn bộ nội dung từ vựng và chữ Hán trong Từ điển
         SelectableTextHelper.makeSelectable(
@@ -1296,6 +1321,20 @@ public class DictionaryController implements RefreshableView {
         MotionHelper.animateContentSwap(kanjiDetailContentBox);
     }
 
+    private void bindInlineMeaningsWrapLength(VBox containerCard, FlowPane flowPane) {
+        if (containerCard == null || flowPane == null) {
+            return;
+        }
+        containerCard.widthProperty().addListener((obs, oldW, newW) -> {
+            double innerWidth = newW.doubleValue()
+                    - containerCard.snappedLeftInset()
+                    - containerCard.snappedRightInset();
+            if (innerWidth > 20.0) {
+                flowPane.setPrefWrapLength(innerWidth);
+            }
+        });
+    }
+
     private void updateKanjiMeaningsSection(KanjiInfo info) {
         boolean viLocale = isVietnameseLocale();
         if (viLocale) {
@@ -1304,24 +1343,59 @@ public class DictionaryController implements RefreshableView {
             if (viText.isBlank() && !enText.isBlank()) {
                 kanjiDetailMeaningsHeadingLabel.setText(localizationManager.get("dictionary.detail.meaningsEnFallback"));
                 kanjiDetailPrimaryMeaningsLabel.setText(enText);
-                kanjiDetailSecondaryMeaningsLabel.setText("");
-                kanjiDetailSecondaryMeaningsLabel.setVisible(false);
-                kanjiDetailSecondaryMeaningsLabel.setManaged(false);
+                setInlineSecondaryMeaning(
+                        kanjiDetailSecondaryMeaningsBox,
+                        kanjiDetailSecondaryMeaningsHeadingLabel,
+                        kanjiDetailSecondaryMeaningsLabel,
+                        false,
+                        ""
+                );
             } else {
                 kanjiDetailMeaningsHeadingLabel.setText(localizationManager.get("dictionary.detail.meaningsVi"));
                 kanjiDetailPrimaryMeaningsLabel.setText(viText);
                 boolean revealEn = showEnglishMeanings && !enText.isBlank();
-                kanjiDetailSecondaryMeaningsLabel.setText(revealEn ? enText : "");
-                kanjiDetailSecondaryMeaningsLabel.setVisible(revealEn);
-                kanjiDetailSecondaryMeaningsLabel.setManaged(revealEn);
+                setInlineSecondaryMeaning(
+                        kanjiDetailSecondaryMeaningsBox,
+                        kanjiDetailSecondaryMeaningsHeadingLabel,
+                        kanjiDetailSecondaryMeaningsLabel,
+                        revealEn,
+                        enText
+                );
             }
         } else {
             // Chế độ giao diện tiếng Anh: chỉ hiển thị nghĩa tiếng Anh, tuyệt đối không hiển thị tiếng Việt
             kanjiDetailMeaningsHeadingLabel.setText(localizationManager.get("dictionary.detail.meaningsEn"));
             kanjiDetailPrimaryMeaningsLabel.setText(joinMeanings(info.meanings()));
-            kanjiDetailSecondaryMeaningsLabel.setText("");
-            kanjiDetailSecondaryMeaningsLabel.setVisible(false);
-            kanjiDetailSecondaryMeaningsLabel.setManaged(false);
+            setInlineSecondaryMeaning(
+                    kanjiDetailSecondaryMeaningsBox,
+                    kanjiDetailSecondaryMeaningsHeadingLabel,
+                    kanjiDetailSecondaryMeaningsLabel,
+                    false,
+                    ""
+            );
+        }
+    }
+
+    private static void setInlineSecondaryMeaning(
+            HBox groupBox,
+            Label tagLabel,
+            Label valueLabel,
+            boolean visible,
+            String text
+    ) {
+        if (groupBox != null) {
+            groupBox.setVisible(visible);
+            groupBox.setManaged(visible);
+        }
+        if (tagLabel != null) {
+            tagLabel.setText(visible ? "EN" : "");
+            tagLabel.setVisible(visible);
+            tagLabel.setManaged(visible);
+        }
+        if (valueLabel != null) {
+            valueLabel.setText(visible ? text : "");
+            valueLabel.setVisible(visible);
+            valueLabel.setManaged(visible);
         }
     }
 
@@ -1543,12 +1617,13 @@ public class DictionaryController implements RefreshableView {
                 // Dự phòng an toàn cho kết quả trực tuyến chưa có bản dịch tiếng Việt
                 meaningsHeadingLabel.setText(localizationManager.get("dictionary.detail.meaningsEnFallback"));
                 primaryMeaningsLabel.setText(enText);
-                secondaryMeaningsHeadingLabel.setText("");
-                secondaryMeaningsLabel.setText("");
-                secondaryMeaningsHeadingLabel.setVisible(false);
-                secondaryMeaningsHeadingLabel.setManaged(false);
-                secondaryMeaningsLabel.setVisible(false);
-                secondaryMeaningsLabel.setManaged(false);
+                setInlineSecondaryMeaning(
+                        secondaryMeaningsBox,
+                        secondaryMeaningsHeadingLabel,
+                        secondaryMeaningsLabel,
+                        false,
+                        ""
+                );
             } else {
                 meaningsHeadingLabel.setText(localizationManager.get("dictionary.detail.meaningsVi"));
                 primaryMeaningsLabel.setText(viText);
@@ -1556,14 +1631,13 @@ public class DictionaryController implements RefreshableView {
                 boolean revealEn = showEnglishMeanings
                         && entry.language() == DictionaryLanguage.JA
                         && !enText.isBlank();
-                secondaryMeaningsHeadingLabel.setText(revealEn
-                        ? localizationManager.get("dictionary.detail.meaningsEn")
-                        : "");
-                secondaryMeaningsLabel.setText(revealEn ? enText : "");
-                secondaryMeaningsHeadingLabel.setVisible(revealEn);
-                secondaryMeaningsHeadingLabel.setManaged(revealEn);
-                secondaryMeaningsLabel.setVisible(revealEn);
-                secondaryMeaningsLabel.setManaged(revealEn);
+                setInlineSecondaryMeaning(
+                        secondaryMeaningsBox,
+                        secondaryMeaningsHeadingLabel,
+                        secondaryMeaningsLabel,
+                        revealEn,
+                        enText
+                );
             }
         } else {
             // Chế độ giao diện tiếng Anh: tuyệt đối không hiển thị nghĩa tiếng Việt
@@ -1572,12 +1646,13 @@ public class DictionaryController implements RefreshableView {
             primaryMeaningsLabel.setText(enText.isBlank()
                     ? localizationManager.get("dictionary.detail.enUnavailableOffline")
                     : enText);
-            secondaryMeaningsHeadingLabel.setText("");
-            secondaryMeaningsLabel.setText("");
-            secondaryMeaningsHeadingLabel.setVisible(false);
-            secondaryMeaningsHeadingLabel.setManaged(false);
-            secondaryMeaningsLabel.setVisible(false);
-            secondaryMeaningsLabel.setManaged(false);
+            setInlineSecondaryMeaning(
+                    secondaryMeaningsBox,
+                    secondaryMeaningsHeadingLabel,
+                    secondaryMeaningsLabel,
+                    false,
+                    ""
+            );
         }
 
         // Câu ví dụ minh họa

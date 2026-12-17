@@ -338,11 +338,19 @@ class KanjiDetailDialogUiTest {
                         assertFalse(aiStage.getIcons().isEmpty(), "Top-level Kanji Stage must carry app icons");
                     }
 
-                    // Xác minh khối study-detail-block có gắn hiệu ứng ánh hồng và không mất nền khi nhấn
+                    // Xác minh khối study-detail-block KHÔNG gắn hiệu ứng vầng sáng xám/hồng và giữ nền đen sạch #151220
                     javafx.scene.layout.Region meaningsBlock =
-                            (javafx.scene.layout.Region) aiHandle.content().meaningsValue().getParent();
-                    assertTrue(com.senkoje.presentation.theme.SakuraHoverEffectHelper.isCursorGlowInstalled(meaningsBlock),
-                            "study-detail-block must have cursor glow installed");
+                            (javafx.scene.layout.Region) aiHandle.content().root().lookup("#kanjiDialogMeaningsBlock");
+                    assertNotNull(meaningsBlock, "kanjiDialogMeaningsBlock must exist");
+                    assertFalse(com.senkoje.presentation.theme.SakuraHoverEffectHelper.isCursorGlowInstalled(meaningsBlock),
+                            "study-detail-block must not install radial cursor glow");
+                    aiHandle.dialog().getDialogPane().applyCss();
+                    aiHandle.dialog().getDialogPane().layout();
+                    assertNotNull(meaningsBlock.getBackground(), "study-detail-block must have solid dark background");
+                    assertFalse(meaningsBlock.getBackground().getFills().isEmpty());
+                    assertEquals(javafx.scene.paint.Color.web("#151220"),
+                            meaningsBlock.getBackground().getFills().getFirst().getFill(),
+                            "Dark mode study-detail-block must render deep dark #151220 surface without gray tint");
 
                     // Gọi show lại với "愛" phải tái sử dụng cửa sổ hiện có, không mở cửa sổ thứ 3
                     KanjiDetailDialog.show(
@@ -364,6 +372,71 @@ class KanjiDetailDialogUiTest {
                     return null;
                 });
             }
+        }
+    }
+
+    @Test
+    void shouldDisplayEnglishMeaningSideBySideWhenShortAndWrapWhenLongOrNarrow() throws Exception {
+        Path dbPath = tempDir.resolve("kanji-dialog-inline-en.db");
+        AppDataPathResolver resolver = new AppDataPathResolver("Windows 11", tempDir.toString(), tempDir.toString());
+
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(dbPath, resolver, FIXED_CLOCK)) {
+            LocalizationManager i18n = container.getLocalizationManager();
+            ThemeManager themeManager = container.getThemeManager();
+
+            KanjiDetailDialog.KanjiInspectorContent content = runOnFxThread(() -> {
+                i18n.setLanguage("vi");
+                themeManager.setTheme("dark");
+                KanjiDetailDialog.KanjiInspectorContent built = KanjiDetailDialog.buildContent(
+                        "同",
+                        container.getKanjiLookupService(),
+                        i18n,
+                        container.getBackgroundTaskExecutor()
+                );
+                Scene scene = new Scene(built.root(), KanjiDetailDialog.DIALOG_PREF_WIDTH, 620);
+                themeManager.registerScene(scene);
+                return built;
+            });
+
+            waitUntil(() -> runOnFxThread(() -> content.detailsBox().isVisible()), 5000);
+
+            runOnFxThread(() -> {
+                content.toggleEnglishButton().fire();
+                content.meaningsValue().setText("Cùng nhau");
+                content.englishMeaningsValue().setText("Same, Agree, Equal");
+                content.root().resize(KanjiDetailDialog.DIALOG_PREF_WIDTH, 620);
+                content.root().applyCss();
+                content.root().layout();
+
+                javafx.geometry.Bounds viBounds = content.meaningsValue()
+                        .localToScene(content.meaningsValue().getBoundsInLocal());
+                javafx.geometry.Bounds enBounds = content.englishMeaningsValue()
+                        .localToScene(content.englishMeaningsValue().getBoundsInLocal());
+
+                assertTrue(Math.abs(viBounds.getMinY() - enBounds.getMinY()) < 10.0,
+                        "Short VI and EN meanings must share the same horizontal row at 640px: viY="
+                                + viBounds.getMinY() + ", enY=" + enBounds.getMinY());
+                assertTrue(enBounds.getMinX() > viBounds.getMaxX(),
+                        "English meaning must appear to the right of Vietnamese meaning when space permits");
+
+                // Khi nghĩa dài vượt chiều rộng hộp thoại -> nghĩa tiếng Anh phải tự xuống hàng 2
+                content.meaningsValue().setText(
+                        "Cùng nhau, đồng nhất, tương đồng, giống nhau, đồng thời, chung một ý kiến");
+                content.englishMeaningsValue().setText(
+                        "Same, Agree, Equal, Identical, Simultaneous, Common, Together, Alike");
+                content.root().applyCss();
+                content.root().layout();
+
+                javafx.geometry.Bounds longViBounds = content.meaningsValue()
+                        .localToScene(content.meaningsValue().getBoundsInLocal());
+                javafx.geometry.Bounds longEnBounds = content.englishMeaningsValue()
+                        .localToScene(content.englishMeaningsValue().getBoundsInLocal());
+
+                assertTrue(longEnBounds.getMinY() >= longViBounds.getMaxY() - 2.0,
+                        "Long VI and EN meanings must wrap cleanly onto the second row: viMaxY="
+                                + longViBounds.getMaxY() + ", enMinY=" + longEnBounds.getMinY());
+                return null;
+            });
         }
     }
 

@@ -12,12 +12,16 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 import javafx.application.Platform;
 import javafx.event.Event;
+import javafx.geometry.Bounds;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextArea;
 import javafx.scene.input.ScrollEvent;
+import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
@@ -158,6 +162,58 @@ class SelectableTextHelperTest {
                     "SmoothScrollHelper must scroll enclosing ScrollPane when wheel fires over .selectable-text-area");
             assertTrue(SmoothScrollHelper.getScrollPaneTargetVvalue(scrollPane) > 0.0,
                     "Enclosing ScrollPane targetVvalue must advance smoothly");
+            return null;
+        });
+    }
+
+    @Test
+    void shouldSizeInlineSelectableLabelsCompactlySideBySideInsideFlowPaneAndWrapWhenLong() throws Exception {
+        runOnFxThread(() -> {
+            Label viLabel = new Label("Cùng nhau");
+            viLabel.setWrapText(true);
+            viLabel.setFont(Font.font(14.5));
+
+            Label enTag = new Label("EN");
+            enTag.setMinWidth(Region.USE_PREF_SIZE);
+            Label enLabel = new Label("Same, Agree, Equal");
+            enLabel.setWrapText(true);
+            enLabel.setFont(Font.font(14.0));
+
+            HBox enGroup = new HBox(6, enTag, enLabel);
+            enGroup.setAlignment(Pos.CENTER_LEFT);
+
+            FlowPane flowPane = new FlowPane(12, 6, viLabel, enGroup);
+            flowPane.setAlignment(Pos.CENTER_LEFT);
+            flowPane.setPrefWrapLength(520);
+
+            VBox root = new VBox(flowPane);
+            root.setPrefWidth(520);
+            new Scene(root, 540, 260);
+
+            SelectableTextHelper.makeSelectable(viLabel, enLabel);
+            root.applyCss();
+            root.layout();
+
+            // Khi nghĩa ngắn và đủ chiều rộng, hai nhãn phải nằm ngang trên cùng một hàng
+            Bounds viBounds = viLabel.localToScene(viLabel.getBoundsInLocal());
+            Bounds enBounds = enLabel.localToScene(enLabel.getBoundsInLocal());
+            assertTrue(Math.abs(viBounds.getMinY() - enBounds.getMinY()) < 10.0,
+                    "Short inline labels must sit on the same row: viY=" + viBounds.getMinY()
+                            + ", enY=" + enBounds.getMinY());
+            assertTrue(enBounds.getMinX() > viBounds.getMaxX(),
+                    "English meaning must sit to the right of Vietnamese meaning on the same row");
+
+            // Khi chuỗi dài vượt chiều rộng FlowPane, nhóm tiếng Anh phải xuống dòng gọn gàng
+            viLabel.setText("Cùng nhau, đồng nhất, tương đồng, giống nhau về mặt tính chất và ý nghĩa cơ bản");
+            enLabel.setText("Same, Agree, Equal, Identical, Common, Simultaneous, Together");
+            root.applyCss();
+            root.layout();
+
+            Bounds wrappedVi = viLabel.localToScene(viLabel.getBoundsInLocal());
+            Bounds wrappedEn = enLabel.localToScene(enLabel.getBoundsInLocal());
+            assertTrue(wrappedEn.getMinY() >= wrappedVi.getMaxY() - 2.0,
+                    "Long inline meanings must wrap onto the next row: viMaxY=" + wrappedVi.getMaxY()
+                            + ", enMinY=" + wrappedEn.getMinY());
             return null;
         });
     }

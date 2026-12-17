@@ -566,7 +566,6 @@ public class MainShellController {
                         "focus-card",
                         "session-row-card",
                         "deck-bento-card",
-                        "dictionary-section-card",
                         "dictionary-list-card",
                         "library-pack-card",
                         "kanji-chip",

@@ -498,6 +498,966 @@
           "display_order": 1
         }
       ]
+    },
+    {
+      "term": "analyze",
+      "reading": "/ˈæn.ə.laɪz/",
+      "meaning": "phân tích",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈæn.ə.laɪz/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "phân tích",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to examine something methodically and in detail",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The tokenizer can analyze Japanese sentences without internet access.",
+          "translation": "Bộ tách từ có thể phân tích câu tiếng Nhật mà không cần kết nối mạng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "approach",
+      "reading": "/əˈprəʊtʃ/",
+      "meaning": "cách tiếp cận, hướng giải quyết",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/əˈprəʊtʃ/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "cách tiếp cận, hướng giải quyết",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a way of dealing with a situation or problem",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "An offline-first approach guarantees reliability anywhere.",
+          "translation": "Cách tiếp cận ưu tiên ngoại tuyến đảm bảo độ tin cậy ở mọi nơi.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "clarify",
+      "reading": "/ˈklær.ɪ.faɪ/",
+      "meaning": "làm rõ, làm sáng tỏ",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈklær.ɪ.faɪ/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "làm rõ, làm sáng tỏ",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to make a statement or situation less confused and more comprehensible",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Example sentences help clarify subtle differences in tone.",
+          "translation": "Câu ví dụ giúp làm rõ những khác biệt tinh tế về sắc thái.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "comprehensive",
+      "reading": "/ˌkɒm.prɪˈhen.sɪv/",
+      "meaning": "toàn diện, đầy đủ",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˌkɒm.prɪˈhen.sɪv/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "toàn diện, đầy đủ",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "including or dealing with all or nearly all elements or aspects",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "We need a comprehensive guide covering levels A1 through C2.",
+          "translation": "Chúng ta cần một tài liệu hướng dẫn toàn diện bao phủ từ A1 đến C2.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "consistent",
+      "reading": "/kənˈsɪs.tənt/",
+      "meaning": "nhất quán, kiên định",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/kənˈsɪs.tənt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "nhất quán, kiên định",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "acting or done in the same way over time; compatible",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Consistent daily reviews produce remarkable long-term retention.",
+          "translation": "Việc ôn tập đều đặn hằng ngày mang lại khả năng ghi nhớ dài hạn ấn tượng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "crucial",
+      "reading": "/ˈkruː.ʃəl/",
+      "meaning": "cốt yếu, vô cùng quan trọng",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈkruː.ʃəl/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "cốt yếu, vô cùng quan trọng",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "decisive or critical, especially in the success or failure of something",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Listening to natural audio is crucial for mastering intonation.",
+          "translation": "Nghe âm thanh tự nhiên là yếu tố cốt yếu để làm chủ ngữ điệu.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "efficient",
+      "reading": "/ɪˈfɪʃ.ənt/",
+      "meaning": "hiệu quả cao, tối ưu công sức",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ɪˈfɪʃ.ənt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "hiệu quả cao, tối ưu công sức",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "achieving maximum productivity with minimum wasted effort",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "FSRS-6 schedules reviews in an efficient, personalized way.",
+          "translation": "FSRS-6 lên lịch ôn tập một cách hiệu quả và cá nhân hóa.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "enhance",
+      "reading": "/ɪnˈhɑːns/",
+      "meaning": "nâng cao, tăng cường",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ɪnˈhɑːns/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "nâng cao, tăng cường",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to intensify, increase, or further improve the quality or value of",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Kanji stroke animations enhance visual memory.",
+          "translation": "Hoạt ảnh thứ tự nét Kanji giúp tăng cường trí nhớ hình ảnh.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "essential",
+      "reading": "/ɪˈsen.ʃəl/",
+      "meaning": "thiết yếu, cần thiết",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ɪˈsen.ʃəl/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "thiết yếu, cần thiết",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "absolutely necessary; extremely important",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Core collocations are essential for sounding natural in English.",
+          "translation": "Các cụm từ kết hợp cốt lõi là điều thiết yếu để nói tiếng Anh tự nhiên.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "evaluate",
+      "reading": "/ɪˈvæl.ju.eɪt/",
+      "meaning": "đánh giá, ước lượng",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ɪˈvæl.ju.eɪt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "đánh giá, ước lượng",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to form an idea of the amount, number, or value of; assess",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Use the analytics dashboard to evaluate your weekly retention.",
+          "translation": "Sử dụng bảng thống kê để đánh giá tỷ lệ ghi nhớ hằng tuần của bạn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "flexible",
+      "reading": "/ˈflek.sə.bəl/",
+      "meaning": "linh hoạt, mềm dẻo",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈflek.sə.bəl/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "linh hoạt, mềm dẻo",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "capable of bending easily or adapting to different needs",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Flexible Romaji search lets you type without macrons.",
+          "translation": "Tìm kiếm Romaji linh hoạt cho phép bạn gõ mà không cần dấu trường âm.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "implement",
+      "reading": "/ˈɪm.plɪ.ment/",
+      "meaning": "triển khai, thực thi",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈɪm.plɪ.ment/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "triển khai, thực thi",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to put a decision, plan, or system into effect",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "We will implement full-text search using SQLite FTS5.",
+          "translation": "Chúng tôi sẽ triển khai tìm kiếm toàn văn bằng SQLite FTS5.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "perspective",
+      "reading": "/pəˈspek.tɪv/",
+      "meaning": "góc nhìn, quan điểm",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/pəˈspek.tɪv/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "góc nhìn, quan điểm",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a particular attitude toward or way of regarding something",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Learning a second language broadens your cultural perspective.",
+          "translation": "Học thêm một ngoại ngữ giúp mở rộng góc nhìn văn hóa của bạn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "reliable",
+      "reading": "/rɪˈlaɪ.ə.bəl/",
+      "meaning": "đáng tin cậy, ổn định",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/rɪˈlaɪ.ə.bəl/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "đáng tin cậy, ổn định",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "consistently good in quality or performance; able to be trusted",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Local SQLite storage provides fast and reliable data access.",
+          "translation": "Lưu trữ SQLite cục bộ cung cấp khả năng truy xuất dữ liệu nhanh và ổn định.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "draw a conclusion",
+      "reading": "/drɔː ə kənˈkluː.ʒən/",
+      "meaning": "rút ra kết luận",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/drɔː ə kənˈkluː.ʒən/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "rút ra kết luận",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to decide what to believe about something after considering the facts",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Review enough data before you draw a conclusion.",
+          "translation": "Hãy xem xét đủ dữ liệu trước khi rút ra kết luận.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "reach a consensus",
+      "reading": "/riːtʃ ə kənˈsen.səs/",
+      "meaning": "đạt được sự đồng thuận",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/riːtʃ ə kənˈsen.səs/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "đạt được sự đồng thuận",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to arrive at general agreement among a group",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The team managed to reach a consensus on the schema design.",
+          "translation": "Cả nhóm đã đạt được sự đồng thuận về thiết kế lược đồ cơ sở dữ liệu.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "play a vital role",
+      "reading": "/pleɪ ə ˈvaɪ.təl rəʊl/",
+      "meaning": "đóng vai trò then chốt",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/pleɪ ə ˈvaɪ.təl rəʊl/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "đóng vai trò then chốt",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to be extremely important in making something happen",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Daily review plays a vital role in vocabulary mastery.",
+          "translation": "Ôn tập hằng ngày đóng vai trò then chốt trong việc làm chủ từ vựng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "carry out",
+      "reading": "/ˈkær.i aʊt/",
+      "meaning": "tiến hành, thực hiện",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈkær.i aʊt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tiến hành, thực hiện",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to perform or complete a task, experiment, or plan",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "We carried out thorough tests across three operating systems.",
+          "translation": "Chúng tôi đã tiến hành kiểm thử kỹ lưỡng trên cả ba hệ điều hành.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "accountability",
+      "reading": "/əˌkaʊn.təˈbɪl.ə.ti/",
+      "meaning": "trách nhiệm giải trình",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/əˌkaʊn.təˈbɪl.ə.ti/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "trách nhiệm giải trình",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "the fact of being responsible for your decisions and actions",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Clear goals increase accountability across the team.",
+          "translation": "Mục tiêu rõ ràng giúp tăng tính trách nhiệm trong toàn đội.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "breakthrough",
+      "reading": "/ˈbreɪk.θruː/",
+      "meaning": "bước đột phá",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈbreɪk.θruː/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "bước đột phá",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "an important discovery or development that solves a difficult problem",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Scientists announced a major breakthrough in battery life.",
+          "translation": "Các nhà khoa học công bố một bước đột phá lớn về tuổi thọ pin.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "consequence",
+      "reading": "/ˈkɒn.sɪ.kwəns/",
+      "meaning": "hậu quả, kết quả tất yếu",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈkɒn.sɪ.kwəns/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "hậu quả, kết quả tất yếu",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a result of a particular action or situation",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Skipping review sessions has a direct consequence on retention.",
+          "translation": "Bỏ qua các buổi ôn tập gây ảnh hưởng trực tiếp đến khả năng ghi nhớ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "allocate",
+      "reading": "/ˈæl.ə.keɪt/",
+      "meaning": "phân bổ",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈæl.ə.keɪt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "phân bổ",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to officially give a share of time, money, or resources for a purpose",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Allocate thirty minutes each morning to focused reading.",
+          "translation": "Hãy phân bổ ba mươi phút mỗi sáng cho việc đọc tập trung.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "negotiate",
+      "reading": "/nɪˈɡoʊ.ʃi.eɪt/",
+      "meaning": "đàm phán, thương lượng",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/nɪˈɡoʊ.ʃi.eɪt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "đàm phán, thương lượng",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to have formal discussions to reach an agreement",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Both sides met to negotiate fair contract terms.",
+          "translation": "Hai bên đã gặp nhau để thương lượng các điều khoản hợp đồng công bằng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "inevitable",
+      "reading": "/ɪnˈev.ɪ.tə.bəl/",
+      "meaning": "không thể tránh khỏi",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ɪnˈev.ɪ.tə.bəl/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "không thể tránh khỏi",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "certain to happen and unable to be prevented",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Making mistakes is an inevitable part of language learning.",
+          "translation": "Mắc lỗi là một phần không thể tránh khỏi khi học ngoại ngữ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "sustainable",
+      "reading": "/səˈsteɪ.nə.bəl/",
+      "meaning": "bền vững, duy trì lâu dài",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/səˈsteɪ.nə.bəl/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "bền vững, duy trì lâu dài",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "able to continue over a long period without causing harm or burnout",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Build a sustainable study routine you can keep all year.",
+          "translation": "Hãy xây dựng một thói quen học tập bền vững có thể duy trì cả năm.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "predominantly",
+      "reading": "/prɪˈdɒm.ɪ.nənt.li/",
+      "meaning": "chủ yếu, phần lớn",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Adverb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/prɪˈdɒm.ɪ.nənt.li/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "chủ yếu, phần lớn",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "mainly or for the most part",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The archive consists predominantly of historical essays.",
+          "translation": "Kho lưu trữ chủ yếu bao gồm các bài tiểu luận lịch sử.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "benchmark",
+      "reading": "/ˈbentʃ.mɑːrk/",
+      "meaning": "chuẩn mực đối chiếu, mốc đo",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈbentʃ.mɑːrk/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "chuẩn mực đối chiếu, mốc đo",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a standard point of reference against which things are measured",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Mock exams provide a realistic benchmark before test day.",
+          "translation": "Bài thi thử mang lại mốc đối chiếu thực tế trước ngày thi.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "hypothesis",
+      "reading": "/haɪˈpɒθ.ə.sɪs/",
+      "meaning": "giả thuyết",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/haɪˈpɒθ.ə.sɪs/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "giả thuyết",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "an idea or explanation that is tested through study and experiment",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The experiment confirmed their initial hypothesis.",
+          "translation": "Thí nghiệm đã xác nhận giả thuyết ban đầu của họ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "prioritize",
+      "reading": "/praɪˈɒr.ə.taɪz/",
+      "meaning": "ưu tiên",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/praɪˈɒr.ə.taɪz/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "ưu tiên",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to decide which tasks or items are most important and deal with them first",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Prioritize overdue flashcards before adding brand-new decks.",
+          "translation": "Hãy ưu tiên các thẻ đến hạn trước khi thêm bộ thẻ mới.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "transparent",
+      "reading": "/trænˈspær.ənt/",
+      "meaning": "minh bạch, rõ ràng",
+      "card_type": "VOCABULARY",
+      "level": "B2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/trænˈspær.ənt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "minh bạch, rõ ràng",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "open, honest, and easy to understand without hidden elements",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The scoring formula is completely transparent to every learner.",
+          "translation": "Công thức tính điểm hoàn toàn minh bạch với mọi người học.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
     }
   ]
 }

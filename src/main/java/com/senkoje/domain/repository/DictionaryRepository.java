@@ -42,6 +42,23 @@ public interface DictionaryRepository {
     }
 
     /**
+     * Chọn ngẫu nhiên một mục từ theo ngôn ngữ và trình độ tùy chọn, ưu tiên loại trừ mục từ hiện tại
+     * nếu bộ kết quả có từ 2 mục trở lên để tránh lặp lại liên tiếp.
+     *
+     * @param language ngôn ngữ cần chọn (JA hoặc EN)
+     * @param levelCode mã trình độ tùy chọn (null hoặc rỗng để lấy mọi trình độ)
+     * @param excludeEntryKey khóa mục từ cần loại trừ nếu có nhiều hơn 1 kết quả (có thể null)
+     * @return mục từ ngẫu nhiên nếu tìm thấy ít nhất một mục khớp bộ lọc
+     */
+    default Optional<DictionaryEntry> findRandomEntry(
+            DictionaryLanguage language,
+            String levelCode,
+            String excludeEntryKey
+    ) {
+        return Optional.empty();
+    }
+
+    /**
      * Đếm tổng số mục từ hiện có theo ngôn ngữ.
      *
      * @param language ngôn ngữ cần thống kê

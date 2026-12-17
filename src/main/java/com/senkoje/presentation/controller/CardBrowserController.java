@@ -68,6 +68,7 @@ public class CardBrowserController implements RefreshableView {
     private List<Deck> cachedDecks = List.of();
     private Map<Long, String> deckTitlesById = new HashMap<>();
     private boolean updatingDeckFilter = false;
+    private Long pendingDeckFilterId;
 
     @FXML
     private Label titleLabel;
@@ -163,6 +164,16 @@ public class CardBrowserController implements RefreshableView {
      */
     public void setDictionaryLookupService(DictionaryLookupService dictionaryLookupService) {
         this.dictionaryLookupService = dictionaryLookupService;
+    }
+
+    /**
+     * Lọc danh sách thẻ theo một mã bộ thẻ cụ thể (dùng khi mở từ Thư viện học liệu).
+     *
+     * @param deckId mã bộ thẻ cần lọc hiển thị
+     */
+    public void selectDeckFilter(long deckId) {
+        this.pendingDeckFilterId = deckId;
+        refresh();
     }
 
     @FXML
@@ -558,7 +569,10 @@ public class CardBrowserController implements RefreshableView {
     private void populateDeckFilter(List<Deck> decks) {
         updatingDeckFilter = true;
         try {
-            Long previousDeckId = deckFilterBox.getValue() == null ? null : deckFilterBox.getValue().deckId();
+            Long previousDeckId = pendingDeckFilterId != null
+                    ? pendingDeckFilterId
+                    : (deckFilterBox.getValue() == null ? null : deckFilterBox.getValue().deckId());
+            pendingDeckFilterId = null;
             List<DeckFilterOption> options = new ArrayList<>();
             options.add(new DeckFilterOption(null, localizationManager.get("common.all")));
             DeckFilterOption restored = options.getFirst();

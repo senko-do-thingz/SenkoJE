@@ -121,6 +121,33 @@ class SqliteDictionaryRepositoryTest {
         assertEquals("\"test\"*", SqliteDictionaryRepository.buildSafeFtsQuery("(test)"));
     }
 
+    @Test
+    void shouldPickRandomEntryWithLanguageLevelAndExclusionFallback() {
+        repository.upsertBatch(List.of(
+                sampleJaEntry("ja:n5:1", "学生", "がくせい", "N5", "học sinh", "student",
+                        "がくせい", "がくせい", "gakusei", List.of("学", "生")),
+                sampleJaEntry("ja:n5:2", "先生", "せんせい", "N5", "giáo viên", "teacher",
+                        "せんせい", "せんせ", "sensei", List.of("先", "生")),
+                sampleJaEntry("ja:n3:1", "経験", "けいけん", "N3", "kinh nghiệm", "experience",
+                        "けいけん", "けいけん", "keiken", List.of("経", "験")),
+                sampleEnEntry("en:b1:1", "strategy", "/ˈstræt.ə.dʒi/", "B1", "chiến lược", "strategy")
+        ));
+
+        // Khi có >= 2 mục khớp JA + N5, loại trừ mục hiện tại phải trả về mục còn lại
+        var excludedPick = repository.findRandomEntry(DictionaryLanguage.JA, "N5", "ja:n5:1");
+        assertTrue(excludedPick.isPresent());
+        assertEquals("ja:n5:2", excludedPick.get().entryKey());
+
+        // Khi chỉ có đúng 1 mục khớp EN + B1, loại trừ chính nó vẫn fallback an toàn về mục duy nhất đó
+        var singleFallback = repository.findRandomEntry(DictionaryLanguage.EN, "B1", "en:b1:1");
+        assertTrue(singleFallback.isPresent());
+        assertEquals("en:b1:1", singleFallback.get().entryKey());
+
+        // Khi không có mục nào khớp bộ lọc EN + C2 -> trả về Optional.empty() an toàn
+        var emptyPick = repository.findRandomEntry(DictionaryLanguage.EN, "C2", null);
+        assertTrue(emptyPick.isEmpty());
+    }
+
     private static DictionaryEntry sampleJaEntry(
             String key,
             String term,

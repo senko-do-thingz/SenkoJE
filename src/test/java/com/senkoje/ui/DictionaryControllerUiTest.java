@@ -497,6 +497,97 @@ class DictionaryControllerUiTest {
         }
     }
 
+    @Test
+    void shouldPickRandomWordRespectingSelectedLanguageAndLevel(@TempDir Path tempDir) throws Exception {
+        Path dbPath = tempDir.resolve("dictionary-ui-random-word.db");
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                dbPath,
+                new AppDataPathResolver(),
+                Clock.system(ApplicationContainer.DEFAULT_TIMEZONE)
+        )) {
+            LoadedDictionaryView loaded = runOnFxThread(() -> loadDictionaryView(container));
+            DictionaryController controller = loaded.controller();
+            Parent root = loaded.root();
+
+            // 1. Chọn tiếng Nhật + N5 và nhấn nút Ngẫu nhiên
+            runOnFxThread(() -> {
+                controller.setSearchMode(DictionaryController.SearchMode.JA);
+                @SuppressWarnings("unchecked")
+                javafx.scene.control.ComboBox<String> levelBox =
+                        (javafx.scene.control.ComboBox<String>) root.lookup("#levelFilterComboBox");
+                levelBox.setValue("N5");
+                javafx.scene.control.Button randomBtn = (javafx.scene.control.Button) root.lookup("#randomWordButton");
+                assertNotNull(randomBtn, "randomWordButton must exist in dictionary toolbar");
+                randomBtn.fire();
+                return null;
+            });
+            waitUntil(() -> controller.getSelectedEntry() != null
+                    && controller.getSelectedEntry().language() == DictionaryLanguage.JA
+                    && "N5".equals(controller.getSelectedEntry().level()));
+
+            String firstKey = runOnFxThread(() -> {
+                Label termLbl = (Label) root.lookup("#detailTermLabel");
+                assertNotNull(termLbl);
+                assertEquals(controller.getSelectedEntry().term(), termLbl.getText());
+                return controller.getSelectedEntry().entryKey();
+            });
+
+            // 2. Nhấn Ngẫu nhiên lần hai phải chọn ra từ khác không lặp lại liên tiếp
+            runOnFxThread(() -> {
+                javafx.scene.control.Button randomBtn = (javafx.scene.control.Button) root.lookup("#randomWordButton");
+                randomBtn.fire();
+                return null;
+            });
+            waitUntil(() -> controller.getSelectedEntry() != null
+                    && !firstKey.equals(controller.getSelectedEntry().entryKey()));
+
+            // 3. Chuyển sang tiếng Anh + B1 và nhấn Ngẫu nhiên
+            runOnFxThread(() -> {
+                controller.setSearchMode(DictionaryController.SearchMode.EN);
+                @SuppressWarnings("unchecked")
+                javafx.scene.control.ComboBox<String> levelBox =
+                        (javafx.scene.control.ComboBox<String>) root.lookup("#levelFilterComboBox");
+                levelBox.setValue("B1");
+                javafx.scene.control.Button randomBtn = (javafx.scene.control.Button) root.lookup("#randomWordButton");
+                randomBtn.fire();
+                return null;
+            });
+            waitUntil(() -> controller.getSelectedEntry() != null
+                    && controller.getSelectedEntry().language() == DictionaryLanguage.EN
+                    && "B1".equals(controller.getSelectedEntry().level()));
+
+            // 4. Xác minh định dạng dòng cách đọc không lặp (愛[あい]) và SelectableTextHelper giữ nguyên 1 dòng gọn
+            runOnFxThread(() -> {
+                controller.setSearchMode(DictionaryController.SearchMode.JA);
+                @SuppressWarnings("unchecked")
+                javafx.scene.control.ComboBox<String> levelBox =
+                        (javafx.scene.control.ComboBox<String>) root.lookup("#levelFilterComboBox");
+                levelBox.setValue(DictionaryController.LEVEL_ALL);
+                controller.search("ai");
+                return null;
+            });
+            waitUntil(() -> controller.getSelectedEntry() != null
+                    && "愛".equals(controller.getSelectedEntry().term()));
+
+            runOnFxThread(() -> {
+                Label readingLbl = (Label) root.lookup("#detailReadingLabel");
+                assertNotNull(readingLbl);
+                assertEquals("あい", readingLbl.getText(),
+                        "Single-kanji redundant furigana (愛[あい]) must collapse to clean reading あい");
+                javafx.scene.control.TextArea ta =
+                        com.senkoje.presentation.theme.SelectableTextHelper.getSelectableTextArea(readingLbl);
+                assertNotNull(ta);
+                assertTrue(ta.getPrefHeight() <= 40.0,
+                        "Short reading line must stay on a single line without 3-line wrapping, got height " + ta.getPrefHeight());
+
+                javafx.scene.control.ScrollPane detailScroll =
+                        (javafx.scene.control.ScrollPane) root.lookup("#detailScrollPane");
+                assertEquals(javafx.scene.control.ScrollPane.ScrollBarPolicy.NEVER, detailScroll.getHbarPolicy());
+                return null;
+            });
+        }
+    }
+
     private static LoadedDictionaryView loadDictionaryView(ApplicationContainer container) throws Exception {
         DictionaryController controller = new DictionaryController(
                 container.getDictionaryLookupService(),

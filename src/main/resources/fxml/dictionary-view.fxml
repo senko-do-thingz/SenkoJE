@@ -41,6 +41,8 @@
         </StackPane>
         <Button fx:id="searchButton" styleClass="primary-button" minWidth="-Infinity"
                 onAction="#handleSearch"/>
+        <Button fx:id="randomWordButton" styleClass="secondary-button" minWidth="-Infinity"
+                onAction="#handleRandomWord"/>
     </HBox>
 
     <HBox fx:id="statusBar" spacing="10" alignment="CENTER_LEFT">
@@ -75,7 +77,7 @@
                           styleClass="dictionary-results-list"/>
             </VBox>
 
-            <ScrollPane fx:id="detailScrollPane" fitToWidth="true"
+            <ScrollPane fx:id="detailScrollPane" fitToWidth="true" hbarPolicy="NEVER"
                         styleClass="dictionary-detail-scroll">
                 <content>
                     <StackPane fx:id="detailHostPane" styleClass="dictionary-detail-host">
@@ -93,16 +95,16 @@
                         <VBox fx:id="detailContentBox" spacing="10" visible="false" managed="false"
                               styleClass="dictionary-detail-content">
                             <padding>
-                                <Insets top="14" right="18" bottom="16" left="18"/>
+                                <Insets top="14" right="22" bottom="16" left="18"/>
                             </padding>
 
                             <VBox spacing="10" styleClass="dictionary-hero-card">
                                 <HBox alignment="TOP_LEFT" spacing="12">
-                                    <VBox spacing="2" HBox.hgrow="ALWAYS">
+                                    <VBox spacing="2" HBox.hgrow="ALWAYS" minWidth="120">
                                         <Label fx:id="detailReadingLabel" styleClass="dictionary-hero-reading"
-                                               wrapText="true" minHeight="-Infinity"/>
+                                               wrapText="true" maxWidth="Infinity" minHeight="-Infinity"/>
                                         <Label fx:id="detailTermLabel" styleClass="dictionary-hero-term"
-                                               wrapText="true" minHeight="-Infinity"/>
+                                               wrapText="true" maxWidth="Infinity" minHeight="-Infinity"/>
                                     </VBox>
                                     <HBox alignment="CENTER_RIGHT" spacing="8" maxHeight="-Infinity">
                                         <HBox alignment="CENTER_LEFT" styleClass="audio-control-group" maxHeight="-Infinity">
@@ -186,7 +188,7 @@
                         <VBox fx:id="kanjiDetailContentBox" spacing="10" visible="false" managed="false"
                               styleClass="dictionary-detail-content">
                             <padding>
-                                <Insets top="14" right="18" bottom="16" left="18"/>
+                                <Insets top="14" right="22" bottom="16" left="18"/>
                             </padding>
 
                             <VBox spacing="8" styleClass="dictionary-hero-card">

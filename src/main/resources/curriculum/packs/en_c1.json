@@ -498,6 +498,966 @@
           "display_order": 1
         }
       ]
+    },
+    {
+      "term": "concise",
+      "reading": "/kənˈsaɪs/",
+      "meaning": "ngắn gọn, súc tích",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/kənˈsaɪs/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "ngắn gọn, súc tích",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "giving a lot of information clearly and in a few words",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Concise definitions make quick dictionary lookups effortless.",
+          "translation": "Các định nghĩa ngắn gọn giúp tra cứu từ điển nhanh chóng và dễ dàng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "nuance",
+      "reading": "/ˈnjuː.ɑːns/",
+      "meaning": "sắc thái tinh tế",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈnjuː.ɑːns/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "sắc thái tinh tế",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a subtle difference in or shade of meaning, expression, or sound",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Reading authentic novels helps you grasp every nuance of meaning.",
+          "translation": "Đọc tiểu thuyết nguyên bản giúp bạn nắm bắt từng sắc thái nghĩa tinh tế.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "paradigm",
+      "reading": "/ˈpær.ə.daɪm/",
+      "meaning": "mô hình chuẩn, hệ mẫu",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈpær.ə.daɪm/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "mô hình chuẩn, hệ mẫu",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a typical example, pattern, or conceptual framework of something",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Local-first software represents a resilient desktop paradigm.",
+          "translation": "Phần mềm ưu tiên cục bộ đại diện cho một mô hình ứng dụng desktop bền vững.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "proficient",
+      "reading": "/prəˈfɪʃ.ənt/",
+      "meaning": "thành thạo, tinh thông",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/prəˈfɪʃ.ənt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "thành thạo, tinh thông",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "competent or skilled in doing or using something",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "He is proficient in reading technical Japanese documentation.",
+          "translation": "Anh ấy thành thạo việc đọc tài liệu kỹ thuật bằng tiếng Nhật.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "rigorous",
+      "reading": "/ˈrɪɡ.ər.əs/",
+      "meaning": "nghiêm ngặt, chặt chẽ",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈrɪɡ.ər.əs/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "nghiêm ngặt, chặt chẽ",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "extremely thorough, exhaustive, and accurate",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Every release goes through rigorous automated verification.",
+          "translation": "Mỗi bản phát hành đều trải qua quy trình kiểm chứng tự động nghiêm ngặt.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "streamline",
+      "reading": "/ˈstriːm.laɪn/",
+      "meaning": "tinh gọn, tối ưu hóa quy trình",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈstriːm.laɪn/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tinh gọn, tối ưu hóa quy trình",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to make an organization or system more efficient and effective",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "One-click card creation helps streamline your study workflow.",
+          "translation": "Tính năng tạo thẻ một chạm giúp tinh gọn quy trình học tập của bạn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "synthesis",
+      "reading": "/ˈsɪn.θə.sɪs/",
+      "meaning": "sự tổng hợp",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈsɪn.θə.sɪs/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "sự tổng hợp",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "the combination of ideas or elements to form a coherent whole",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Good notes reflect a personal synthesis of grammar and examples.",
+          "translation": "Ghi chú tốt thể hiện sự tổng hợp cá nhân giữa ngữ pháp và ví dụ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "transparent",
+      "reading": "/trænˈspær.ənt/",
+      "meaning": "minh bạch, rõ ràng",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/trænˈspær.ənt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "minh bạch, rõ ràng",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "open, easy to perceive, and free from hidden behavior",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The scheduling parameters remain fully transparent to learners.",
+          "translation": "Các tham số lập lịch luôn hoàn toàn minh bạch với người học.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "versatile",
+      "reading": "/ˈvɜː.sə.taɪl/",
+      "meaning": "đa năng, linh hoạt",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈvɜː.sə.taɪl/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "đa năng, linh hoạt",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "able to adapt or be adapted to many different functions or activities",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "This versatile engine supports both exact and fuzzy queries.",
+          "translation": "Bộ máy đa năng này hỗ trợ cả truy vấn chính xác lẫn truy vấn mở rộng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "bear in mind",
+      "reading": "/beər ɪn maɪnd/",
+      "meaning": "luôn ghi nhớ, cân nhắc kỹ",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/beər ɪn maɪnd/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "luôn ghi nhớ, cân nhắc kỹ",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to remember a fact or piece of information when making a decision",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Bear in mind that context often determines the best translation.",
+          "translation": "Hãy luôn ghi nhớ rằng ngữ cảnh thường quyết định bản dịch phù hợp nhất.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "bridge the gap",
+      "reading": "/brɪdʒ ðə ɡæp/",
+      "meaning": "thu hẹp khoảng cách, kết nối",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/brɪdʒ ðə ɡæp/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "thu hẹp khoảng cách, kết nối",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to reduce a difference or connect two separate things",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Curated starter decks bridge the gap between theory and practice.",
+          "translation": "Các bộ thẻ khởi đầu được tuyển chọn giúp thu hẹp khoảng cách giữa lý thuyết và thực hành.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "shed light on",
+      "reading": "/ʃed laɪt ɒn/",
+      "meaning": "làm sáng tỏ, giúp hiểu rõ hơn",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ʃed laɪt ɒn/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "làm sáng tỏ, giúp hiểu rõ hơn",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to clarify or provide new information about a complex subject",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Etymology notes shed light on why certain kanji share readings.",
+          "translation": "Ghi chú từ nguyên giúp làm sáng tỏ lý do một số chữ Hán có cách đọc giống nhau.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "ambiguity",
+      "reading": "/ˌæm.bɪˈɡjuː.ə.ti/",
+      "meaning": "sự mơ hồ, tính đa nghĩa",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˌæm.bɪˈɡjuː.ə.ti/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "sự mơ hồ, tính đa nghĩa",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "the quality of being open to more than one interpretation",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Good legal writing removes unnecessary ambiguity.",
+          "translation": "Văn bản pháp lý tốt sẽ loại bỏ sự mơ hồ không cần thiết.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "coherence",
+      "reading": "/koʊˈhɪə.rəns/",
+      "meaning": "tính mạch lạc, sự chặt chẽ",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/koʊˈhɪə.rəns/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tính mạch lạc, sự chặt chẽ",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "the quality of being logical, consistent, and clearly connected",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Strong transitions improve the coherence of an academic essay.",
+          "translation": "Các câu chuyển ý tốt giúp tăng tính mạch lạc cho bài luận học thuật.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "consensus",
+      "reading": "/kənˈsen.səs/",
+      "meaning": "sự đồng thuận",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/kənˈsen.səs/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "sự đồng thuận",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a general agreement reached by a group of people",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The panel reached a consensus after three hours of debate.",
+          "translation": "Hội đồng đã đạt được sự đồng thuận sau ba giờ thảo luận.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "credibility",
+      "reading": "/ˌkred.əˈbɪl.ə.ti/",
+      "meaning": "độ tin cậy, uy tín",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˌkred.əˈbɪl.ə.ti/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "độ tin cậy, uy tín",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "the quality of being trusted and believed in",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Accurate citations strengthen the credibility of your research.",
+          "translation": "Trích dẫn chính xác củng cố độ tin cậy cho nghiên cứu của bạn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "discrepancy",
+      "reading": "/dɪˈskrep.ən.si/",
+      "meaning": "sự sai lệch, sự bất nhất",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/dɪˈskrep.ən.si/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "sự sai lệch, sự bất nhất",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "an unexpected difference between two figures, facts, or accounts",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The auditor noticed a minor discrepancy in the final table.",
+          "translation": "Kiểm toán viên phát hiện một sai lệch nhỏ trong bảng tổng kết.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "implication",
+      "reading": "/ˌɪm.plɪˈkeɪ.ʃən/",
+      "meaning": "hàm ý, hệ quả sâu xa",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˌɪm.plɪˈkeɪ.ʃən/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "hàm ý, hệ quả sâu xa",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a likely consequence or indirect suggestion of an action or statement",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "We must examine the long-term implications of this policy.",
+          "translation": "Chúng ta phải xem xét những hệ quả lâu dài của chính sách này.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "precedent",
+      "reading": "/ˈpres.ɪ.dənt/",
+      "meaning": "tiền lệ",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈpres.ɪ.dənt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tiền lệ",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "an earlier event or decision regarded as a guide for future cases",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The court ruling set an important legal precedent.",
+          "translation": "Phán quyết của tòa án đã tạo ra một tiền lệ pháp lý quan trọng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "corroborate",
+      "reading": "/kəˈrɒb.ə.reɪt/",
+      "meaning": "chứng thực, củng cố bằng chứng",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/kəˈrɒb.ə.reɪt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "chứng thực, củng cố bằng chứng",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to confirm or give support to a statement or finding",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Additional field studies corroborate the initial hypothesis.",
+          "translation": "Các nghiên cứu thực địa bổ sung đã củng cố giả thuyết ban đầu.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "inherently",
+      "reading": "/ɪnˈher.ənt.li/",
+      "meaning": "vốn dĩ, về bản chất",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Adverb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ɪnˈher.ənt.li/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "vốn dĩ, về bản chất",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "in a permanent, essential, or characteristic way",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Natural languages are inherently dynamic and evolving.",
+          "translation": "Ngôn ngữ tự nhiên vốn dĩ luôn vận động và biến đổi.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "paradoxically",
+      "reading": "/ˌpær.əˈdɒk.sɪ.kli/",
+      "meaning": "một cách nghịch lý",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Adverb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˌpær.əˈdɒk.sɪ.kli/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "một cách nghịch lý",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "in a seemingly contradictory yet possibly true manner",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Paradoxically, taking short breaks boosts overall study speed.",
+          "translation": "Một cách nghịch lý, việc nghỉ ngắn lại giúp tăng tốc độ học tổng thể.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "autonomy",
+      "reading": "/ɔːˈtɒn.ə.mi/",
+      "meaning": "tính tự chủ",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ɔːˈtɒn.ə.mi/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tính tự chủ",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "the freedom to make your own decisions and govern your own work",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Learner autonomy grows when students choose their own reading materials.",
+          "translation": "Tính tự chủ của người học tăng lên khi họ tự chọn tài liệu đọc.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "trajectory",
+      "reading": "/trəˈdʒek.tər.i/",
+      "meaning": "quỹ đạo, lộ trình phát triển",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/trəˈdʒek.tər.i/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "quỹ đạo, lộ trình phát triển",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "the path followed by a process or development over time",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "His learning trajectory improved steadily after adopting FSRS.",
+          "translation": "Lộ trình học của anh ấy cải thiện vững chắc sau khi áp dụng FSRS.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "reconcile",
+      "reading": "/ˈrek.ən.saɪl/",
+      "meaning": "hòa giải, dung hòa",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈrek.ən.saɪl/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "hòa giải, dung hòa",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to find a way for two different ideas or situations to exist together",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The editor worked to reconcile two conflicting translations.",
+          "translation": "Biên tập viên nỗ lực dung hòa hai bản dịch trái ngược nhau.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "synthesize",
+      "reading": "/ˈsɪn.θə.saɪz/",
+      "meaning": "tổng hợp",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈsɪn.θə.saɪz/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tổng hợp",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to combine different ideas, facts, or elements into a coherent whole",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "A strong conclusion synthesizes all key findings clearly.",
+          "translation": "Phần kết luận tốt sẽ tổng hợp rõ ràng mọi phát hiện chính.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "underscore",
+      "reading": "/ˌʌn.dərˈskɔːr/",
+      "meaning": "nhấn mạnh, làm nổi bật",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˌʌn.dərˈskɔːr/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "nhấn mạnh, làm nổi bật",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to emphasize the importance of something",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "These results underscore the value of daily active recall.",
+          "translation": "Những kết quả này nhấn mạnh giá trị của việc gợi nhớ chủ động hằng ngày.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "indispensable",
+      "reading": "/ˌɪn.dɪˈspen.sə.bəl/",
+      "meaning": "không thể thiếu",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˌɪn.dɪˈspen.sə.bəl/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "không thể thiếu",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "absolutely necessary and impossible to do without",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "A bilingual glossary became indispensable during her thesis work.",
+          "translation": "Bảng thuật ngữ song ngữ trở nên không thể thiếu trong quá trình làm luận văn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "stringent",
+      "reading": "/ˈstrɪn.dʒənt/",
+      "meaning": "nghiêm ngặt, chặt chẽ",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈstrɪn.dʒənt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "nghiêm ngặt, chặt chẽ",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "very strict and demanding exact adherence to rules",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The release pipeline enforces stringent cross-platform quality checks.",
+          "translation": "Quy trình phát hành áp dụng các bước kiểm tra chất lượng đa nền tảng nghiêm ngặt.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "tentative",
+      "reading": "/ˈten.tə.tɪv/",
+      "meaning": "tạm thời, còn thăm dò",
+      "card_type": "VOCABULARY",
+      "level": "C1",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈten.tə.tɪv/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tạm thời, còn thăm dò",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "not certain or fixed; provisional pending further evidence",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "We drafted a tentative schedule for the autumn workshop.",
+          "translation": "Chúng tôi đã phác thảo một lịch trình tạm thời cho hội thảo mùa thu.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
     }
   ]
 }

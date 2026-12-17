@@ -36,6 +36,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicLong;
+import javafx.beans.binding.Bindings;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -49,6 +50,8 @@ import javafx.scene.control.SplitPane;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.Tooltip;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -126,6 +129,9 @@ public class DictionaryController implements RefreshableView {
 
     @FXML
     private Button searchButton;
+
+    @FXML
+    private Button randomWordButton;
 
     @FXML
     private Button searchOnlineButton;
@@ -360,6 +366,7 @@ public class DictionaryController implements RefreshableView {
         configureResultsListView();
         configureKanjiResultsListView();
         configureEnglishMeaningToggles();
+        configureKeyboardShortcuts();
 
         localizationManager.localeProperty().addListener((obs, oldLocale, newLocale) -> refreshLocalizedState());
 
@@ -378,6 +385,13 @@ public class DictionaryController implements RefreshableView {
 
     private void configureActionIconsAndMotion() {
         searchButton.setGraphic(VectorIconHelper.createIcon(Icon.SEARCH, 15.0, "vector-icon-white"));
+        if (randomWordButton != null) {
+            randomWordButton.setGraphic(VectorIconHelper.createIcon(Icon.SHUFFLE, 15.0));
+            Tooltip randomTip = new Tooltip();
+            localizationManager.bindTooltip(randomTip, "dictionary.action.randomWordTooltip");
+            randomWordButton.setTooltip(randomTip);
+            MotionHelper.installTactileFeedback(randomWordButton);
+        }
         if (searchOnlineButton != null) {
             searchOnlineButton.setGraphic(VectorIconHelper.createIcon(Icon.GLOBE, 14.0));
         }
@@ -616,6 +630,107 @@ public class DictionaryController implements RefreshableView {
         showLocalizedStatus(statusKey, false, entries.size());
         resultsListView.getSelectionModel().selectFirst();
         displayEntryDetails(entries.getFirst());
+    }
+
+    private void configureKeyboardShortcuts() {
+        if (rootPane == null) {
+            return;
+        }
+        // Phím tắt Ctrl+Shift+R (hoặc Cmd+Shift+R trên macOS) để chọn nhanh từ ngẫu nhiên không ảnh hưởng nhập liệu
+        rootPane.addEventHandler(KeyEvent.KEY_PRESSED, event -> {
+            if ((event.isControlDown() || event.isMetaDown())
+                    && event.isShiftDown()
+                    && event.getCode() == KeyCode.R) {
+                handleRandomWord();
+                event.consume();
+            }
+        });
+    }
+
+    /**
+     * Chọn ngẫu nhiên một từ vựng ngoại tuyến theo ngôn ngữ và trình độ đang chọn trong thanh công cụ.
+     */
+    @FXML
+    public void handleRandomWord() {
+        SearchMode currentMode = getSelectedSearchMode();
+        if (currentMode == SearchMode.KANJI) {
+            // Nếu đang ở chế độ chữ Hán, chuyển mượt về chế độ tiếng Nhật để hiển thị từ vựng ngẫu nhiên
+            String currentLevel = getSelectedLevelFilter();
+            updatingSelectors = true;
+            try {
+                languageComboBox.setValue(SearchMode.JA);
+                populateLevelOptionsForMode(SearchMode.JA, currentLevel);
+            } finally {
+                updatingSelectors = false;
+            }
+            resultsListView.setVisible(true);
+            resultsListView.setManaged(true);
+            kanjiResultsListView.setVisible(false);
+            kanjiResultsListView.setManaged(false);
+            updatePromptAndPlaceholder();
+        }
+
+        DictionaryLanguage language = getSelectedSearchMode() == SearchMode.EN
+                ? DictionaryLanguage.EN
+                : DictionaryLanguage.JA;
+        String selectedLevel = getSelectedLevelFilter();
+        String effectiveLevel = LEVEL_ALL.equals(selectedLevel) ? null : selectedLevel;
+        String excludeEntryKey = selectedEntry != null ? selectedEntry.entryKey() : null;
+
+        long requestId = searchSequence.incrementAndGet();
+        setLoading(true);
+        showLocalizedStatus("dictionary.status.pickingRandom", false);
+
+        backgroundTaskExecutor.runAsync(
+                () -> dictionaryLookupService.pickRandomEntry(language, effectiveLevel, excludeEntryKey),
+                entryOpt -> {
+                    if (requestId != searchSequence.get()) {
+                        return;
+                    }
+                    setLoading(false);
+                    applyRandomWordResult(entryOpt, effectiveLevel);
+                },
+                error -> {
+                    if (requestId != searchSequence.get()) {
+                        return;
+                    }
+                    setLoading(false);
+                    showLocalizedStatus("dictionary.status.searchFailed", true);
+                }
+        );
+    }
+
+    private void applyRandomWordResult(Optional<DictionaryEntry> entryOpt, String effectiveLevel) {
+        lastEntrySource = OnlineLookupSource.OFFLINE;
+        lastSearchResult = null;
+        lastQueryKanjiMatches = List.of();
+        renderQueryKanjiStrip(List.of());
+        updateRelaxedHintVisibility(false);
+
+        if (entryOpt == null || entryOpt.isEmpty()) {
+            selectedEntry = null;
+            resultsListView.getItems().clear();
+            showEmptyDetailState();
+            updateListPlaceholder(true);
+            showLocalizedStatus("dictionary.status.randomNoMatch", false);
+            return;
+        }
+
+        DictionaryEntry entry = entryOpt.get();
+        resultsListView.setVisible(true);
+        resultsListView.setManaged(true);
+        kanjiResultsListView.setVisible(false);
+        kanjiResultsListView.setManaged(false);
+        resultsListView.getItems().setAll(entry);
+        updateListPlaceholder(true);
+        resultsListView.getSelectionModel().selectFirst();
+        displayEntryDetails(entry);
+
+        if (effectiveLevel != null && !effectiveLevel.isBlank()) {
+            showLocalizedStatus("dictionary.status.randomPickedWithLevel", false, entry.term(), effectiveLevel);
+        } else {
+            showLocalizedStatus("dictionary.status.randomPicked", false, entry.term());
+        }
     }
 
     /**
@@ -1266,18 +1381,7 @@ public class DictionaryController implements RefreshableView {
         detailTermLabel.setText(entry.term());
 
         // Hiển thị cách đọc / Furigana cho tiếng Nhật hoặc phiên âm IPA cho tiếng Anh
-        String readingLine;
-        if (entry.language() == DictionaryLanguage.JA) {
-            if (!entry.furigana().isBlank() && !entry.furigana().equals(entry.term())) {
-                readingLine = entry.reading().isBlank()
-                        ? entry.furigana()
-                        : entry.reading() + "  (" + entry.furigana() + ")";
-            } else {
-                readingLine = entry.reading();
-            }
-        } else {
-            readingLine = entry.ipa();
-        }
+        String readingLine = formatReadingLine(entry);
         boolean hasReadingLine = readingLine != null && !readingLine.isBlank();
         detailReadingLabel.setText(hasReadingLine ? readingLine : "");
         detailReadingLabel.setVisible(hasReadingLine);
@@ -1313,6 +1417,35 @@ public class DictionaryController implements RefreshableView {
         populateKanjiChips(entry);
         detailScrollPane.setVvalue(0.0);
         MotionHelper.animateContentSwap(detailContentBox);
+    }
+
+    /**
+     * Định dạng dòng cách đọc (Hiragana/Furigana cho tiếng Nhật hoặc IPA cho tiếng Anh),
+     * loại bỏ phần ngoặc Furigana dư thừa khi trùng hệt mẫu {@code term[reading]}.
+     *
+     * @param entry mục từ điển cần định dạng cách đọc
+     * @return chuỗi cách đọc gọn gàng để hiển thị trên một dòng
+     */
+    public static String formatReadingLine(DictionaryEntry entry) {
+        if (entry == null) {
+            return "";
+        }
+        if (entry.language() != DictionaryLanguage.JA) {
+            return entry.ipa() == null ? "" : entry.ipa().trim();
+        }
+        String term = entry.term() == null ? "" : entry.term().trim();
+        String reading = entry.reading() == null ? "" : entry.reading().trim();
+        String furigana = entry.furigana() == null ? "" : entry.furigana().trim();
+
+        boolean redundantFurigana = furigana.isBlank()
+                || furigana.equals(term)
+                || furigana.equals(reading)
+                || (!reading.isBlank() && furigana.equals(term + "[" + reading + "]"));
+
+        if (redundantFurigana) {
+            return reading;
+        }
+        return reading.isBlank() ? furigana : reading + "  (" + furigana + ")";
     }
 
     private void updateEntryMeaningAndExampleSection(DictionaryEntry entry) {
@@ -1557,7 +1690,7 @@ public class DictionaryController implements RefreshableView {
     }
 
     private void configureResultsListView() {
-        resultsListView.setCellFactory(listView -> new DictionaryEntryListCell());
+        resultsListView.setCellFactory(listView -> new DictionaryEntryListCell(listView));
         resultsListView.getSelectionModel().selectedItemProperty().addListener((obs, oldEntry, newEntry) -> {
             if (newEntry != null) {
                 displayEntryDetails(newEntry);
@@ -1567,7 +1700,7 @@ public class DictionaryController implements RefreshableView {
     }
 
     private void configureKanjiResultsListView() {
-        kanjiResultsListView.setCellFactory(listView -> new KanjiInfoListCell());
+        kanjiResultsListView.setCellFactory(listView -> new KanjiInfoListCell(listView));
         kanjiResultsListView.getSelectionModel().selectedItemProperty().addListener((obs, oldKanji, newKanji) -> {
             if (newKanji != null) {
                 displayKanjiDetails(newKanji);
@@ -1579,6 +1712,9 @@ public class DictionaryController implements RefreshableView {
         localizationManager.bind(titleLabel, "dictionary.title");
         localizationManager.bind(subtitleLabel, "dictionary.subtitle");
         localizationManager.bind(searchButton, "common.search");
+        if (randomWordButton != null) {
+            localizationManager.bind(randomWordButton, "dictionary.action.randomWord");
+        }
         if (searchOnlineButton != null) {
             localizationManager.bind(searchOnlineButton, "dictionary.action.searchOnline");
         }
@@ -1839,21 +1975,31 @@ public class DictionaryController implements RefreshableView {
         private final Label levelBadge = new Label();
         private final Label meaningLabel = new Label();
 
-        private DictionaryEntryListCell() {
+        private DictionaryEntryListCell(ListView<DictionaryEntry> listView) {
             container.getStyleClass().addAll("dictionary-result-cell", "dictionary-list-card");
             SakuraHoverEffectHelper.installCursorGlow(container);
+            // Giới hạn chiều rộng thẻ gọn trong khung ListView để tự xuống dòng và tránh thanh cuộn ngang / đè viền
+            container.setMinWidth(0.0);
+            container.prefWidthProperty().bind(Bindings.max(0.0, listView.widthProperty().subtract(32)));
+            container.maxWidthProperty().bind(Bindings.max(0.0, listView.widthProperty().subtract(32)));
+
             topRow.setAlignment(Pos.CENTER_LEFT);
             HBox.setHgrow(spacer, Priority.ALWAYS);
 
             termLabel.getStyleClass().add("dictionary-cell-term");
             termLabel.setMinWidth(Region.USE_PREF_SIZE);
             subLabel.getStyleClass().add("dictionary-cell-reading");
+            subLabel.setWrapText(true);
+            subLabel.setMinHeight(Region.USE_PREF_SIZE);
+            subLabel.setMaxWidth(Double.MAX_VALUE);
+            HBox.setHgrow(subLabel, Priority.SOMETIMES);
             levelBadge.getStyleClass().add("dictionary-level-badge");
             levelBadge.setMinWidth(Region.USE_PREF_SIZE);
 
             meaningLabel.getStyleClass().add("dictionary-cell-meaning");
             meaningLabel.setWrapText(true);
             meaningLabel.setMinHeight(Region.USE_PREF_SIZE);
+            meaningLabel.setMaxWidth(Double.MAX_VALUE);
 
             topRow.getChildren().addAll(termLabel, subLabel, spacer, levelBadge);
             container.getChildren().addAll(topRow, meaningLabel);
@@ -1901,9 +2047,14 @@ public class DictionaryController implements RefreshableView {
         private final Label readingsLabel = new Label();
         private final Label meaningLabel = new Label();
 
-        private KanjiInfoListCell() {
+        private KanjiInfoListCell(ListView<KanjiInfo> listView) {
             container.getStyleClass().addAll("dictionary-result-cell", "dictionary-list-card");
             SakuraHoverEffectHelper.installCursorGlow(container);
+            // Giới hạn chiều rộng thẻ chữ Hán gọn trong khung ListView để tự xuống dòng và không sinh thanh cuộn ngang
+            container.setMinWidth(0.0);
+            container.prefWidthProperty().bind(Bindings.max(0.0, listView.widthProperty().subtract(32)));
+            container.maxWidthProperty().bind(Bindings.max(0.0, listView.widthProperty().subtract(32)));
+
             topRow.setAlignment(Pos.CENTER_LEFT);
             HBox.setHgrow(spacer, Priority.ALWAYS);
 
@@ -1917,10 +2068,12 @@ public class DictionaryController implements RefreshableView {
             readingsLabel.getStyleClass().add("dictionary-cell-reading");
             readingsLabel.setWrapText(true);
             readingsLabel.setMinHeight(Region.USE_PREF_SIZE);
+            readingsLabel.setMaxWidth(Double.MAX_VALUE);
 
             meaningLabel.getStyleClass().add("dictionary-cell-meaning");
             meaningLabel.setWrapText(true);
             meaningLabel.setMinHeight(Region.USE_PREF_SIZE);
+            meaningLabel.setMaxWidth(Double.MAX_VALUE);
 
             topRow.getChildren().addAll(kanjiLabel, hanVietLabel, spacer, levelBadge);
             container.getChildren().addAll(topRow, readingsLabel, meaningLabel);

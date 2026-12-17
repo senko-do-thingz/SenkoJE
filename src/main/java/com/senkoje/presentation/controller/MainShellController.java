@@ -265,6 +265,19 @@ public class MainShellController {
     }
 
     /**
+     * Điều hướng sang Trình duyệt thẻ và lọc sẵn theo một bộ thẻ cụ thể.
+     *
+     * @param deckId mã bộ thẻ cần duyệt thẻ
+     */
+    public void openCardBrowserForDeck(long deckId) {
+        navigateTo(NavigationSection.CARD_BROWSER);
+        LoadedView browserView = loadedViews.get(NavigationSection.CARD_BROWSER);
+        if (browserView != null && browserView.controller() instanceof CardBrowserController browserController) {
+            browserController.selectDeckFilter(deckId);
+        }
+    }
+
+    /**
      * Thuộc tính chỉ đọc cho biết thanh bên đang thu gọn hay mở rộng.
      *
      * @return thuộc tính trạng thái thu gọn
@@ -464,6 +477,8 @@ public class MainShellController {
                         this::openStudyForDeck
                 );
                 libraryController.setDictionaryLookupService(container.getDictionaryLookupService());
+                libraryController.setOpenBrowserHandler(this::openCardBrowserForDeck);
+                libraryController.setReviewStateRepository(container.getReviewStateRepository());
                 yield loadFxml("/fxml/curriculum-library-view.fxml", libraryController);
             }
             case CARD_BROWSER -> {
@@ -521,11 +536,8 @@ public class MainShellController {
                 SakuraHoverEffectHelper.installCursorGlowInSubtree(
                         parentRoot,
                         "metric-card",
-                        "card-panel",
-                        "focus-card",
                         "session-row-card",
                         "deck-bento-card",
-                        "dictionary-section-card",
                         "dictionary-list-card",
                         "library-pack-card",
                         "kanji-chip",

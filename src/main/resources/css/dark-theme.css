@@ -662,6 +662,8 @@
     -fx-background-color: transparent;
     -fx-border-color: transparent;
     -fx-border-width: 0;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
     -fx-background-insets: 0;
     -fx-background-radius: 0;
     -fx-padding: 0;
@@ -1613,8 +1615,14 @@
 
 .dictionary-results-list .list-cell {
     -fx-background-color: transparent;
-    -fx-padding: 0 2 10 0;
+    -fx-padding: 0 12 10 0;
     -fx-border-color: transparent;
+}
+
+.dictionary-results-list .scroll-bar:horizontal {
+    -fx-pref-height: 0;
+    -fx-max-height: 0;
+    -fx-opacity: 0;
 }
 
 .dictionary-results-list .list-cell:empty,
@@ -1814,6 +1822,11 @@
     -fx-border-color: transparent;
 }
 
+.dictionary-toggle-button:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
 /* Dải chữ Hán khớp trực tiếp truy vấn trong Từ điển */
 .dictionary-query-kanji-strip {
     -fx-background-color: -senko-bg-surface;
@@ -1918,9 +1931,20 @@
     -fx-text-fill: #FFFFFF;
 }
 
+.library-tab-pane:focused,
 .library-tab-pane .tab:focused {
     -fx-focus-color: transparent;
     -fx-faint-focus-color: transparent;
+}
+
+.library-tab-pane:focused > .tab-header-area > .headers-region > .tab .focus-indicator,
+.library-tab-pane:focused > .tab-header-area > .headers-region > .tab:selected .focus-indicator,
+.library-tab-pane .tab .focus-indicator {
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-background-color: transparent;
 }
 
 .library-pattern-box {
@@ -2205,6 +2229,11 @@
     -fx-effect: dropshadow(gaussian, rgba(255, 107, 157, 0.30), 10, 0, 0, 2);
 }
 
+.segmented-mode-pill:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
 .launcher-deck-scroll {
     -fx-background-color: transparent;
     -fx-border-color: transparent;
@@ -2292,6 +2321,11 @@
     -fx-text-fill: #FFFFFF;
     -fx-font-weight: bold;
     -fx-effect: dropshadow(gaussian, rgba(255, 107, 157, 0.30), 10, 0, 0, 2);
+}
+
+.settings-tab-pill:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
 }
 
 .settings-sheet {

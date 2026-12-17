@@ -19,6 +19,8 @@ import com.senkoje.infrastructure.curriculum.OfflineCurriculumDatasetLoader;
 import com.senkoje.infrastructure.importer.AtomicDeckImporter;
 import com.senkoje.infrastructure.importer.DeckJsonImporter;
 import com.senkoje.infrastructure.importer.DuplicateStrategy;
+import com.senkoje.infrastructure.importer.ImportCandidateCard;
+import com.senkoje.infrastructure.importer.ImportPreviewItem;
 import com.senkoje.infrastructure.importer.ImportPreviewReport;
 import com.senkoje.infrastructure.importer.ImportResult;
 import java.io.IOException;
@@ -32,6 +34,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Dịch vụ ứng dụng điều phối thư viện lý thuyết ngữ pháp ngoại tuyến (N5-N1, A1-C2),
@@ -54,6 +57,7 @@ public class CurriculumLibraryService {
 
     private volatile List<GrammarPoint> cachedGrammarPoints;
     private volatile List<CurriculumPack> cachedPacks;
+    private final Map<String, List<CurriculumPackCardPreview>> cachedPackCards = new ConcurrentHashMap<>();
 
     /**
      * Khởi tạo dịch vụ thư viện học liệu ngoại tuyến.
@@ -121,6 +125,54 @@ public class CurriculumLibraryService {
     }
 
     /**
+     * Bản ghi xem trước một thẻ từ vựng nằm trong gói học liệu có sẵn (phân tích từ DeckJsonImporter).
+     *
+     * @param term từ vựng chính
+     * @param reading cách đọc Hiragana/Katakana hoặc phiên âm IPA
+     * @param meaningVi nghĩa tiếng Việt
+     * @param meaningEn nghĩa tiếng Anh (có thể rỗng)
+     * @param partOfSpeech từ loại
+     * @param levelCode mã trình độ ngôn ngữ
+     * @param notes ghi chú bổ sung (ví dụ Hán-Việt)
+     * @param exampleSentence câu ví dụ minh họa đầu tiên (có thể rỗng)
+     * @param exampleTranslationVi bản dịch tiếng Việt của câu ví dụ đầu tiên (có thể rỗng)
+     * @param exampleTranslationEn bản dịch tiếng Anh của câu ví dụ đầu tiên (có thể rỗng)
+     * @param extraDataJson chuỗi JSON dữ liệu mở rộng để chuyển sang CardEditorDialog
+     * @param meanings danh sách nghĩa song ngữ đầy đủ
+     * @param examples danh sách câu ví dụ đầy đủ
+     */
+    public record CurriculumPackCardPreview(
+            String term,
+            String reading,
+            String meaningVi,
+            String meaningEn,
+            String partOfSpeech,
+            String levelCode,
+            String notes,
+            String exampleSentence,
+            String exampleTranslationVi,
+            String exampleTranslationEn,
+            String extraDataJson,
+            List<CardMeaning> meanings,
+            List<CardExample> examples
+    ) {
+        public CurriculumPackCardPreview {
+            term = term == null ? "" : term;
+            reading = reading == null ? "" : reading;
+            meaningVi = meaningVi == null ? "" : meaningVi;
+            meaningEn = meaningEn == null ? "" : meaningEn;
+            partOfSpeech = partOfSpeech == null ? "" : partOfSpeech;
+            levelCode = levelCode == null ? "" : levelCode;
+            notes = notes == null ? "" : notes;
+            exampleSentence = exampleSentence == null ? "" : exampleSentence;
+            exampleTranslationVi = exampleTranslationVi == null ? "" : exampleTranslationVi;
+            exampleTranslationEn = exampleTranslationEn == null ? "" : exampleTranslationEn;
+            meanings = meanings == null ? List.of() : List.copyOf(meanings);
+            examples = examples == null ? List.of() : List.copyOf(examples);
+        }
+    }
+
+    /**
      * Truy vấn danh sách điểm lý thuyết ngữ pháp có lọc theo ngôn ngữ, trình độ và từ khóa tìm kiếm.
      *
      * @param language ngôn ngữ đích (null để lấy cả JA và EN)
@@ -174,6 +226,23 @@ public class CurriculumLibraryService {
      * @return danh sách trạng thái các gói học liệu
      */
     public List<CurriculumPackStatus> listCurriculumPacks(TargetLanguage language, String levelCode) {
+        return listCurriculumPacks(language, levelCode, null);
+    }
+
+    /**
+     * Lấy danh sách gói bộ thẻ có sẵn kèm trạng thái cài đặt, hỗ trợ lọc theo ngôn ngữ, trình độ
+     * và từ khóa tìm kiếm (khớp tiêu đề, mô tả, chủ đề hoặc từ vựng bên trong gói).
+     *
+     * @param language lọc theo ngôn ngữ đích (null để lấy tất cả)
+     * @param levelCode lọc theo trình độ (null hoặc rỗng để lấy tất cả)
+     * @param searchText từ khóa tìm kiếm tùy chọn (null hoặc rỗng để không lọc)
+     * @return danh sách trạng thái các gói học liệu phù hợp
+     */
+    public List<CurriculumPackStatus> listCurriculumPacks(
+            TargetLanguage language,
+            String levelCode,
+            String searchText
+    ) {
         List<CurriculumPack> packs = getAllPacks();
         Map<String, InstalledCurriculumPack> installedByPackId = new HashMap<>();
         for (InstalledCurriculumPack record : curriculumPackRepository.findAll()) {
@@ -189,12 +258,16 @@ public class CurriculumLibraryService {
         }
 
         String normalizedLevel = levelCode == null ? "" : levelCode.trim().toUpperCase(Locale.ROOT);
+        String normalizedQuery = searchText == null ? "" : searchText.trim().toLowerCase(Locale.ROOT);
         List<CurriculumPackStatus> statuses = new ArrayList<>();
         for (CurriculumPack pack : packs) {
             if (language != null && pack.language() != language) {
                 continue;
             }
             if (!normalizedLevel.isEmpty() && !pack.level().code().equalsIgnoreCase(normalizedLevel)) {
+                continue;
+            }
+            if (!normalizedQuery.isEmpty() && !matchesPackSearch(pack, normalizedQuery)) {
                 continue;
             }
 
@@ -212,6 +285,62 @@ public class CurriculumLibraryService {
             }
         }
         return List.copyOf(statuses);
+    }
+
+    /**
+     * Tìm kiếm siêu dữ liệu một gói học liệu theo mã gói.
+     *
+     * @param packId mã gói học liệu
+     * @return gói học liệu nếu tồn tại
+     */
+    public Optional<CurriculumPack> findPackById(String packId) {
+        if (packId == null || packId.isBlank()) {
+            return Optional.empty();
+        }
+        String normalized = packId.trim();
+        return getAllPacks().stream()
+                .filter(candidate -> candidate.packId().equals(normalized))
+                .findFirst();
+    }
+
+    /**
+     * Nạp lười và lưu đệm danh sách thẻ xem trước bên trong một gói học liệu bằng bộ phân tích DeckJsonImporter sẵn có.
+     *
+     * @param packId mã gói học liệu cần xem trước
+     * @return danh sách bất biến các thẻ xem trước trong gói
+     */
+    public List<CurriculumPackCardPreview> loadPackCardsPreview(String packId) {
+        if (packId == null || packId.isBlank()) {
+            return List.of();
+        }
+        String normalizedPackId = packId.trim();
+        List<CurriculumPackCardPreview> cached = cachedPackCards.get(normalizedPackId);
+        if (cached != null) {
+            return cached;
+        }
+        CurriculumPack pack = findPackById(normalizedPackId)
+                .orElseThrow(() -> new IllegalArgumentException("Unknown curriculum pack: " + normalizedPackId));
+
+        String packJson = datasetLoader.readPackJson(pack);
+        ImportPreviewReport previewReport;
+        try {
+            previewReport = deckJsonImporter.generatePreviewFromString(packJson, Set.of());
+        } catch (IOException exception) {
+            throw new IllegalStateException(
+                    "Failed to parse bundled curriculum pack preview JSON: " + normalizedPackId, exception);
+        }
+
+        List<CurriculumPackCardPreview> previews = new ArrayList<>(previewReport.items().size());
+        for (ImportPreviewItem item : previewReport.items()) {
+            ImportCandidateCard card = item.card();
+            if (card == null || !item.isValid()) {
+                continue;
+            }
+            previews.add(toCardPreview(card, pack.level().code()));
+        }
+        List<CurriculumPackCardPreview> immutable = List.copyOf(previews);
+        cachedPackCards.put(normalizedPackId, immutable);
+        return immutable;
     }
 
     /**
@@ -261,8 +390,9 @@ public class CurriculumLibraryService {
             throw new IllegalStateException("Bundled curriculum pack failed validation: " + normalizedPackId);
         }
 
-        // Nhập nguyên tử bằng DuplicateStrategy.SKIP để bảo toàn tuyệt đối các thẻ người dùng
-        ImportResult importResult = atomicDeckImporter.executeImport(previewReport, null, DuplicateStrategy.SKIP);
+        // Nhập nguyên tử bằng DuplicateStrategy.SKIP, đồng thời khử trùng lặp câu ví dụ song ngữ cho thẻ FSRS
+        ImportPreviewReport deduplicatedReport = deduplicateExamplesForImport(previewReport);
+        ImportResult importResult = atomicDeckImporter.executeImport(deduplicatedReport, null, DuplicateStrategy.SKIP);
         Instant now = clock.instant();
         curriculumPackRepository.upsert(new InstalledCurriculumPack(
                 pack.packId(),
@@ -405,5 +535,125 @@ public class CurriculumLibraryService {
 
     private static boolean containsIgnoreCase(String value, String queryLower) {
         return value != null && value.toLowerCase(Locale.ROOT).contains(queryLower);
+    }
+
+    private boolean matchesPackSearch(CurriculumPack pack, String queryLower) {
+        if (containsIgnoreCase(pack.titleVi(), queryLower)
+                || containsIgnoreCase(pack.titleEn(), queryLower)
+                || containsIgnoreCase(pack.descriptionVi(), queryLower)
+                || containsIgnoreCase(pack.descriptionEn(), queryLower)
+                || containsIgnoreCase(pack.level().code(), queryLower)
+                || containsIgnoreCase(pack.category().name(), queryLower)) {
+            return true;
+        }
+        // Cho phép tìm kiếm cả từ vựng nằm bên trong gói bộ thẻ (đã lưu đệm lười)
+        for (CurriculumPackCardPreview card : loadPackCardsPreview(pack.packId())) {
+            if (containsIgnoreCase(card.term(), queryLower)
+                    || containsIgnoreCase(card.reading(), queryLower)
+                    || containsIgnoreCase(card.meaningVi(), queryLower)
+                    || containsIgnoreCase(card.meaningEn(), queryLower)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static CurriculumPackCardPreview toCardPreview(ImportCandidateCard card, String defaultLevelCode) {
+        String meaningVi = "";
+        String meaningEn = "";
+        for (CardMeaning m : card.meanings()) {
+            if (m.languageCode() == DefinitionLanguage.VI && meaningVi.isEmpty()) {
+                meaningVi = m.meaning();
+            } else if (m.languageCode() == DefinitionLanguage.EN && meaningEn.isEmpty()) {
+                meaningEn = m.meaning();
+            }
+        }
+        if (meaningVi.isEmpty()) {
+            meaningVi = card.meaning() == null ? "" : card.meaning();
+        }
+        String exampleSentence = "";
+        String exampleTranslationVi = "";
+        String exampleTranslationEn = "";
+        if (!card.examples().isEmpty()) {
+            CardExample firstExample = card.examples().getFirst();
+            exampleSentence = firstExample.sentence() == null ? "" : firstExample.sentence();
+            for (CardExample ex : card.examples()) {
+                if (ex.sentence() == null || !ex.sentence().equals(exampleSentence)) {
+                    continue;
+                }
+                String trans = ex.translation() == null ? "" : ex.translation();
+                if (ex.translationLanguage() == DefinitionLanguage.VI && exampleTranslationVi.isEmpty()) {
+                    exampleTranslationVi = trans;
+                } else if (ex.translationLanguage() == DefinitionLanguage.EN && exampleTranslationEn.isEmpty()) {
+                    exampleTranslationEn = trans;
+                }
+            }
+            if (exampleTranslationVi.isEmpty() && firstExample.translationLanguage() != DefinitionLanguage.EN) {
+                exampleTranslationVi = firstExample.translation() == null ? "" : firstExample.translation();
+            }
+        }
+        String extraJson = card.extraData() == null ? null : CardExtraDataCodec.toJson(card.extraData());
+        String levelCode = card.level() != null ? card.level().code() : defaultLevelCode;
+        return new CurriculumPackCardPreview(
+                card.term(),
+                card.reading(),
+                meaningVi,
+                meaningEn,
+                card.partOfSpeech(),
+                levelCode,
+                card.notes(),
+                exampleSentence,
+                exampleTranslationVi,
+                exampleTranslationEn,
+                extraJson,
+                card.meanings(),
+                card.examples()
+        );
+    }
+
+    private static ImportPreviewReport deduplicateExamplesForImport(ImportPreviewReport report) {
+        DefinitionLanguage preferredLang = report.candidateDeck() != null
+                && report.candidateDeck().definitionLanguage() != null
+                ? report.candidateDeck().definitionLanguage()
+                : DefinitionLanguage.VI;
+
+        List<ImportPreviewItem> cleanedItems = new ArrayList<>(report.items().size());
+        for (ImportPreviewItem item : report.items()) {
+            ImportCandidateCard card = item.card();
+            if (card == null || card.examples().size() <= 1) {
+                cleanedItems.add(item);
+                continue;
+            }
+            // Giữ duy nhất 1 bản dịch ưu tiên cho mỗi câu ví dụ giống nhau khi nhập vào bộ thẻ FSRS
+            Map<String, CardExample> uniqueBySentence = new java.util.LinkedHashMap<>();
+            for (CardExample ex : card.examples()) {
+                String sentenceKey = ex.sentence() == null ? "" : ex.sentence().trim();
+                CardExample existing = uniqueBySentence.get(sentenceKey);
+                if (existing == null || (ex.translationLanguage() == preferredLang
+                        && existing.translationLanguage() != preferredLang)) {
+                    uniqueBySentence.put(sentenceKey, ex);
+                }
+            }
+            List<CardExample> reindexed = new ArrayList<>(uniqueBySentence.size());
+            int order = 1;
+            for (CardExample ex : uniqueBySentence.values()) {
+                reindexed.add(new CardExample(
+                        ex.id(), ex.cardId(), ex.sentence(), ex.translation(), ex.translationLanguage(), order++));
+            }
+            ImportCandidateCard cleanedCard = new ImportCandidateCard(
+                    card.term(),
+                    card.reading(),
+                    card.meaning(),
+                    card.cardType(),
+                    card.level(),
+                    card.partOfSpeech(),
+                    card.notes(),
+                    card.extraData(),
+                    card.meanings(),
+                    reindexed
+            );
+            cleanedItems.add(new ImportPreviewItem(item.index(), cleanedCard, item.status(), item.message()));
+        }
+        return ImportPreviewReport.of(cleanedItems, report.candidateDeck(), report.candidateSettings());
     }
 }

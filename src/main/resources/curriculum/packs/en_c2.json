@@ -498,6 +498,966 @@
           "display_order": 1
         }
       ]
+    },
+    {
+      "term": "eloquent",
+      "reading": "/ˈel.ə.kwənt/",
+      "meaning": "hùng biện, diễn cảm tinh tế",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈel.ə.kwənt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "hùng biện, diễn cảm tinh tế",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "fluent, persuasive, and expressive in speaking or writing",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "His eloquent essay captured the beauty of classical literature.",
+          "translation": "Bài tiểu luận đầy diễn cảm của anh ấy đã khắc họa vẻ đẹp của văn học cổ điển.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "idiosyncrasy",
+      "reading": "/ˌɪd.i.əˈsɪŋ.krə.si/",
+      "meaning": "nét đặc thù riêng biệt",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˌɪd.i.əˈsɪŋ.krə.si/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "nét đặc thù riêng biệt",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a mode of behavior or way of expression peculiar to an individual or language",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Every natural language has its own charming grammatical idiosyncrasies.",
+          "translation": "Mỗi ngôn ngữ tự nhiên đều có những nét đặc thù ngữ pháp thú vị riêng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "indispensable",
+      "reading": "/ˌɪn.dɪˈspen.sə.bəl/",
+      "meaning": "không thể thiếu",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˌɪn.dɪˈspen.sə.bəl/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "không thể thiếu",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "absolutely necessary and impossible to do without",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "A fast offline dictionary is indispensable for serious immersion reading.",
+          "translation": "Một cuốn từ điển ngoại tuyến tốc độ cao là công cụ không thể thiếu cho việc đọc đắm mình nghiêm túc.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "lucid",
+      "reading": "/ˈluː.sɪd/",
+      "meaning": "sáng rõ, minh bạch, dễ hiểu",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈluː.sɪd/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "sáng rõ, minh bạch, dễ hiểu",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "expressed clearly; easy to understand",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The grammar handbook offers lucid explanations of subtle verb forms.",
+          "translation": "Sổ tay ngữ pháp mang đến những lời giải thích sáng rõ về các dạng động từ tinh tế.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "meticulous",
+      "reading": "/məˈtɪk.jə.ləs/",
+      "meaning": "cẩn trọng tỉ mỉ, chu đáo",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/məˈtɪk.jə.ləs/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "cẩn trọng tỉ mỉ, chu đáo",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "showing great attention to detail; very careful and precise",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Meticulous testing prevents regressions across platforms.",
+          "translation": "Việc kiểm thử cẩn trọng tỉ mỉ giúp ngăn ngừa lỗi hồi quy trên các nền tảng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "pragmatic",
+      "reading": "/præɡˈmæt.ɪk/",
+      "meaning": "thực tế, thực dụng hợp lý",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/præɡˈmæt.ɪk/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "thực tế, thực dụng hợp lý",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "dealing with things sensibly and realistically in a practical way",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "We adopted a pragmatic architecture that keeps startup fast.",
+          "translation": "Chúng tôi áp dụng một kiến trúc thực tế giúp tốc độ khởi động luôn nhanh.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "ubiquitous",
+      "reading": "/juːˈbɪk.wɪ.təs/",
+      "meaning": "phổ biến khắp nơi",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/juːˈbɪk.wɪ.təs/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "phổ biến khắp nơi",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "present, appearing, or found everywhere",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "SQLite has become ubiquitous in reliable desktop applications.",
+          "translation": "SQLite đã trở nên phổ biến khắp nơi trong các ứng dụng desktop đáng tin cậy.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "unequivocal",
+      "reading": "/ˌʌn.ɪˈkwɪv.ə.kəl/",
+      "meaning": "dứt khoát, rõ ràng không mơ hồ",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˌʌn.ɪˈkwɪv.ə.kəl/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "dứt khoát, rõ ràng không mơ hồ",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "leaving no doubt; unambiguous",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The test suite provides unequivocal proof of ranking accuracy.",
+          "translation": "Bộ kiểm thử cung cấp bằng chứng rõ ràng không mơ hồ về độ chính xác của xếp hạng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "stand the test of time",
+      "reading": "/stænd ðə test əv taɪm/",
+      "meaning": "vượt qua thử thách thời gian, bền vững lâu dài",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/stænd ðə test əv taɪm/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "vượt qua thử thách thời gian, bền vững lâu dài",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to remain respected, valid, or useful over a long period",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Well-structured learning habits stand the test of time.",
+          "translation": "Những thói quen học tập có cấu trúc tốt sẽ bền vững theo thời gian.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "strike a balance",
+      "reading": "/straɪk ə ˈbæl.əns/",
+      "meaning": "tìm được điểm cân bằng",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/straɪk ə ˈbæl.əns/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "tìm được điểm cân bằng",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to find a fair and sensible compromise between two opposing things",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Good software must strike a balance between richness and simplicity.",
+          "translation": "Phần mềm tốt cần tìm được điểm cân bằng giữa tính phong phú và sự đơn giản.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "acumen",
+      "reading": "/ˈæk.jə.mən/",
+      "meaning": "sự nhạy bén, tầm nhìn sắc sảo",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈæk.jə.mən/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "sự nhạy bén, tầm nhìn sắc sảo",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "the ability to make good judgments and quick decisions",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Her editorial acumen elevated the entire journal.",
+          "translation": "Sự nhạy bén biên tập của cô ấy đã nâng tầm cả tạp chí.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "antithesis",
+      "reading": "/ænˈtɪθ.ə.sɪs/",
+      "meaning": "sự đối lập hoàn toàn, phản đề",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ænˈtɪθ.ə.sɪs/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "sự đối lập hoàn toàn, phản đề",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a person or thing that is the direct opposite of someone or something else",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Rote cramming is the antithesis of deep comprehension.",
+          "translation": "Học vẹt nhồi nhét là sự đối lập hoàn toàn với việc hiểu sâu.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "candor",
+      "reading": "/ˈkæn.dər/",
+      "meaning": "sự thẳng thắn, chân thành",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈkæn.dər/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "sự thẳng thắn, chân thành",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "the quality of being open, honest, and frank in expression",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The mentor spoke with refreshing candor about the draft.",
+          "translation": "Người hướng dẫn nhận xét bản thảo với sự thẳng thắn đáng quý.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "dichotomy",
+      "reading": "/daɪˈkɒt.ə.mi/",
+      "meaning": "sự phân đôi đối lập",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/daɪˈkɒt.ə.mi/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "sự phân đôi đối lập",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a sharp division or contrast between two opposing things",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The essay challenges the false dichotomy between art and science.",
+          "translation": "Bài tiểu luận đặt nghi vấn về sự phân đôi sai lầm giữa nghệ thuật và khoa học.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "paradigm",
+      "reading": "/ˈpær.ə.daɪm/",
+      "meaning": "hệ mẫu, mô hình chuẩn mực",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈpær.ə.daɪm/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "hệ mẫu, mô hình chuẩn mực",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "a typical example, pattern, or framework of ideas",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The study introduced a new paradigm for cognitive memory modeling.",
+          "translation": "Nghiên cứu đã giới thiệu một mô hình mới cho việc mô phỏng trí nhớ nhận thức.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "perspicacity",
+      "reading": "/ˌpɜːr.spɪˈkæs.ə.ti/",
+      "meaning": "sự tinh tường, thấu suốt",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˌpɜːr.spɪˈkæs.ə.ti/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "sự tinh tường, thấu suốt",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "the quality of having a ready insight into and understanding of things",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Critics praised the historian's rare perspicacity.",
+          "translation": "Giới phê bình ca ngợi sự thấu suốt hiếm có của nhà sử học.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "elucidate",
+      "reading": "/ɪˈluː.sɪ.deɪt/",
+      "meaning": "làm sáng tỏ, giải minh",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ɪˈluː.sɪ.deɪt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "làm sáng tỏ, giải minh",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to make something clear and easy to understand by explaining it",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Several clear diagrams elucidate the underlying mechanism.",
+          "translation": "Một số sơ đồ rõ ràng giúp làm sáng tỏ cơ chế bên dưới.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "epitomize",
+      "reading": "/ɪˈpɪt.ə.maɪz/",
+      "meaning": "là hiện thân tiêu biểu của",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ɪˈpɪt.ə.maɪz/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "là hiện thân tiêu biểu của",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to be a perfect example of a quality or type",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Her disciplined craftsmanship epitomizes lifelong mastery.",
+          "translation": "Tay nghề kỷ luật của cô ấy là hiện thân tiêu biểu cho sự tinh thông suốt đời.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "juxtapose",
+      "reading": "/ˌdʒʌk.stəˈpoʊz/",
+      "meaning": "đặt cạnh nhau để đối chiếu",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˌdʒʌk.stəˈpoʊz/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "đặt cạnh nhau để đối chiếu",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to place two contrasting things close together for comparison",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The curator chose to juxtapose classical ink paintings with modern prints.",
+          "translation": "Giám tuyển chọn đặt tranh thủy mặc cổ điển cạnh tranh in hiện đại để đối chiếu.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "repudiate",
+      "reading": "/rɪˈpjuː.di.eɪt/",
+      "meaning": "bác bỏ hoàn toàn, phủ nhận",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Verb",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/rɪˈpjuː.di.eɪt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "bác bỏ hoàn toàn, phủ nhận",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "to refuse to accept or be associated with an idea or claim",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "New archaeological evidence repudiated the outdated theory.",
+          "translation": "Bằng chứng khảo cổ mới đã bác bỏ hoàn toàn giả thuyết lỗi thời.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "esoteric",
+      "reading": "/ˌes.əˈter.ɪk/",
+      "meaning": "uyên thâm, kén người hiểu",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˌes.əˈter.ɪk/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "uyên thâm, kén người hiểu",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "intended for or likely to be understood by only a small number of specialists",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "He avoids esoteric terminology when teaching general audiences.",
+          "translation": "Anh ấy tránh dùng thuật ngữ quá kén người hiểu khi giảng cho đại chúng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "indelible",
+      "reading": "/ɪnˈdel.ə.bəl/",
+      "meaning": "không thể phai mờ, khắc sâu",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ɪnˈdel.ə.bəl/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "không thể phai mờ, khắc sâu",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "making marks or memories that cannot be removed or forgotten",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "That lecture left an indelible impression on the students.",
+          "translation": "Bài giảng đó để lại ấn tượng không thể phai mờ trong lòng sinh viên.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "magnanimous",
+      "reading": "/mæɡˈnæn.ɪ.məs/",
+      "meaning": "rộng lượng, hào hiệp",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/mæɡˈnæn.ɪ.məs/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "rộng lượng, hào hiệp",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "generous or forgiving, especially toward a rival or less powerful person",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The champion was magnanimous in praising her opponent.",
+          "translation": "Nhà vô địch rất rộng lượng khi khen ngợi đối thủ của mình.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "apotheosis",
+      "reading": "/əˌpɒθ.iˈoʊ.sɪs/",
+      "meaning": "đỉnh cao hoàn mỹ, hình mẫu tối thượng",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Noun",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/əˌpɒθ.iˈoʊ.sɪs/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "đỉnh cao hoàn mỹ, hình mẫu tối thượng",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "the highest point in the development of something; a culmination",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The symphony is often regarded as the apotheosis of romantic music.",
+          "translation": "Bản giao hưởng thường được xem là đỉnh cao hoàn mỹ của âm nhạc lãng mạn.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "capricious",
+      "reading": "/kəˈprɪʃ.əs/",
+      "meaning": "thất thường, khó lường",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/kəˈprɪʃ.əs/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "thất thường, khó lường",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "given to sudden and unaccountable changes of mood or behavior",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Mountain weather in spring is notoriously capricious.",
+          "translation": "Thời tiết vùng núi vào mùa xuân nổi tiếng là thất thường.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "deleterious",
+      "reading": "/ˌdel.əˈtɪə.ri.əs/",
+      "meaning": "có hại, gây tổn hại",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˌdel.əˈtɪə.ri.əs/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "có hại, gây tổn hại",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "causing harm or damage",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Chronic sleep deprivation has a deleterious effect on memory consolidation.",
+          "translation": "Thiếu ngủ kéo dài gây tác động có hại đến quá trình củng cố trí nhớ.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "ebullient",
+      "reading": "/ɪˈbʊl.jənt/",
+      "meaning": "sôi nổi, tràn đầy nhiệt huyết",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ɪˈbʊl.jənt/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "sôi nổi, tràn đầy nhiệt huyết",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "cheerful and full of energy and enthusiasm",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Her ebullient commentary kept the entire seminar engaged.",
+          "translation": "Những bình luận sôi nổi của cô ấy giữ cho cả buổi hội thảo đầy hào hứng.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "garrulous",
+      "reading": "/ˈɡær.ə.ləs/",
+      "meaning": "nói nhiều, dài dòng",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ˈɡær.ə.ləs/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "nói nhiều, dài dòng",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "excessively talkative, especially on trivial matters",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The usually quiet host turned surprisingly garrulous over tea.",
+          "translation": "Vị chủ nhà vốn ít nói bỗng trở nên nói nhiều bất ngờ bên ấm trà.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "inexorable",
+      "reading": "/ɪnˈek.sər.ə.bəl/",
+      "meaning": "không thể lay chuyển, tất yếu",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ɪnˈek.sər.ə.bəl/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "không thể lay chuyển, tất yếu",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "impossible to stop, prevent, or alter",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The inexorable march of time reshapes every living language.",
+          "translation": "Bước tiến không thể đảo ngược của thời gian định hình lại mọi ngôn ngữ sống.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "term": "laconic",
+      "reading": "/ləˈkɒn.ɪk/",
+      "meaning": "ngắn gọn, súc tích đến mức kiệm lời",
+      "card_type": "VOCABULARY",
+      "level": "C2",
+      "part_of_speech": "Adjective",
+      "notes": null,
+      "extra_data": {
+        "ipa": "/ləˈkɒn.ɪk/"
+      },
+      "meanings": [
+        {
+          "language_code": "vi",
+          "meaning": "ngắn gọn, súc tích đến mức kiệm lời",
+          "display_order": 1
+        },
+        {
+          "language_code": "en",
+          "meaning": "using very few words to express an idea",
+          "display_order": 2
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "His laconic reply conveyed both approval and urgency.",
+          "translation": "Câu trả lời súc tích của ông vừa truyền đạt sự đồng thuận vừa mang tính khẩn trương.",
+          "translation_language": "vi",
+          "display_order": 1
+        }
+      ]
     }
   ]
 }

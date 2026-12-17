@@ -24,6 +24,8 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.IndexedCell;
+import javafx.scene.input.ContextMenuEvent;
+import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
@@ -35,6 +37,7 @@ import javafx.scene.paint.CycleMethod;
 import javafx.scene.paint.RadialGradient;
 import javafx.scene.paint.Stop;
 import javafx.scene.shape.Rectangle;
+import javafx.stage.Window;
 import javafx.util.Duration;
 
 /**
@@ -52,6 +55,7 @@ public final class SakuraHoverEffectHelper {
     private static final String PILL_ANIMATION_KEY = "senko.sakura.pillAnimation";
     private static final String AURA_FADE_KEY = "senko.sakura.auraFade";
     private static final String SCENE_WATCHED_KEY = "senko.sakura.sceneStylesheetWatched";
+    private static final String WINDOW_WATCHED_KEY = "senko.sakura.windowFocusWatched";
     private static final String BOUNDS_CLIP_INSTALLED_KEY = "senko.sakura.boundsClipInstalled";
 
     private static final double DEFAULT_CORNER_RADIUS = 12.0;
@@ -100,6 +104,16 @@ public final class SakuraHoverEffectHelper {
     }
 
     /**
+     * Kiểm tra một Region có đang được gắn hiệu ứng ánh hồng theo con trỏ hay không.
+     *
+     * @param target vùng giao diện cần kiểm tra
+     * @return true nếu đã gắn hiệu ứng ánh hồng theo con trỏ
+     */
+    public static boolean isCursorGlowInstalled(Region target) {
+        return target != null && Boolean.TRUE.equals(target.getProperties().get(CURSOR_GLOW_INSTALLED_KEY));
+    }
+
+    /**
      * Gắn hiệu ứng vầng sáng hồng xuyên tâm chạy theo con trỏ chuột vào lớp Background phía sau nội dung của Region.
      * An toàn khi gọi nhiều lần (idempotent) và không ghi đè các bộ lắng nghe chuột hiện có của Region.
      * Tự động chặn hiệu ứng đối với các ô/hàng rỗng ({@link IndexedCell}) để không bao giờ phát sáng vùng trống.
@@ -145,20 +159,39 @@ public final class SakuraHoverEffectHelper {
             watchSceneStylesheets(target.getScene());
         }
 
+        // Xóa ngay ánh hồng khi mất trạng thái di chuột, bị vô hiệu hóa hoặc mở menu ngữ cảnh
+        target.hoverProperty().addListener((obs, wasHovered, isNowHovered) -> {
+            if (!Boolean.TRUE.equals(isNowHovered)) {
+                clearCursorGlow(target);
+            }
+        });
+        target.disabledProperty().addListener((obs, wasDisabled, isNowDisabled) -> {
+            if (Boolean.TRUE.equals(isNowDisabled)) {
+                clearCursorGlow(target);
+            }
+        });
+        target.addEventFilter(ContextMenuEvent.CONTEXT_MENU_REQUESTED, event -> clearCursorGlow(target));
+
         target.addEventHandler(MouseEvent.MOUSE_ENTERED, event -> {
-            if (!target.isDisabled()) {
+            if (!target.isDisabled() && isWindowFocusedOrDetached(target)) {
                 applyCursorGlowAt(target, event.getX(), event.getY());
             }
         });
         target.addEventHandler(MouseEvent.MOUSE_MOVED, event -> {
-            if (!target.isDisabled()) {
+            if (!target.isDisabled() && target.isHover() && isWindowFocusedOrDetached(target)) {
                 applyCursorGlowAt(target, event.getX(), event.getY());
             }
         });
         target.addEventHandler(MouseEvent.MOUSE_PRESSED, event -> clearCursorGlow(target));
         target.addEventHandler(MouseEvent.MOUSE_RELEASED, event -> {
-            if (!target.isDisabled() && target.isHover()) {
+            if (!target.isDisabled()
+                    && target.isHover()
+                    && !event.isPopupTrigger()
+                    && event.getButton() == MouseButton.PRIMARY
+                    && isWindowFocusedOrDetached(target)) {
                 applyCursorGlowAt(target, event.getX(), event.getY());
+            } else {
+                clearCursorGlow(target);
             }
         });
         target.addEventHandler(MouseEvent.MOUSE_EXITED, event -> clearCursorGlow(target));
@@ -579,6 +612,35 @@ public final class SakuraHoverEffectHelper {
         }
         scene.getProperties().put(SCENE_WATCHED_KEY, Boolean.TRUE);
         scene.getStylesheets().addListener((ListChangeListener<String>) change -> resetAllTrackedGlows());
+        scene.windowProperty().addListener((obs, oldWindow, newWindow) -> {
+            resetAllTrackedGlows();
+            if (newWindow != null) {
+                watchWindowFocus(newWindow);
+            }
+        });
+        if (scene.getWindow() != null) {
+            watchWindowFocus(scene.getWindow());
+        }
+    }
+
+    private static void watchWindowFocus(Window window) {
+        if (window == null || Boolean.TRUE.equals(window.getProperties().get(WINDOW_WATCHED_KEY))) {
+            return;
+        }
+        window.getProperties().put(WINDOW_WATCHED_KEY, Boolean.TRUE);
+        window.focusedProperty().addListener((obs, wasFocused, isNowFocused) -> {
+            if (!Boolean.TRUE.equals(isNowFocused)) {
+                resetAllTrackedGlows();
+            }
+        });
+    }
+
+    private static boolean isWindowFocusedOrDetached(Node node) {
+        if (node == null || node.getScene() == null || node.getScene().getWindow() == null) {
+            return true;
+        }
+        Window window = node.getScene().getWindow();
+        return !window.isShowing() || window.isFocused();
     }
 
     private static boolean isShowingInWindow(Node node) {

@@ -128,10 +128,30 @@ class CurriculumLibraryUiTest {
                 return null;
             });
 
-            // 4. Đợi tải danh sách 11 gói bất đồng bộ hoàn tất rồi cài đặt 1 chạm gói JA N5
+            // 4. Đợi tải danh sách 11 gói bất đồng bộ hoàn tất và tự chọn xem trước gói đầu tiên
             waitUntil(() -> !controllerRef.get().getDisplayedPacks().isEmpty(), 10_000);
             assertEquals(11, controllerRef.get().getDisplayedPacks().size());
 
+            waitUntil(() -> !controllerRef.get().getDisplayedPackPreviewCards().isEmpty(), 10_000);
+            assertTrue(controllerRef.get().getDisplayedPackPreviewCards().size() >= 40,
+                    "Expected >= 40 preview cards for selected built-in pack");
+
+            // 5. Kiểm tra lọc tìm kiếm theo từ vựng bên trong gói và xóa bộ lọc
+            runOnFxThread(() -> {
+                controllerRef.get().setPackSearchText("学生");
+                return null;
+            });
+            waitUntil(() -> controllerRef.get().getDisplayedPacks().stream()
+                    .anyMatch(p -> "pack_ja_n5_vocab".equals(p.pack().packId()))
+                    && controllerRef.get().getDisplayedPacks().size() < 11, 10_000);
+
+            runOnFxThread(() -> {
+                controllerRef.get().setPackSearchText("");
+                return null;
+            });
+            waitUntil(() -> controllerRef.get().getDisplayedPacks().size() == 11, 10_000);
+
+            // 6. Cài đặt 1 chạm gói JA N5 và xác minh trạng thái + ListView Master-Detail + nhãn có thể chọn chữ
             runOnFxThread(() -> {
                 controllerRef.get().installPackAsync("pack_ja_n5_vocab");
                 return null;
@@ -144,11 +164,66 @@ class CurriculumLibraryUiTest {
 
             runOnFxThread(() -> {
                 TabPane tabPane = (TabPane) rootRef.get().lookup("#libraryTabPane");
-                VBox packsList = (VBox) tabPane.getTabs().get(1).getContent().lookup("#packsListContainer");
+                javafx.scene.control.ListView<?> packsList = (javafx.scene.control.ListView<?>) tabPane.getTabs().get(1)
+                        .getContent().lookup("#packsListView");
                 assertNotNull(packsList);
-                assertEquals(11, packsList.getChildren().size());
+                assertEquals(11, packsList.getItems().size());
+
+                javafx.scene.control.Label packTitle = (javafx.scene.control.Label) tabPane.getTabs().get(1)
+                        .getContent().lookup("#packDetailTitleLabel");
+                assertNotNull(packTitle);
+                assertTrue(packTitle.getGraphic() instanceof javafx.scene.control.TextArea,
+                        "Pack detail title must be selectable via SelectableTextHelper");
+
+                // 7. Chuyển sang tiếng Anh (en): nhãn từ loại và bản dịch ví dụ phải 100% tiếng Anh (không lộ Danh từ / Động từ)
+                container.getLocalizationManager().setLanguage("en");
                 return null;
             });
+
+            waitUntil(() -> runOnFxThread(() -> {
+                TabPane tabPane = (TabPane) rootRef.get().lookup("#libraryTabPane");
+                javafx.scene.layout.FlowPane breakdown = (javafx.scene.layout.FlowPane) tabPane.getTabs().get(1)
+                        .getContent().lookup("#packBreakdownPane");
+                return breakdown != null && breakdown.getChildren().stream()
+                        .filter(javafx.scene.control.Label.class::isInstance)
+                        .map(n -> ((javafx.scene.control.Label) n).getText())
+                        .anyMatch(t -> t.contains("Noun"));
+            }), 10_000);
+
+            runOnFxThread(() -> {
+                TabPane tabPane = (TabPane) rootRef.get().lookup("#libraryTabPane");
+                javafx.scene.layout.FlowPane breakdown = (javafx.scene.layout.FlowPane) tabPane.getTabs().get(1)
+                        .getContent().lookup("#packBreakdownPane");
+                String breakdownText = breakdown.getChildren().stream()
+                        .filter(javafx.scene.control.Label.class::isInstance)
+                        .map(n -> ((javafx.scene.control.Label) n).getText())
+                        .reduce("", (a, b) -> a + " " + b);
+                assertTrue(breakdownText.contains("Noun"), "Expected English POS 'Noun' in breakdown: " + breakdownText);
+                assertFalse(breakdownText.contains("Danh từ"), "Must not leak Vietnamese 'Danh từ' in EN UI: " + breakdownText);
+
+                VBox wordsBox = (VBox) tabPane.getTabs().get(1).getContent().lookup("#packWordsContainer");
+                String wordsText = wordsBox.lookupAll(".label").stream()
+                        .filter(javafx.scene.control.Label.class::isInstance)
+                        .map(n -> ((javafx.scene.control.Label) n).getText())
+                        .reduce("", (a, b) -> a + " " + b);
+                assertFalse(wordsText.contains("Danh từ"), "Must not leak Vietnamese POS in EN word cards");
+                assertFalse(wordsText.contains("Tôi là sinh viên đại học"), "Must not leak Vietnamese example in EN UI");
+                assertTrue(wordsText.contains("student"), "Expected English meaning/translation in EN UI");
+
+                // Chuyển lại tiếng Việt (vi): hiển thị Danh từ và bản dịch tiếng Việt có dấu
+                container.getLocalizationManager().setLanguage("vi");
+                return null;
+            });
+
+            waitUntil(() -> runOnFxThread(() -> {
+                TabPane tabPane = (TabPane) rootRef.get().lookup("#libraryTabPane");
+                javafx.scene.layout.FlowPane breakdown = (javafx.scene.layout.FlowPane) tabPane.getTabs().get(1)
+                        .getContent().lookup("#packBreakdownPane");
+                return breakdown != null && breakdown.getChildren().stream()
+                        .filter(javafx.scene.control.Label.class::isInstance)
+                        .map(n -> ((javafx.scene.control.Label) n).getText())
+                        .anyMatch(t -> t.contains("Danh từ"));
+            }), 10_000);
             assertEquals(1, container.getDeckService().listAllDecks().size());
         }
     }

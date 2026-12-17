@@ -91,6 +91,15 @@ public final class SelectableTextHelper {
         label.fontProperty().addListener((obs, oldFont, newFont) -> updateMetrics.run());
         label.widthProperty().addListener((obs, oldWidth, newWidth) -> updateMetrics.run());
         label.wrapTextProperty().addListener((obs, oldWrap, newWrap) -> updateMetrics.run());
+        label.parentProperty().addListener((obs, oldParent, newParent) -> {
+            if (newParent instanceof Region parentRegion) {
+                parentRegion.widthProperty().addListener((pObs, oldPw, newPw) -> updateMetrics.run());
+                updateMetrics.run();
+            }
+        });
+        if (label.getParent() instanceof Region parentRegion) {
+            parentRegion.widthProperty().addListener((pObs, oldPw, newPw) -> updateMetrics.run());
+        }
         label.visibleProperty().addListener((obs, oldVisible, newVisible) -> {
             if (Boolean.TRUE.equals(newVisible)) {
                 updateMetrics.run();
@@ -199,15 +208,22 @@ public final class SelectableTextHelper {
         if (availableWidth <= 20.0 && label.getPrefWidth() > 20.0) {
             availableWidth = label.getPrefWidth() - label.snappedLeftInset() - label.snappedRightInset();
         }
+        // Khi nhãn nằm trong VBox, ưu tiên chiều rộng thực tế của VBox cha để không bị khóa ở chiều rộng hẹp cũ
+        if (label.isWrapText() && label.getParent() instanceof javafx.scene.layout.VBox parentVBox) {
+            double parentWidth = parentVBox.getWidth()
+                    - parentVBox.snappedLeftInset()
+                    - parentVBox.snappedRightInset()
+                    - label.snappedLeftInset()
+                    - label.snappedRightInset();
+            if (parentWidth > Math.max(20.0, availableWidth)) {
+                availableWidth = parentWidth;
+            }
+        }
 
         double effectiveWrapWidth = 0.0;
-        if (label.isWrapText()) {
-            if (availableWidth > 20.0) {
-                effectiveWrapWidth = Math.max(24.0, availableWidth - HORIZONTAL_TEXT_PADDING);
-                textArea.setPrefWidth(availableWidth);
-            } else {
-                textArea.setPrefWidth(singleLineWidth);
-            }
+        if (label.isWrapText() && availableWidth > 20.0 && singleLineWidth > availableWidth) {
+            effectiveWrapWidth = Math.max(24.0, availableWidth - HORIZONTAL_TEXT_PADDING);
+            textArea.setPrefWidth(availableWidth);
         } else {
             textArea.setPrefWidth(singleLineWidth);
         }

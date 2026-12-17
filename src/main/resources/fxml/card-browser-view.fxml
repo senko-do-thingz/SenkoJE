@@ -35,7 +35,7 @@
     </HBox>
 
     <SplitPane dividerPositions="0.67" VBox.vgrow="ALWAYS">
-        <TableView fx:id="cardsTable">
+        <TableView fx:id="cardsTable" minWidth="360">
             <columns>
                 <TableColumn fx:id="termColumn" minWidth="115" prefWidth="145"/>
                 <TableColumn fx:id="readingColumn" minWidth="105" prefWidth="135"/>
@@ -45,7 +45,7 @@
             </columns>
         </TableView>
 
-        <ScrollPane fitToWidth="true">
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" minWidth="280">
             <VBox fx:id="previewPane" styleClass="card-panel" spacing="12">
                 <!-- Thanh thao tác ngữ cảnh gọn gàng đặt ngay đầu khung Xem trước thẻ -->
                 <HBox fx:id="previewActionBar" spacing="8" alignment="CENTER_LEFT">

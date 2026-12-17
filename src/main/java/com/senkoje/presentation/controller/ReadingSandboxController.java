@@ -1,5 +1,6 @@
 package com.senkoje.presentation.controller;
 
+import com.senkoje.application.service.AppSettingsService;
 import com.senkoje.application.service.CardService;
 import com.senkoje.application.service.DeckService;
 import com.senkoje.application.service.DictionaryLookupService;
@@ -67,6 +68,7 @@ public class ReadingSandboxController implements RefreshableView {
     private final TtsManager ttsManager;
     private final KanjiLookupService kanjiLookupService;
     private DictionaryLookupService dictionaryLookupService;
+    private AppSettingsService appSettingsService;
     private final LocalizationManager localizationManager;
     private final ThemeManager themeManager;
     private final BackgroundTaskExecutor backgroundTaskExecutor;
@@ -345,6 +347,7 @@ public class ReadingSandboxController implements RefreshableView {
 
     @Override
     public void refresh() {
+        applyActiveLearningLanguage();
         refreshLocalizedState();
         if (ttsSpeedSelector != null) {
             ttsSpeedSelector.syncFromSettings();
@@ -839,6 +842,39 @@ public class ReadingSandboxController implements RefreshableView {
         this.dictionaryLookupService = dictionaryLookupService;
     }
 
+    /**
+     * Gắn dịch vụ cài đặt để khóa Không gian luyện đọc theo Ngôn ngữ đang học hiện hành (JA hoặc EN).
+     *
+     * @param appSettingsService dịch vụ cài đặt ứng dụng (có thể null)
+     */
+    public void setAppSettingsService(AppSettingsService appSettingsService) {
+        this.appSettingsService = appSettingsService;
+        if (languageComboBox != null) {
+            applyActiveLearningLanguage();
+        }
+    }
+
+    private void applyActiveLearningLanguage() {
+        if (appSettingsService == null || languageComboBox == null) {
+            return;
+        }
+        TargetLanguage activeLang = appSettingsService.getLearningLanguage();
+        languageComboBox.setVisible(false);
+        languageComboBox.setManaged(false);
+        TargetLanguage current = languageComboBox.getValue();
+        if (current != activeLang) {
+            updatingLanguageSelector = true;
+            try {
+                languageComboBox.getItems().setAll(activeLang);
+                languageComboBox.setValue(activeLang);
+            } finally {
+                updatingLanguageSelector = false;
+            }
+            clearAnalysisOutput();
+            updateLanguageDependentControls();
+        }
+    }
+
     private void updateInspectorKanjiChips(String sourceText) {
         if (inspectorKanjiContainer == null) {
             return;
@@ -976,8 +1012,14 @@ public class ReadingSandboxController implements RefreshableView {
         TargetLanguage current = getSelectedLanguage();
         updatingLanguageSelector = true;
         try {
-            languageComboBox.getItems().setAll(TargetLanguage.JA, TargetLanguage.EN);
-            languageComboBox.setValue(current);
+            if (appSettingsService != null) {
+                TargetLanguage activeLang = appSettingsService.getLearningLanguage();
+                languageComboBox.getItems().setAll(activeLang);
+                languageComboBox.setValue(activeLang);
+            } else {
+                languageComboBox.getItems().setAll(TargetLanguage.JA, TargetLanguage.EN);
+                languageComboBox.setValue(current);
+            }
         } finally {
             updatingLanguageSelector = false;
         }

@@ -33,6 +33,7 @@ import javafx.scene.control.Slider;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.Window;
@@ -99,6 +100,12 @@ public class SettingsController implements RefreshableView {
     @FXML
     private Label appearanceSectionLabel;
     @FXML
+    private Label learningLanguageFieldLabel;
+    @FXML
+    private Label learningLanguageHintLabel;
+    @FXML
+    private ComboBox<TargetLanguage> learningLanguageComboBox;
+    @FXML
     private Label languageFieldLabel;
     @FXML
     private ComboBox<String> languageComboBox;
@@ -107,6 +114,10 @@ public class SettingsController implements RefreshableView {
     @FXML
     private ComboBox<String> themeComboBox;
 
+    @FXML
+    private VBox kanjiHeaderRow;
+    @FXML
+    private HBox kanjiToggleRow;
     @FXML
     private Label kanjiSectionLabel;
     @FXML
@@ -130,13 +141,21 @@ public class SettingsController implements RefreshableView {
     @FXML
     private Slider speechRateSlider;
     @FXML
+    private HBox jaVoiceRow;
+    @FXML
     private Label jaVoiceFieldLabel;
     @FXML
     private ComboBox<VoiceOption> jaVoiceComboBox;
     @FXML
+    private Button previewJaVoiceButton;
+    @FXML
+    private HBox enVoiceRow;
+    @FXML
     private Label enVoiceFieldLabel;
     @FXML
     private ComboBox<VoiceOption> enVoiceComboBox;
+    @FXML
+    private Button previewEnVoiceButton;
     @FXML
     private Label ttsAvailabilityStatusLabel;
     @FXML
@@ -265,6 +284,12 @@ public class SettingsController implements RefreshableView {
     @FXML
     private void initialize() {
         testTtsButton.setGraphic(VectorIconHelper.createIcon(Icon.SPEAKER, 15.0));
+        if (previewJaVoiceButton != null) {
+            previewJaVoiceButton.setGraphic(VectorIconHelper.createIcon(Icon.SPEAKER, 14.0));
+        }
+        if (previewEnVoiceButton != null) {
+            previewEnVoiceButton.setGraphic(VectorIconHelper.createIcon(Icon.SPEAKER, 14.0));
+        }
         saveAllButton.setGraphic(VectorIconHelper.createIcon(Icon.CHECK, 15.0, "vector-icon-white"));
         backupButton.setGraphic(VectorIconHelper.createIcon(Icon.FOLDER, 15.0));
         restoreButton.setGraphic(VectorIconHelper.createIcon(Icon.REFRESH, 15.0));
@@ -430,8 +455,16 @@ public class SettingsController implements RefreshableView {
             return;
         }
         testTtsButton.setDisable(true);
+        TargetLanguage activeLang = appSettingsService.getLearningLanguage();
+        VoiceOption activeOption = activeLang == TargetLanguage.EN
+                ? enVoiceComboBox.getValue()
+                : jaVoiceComboBox.getValue();
+        String sampleText = buildVoicePreviewText(activeLang, activeOption, resolveDefaultVoiceLabel(activeLang));
+        String providerId = ttsProviderComboBox.getValue();
+        double rate = speechRateSlider.getValue();
+        String voiceId = activeOption == null ? "" : activeOption.id();
         backgroundTaskExecutor.runAsync(
-                () -> ttsManager.speak("SenkoJE offline speech test.", TargetLanguage.EN),
+                () -> ttsManager.previewVoice(providerId, sampleText, activeLang, rate, voiceId),
                 result -> {
                     testTtsButton.setDisable(false);
                     showStatus(localizationManager.get(result.statusCode()), !result.succeeded());
@@ -441,6 +474,79 @@ public class SettingsController implements RefreshableView {
                     showStatus(extractErrorMessage(error), true);
                 }
         );
+    }
+
+    @FXML
+    private void handlePreviewJaVoice() {
+        previewVoiceSelection(TargetLanguage.JA, jaVoiceComboBox.getValue(), previewJaVoiceButton);
+    }
+
+    @FXML
+    private void handlePreviewEnVoice() {
+        previewVoiceSelection(TargetLanguage.EN, enVoiceComboBox.getValue(), previewEnVoiceButton);
+    }
+
+    private void previewVoiceSelection(TargetLanguage language, VoiceOption option, Button triggerButton) {
+        if (ttsManager == null) {
+            showStatus(localizationManager.get("tts.status.disabled"), true);
+            return;
+        }
+        String providerId = ttsProviderComboBox.getValue();
+        double rate = speechRateSlider.getValue();
+        String voiceId = option == null ? "" : option.id();
+        String previewText = buildVoicePreviewText(language, option, resolveDefaultVoiceLabel(language));
+        if (triggerButton != null) {
+            triggerButton.setDisable(true);
+        }
+        backgroundTaskExecutor.runAsync(
+                () -> ttsManager.previewVoice(providerId, previewText, language, rate, voiceId),
+                result -> {
+                    if (triggerButton != null) {
+                        triggerButton.setDisable(false);
+                    }
+                    showStatus(localizationManager.get(result.statusCode()), !result.succeeded());
+                },
+                error -> {
+                    if (triggerButton != null) {
+                        triggerButton.setDisable(false);
+                    }
+                    showStatus(extractErrorMessage(error), true);
+                }
+        );
+    }
+
+    /**
+     * Xây dựng câu giới thiệu mẫu khi nghe thử giọng đọc trong Cài đặt theo ngôn ngữ đích và tên giọng đang chọn.
+     *
+     * @param language ngôn ngữ đích (EN hoặc JA)
+     * @param option tùy chọn giọng đọc đang chọn (có thể null hoặc mặc định hệ thống)
+     * @param defaultVoiceLabel tên hiển thị mặc định khi người dùng chọn giọng hệ thống
+     * @return chuỗi câu mẫu để phát âm thử
+     */
+    public static String buildVoicePreviewText(
+            TargetLanguage language,
+            VoiceOption option,
+            String defaultVoiceLabel
+    ) {
+        String voiceName;
+        if (option != null && !option.isSystemDefault()
+                && option.displayName() != null && !option.displayName().isBlank()) {
+            voiceName = option.displayName().trim();
+        } else if (defaultVoiceLabel != null && !defaultVoiceLabel.isBlank()) {
+            voiceName = defaultVoiceLabel.trim();
+        } else {
+            voiceName = "SenkoJE";
+        }
+        if (language == TargetLanguage.EN) {
+            return "Hello, I am " + voiceName + ", nice to meet you.";
+        }
+        return "こんにちは、" + voiceName + "です。よろしくお願いします。";
+    }
+
+    private String resolveDefaultVoiceLabel(TargetLanguage language) {
+        return localizationManager.get(language == TargetLanguage.EN
+                ? "settings.tts.defaultVoiceNameEn"
+                : "settings.tts.defaultVoiceNameJa");
     }
 
     @FXML
@@ -514,6 +620,7 @@ public class SettingsController implements RefreshableView {
     public void refresh() {
         backgroundTaskExecutor.runAsync(() -> new LoadedSettings(
                 appSettingsService.getInterfaceLanguage(),
+                appSettingsService.getLearningLanguage(),
                 appSettingsService.getTheme(),
                 appSettingsService.isOnlineKanjiLookupEnabled(),
                 appSettingsService.isOnlineDictionaryLookupEnabled(),
@@ -540,7 +647,11 @@ public class SettingsController implements RefreshableView {
         loadingControls = true;
         try {
             languageComboBox.setValue(loaded.language());
+            if (learningLanguageComboBox != null) {
+                learningLanguageComboBox.setValue(loaded.learningLanguage());
+            }
             themeComboBox.setValue(loaded.theme());
+            applyLearningLanguageVisibility(loaded.learningLanguage());
             if (onlineKanjiLookupCheckBox != null) {
                 onlineKanjiLookupCheckBox.setSelected(loaded.onlineKanjiLookupEnabled());
             }
@@ -589,6 +700,12 @@ public class SettingsController implements RefreshableView {
         localizationManager.bind(saveAllButton, "settings.action.saveAll");
 
         localizationManager.bind(appearanceSectionLabel, "settings.section.appearance");
+        if (learningLanguageFieldLabel != null) {
+            localizationManager.bind(learningLanguageFieldLabel, "settings.field.learningLanguage");
+        }
+        if (learningLanguageHintLabel != null) {
+            localizationManager.bind(learningLanguageHintLabel, "settings.field.learningLanguageHint");
+        }
         localizationManager.bind(languageFieldLabel, "settings.field.language");
         localizationManager.bind(themeFieldLabel, "settings.field.theme");
 
@@ -610,6 +727,12 @@ public class SettingsController implements RefreshableView {
         localizationManager.bind(ttsProviderFieldLabel, "settings.field.ttsProvider");
         localizationManager.bind(jaVoiceFieldLabel, "settings.field.jaVoice");
         localizationManager.bind(enVoiceFieldLabel, "settings.field.enVoice");
+        if (previewJaVoiceButton != null) {
+            localizationManager.bind(previewJaVoiceButton, "settings.tts.previewVoice");
+        }
+        if (previewEnVoiceButton != null) {
+            localizationManager.bind(previewEnVoiceButton, "settings.tts.previewVoice");
+        }
         localizationManager.bind(testTtsButton, "settings.tts.test");
 
         localizationManager.bind(typingSectionLabel, "settings.section.typing");
@@ -644,6 +767,31 @@ public class SettingsController implements RefreshableView {
     }
 
     private void configureSelectors() {
+        if (learningLanguageComboBox != null) {
+            learningLanguageComboBox.getItems().setAll(TargetLanguage.JA, TargetLanguage.EN);
+            learningLanguageComboBox.setConverter(new StringConverter<>() {
+                @Override
+                public String toString(TargetLanguage lang) {
+                    return lang == null ? "" : localizationManager.get("targetLang." + lang.name());
+                }
+
+                @Override
+                public TargetLanguage fromString(String string) {
+                    return null;
+                }
+            });
+            learningLanguageComboBox.valueProperty().addListener((obs, oldVal, newVal) -> {
+                if (!loadingControls && newVal != null && newVal != oldVal) {
+                    applyLearningLanguageVisibility(newVal);
+                    backgroundTaskExecutor.runAsyncVoid(
+                            () -> appSettingsService.setLearningLanguage(newVal),
+                            () -> showStatus(localizationManager.get("settings.saved"), false),
+                            error -> showStatus(extractErrorMessage(error), true)
+                    );
+                }
+            });
+        }
+
         languageComboBox.getItems().setAll("vi", "en");
         languageComboBox.setConverter(new StringConverter<>() {
             @Override
@@ -725,11 +873,36 @@ public class SettingsController implements RefreshableView {
             }
         });
 
-        configureVoiceComboBox(jaVoiceComboBox);
-        configureVoiceComboBox(enVoiceComboBox);
+        configureVoiceComboBox(jaVoiceComboBox, TargetLanguage.JA, previewJaVoiceButton);
+        configureVoiceComboBox(enVoiceComboBox, TargetLanguage.EN, previewEnVoiceButton);
     }
 
-    private void configureVoiceComboBox(ComboBox<VoiceOption> comboBox) {
+    private void applyLearningLanguageVisibility(TargetLanguage learningLanguage) {
+        boolean isJa = learningLanguage != TargetLanguage.EN;
+        // Tab 2: Ẩn toàn bộ phần Kanji khi đang học tiếng Anh
+        setRegionVisible(kanjiHeaderRow, isJa);
+        setRegionVisible(kanjiToggleRow, isJa);
+
+        // Tab 3: Chỉ hiển thị giọng đọc và tùy chọn gõ của ngôn ngữ đang học
+        setRegionVisible(jaVoiceRow, isJa);
+        setRegionVisible(enVoiceRow, !isJa);
+        setRegionVisible(typingStrictMatchingCheckBox, isJa);
+        setRegionVisible(typingEnCaseInsensitiveCheckBox, !isJa);
+        setRegionVisible(typingEnIgnorePunctuationCheckBox, !isJa);
+    }
+
+    private static void setRegionVisible(Region region, boolean visible) {
+        if (region != null) {
+            region.setVisible(visible);
+            region.setManaged(visible);
+        }
+    }
+
+    private void configureVoiceComboBox(
+            ComboBox<VoiceOption> comboBox,
+            TargetLanguage language,
+            Button previewButton
+    ) {
         comboBox.setConverter(new StringConverter<>() {
             @Override
             public String toString(VoiceOption option) {
@@ -743,6 +916,15 @@ public class SettingsController implements RefreshableView {
         });
         comboBox.setCellFactory(listView -> createVoiceOptionCell());
         comboBox.setButtonCell(createVoiceOptionCell());
+        // Tự động phát thử giọng đọc khi người dùng chủ động đổi lựa chọn trong danh sách
+        comboBox.valueProperty().addListener((obs, oldVal, newVal) -> {
+            if (!loadingControls
+                    && ttsEnabledCheckBox.isSelected()
+                    && newVal != null
+                    && !Objects.equals(oldVal, newVal)) {
+                previewVoiceSelection(language, newVal, previewButton);
+            }
+        });
     }
 
     private ListCell<VoiceOption> createVoiceOptionCell() {
@@ -825,6 +1007,12 @@ public class SettingsController implements RefreshableView {
             String lang = languageComboBox.getValue();
             languageComboBox.setValue(null);
             languageComboBox.setValue(lang);
+
+            if (learningLanguageComboBox != null) {
+                TargetLanguage learningLang = learningLanguageComboBox.getValue();
+                learningLanguageComboBox.setValue(null);
+                learningLanguageComboBox.setValue(learningLang);
+            }
 
             String theme = themeComboBox.getValue();
             themeComboBox.setValue(null);
@@ -916,6 +1104,7 @@ public class SettingsController implements RefreshableView {
 
     private record LoadedSettings(
             String language,
+            TargetLanguage learningLanguage,
             String theme,
             boolean onlineKanjiLookupEnabled,
             boolean onlineDictionaryLookupEnabled,

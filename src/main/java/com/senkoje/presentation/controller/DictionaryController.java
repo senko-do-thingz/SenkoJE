@@ -1,5 +1,6 @@
 package com.senkoje.presentation.controller;
 
+import com.senkoje.application.service.AppSettingsService;
 import com.senkoje.application.service.CardService;
 import com.senkoje.application.service.DeckService;
 import com.senkoje.application.service.DictionaryLookupService;
@@ -90,6 +91,7 @@ public class DictionaryController implements RefreshableView {
     private final LocalizationManager localizationManager;
     private final ThemeManager themeManager;
     private final BackgroundTaskExecutor backgroundTaskExecutor;
+    private AppSettingsService appSettingsService;
 
     private final AtomicLong searchSequence = new AtomicLong(0);
     private final AtomicLong kanjiWordsSequence = new AtomicLong(0);
@@ -371,16 +373,95 @@ public class DictionaryController implements RefreshableView {
         localizationManager.localeProperty().addListener((obs, oldLocale, newLocale) -> refreshLocalizedState());
 
         updatePromptAndPlaceholder();
+        applyActiveLearningLanguage();
         showLocalizedStatus("dictionary.status.ready", false);
         showEmptyDetailState();
     }
 
+    /**
+     * Gắn dịch vụ cài đặt để khóa Từ điển theo Ngôn ngữ đang học (JA hoặc EN) không trộn lẫn.
+     *
+     * @param appSettingsService dịch vụ cài đặt ứng dụng (có thể null)
+     */
+    public void setAppSettingsService(AppSettingsService appSettingsService) {
+        this.appSettingsService = appSettingsService;
+        if (languageComboBox != null) {
+            applyActiveLearningLanguage();
+        }
+    }
+
     @Override
     public void refresh() {
+        applyActiveLearningLanguage();
         refreshLocalizedState();
         if (ttsSpeedSelector != null) {
             ttsSpeedSelector.syncFromSettings();
         }
+    }
+
+    private void applyActiveLearningLanguage() {
+        if (appSettingsService == null || languageComboBox == null) {
+            return;
+        }
+        TargetLanguage activeLang = appSettingsService.getLearningLanguage();
+        SearchMode currentMode = getSelectedSearchMode();
+        boolean languageChanged = false;
+        updatingSelectors = true;
+        try {
+            if (activeLang == TargetLanguage.EN) {
+                languageComboBox.setVisible(false);
+                languageComboBox.setManaged(false);
+                languageComboBox.getItems().setAll(SearchMode.EN);
+                if (currentMode != SearchMode.EN) {
+                    languageChanged = true;
+                }
+                languageComboBox.setValue(SearchMode.EN);
+                populateLevelOptionsForMode(SearchMode.EN,
+                        EN_LEVELS.contains(getSelectedLevelFilter()) ? getSelectedLevelFilter() : LEVEL_ALL);
+            } else {
+                languageComboBox.setVisible(true);
+                languageComboBox.setManaged(true);
+                languageComboBox.getItems().setAll(SearchMode.JA, SearchMode.KANJI);
+                SearchMode nextMode = currentMode == SearchMode.KANJI ? SearchMode.KANJI : SearchMode.JA;
+                if (currentMode == SearchMode.EN) {
+                    languageChanged = true;
+                }
+                languageComboBox.setValue(nextMode);
+                populateLevelOptionsForMode(nextMode,
+                        JA_LEVELS.contains(getSelectedLevelFilter()) ? getSelectedLevelFilter() : LEVEL_ALL);
+            }
+        } finally {
+            updatingSelectors = false;
+        }
+
+        if (activeLang == TargetLanguage.EN) {
+            kanjiResultsListView.setVisible(false);
+            kanjiResultsListView.setManaged(false);
+            resultsListView.setVisible(true);
+            resultsListView.setManaged(true);
+            renderQueryKanjiStrip(List.of());
+            if (kanjiSectionBox != null) {
+                kanjiSectionBox.setVisible(false);
+                kanjiSectionBox.setManaged(false);
+            }
+            if (kanjiDetailContentBox != null) {
+                kanjiDetailContentBox.setVisible(false);
+                kanjiDetailContentBox.setManaged(false);
+            }
+        }
+
+        if (languageChanged) {
+            selectedEntry = null;
+            selectedKanjiInfo = null;
+            resultsListView.getItems().clear();
+            kanjiResultsListView.getItems().clear();
+            showEmptyDetailState();
+            updateListPlaceholder(false);
+            showLocalizedStatus("dictionary.status.ready", false);
+        }
+
+        syncEnglishToggleButtons();
+        updatePromptAndPlaceholder();
     }
 
     private void configureActionIconsAndMotion() {
@@ -1044,15 +1125,19 @@ public class DictionaryController implements RefreshableView {
 
     private void syncEnglishToggleButtons() {
         boolean viLocale = isVietnameseLocale();
+        boolean isJapaneseEntryOrMode = selectedEntry != null
+                ? selectedEntry.language() == DictionaryLanguage.JA
+                : getSelectedSearchMode() != SearchMode.EN;
+        boolean allowEntryEnglishToggle = viLocale && isJapaneseEntryOrMode;
         if (!viLocale) {
             showEnglishMeanings = false;
         }
         updatingEnglishToggles = true;
         try {
             if (toggleEnglishMeaningButton != null) {
-                toggleEnglishMeaningButton.setVisible(viLocale);
-                toggleEnglishMeaningButton.setManaged(viLocale);
-                toggleEnglishMeaningButton.setSelected(viLocale && showEnglishMeanings);
+                toggleEnglishMeaningButton.setVisible(allowEntryEnglishToggle);
+                toggleEnglishMeaningButton.setManaged(allowEntryEnglishToggle);
+                toggleEnglishMeaningButton.setSelected(allowEntryEnglishToggle && showEnglishMeanings);
             }
             if (toggleKanjiEnglishMeaningButton != null) {
                 toggleKanjiEnglishMeaningButton.setVisible(viLocale);
@@ -1468,7 +1553,9 @@ public class DictionaryController implements RefreshableView {
                 meaningsHeadingLabel.setText(localizationManager.get("dictionary.detail.meaningsVi"));
                 primaryMeaningsLabel.setText(viText);
 
-                boolean revealEn = showEnglishMeanings && !enText.isBlank();
+                boolean revealEn = showEnglishMeanings
+                        && entry.language() == DictionaryLanguage.JA
+                        && !enText.isBlank();
                 secondaryMeaningsHeadingLabel.setText(revealEn
                         ? localizationManager.get("dictionary.detail.meaningsEn")
                         : "");
@@ -1752,8 +1839,22 @@ public class DictionaryController implements RefreshableView {
         String currentLevel = getSelectedLevelFilter();
         updatingSelectors = true;
         try {
-            languageComboBox.getItems().setAll(SearchMode.JA, SearchMode.KANJI, SearchMode.EN);
-            languageComboBox.setValue(currentMode);
+            if (appSettingsService != null) {
+                TargetLanguage activeLang = appSettingsService.getLearningLanguage();
+                if (activeLang == TargetLanguage.EN) {
+                    languageComboBox.getItems().setAll(SearchMode.EN);
+                    languageComboBox.setValue(SearchMode.EN);
+                    currentMode = SearchMode.EN;
+                } else {
+                    languageComboBox.getItems().setAll(SearchMode.JA, SearchMode.KANJI);
+                    SearchMode nextMode = currentMode == SearchMode.KANJI ? SearchMode.KANJI : SearchMode.JA;
+                    languageComboBox.setValue(nextMode);
+                    currentMode = nextMode;
+                }
+            } else {
+                languageComboBox.getItems().setAll(SearchMode.JA, SearchMode.KANJI, SearchMode.EN);
+                languageComboBox.setValue(currentMode);
+            }
             List<String> levels = currentMode == SearchMode.EN ? EN_LEVELS : JA_LEVELS;
             levelFilterComboBox.getItems().setAll(levels);
             levelFilterComboBox.setValue(levels.contains(currentLevel) ? currentLevel : LEVEL_ALL);

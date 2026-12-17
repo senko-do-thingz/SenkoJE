@@ -7,6 +7,7 @@ import com.senkoje.domain.model.KanjiDataSource;
 import com.senkoje.domain.model.KanjiInfo;
 import com.senkoje.presentation.component.KanjiStrokeOrderView;
 import com.senkoje.presentation.i18n.LocalizationManager;
+import com.senkoje.presentation.theme.AppIconHelper;
 import com.senkoje.presentation.theme.MotionHelper;
 import com.senkoje.presentation.theme.SakuraHoverEffectHelper;
 import com.senkoje.presentation.theme.SelectableTextHelper;
@@ -24,6 +25,7 @@ import java.util.function.Supplier;
 import javafx.beans.value.ChangeListener;
 import javafx.geometry.Pos;
 import javafx.geometry.Rectangle2D;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
@@ -46,6 +48,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import javafx.stage.Modality;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
@@ -65,6 +68,8 @@ public final class KanjiDetailDialog {
     public static final String DIALOG_PANE_STYLE_CLASS = "kanji-detail-dialog-pane";
 
     private static final double CASCADE_OFFSET_PX = 28.0;
+    private static final Color DARK_CANVAS_FILL = Color.web("#12101B");
+    private static final Color LIGHT_CANVAS_FILL = Color.web("#FAF7FB");
     private static final Map<String, KanjiDialogHandle> OPEN_DIALOGS = new LinkedHashMap<>();
 
     private KanjiDetailDialog() {
@@ -216,16 +221,37 @@ public final class KanjiDetailDialog {
         Dialog<Void> dialog = new Dialog<>();
         dialog.setTitle(localizationManager.get("kanji.dialog.title", trimmedKanji));
         dialog.setResizable(true);
+        // Không gọi initOwner để mỗi cửa sổ Kanji là cửa sổ độc lập có nút Thu nhỏ (-) và thẻ phụ riêng trên thanh tác vụ
         dialog.initModality(Modality.NONE);
-        if (owner != null) {
-            dialog.initOwner(owner);
-        }
 
         DialogPane dialogPane = dialog.getDialogPane();
         if (!dialogPane.getStyleClass().contains(DIALOG_PANE_STYLE_CLASS)) {
             dialogPane.getStyleClass().add(DIALOG_PANE_STYLE_CLASS);
         }
         themeManager.applyTheme(dialogPane);
+
+        // Đồng bộ ngay màu nền Scene và biểu tượng ứng dụng để tránh nháy trắng khi mở cửa sổ mới
+        Runnable syncSceneAndIcons = () -> {
+            Scene dialogScene = dialogPane.getScene();
+            if (dialogScene != null) {
+                dialogScene.setFill(resolveThemeCanvasFill(themeManager));
+                if (dialogScene.getWindow() instanceof Stage stage) {
+                    AppIconHelper.applyAppIcons(stage);
+                }
+            }
+        };
+        dialogPane.sceneProperty().addListener((obs, oldScene, newScene) -> {
+            if (newScene != null) {
+                newScene.setFill(resolveThemeCanvasFill(themeManager));
+                newScene.windowProperty().addListener((wObs, oldWin, newWin) -> {
+                    if (newWin instanceof Stage stage) {
+                        AppIconHelper.applyAppIcons(stage);
+                    }
+                });
+                syncSceneAndIcons.run();
+            }
+        });
+        syncSceneAndIcons.run();
 
         ButtonType closeType = new ButtonType(
                 localizationManager.get("common.close"), ButtonBar.ButtonData.CANCEL_CLOSE);
@@ -261,17 +287,28 @@ public final class KanjiDetailDialog {
         // Cập nhật chủ đề Sáng/Tối trực tiếp cho các cửa sổ Kanji đang mở và tự gỡ bỏ khi đóng
         ChangeListener<String> themeListener = (obs, oldTheme, newTheme) -> {
             themeManager.applyTheme(dialogPane);
+            syncSceneAndIcons.run();
             SakuraHoverEffectHelper.resetAllTrackedGlows();
         };
         themeManager.themeProperty().addListener(themeListener);
 
-        dialog.setOnShown(event -> MotionHelper.animateDialogOpen(dialogPane));
+        dialog.setOnShowing(event -> syncSceneAndIcons.run());
+        dialog.setOnShown(event -> {
+            syncSceneAndIcons.run();
+            MotionHelper.animateDialogOpen(dialogPane);
+        });
         dialog.setOnHidden(event -> {
             content.strokeOrderView().stopAnimation();
             themeManager.themeProperty().removeListener(themeListener);
             OPEN_DIALOGS.remove(trimmedKanji, handle);
         });
         return handle;
+    }
+
+    private static Color resolveThemeCanvasFill(ThemeManager themeManager) {
+        return themeManager != null && "light".equalsIgnoreCase(themeManager.getCurrentTheme())
+                ? LIGHT_CANVAS_FILL
+                : DARK_CANVAS_FILL;
     }
 
     private static void bringDialogToFront(Dialog<Void> dialog) {

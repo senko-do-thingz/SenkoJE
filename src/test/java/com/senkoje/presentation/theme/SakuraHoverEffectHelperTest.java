@@ -304,15 +304,18 @@ class SakuraHoverEffectHelperTest {
             assertNotNull(detailBlock.getBackground());
             assertEquals(baseFillCount + 1, detailBlock.getBackground().getFills().size());
 
-            // Nhấn chuột: tuyệt đối không xóa nền về null mà giữ nguyên nền đặc gốc
+            // Nhấn, kéo và thả chuột: giữ nguyên nền đặc gốc + ánh hồng mượt mà (không giật về nền xám phẳng)
             Event.fireEvent(detailBlock, createMouseEvent(MouseEvent.MOUSE_PRESSED, 60, 30));
             assertNotNull(detailBlock.getBackground(), "MOUSE_PRESSED must preserve solid base background");
-            assertEquals(baseFillCount, detailBlock.getBackground().getFills().size());
             assertFalse(detailBlock.getBackground().getFills().getFirst().getFill() instanceof RadialGradient,
                     "Base fill must remain solid CSS color, never spotlight-only");
 
-            // Thả chuột: nền đặc gốc vẫn còn nguyên, không bị trong suốt/xám
-            Event.fireEvent(detailBlock, createMouseEvent(MouseEvent.MOUSE_RELEASED, 60, 30));
+            Event.fireEvent(detailBlock, createMouseEvent(MouseEvent.MOUSE_DRAGGED, 75, 34));
+            assertNotNull(detailBlock.getBackground());
+            assertFalse(detailBlock.getBackground().getFills().getFirst().getFill() instanceof RadialGradient,
+                    "MOUSE_DRAGGED must preserve solid base fill");
+
+            Event.fireEvent(detailBlock, createMouseEvent(MouseEvent.MOUSE_RELEASED, 75, 34));
             if (detailBlock.getBackground() != null) {
                 assertFalse(detailBlock.getBackground().getFills().getFirst().getFill() instanceof RadialGradient,
                         "MOUSE_RELEASED must never produce a spotlight-only background without base fill");

@@ -862,13 +862,17 @@ public class StudyWorkspaceController implements RefreshableView {
 
     private void loadLauncherDecks(Long preferredDeckId) {
         backgroundTaskExecutor.runAsync(() -> {
-            List<Deck> decks = deckService.searchDecks(null, null, null);
+            TargetLanguage activeLang = appSettingsService != null
+                    ? appSettingsService.getLearningLanguage()
+                    : null;
+            List<Deck> decks = deckService.searchDecks(null, activeLang, null);
             List<DeckOption> options = new ArrayList<>();
+            int allDueCount = 0;
             for (Deck deck : decks) {
                 int available = studySessionService.countAvailableStudyCards(deck.id());
+                allDueCount += available;
                 options.add(new DeckOption(deck.id(), deck, available));
             }
-            int allDueCount = studySessionService.countAvailableStudyCards(null);
             options.add(new DeckOption(null, null, allDueCount));
             return List.copyOf(options);
         }, options -> {
@@ -1206,7 +1210,9 @@ public class StudyWorkspaceController implements RefreshableView {
         List<String> phraseDetails = new ArrayList<>();
         appendIfPresent(phraseDetails, "cardEditor.field.en.register", extra.register());
         appendIfPresent(phraseDetails, "cardEditor.field.en.collocations", extra.collocations());
-        appendIfPresent(phraseDetails, "cardEditor.field.ja.furigana", extra.furigana());
+        if (deck != null && deck.targetLanguage() == TargetLanguage.JA) {
+            appendIfPresent(phraseDetails, "cardEditor.field.ja.furigana", extra.furigana());
+        }
         if (!phraseDetails.isEmpty()) {
             addDetailSection(localizationManager.get("study.template.phraseDetails"), String.join("\n", phraseDetails));
         }

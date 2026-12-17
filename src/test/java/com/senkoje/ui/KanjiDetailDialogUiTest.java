@@ -323,10 +323,20 @@ class KanjiDetailDialogUiTest {
 
                     assertEquals(javafx.stage.Modality.NONE, aiHandle.dialog().getModality());
                     assertEquals(javafx.stage.Modality.NONE, koHandle.dialog().getModality());
+                    assertNull(aiHandle.dialog().getOwner(),
+                            "Kanji window must be an unowned top-level Stage so Minimize (-) and taskbar sub-tabs work");
+                    assertNull(koHandle.dialog().getOwner());
                     assertTrue(aiHandle.dialog().isShowing());
                     assertTrue(koHandle.dialog().isShowing());
                     assertTrue(aiHandle.dialog().getDialogPane().getStyleClass()
                             .contains(KanjiDetailDialog.DIALOG_PANE_STYLE_CLASS));
+                    javafx.scene.Scene aiScene = aiHandle.dialog().getDialogPane().getScene();
+                    assertNotNull(aiScene);
+                    assertEquals(javafx.scene.paint.Color.web("#12101B"), aiScene.getFill(),
+                            "Dark mode Kanji window scene fill must match #12101B to prevent white open flash");
+                    if (aiScene.getWindow() instanceof javafx.stage.Stage aiStage) {
+                        assertFalse(aiStage.getIcons().isEmpty(), "Top-level Kanji Stage must carry app icons");
+                    }
 
                     // Xác minh khối study-detail-block có gắn hiệu ứng ánh hồng và không mất nền khi nhấn
                     javafx.scene.layout.Region meaningsBlock =

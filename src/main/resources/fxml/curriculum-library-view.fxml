@@ -64,7 +64,7 @@
                                 </VBox>
 
                                 <ScrollPane fx:id="grammarDetailScrollPane" fitToWidth="true" hbarPolicy="NEVER"
-                                            styleClass="dictionary-detail-scroll">
+                                            minWidth="380" styleClass="dictionary-detail-scroll">
                                     <content>
                                         <StackPane fx:id="grammarDetailHost" styleClass="dictionary-detail-host">
                                             <VBox fx:id="grammarDetailEmptyBox" alignment="CENTER" spacing="8"
@@ -234,7 +234,7 @@
                                 </VBox>
 
                                 <ScrollPane fx:id="packDetailScrollPane" fitToWidth="true" hbarPolicy="NEVER"
-                                            styleClass="dictionary-detail-scroll">
+                                            minWidth="380" styleClass="dictionary-detail-scroll">
                                     <content>
                                         <StackPane fx:id="packDetailHost" styleClass="dictionary-detail-host">
                                             <VBox fx:id="packDetailEmptyBox" alignment="CENTER" spacing="8"

@@ -4,6 +4,8 @@ import com.senkoje.application.dto.DashboardSummary;
 import com.senkoje.application.dto.HeatmapDay;
 import com.senkoje.application.dto.RecentSessionSummary;
 import com.senkoje.application.service.AnalyticsService;
+import com.senkoje.application.service.AppSettingsService;
+import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.RefreshableView;
 import com.senkoje.presentation.theme.MotionHelper;
@@ -49,6 +51,7 @@ public class DashboardController implements RefreshableView {
     private final ZoneId displayZone;
     private final Runnable onNavigateToDecks;
     private final Runnable onNavigateToStudy;
+    private AppSettingsService appSettingsService;
 
     private DashboardSummary latestSummary;
 
@@ -234,10 +237,24 @@ public class DashboardController implements RefreshableView {
         onNavigateToStudy.run();
     }
 
+    /**
+     * Gắn dịch vụ cài đặt để lọc chỉ số Bảng điều khiển theo Ngôn ngữ đang học hiện hành (JA hoặc EN).
+     *
+     * @param appSettingsService dịch vụ cài đặt ứng dụng (có thể null)
+     */
+    public void setAppSettingsService(AppSettingsService appSettingsService) {
+        this.appSettingsService = appSettingsService;
+    }
+
     @Override
     public void refresh() {
         backgroundTaskExecutor.runAsync(
-                analyticsService::getDashboardSummary,
+                () -> {
+                    TargetLanguage activeLang = appSettingsService == null
+                            ? null
+                            : appSettingsService.getLearningLanguage();
+                    return analyticsService.getDashboardSummary(activeLang);
+                },
                 summary -> {
                     latestSummary = summary;
                     renderSummary(summary, true);

@@ -1,5 +1,6 @@
 package com.senkoje.presentation.controller;
 
+import com.senkoje.application.service.AppSettingsService;
 import com.senkoje.application.service.CardService;
 import com.senkoje.application.service.CurriculumLibraryService;
 import com.senkoje.application.service.CurriculumLibraryService.CurriculumPackCardPreview;
@@ -93,6 +94,7 @@ public class CurriculumLibraryController implements RefreshableView {
     private final LongConsumer openStudyHandler;
     private LongConsumer openBrowserHandler;
     private ReviewStateRepository reviewStateRepository;
+    private AppSettingsService appSettingsService;
 
     private final AtomicLong ttsPlaybackGeneration = new AtomicLong(0);
     private final AtomicLong packLoadSequence = new AtomicLong(0);
@@ -393,12 +395,59 @@ public class CurriculumLibraryController implements RefreshableView {
 
         localizationManager.localeProperty().addListener((obs, oldLocale, newLocale) -> refreshLocalizedState());
 
+        applyActiveLearningLanguage();
         loadGrammarPoints();
         loadPacksAsync();
     }
 
+    /**
+     * Gắn dịch vụ cài đặt để khóa Thư viện ngữ pháp và Kho bộ thẻ theo Ngôn ngữ đang học (JA hoặc EN).
+     *
+     * @param appSettingsService dịch vụ cài đặt ứng dụng (có thể null)
+     */
+    public void setAppSettingsService(AppSettingsService appSettingsService) {
+        this.appSettingsService = appSettingsService;
+        if (grammarLanguageComboBox != null) {
+            applyActiveLearningLanguage();
+            loadGrammarPoints();
+            loadPacksAsync();
+        }
+    }
+
+    private void applyActiveLearningLanguage() {
+        if (appSettingsService == null || grammarLanguageComboBox == null || packLanguageComboBox == null) {
+            return;
+        }
+        TargetLanguage activeLang = appSettingsService.getLearningLanguage();
+        List<String> scopedLevels = activeLang == TargetLanguage.EN ? EN_LEVELS : JA_LEVELS;
+
+        grammarLanguageComboBox.setVisible(false);
+        grammarLanguageComboBox.setManaged(false);
+        packLanguageComboBox.setVisible(false);
+        packLanguageComboBox.setManaged(false);
+
+        updatingSelectors = true;
+        try {
+            grammarLanguageComboBox.getItems().setAll(activeLang);
+            grammarLanguageComboBox.setValue(activeLang);
+            String currentGLevel = grammarLevelComboBox.getValue();
+            grammarLevelComboBox.getItems().setAll(scopedLevels);
+            grammarLevelComboBox.setValue(scopedLevels.contains(currentGLevel) ? currentGLevel : LEVEL_ALL);
+
+            packLanguageComboBox.getItems().setAll(activeLang.name());
+            packLanguageComboBox.setValue(activeLang.name());
+            String currentPLevel = packLevelComboBox.getValue();
+            packLevelComboBox.getItems().setAll(scopedLevels);
+            packLevelComboBox.setValue(scopedLevels.contains(currentPLevel) ? currentPLevel : LEVEL_ALL);
+        } finally {
+            updatingSelectors = false;
+        }
+        updateGrammarSearchPrompt();
+    }
+
     @Override
     public void refresh() {
+        applyActiveLearningLanguage();
         refreshLocalizedState();
         if (ttsSpeedSelector != null) {
             ttsSpeedSelector.syncFromSettings();
@@ -406,6 +455,7 @@ public class CurriculumLibraryController implements RefreshableView {
         if (packTtsSpeedSelector != null) {
             packTtsSpeedSelector.syncFromSettings();
         }
+        loadGrammarPoints();
         loadPacksAsync();
     }
 
@@ -1673,27 +1723,43 @@ public class CurriculumLibraryController implements RefreshableView {
     private void refreshLocalizedState() {
         updatingSelectors = true;
         try {
-            TargetLanguage grammarLang = grammarLanguageComboBox.getValue();
-            String grammarLevel = grammarLevelComboBox.getValue();
-            grammarLanguageComboBox.getItems().setAll(TargetLanguage.JA, TargetLanguage.EN);
-            grammarLanguageComboBox.setValue(grammarLang != null ? grammarLang : TargetLanguage.JA);
+            if (appSettingsService != null) {
+                TargetLanguage activeLang = appSettingsService.getLearningLanguage();
+                List<String> scopedLevels = activeLang == TargetLanguage.EN ? EN_LEVELS : JA_LEVELS;
+                String grammarLevel = grammarLevelComboBox.getValue();
+                grammarLanguageComboBox.getItems().setAll(activeLang);
+                grammarLanguageComboBox.setValue(activeLang);
+                grammarLevelComboBox.getItems().setAll(scopedLevels);
+                grammarLevelComboBox.setValue(scopedLevels.contains(grammarLevel) ? grammarLevel : LEVEL_ALL);
 
-            List<String> gLevels = grammarLanguageComboBox.getValue() == TargetLanguage.JA ? JA_LEVELS : EN_LEVELS;
-            grammarLevelComboBox.getItems().setAll(gLevels);
-            grammarLevelComboBox.setValue(gLevels.contains(grammarLevel) ? grammarLevel : LEVEL_ALL);
+                String packLevel = packLevelComboBox.getValue();
+                packLanguageComboBox.getItems().setAll(activeLang.name());
+                packLanguageComboBox.setValue(activeLang.name());
+                packLevelComboBox.getItems().setAll(scopedLevels);
+                packLevelComboBox.setValue(scopedLevels.contains(packLevel) ? packLevel : LEVEL_ALL);
+            } else {
+                TargetLanguage grammarLang = grammarLanguageComboBox.getValue();
+                String grammarLevel = grammarLevelComboBox.getValue();
+                grammarLanguageComboBox.getItems().setAll(TargetLanguage.JA, TargetLanguage.EN);
+                grammarLanguageComboBox.setValue(grammarLang != null ? grammarLang : TargetLanguage.JA);
 
-            String packLang = packLanguageComboBox.getValue();
-            String packLevel = packLevelComboBox.getValue();
-            packLanguageComboBox.getItems().setAll(LANG_ALL, "JA", "EN");
-            packLanguageComboBox.setValue(packLang != null ? packLang : LANG_ALL);
+                List<String> gLevels = grammarLanguageComboBox.getValue() == TargetLanguage.JA ? JA_LEVELS : EN_LEVELS;
+                grammarLevelComboBox.getItems().setAll(gLevels);
+                grammarLevelComboBox.setValue(gLevels.contains(grammarLevel) ? grammarLevel : LEVEL_ALL);
 
-            List<String> pLevels = switch (packLanguageComboBox.getValue()) {
-                case "JA" -> JA_LEVELS;
-                case "EN" -> EN_LEVELS;
-                default -> ALL_LEVELS;
-            };
-            packLevelComboBox.getItems().setAll(pLevels);
-            packLevelComboBox.setValue(pLevels.contains(packLevel) ? packLevel : LEVEL_ALL);
+                String packLang = packLanguageComboBox.getValue();
+                String packLevel = packLevelComboBox.getValue();
+                packLanguageComboBox.getItems().setAll(LANG_ALL, "JA", "EN");
+                packLanguageComboBox.setValue(packLang != null ? packLang : LANG_ALL);
+
+                List<String> pLevels = switch (packLanguageComboBox.getValue()) {
+                    case "JA" -> JA_LEVELS;
+                    case "EN" -> EN_LEVELS;
+                    default -> ALL_LEVELS;
+                };
+                packLevelComboBox.getItems().setAll(pLevels);
+                packLevelComboBox.setValue(pLevels.contains(packLevel) ? packLevel : LEVEL_ALL);
+            }
         } finally {
             updatingSelectors = false;
         }

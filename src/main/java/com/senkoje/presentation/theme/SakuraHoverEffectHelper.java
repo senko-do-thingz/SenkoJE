@@ -182,14 +182,28 @@ public final class SakuraHoverEffectHelper {
                 applyCursorGlowAt(target, event.getX(), event.getY());
             }
         });
-        target.addEventHandler(MouseEvent.MOUSE_PRESSED, event -> restoreBaseBackgroundPreservingCache(target));
+        // Giữ vầng sáng hồng xuyên suốt thao tác nhấn/kéo bôi đen văn bản (không giật về nền xám phẳng)
+        target.addEventHandler(MouseEvent.MOUSE_PRESSED, event -> {
+            if (!target.isDisabled()
+                    && !event.isPopupTrigger()
+                    && target.isHover()
+                    && isWindowFocusedOrDetached(target)) {
+                applyCursorGlowAt(target, event.getX(), event.getY());
+            }
+        });
+        target.addEventHandler(MouseEvent.MOUSE_DRAGGED, event -> {
+            if (!target.isDisabled()
+                    && target.isHover()
+                    && isWindowFocusedOrDetached(target)) {
+                applyCursorGlowAt(target, event.getX(), event.getY());
+            }
+        });
         target.addEventHandler(MouseEvent.MOUSE_RELEASED, event -> {
             if (!target.isDisabled()
                     && target.isHover()
                     && !event.isPopupTrigger()
-                    && event.getButton() == MouseButton.PRIMARY
                     && isWindowFocusedOrDetached(target)) {
-                restoreBaseBackgroundPreservingCache(target);
+                applyCursorGlowAt(target, event.getX(), event.getY());
             } else {
                 clearCursorGlow(target);
             }

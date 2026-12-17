@@ -158,6 +158,9 @@ public class MainShellController {
                     navLayerHost, sidebarHoverPill, List.copyOf(navigationButtons.values()));
         }
         cursorAmbientAura = SakuraHoverEffectHelper.installWorkspaceAmbientAura(contentHost);
+        // Tự động làm mới toàn bộ màn hình đã nạp khi người dùng đổi Ngôn ngữ đang học trong Cài đặt
+        container.getAppSettingsService().addLearningLanguageListener(
+                lang -> javafx.application.Platform.runLater(this::refreshAllLoadedViews));
         navigateTo(NavigationSection.DASHBOARD);
     }
 
@@ -403,26 +406,42 @@ public class MainShellController {
         }
     }
 
+    private void refreshAllLoadedViews() {
+        for (LoadedView view : loadedViews.values()) {
+            if (view != null && view.controller() instanceof RefreshableView refreshable) {
+                refreshable.refresh();
+            }
+        }
+    }
+
     private LoadedView loadSectionView(NavigationSection section) {
         return switch (section) {
-            case DASHBOARD -> loadFxml("/fxml/dashboard-view.fxml", new DashboardController(
-                    container.getAnalyticsService(),
-                    localizationManager,
-                    container.getBackgroundTaskExecutor(),
-                    container.getClock().getZone(),
-                    () -> navigateTo(NavigationSection.DECKS),
-                    () -> navigateTo(NavigationSection.STUDY)
-            ));
-            case DECKS -> loadFxml("/fxml/deck-library-view.fxml", new DeckLibraryController(
-                    container.getDeckService(),
-                    container.getCardService(),
-                    container.getReviewStateRepository(),
-                    localizationManager,
-                    container.getThemeManager(),
-                    container.getBackgroundTaskExecutor(),
-                    container.getClock(),
-                    this::openStudyForDeck
-            ));
+            case DASHBOARD -> {
+                DashboardController dashboardController = new DashboardController(
+                        container.getAnalyticsService(),
+                        localizationManager,
+                        container.getBackgroundTaskExecutor(),
+                        container.getClock().getZone(),
+                        () -> navigateTo(NavigationSection.DECKS),
+                        () -> navigateTo(NavigationSection.STUDY)
+                );
+                dashboardController.setAppSettingsService(container.getAppSettingsService());
+                yield loadFxml("/fxml/dashboard-view.fxml", dashboardController);
+            }
+            case DECKS -> {
+                DeckLibraryController deckLibraryController = new DeckLibraryController(
+                        container.getDeckService(),
+                        container.getCardService(),
+                        container.getReviewStateRepository(),
+                        localizationManager,
+                        container.getThemeManager(),
+                        container.getBackgroundTaskExecutor(),
+                        container.getClock(),
+                        this::openStudyForDeck
+                );
+                deckLibraryController.setAppSettingsService(container.getAppSettingsService());
+                yield loadFxml("/fxml/deck-library-view.fxml", deckLibraryController);
+            }
             case STUDY -> {
                 StudyWorkspaceController studyController = new StudyWorkspaceController(
                         container.getStudySessionService(),
@@ -452,18 +471,23 @@ public class MainShellController {
                         container.getBackgroundTaskExecutor()
                 );
                 readingController.setDictionaryLookupService(container.getDictionaryLookupService());
+                readingController.setAppSettingsService(container.getAppSettingsService());
                 yield loadFxml("/fxml/reading-sandbox-view.fxml", readingController);
             }
-            case DICTIONARY -> loadFxml("/fxml/dictionary-view.fxml", new DictionaryController(
-                    container.getDictionaryLookupService(),
-                    container.getKanjiLookupService(),
-                    container.getDeckService(),
-                    container.getCardService(),
-                    container.getTtsManager(),
-                    localizationManager,
-                    container.getThemeManager(),
-                    container.getBackgroundTaskExecutor()
-            ));
+            case DICTIONARY -> {
+                DictionaryController dictionaryController = new DictionaryController(
+                        container.getDictionaryLookupService(),
+                        container.getKanjiLookupService(),
+                        container.getDeckService(),
+                        container.getCardService(),
+                        container.getTtsManager(),
+                        localizationManager,
+                        container.getThemeManager(),
+                        container.getBackgroundTaskExecutor()
+                );
+                dictionaryController.setAppSettingsService(container.getAppSettingsService());
+                yield loadFxml("/fxml/dictionary-view.fxml", dictionaryController);
+            }
             case LIBRARY -> {
                 CurriculumLibraryController libraryController = new CurriculumLibraryController(
                         container.getCurriculumLibraryService(),
@@ -479,6 +503,7 @@ public class MainShellController {
                 libraryController.setDictionaryLookupService(container.getDictionaryLookupService());
                 libraryController.setOpenBrowserHandler(this::openCardBrowserForDeck);
                 libraryController.setReviewStateRepository(container.getReviewStateRepository());
+                libraryController.setAppSettingsService(container.getAppSettingsService());
                 yield loadFxml("/fxml/curriculum-library-view.fxml", libraryController);
             }
             case CARD_BROWSER -> {
@@ -491,6 +516,7 @@ public class MainShellController {
                         container.getBackgroundTaskExecutor()
                 );
                 cardBrowserController.setDictionaryLookupService(container.getDictionaryLookupService());
+                cardBrowserController.setAppSettingsService(container.getAppSettingsService());
                 yield loadFxml("/fxml/card-browser-view.fxml", cardBrowserController);
             }
             case IMPORT_EXPORT -> loadFxml("/fxml/import-export-view.fxml", new ImportExportController(

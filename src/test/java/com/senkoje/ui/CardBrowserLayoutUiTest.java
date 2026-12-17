@@ -27,6 +27,8 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.control.SplitPane;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import org.junit.jupiter.api.BeforeAll;
@@ -95,6 +97,21 @@ class CardBrowserLayoutUiTest {
                 TableView<?> table = (TableView<?>) root.lookup("#cardsTable");
                 assertNotNull(table, "Card browser TableView must exist");
                 assertEquals(5, table.getColumns().size(), "Expected 5 streamlined columns in card browser table");
+                assertTrue(
+                        table.getMinWidth() >= 360.0,
+                        "Card browser TableView minWidth must protect table side: " + table.getMinWidth()
+                );
+
+                // Xác minh khung xem trước bên phải của SplitPane có minWidth bảo vệ (>= 280px)
+                SplitPane splitPane = (SplitPane) root.lookup(".split-pane");
+                assertNotNull(splitPane, "Card browser SplitPane must exist");
+                assertEquals(2, splitPane.getItems().size(), "Card browser SplitPane must have 2 sides");
+                assertTrue(splitPane.getItems().get(1) instanceof ScrollPane, "Right side must be preview ScrollPane");
+                ScrollPane previewScroll = (ScrollPane) splitPane.getItems().get(1);
+                assertTrue(
+                        previewScroll.getMinWidth() >= 280.0,
+                        "Card browser preview ScrollPane minWidth must be >= 280px: " + previewScroll.getMinWidth()
+                );
 
                 TableColumn<?, ?> levelColumn = table.getColumns().get(3);
                 TableColumn<?, ?> statusColumn = table.getColumns().get(4);

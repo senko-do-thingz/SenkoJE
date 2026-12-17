@@ -1399,6 +1399,29 @@
     -fx-text-fill: #DB2777;
 }
 
+.kanji-detail-dialog-pane {
+    -fx-background-color: -senko-bg-app;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+
+.kanji-detail-dialog-pane > .content {
+    -fx-background-color: -senko-bg-app;
+    -fx-padding: 0;
+}
+
+.kanji-detail-dialog-pane > .button-bar {
+    -fx-background-color: -senko-bg-app;
+    -fx-padding: 10 22 14 22;
+}
+
+.kanji-detail-dialog-pane .kanji-dialog-scroll,
+.kanji-detail-dialog-pane .kanji-dialog-scroll > .viewport {
+    -fx-background-color: -senko-bg-app;
+    -fx-background: -senko-bg-app;
+}
+
 .kanji-dialog-root {
     -fx-background-color: -senko-bg-app;
     -fx-padding: 20 22 20 22;

@@ -536,8 +536,11 @@ public class MainShellController {
                 SakuraHoverEffectHelper.installCursorGlowInSubtree(
                         parentRoot,
                         "metric-card",
+                        "card-panel",
+                        "focus-card",
                         "session-row-card",
                         "deck-bento-card",
+                        "dictionary-section-card",
                         "dictionary-list-card",
                         "library-pack-card",
                         "kanji-chip",

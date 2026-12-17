@@ -53,6 +53,7 @@ class KanjiDetailDialogUiTest {
             latch.countDown();
         }
         assertTrue(latch.await(15, TimeUnit.SECONDS), "JavaFX toolkit failed to start");
+        Platform.setImplicitExit(false);
     }
 
     @Test
@@ -288,6 +289,71 @@ class KanjiDetailDialogUiTest {
                         "Kanji heroLabel should expose a right-click Copy context menu");
                 return null;
             });
+        }
+    }
+
+    @Test
+    void shouldSupportNonModalMultiWindowInspectionSeamlessPaneAndSafeHoverClick() throws Exception {
+        Path dbPath = tempDir.resolve("kanji-dialog-multiwindow.db");
+        AppDataPathResolver resolver = new AppDataPathResolver("Windows 11", tempDir.toString(), tempDir.toString());
+
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(dbPath, resolver, FIXED_CLOCK)) {
+            LocalizationManager i18n = container.getLocalizationManager();
+            ThemeManager themeManager = container.getThemeManager();
+
+            try {
+                runOnFxThread(() -> {
+                    KanjiDetailDialog.closeAllOpenDialogs();
+                    i18n.setLanguage("en");
+                    themeManager.setTheme("dark");
+
+                    // Mở đồng thời 2 cửa sổ chữ Hán khác nhau ở chế độ non-modal (không chặn luồng)
+                    KanjiDetailDialog.show(
+                            null, "愛", container.getKanjiLookupService(), i18n, themeManager,
+                            container.getBackgroundTaskExecutor(), container.getDictionaryLookupService());
+                    KanjiDetailDialog.show(
+                            null, "校", container.getKanjiLookupService(), i18n, themeManager,
+                            container.getBackgroundTaskExecutor(), container.getDictionaryLookupService());
+
+                    assertEquals(2, KanjiDetailDialog.getOpenDialogCount(),
+                            "Two distinct Kanji windows must remain open simultaneously");
+
+                    KanjiDetailDialog.KanjiDialogHandle aiHandle = KanjiDetailDialog.getOpenDialog("愛").orElseThrow();
+                    KanjiDetailDialog.KanjiDialogHandle koHandle = KanjiDetailDialog.getOpenDialog("校").orElseThrow();
+
+                    assertEquals(javafx.stage.Modality.NONE, aiHandle.dialog().getModality());
+                    assertEquals(javafx.stage.Modality.NONE, koHandle.dialog().getModality());
+                    assertTrue(aiHandle.dialog().isShowing());
+                    assertTrue(koHandle.dialog().isShowing());
+                    assertTrue(aiHandle.dialog().getDialogPane().getStyleClass()
+                            .contains(KanjiDetailDialog.DIALOG_PANE_STYLE_CLASS));
+
+                    // Xác minh khối study-detail-block có gắn hiệu ứng ánh hồng và không mất nền khi nhấn
+                    javafx.scene.layout.Region meaningsBlock =
+                            (javafx.scene.layout.Region) aiHandle.content().meaningsValue().getParent();
+                    assertTrue(com.senkoje.presentation.theme.SakuraHoverEffectHelper.isCursorGlowInstalled(meaningsBlock),
+                            "study-detail-block must have cursor glow installed");
+
+                    // Gọi show lại với "愛" phải tái sử dụng cửa sổ hiện có, không mở cửa sổ thứ 3
+                    KanjiDetailDialog.show(
+                            null, "愛", container.getKanjiLookupService(), i18n, themeManager,
+                            container.getBackgroundTaskExecutor(), container.getDictionaryLookupService());
+                    assertEquals(2, KanjiDetailDialog.getOpenDialogCount());
+                    assertEquals(aiHandle, KanjiDetailDialog.getOpenDialog("愛").orElseThrow());
+
+                    // Đóng sạch tất cả cửa sổ đang mở
+                    KanjiDetailDialog.closeAllOpenDialogs();
+                    assertEquals(0, KanjiDetailDialog.getOpenDialogCount());
+                    assertFalse(aiHandle.dialog().isShowing());
+                    assertFalse(koHandle.dialog().isShowing());
+                    return null;
+                });
+            } finally {
+                runOnFxThread(() -> {
+                    KanjiDetailDialog.closeAllOpenDialogs();
+                    return null;
+                });
+            }
         }
     }
 

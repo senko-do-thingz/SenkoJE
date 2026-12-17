@@ -182,14 +182,14 @@ public final class SakuraHoverEffectHelper {
                 applyCursorGlowAt(target, event.getX(), event.getY());
             }
         });
-        target.addEventHandler(MouseEvent.MOUSE_PRESSED, event -> clearCursorGlow(target));
+        target.addEventHandler(MouseEvent.MOUSE_PRESSED, event -> restoreBaseBackgroundPreservingCache(target));
         target.addEventHandler(MouseEvent.MOUSE_RELEASED, event -> {
             if (!target.isDisabled()
                     && target.isHover()
                     && !event.isPopupTrigger()
                     && event.getButton() == MouseButton.PRIMARY
                     && isWindowFocusedOrDetached(target)) {
-                applyCursorGlowAt(target, event.getX(), event.getY());
+                restoreBaseBackgroundPreservingCache(target);
             } else {
                 clearCursorGlow(target);
             }
@@ -229,10 +229,15 @@ public final class SakuraHoverEffectHelper {
         }
         Background baseBackground = (Background) target.getProperties().get(BASE_BACKGROUND_KEY);
         if (baseBackground == null) {
-            baseBackground = target.getBackground();
-            if (baseBackground != null) {
-                target.getProperties().put(BASE_BACKGROUND_KEY, baseBackground);
+            if (target.getBackground() == null) {
+                target.applyCss();
             }
+            baseBackground = target.getBackground();
+            // Tuyệt đối không phủ vầng sáng đơn độc khi chưa có nền CSS đặc gốc (tránh thẻ bị xám/trong suốt)
+            if (baseBackground == null || baseBackground.getFills().isEmpty()) {
+                return;
+            }
+            target.getProperties().put(BASE_BACKGROUND_KEY, baseBackground);
         }
 
         double width = target.getWidth() > 0 ? target.getWidth() : Math.max(target.getPrefWidth(), 160.0);
@@ -241,11 +246,11 @@ public final class SakuraHoverEffectHelper {
 
         boolean lightMode = isLightThemeActive(target);
         Color centerColor = lightMode
-                ? Color.rgb(236, 72, 153, 0.11)
-                : Color.rgb(255, 107, 157, 0.16);
+                ? Color.rgb(236, 72, 153, 0.10)
+                : Color.rgb(255, 107, 157, 0.13);
         Color midColor = lightMode
                 ? Color.rgb(244, 114, 182, 0.03)
-                : Color.rgb(255, 107, 157, 0.05);
+                : Color.rgb(255, 107, 157, 0.04);
 
         RadialGradient spotlight = new RadialGradient(
                 0.0,
@@ -280,6 +285,20 @@ public final class SakuraHoverEffectHelper {
                 ? new Background(mergedFills, baseBackground.getImages())
                 : new Background(mergedFills.toArray(new BackgroundFill[0]));
         target.setBackground(nextBackground);
+    }
+
+    /**
+     * Khôi phục nền đặc gốc đã lưu đệm trong lúc nhấn chuột mà không xóa bộ đệm,
+     * đảm bảo thẻ giữ nguyên màu nền tối/sáng đặc và không bao giờ nhấp nháy trong suốt.
+     */
+    private static void restoreBaseBackgroundPreservingCache(Region target) {
+        if (target == null) {
+            return;
+        }
+        Background baseBackground = (Background) target.getProperties().get(BASE_BACKGROUND_KEY);
+        if (baseBackground != null && !baseBackground.getFills().isEmpty()) {
+            target.setBackground(baseBackground);
+        }
     }
 
     /**

@@ -259,7 +259,7 @@ class SakuraHoverEffectHelperTest {
     }
 
     @Test
-    void shouldSuppressLibraryTabFocusIndicatorAndExcludeStaticDetailCardsFromCursorGlow() throws Exception {
+    void shouldPreserveSolidBaseBackgroundAcrossClickAndSuppressTabFocusIndicator() throws Exception {
         // 1. Xác minh cả dark-theme.css và light-theme.css đều triệt tiêu viền .focus-indicator trên .library-tab-pane
         for (String cssPath : List.of("/css/dark-theme.css", "/css/light-theme.css")) {
             try (var stream = SakuraHoverEffectHelper.class.getResourceAsStream(cssPath)) {
@@ -267,34 +267,71 @@ class SakuraHoverEffectHelperTest {
                 String css = new String(stream.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
                 assertTrue(css.contains(".library-tab-pane:focused > .tab-header-area > .headers-region > .tab:selected .focus-indicator"),
                         "Expected explicit .focus-indicator suppression in " + cssPath);
+                assertTrue(css.contains(".kanji-detail-dialog-pane"),
+                        "Expected unified .kanji-detail-dialog-pane rules in " + cssPath);
             }
         }
 
-        // 2. Xác minh khối tĩnh (study-detail-block, dictionary-section-card) không bị gắn ánh hồng khi duyệt cây con
+        // 2. Xác minh chu trình MOUSE_ENTERED -> MOUSE_PRESSED -> MOUSE_RELEASED -> MOUSE_MOVED không bao giờ làm mất nền đặc gốc
         runOnFxThread(() -> {
             VBox detailBlock = new VBox(new Label("Meanings"));
             detailBlock.getStyleClass().add("study-detail-block");
-            VBox dictSection = new VBox(new Label("Example"));
-            dictSection.getStyleClass().add("dictionary-section-card");
-            Button clickableBtn = new Button("Action");
-            clickableBtn.getStyleClass().add("secondary-button");
+            detailBlock.setPrefSize(260, 90);
 
-            VBox root = new VBox(detailBlock, dictSection, clickableBtn);
+            VBox emptyNoCssCard = new VBox(new Label("Transparent"));
+            emptyNoCssCard.setPrefSize(180, 60);
+
+            VBox root = new VBox(10, detailBlock, emptyNoCssCard);
+            Scene scene = new Scene(root, 400, 300);
+            ThemeManager themeManager = new ThemeManager("dark");
+            themeManager.registerScene(scene);
+
             SakuraHoverEffectHelper.installCursorGlowInSubtree(
-                    root, "secondary-button", "kanji-step-frame", "kanji-chip");
+                    root, "study-detail-block", "secondary-button", "kanji-step-frame", "kanji-chip");
+            assertTrue(SakuraHoverEffectHelper.isCursorGlowInstalled(detailBlock),
+                    "study-detail-block should have cursor glow installed");
 
-            assertFalse(SakuraHoverEffectHelper.isCursorGlowInstalled(detailBlock),
-                    "Static study-detail-block must not install cursor glow");
-            assertFalse(SakuraHoverEffectHelper.isCursorGlowInstalled(dictSection),
-                    "Static dictionary-section-card must not install cursor glow");
-            assertTrue(SakuraHoverEffectHelper.isCursorGlowInstalled(clickableBtn),
-                    "Clickable secondary-button must retain cursor glow");
+            root.applyCss();
+            root.layout();
 
-            // Khi Region bị vô hiệu hóa hoặc mở menu ngữ cảnh -> ánh hồng phải được xóa sạch ngay lập tức
-            SakuraHoverEffectHelper.applyCursorGlowAt(clickableBtn, 20.0, 12.0);
-            assertNotNull(clickableBtn.getBackground());
-            clickableBtn.setDisable(true);
-            assertNull(clickableBtn.getBackground(), "Disabling Region must clear cursor glow immediately");
+            Background originalBg = detailBlock.getBackground();
+            assertNotNull(originalBg, "CSS must provide solid base background for study-detail-block");
+            int baseFillCount = originalBg.getFills().size();
+            assertTrue(baseFillCount >= 1);
+
+            // Di chuột vào: lớp nền đặc gốc được giữ nguyên kèm lớp ánh hồng xuyên tâm phía sau
+            Event.fireEvent(detailBlock, createMouseEvent(MouseEvent.MOUSE_ENTERED, 60, 30));
+            assertNotNull(detailBlock.getBackground());
+            assertEquals(baseFillCount + 1, detailBlock.getBackground().getFills().size());
+
+            // Nhấn chuột: tuyệt đối không xóa nền về null mà giữ nguyên nền đặc gốc
+            Event.fireEvent(detailBlock, createMouseEvent(MouseEvent.MOUSE_PRESSED, 60, 30));
+            assertNotNull(detailBlock.getBackground(), "MOUSE_PRESSED must preserve solid base background");
+            assertEquals(baseFillCount, detailBlock.getBackground().getFills().size());
+            assertFalse(detailBlock.getBackground().getFills().getFirst().getFill() instanceof RadialGradient,
+                    "Base fill must remain solid CSS color, never spotlight-only");
+
+            // Thả chuột: nền đặc gốc vẫn còn nguyên, không bị trong suốt/xám
+            Event.fireEvent(detailBlock, createMouseEvent(MouseEvent.MOUSE_RELEASED, 60, 30));
+            if (detailBlock.getBackground() != null) {
+                assertFalse(detailBlock.getBackground().getFills().getFirst().getFill() instanceof RadialGradient,
+                        "MOUSE_RELEASED must never produce a spotlight-only background without base fill");
+            }
+
+            // Rời chuột: trả về null để CSS quản lý sạch sẽ
+            Event.fireEvent(detailBlock, createMouseEvent(MouseEvent.MOUSE_EXITED, 0, 0));
+            assertNull(detailBlock.getBackground(), "MOUSE_EXITED must clear background back to CSS");
+
+            // Vùng không có nền CSS đặc gốc thì applyCursorGlowAt phải bỏ qua an toàn
+            SakuraHoverEffectHelper.applyCursorGlowAt(emptyNoCssCard, 20, 20);
+            assertNull(emptyNoCssCard.getBackground(),
+                    "Region without solid CSS base fill must never receive a spotlight-only background");
+
+            // Khi Region bị vô hiệu hóa -> ánh hồng phải bị xóa ngay
+            SakuraHoverEffectHelper.applyCursorGlowAt(detailBlock, 60, 30);
+            assertNotNull(detailBlock.getBackground());
+            detailBlock.setDisable(true);
+            assertNull(detailBlock.getBackground(), "Disabling Region must clear cursor glow immediately");
             return null;
         });
     }

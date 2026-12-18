@@ -29,14 +29,19 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
+import javafx.geometry.Orientation;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
+import javafx.scene.control.ScrollBar;
 import javafx.scene.control.SelectionMode;
 import javafx.scene.control.Separator;
 import javafx.scene.control.TableColumn;
@@ -58,6 +63,20 @@ public class CardBrowserController implements RefreshableView {
     private static final String FILTER_ACTIVE = "ACTIVE";
     private static final String FILTER_SUSPENDED = "SUSPENDED";
     private static final String FILTER_CUSTOM = "CUSTOM";
+
+    // Độ rộng tối thiểu an toàn cho 5 cột bảng thẻ (tổng 583px) để tiêu đề tiếng Việt không bị cắt cụt
+    private static final double TERM_MIN_WIDTH = 115.0;
+    private static final double READING_MIN_WIDTH = 105.0;
+    private static final double MEANING_MIN_WIDTH = 155.0;
+    private static final double LEVEL_MIN_WIDTH = 84.0;
+    private static final double STATUS_MIN_WIDTH = 124.0;
+    private static final double TOTAL_MIN_TABLE_WIDTH =
+            TERM_MIN_WIDTH + READING_MIN_WIDTH + MEANING_MIN_WIDTH + LEVEL_MIN_WIDTH + STATUS_MIN_WIDTH;
+
+    private static final double TERM_GROW_WEIGHT = 0.24;
+    private static final double READING_GROW_WEIGHT = 0.21;
+    private static final double MEANING_GROW_WEIGHT = 0.39;
+    private static final double LEVEL_GROW_WEIGHT = 0.06;
 
     private final DeckService deckService;
     private final CardService cardService;
@@ -202,6 +221,7 @@ public class CardBrowserController implements RefreshableView {
         localizationManager.localeProperty().addListener((obs, oldVal, newVal) -> {
             refreshFilterDisplays();
             updateSelectionState();
+            updateTableColumnWidths();
             cardsTable.refresh();
             Card selected = cardsTable.getSelectionModel().getSelectedItem();
             if (selected != null) {
@@ -384,6 +404,8 @@ public class CardBrowserController implements RefreshableView {
             return List.copyOf(filtered);
         }, cards -> {
             cardsTable.setItems(FXCollections.observableArrayList(cards));
+            updateTableColumnWidths();
+            Platform.runLater(this::updateTableColumnWidths);
             updateSelectionState();
             if (cards.isEmpty()) {
                 clearPreview();
@@ -621,7 +643,19 @@ public class CardBrowserController implements RefreshableView {
 
     private void configureTable() {
         cardsTable.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
-        cardsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
+        // Dùng UNCONSTRAINED_RESIZE_POLICY kết hợp phân bổ độ rộng động để tự hiện thanh cuộn ngang khi kéo hẹp
+        cardsTable.setColumnResizePolicy(TableView.UNCONSTRAINED_RESIZE_POLICY);
+        termColumn.setMinWidth(TERM_MIN_WIDTH);
+        readingColumn.setMinWidth(READING_MIN_WIDTH);
+        meaningColumn.setMinWidth(MEANING_MIN_WIDTH);
+        levelColumn.setMinWidth(LEVEL_MIN_WIDTH);
+        statusColumn.setMinWidth(STATUS_MIN_WIDTH);
+        cardsTable.widthProperty().addListener((obs, oldWidth, newWidth) -> updateTableColumnWidths());
+        cardsTable.sceneProperty().addListener((obs, oldScene, newScene) -> {
+            if (newScene != null) {
+                Platform.runLater(this::updateTableColumnWidths);
+            }
+        });
         cardsTable.setRowFactory(table -> {
             TableRow<Card> row = new TableRow<>();
             SakuraHoverEffectHelper.installCellCursorGlow(row);
@@ -646,7 +680,54 @@ public class CardBrowserController implements RefreshableView {
                 loadCardPreview(newCard);
             }
         });
+        updateTableColumnWidths();
         updateSelectionState();
+    }
+
+    /**
+     * Phân bổ độ rộng 5 cột bảng thẻ theo chiều ngang thực tế của khung nhìn:
+     * khi đủ rộng sẽ chia đều vừa khít để ẩn thanh cuộn ngang; khi kéo hẹp nhỏ hơn tổng độ rộng tối thiểu
+     * sẽ giữ nguyên minWidth của từng cột để JavaFX tự động hiển thị thanh cuộn ngang mượt mà.
+     */
+    private void updateTableColumnWidths() {
+        double tableWidth = cardsTable.getWidth();
+        if (tableWidth <= 0.0) {
+            return;
+        }
+        Insets insets = cardsTable.getInsets();
+        double horizontalInsets = insets != null ? insets.getLeft() + insets.getRight() : 6.0;
+        double verticalScrollBarWidth = 0.0;
+        for (Node node : cardsTable.lookupAll(".scroll-bar")) {
+            if (node instanceof ScrollBar scrollBar
+                    && scrollBar.getOrientation() == Orientation.VERTICAL
+                    && scrollBar.isVisible()) {
+                double barWidth = scrollBar.getWidth() > 0.0 ? scrollBar.getWidth() : 10.0;
+                verticalScrollBarWidth = Math.max(verticalScrollBarWidth, barWidth);
+            }
+        }
+        double availableWidth = Math.floor(tableWidth - horizontalInsets - verticalScrollBarWidth - 12.0);
+        if (availableWidth <= TOTAL_MIN_TABLE_WIDTH) {
+            termColumn.setPrefWidth(TERM_MIN_WIDTH);
+            readingColumn.setPrefWidth(READING_MIN_WIDTH);
+            meaningColumn.setPrefWidth(MEANING_MIN_WIDTH);
+            levelColumn.setPrefWidth(LEVEL_MIN_WIDTH);
+            statusColumn.setPrefWidth(STATUS_MIN_WIDTH);
+            return;
+        }
+        double extraWidth = availableWidth - TOTAL_MIN_TABLE_WIDTH;
+        double termWidth = Math.floor(TERM_MIN_WIDTH + extraWidth * TERM_GROW_WEIGHT);
+        double readingWidth = Math.floor(READING_MIN_WIDTH + extraWidth * READING_GROW_WEIGHT);
+        double meaningWidth = Math.floor(MEANING_MIN_WIDTH + extraWidth * MEANING_GROW_WEIGHT);
+        double levelWidth = Math.floor(LEVEL_MIN_WIDTH + extraWidth * LEVEL_GROW_WEIGHT);
+        double statusWidth = Math.max(
+                STATUS_MIN_WIDTH,
+                availableWidth - (termWidth + readingWidth + meaningWidth + levelWidth)
+        );
+        termColumn.setPrefWidth(termWidth);
+        readingColumn.setPrefWidth(readingWidth);
+        meaningColumn.setPrefWidth(meaningWidth);
+        levelColumn.setPrefWidth(levelWidth);
+        statusColumn.setPrefWidth(statusWidth);
     }
 
     private void updateSelectionState() {

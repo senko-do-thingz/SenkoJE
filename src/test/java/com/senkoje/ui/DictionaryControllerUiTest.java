@@ -24,13 +24,16 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.BooleanSupplier;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.layout.VBox;
+import javafx.scene.shape.Rectangle;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -634,6 +637,17 @@ class DictionaryControllerUiTest {
                 assertFalse(root.lookup("#languageComboBox").isVisible(),
                         "Redundant JA/EN languageComboBox should hide in focused EN learning mode");
                 assertEquals(DictionaryController.SearchMode.EN, controller.getSelectedSearchMode());
+
+                // 7. Xác minh vùng viewport của detailScrollPane được cắt góc bo tròn sạch sẽ bên trong viền 14px
+                ScrollPane detailScroll = (ScrollPane) root.lookup("#detailScrollPane");
+                assertNotNull(detailScroll);
+                Node detailViewport = detailScroll.lookup(".viewport");
+                assertNotNull(detailViewport, "Dictionary detail ScrollPane viewport must exist");
+                assertTrue(detailViewport.getClip() instanceof Rectangle,
+                        "Dictionary detail viewport must have a rounded Rectangle clip");
+                Rectangle clipRect = (Rectangle) detailViewport.getClip();
+                assertEquals(26.0, clipRect.getArcWidth(), 0.01);
+                assertEquals(26.0, clipRect.getArcHeight(), 0.01);
                 return null;
             });
         }

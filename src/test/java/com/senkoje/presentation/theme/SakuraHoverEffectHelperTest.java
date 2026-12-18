@@ -339,6 +339,60 @@ class SakuraHoverEffectHelperTest {
         });
     }
 
+    @Test
+    void shouldTrackAmbientAuraAcrossEnteredPressedDraggedAndFadeOnExited() throws Exception {
+        runOnFxThread(() -> {
+            StackPane contentHost = new StackPane(new Label("Nội dung"));
+            contentHost.setPrefSize(800, 600);
+            new Scene(contentHost, 800, 600);
+            contentHost.applyCss();
+            contentHost.layout();
+
+            // Gọi gắn 2 lần để xác minh tính idempotent (không chồng bộ lọc trùng lặp)
+            Region aura = SakuraHoverEffectHelper.installWorkspaceAmbientAura(contentHost);
+            Region secondAura = SakuraHoverEffectHelper.installWorkspaceAmbientAura(contentHost);
+            assertEquals(aura, secondAura, "Repeated installWorkspaceAmbientAura must reuse existing aura node");
+            assertEquals(0, contentHost.getChildren().indexOf(aura), "Ambient aura must stay at index 0");
+
+            // Di chuột vào: cập nhật tọa độ tâm hào quang và hiện rõ
+            Event.fireEvent(contentHost, createMouseEvent(MouseEvent.MOUSE_ENTERED, 120, 140));
+            assertEquals(120.0 - 280.0, aura.getTranslateX(), 0.01);
+            assertEquals(140.0 - 280.0, aura.getTranslateY(), 0.01);
+            assertEquals(1.0, aura.getOpacity(), 0.01);
+
+            // Nhấn giữ chuột: hào quang bám đúng tọa độ nhấn
+            Event.fireEvent(contentHost, createMouseEvent(MouseEvent.MOUSE_PRESSED, 260, 200));
+            assertEquals(260.0 - 280.0, aura.getTranslateX(), 0.01);
+            assertEquals(200.0 - 280.0, aura.getTranslateY(), 0.01);
+            assertEquals(1.0, aura.getOpacity(), 0.01);
+
+            // Kéo chuột khi đang giữ nút (ví dụ kéo SplitPane, thanh cuộn hoặc bôi đen văn bản): tiếp tục bám mượt
+            Event.fireEvent(contentHost, createMouseEvent(MouseEvent.MOUSE_DRAGGED, 480, 310));
+            assertEquals(480.0 - 280.0, aura.getTranslateX(), 0.01);
+            assertEquals(310.0 - 280.0, aura.getTranslateY(), 0.01);
+            assertEquals(1.0, aura.getOpacity(), 0.01);
+
+            // Rời chuột khỏi không gian làm việc: làm mờ hào quang về 0
+            Event.fireEvent(contentHost, createMouseEvent(MouseEvent.MOUSE_EXITED, 0, 0));
+            assertEquals(0.0, aura.getOpacity(), 0.01);
+            return null;
+        });
+    }
+
+    @Test
+    void shouldHighlightScrollbarThumbsInSakuraPinkWhenPressedInBothThemes() throws Exception {
+        for (String cssPath : List.of("/css/dark-theme.css", "/css/light-theme.css")) {
+            try (var stream = SakuraHoverEffectHelper.class.getResourceAsStream(cssPath)) {
+                assertNotNull(stream, "Missing stylesheet: " + cssPath);
+                String css = new String(stream.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+                assertTrue(css.contains(".scroll-bar .thumb:pressed"),
+                        "Expected .scroll-bar .thumb:pressed rule in " + cssPath);
+                assertTrue(css.contains(".table-view .scroll-bar:horizontal .thumb:pressed"),
+                        "Expected .table-view .scroll-bar:horizontal .thumb:pressed rule in " + cssPath);
+            }
+        }
+    }
+
     private static MouseEvent createMouseEvent(javafx.event.EventType<MouseEvent> type, double x, double y) {
         return new MouseEvent(
                 type,

@@ -382,6 +382,7 @@ public class DictionaryController implements RefreshableView {
     @FXML
     private void initialize() {
         configureActionIconsAndMotion();
+        SakuraHoverEffectHelper.installScrollPaneViewportRoundedClip(detailScrollPane, 13.0);
         bindStaticLocalization();
         configureTtsSpeedSelector();
         configureLanguageSelector();

@@ -97,14 +97,23 @@ class CardBrowserLayoutUiTest {
                 TableView<?> table = (TableView<?>) root.lookup("#cardsTable");
                 assertNotNull(table, "Card browser TableView must exist");
                 assertEquals(5, table.getColumns().size(), "Expected 5 streamlined columns in card browser table");
+                assertEquals(
+                        TableView.UNCONSTRAINED_RESIZE_POLICY,
+                        table.getColumnResizePolicy(),
+                        "Card browser TableView must use UNCONSTRAINED_RESIZE_POLICY for auto horizontal scrolling"
+                );
                 assertTrue(
                         table.getMinWidth() >= 360.0,
                         "Card browser TableView minWidth must protect table side: " + table.getMinWidth()
                 );
 
-                // Xác minh khung xem trước bên phải của SplitPane có minWidth bảo vệ (>= 280px)
+                // Xác minh khung xem trước bên phải của SplitPane có minWidth bảo vệ (>= 280px) và thống nhất styleClass
                 SplitPane splitPane = (SplitPane) root.lookup(".split-pane");
                 assertNotNull(splitPane, "Card browser SplitPane must exist");
+                assertTrue(
+                        splitPane.getStyleClass().contains("dictionary-split-pane"),
+                        "Card browser SplitPane must share dictionary-split-pane divider styling"
+                );
                 assertEquals(2, splitPane.getItems().size(), "Card browser SplitPane must have 2 sides");
                 assertTrue(splitPane.getItems().get(1) instanceof ScrollPane, "Right side must be preview ScrollPane");
                 ScrollPane previewScroll = (ScrollPane) splitPane.getItems().get(1);
@@ -113,6 +122,9 @@ class CardBrowserLayoutUiTest {
                         "Card browser preview ScrollPane minWidth must be >= 280px: " + previewScroll.getMinWidth()
                 );
 
+                TableColumn<?, ?> termColumn = table.getColumns().get(0);
+                TableColumn<?, ?> readingColumn = table.getColumns().get(1);
+                TableColumn<?, ?> meaningColumn = table.getColumns().get(2);
                 TableColumn<?, ?> levelColumn = table.getColumns().get(3);
                 TableColumn<?, ?> statusColumn = table.getColumns().get(4);
                 assertTrue(
@@ -120,8 +132,16 @@ class CardBrowserLayoutUiTest {
                         "Level column too narrow for Vietnamese header: " + levelColumn.getWidth()
                 );
                 assertTrue(
-                        statusColumn.getWidth() >= 120.0,
+                        statusColumn.getWidth() >= 124.0,
                         "Status column too narrow for Vietnamese active label: " + statusColumn.getWidth()
+                );
+
+                // Xác minh tổng chiều rộng 5 cột ở kích thước 1280x820 vừa khít khung bảng (không cần thanh cuộn ngang)
+                double wideTotalWidth = sumColumnWidths(table);
+                assertTrue(
+                        wideTotalWidth <= table.getWidth(),
+                        "Wide table columns must fit viewport without horizontal scroll: sum="
+                                + wideTotalWidth + ", tableWidth=" + table.getWidth()
                 );
 
                 // Xác minh không có nhãn tiêu đề cột nào bị thu hẹp nhỏ hơn chiều rộng ưu tiên
@@ -138,9 +158,61 @@ class CardBrowserLayoutUiTest {
                         );
                     }
                 }
+
+                // Kéo thanh chia SplitPane sát trái về minWidth (~360px): 5 cột phải giữ nguyên minWidth để bật cuộn ngang
+                splitPane.setDividerPositions(0.20);
+                root.applyCss();
+                root.layout();
+                root.applyCss();
+                root.layout();
+
+                double narrowTableWidth = table.getWidth();
+                double narrowTotalWidth = sumColumnWidths(table);
+                assertTrue(
+                        narrowTableWidth < 500.0,
+                        "Expected narrowed table width near minWidth, got " + narrowTableWidth
+                );
+                assertTrue(termColumn.getWidth() >= 115.0, "Term minWidth violated: " + termColumn.getWidth());
+                assertTrue(readingColumn.getWidth() >= 105.0, "Reading minWidth violated: " + readingColumn.getWidth());
+                assertTrue(meaningColumn.getWidth() >= 155.0, "Meaning minWidth violated: " + meaningColumn.getWidth());
+                assertTrue(levelColumn.getWidth() >= 84.0, "Level minWidth violated: " + levelColumn.getWidth());
+                assertTrue(statusColumn.getWidth() >= 124.0, "Status minWidth violated: " + statusColumn.getWidth());
+                assertTrue(
+                        narrowTotalWidth > narrowTableWidth,
+                        "Narrowed table columns must exceed viewport width to trigger horizontal scrollbar: sum="
+                                + narrowTotalWidth + ", narrowTableWidth=" + narrowTableWidth
+                );
+
+                // Kéo thanh chia SplitPane trở lại vị trí 0.67: 5 cột phải mở rộng vừa khít trở lại không còn khoảng trống
+                splitPane.setDividerPositions(0.67);
+                root.applyCss();
+                root.layout();
+                root.applyCss();
+                root.layout();
+
+                double restoredTableWidth = table.getWidth();
+                double restoredTotalWidth = sumColumnWidths(table);
+                assertTrue(
+                        restoredTotalWidth <= restoredTableWidth,
+                        "Restored columns must fit viewport cleanly: sum="
+                                + restoredTotalWidth + ", tableWidth=" + restoredTableWidth
+                );
+                assertTrue(
+                        restoredTotalWidth >= restoredTableWidth - 28.0,
+                        "Restored columns must expand without leaving empty gap: sum="
+                                + restoredTotalWidth + ", tableWidth=" + restoredTableWidth
+                );
                 return null;
             });
         }
+    }
+
+    private static double sumColumnWidths(TableView<?> table) {
+        double sum = 0.0;
+        for (TableColumn<?, ?> column : table.getColumns()) {
+            sum += column.getWidth();
+        }
+        return sum;
     }
 
     private static void waitUntil(Callable<Boolean> condition) throws Exception {

@@ -34,7 +34,7 @@
         <ComboBox fx:id="statusFilterBox" prefWidth="160"/>
     </HBox>
 
-    <SplitPane dividerPositions="0.67" VBox.vgrow="ALWAYS">
+    <SplitPane dividerPositions="0.67" styleClass="dictionary-split-pane" VBox.vgrow="ALWAYS">
         <TableView fx:id="cardsTable" minWidth="360">
             <columns>
                 <TableColumn fx:id="termColumn" minWidth="115" prefWidth="145"/>

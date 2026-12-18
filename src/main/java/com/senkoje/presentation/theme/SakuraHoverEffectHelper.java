@@ -24,6 +24,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.IndexedCell;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.input.ContextMenuEvent;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
@@ -57,6 +58,9 @@ public final class SakuraHoverEffectHelper {
     private static final String SCENE_WATCHED_KEY = "senko.sakura.sceneStylesheetWatched";
     private static final String WINDOW_WATCHED_KEY = "senko.sakura.windowFocusWatched";
     private static final String BOUNDS_CLIP_INSTALLED_KEY = "senko.sakura.boundsClipInstalled";
+    private static final String AMBIENT_AURA_INSTALLED_KEY = "senko.sakura.ambientAuraInstalled";
+    private static final String ROUNDED_CLIP_INSTALLED_KEY = "senko.sakura.roundedClipInstalled";
+    private static final String VIEWPORT_CLIP_INSTALLED_KEY = "senko.sakura.viewportClipInstalled";
 
     private static final double DEFAULT_CORNER_RADIUS = 12.0;
     private static final double AURA_DIAMETER = 560.0;
@@ -194,7 +198,7 @@ public final class SakuraHoverEffectHelper {
         });
         target.addEventFilter(MouseEvent.MOUSE_DRAGGED, event -> {
             if (!target.isDisabled()
-                    && target.isHover()
+                    && (target.isHover() || isPointWithinRegion(target, event.getX(), event.getY()))
                     && isWindowFocusedOrDetached(target)) {
                 applyCursorGlowAt(target, event.getX(), event.getY());
             }
@@ -528,9 +532,14 @@ public final class SakuraHoverEffectHelper {
             contentHost.getChildren().add(0, aura);
         }
 
-        contentHost.addEventFilter(MouseEvent.MOUSE_MOVED, event -> updateAuraPosition(aura, event.getX(), event.getY()));
-        contentHost.addEventFilter(MouseEvent.MOUSE_ENTERED, event -> updateAuraPosition(aura, event.getX(), event.getY()));
-        contentHost.addEventHandler(MouseEvent.MOUSE_EXITED, event -> fadeAura(aura, 0.0));
+        if (!Boolean.TRUE.equals(contentHost.getProperties().get(AMBIENT_AURA_INSTALLED_KEY))) {
+            contentHost.getProperties().put(AMBIENT_AURA_INSTALLED_KEY, Boolean.TRUE);
+            contentHost.addEventFilter(MouseEvent.MOUSE_MOVED, event -> updateAuraPosition(aura, event.getX(), event.getY()));
+            contentHost.addEventFilter(MouseEvent.MOUSE_ENTERED, event -> updateAuraPosition(aura, event.getX(), event.getY()));
+            contentHost.addEventFilter(MouseEvent.MOUSE_PRESSED, event -> updateAuraPosition(aura, event.getX(), event.getY()));
+            contentHost.addEventFilter(MouseEvent.MOUSE_DRAGGED, event -> updateAuraPosition(aura, event.getX(), event.getY()));
+            contentHost.addEventHandler(MouseEvent.MOUSE_EXITED, event -> fadeAura(aura, 0.0));
+        }
         return aura;
     }
 
@@ -581,6 +590,82 @@ public final class SakuraHoverEffectHelper {
         container.setClip(clip);
     }
 
+    /**
+     * Gắn khung cắt bo tròn bám theo kích thước của Region để nội dung bên trong không bao giờ tràn góc vuông
+     * đè lên đường viền bo tròn. An toàn khi gọi nhiều lần (idempotent).
+     *
+     * @param region vùng giao diện cần cắt bo tròn
+     * @param radius bán kính bo tròn tính bằng pixel
+     */
+    public static void installRoundedClip(Region region, double radius) {
+        if (region == null) {
+            return;
+        }
+        double safeRadius = Math.max(0.0, radius);
+        double arc = safeRadius * 2.0;
+        if (Boolean.TRUE.equals(region.getProperties().get(ROUNDED_CLIP_INSTALLED_KEY))
+                && region.getClip() instanceof Rectangle existingClip) {
+            existingClip.setArcWidth(arc);
+            existingClip.setArcHeight(arc);
+            return;
+        }
+        region.getProperties().put(ROUNDED_CLIP_INSTALLED_KEY, Boolean.TRUE);
+        Rectangle clip = new Rectangle();
+        clip.widthProperty().bind(region.widthProperty());
+        clip.heightProperty().bind(region.heightProperty());
+        clip.setArcWidth(arc);
+        clip.setArcHeight(arc);
+        region.setClip(clip);
+    }
+
+    /**
+     * Gắn khung cắt bo tròn lên vùng hiển thị bên trong (.viewport) của ScrollPane ngay khi skin được tạo,
+     * giữ nguyên viền 1px bên ngoài sắc nét đồng thời ngăn nội dung cuộn tràn khỏi bốn góc bo tròn.
+     *
+     * @param scrollPane khung cuộn cần cắt bo tròn phần viewport bên trong
+     * @param radius bán kính bo tròn cho viewport bên trong (thường nhỏ hơn viền ngoài 1px)
+     */
+    public static void installScrollPaneViewportRoundedClip(ScrollPane scrollPane, double radius) {
+        if (scrollPane == null) {
+            return;
+        }
+        double safeRadius = Math.max(0.0, radius);
+        Runnable applyToViewport = () -> {
+            Region viewport = findScrollPaneViewport(scrollPane);
+            if (viewport != null) {
+                installRoundedClip(viewport, safeRadius);
+            }
+        };
+        applyToViewport.run();
+        if (Boolean.TRUE.equals(scrollPane.getProperties().get(VIEWPORT_CLIP_INSTALLED_KEY))) {
+            return;
+        }
+        scrollPane.getProperties().put(VIEWPORT_CLIP_INSTALLED_KEY, Boolean.TRUE);
+        scrollPane.skinProperty().addListener((obs, oldSkin, newSkin) -> {
+            if (newSkin != null) {
+                applyToViewport.run();
+            }
+        });
+        scrollPane.sceneProperty().addListener((obs, oldScene, newScene) -> {
+            if (newScene != null) {
+                applyToViewport.run();
+            }
+        });
+    }
+
+    private static Region findScrollPaneViewport(ScrollPane scrollPane) {
+        Node lookedUp = scrollPane.lookup(".viewport");
+        if (lookedUp instanceof Region viewportRegion) {
+            return viewportRegion;
+        }
+        for (Node child : scrollPane.getChildrenUnmodifiable()) {
+            if (child instanceof Region region && region.getStyleClass().contains("viewport")) {
+                return region;
+            }
+        }
+        return null;
+    }
+
     private static Region findExistingAura(StackPane contentHost) {
         for (Node child : contentHost.getChildren()) {
             if (child instanceof Region region && CURSOR_AMBIENT_AURA_ID.equals(region.getId())) {
@@ -625,6 +710,15 @@ public final class SakuraHoverEffectHelper {
 
     private static boolean isEmptyCell(Region target) {
         return target instanceof IndexedCell<?> cell && (cell.isEmpty() || cell.getItem() == null);
+    }
+
+    private static boolean isPointWithinRegion(Region target, double localX, double localY) {
+        if (target == null) {
+            return false;
+        }
+        double width = target.getWidth() > 0.0 ? target.getWidth() : target.getPrefWidth();
+        double height = target.getHeight() > 0.0 ? target.getHeight() : target.getPrefHeight();
+        return localX >= 0.0 && localY >= 0.0 && localX <= width && localY <= height;
     }
 
     private static boolean isLightThemeActive(Node node) {

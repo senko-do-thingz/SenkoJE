@@ -58,6 +58,7 @@ public final class SakuraHoverEffectHelper {
     private static final String SCENE_WATCHED_KEY = "senko.sakura.sceneStylesheetWatched";
     private static final String WINDOW_WATCHED_KEY = "senko.sakura.windowFocusWatched";
     private static final String BOUNDS_CLIP_INSTALLED_KEY = "senko.sakura.boundsClipInstalled";
+    private static final String AMBIENT_AURA_INSTALLED_KEY = "senko.sakura.ambientAuraInstalled";
     private static final String ROUNDED_CLIP_INSTALLED_KEY = "senko.sakura.roundedClipInstalled";
     private static final String VIEWPORT_CLIP_INSTALLED_KEY = "senko.sakura.viewportClipInstalled";
 
@@ -197,7 +198,7 @@ public final class SakuraHoverEffectHelper {
         });
         target.addEventFilter(MouseEvent.MOUSE_DRAGGED, event -> {
             if (!target.isDisabled()
-                    && target.isHover()
+                    && (target.isHover() || isPointWithinRegion(target, event.getX(), event.getY()))
                     && isWindowFocusedOrDetached(target)) {
                 applyCursorGlowAt(target, event.getX(), event.getY());
             }
@@ -531,9 +532,14 @@ public final class SakuraHoverEffectHelper {
             contentHost.getChildren().add(0, aura);
         }
 
-        contentHost.addEventFilter(MouseEvent.MOUSE_MOVED, event -> updateAuraPosition(aura, event.getX(), event.getY()));
-        contentHost.addEventFilter(MouseEvent.MOUSE_ENTERED, event -> updateAuraPosition(aura, event.getX(), event.getY()));
-        contentHost.addEventHandler(MouseEvent.MOUSE_EXITED, event -> fadeAura(aura, 0.0));
+        if (!Boolean.TRUE.equals(contentHost.getProperties().get(AMBIENT_AURA_INSTALLED_KEY))) {
+            contentHost.getProperties().put(AMBIENT_AURA_INSTALLED_KEY, Boolean.TRUE);
+            contentHost.addEventFilter(MouseEvent.MOUSE_MOVED, event -> updateAuraPosition(aura, event.getX(), event.getY()));
+            contentHost.addEventFilter(MouseEvent.MOUSE_ENTERED, event -> updateAuraPosition(aura, event.getX(), event.getY()));
+            contentHost.addEventFilter(MouseEvent.MOUSE_PRESSED, event -> updateAuraPosition(aura, event.getX(), event.getY()));
+            contentHost.addEventFilter(MouseEvent.MOUSE_DRAGGED, event -> updateAuraPosition(aura, event.getX(), event.getY()));
+            contentHost.addEventHandler(MouseEvent.MOUSE_EXITED, event -> fadeAura(aura, 0.0));
+        }
         return aura;
     }
 
@@ -704,6 +710,15 @@ public final class SakuraHoverEffectHelper {
 
     private static boolean isEmptyCell(Region target) {
         return target instanceof IndexedCell<?> cell && (cell.isEmpty() || cell.getItem() == null);
+    }
+
+    private static boolean isPointWithinRegion(Region target, double localX, double localY) {
+        if (target == null) {
+            return false;
+        }
+        double width = target.getWidth() > 0.0 ? target.getWidth() : target.getPrefWidth();
+        double height = target.getHeight() > 0.0 ? target.getHeight() : target.getPrefHeight();
+        return localX >= 0.0 && localY >= 0.0 && localX <= width && localY <= height;
     }
 
     private static boolean isLightThemeActive(Node node) {

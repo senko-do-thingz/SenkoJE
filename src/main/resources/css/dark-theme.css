@@ -828,6 +828,10 @@
     -fx-background-color: rgba(255, 107, 157, 0.55);
 }
 
+.scroll-bar .thumb:pressed {
+    -fx-background-color: rgba(255, 107, 157, 0.85);
+}
+
 .scroll-bar .increment-button,
 .scroll-bar .decrement-button {
     -fx-background-color: transparent;
@@ -966,6 +970,10 @@
 
 .table-view .scroll-bar:horizontal .thumb:hover {
     -fx-background-color: rgba(255, 107, 157, 0.55);
+}
+
+.table-view .scroll-bar:horizontal .thumb:pressed {
+    -fx-background-color: rgba(255, 107, 157, 0.85);
 }
 
 .table-view .corner {

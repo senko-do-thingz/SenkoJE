@@ -20,12 +20,14 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.TabPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.shape.Rectangle;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -225,7 +227,7 @@ class CurriculumLibraryUiTest {
                         .anyMatch(t -> t.contains("Danh từ"));
             }), 10_000);
 
-            // 8. Xác minh SplitPane bảo vệ minWidth >= 380 cho khung chi tiết bên phải
+            // 8. Xác minh SplitPane bảo vệ minWidth >= 380 và gắn khung cắt bo tròn cho viewport của cả 2 thẻ
             runOnFxThread(() -> {
                 TabPane tabPane = (TabPane) rootRef.get().lookup("#libraryTabPane");
                 javafx.scene.control.ScrollPane grammarDetail = (javafx.scene.control.ScrollPane) tabPane.getTabs().get(0)
@@ -236,6 +238,22 @@ class CurriculumLibraryUiTest {
                 assertNotNull(packDetail);
                 assertTrue(grammarDetail.getMinWidth() >= 380.0);
                 assertTrue(packDetail.getMinWidth() >= 380.0);
+
+                Node grammarViewport = grammarDetail.lookup(".viewport");
+                assertNotNull(grammarViewport, "Grammar detail viewport must exist");
+                assertTrue(grammarViewport.getClip() instanceof Rectangle,
+                        "Grammar detail viewport must have a rounded Rectangle clip");
+                Rectangle grammarClip = (Rectangle) grammarViewport.getClip();
+                assertEquals(26.0, grammarClip.getArcWidth(), 0.01);
+                assertEquals(26.0, grammarClip.getArcHeight(), 0.01);
+
+                Node packViewport = packDetail.lookup(".viewport");
+                assertNotNull(packViewport, "Pack detail viewport must exist");
+                assertTrue(packViewport.getClip() instanceof Rectangle,
+                        "Pack detail viewport must have a rounded Rectangle clip");
+                Rectangle packClip = (Rectangle) packViewport.getClip();
+                assertEquals(26.0, packClip.getArcWidth(), 0.01);
+                assertEquals(26.0, packClip.getArcHeight(), 0.01);
                 return null;
             });
             assertEquals(1, container.getDeckService().listAllDecks().size());

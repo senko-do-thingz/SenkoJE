@@ -6,6 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.concurrent.Callable;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
@@ -25,6 +27,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -216,6 +219,75 @@ class SelectableTextHelperTest {
                             + ", enMinY=" + wrappedEn.getMinY());
             return null;
         });
+    }
+
+    @Test
+    void shouldInstallRoundedClipBoundToRegionAndScrollPaneViewport() throws Exception {
+        runOnFxThread(() -> {
+            StackPane pane = new StackPane();
+            pane.setPrefSize(320, 200);
+            ScrollPane scrollPane = new ScrollPane(new VBox(new Label("Nội dung cuộn")));
+            scrollPane.setPrefSize(320, 200);
+            SakuraHoverEffectHelper.installRoundedClip(pane, 13.0);
+            SakuraHoverEffectHelper.installScrollPaneViewportRoundedClip(scrollPane, 13.0);
+
+            VBox root = new VBox(pane, scrollPane);
+            new Scene(root, 400, 460);
+            root.applyCss();
+            root.layout();
+
+            assertInstanceOf(Rectangle.class, pane.getClip());
+            Rectangle paneClip = (Rectangle) pane.getClip();
+            assertEquals(pane.getWidth(), paneClip.getWidth(), 0.01);
+            assertEquals(pane.getHeight(), paneClip.getHeight(), 0.01);
+            assertEquals(26.0, paneClip.getArcWidth(), 0.01);
+            assertEquals(26.0, paneClip.getArcHeight(), 0.01);
+
+            Region viewport = (Region) scrollPane.lookup(".viewport");
+            assertNotNull(viewport, "ScrollPane viewport must exist after CSS/layout");
+            assertInstanceOf(Rectangle.class, viewport.getClip());
+            Rectangle viewportClip = (Rectangle) viewport.getClip();
+            assertEquals(viewport.getWidth(), viewportClip.getWidth(), 0.01);
+            assertEquals(viewport.getHeight(), viewportClip.getHeight(), 0.01);
+            assertEquals(26.0, viewportClip.getArcWidth(), 0.01);
+            assertEquals(26.0, viewportClip.getArcHeight(), 0.01);
+            return null;
+        });
+    }
+
+    @Test
+    void shouldDefineConsistentThemeCssForAudioPillGrabberDetailViewportAndSelectedTableRow() throws Exception {
+        String darkCss = readThemeCss("/css/dark-theme.css");
+        String lightCss = readThemeCss("/css/light-theme.css");
+
+        for (String css : java.util.List.of(darkCss, lightCss)) {
+            assertTrue(css.contains(".split-pane-divider > .vertical-grabber"),
+                    "Theme CSS must suppress Modena vertical-grabber");
+            assertTrue(css.contains(".audio-group-button {\n    -fx-background-color: transparent;")
+                            || css.contains(".audio-group-button {\r\n    -fx-background-color: transparent;"),
+                    "Resting .audio-group-button background must be transparent");
+            assertTrue(css.contains(".audio-group-button:disabled"),
+                    "Disabled .audio-group-button rule must exist to avoid pink idle fill");
+            assertTrue(css.contains(".dictionary-detail-scroll > .viewport {\n    -fx-background-color: transparent;")
+                            || css.contains(".dictionary-detail-scroll > .viewport {\r\n    -fx-background-color: transparent;"),
+                    "Detail ScrollPane viewport background must be transparent");
+            assertTrue(css.contains(".table-view .scroll-bar:horizontal"),
+                    "TableView horizontal scrollbar must be styled consistently");
+            assertTrue(css.contains("-fx-border-width: 1.2;") && css.contains("-fx-border-radius: 8;"),
+                    "Selected TableView row must render a complete 4-sided rounded border");
+        }
+
+        assertTrue(darkCss.contains("-fx-border-color: #FF6B9D;"),
+                "Dark theme selected TableView row must use #FF6B9D 4-sided border");
+        assertTrue(lightCss.contains("-fx-border-color: #EC4899;"),
+                "Light theme selected TableView row must use #EC4899 4-sided border");
+    }
+
+    private static String readThemeCss(String resourcePath) throws Exception {
+        try (InputStream stream = SelectableTextHelperTest.class.getResourceAsStream(resourcePath)) {
+            assertNotNull(stream, "Missing theme stylesheet: " + resourcePath);
+            return new String(stream.readAllBytes(), StandardCharsets.UTF_8);
+        }
     }
 
     private static <T> T runOnFxThread(Callable<T> action) throws Exception {

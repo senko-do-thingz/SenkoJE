@@ -851,8 +851,25 @@
 }
 
 .split-pane > .split-pane-divider {
-    -fx-background-color: -senko-border;
-    -fx-padding: 0 1 0 1;
+    -fx-background-color: transparent;
+    -fx-padding: 0 5 0 5;
+    -fx-cursor: h-resize;
+}
+
+.split-pane > .split-pane-divider:hover,
+.split-pane > .split-pane-divider:pressed {
+    -fx-background-color: #EC4899;
+    -fx-background-insets: 6 4 6 4;
+    -fx-background-radius: 999;
+}
+
+.split-pane-divider > .vertical-grabber,
+.split-pane-divider > .horizontal-grabber {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-pref-width: 0;
+    -fx-pref-height: 0;
 }
 
 /* Bảng dữ liệu hiện đại không có dòng trống kẻ sọc */
@@ -916,6 +933,8 @@
     -fx-text-fill: -senko-text-primary;
     -fx-alignment: CENTER_LEFT;
     -fx-padding: 0 8 0 8;
+    -fx-border-color: transparent;
+    -fx-background-color: transparent;
 }
 
 .table-row-cell:filled:selected,
@@ -923,7 +942,37 @@
 .table-row-cell:filled:selected:hover {
     -fx-background-color: #FFF1F6;
     -fx-background: #FFF1F6;
-    -fx-border-color: transparent transparent #FBCFE8 transparent;
+    -fx-border-color: #EC4899;
+    -fx-border-width: 1.2;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-background-insets: 2 4 2 4;
+    -fx-border-insets: 2 4 2 4;
+}
+
+.table-view .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+    -fx-padding: 2 4 2 4;
+    -fx-pref-height: 10;
+}
+
+.table-view .scroll-bar:horizontal .track {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.table-view .scroll-bar:horizontal .thumb {
+    -fx-background-color: rgba(95, 83, 120, 0.28);
+    -fx-background-radius: 999;
+    -fx-background-insets: 1;
+}
+
+.table-view .scroll-bar:horizontal .thumb:hover {
+    -fx-background-color: rgba(236, 72, 153, 0.55);
+}
+
+.table-view .corner {
+    -fx-background-color: transparent;
 }
 
 .table-row-cell:filled:selected .table-cell,
@@ -1645,7 +1694,15 @@
 
 .dictionary-split-pane > .split-pane-divider {
     -fx-background-color: transparent;
-    -fx-padding: 0 6 0 6;
+    -fx-padding: 0 5 0 5;
+    -fx-cursor: h-resize;
+}
+
+.dictionary-split-pane > .split-pane-divider:hover,
+.dictionary-split-pane > .split-pane-divider:pressed {
+    -fx-background-color: #EC4899;
+    -fx-background-insets: 6 4 6 4;
+    -fx-background-radius: 999;
 }
 
 .dictionary-results-pane {
@@ -1737,11 +1794,15 @@
 }
 
 .dictionary-detail-scroll > .viewport {
-    -fx-background-color: #FFFFFF;
+    -fx-background-color: transparent;
 }
 
 .dictionary-detail-host {
-    -fx-background-color: #FFFFFF;
+    -fx-background-color: transparent;
+}
+
+.dictionary-empty-state {
+    -fx-background-color: transparent;
 }
 
 .dictionary-hero-card {
@@ -2236,7 +2297,7 @@
 }
 
 .audio-group-button {
-    -fx-background-color: #FFF5F9;
+    -fx-background-color: transparent;
     -fx-background-insets: 0;
     -fx-background-radius: 9 0 0 9;
     -fx-border-color: transparent -senko-border-strong transparent transparent;
@@ -2254,12 +2315,21 @@
 
 .audio-group-button:hover {
     -fx-background-color: #FFE4F0;
+    -fx-background-insets: 0;
     -fx-background-radius: 9 0 0 9;
 }
 
 .audio-group-button:pressed {
     -fx-background-color: #FBCFE8;
+    -fx-background-insets: 0;
     -fx-background-radius: 9 0 0 9;
+}
+
+.audio-group-button:disabled {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 9 0 0 9;
+    -fx-opacity: 0.45;
 }
 
 .audio-group-speed {

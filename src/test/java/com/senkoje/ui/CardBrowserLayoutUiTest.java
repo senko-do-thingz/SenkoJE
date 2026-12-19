@@ -1,6 +1,7 @@
 package com.senkoje.ui;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -23,24 +24,36 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Bounds;
+import javafx.geometry.Insets;
+import javafx.geometry.Orientation;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.control.ScrollBar;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.SplitPane;
+import javafx.scene.control.TabPane;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * Kiểm thử hồi quy bố cục bảng của màn hình Trình duyệt thẻ ở ngôn ngữ tiếng Việt (vi):
- * xác minh mọi tiêu đề cột (đặc biệt là cột Trình độ và Trạng thái) có đủ chiều rộng hiển thị
- * mà không bị cắt thành dấu ba chấm ở kích thước cửa sổ chuẩn 1280x820.
+ * Kiểm thử hồi quy bố cục SplitPane và bảng thẻ trên Trình duyệt thẻ, Từ điển và Thư viện:
+ * xác minh thanh cuộn ngang chỉ hiện khi bảng thật sự hẹp hơn 583px và khung chi tiết bên phải
+ * không bao giờ bị cắt cụt nội dung khi kéo thanh chia hết cỡ sang phải.
  */
 class CardBrowserLayoutUiTest {
+
+    private static final double TOTAL_MIN_TABLE_WIDTH = 583.0;
+    private static final double POLICY_HYSTERESIS_PX = 2.0;
 
     @BeforeAll
     static void initJavaFxToolkit() throws InterruptedException {
@@ -82,33 +95,29 @@ class CardBrowserLayoutUiTest {
             });
 
             waitUntil(() -> runOnFxThread(() -> {
-                root.applyCss();
-                root.layout();
+                layoutRoot(root);
                 TableView<?> table = (TableView<?>) root.lookup("#cardsTable");
                 return table != null && !table.getItems().isEmpty();
             }));
 
             runOnFxThread(() -> {
-                root.applyCss();
-                root.layout();
-                root.applyCss();
-                root.layout();
+                layoutRoot(root);
 
                 TableView<?> table = (TableView<?>) root.lookup("#cardsTable");
                 assertNotNull(table, "Card browser TableView must exist");
                 assertEquals(5, table.getColumns().size(), "Expected 5 streamlined columns in card browser table");
                 assertEquals(
-                        TableView.UNCONSTRAINED_RESIZE_POLICY,
+                        TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS,
                         table.getColumnResizePolicy(),
-                        "Card browser TableView must use UNCONSTRAINED_RESIZE_POLICY for auto horizontal scrolling"
+                        "Wide Card browser TableView must use CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS"
                 );
                 assertTrue(
                         table.getMinWidth() >= 360.0,
                         "Card browser TableView minWidth must protect table side: " + table.getMinWidth()
                 );
 
-                // Xác minh khung xem trước bên phải của SplitPane có minWidth bảo vệ (>= 280px) và thống nhất styleClass
-                SplitPane splitPane = (SplitPane) root.lookup(".split-pane");
+                // Xác minh khung xem trước bên phải của SplitPane có minWidth bảo vệ và thống nhất styleClass
+                SplitPane splitPane = (SplitPane) root.lookup("#browserSplitPane");
                 assertNotNull(splitPane, "Card browser SplitPane must exist");
                 assertTrue(
                         splitPane.getStyleClass().contains("dictionary-split-pane"),
@@ -118,8 +127,8 @@ class CardBrowserLayoutUiTest {
                 assertTrue(splitPane.getItems().get(1) instanceof ScrollPane, "Right side must be preview ScrollPane");
                 ScrollPane previewScroll = (ScrollPane) splitPane.getItems().get(1);
                 assertTrue(
-                        previewScroll.getMinWidth() >= 280.0,
-                        "Card browser preview ScrollPane minWidth must be >= 280px: " + previewScroll.getMinWidth()
+                        previewScroll.getMinWidth() >= 360.0,
+                        "Card browser preview ScrollPane minWidth must be >= 360px: " + previewScroll.getMinWidth()
                 );
 
                 TableColumn<?, ?> termColumn = table.getColumns().get(0);
@@ -143,6 +152,10 @@ class CardBrowserLayoutUiTest {
                         "Wide table columns must fit viewport without horizontal scroll: sum="
                                 + wideTotalWidth + ", tableWidth=" + table.getWidth()
                 );
+                assertFalse(
+                        isHorizontalScrollBarVisible(table),
+                        "Wide table must not show horizontal scrollbar"
+                );
 
                 // Xác minh không có nhãn tiêu đề cột nào bị thu hẹp nhỏ hơn chiều rộng ưu tiên
                 Set<Node> headerLabels = table.lookupAll(".column-header .label");
@@ -159,13 +172,15 @@ class CardBrowserLayoutUiTest {
                     }
                 }
 
-                // Kéo thanh chia SplitPane sát trái về minWidth (~360px): 5 cột phải giữ nguyên minWidth để bật cuộn ngang
+                // Kéo thanh chia SplitPane sát trái về minWidth (~360px): chuyển sang UNCONSTRAINED để bật cuộn ngang
                 splitPane.setDividerPositions(0.20);
-                root.applyCss();
-                root.layout();
-                root.applyCss();
-                root.layout();
+                layoutRoot(root);
 
+                assertEquals(
+                        TableView.UNCONSTRAINED_RESIZE_POLICY,
+                        table.getColumnResizePolicy(),
+                        "Narrowed table must switch to UNCONSTRAINED_RESIZE_POLICY"
+                );
                 double narrowTableWidth = table.getWidth();
                 double narrowTotalWidth = sumColumnWidths(table);
                 assertTrue(
@@ -182,14 +197,20 @@ class CardBrowserLayoutUiTest {
                         "Narrowed table columns must exceed viewport width to trigger horizontal scrollbar: sum="
                                 + narrowTotalWidth + ", narrowTableWidth=" + narrowTableWidth
                 );
+                assertTrue(
+                        isHorizontalScrollBarVisible(table),
+                        "Narrowed table (< 583px) must show horizontal scrollbar"
+                );
 
-                // Kéo thanh chia SplitPane trở lại vị trí 0.67: 5 cột phải mở rộng vừa khít trở lại không còn khoảng trống
+                // Kéo thanh chia SplitPane trở lại vị trí 0.67: 5 cột phải mở rộng vừa khít và ẩn thanh cuộn ngang
                 splitPane.setDividerPositions(0.67);
-                root.applyCss();
-                root.layout();
-                root.applyCss();
-                root.layout();
+                layoutRoot(root);
 
+                assertEquals(
+                        TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS,
+                        table.getColumnResizePolicy(),
+                        "Restored wide table must switch back to CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS"
+                );
                 double restoredTableWidth = table.getWidth();
                 double restoredTotalWidth = sumColumnWidths(table);
                 assertTrue(
@@ -202,9 +223,436 @@ class CardBrowserLayoutUiTest {
                         "Restored columns must expand without leaving empty gap: sum="
                                 + restoredTotalWidth + ", tableWidth=" + restoredTableWidth
                 );
+                assertFalse(
+                        isHorizontalScrollBarVisible(table),
+                        "Restored wide table must hide horizontal scrollbar"
+                );
                 return null;
             });
         }
+    }
+
+    @Test
+    void shouldNeverClipPreviewContentOrShowStrayHorizontalScrollbarAcrossDividerPositions(@TempDir Path tempDir)
+            throws Exception {
+        Path dbPath = tempDir.resolve("card-browser-divider-sweep.db");
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                dbPath,
+                new AppDataPathResolver(),
+                Clock.system(ApplicationContainer.DEFAULT_TIMEZONE)
+        )) {
+            Deck deck = container.getDeckService().createDeck(
+                    "JLPT N5 Cơ bản", TargetLanguage.JA, DefinitionLanguage.VI, ProficiencyLevel.JLPT_N5, "Core");
+            container.getCardService().createCard(
+                    deck.id(),
+                    CardType.VOCABULARY,
+                    "食べる",
+                    "たべる",
+                    "ăn uống mỗi ngày với gia đình và bạn bè",
+                    "verb",
+                    ProficiencyLevel.JLPT_N5,
+                    null,
+                    "Đây là ghi chú rất dài để kiểm tra khả năng tự xuống dòng khi khung xem trước bị thu hẹp tối đa về phía bên phải.",
+                    List.of(),
+                    List.of()
+            );
+
+            Parent root = runOnFxThread(() -> {
+                container.getLocalizationManager().setLanguage("vi");
+                container.getThemeManager().setTheme("dark");
+                MainShellController controller = new MainShellController(container);
+                FXMLLoader loader = new FXMLLoader(
+                        MainShellController.class.getResource("/fxml/main-shell.fxml"));
+                loader.setControllerFactory(type -> controller);
+                Parent loadedRoot = loader.load();
+                Scene scene = new Scene(loadedRoot, 1440, 860);
+                container.getThemeManager().registerScene(scene);
+                controller.navigateTo(NavigationSection.CARD_BROWSER);
+                return loadedRoot;
+            });
+
+            waitUntil(() -> runOnFxThread(() -> {
+                layoutRoot(root);
+                TableView<?> table = (TableView<?>) root.lookup("#cardsTable");
+                if (table == null || table.getItems().isEmpty()) {
+                    return false;
+                }
+                if (table.getSelectionModel().isEmpty()) {
+                    table.getSelectionModel().select(0);
+                }
+                VBox previewContentBox = (VBox) root.lookup("#previewContentBox");
+                return previewContentBox != null && previewContentBox.isVisible();
+            }));
+
+            runOnFxThread(() -> {
+                SplitPane splitPane = (SplitPane) root.lookup("#browserSplitPane");
+                TableView<?> table = (TableView<?>) root.lookup("#cardsTable");
+                ScrollPane previewScroll = (ScrollPane) root.lookup("#previewScrollPane");
+                VBox previewPane = (VBox) root.lookup("#previewPane");
+                Button editButton = (Button) root.lookup("#editButton");
+                Button toggleSuspendButton = (Button) root.lookup("#toggleSuspendButton");
+                Button deleteButton = (Button) root.lookup("#deleteButton");
+
+                assertNotNull(splitPane);
+                assertNotNull(table);
+                assertNotNull(previewScroll);
+                assertNotNull(previewPane);
+                assertNotNull(editButton);
+                assertNotNull(toggleSuspendButton);
+                assertNotNull(deleteButton);
+
+                // Kéo thanh chia hết cỡ sang phải (1.0): khung xem trước phải giữ đủ chiều rộng, không cắt nút hay nhãn
+                splitPane.setDividerPositions(1.0);
+                layoutRoot(root);
+
+                double measuredContentMin = previewPane.minWidth(-1);
+                assertTrue(
+                        previewScroll.getWidth() + 0.5 >= measuredContentMin,
+                        "Preview ScrollPane width must be >= measured content minWidth: width="
+                                + previewScroll.getWidth() + ", minWidth=" + measuredContentMin
+                );
+                assertNodeNotClippedHorizontally(editButton, previewPane, "editButton");
+                assertNodeNotClippedHorizontally(toggleSuspendButton, previewPane, "toggleSuspendButton");
+                assertNodeNotClippedHorizontally(deleteButton, previewPane, "deleteButton");
+                assertFalse(
+                        isHorizontalScrollBarVisible(table),
+                        "Horizontal scrollbar must not be visible when divider is at 1.0 (wide table)"
+                );
+
+                // Quét qua nhiều vị trí thanh chia và kéo qua lại từ hẹp -> rộng -> hẹp -> rộng (chống lỗi thanh cuộn lạc)
+                // Đồng thời xác minh viền hồng cạnh phải của dòng đang chọn nằm trọn trong khung nhìn VirtualFlow
+                Region clippedContainer = (Region) table.lookup(".clipped-container");
+                assertNotNull(clippedContainer, "TableView clipped-container must exist");
+                Node selectedRow = table.lookup(".table-row-cell:filled:selected");
+                assertNotNull(selectedRow, "Selected table row must exist");
+                Bounds rowInClip = clippedContainer.sceneToLocal(
+                        selectedRow.localToScene(selectedRow.getLayoutBounds()));
+                assertTrue(
+                        rowInClip.getMaxX() <= clippedContainer.getWidth() + 0.5,
+                        "Selected row right pink border clipped by VirtualFlow: rowMaxX="
+                                + rowInClip.getMaxX() + " > clippedContainerWidth=" + clippedContainer.getWidth()
+                );
+
+                double[] dividerPositions = {0.30, 0.50, 0.67, 0.80, 1.0, 0.25, 0.85, 1.0, 0.25, 0.67};
+                for (double pos : dividerPositions) {
+                    splitPane.setDividerPositions(pos);
+                    layoutRoot(root);
+
+                    double viewportWidth = getTableViewportWidth(table);
+                    boolean hbarVisible = isHorizontalScrollBarVisible(table);
+                    if (viewportWidth < TOTAL_MIN_TABLE_WIDTH - POLICY_HYSTERESIS_PX) {
+                        assertTrue(
+                                hbarVisible,
+                                "Expected horizontal scrollbar visible at pos=" + pos
+                                        + " with viewportWidth=" + viewportWidth
+                        );
+                    } else if (viewportWidth >= TOTAL_MIN_TABLE_WIDTH + POLICY_HYSTERESIS_PX) {
+                        assertFalse(
+                                hbarVisible,
+                                "Expected horizontal scrollbar hidden at pos=" + pos
+                                        + " with viewportWidth=" + viewportWidth
+                        );
+                    }
+                }
+                return null;
+            });
+        }
+    }
+
+    @Test
+    void shouldKeepPreviewMinWidthAndDeleteButtonStableDuringSmoothDividerDrag(@TempDir Path tempDir)
+            throws Exception {
+        Path dbPath = tempDir.resolve("card-browser-drag-stability.db");
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                dbPath,
+                new AppDataPathResolver(),
+                Clock.system(ApplicationContainer.DEFAULT_TIMEZONE)
+        )) {
+            Deck deck = container.getDeckService().createDeck(
+                    "JLPT N5 Cơ bản", TargetLanguage.JA, DefinitionLanguage.VI, ProficiencyLevel.JLPT_N5, "Core");
+            container.getCardService().createCard(
+                    deck.id(),
+                    CardType.VOCABULARY,
+                    "食べる",
+                    "たべる",
+                    "ăn uống mỗi ngày",
+                    "verb",
+                    ProficiencyLevel.JLPT_N5,
+                    null,
+                    "Ghi chú dài kiểm tra ổn định bố cục khi kéo thanh chia mượt mà.",
+                    List.of(),
+                    List.of()
+            );
+
+            Parent root = runOnFxThread(() -> {
+                container.getLocalizationManager().setLanguage("vi");
+                container.getThemeManager().setTheme("dark");
+                MainShellController controller = new MainShellController(container);
+                FXMLLoader loader = new FXMLLoader(
+                        MainShellController.class.getResource("/fxml/main-shell.fxml"));
+                loader.setControllerFactory(type -> controller);
+                Parent loadedRoot = loader.load();
+                Scene scene = new Scene(loadedRoot, 1440, 860);
+                container.getThemeManager().registerScene(scene);
+                controller.navigateTo(NavigationSection.CARD_BROWSER);
+                return loadedRoot;
+            });
+
+            waitUntil(() -> runOnFxThread(() -> {
+                layoutRoot(root);
+                TableView<?> table = (TableView<?>) root.lookup("#cardsTable");
+                if (table == null || table.getItems().isEmpty()) {
+                    return false;
+                }
+                if (table.getSelectionModel().isEmpty()) {
+                    table.getSelectionModel().select(0);
+                }
+                VBox previewContentBox = (VBox) root.lookup("#previewContentBox");
+                return previewContentBox != null && previewContentBox.isVisible();
+            }));
+
+            // Cho phép một nhịp JavaFX hoàn tất đồng bộ minWidth ban đầu trước khi mô phỏng kéo thanh chia
+            runOnFxThread(() -> {
+                layoutRoot(root);
+                return null;
+            });
+
+            runOnFxThread(() -> {
+                SplitPane splitPane = (SplitPane) root.lookup("#browserSplitPane");
+                ScrollPane previewScroll = (ScrollPane) root.lookup("#previewScrollPane");
+                Button deleteButton = (Button) root.lookup("#deleteButton");
+                assertNotNull(splitPane);
+                assertNotNull(previewScroll);
+                assertNotNull(deleteButton);
+
+                splitPane.setDividerPositions(0.50);
+                layoutRoot(root);
+                double baselineMinWidth = previewScroll.getMinWidth();
+                double baselineDeleteHeight = deleteButton.getHeight();
+                assertTrue(baselineMinWidth >= 360.0, "Baseline minWidth must be >= 360px: " + baselineMinWidth);
+                assertTrue(baselineDeleteHeight > 0.0, "Delete button height must be positive");
+
+                // Mô phỏng kéo mượt thanh chia qua nhiều vị trí liên tiếp: minWidth không được dao động và nút Xóa ổn định
+                double[] smoothDragSteps = {
+                        0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95, 1.0, 0.75, 0.50
+                };
+                for (double pos : smoothDragSteps) {
+                    splitPane.setDividerPositions(pos);
+                    layoutRoot(root);
+
+                    assertEquals(
+                            baselineMinWidth,
+                            previewScroll.getMinWidth(),
+                            0.001,
+                            "previewScrollPane minWidth must stay 100% constant during drag at pos=" + pos
+                    );
+                    assertNodeNotClippedHorizontally(deleteButton, previewScroll, "deleteButton@pos=" + pos);
+                    assertEquals(
+                            baselineDeleteHeight,
+                            deleteButton.getHeight(),
+                            0.5,
+                            "deleteButton height must remain stable during drag at pos=" + pos
+                    );
+                }
+                return null;
+            });
+        }
+    }
+
+    @Test
+    void shouldNeverClipRightPaneContentInDictionaryAndLibrarySplitPanes(@TempDir Path tempDir) throws Exception {
+        Path dbPath = tempDir.resolve("dictionary-library-splitpane.db");
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                dbPath,
+                new AppDataPathResolver(),
+                Clock.system(ApplicationContainer.DEFAULT_TIMEZONE)
+        )) {
+            AtomicReference<MainShellController> controllerRef = new AtomicReference<>();
+            Parent root = runOnFxThread(() -> {
+                container.getLocalizationManager().setLanguage("vi");
+                container.getThemeManager().setTheme("dark");
+                MainShellController controller = new MainShellController(container);
+                controllerRef.set(controller);
+                FXMLLoader loader = new FXMLLoader(
+                        MainShellController.class.getResource("/fxml/main-shell.fxml"));
+                loader.setControllerFactory(type -> controller);
+                Parent loadedRoot = loader.load();
+                Scene scene = new Scene(loadedRoot, 1440, 860);
+                container.getThemeManager().registerScene(scene);
+                controller.navigateTo(NavigationSection.DICTIONARY);
+                layoutRoot(loadedRoot);
+                javafx.scene.control.TextField searchField =
+                        (javafx.scene.control.TextField) loadedRoot.lookup("#searchField");
+                Button searchButton = (Button) loadedRoot.lookup("#searchButton");
+                if (searchField != null && searchButton != null) {
+                    searchField.setText("食べる");
+                    searchButton.fire();
+                }
+                return loadedRoot;
+            });
+
+            waitUntil(() -> runOnFxThread(() -> {
+                layoutRoot(root);
+                ListView<?> results = (ListView<?>) root.lookup("#resultsListView");
+                if (results == null || results.getItems().isEmpty()) {
+                    return false;
+                }
+                if (results.getSelectionModel().isEmpty()) {
+                    results.getSelectionModel().select(0);
+                }
+                Node detailContent = root.lookup("#detailContentBox");
+                return detailContent != null && detailContent.isVisible();
+            }));
+
+            // Kiểm tra màn hình Từ điển khi kéo thanh chia hết cỡ sang phải (1.0)
+            runOnFxThread(() -> {
+                SplitPane mainSplitPane = (SplitPane) root.lookup("#mainSplitPane");
+                ScrollPane detailScrollPane = (ScrollPane) root.lookup("#detailScrollPane");
+                Region detailHostPane = (Region) root.lookup("#detailHostPane");
+                Button addToDeckButton = (Button) root.lookup("#addToDeckButton");
+                Button speakTermButton = (Button) root.lookup("#speakTermButton");
+
+                assertNotNull(mainSplitPane);
+                assertNotNull(detailScrollPane);
+                assertNotNull(detailHostPane);
+
+                mainSplitPane.setDividerPositions(1.0);
+                layoutRoot(root);
+
+                double measuredMin = detailHostPane.minWidth(-1);
+                assertTrue(
+                        detailScrollPane.getWidth() + 0.5 >= measuredMin,
+                        "Dictionary detailScrollPane width must be >= measured content minWidth: width="
+                                + detailScrollPane.getWidth() + ", minWidth=" + measuredMin
+                );
+                assertNodeNotClippedHorizontally(speakTermButton, detailScrollPane, "dictionary speakTermButton");
+                assertNodeNotClippedHorizontally(addToDeckButton, detailScrollPane, "dictionary addToDeckButton");
+
+                // Chuyển sang màn hình Thư viện & Ngữ pháp
+                controllerRef.get().navigateTo(NavigationSection.LIBRARY);
+                return null;
+            });
+
+            waitUntil(() -> runOnFxThread(() -> {
+                layoutRoot(root);
+                ListView<?> grammarList = (ListView<?>) root.lookup("#grammarListView");
+                if (grammarList == null || grammarList.getItems().isEmpty()) {
+                    return false;
+                }
+                if (grammarList.getSelectionModel().isEmpty()) {
+                    grammarList.getSelectionModel().select(0);
+                }
+                Node grammarDetail = root.lookup("#grammarDetailContentBox");
+                return grammarDetail != null && grammarDetail.isVisible();
+            }));
+
+            // Kiểm tra tab Ngữ pháp của Thư viện khi kéo thanh chia hết cỡ sang phải (1.0)
+            runOnFxThread(() -> {
+                SplitPane grammarSplitPane = (SplitPane) root.lookup("#grammarSplitPane");
+                ScrollPane grammarDetailScrollPane = (ScrollPane) root.lookup("#grammarDetailScrollPane");
+                Region grammarDetailHost = (Region) root.lookup("#grammarDetailHost");
+                Button addGrammarCardButton = (Button) root.lookup("#addGrammarCardButton");
+
+                assertNotNull(grammarSplitPane);
+                assertNotNull(grammarDetailScrollPane);
+                assertNotNull(grammarDetailHost);
+
+                grammarSplitPane.setDividerPositions(1.0);
+                layoutRoot(root);
+
+                double measuredMin = grammarDetailHost.minWidth(-1);
+                assertTrue(
+                        grammarDetailScrollPane.getWidth() + 0.5 >= measuredMin,
+                        "Grammar detailScrollPane width must be >= measured content minWidth: width="
+                                + grammarDetailScrollPane.getWidth() + ", minWidth=" + measuredMin
+                );
+                assertNodeNotClippedHorizontally(
+                        addGrammarCardButton, grammarDetailScrollPane, "addGrammarCardButton");
+
+                // Chuyển sang tab Gói bài học (Packs)
+                TabPane tabPane = (TabPane) root.lookup("#libraryTabPane");
+                assertNotNull(tabPane);
+                tabPane.getSelectionModel().select(1);
+                return null;
+            });
+
+            waitUntil(() -> runOnFxThread(() -> {
+                layoutRoot(root);
+                ListView<?> packsList = (ListView<?>) root.lookup("#packsListView");
+                if (packsList == null || packsList.getItems().isEmpty()) {
+                    return false;
+                }
+                if (packsList.getSelectionModel().isEmpty()) {
+                    packsList.getSelectionModel().select(0);
+                }
+                Node packDetail = root.lookup("#packDetailContentBox");
+                return packDetail != null && packDetail.isVisible();
+            }));
+
+            // Kiểm tra tab Gói bài học khi kéo thanh chia hết cỡ sang phải (1.0)
+            runOnFxThread(() -> {
+                SplitPane packsSplitPane = (SplitPane) root.lookup("#packsSplitPane");
+                ScrollPane packDetailScrollPane = (ScrollPane) root.lookup("#packDetailScrollPane");
+                Region packDetailHost = (Region) root.lookup("#packDetailHost");
+                Button packInstallButton = (Button) root.lookup("#packInstallButton");
+
+                assertNotNull(packsSplitPane);
+                assertNotNull(packDetailScrollPane);
+                assertNotNull(packDetailHost);
+
+                packsSplitPane.setDividerPositions(1.0);
+                layoutRoot(root);
+
+                double measuredMin = packDetailHost.minWidth(-1);
+                assertTrue(
+                        packDetailScrollPane.getWidth() + 0.5 >= measuredMin,
+                        "Pack detailScrollPane width must be >= measured content minWidth: width="
+                                + packDetailScrollPane.getWidth() + ", minWidth=" + measuredMin
+                );
+                if (packInstallButton != null && packInstallButton.isVisible()) {
+                    assertNodeNotClippedHorizontally(packInstallButton, packDetailScrollPane, "packInstallButton");
+                }
+                return null;
+            });
+        }
+    }
+
+    private static void layoutRoot(Parent root) {
+        root.applyCss();
+        root.layout();
+        root.applyCss();
+        root.layout();
+    }
+
+    private static void assertNodeNotClippedHorizontally(Node node, Region container, String label) {
+        assertNotNull(node, label + " must exist");
+        Bounds inContainer = container.sceneToLocal(node.localToScene(node.getLayoutBounds()));
+        assertTrue(
+                inContainer.getMinX() >= -0.5,
+                label + " clipped on left edge: minX=" + inContainer.getMinX()
+        );
+        assertTrue(
+                inContainer.getMaxX() <= container.getWidth() + 0.5,
+                label + " clipped on right edge: maxX=" + inContainer.getMaxX()
+                        + " > containerWidth=" + container.getWidth()
+        );
+    }
+
+    private static boolean isHorizontalScrollBarVisible(TableView<?> table) {
+        for (Node node : table.lookupAll(".scroll-bar")) {
+            if (node instanceof ScrollBar scrollBar
+                    && scrollBar.getOrientation() == Orientation.HORIZONTAL
+                    && scrollBar.isVisible()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static double getTableViewportWidth(TableView<?> table) {
+        Insets insets = table.getInsets();
+        double horizontalInsets = insets != null ? insets.getLeft() + insets.getRight() : 0.0;
+        return table.getWidth() - horizontalInsets;
     }
 
     private static double sumColumnWidths(TableView<?> table) {
@@ -223,7 +671,7 @@ class CardBrowserLayoutUiTest {
             }
             Thread.sleep(40);
         }
-        throw new AssertionError("Timed out waiting for CardBrowser TableView to populate");
+        throw new AssertionError("Timed out waiting for UI view to populate");
     }
 
     private static <T> T runOnFxThread(Callable<T> action) throws Exception {

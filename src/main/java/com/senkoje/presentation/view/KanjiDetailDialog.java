@@ -918,6 +918,8 @@ public final class KanjiDetailDialog {
 
         Label heading = new Label(localizationManager.get("kanji.chips.heading"));
         heading.getStyleClass().add("study-detail-heading");
+        heading.setWrapText(true);
+        heading.setMaxWidth(Double.MAX_VALUE);
         heading.setMinHeight(Region.USE_PREF_SIZE);
 
         FlowPane chipsPane = new FlowPane(8, 8);

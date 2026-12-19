@@ -390,6 +390,16 @@ public class CurriculumLibraryController implements RefreshableView {
         );
         SakuraHoverEffectHelper.installScrollPaneViewportRoundedClip(grammarDetailScrollPane, 13.0);
         SakuraHoverEffectHelper.installScrollPaneViewportRoundedClip(packDetailScrollPane, 13.0);
+        SakuraHoverEffectHelper.installScrollPaneAutoMinWidth(grammarDetailScrollPane, grammarDetailHost, 380.0);
+        SakuraHoverEffectHelper.installScrollPaneAutoMinWidth(packDetailScrollPane, packDetailHost, 380.0);
+        if (packsTab != null) {
+            packsTab.selectedProperty().addListener((obs, wasSelected, isSelected) -> {
+                if (Boolean.TRUE.equals(isSelected)) {
+                    SakuraHoverEffectHelper.scheduleScrollPaneMinWidthSync(
+                            packDetailScrollPane, packDetailHost, 380.0);
+                }
+            });
+        }
         bindStaticLocalization();
         configureTtsSpeedSelector();
         configureGrammarControls();
@@ -1172,6 +1182,7 @@ public class CurriculumLibraryController implements RefreshableView {
 
         grammarDetailScrollPane.setVvalue(0.0);
         MotionHelper.animateContentSwap(grammarDetailContentBox);
+        SakuraHoverEffectHelper.scheduleScrollPaneMinWidthSync(grammarDetailScrollPane, grammarDetailHost, 380.0);
     }
 
     private void showEmptyGrammarDetail() {
@@ -1303,6 +1314,7 @@ public class CurriculumLibraryController implements RefreshableView {
 
         packDetailScrollPane.setVvalue(0.0);
         MotionHelper.animateContentSwap(packDetailContentBox);
+        SakuraHoverEffectHelper.scheduleScrollPaneMinWidthSync(packDetailScrollPane, packDetailHost, 380.0);
     }
 
     private void updateSelectedPackHeaderActions(CurriculumPackStatus status) {
@@ -1723,6 +1735,8 @@ public class CurriculumLibraryController implements RefreshableView {
     }
 
     private void refreshLocalizedState() {
+        SakuraHoverEffectHelper.scheduleScrollPaneMinWidthSync(grammarDetailScrollPane, grammarDetailHost, 380.0);
+        SakuraHoverEffectHelper.scheduleScrollPaneMinWidthSync(packDetailScrollPane, packDetailHost, 380.0);
         updatingSelectors = true;
         try {
             if (appSettingsService != null) {

@@ -15,6 +15,7 @@ import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
 import javafx.animation.ParallelTransition;
 import javafx.animation.Timeline;
+import javafx.application.Platform;
 import javafx.collections.ListChangeListener;
 import javafx.geometry.Bounds;
 import javafx.geometry.Insets;
@@ -61,9 +62,13 @@ public final class SakuraHoverEffectHelper {
     private static final String AMBIENT_AURA_INSTALLED_KEY = "senko.sakura.ambientAuraInstalled";
     private static final String ROUNDED_CLIP_INSTALLED_KEY = "senko.sakura.roundedClipInstalled";
     private static final String VIEWPORT_CLIP_INSTALLED_KEY = "senko.sakura.viewportClipInstalled";
+    private static final String AUTO_MIN_WIDTH_INSTALLED_KEY = "senko.sakura.autoMinWidthInstalled";
+    private static final String AUTO_MIN_WIDTH_PENDING_KEY = "senko.sakura.autoMinWidthPending";
 
     private static final double DEFAULT_CORNER_RADIUS = 12.0;
     private static final double AURA_DIAMETER = 560.0;
+    // Vùng trễ 2px tránh dao động minWidth do làm tròn bán điểm ảnh khi kéo thanh chia
+    private static final double AUTO_MIN_WIDTH_HYSTERESIS_PX = 2.0;
 
     private static final Set<Region> TRACKED_GLOW_REGIONS =
             Collections.newSetFromMap(new WeakHashMap<>());
@@ -664,6 +669,97 @@ public final class SakuraHoverEffectHelper {
             }
         }
         return null;
+    }
+
+    /**
+     * Tự động đồng bộ chiều rộng tối thiểu (minWidth) của ScrollPane với chiều rộng tối thiểu thực tế
+     * của vùng nội dung bên trong (cộng thêm lề và khoảng dự phòng thanh cuộn dọc) trên các sự kiện ngữ nghĩa
+     * ổn định (gắn vào Scene, thay đổi insets hoặc yêu cầu tường minh từ controller), tuyệt đối không lắng nghe
+     * needsLayoutProperty() để tránh vòng lặp phản hồi bố cục gây nhấp nháy khi người dùng kéo thanh chia SplitPane.
+     *
+     * @param scrollPane khung cuộn bên phải của SplitPane
+     * @param content vùng nội dung chính bên trong ScrollPane
+     * @param floorMinWidth ngưỡng chiều rộng tối thiểu sàn tính bằng pixel
+     */
+    public static void installScrollPaneAutoMinWidth(
+            ScrollPane scrollPane,
+            Region content,
+            double floorMinWidth
+    ) {
+        if (scrollPane == null || content == null) {
+            return;
+        }
+        scrollPane.setSnapToPixel(true);
+        content.setSnapToPixel(true);
+        syncScrollPaneMinWidthToContent(scrollPane, content, floorMinWidth);
+        if (Boolean.TRUE.equals(scrollPane.getProperties().get(AUTO_MIN_WIDTH_INSTALLED_KEY))) {
+            return;
+        }
+        scrollPane.getProperties().put(AUTO_MIN_WIDTH_INSTALLED_KEY, Boolean.TRUE);
+        scrollPane.sceneProperty().addListener((obs, oldScene, newScene) -> {
+            if (newScene != null) {
+                scheduleScrollPaneMinWidthSync(scrollPane, content, floorMinWidth);
+            }
+        });
+        scrollPane.insetsProperty().addListener((obs, oldInsets, newInsets) ->
+                scheduleScrollPaneMinWidthSync(scrollPane, content, floorMinWidth));
+    }
+
+    /**
+     * Lên lịch gom (coalesce) một lượt đồng bộ minWidth duy nhất trên mỗi nhịp xung JavaFX
+     * để nhiều cập nhật liên tiếp (chọn mục, đổi ngôn ngữ, thay đổi nội dung) không gây bố cục lại dư thừa.
+     *
+     * @param scrollPane khung cuộn cần cập nhật minWidth
+     * @param content vùng nội dung bên trong ScrollPane
+     * @param floorMinWidth ngưỡng chiều rộng tối thiểu sàn tính bằng pixel
+     */
+    public static void scheduleScrollPaneMinWidthSync(
+            ScrollPane scrollPane,
+            Region content,
+            double floorMinWidth
+    ) {
+        if (scrollPane == null || content == null) {
+            return;
+        }
+        if (Boolean.TRUE.equals(scrollPane.getProperties().get(AUTO_MIN_WIDTH_PENDING_KEY))) {
+            return;
+        }
+        scrollPane.getProperties().put(AUTO_MIN_WIDTH_PENDING_KEY, Boolean.TRUE);
+        Platform.runLater(() -> {
+            scrollPane.getProperties().put(AUTO_MIN_WIDTH_PENDING_KEY, Boolean.FALSE);
+            syncScrollPaneMinWidthToContent(scrollPane, content, floorMinWidth);
+        });
+    }
+
+    /**
+     * Đo và cập nhật tức thì chiều rộng tối thiểu của ScrollPane theo chiều rộng tối thiểu thực tế
+     * của nội dung bên trong cộng thêm lề ngang và 16px dự phòng cho thanh cuộn dọc, kèm vùng trễ 2px.
+     *
+     * @param scrollPane khung cuộn cần cập nhật minWidth
+     * @param content vùng nội dung bên trong ScrollPane
+     * @param floorMinWidth ngưỡng chiều rộng tối thiểu sàn tính bằng pixel
+     */
+    public static void syncScrollPaneMinWidthToContent(
+            ScrollPane scrollPane,
+            Region content,
+            double floorMinWidth
+    ) {
+        if (scrollPane == null || content == null) {
+            return;
+        }
+        if (scrollPane.getScene() != null) {
+            content.applyCss();
+        }
+        Insets insets = scrollPane.getInsets();
+        double horizontalInsets = insets != null ? insets.getLeft() + insets.getRight() : 4.0;
+        double measuredContentMin = content.minWidth(-1);
+        if (Double.isNaN(measuredContentMin) || Double.isInfinite(measuredContentMin) || measuredContentMin < 0.0) {
+            measuredContentMin = 0.0;
+        }
+        double targetMinWidth = Math.max(floorMinWidth, Math.ceil(measuredContentMin + horizontalInsets + 16.0));
+        if (Math.abs(scrollPane.getMinWidth() - targetMinWidth) >= AUTO_MIN_WIDTH_HYSTERESIS_PX) {
+            scrollPane.setMinWidth(targetMinWidth);
+        }
     }
 
     private static Region findExistingAura(StackPane contentHost) {

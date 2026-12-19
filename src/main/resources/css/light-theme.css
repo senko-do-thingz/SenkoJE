@@ -941,17 +941,17 @@
     -fx-background-color: transparent;
 }
 
+/* Vẽ viền hồng bo góc 4 cạnh bằng lớp nền (background-insets) để không cộng thêm insets vào TableRow và không bị VirtualFlow cắt cạnh phải */
 .table-row-cell:filled:selected,
 .table-row-cell:filled:selected:focused,
 .table-row-cell:filled:selected:hover {
-    -fx-background-color: #FFF1F6;
+    -fx-background-color: #EC4899, #FFF1F6;
     -fx-background: #FFF1F6;
-    -fx-border-color: #EC4899;
-    -fx-border-width: 1.2;
-    -fx-border-radius: 8;
-    -fx-background-radius: 8;
-    -fx-background-insets: 2 4 2 4;
-    -fx-border-insets: 2 4 2 4;
+    -fx-background-insets: 2 4 2 4, 3.2 5.2 3.2 5.2;
+    -fx-background-radius: 8, 6.8;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-border-insets: 0;
 }
 
 .table-view .scroll-bar:horizontal {

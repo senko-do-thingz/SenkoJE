@@ -91,12 +91,13 @@
                                                     <padding>
                                                         <Insets top="12" right="16" bottom="12" left="16"/>
                                                     </padding>
-                                                    <HBox alignment="CENTER_LEFT" spacing="10">
-                                                        <Label fx:id="grammarDetailTitleLabel"
-                                                               styleClass="dictionary-hero-term"
-                                                               wrapText="true" minHeight="-Infinity"
-                                                               maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
-                                                        <Region HBox.hgrow="SOMETIMES"/>
+                                                    <HBox alignment="TOP_LEFT" spacing="12">
+                                                        <VBox HBox.hgrow="ALWAYS" minWidth="210">
+                                                            <Label fx:id="grammarDetailTitleLabel"
+                                                                   styleClass="dictionary-hero-term"
+                                                                   wrapText="true" minHeight="-Infinity"
+                                                                   maxWidth="Infinity"/>
+                                                        </VBox>
                                                         <Button fx:id="addGrammarCardButton"
                                                                 styleClass="primary-button"
                                                                 minWidth="-Infinity"
@@ -262,7 +263,7 @@
                                                         <Insets top="14" right="16" bottom="14" left="16"/>
                                                     </padding>
                                                     <HBox alignment="TOP_LEFT" spacing="12">
-                                                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                                        <VBox spacing="6" HBox.hgrow="ALWAYS" minWidth="160">
                                                             <Label fx:id="packDetailTitleLabel"
                                                                    styleClass="dictionary-hero-term"
                                                                    wrapText="true" minHeight="-Infinity"/>

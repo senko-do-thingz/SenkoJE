@@ -8,6 +8,8 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
@@ -34,7 +36,7 @@
         <ComboBox fx:id="statusFilterBox" prefWidth="160"/>
     </HBox>
 
-    <SplitPane dividerPositions="0.67" styleClass="dictionary-split-pane" VBox.vgrow="ALWAYS">
+    <SplitPane fx:id="browserSplitPane" dividerPositions="0.67" styleClass="dictionary-split-pane" VBox.vgrow="ALWAYS">
         <TableView fx:id="cardsTable" minWidth="360">
             <columns>
                 <TableColumn fx:id="termColumn" minWidth="115" prefWidth="145"/>
@@ -45,22 +47,29 @@
             </columns>
         </TableView>
 
-        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" minWidth="280">
-            <VBox fx:id="previewPane" styleClass="card-panel" spacing="12">
-                <!-- Thanh thao tác ngữ cảnh gọn gàng đặt ngay đầu khung Xem trước thẻ -->
-                <HBox fx:id="previewActionBar" spacing="8" alignment="CENTER_LEFT">
+        <ScrollPane fx:id="previewScrollPane" fitToWidth="true" hbarPolicy="NEVER" minWidth="360" snapToPixel="true">
+            <VBox fx:id="previewPane" styleClass="card-panel" spacing="12" snapToPixel="true">
+                <!-- Thanh thao tác ngữ cảnh chia 3 cột đều bằng GridPane để nút Xóa không rung lắc khi kéo thanh chia -->
+                <GridPane fx:id="previewActionBar" hgap="8" snapToPixel="true">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="33.333333" hgrow="ALWAYS" fillWidth="true"/>
+                        <ColumnConstraints percentWidth="33.333333" hgrow="ALWAYS" fillWidth="true"/>
+                        <ColumnConstraints percentWidth="33.333333" hgrow="ALWAYS" fillWidth="true"/>
+                    </columnConstraints>
                     <Button fx:id="editButton" styleClass="secondary-button, compact-action-button"
-                            minWidth="-Infinity" HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                            GridPane.columnIndex="0" minWidth="-Infinity" maxWidth="Infinity" snapToPixel="true"
                             onAction="#handleEditSelected" disable="true"/>
                     <Button fx:id="toggleSuspendButton" styleClass="secondary-button, compact-action-button"
-                            minWidth="-Infinity" HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                            GridPane.columnIndex="1" minWidth="-Infinity" maxWidth="Infinity" snapToPixel="true"
                             onAction="#handleToggleSuspendSelected" disable="true"/>
                     <Button fx:id="deleteButton" styleClass="danger-button, compact-action-button"
-                            minWidth="-Infinity" HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                            GridPane.columnIndex="2" minWidth="-Infinity" maxWidth="Infinity" snapToPixel="true"
                             onAction="#handleDeleteSelected" disable="true"/>
-                </HBox>
-                <Label fx:id="selectionCountLabel" styleClass="muted-label" visible="false" managed="false"/>
-                <Label fx:id="previewEmptyLabel" styleClass="muted-label" wrapText="true"/>
+                </GridPane>
+                <Label fx:id="selectionCountLabel" styleClass="muted-label" wrapText="true"
+                       maxWidth="Infinity" minHeight="-Infinity" visible="false" managed="false"/>
+                <Label fx:id="previewEmptyLabel" styleClass="muted-label" wrapText="true"
+                       maxWidth="Infinity" minHeight="-Infinity"/>
                 <VBox fx:id="previewContentBox" spacing="10" visible="false" managed="false"/>
             </VBox>
         </ScrollPane>

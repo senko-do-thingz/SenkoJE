@@ -241,6 +241,22 @@ public class RadicalService {
     }
 
     /**
+     * Cập nhật hàng loạt trạng thái nắm vững cho nhiều bộ thủ (ví dụ cả nhóm cùng số nét)
+     * trong một giao dịch SQLite nguyên tử duy nhất.
+     *
+     * @param radicalNumbers danh sách số thứ tự bộ thủ cần cập nhật
+     * @param status trạng thái nắm vững mục tiêu
+     */
+    public void markBatchStatus(List<Integer> radicalNumbers, RadicalMasteryStatus status) {
+        Objects.requireNonNull(radicalNumbers, "radicalNumbers must not be null");
+        Objects.requireNonNull(status, "status must not be null");
+        if (radicalNumbers.isEmpty()) {
+            return;
+        }
+        progressRepository.upsertBatchStatus(radicalNumbers, status, Instant.now(clock));
+    }
+
+    /**
      * Chuyển vòng trạng thái nắm vững của bộ thủ (UNLEARNED -> LEARNING -> MASTERED -> UNLEARNED).
      *
      * @param radicalNumber số thứ tự bộ thủ (1..214)

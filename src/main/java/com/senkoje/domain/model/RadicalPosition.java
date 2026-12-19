@@ -9,7 +9,7 @@ public enum RadicalPosition {
     KANMURI("radicals.position.kanmuri", "Kanmuri"),
     ASHI("radicals.position.ashi", "Ashi"),
     TARE("radicals.position.tare", "Tare"),
-    NYO("radicals.position.nyo", "Nyo"),
+    NYO("radicals.position.nyo", "Nyō"),
     KAMAE("radicals.position.kamae", "Kamae"),
     STANDALONE("radicals.position.standalone", "Standalone");
 

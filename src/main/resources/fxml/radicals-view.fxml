@@ -21,7 +21,7 @@
       fx:controller="com.senkoje.presentation.controller.RadicalsController"
       fx:id="rootPane"
       styleClass="screen-container"
-      spacing="16">
+      spacing="12">
 
     <!-- Đầu trang 214 Bộ thủ Khang Hy -->
     <HBox alignment="CENTER_LEFT" spacing="16">
@@ -35,11 +35,12 @@
         </HBox>
     </HBox>
 
-    <!-- Thanh chuyển đổi 2 chế độ: Tổng quan & Chủ đề / Giải phẫu 7 vị trí -->
+    <!-- Thanh chuyển đổi 3 chế độ: Tổng quan & Chủ đề / Giải phẫu 7 vị trí / Theo số nét -->
     <HBox alignment="CENTER_LEFT" spacing="10">
         <HBox styleClass="radical-mode-switcher" spacing="6" alignment="CENTER_LEFT">
             <Button fx:id="overviewTabButton" styleClass="radical-mode-tab" onAction="#handleShowOverviewTab"/>
             <Button fx:id="anatomyTabButton" styleClass="radical-mode-tab" onAction="#handleShowAnatomyTab"/>
+            <Button fx:id="byStrokeTabButton" styleClass="radical-mode-tab" onAction="#handleShowByStrokeTab"/>
         </HBox>
         <Region HBox.hgrow="ALWAYS"/>
         <Label fx:id="statusMessageLabel" styleClass="status-banner" visible="false" managed="false"/>
@@ -50,19 +51,19 @@
 
         <!-- TAB 1: Tổng quan & Chủ đề (Concept 4 Bento Dashboard) -->
         <ScrollPane fx:id="overviewScrollPane" fitToWidth="true" styleClass="transparent-scroll-pane">
-            <VBox fx:id="overviewContentBox" spacing="18">
+            <VBox fx:id="overviewContentBox" spacing="9">
                 <padding>
-                    <Insets top="2" right="4" bottom="14" left="2"/>
+                    <Insets top="0" right="4" bottom="6" left="2"/>
                 </padding>
 
                 <!-- Hàng 3 thẻ thống kê Bento -->
-                <HBox spacing="14" fillHeight="true">
+                <HBox spacing="12" fillHeight="true">
                     <!-- Thẻ 1: Vòng tròn tiến độ -->
-                    <VBox styleClass="card-panel, radical-bento-stat-card" spacing="10" HBox.hgrow="ALWAYS" prefWidth="320">
+                    <VBox styleClass="card-panel, radical-bento-stat-card" spacing="8" HBox.hgrow="ALWAYS" prefWidth="320">
                         <Label fx:id="progressCardTitleLabel" styleClass="card-title"/>
-                        <HBox alignment="CENTER_LEFT" spacing="16">
+                        <HBox alignment="CENTER_LEFT" spacing="14">
                             <StackPane fx:id="progressRingHost"/>
-                            <VBox spacing="8" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT">
+                            <VBox spacing="6" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT">
                                 <HBox alignment="CENTER_LEFT" spacing="8">
                                     <Region styleClass="radical-legend-dot, radical-dot-mastered"/>
                                     <Label fx:id="masteredLegendLabel" styleClass="radical-legend-text" HBox.hgrow="ALWAYS"/>
@@ -90,6 +91,7 @@
                         <HBox alignment="CENTER_LEFT" spacing="8">
                             <Label fx:id="learningCardCaptionLabel" styleClass="screen-subtitle" HBox.hgrow="ALWAYS"/>
                             <Button fx:id="continueLearningLink" styleClass="radical-inline-link-button"
+                                    minWidth="-Infinity"
                                     onAction="#handleContinueLearning"/>
                         </HBox>
                     </VBox>
@@ -108,7 +110,7 @@
                 </HBox>
 
                 <!-- Khối Bộ sưu tập 6 chủ đề (mặc định hiển thị) -->
-                <VBox fx:id="collectionsSectionBox" spacing="12">
+                <VBox fx:id="collectionsSectionBox" spacing="8">
                     <HBox alignment="CENTER_LEFT" spacing="10">
                         <Label fx:id="collectionsHeadingLabel" styleClass="section-heading" HBox.hgrow="ALWAYS"/>
                         <HBox spacing="6" alignment="CENTER_RIGHT">
@@ -121,7 +123,7 @@
                         </HBox>
                     </HBox>
 
-                    <GridPane fx:id="categoryGridPane" hgap="14" vgap="14">
+                    <GridPane fx:id="categoryGridPane" hgap="12" vgap="9">
                         <columnConstraints>
                             <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS"/>
                             <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS"/>
@@ -235,6 +237,27 @@
                     </VBox>
                 </ScrollPane>
             </SplitPane>
+        </VBox>
+
+        <!-- TAB 3: Theo số nét (Grouped by Stroke Count 1..17) -->
+        <VBox fx:id="byStrokePane" spacing="10" visible="false" managed="false">
+            <FlowPane fx:id="strokeStripPane" hgap="6" vgap="6" styleClass="radical-position-strip"/>
+
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <TextField fx:id="byStrokeSearchField" styleClass="search-field" HBox.hgrow="ALWAYS"/>
+                <ComboBox fx:id="byStrokeStatusFilter" prefWidth="156"/>
+                <Label fx:id="byStrokeCountBadge" styleClass="badge-pill"/>
+            </HBox>
+
+            <ScrollPane fx:id="byStrokeScrollPane" fitToWidth="true" VBox.vgrow="ALWAYS"
+                        styleClass="transparent-scroll-pane">
+                <VBox fx:id="byStrokeGroupsBox" spacing="12">
+                    <padding>
+                        <Insets top="2" right="4" bottom="12" left="2"/>
+                    </padding>
+                </VBox>
+            </ScrollPane>
+            <Label fx:id="byStrokeEmptyLabel" styleClass="empty-state-subtitle" visible="false" managed="false"/>
         </VBox>
     </StackPane>
 </VBox>

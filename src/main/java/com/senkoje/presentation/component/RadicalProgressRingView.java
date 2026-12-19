@@ -19,8 +19,8 @@ import javafx.scene.shape.StrokeLineCap;
  */
 public class RadicalProgressRingView extends StackPane {
 
-    private static final double RING_SIZE = 114.0;
-    private static final double STROKE_WIDTH = 9.5;
+    private static final double RING_SIZE = 96.0;
+    private static final double STROKE_WIDTH = 8.5;
 
     private final Canvas canvas;
     private final Label fractionLabel;

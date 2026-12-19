@@ -73,7 +73,8 @@ public class RadicalsController implements RefreshableView {
     /** Chế độ hiển thị chính của màn hình 214 Bộ thủ. */
     public enum ViewMode {
         OVERVIEW,
-        ANATOMY
+        ANATOMY,
+        BY_STROKE
     }
 
     private enum DrillDownMode {
@@ -104,12 +105,15 @@ public class RadicalsController implements RefreshableView {
     private DrillDownMode activeDrillDownMode = DrillDownMode.NONE;
     private RadicalCategory activeDrillDownCategory;
     private RadicalPosition activeAnatomyPosition;
+    private Integer activeStrokeFilter;
     private RadicalItem selectedRadical;
     private RadicalDashboardSummary latestSummary;
     private List<RadicalItem> latestAnatomyItems = List.of();
     private List<RadicalItem> latestDrillDownItems = List.of();
+    private List<RadicalItem> latestByStrokeItems = List.of();
 
     private final Map<String, Button> positionTabButtons = new LinkedHashMap<>();
+    private final Map<Integer, Button> strokeTabButtons = new LinkedHashMap<>();
     private final Map<Integer, VBox> anatomyCardNodes = new LinkedHashMap<>();
 
     private PauseTransition statusAutoHide;
@@ -135,6 +139,9 @@ public class RadicalsController implements RefreshableView {
 
     @FXML
     private Button anatomyTabButton;
+
+    @FXML
+    private Button byStrokeTabButton;
 
     @FXML
     private Label statusMessageLabel;
@@ -346,6 +353,30 @@ public class RadicalsController implements RefreshableView {
     @FXML
     private Label anatomyEmptyLabel;
 
+    @FXML
+    private VBox byStrokePane;
+
+    @FXML
+    private FlowPane strokeStripPane;
+
+    @FXML
+    private TextField byStrokeSearchField;
+
+    @FXML
+    private ComboBox<String> byStrokeStatusFilter;
+
+    @FXML
+    private Label byStrokeCountBadge;
+
+    @FXML
+    private ScrollPane byStrokeScrollPane;
+
+    @FXML
+    private VBox byStrokeGroupsBox;
+
+    @FXML
+    private Label byStrokeEmptyLabel;
+
     /**
      * Khởi tạo bộ điều khiển màn hình 214 Bộ thủ Khang Hy bằng tiêm phụ thuộc qua hàm khởi tạo.
      */
@@ -382,6 +413,7 @@ public class RadicalsController implements RefreshableView {
         setupCustomComponents();
         setupFilterControls();
         setupPositionStrip();
+        setupStrokeStrip();
         setupIconsAndPolish();
         setupSelectableLabels();
         bindLocalizedLabels();
@@ -399,6 +431,7 @@ public class RadicalsController implements RefreshableView {
         SmoothScrollHelper.install(overviewScrollPane);
         SmoothScrollHelper.install(anatomyLeftScrollPane);
         SmoothScrollHelper.install(anatomyRightScrollPane);
+        SmoothScrollHelper.install(byStrokeScrollPane);
 
         switchViewMode(ViewMode.OVERVIEW, false);
         refresh();
@@ -450,6 +483,14 @@ public class RadicalsController implements RefreshableView {
     @FXML
     public void handleShowAnatomyTab() {
         switchViewMode(ViewMode.ANATOMY, true);
+    }
+
+    /**
+     * Chuyển sang tab Theo số nét (nhóm 1 nét .. 17 nét).
+     */
+    @FXML
+    public void handleShowByStrokeTab() {
+        switchViewMode(ViewMode.BY_STROKE, true);
     }
 
     /**
@@ -620,6 +661,7 @@ public class RadicalsController implements RefreshableView {
         configureStrokeComboBox(anatomyStrokeFilter, () -> reloadAnatomyGridAsync(true));
         configureStatusComboBox(drillDownStatusFilter, () -> reloadDrillDownGridAsync());
         configureStatusComboBox(anatomyStatusFilter, () -> reloadAnatomyGridAsync(true));
+        configureStatusComboBox(byStrokeStatusFilter, () -> reloadByStrokeGridAsync());
 
         drillDownSearchField.textProperty().addListener((obs, oldVal, newVal) -> {
             if (!updatingControls && activeDrillDownMode != DrillDownMode.NONE) {
@@ -629,6 +671,11 @@ public class RadicalsController implements RefreshableView {
         anatomySearchField.textProperty().addListener((obs, oldVal, newVal) -> {
             if (!updatingControls) {
                 reloadAnatomyGridAsync(true);
+            }
+        });
+        byStrokeSearchField.textProperty().addListener((obs, oldVal, newVal) -> {
+            if (!updatingControls) {
+                reloadByStrokeGridAsync();
             }
         });
     }
@@ -724,6 +771,56 @@ public class RadicalsController implements RefreshableView {
         updatePositionStripActiveStyles();
     }
 
+    private void setupStrokeStrip() {
+        strokeStripPane.getChildren().clear();
+        strokeTabButtons.clear();
+
+        Button allBtn = new Button();
+        allBtn.setId("strokeTab_0");
+        allBtn.getStyleClass().add("radical-position-pill");
+        localizationManager.bind(allBtn, "radicals.strokes.all");
+        allBtn.setOnAction(event -> selectStrokeFilter(null));
+        MotionHelper.installTactileFeedback(allBtn);
+        strokeTabButtons.put(0, allBtn);
+        strokeStripPane.getChildren().add(allBtn);
+
+        for (int s = 1; s <= 17; s++) {
+            final int strokeValue = s;
+            Button btn = new Button(localizationManager.get("radicals.strokes.short", strokeValue));
+            btn.setId("strokeTab_" + strokeValue);
+            btn.getStyleClass().add("radical-position-pill");
+            btn.setOnAction(event -> selectStrokeFilter(strokeValue));
+            MotionHelper.installTactileFeedback(btn);
+            strokeTabButtons.put(strokeValue, btn);
+            strokeStripPane.getChildren().add(btn);
+        }
+
+        activeStrokeFilter = null;
+        updateStrokeStripActiveStyles();
+    }
+
+    /**
+     * Lọc tab Theo số nét theo một số nét cụ thể (null để hiển thị tất cả nhóm 1..17 nét).
+     *
+     * @param strokeCount số nét cần lọc hoặc null
+     */
+    public void selectStrokeFilter(Integer strokeCount) {
+        this.activeStrokeFilter = strokeCount;
+        updateStrokeStripActiveStyles();
+        reloadByStrokeGridAsync();
+    }
+
+    private void updateStrokeStripActiveStyles() {
+        int activeKey = activeStrokeFilter == null ? 0 : activeStrokeFilter;
+        for (Map.Entry<Integer, Button> entry : strokeTabButtons.entrySet()) {
+            Button btn = entry.getValue();
+            btn.getStyleClass().remove("radical-position-pill-active");
+            if (entry.getKey() == activeKey) {
+                btn.getStyleClass().add("radical-position-pill-active");
+            }
+        }
+    }
+
     private void addPositionTabButton(String key, RadicalPosition position, String labelKey) {
         Button button = new Button();
         button.setId("positionTab_" + key);
@@ -751,6 +848,7 @@ public class RadicalsController implements RefreshableView {
         MotionHelper.installTactileFeedback(startReviewButton);
         MotionHelper.installTactileFeedback(overviewTabButton);
         MotionHelper.installTactileFeedback(anatomyTabButton);
+        MotionHelper.installTactileFeedback(byStrokeTabButton);
         MotionHelper.installTactileFeedback(toggleMasteryButton);
         MotionHelper.installTactileFeedback(strokeOrderButton);
         MotionHelper.installTactileFeedback(addToDeckButton);
@@ -772,6 +870,7 @@ public class RadicalsController implements RefreshableView {
         localizationManager.bind(startReviewButton, "radicals.action.startReview");
         localizationManager.bind(overviewTabButton, "radicals.tab.overview");
         localizationManager.bind(anatomyTabButton, "radicals.tab.anatomy");
+        localizationManager.bind(byStrokeTabButton, "radicals.tab.byStroke");
 
         localizationManager.bind(progressCardTitleLabel, "radicals.bento.progressTitle");
         localizationManager.bind(masteredLegendLabel, "radicals.status.mastered");
@@ -796,9 +895,11 @@ public class RadicalsController implements RefreshableView {
         localizationManager.bind(addToDeckButton, "radicals.action.addToDeck");
         localizationManager.bind(drillDownEmptyLabel, "radicals.empty.noMatches");
         localizationManager.bind(anatomyEmptyLabel, "radicals.empty.noMatches");
+        localizationManager.bind(byStrokeEmptyLabel, "radicals.empty.noMatches");
 
         localizationManager.bindPrompt(drillDownSearchField, "radicals.search.prompt");
         localizationManager.bindPrompt(anatomySearchField, "radicals.search.prompt");
+        localizationManager.bindPrompt(byStrokeSearchField, "radicals.search.prompt");
     }
 
     private void onLocaleChanged() {
@@ -806,6 +907,13 @@ public class RadicalsController implements RefreshableView {
         refreshComboBoxDisplay(anatomyStrokeFilter);
         refreshComboBoxDisplay(drillDownStatusFilter);
         refreshComboBoxDisplay(anatomyStatusFilter);
+        refreshComboBoxDisplay(byStrokeStatusFilter);
+        for (int s = 1; s <= 17; s++) {
+            Button btn = strokeTabButtons.get(s);
+            if (btn != null) {
+                btn.setText(localizationManager.get("radicals.strokes.short", s));
+            }
+        }
         if (latestSummary != null) {
             renderDashboardSummary(latestSummary);
         }
@@ -815,6 +923,7 @@ public class RadicalsController implements RefreshableView {
         }
         updateAnatomyGridHeading();
         renderRadicalGrid(anatomyGridPane, anatomyEmptyLabel, latestAnatomyItems, true);
+        renderByStrokeGroups(latestByStrokeItems);
         if (selectedRadical != null) {
             renderSelectedRadicalDetail(selectedRadical);
         }
@@ -847,20 +956,26 @@ public class RadicalsController implements RefreshableView {
     private void switchViewMode(ViewMode mode, boolean animated) {
         this.activeViewMode = mode;
         boolean overview = mode == ViewMode.OVERVIEW;
+        boolean anatomy = mode == ViewMode.ANATOMY;
+        boolean byStroke = mode == ViewMode.BY_STROKE;
 
         overviewScrollPane.setVisible(overview);
         overviewScrollPane.setManaged(overview);
-        anatomyPane.setVisible(!overview);
-        anatomyPane.setManaged(!overview);
+        anatomyPane.setVisible(anatomy);
+        anatomyPane.setManaged(anatomy);
+        byStrokePane.setVisible(byStroke);
+        byStrokePane.setManaged(byStroke);
 
         overviewTabButton.getStyleClass().remove("radical-mode-tab-active");
         anatomyTabButton.getStyleClass().remove("radical-mode-tab-active");
+        byStrokeTabButton.getStyleClass().remove("radical-mode-tab-active");
+
         if (overview) {
             overviewTabButton.getStyleClass().add("radical-mode-tab-active");
             if (animated) {
                 MotionHelper.animateContentSwap(overviewScrollPane);
             }
-        } else {
+        } else if (anatomy) {
             anatomyTabButton.getStyleClass().add("radical-mode-tab-active");
             if (animated) {
                 MotionHelper.animateContentSwap(anatomyPane);
@@ -869,19 +984,26 @@ public class RadicalsController implements RefreshableView {
                     anatomyLeftScrollPane, anatomyLeftBox, LEFT_PANE_FLOOR_MIN_WIDTH);
             SakuraHoverEffectHelper.scheduleScrollPaneMinWidthSync(
                     anatomyRightScrollPane, anatomyRightBox, RIGHT_PANE_FLOOR_MIN_WIDTH);
+        } else {
+            byStrokeTabButton.getStyleClass().add("radical-mode-tab-active");
+            if (animated) {
+                MotionHelper.animateContentSwap(byStrokePane);
+            }
         }
     }
 
     private void loadDashboardAndAnatomyAsync(boolean selectFirstIfMissing) {
         RadicalQuery anatomyQuery = buildAnatomyQuery();
         RadicalQuery drillQuery = activeDrillDownMode != DrillDownMode.NONE ? buildDrillDownQuery() : null;
+        RadicalQuery byStrokeQuery = buildByStrokeQuery();
 
         backgroundTaskExecutor.runAsync(
                 () -> {
                     RadicalDashboardSummary summary = radicalService.getDashboardSummary();
                     List<RadicalItem> anatomyItems = radicalService.queryRadicals(anatomyQuery);
                     List<RadicalItem> drillItems = drillQuery == null ? List.of() : radicalService.queryRadicals(drillQuery);
-                    return new LoadedSnapshot(summary, anatomyItems, drillItems);
+                    List<RadicalItem> byStrokeItems = radicalService.queryRadicals(byStrokeQuery);
+                    return new LoadedSnapshot(summary, anatomyItems, drillItems, byStrokeItems);
                 },
                 snapshot -> {
                     latestSummary = snapshot.summary();
@@ -905,11 +1027,8 @@ public class RadicalsController implements RefreshableView {
                             updateAnatomyCardSelectionStyles(selectedRadical.radical().number());
                         }
                     } else if (!latestAnatomyItems.isEmpty()) {
-                        // Ưu tiên chọn bộ Chấm thủy (#85) nếu có trong danh sách HEN mặc định để trực quan ngay
-                        RadicalItem defaultPick = latestAnatomyItems.stream()
-                                .filter(item -> item.radical().number() == 85)
-                                .findFirst()
-                                .orElse(latestAnatomyItems.getFirst());
+                        // Mặc định chọn bộ thủ đầu tiên hiển thị ngay trên cùng lưới phải để viền hồng đồng bộ rõ ràng
+                        RadicalItem defaultPick = latestAnatomyItems.getFirst();
                         selectedRadical = defaultPick;
                         renderSelectedRadicalDetail(defaultPick);
                         updateAnatomyCardSelectionStyles(defaultPick.radical().number());
@@ -920,9 +1039,30 @@ public class RadicalsController implements RefreshableView {
                         updateDrillDownTitle();
                         renderRadicalGrid(drillDownGridPane, drillDownEmptyLabel, latestDrillDownItems, false);
                     }
+
+                    latestByStrokeItems = snapshot.byStrokeItems();
+                    renderByStrokeGroups(latestByStrokeItems);
                 },
                 error -> showLocalizedStatus("radicals.status.loadFailed", true)
         );
+    }
+
+    private void reloadByStrokeGridAsync() {
+        RadicalQuery query = buildByStrokeQuery();
+        backgroundTaskExecutor.runAsync(
+                () -> radicalService.queryRadicals(query),
+                items -> {
+                    latestByStrokeItems = items;
+                    renderByStrokeGroups(items);
+                },
+                error -> showLocalizedStatus("radicals.status.loadFailed", true)
+        );
+    }
+
+    private RadicalQuery buildByStrokeQuery() {
+        RadicalMasteryStatus status = parseStatusFilter(byStrokeStatusFilter == null ? null : byStrokeStatusFilter.getValue());
+        String search = byStrokeSearchField == null ? "" : byStrokeSearchField.getText();
+        return new RadicalQuery(null, null, activeStrokeFilter, status, false, search);
     }
 
     private void reloadAnatomyGridAsync(boolean reselectIfMissing) {
@@ -1087,7 +1227,7 @@ public class RadicalsController implements RefreshableView {
     }
 
     private VBox buildCategoryBentoCard(RadicalCategorySummary catSummary) {
-        VBox card = new VBox(12.0);
+        VBox card = new VBox(9.0);
         card.setId("categoryCard_" + catSummary.category().name());
         card.getStyleClass().addAll("card-panel", "radical-category-card");
         card.setCursor(Cursor.HAND);
@@ -1192,7 +1332,9 @@ public class RadicalsController implements RefreshableView {
 
         Label meaningLabel = new Label("(" + localizedMeaning(radical) + ")");
         meaningLabel.getStyleClass().add("radical-card-meaning");
+        meaningLabel.setWrapText(true);
         meaningLabel.setMinWidth(0.0);
+        meaningLabel.setMinHeight(Region.USE_PREF_SIZE);
 
         VBox textColumn = new VBox(2.0, nameLabel, meaningLabel);
         textColumn.setAlignment(Pos.CENTER_LEFT);
@@ -1259,6 +1401,199 @@ public class RadicalsController implements RefreshableView {
         switchViewMode(ViewMode.ANATOMY, true);
         renderSelectedRadicalDetail(item);
         reloadAnatomyGridAsync(false);
+        scrollAnatomyGridToRadical(radical.number());
+    }
+
+    private void scrollAnatomyGridToRadical(int radicalNumber) {
+        javafx.application.Platform.runLater(() -> {
+            VBox card = anatomyCardNodes.get(radicalNumber);
+            if (card == null || anatomyRightBox == null || anatomyRightScrollPane == null) {
+                return;
+            }
+            anatomyRightBox.applyCss();
+            anatomyRightBox.layout();
+            double contentHeight = anatomyRightBox.getHeight();
+            double viewportHeight = anatomyRightScrollPane.getViewportBounds().getHeight();
+            double overflow = contentHeight - viewportHeight;
+            if (overflow <= 1.0) {
+                anatomyRightScrollPane.setVvalue(0.0);
+                return;
+            }
+            double cardY = card.localToScene(0, 0).getY() - anatomyRightBox.localToScene(0, 0).getY();
+            double targetV = Math.max(0.0, Math.min(1.0, (cardY - 24.0) / overflow));
+            anatomyRightScrollPane.setVvalue(targetV);
+        });
+    }
+
+    private void renderByStrokeGroups(List<RadicalItem> items) {
+        byStrokeGroupsBox.getChildren().clear();
+        byStrokeCountBadge.setText(localizationManager.get("radicals.count.badge", items == null ? 0 : items.size()));
+
+        boolean empty = items == null || items.isEmpty();
+        byStrokeEmptyLabel.setVisible(empty);
+        byStrokeEmptyLabel.setManaged(empty);
+        if (empty) {
+            return;
+        }
+
+        Map<Integer, List<RadicalItem>> grouped = new LinkedHashMap<>();
+        for (RadicalItem item : items) {
+            grouped.computeIfAbsent(item.radical().strokeCount(), key -> new ArrayList<>()).add(item);
+        }
+
+        for (Map.Entry<Integer, List<RadicalItem>> entry : grouped.entrySet()) {
+            byStrokeGroupsBox.getChildren().add(buildStrokeGroupSection(entry.getKey(), entry.getValue()));
+        }
+    }
+
+    private VBox buildStrokeGroupSection(int strokeCount, List<RadicalItem> groupItems) {
+        VBox section = new VBox(10.0);
+        section.setId("strokeGroup_" + strokeCount);
+        section.getStyleClass().addAll("card-panel", "radical-stroke-group-card");
+
+        int total = groupItems.size();
+        int learned = (int) groupItems.stream()
+                .filter(item -> item.status() == RadicalMasteryStatus.MASTERED)
+                .count();
+        boolean allLearned = total > 0 && learned == total;
+
+        Label strokeTitle = new Label(localizationManager.get("radicals.strokes.short", strokeCount));
+        strokeTitle.getStyleClass().add("radical-stroke-group-title");
+
+        Label totalPill = new Label(localizationManager.get("radicals.count.badge", total));
+        totalPill.getStyleClass().add("radical-stroke-badge");
+
+        Label progressPill = new Label(localizationManager.get("radicals.strokes.groupProgress", learned, total));
+        progressPill.setId("strokeGroupProgress_" + strokeCount);
+        progressPill.getStyleClass().add("radical-category-count");
+
+        ProgressBar groupProgressBar = new ProgressBar(total == 0 ? 0.0 : (double) learned / (double) total);
+        groupProgressBar.setPrefWidth(130.0);
+        groupProgressBar.getStyleClass().add("radical-category-progress");
+
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+
+        Button groupActionBtn = new Button(localizationManager.get(
+                allLearned ? "radicals.strokes.resetUnlearned" : "radicals.strokes.markAllLearned"));
+        groupActionBtn.setId("strokeGroupToggle_" + strokeCount);
+        groupActionBtn.getStyleClass().add(allLearned ? "secondary-button" : "radical-group-mark-btn");
+        groupActionBtn.setGraphic(VectorIconHelper.createIcon(
+                allLearned ? Icon.REFRESH : Icon.CHECK,
+                13.0,
+                allLearned ? "vector-icon-primary" : "vector-icon-accent"));
+        groupActionBtn.setContentDisplay(ContentDisplay.LEFT);
+        List<Integer> groupNumbers = groupItems.stream()
+                .map(item -> item.radical().number())
+                .toList();
+        RadicalMasteryStatus nextGroupStatus = allLearned
+                ? RadicalMasteryStatus.UNLEARNED
+                : RadicalMasteryStatus.MASTERED;
+        groupActionBtn.setOnAction(event -> handleMarkStrokeGroup(groupNumbers, nextGroupStatus));
+        MotionHelper.installTactileFeedback(groupActionBtn);
+
+        HBox header = new HBox(10.0, strokeTitle, totalPill, progressPill, groupProgressBar, spacer, groupActionBtn);
+        header.setAlignment(Pos.CENTER_LEFT);
+
+        FlowPane cardsFlow = new FlowPane(10.0, 10.0);
+        for (RadicalItem item : groupItems) {
+            cardsFlow.getChildren().add(buildStrokeRadicalCard(item));
+        }
+
+        section.getChildren().addAll(header, cardsFlow);
+        return section;
+    }
+
+    private VBox buildStrokeRadicalCard(RadicalItem item) {
+        KangxiRadical radical = item.radical();
+        boolean learned = item.status() == RadicalMasteryStatus.MASTERED;
+
+        VBox card = new VBox(8.0);
+        card.setId("strokeCard_" + radical.number());
+        card.getStyleClass().add("radical-stroke-item-card");
+        if (learned) {
+            card.getStyleClass().add("radical-stroke-item-card-learned");
+        }
+        card.setCursor(Cursor.HAND);
+
+        Label numLabel = new Label("#" + radical.number());
+        numLabel.getStyleClass().add("radical-stroke-badge");
+
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+
+        Button toggleBtn = new Button(localizationManager.get(
+                learned ? "radicals.strokes.learned" : "radicals.strokes.unlearned"));
+        toggleBtn.setId("strokeLearnedToggle_" + radical.number());
+        toggleBtn.getStyleClass().add("radical-learned-toggle-btn");
+        if (learned) {
+            toggleBtn.getStyleClass().add("radical-learned-toggle-btn-active");
+            toggleBtn.setGraphic(VectorIconHelper.createIcon(Icon.CHECK, 12.0, "vector-icon-white"));
+            toggleBtn.setContentDisplay(ContentDisplay.LEFT);
+        }
+        toggleBtn.setOnAction(event -> {
+            event.consume();
+            handleToggleIndividualLearned(radical.number(), item.status());
+        });
+        MotionHelper.installTactileFeedback(toggleBtn);
+
+        HBox topBar = new HBox(6.0, numLabel, spacer, toggleBtn);
+        topBar.setAlignment(Pos.CENTER_LEFT);
+
+        Label glyphLabel = new Label(radical.symbol());
+        glyphLabel.getStyleClass().addAll("radical-card-glyph", "japanese-text");
+
+        String nameText = radical.variants().isEmpty()
+                ? radical.sinoVietnamese()
+                : radical.sinoVietnamese() + " (" + String.join(" ", radical.variants()) + ")";
+        Label nameLabel = new Label(nameText);
+        nameLabel.getStyleClass().add("radical-card-name");
+        nameLabel.setWrapText(true);
+        nameLabel.setMinHeight(Region.USE_PREF_SIZE);
+
+        Label meaningLabel = new Label(localizedMeaning(radical));
+        meaningLabel.getStyleClass().add("radical-card-meaning");
+        meaningLabel.setWrapText(true);
+        meaningLabel.setMinWidth(0.0);
+        meaningLabel.setMinHeight(Region.USE_PREF_SIZE);
+
+        VBox infoCol = new VBox(2.0, nameLabel, meaningLabel);
+        infoCol.setAlignment(Pos.CENTER_LEFT);
+        infoCol.setMinWidth(0.0);
+        HBox.setHgrow(infoCol, Priority.ALWAYS);
+
+        HBox body = new HBox(10.0, glyphLabel, infoCol);
+        body.setAlignment(Pos.CENTER_LEFT);
+
+        card.getChildren().addAll(topBar, body);
+        card.setOnMouseClicked(event -> openRadicalInAnatomy(item));
+        SakuraHoverEffectHelper.installCursorGlow(card);
+        return card;
+    }
+
+    private void handleToggleIndividualLearned(int radicalNumber, RadicalMasteryStatus currentStatus) {
+        RadicalMasteryStatus next = currentStatus == RadicalMasteryStatus.MASTERED
+                ? RadicalMasteryStatus.UNLEARNED
+                : RadicalMasteryStatus.MASTERED;
+        backgroundTaskExecutor.runAsync(
+                () -> {
+                    radicalService.setStatus(radicalNumber, next);
+                    return null;
+                },
+                ignored -> loadDashboardAndAnatomyAsync(false),
+                error -> showLocalizedStatus("radicals.status.updateFailed", true)
+        );
+    }
+
+    private void handleMarkStrokeGroup(List<Integer> radicalNumbers, RadicalMasteryStatus targetStatus) {
+        backgroundTaskExecutor.runAsync(
+                () -> {
+                    radicalService.markBatchStatus(radicalNumbers, targetStatus);
+                    return null;
+                },
+                ignored -> loadDashboardAndAnatomyAsync(false),
+                error -> showLocalizedStatus("radicals.status.updateFailed", true)
+        );
     }
 
     private void renderSelectedRadicalDetail(RadicalItem item) {
@@ -1585,7 +1920,8 @@ public class RadicalsController implements RefreshableView {
     private record LoadedSnapshot(
             RadicalDashboardSummary summary,
             List<RadicalItem> anatomyItems,
-            List<RadicalItem> drillDownItems
+            List<RadicalItem> drillDownItems,
+            List<RadicalItem> byStrokeItems
     ) {
     }
 }

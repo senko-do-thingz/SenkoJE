@@ -2595,8 +2595,8 @@
     -fx-border-color: -senko-border;
     -fx-border-radius: 16;
     -fx-background-radius: 16;
-    -fx-padding: 16 18 16 18;
-    -fx-min-height: 166;
+    -fx-padding: 10 14 10 14;
+    -fx-min-height: 118;
 }
 
 .radical-ring-fraction {
@@ -2717,7 +2717,7 @@
     -fx-border-color: rgba(255, 255, 255, 0.09);
     -fx-border-radius: 16;
     -fx-background-radius: 16;
-    -fx-padding: 16 18 16 18;
+    -fx-padding: 10 14 10 14;
 }
 
 .radical-category-card:hover {
@@ -2744,13 +2744,13 @@
     -fx-border-color: rgba(255, 255, 255, 0.06);
     -fx-border-radius: 10;
     -fx-background-radius: 10;
-    -fx-min-height: 46;
-    -fx-pref-height: 46;
+    -fx-min-height: 36;
+    -fx-pref-height: 36;
     -fx-alignment: center;
 }
 
 .radical-preview-glyph {
-    -fx-font-size: 21px;
+    -fx-font-size: 19px;
     -fx-font-weight: bold;
     -fx-text-fill: #FFFFFF;
 }
@@ -2760,7 +2760,7 @@
     -fx-border-color: -senko-border;
     -fx-border-radius: 14;
     -fx-background-radius: 14;
-    -fx-padding: 12 16 12 16;
+    -fx-padding: 7 12 7 12;
 }
 
 .radical-recent-heading {
@@ -2947,9 +2947,9 @@
     -fx-border-width: 1.2;
     -fx-border-radius: 14;
     -fx-background-radius: 14;
-    -fx-padding: 12 12 11 12;
-    -fx-pref-width: 196;
-    -fx-min-width: 184;
+    -fx-padding: 12 13 11 13;
+    -fx-pref-width: 214;
+    -fx-min-width: 198;
 }
 
 .radical-grid-card:hover {
@@ -3005,5 +3005,82 @@
 .radical-example-kanji-btn:hover {
     -fx-background-color: rgba(255, 107, 157, 0.18);
     -fx-border-color: #FF6B9D;
+    -fx-text-fill: #FFFFFF;
+}
+
+/* Tab 3: Theo số nét - Dark Mode */
+.radical-stroke-group-card {
+    -fx-background-color: #181525;
+    -fx-border-color: rgba(255, 255, 255, 0.08);
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-padding: 14 16 14 16;
+}
+
+.radical-stroke-group-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.radical-group-mark-btn {
+    -fx-background-color: rgba(255, 107, 157, 0.14);
+    -fx-border-color: rgba(255, 107, 157, 0.45);
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-text-fill: #FFB8D2;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 5 12 5 12;
+    -fx-cursor: hand;
+}
+
+.radical-group-mark-btn:hover {
+    -fx-background-color: rgba(255, 107, 157, 0.24);
+    -fx-border-color: #FF6B9D;
+    -fx-text-fill: #FFFFFF;
+}
+
+.radical-stroke-item-card {
+    -fx-background-color: #201B30;
+    -fx-border-color: rgba(255, 255, 255, 0.08);
+    -fx-border-width: 1.2;
+    -fx-border-radius: 13;
+    -fx-background-radius: 13;
+    -fx-padding: 10 12 10 12;
+    -fx-pref-width: 210;
+    -fx-min-width: 196;
+}
+
+.radical-stroke-item-card:hover {
+    -fx-border-color: rgba(255, 107, 157, 0.55);
+}
+
+.radical-stroke-item-card-learned {
+    -fx-background-color: #261B34;
+    -fx-border-color: rgba(255, 107, 157, 0.55);
+}
+
+.radical-learned-toggle-btn {
+    -fx-background-color: rgba(255, 255, 255, 0.06);
+    -fx-border-color: rgba(255, 255, 255, 0.12);
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-text-fill: -senko-text-secondary;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 9 3 9;
+    -fx-cursor: hand;
+}
+
+.radical-learned-toggle-btn:hover {
+    -fx-border-color: #FF6B9D;
+    -fx-text-fill: #FFFFFF;
+}
+
+.radical-learned-toggle-btn-active,
+.radical-learned-toggle-btn-active:hover {
+    -fx-background-color: -senko-cta-gradient;
+    -fx-border-color: transparent;
     -fx-text-fill: #FFFFFF;
 }

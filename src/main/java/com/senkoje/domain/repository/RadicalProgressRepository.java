@@ -37,6 +37,15 @@ public interface RadicalProgressRepository {
     RadicalProgress upsertStatus(int radicalNumber, RadicalMasteryStatus status, Instant updatedAt);
 
     /**
+     * Cập nhật hoặc chèn mới hàng loạt trạng thái nắm vững cho nhiều bộ thủ trong một giao dịch nguyên tử.
+     *
+     * @param radicalNumbers danh sách số thứ tự bộ thủ (1..214)
+     * @param status trạng thái nắm vững mới cần áp dụng
+     * @param updatedAt thời điểm cập nhật
+     */
+    void upsertBatchStatus(List<Integer> radicalNumbers, RadicalMasteryStatus status, Instant updatedAt);
+
+    /**
      * Ghi nhận thời điểm mở xem gần nhất cho một bộ thủ mà không làm mất trạng thái nắm vững hiện có.
      *
      * @param radicalNumber số thứ tự bộ thủ (1..214)

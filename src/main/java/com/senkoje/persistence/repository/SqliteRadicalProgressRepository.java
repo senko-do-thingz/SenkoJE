@@ -107,6 +107,39 @@ public class SqliteRadicalProgressRepository implements RadicalProgressRepositor
     }
 
     @Override
+    public void upsertBatchStatus(List<Integer> radicalNumbers, RadicalMasteryStatus status, Instant updatedAt) {
+        Objects.requireNonNull(radicalNumbers, "radicalNumbers must not be null");
+        Objects.requireNonNull(status, "status must not be null");
+        Objects.requireNonNull(updatedAt, "updatedAt must not be null");
+        if (radicalNumbers.isEmpty()) {
+            return;
+        }
+        String sql = """
+                INSERT INTO radical_progress (radical_number, status, last_viewed_at, updated_at)
+                VALUES (?, ?, NULL, ?)
+                ON CONFLICT(radical_number) DO UPDATE SET
+                    status = excluded.status,
+                    updated_at = excluded.updated_at
+                """;
+        transactionExecutor.executeInTransaction("upsert batch radical status", connection -> {
+            String timestamp = updatedAt.toString();
+            try (PreparedStatement ps = connection.prepareStatement(sql)) {
+                for (Integer number : radicalNumbers) {
+                    if (number == null || number < 1 || number > 214) {
+                        continue;
+                    }
+                    ps.setInt(1, number);
+                    ps.setString(2, status.name());
+                    ps.setString(3, timestamp);
+                    ps.addBatch();
+                }
+                ps.executeBatch();
+            }
+            return null;
+        });
+    }
+
+    @Override
     public RadicalProgress recordViewed(int radicalNumber, Instant viewedAt) {
         Objects.requireNonNull(viewedAt, "viewedAt must not be null");
         String sql = """

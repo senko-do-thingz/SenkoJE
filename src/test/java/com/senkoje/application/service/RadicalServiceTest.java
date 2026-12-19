@@ -112,6 +112,29 @@ class RadicalServiceTest {
         assertEquals(3, mastered.size());
     }
 
+    @Test
+    void shouldBatchMarkStrokeGroupAndSyncDashboardMetricsAndReset() throws Exception {
+        RadicalService service = createService(tempDir.resolve("radicals-batch.db"), Instant.parse("2026-12-19T09:00:00Z"));
+
+        List<RadicalItem> oneStroke = service.queryRadicals(new RadicalQuery(null, null, 1, null, false, ""));
+        assertEquals(6, oneStroke.size(), "Phải có đúng 6 bộ thủ 1 nét");
+        List<Integer> oneStrokeNumbers = oneStroke.stream().map(item -> item.radical().number()).toList();
+
+        // Đánh dấu hàng loạt cả 6 bộ 1 nét là đã thuộc
+        service.markBatchStatus(oneStrokeNumbers, RadicalMasteryStatus.MASTERED);
+        RadicalDashboardSummary afterMark = service.getDashboardSummary();
+        assertEquals(6, afterMark.masteredCount());
+        assertEquals(208, afterMark.unlearnedCount());
+        assertTrue(service.queryRadicals(new RadicalQuery(null, null, 1, null, false, ""))
+                .stream().allMatch(item -> item.status() == RadicalMasteryStatus.MASTERED));
+
+        // Đặt lại cả nhóm 1 nét về chưa học
+        service.markBatchStatus(oneStrokeNumbers, RadicalMasteryStatus.UNLEARNED);
+        RadicalDashboardSummary afterReset = service.getDashboardSummary();
+        assertEquals(0, afterReset.masteredCount());
+        assertEquals(214, afterReset.unlearnedCount());
+    }
+
     private RadicalService createService(Path dbPath, Instant fixedInstant) throws Exception {
         SqliteConnectionManager connectionManager = new SqliteConnectionManager(dbPath);
         new DatabaseMigrator(connectionManager).migrate();

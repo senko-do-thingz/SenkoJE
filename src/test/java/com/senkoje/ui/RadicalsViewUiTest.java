@@ -86,7 +86,7 @@ class RadicalsViewUiTest {
                 FXMLLoader loader = new FXMLLoader(MainShellController.class.getResource("/fxml/main-shell.fxml"));
                 loader.setControllerFactory(type -> shell);
                 Parent root = loader.load();
-                Scene scene = new Scene(root, 1360, 820);
+                Scene scene = new Scene(root, 1280, 720);
                 container.getThemeManager().registerScene(scene);
 
                 shellRef.set(shell);
@@ -130,15 +130,68 @@ class RadicalsViewUiTest {
                 return grid != null && !grid.getChildren().isEmpty();
             });
 
-            // Xác minh công thức ghép chữ hiển thị ngay khi mở tab Giải phẫu (mặc định chọn bộ #85 Thủy)
+            // Xác minh công thức ghép chữ, nhãn Nyō và thẻ được chọn đầu tiên (#9 Nhân) hiển thị ngay trên cùng
             runOnFxThread(() -> {
                 VBox formulasList = (VBox) shellRootRef.get().lookup("#formulasListBox");
                 assertNotNull(formulasList);
                 assertFalse(formulasList.getChildren().isEmpty(), "Phải hiển thị công thức ghép chữ");
+
+                Node nyoMini = shellRootRef.get().lookup("#miniDiagram_NYO");
+                assertNotNull(nyoMini, "Phải có sơ đồ thu nhỏ NYO");
+                assertTrue(nyoMini instanceof VBox v && v.getChildren().stream()
+                        .anyMatch(child -> child instanceof Label lbl && "Nyō".equals(lbl.getText())),
+                        "Nhãn sơ đồ thu nhỏ phải viết đúng chính tả Nyō");
+
+                Node firstHenCard = shellRootRef.get().lookup("#anatomyCard_9");
+                assertNotNull(firstHenCard, "Thẻ đầu tiên của vị trí Hen (#9) phải hiển thị");
+                assertTrue(firstHenCard.getStyleClass().contains("radical-grid-card-selected"),
+                        "Thẻ đầu tiên hiển thị trên lưới phải được chọn sẵn với viền hồng");
                 return null;
             });
 
             captureScreenshotIfRequested(sceneRef.get(), "radicals_anatomy_dark.png");
+
+            // Chuyển sang tab 3: Theo số nét (Dark Mode) và kiểm tra đồng bộ tiến độ 100% giữa 3 tab
+            runOnFxThread(() -> {
+                Button byStrokeTab = (Button) shellRootRef.get().lookup("#byStrokeTabButton");
+                assertNotNull(byStrokeTab);
+                byStrokeTab.fire();
+                shellRootRef.get().applyCss();
+                shellRootRef.get().layout();
+                return null;
+            });
+
+            waitForFxCondition(() -> {
+                Node group1 = shellRootRef.get().lookup("#strokeGroup_1");
+                Node group17 = shellRootRef.get().lookup("#strokeGroup_17");
+                return group1 != null && group17 != null;
+            });
+
+            captureScreenshotIfRequested(sceneRef.get(), "radicals_strokes_dark.png");
+
+            // Nhấn nút đánh dấu cả 6 bộ 1 nét là đã học -> xác minh thanh tiêu đề và Bento cập nhật ngay lập tức
+            runOnFxThread(() -> {
+                Button markGroup1 = (Button) shellRootRef.get().lookup("#strokeGroupToggle_1");
+                assertNotNull(markGroup1);
+                markGroup1.fire();
+                return null;
+            });
+
+            waitForFxCondition(() -> {
+                Label masteryPill = (Label) shellRootRef.get().lookup("#masterySummaryPill");
+                Label group1Prog = (Label) shellRootRef.get().lookup("#strokeGroupProgress_1");
+                return masteryPill != null && masteryPill.getText().contains("10 / 214")
+                        && group1Prog != null && group1Prog.getText().contains("6 / 6");
+            });
+
+            // Quay lại tab Giải phẫu để kiểm tra sơ đồ thu nhỏ KANMURI
+            runOnFxThread(() -> {
+                Button anatomyTab = (Button) shellRootRef.get().lookup("#anatomyTabButton");
+                anatomyTab.fire();
+                shellRootRef.get().applyCss();
+                shellRootRef.get().layout();
+                return null;
+            });
 
             // Nhấp vào sơ đồ thu nhỏ KANMURI (Trên đầu) và xác minh lưới lọc sang vị trí KANMURI
             runOnFxThread(() -> {
@@ -185,10 +238,24 @@ class RadicalsViewUiTest {
 
             captureScreenshotIfRequested(sceneRef.get(), "radicals_anatomy_light.png");
 
-            // Quay lại tab Tổng quan ở Light Mode
+            // Chụp tab Theo số nét ở Light Mode
+            runOnFxThread(() -> {
+                Button byStrokeTab = (Button) shellRootRef.get().lookup("#byStrokeTabButton");
+                byStrokeTab.fire();
+                shellRootRef.get().applyCss();
+                shellRootRef.get().layout();
+                return null;
+            });
+            Thread.sleep(150);
+            captureScreenshotIfRequested(sceneRef.get(), "radicals_strokes_light.png");
+
+            // Quay lại tab Tổng quan ở Light Mode và xác minh số lượng đã thuộc (10 / 214) đồng bộ từ Theo số nét
             runOnFxThread(() -> {
                 Button overviewTab = (Button) shellRootRef.get().lookup("#overviewTabButton");
                 overviewTab.fire();
+                Label masteredVal = (Label) shellRootRef.get().lookup("#masteredCountValueLabel");
+                assertNotNull(masteredVal);
+                assertEquals("10", masteredVal.getText());
                 return null;
             });
             Thread.sleep(180);

@@ -320,6 +320,19 @@ class CardBrowserLayoutUiTest {
                 );
 
                 // Quét qua nhiều vị trí thanh chia và kéo qua lại từ hẹp -> rộng -> hẹp -> rộng (chống lỗi thanh cuộn lạc)
+                // Đồng thời xác minh viền hồng cạnh phải của dòng đang chọn nằm trọn trong khung nhìn VirtualFlow
+                Region clippedContainer = (Region) table.lookup(".clipped-container");
+                assertNotNull(clippedContainer, "TableView clipped-container must exist");
+                Node selectedRow = table.lookup(".table-row-cell:filled:selected");
+                assertNotNull(selectedRow, "Selected table row must exist");
+                Bounds rowInClip = clippedContainer.sceneToLocal(
+                        selectedRow.localToScene(selectedRow.getLayoutBounds()));
+                assertTrue(
+                        rowInClip.getMaxX() <= clippedContainer.getWidth() + 0.5,
+                        "Selected row right pink border clipped by VirtualFlow: rowMaxX="
+                                + rowInClip.getMaxX() + " > clippedContainerWidth=" + clippedContainer.getWidth()
+                );
+
                 double[] dividerPositions = {0.30, 0.50, 0.67, 0.80, 1.0, 0.25, 0.85, 1.0, 0.25, 0.67};
                 for (double pos : dividerPositions) {
                     splitPane.setDividerPositions(pos);

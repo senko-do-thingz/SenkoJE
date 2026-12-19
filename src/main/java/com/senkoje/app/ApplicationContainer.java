@@ -7,6 +7,7 @@ import com.senkoje.application.service.CurriculumLibraryService;
 import com.senkoje.application.service.DeckService;
 import com.senkoje.application.service.DictionaryLookupService;
 import com.senkoje.application.service.KanjiLookupService;
+import com.senkoje.application.service.RadicalService;
 import com.senkoje.application.service.ReviewService;
 import com.senkoje.application.service.StudySessionService;
 import com.senkoje.domain.fsrs.FsrsParameters;
@@ -18,6 +19,7 @@ import com.senkoje.domain.repository.DeckRepository;
 import com.senkoje.domain.repository.DictionaryOnlineCacheRepository;
 import com.senkoje.domain.repository.DictionaryRepository;
 import com.senkoje.domain.repository.KanjiCacheRepository;
+import com.senkoje.domain.repository.RadicalProgressRepository;
 import com.senkoje.domain.repository.ReviewLogRepository;
 import com.senkoje.domain.repository.ReviewStateRepository;
 import com.senkoje.domain.repository.ReviewTransactionRepository;
@@ -37,6 +39,7 @@ import com.senkoje.infrastructure.curriculum.OfflineCurriculumDatasetLoader;
 import com.senkoje.infrastructure.dictionary.OfflineDictionaryDatasetLoader;
 import com.senkoje.infrastructure.dictionary.OnlineDictionaryApiClient;
 import com.senkoje.infrastructure.kanji.OfflineKanjiDatasetService;
+import com.senkoje.infrastructure.kanji.OfflineRadicalDatasetLoader;
 import com.senkoje.infrastructure.kanji.OnlineKanjiApiClient;
 import com.senkoje.infrastructure.nlp.EnglishTextTokenizer;
 import com.senkoje.infrastructure.nlp.FuriganaSegmentBuilder;
@@ -53,6 +56,7 @@ import com.senkoje.persistence.repository.SqliteDeckRepository;
 import com.senkoje.persistence.repository.SqliteDictionaryOnlineCacheRepository;
 import com.senkoje.persistence.repository.SqliteDictionaryRepository;
 import com.senkoje.persistence.repository.SqliteKanjiCacheRepository;
+import com.senkoje.persistence.repository.SqliteRadicalProgressRepository;
 import com.senkoje.persistence.repository.SqliteReviewLogRepository;
 import com.senkoje.persistence.repository.SqliteReviewStateRepository;
 import com.senkoje.persistence.repository.SqliteReviewTransactionRepository;
@@ -92,6 +96,7 @@ public class ApplicationContainer implements AutoCloseable {
     private final DictionaryRepository dictionaryRepository;
     private final DictionaryOnlineCacheRepository dictionaryOnlineCacheRepository;
     private final CurriculumPackRepository curriculumPackRepository;
+    private final RadicalProgressRepository radicalProgressRepository;
 
     private final DeckService deckService;
     private final CardService cardService;
@@ -107,6 +112,8 @@ public class ApplicationContainer implements AutoCloseable {
     private final DictionaryLookupService dictionaryLookupService;
     private final OfflineCurriculumDatasetLoader offlineCurriculumDatasetLoader;
     private final CurriculumLibraryService curriculumLibraryService;
+    private final OfflineRadicalDatasetLoader offlineRadicalDatasetLoader;
+    private final RadicalService radicalService;
 
     private final LocalizationManager localizationManager;
     private final ThemeManager themeManager;
@@ -175,6 +182,7 @@ public class ApplicationContainer implements AutoCloseable {
         this.dictionaryRepository = new SqliteDictionaryRepository(connectionManager);
         this.dictionaryOnlineCacheRepository = new SqliteDictionaryOnlineCacheRepository(connectionManager);
         this.curriculumPackRepository = new SqliteCurriculumPackRepository(connectionManager);
+        this.radicalProgressRepository = new SqliteRadicalProgressRepository(connectionManager);
 
         DeckValidator deckValidator = new DeckValidator();
         DeckSettingsValidator deckSettingsValidator = new DeckSettingsValidator();
@@ -261,6 +269,13 @@ public class ApplicationContainer implements AutoCloseable {
                 this.cardService,
                 this.deckJsonImporter,
                 this.atomicDeckImporter,
+                this.clock
+        );
+        // Dịch vụ 214 bộ thủ Khang Hy ngoại tuyến kèm lưu tiến độ trong SQLite
+        this.offlineRadicalDatasetLoader = new OfflineRadicalDatasetLoader();
+        this.radicalService = new RadicalService(
+                this.offlineRadicalDatasetLoader,
+                this.radicalProgressRepository,
                 this.clock
         );
     }
@@ -419,6 +434,18 @@ public class ApplicationContainer implements AutoCloseable {
 
     public CurriculumLibraryService getCurriculumLibraryService() {
         return curriculumLibraryService;
+    }
+
+    public RadicalProgressRepository getRadicalProgressRepository() {
+        return radicalProgressRepository;
+    }
+
+    public OfflineRadicalDatasetLoader getOfflineRadicalDatasetLoader() {
+        return offlineRadicalDatasetLoader;
+    }
+
+    public RadicalService getRadicalService() {
+        return radicalService;
     }
 
     @Override

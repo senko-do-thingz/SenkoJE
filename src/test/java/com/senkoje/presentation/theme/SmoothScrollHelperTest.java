@@ -163,6 +163,53 @@ class SmoothScrollHelperTest {
     }
 
     @Test
+    void shouldAccumulateRapidConsecutiveWheelTicksSmoothlyWithoutSnapping() throws Exception {
+        runOnFxThread(() -> {
+            VBox content = new VBox(12.0);
+            content.setPrefSize(400, 2200);
+            content.setMinSize(400, 2200);
+
+            ScrollPane scrollPane = new ScrollPane(content);
+            scrollPane.setPrefViewportWidth(400);
+            scrollPane.setPrefViewportHeight(400);
+            scrollPane.setPrefSize(400, 400);
+
+            StackPane root = new StackPane(scrollPane);
+            new Scene(root, 400, 400);
+            root.applyCss();
+            root.layout();
+
+            SmoothScrollHelper.install(scrollPane);
+
+            // Bắn 4 nấc cuộn chuột liên tiếp nhanh trong lúc hoạt ảnh đang chạy
+            double previousTarget = 0.0;
+            for (int i = 0; i < 4; i++) {
+                Event.fireEvent(scrollPane, createVerticalScrollEvent(scrollPane, -40.0));
+                double nextTarget = SmoothScrollHelper.getScrollPaneTargetVvalue(scrollPane);
+                assertTrue(nextTarget > previousTarget, "Mỗi nấc cuộn liên tiếp phải cộng dồn đích cuộn mượt");
+                previousTarget = nextTarget;
+                SmoothScrollHelper.stepScrollPaneFrame(scrollPane, 0.016);
+            }
+
+            // Bước dần từng khung 16ms phải tăng đơn điệu mượt mà không giật ngược hay nhảy đột ngột
+            double prevV = scrollPane.getVvalue();
+            int steps = 0;
+            while (SmoothScrollHelper.isScrollPaneAnimating(scrollPane) && steps < 180) {
+                SmoothScrollHelper.stepScrollPaneFrame(scrollPane, 0.016);
+                double currV = scrollPane.getVvalue();
+                assertTrue(currV >= prevV - 1e-6, "Vị trí cuộn phải tiến đều không giật ngược");
+                assertTrue(currV - prevV < 0.25, "Không được nhảy quá lớn trong một khung 16ms");
+                prevV = currV;
+                steps++;
+            }
+
+            assertFalse(SmoothScrollHelper.isScrollPaneAnimating(scrollPane));
+            assertEquals(previousTarget, scrollPane.getVvalue(), 1e-3);
+            return null;
+        });
+    }
+
+    @Test
     void shouldAttachSafelyToListViewAndTableViewBeforeAndAfterSkinCreation() throws Exception {
         runOnFxThread(() -> {
             // Gắn trước khi có skin và Scene

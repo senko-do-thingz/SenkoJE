@@ -1,6 +1,7 @@
 package com.senkoje.presentation.controller;
 
 import com.senkoje.app.ApplicationContainer;
+import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.NavigationSection;
 import com.senkoje.presentation.navigation.RefreshableView;
@@ -92,6 +93,9 @@ public class MainShellController {
     private Button navDictionaryButton;
 
     @FXML
+    private Button navRadicalsButton;
+
+    @FXML
     private Button navLibraryButton;
 
     @FXML
@@ -145,6 +149,7 @@ public class MainShellController {
         navigationButtons.put(NavigationSection.STUDY, navStudyButton);
         navigationButtons.put(NavigationSection.READING_SANDBOX, navReadingButton);
         navigationButtons.put(NavigationSection.DICTIONARY, navDictionaryButton);
+        navigationButtons.put(NavigationSection.RADICALS, navRadicalsButton);
         navigationButtons.put(NavigationSection.LIBRARY, navLibraryButton);
         navigationButtons.put(NavigationSection.CARD_BROWSER, navCardsButton);
         navigationButtons.put(NavigationSection.IMPORT_EXPORT, navImportExportButton);
@@ -158,9 +163,13 @@ public class MainShellController {
                     navLayerHost, sidebarHoverPill, List.copyOf(navigationButtons.values()));
         }
         cursorAmbientAura = SakuraHoverEffectHelper.installWorkspaceAmbientAura(contentHost);
-        // Tự động làm mới toàn bộ màn hình đã nạp khi người dùng đổi Ngôn ngữ đang học trong Cài đặt
+        // Tự động làm mới toàn bộ màn hình đã nạp và cập nhật hiển thị mục 214 Bộ thủ khi đổi ngôn ngữ học
+        applyLearningLanguageNavigationVisibility(container.getAppSettingsService().getLearningLanguage());
         container.getAppSettingsService().addLearningLanguageListener(
-                lang -> javafx.application.Platform.runLater(this::refreshAllLoadedViews));
+                lang -> javafx.application.Platform.runLater(() -> {
+                    applyLearningLanguageNavigationVisibility(lang);
+                    refreshAllLoadedViews();
+                }));
         navigateTo(NavigationSection.DASHBOARD);
     }
 
@@ -197,6 +206,11 @@ public class MainShellController {
     @FXML
     private void handleNavigateDictionary() {
         navigateTo(NavigationSection.DICTIONARY);
+    }
+
+    @FXML
+    private void handleNavigateRadicals() {
+        navigateTo(NavigationSection.RADICALS);
     }
 
     @FXML
@@ -322,6 +336,7 @@ public class MainShellController {
         setNavIcon(NavigationSection.STUDY, Icon.STUDY);
         setNavIcon(NavigationSection.READING_SANDBOX, Icon.READING);
         setNavIcon(NavigationSection.DICTIONARY, Icon.DICTIONARY);
+        setNavIcon(NavigationSection.RADICALS, Icon.RADICALS);
         setNavIcon(NavigationSection.LIBRARY, Icon.LIBRARY);
         setNavIcon(NavigationSection.CARD_BROWSER, Icon.CARD_BROWSER);
         setNavIcon(NavigationSection.IMPORT_EXPORT, Icon.IMPORT_EXPORT);
@@ -406,6 +421,17 @@ public class MainShellController {
         }
     }
 
+    private void applyLearningLanguageNavigationVisibility(TargetLanguage learningLanguage) {
+        boolean showJapaneseOnly = learningLanguage != TargetLanguage.EN;
+        if (navRadicalsButton != null) {
+            navRadicalsButton.setVisible(showJapaneseOnly);
+            navRadicalsButton.setManaged(showJapaneseOnly);
+        }
+        if (!showJapaneseOnly && activeSection.get() == NavigationSection.RADICALS) {
+            navigateTo(NavigationSection.DASHBOARD);
+        }
+    }
+
     private void refreshAllLoadedViews() {
         for (LoadedView view : loadedViews.values()) {
             if (view != null && view.controller() instanceof RefreshableView refreshable) {
@@ -487,6 +513,19 @@ public class MainShellController {
                 );
                 dictionaryController.setAppSettingsService(container.getAppSettingsService());
                 yield loadFxml("/fxml/dictionary-view.fxml", dictionaryController);
+            }
+            case RADICALS -> {
+                RadicalsController radicalsController = new RadicalsController(
+                        container.getRadicalService(),
+                        container.getKanjiLookupService(),
+                        container.getDeckService(),
+                        container.getCardService(),
+                        localizationManager,
+                        container.getThemeManager(),
+                        container.getBackgroundTaskExecutor()
+                );
+                radicalsController.setDictionaryLookupService(container.getDictionaryLookupService());
+                yield loadFxml("/fxml/radicals-view.fxml", radicalsController);
             }
             case LIBRARY -> {
                 CurriculumLibraryController libraryController = new CurriculumLibraryController(

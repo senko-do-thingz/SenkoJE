@@ -48,6 +48,7 @@ import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
@@ -140,7 +141,7 @@ public class CardBrowserController implements RefreshableView {
     @FXML
     private VBox previewPane;
     @FXML
-    private HBox previewActionBar;
+    private GridPane previewActionBar;
     @FXML
     private Label previewEmptyLabel;
     @FXML
@@ -232,6 +233,8 @@ public class CardBrowserController implements RefreshableView {
             updateSelectionState();
             syncTableResizePolicy();
             SakuraHoverEffectHelper.syncScrollPaneMinWidthToContent(
+                    previewScrollPane, previewPane, PREVIEW_MIN_WIDTH_FLOOR);
+            SakuraHoverEffectHelper.scheduleScrollPaneMinWidthSync(
                     previewScrollPane, previewPane, PREVIEW_MIN_WIDTH_FLOOR);
             cardsTable.refresh();
             Card selected = cardsTable.getSelectionModel().getSelectedItem();
@@ -755,7 +758,7 @@ public class CardBrowserController implements RefreshableView {
                 allSuspended ? "cards.action.activate" : "cards.action.suspend"));
         toggleSuspendButton.setGraphic(VectorIconHelper.createIcon(
                 allSuspended ? Icon.CHECK : Icon.PAUSE, 14.0));
-        SakuraHoverEffectHelper.syncScrollPaneMinWidthToContent(
+        SakuraHoverEffectHelper.scheduleScrollPaneMinWidthSync(
                 previewScrollPane, previewPane, PREVIEW_MIN_WIDTH_FLOOR);
     }
 
@@ -894,7 +897,7 @@ public class CardBrowserController implements RefreshableView {
             previewContentBox.getChildren().add(createFieldRow(
                     localizationManager.get("cards.preview.notes"), card.notes()));
         }
-        SakuraHoverEffectHelper.syncScrollPaneMinWidthToContent(
+        SakuraHoverEffectHelper.scheduleScrollPaneMinWidthSync(
                 previewScrollPane, previewPane, PREVIEW_MIN_WIDTH_FLOOR);
     }
 

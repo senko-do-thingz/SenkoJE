@@ -1321,6 +1321,7 @@ public class DictionaryController implements RefreshableView {
         loadKanjiExampleWordsAsync(info.kanji());
         detailScrollPane.setVvalue(0.0);
         MotionHelper.animateContentSwap(kanjiDetailContentBox);
+        SakuraHoverEffectHelper.scheduleScrollPaneMinWidthSync(detailScrollPane, detailHostPane, 380.0);
     }
 
     private void bindInlineMeaningsWrapLength(VBox containerCard, FlowPane flowPane) {
@@ -1578,6 +1579,7 @@ public class DictionaryController implements RefreshableView {
         populateKanjiChips(entry);
         detailScrollPane.setVvalue(0.0);
         MotionHelper.animateContentSwap(detailContentBox);
+        SakuraHoverEffectHelper.scheduleScrollPaneMinWidthSync(detailScrollPane, detailHostPane, 380.0);
     }
 
     /**
@@ -1912,6 +1914,7 @@ public class DictionaryController implements RefreshableView {
     }
 
     private void refreshLocalizedState() {
+        SakuraHoverEffectHelper.scheduleScrollPaneMinWidthSync(detailScrollPane, detailHostPane, 380.0);
         SearchMode currentMode = getSelectedSearchMode();
         String currentLevel = getSelectedLevelFilter();
         updatingSelectors = true;

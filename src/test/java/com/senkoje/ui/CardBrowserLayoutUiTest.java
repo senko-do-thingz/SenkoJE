@@ -347,6 +347,106 @@ class CardBrowserLayoutUiTest {
     }
 
     @Test
+    void shouldKeepPreviewMinWidthAndDeleteButtonStableDuringSmoothDividerDrag(@TempDir Path tempDir)
+            throws Exception {
+        Path dbPath = tempDir.resolve("card-browser-drag-stability.db");
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                dbPath,
+                new AppDataPathResolver(),
+                Clock.system(ApplicationContainer.DEFAULT_TIMEZONE)
+        )) {
+            Deck deck = container.getDeckService().createDeck(
+                    "JLPT N5 Cơ bản", TargetLanguage.JA, DefinitionLanguage.VI, ProficiencyLevel.JLPT_N5, "Core");
+            container.getCardService().createCard(
+                    deck.id(),
+                    CardType.VOCABULARY,
+                    "食べる",
+                    "たべる",
+                    "ăn uống mỗi ngày",
+                    "verb",
+                    ProficiencyLevel.JLPT_N5,
+                    null,
+                    "Ghi chú dài kiểm tra ổn định bố cục khi kéo thanh chia mượt mà.",
+                    List.of(),
+                    List.of()
+            );
+
+            Parent root = runOnFxThread(() -> {
+                container.getLocalizationManager().setLanguage("vi");
+                container.getThemeManager().setTheme("dark");
+                MainShellController controller = new MainShellController(container);
+                FXMLLoader loader = new FXMLLoader(
+                        MainShellController.class.getResource("/fxml/main-shell.fxml"));
+                loader.setControllerFactory(type -> controller);
+                Parent loadedRoot = loader.load();
+                Scene scene = new Scene(loadedRoot, 1440, 860);
+                container.getThemeManager().registerScene(scene);
+                controller.navigateTo(NavigationSection.CARD_BROWSER);
+                return loadedRoot;
+            });
+
+            waitUntil(() -> runOnFxThread(() -> {
+                layoutRoot(root);
+                TableView<?> table = (TableView<?>) root.lookup("#cardsTable");
+                if (table == null || table.getItems().isEmpty()) {
+                    return false;
+                }
+                if (table.getSelectionModel().isEmpty()) {
+                    table.getSelectionModel().select(0);
+                }
+                VBox previewContentBox = (VBox) root.lookup("#previewContentBox");
+                return previewContentBox != null && previewContentBox.isVisible();
+            }));
+
+            // Cho phép một nhịp JavaFX hoàn tất đồng bộ minWidth ban đầu trước khi mô phỏng kéo thanh chia
+            runOnFxThread(() -> {
+                layoutRoot(root);
+                return null;
+            });
+
+            runOnFxThread(() -> {
+                SplitPane splitPane = (SplitPane) root.lookup("#browserSplitPane");
+                ScrollPane previewScroll = (ScrollPane) root.lookup("#previewScrollPane");
+                Button deleteButton = (Button) root.lookup("#deleteButton");
+                assertNotNull(splitPane);
+                assertNotNull(previewScroll);
+                assertNotNull(deleteButton);
+
+                splitPane.setDividerPositions(0.50);
+                layoutRoot(root);
+                double baselineMinWidth = previewScroll.getMinWidth();
+                double baselineDeleteHeight = deleteButton.getHeight();
+                assertTrue(baselineMinWidth >= 360.0, "Baseline minWidth must be >= 360px: " + baselineMinWidth);
+                assertTrue(baselineDeleteHeight > 0.0, "Delete button height must be positive");
+
+                // Mô phỏng kéo mượt thanh chia qua nhiều vị trí liên tiếp: minWidth không được dao động và nút Xóa ổn định
+                double[] smoothDragSteps = {
+                        0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95, 1.0, 0.75, 0.50
+                };
+                for (double pos : smoothDragSteps) {
+                    splitPane.setDividerPositions(pos);
+                    layoutRoot(root);
+
+                    assertEquals(
+                            baselineMinWidth,
+                            previewScroll.getMinWidth(),
+                            0.001,
+                            "previewScrollPane minWidth must stay 100% constant during drag at pos=" + pos
+                    );
+                    assertNodeNotClippedHorizontally(deleteButton, previewScroll, "deleteButton@pos=" + pos);
+                    assertEquals(
+                            baselineDeleteHeight,
+                            deleteButton.getHeight(),
+                            0.5,
+                            "deleteButton height must remain stable during drag at pos=" + pos
+                    );
+                }
+                return null;
+            });
+        }
+    }
+
+    @Test
     void shouldNeverClipRightPaneContentInDictionaryAndLibrarySplitPanes(@TempDir Path tempDir) throws Exception {
         Path dbPath = tempDir.resolve("dictionary-library-splitpane.db");
         try (ApplicationContainer container = ApplicationContainer.createForDatabase(

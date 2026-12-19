@@ -2544,3 +2544,466 @@
 .import-dropzone {
     -fx-padding: 20 24 20 24;
 }
+
+
+/* ============================================================================
+ * Màn hình 214 Bộ thủ Khang Hy - Sakura Twilight Dark Mode
+ * ============================================================================ */
+
+.radical-mastery-pill {
+    -fx-background-color: #1F1A2E;
+    -fx-border-color: rgba(255, 107, 157, 0.35);
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 7 14 7 14;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #F6F2FF;
+}
+
+.radical-mode-switcher {
+    -fx-background-color: #181525;
+    -fx-border-color: -senko-border;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 4;
+}
+
+.radical-mode-tab {
+    -fx-background-color: transparent;
+    -fx-text-fill: -senko-text-secondary;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 9;
+    -fx-padding: 7 16 7 16;
+    -fx-cursor: hand;
+}
+
+.radical-mode-tab:hover {
+    -fx-text-fill: -senko-text-primary;
+    -fx-background-color: rgba(255, 107, 157, 0.10);
+}
+
+.radical-mode-tab-active,
+.radical-mode-tab-active:hover {
+    -fx-background-color: -senko-cta-gradient;
+    -fx-text-fill: #FFFFFF;
+}
+
+.radical-bento-stat-card {
+    -fx-background-color: #181525;
+    -fx-border-color: -senko-border;
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-padding: 16 18 16 18;
+    -fx-min-height: 166;
+}
+
+.radical-ring-fraction {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.radical-ring-percent {
+    -fx-font-size: 10.5px;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+.radical-legend-dot {
+    -fx-min-width: 8;
+    -fx-pref-width: 8;
+    -fx-max-width: 8;
+    -fx-min-height: 8;
+    -fx-pref-height: 8;
+    -fx-max-height: 8;
+    -fx-background-radius: 999;
+}
+
+.radical-dot-mastered {
+    -fx-background-color: #FF5C93;
+}
+
+.radical-dot-learning {
+    -fx-background-color: #FBBF24;
+}
+
+.radical-dot-unlearned {
+    -fx-background-color: rgba(255, 255, 255, 0.22);
+}
+
+.radical-legend-text {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+.radical-legend-value {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.radical-big-stat-number {
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.radical-milestone-value {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.radical-inline-link-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -senko-accent;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 6 4 6;
+    -fx-cursor: hand;
+}
+
+.radical-inline-link-button:hover {
+    -fx-text-fill: -senko-accent-hover;
+}
+
+.radical-pink-progress,
+.radical-category-progress {
+    -fx-pref-height: 7;
+    -fx-min-height: 7;
+    -fx-max-height: 7;
+}
+
+.radical-pink-progress > .track,
+.radical-category-progress > .track {
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+    -fx-background-radius: 999;
+}
+
+.radical-pink-progress > .bar,
+.radical-category-progress > .bar {
+    -fx-background-color: -senko-cta-gradient;
+    -fx-background-radius: 999;
+    -fx-background-insets: 0;
+}
+
+.radical-quick-pill {
+    -fx-background-color: #181525;
+    -fx-border-color: -senko-border;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-text-fill: -senko-text-secondary;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 12 6 12;
+    -fx-cursor: hand;
+}
+
+.radical-quick-pill:hover {
+    -fx-border-color: -senko-border-accent;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.radical-quick-pill-active,
+.radical-quick-pill-active:hover {
+    -fx-background-color: rgba(255, 107, 157, 0.18);
+    -fx-border-color: #FF6B9D;
+    -fx-text-fill: #FFB8D2;
+}
+
+.radical-category-card {
+    -fx-background-color: #181525;
+    -fx-border-color: rgba(255, 255, 255, 0.09);
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-padding: 16 18 16 18;
+}
+
+.radical-category-card:hover {
+    -fx-border-color: rgba(255, 107, 157, 0.65);
+}
+
+.radical-category-title {
+    -fx-font-size: 14.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.radical-category-count {
+    -fx-background-color: rgba(255, 255, 255, 0.06);
+    -fx-background-radius: 999;
+    -fx-padding: 3 9 3 9;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+.radical-preview-microbox {
+    -fx-background-color: #211D32;
+    -fx-border-color: rgba(255, 255, 255, 0.06);
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-min-height: 46;
+    -fx-pref-height: 46;
+    -fx-alignment: center;
+}
+
+.radical-preview-glyph {
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+}
+
+.radical-recent-bar {
+    -fx-background-color: #181525;
+    -fx-border-color: -senko-border;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 12 16 12 16;
+}
+
+.radical-recent-heading {
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-secondary;
+    -fx-min-width: 118;
+}
+
+.radical-recent-pill {
+    -fx-background-color: #231E35;
+    -fx-border-color: rgba(255, 255, 255, 0.09);
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-text-fill: -senko-text-primary;
+    -fx-font-size: 12.5px;
+    -fx-padding: 5 12 5 12;
+    -fx-cursor: hand;
+}
+
+.radical-recent-pill:hover {
+    -fx-border-color: -senko-border-accent;
+    -fx-text-fill: #FFFFFF;
+}
+
+.radical-position-strip {
+    -fx-background-color: #181525;
+    -fx-border-color: -senko-border;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 8 10 8 10;
+}
+
+.radical-position-pill {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-text-fill: -senko-text-secondary;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 5 10 5 10;
+    -fx-cursor: hand;
+}
+
+.radical-position-pill:hover {
+    -fx-background-color: rgba(255, 107, 157, 0.12);
+    -fx-text-fill: -senko-text-primary;
+}
+
+.radical-position-pill-active,
+.radical-position-pill-active:hover {
+    -fx-background-color: rgba(255, 107, 157, 0.22);
+    -fx-border-color: #FF6B9D;
+    -fx-text-fill: #FFD1E3;
+}
+
+.radical-split-pane {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.radical-mini-diagram-item {
+    -fx-padding: 4 3 4 3;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: transparent;
+}
+
+.radical-mini-diagram-item:hover {
+    -fx-background-color: rgba(255, 107, 157, 0.10);
+}
+
+.radical-mini-diagram-item-active {
+    -fx-background-color: rgba(255, 107, 157, 0.16);
+}
+
+.radical-mini-diagram-label {
+    -fx-font-size: 10.5px;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+.radical-mini-diagram-item-active .radical-mini-diagram-label {
+    -fx-text-fill: #FF88B1;
+    -fx-font-weight: bold;
+}
+
+.radical-detail-glyph {
+    -fx-font-size: 38px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+    -fx-background-color: #241E38;
+    -fx-border-color: rgba(255, 107, 157, 0.35);
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-min-width: 66;
+    -fx-min-height: 66;
+    -fx-alignment: center;
+}
+
+.radical-detail-name {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.radical-detail-meaning {
+    -fx-font-size: 13.5px;
+    -fx-text-fill: #FFB8D2;
+    -fx-font-weight: bold;
+}
+
+.radical-variants-label {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+.radical-mnemonic-label {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -senko-text-secondary;
+    -fx-background-color: rgba(255, 255, 255, 0.04);
+    -fx-background-radius: 10;
+    -fx-padding: 8 10 8 10;
+}
+
+.radical-mastered-btn {
+    -fx-border-color: rgba(52, 211, 153, 0.55);
+    -fx-text-fill: #34D399;
+}
+
+.radical-formula-row {
+    -fx-padding: 2 0 2 0;
+}
+
+.radical-formula-term-box {
+    -fx-background-color: #231E36;
+    -fx-border-color: rgba(255, 255, 255, 0.08);
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 8 10 8 10;
+    -fx-min-width: 78;
+}
+
+.radical-formula-result-box {
+    -fx-background-color: rgba(255, 107, 157, 0.16);
+    -fx-border-color: rgba(255, 107, 157, 0.55);
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 8 10 8 10;
+    -fx-min-width: 96;
+}
+
+.radical-formula-result-box:hover {
+    -fx-background-color: rgba(255, 107, 157, 0.24);
+    -fx-border-color: #FF88B1;
+}
+
+.radical-formula-glyph {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+}
+
+.radical-formula-result-glyph {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FF88B1;
+}
+
+.radical-formula-caption {
+    -fx-font-size: 11px;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+.radical-formula-operator {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-muted;
+}
+
+.radical-grid-card {
+    -fx-background-color: #181525;
+    -fx-border-color: rgba(255, 255, 255, 0.09);
+    -fx-border-width: 1.2;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 12 12 11 12;
+    -fx-pref-width: 196;
+    -fx-min-width: 184;
+}
+
+.radical-grid-card:hover {
+    -fx-border-color: rgba(255, 107, 157, 0.55);
+}
+
+.radical-grid-card-selected,
+.radical-grid-card-selected:hover {
+    -fx-background-color: #241932;
+    -fx-border-color: #FF6B9D;
+    -fx-border-width: 1.6;
+}
+
+.radical-card-glyph {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+    -fx-min-width: 34;
+    -fx-alignment: center;
+}
+
+.radical-card-name {
+    -fx-font-size: 13.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.radical-card-meaning {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+.radical-stroke-badge {
+    -fx-background-color: rgba(255, 255, 255, 0.07);
+    -fx-background-radius: 999;
+    -fx-padding: 2 8 2 8;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+.radical-example-kanji-btn {
+    -fx-background-color: rgba(255, 255, 255, 0.05);
+    -fx-border-color: rgba(255, 255, 255, 0.08);
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+    -fx-text-fill: -senko-text-primary;
+    -fx-font-size: 13.5px;
+    -fx-padding: 3 8 3 8;
+    -fx-cursor: hand;
+}
+
+.radical-example-kanji-btn:hover {
+    -fx-background-color: rgba(255, 107, 157, 0.18);
+    -fx-border-color: #FF6B9D;
+    -fx-text-fill: #FFFFFF;
+}

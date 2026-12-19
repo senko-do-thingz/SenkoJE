@@ -23,6 +23,7 @@ public final class VectorIconHelper {
         STUDY("M5 3l14 9-14 9V3z", false),
         READING("M2 4h7a4 4 0 0 1 3 1.4A4 4 0 0 1 15 4h7v15h-7a3 3 0 0 0-3 3 3 3 0 0 0-3-3H2V4zM12 5.4V22", false),
         DICTIONARY("M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2zM10 10a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M14.3 11.8L16 13.5", false),
+        RADICALS("M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6zM10 7h4M7 10v4", false),
         LIBRARY("M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z", false),
         CARD_BROWSER("M3 5h18v14H3zM3 10h18M9 10v9", false),
         IMPORT_EXPORT("M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4", false),
@@ -55,7 +56,17 @@ public final class VectorIconHelper {
         GRADUATION("M22 10L12 5 2 10l10 5 10-5zM6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5", false),
         COPY("M8 8h12v12H8zM4 16V4h12", false),
         SHUFFLE("M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5", false),
-        MORE_HORIZONTAL("M5 12m-1.6 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M12 12m-1.6 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M19 12m-1.6 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0", true);
+        MORE_HORIZONTAL("M5 12m-1.6 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M12 12m-1.6 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M19 12m-1.6 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0", true),
+
+        // Biểu tượng chủ đề 214 Bộ thủ Khang Hy và mũi tên điều hướng
+        CATEGORY_NATURE("M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z", false),
+        CATEGORY_PEOPLE("M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z", false),
+        CATEGORY_ANIMALS("M12 21c-3.5 0-6-2.2-6-5.2 0-2 1.3-3.5 3-4.3 1-.5 2-.8 3-.8s2 .3 3 .8c1.7.8 3 2.3 3 4.3 0 3-2.5 5.2-6 5.2zM6.5 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17.5 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM10 6.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM14 6.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z", false),
+        CATEGORY_PLANTS("M12 22V10M12 14c-4.5 0-7-2.8-7-7 4.2 0 7 2.5 7 7zM12 11c4.5 0 7-2.8 7-7-4.2 0-7 2.5-7 7z", false),
+        CATEGORY_TOOLS("M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z", false),
+        CATEGORY_ACTION("M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z", false),
+        ARROW_LEFT("M19 12H5M12 19l-7-7 7-7", false),
+        ARROW_RIGHT("M5 12h14M12 5l7 7-7 7", false);
 
         private final String svgPath;
         private final boolean solid;

@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/25"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.senkoje.presentation.controller.RadicalsController"
+      fx:id="rootPane"
+      styleClass="screen-container"
+      spacing="16">
+
+    <!-- Đầu trang 214 Bộ thủ Khang Hy -->
+    <HBox alignment="CENTER_LEFT" spacing="16">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label fx:id="titleLabel" styleClass="screen-title"/>
+            <Label fx:id="subtitleLabel" styleClass="screen-subtitle" wrapText="true"/>
+        </VBox>
+        <HBox alignment="CENTER_RIGHT" spacing="10">
+            <Label fx:id="masterySummaryPill" styleClass="radical-mastery-pill"/>
+            <Button fx:id="startReviewButton" styleClass="primary-button" onAction="#handleStartReview"/>
+        </HBox>
+    </HBox>
+
+    <!-- Thanh chuyển đổi 2 chế độ: Tổng quan & Chủ đề / Giải phẫu 7 vị trí -->
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <HBox styleClass="radical-mode-switcher" spacing="6" alignment="CENTER_LEFT">
+            <Button fx:id="overviewTabButton" styleClass="radical-mode-tab" onAction="#handleShowOverviewTab"/>
+            <Button fx:id="anatomyTabButton" styleClass="radical-mode-tab" onAction="#handleShowAnatomyTab"/>
+        </HBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="statusMessageLabel" styleClass="status-banner" visible="false" managed="false"/>
+    </HBox>
+
+    <!-- Vùng nội dung chính chứa 2 tab -->
+    <StackPane fx:id="tabContentHost" VBox.vgrow="ALWAYS">
+
+        <!-- TAB 1: Tổng quan & Chủ đề (Concept 4 Bento Dashboard) -->
+        <ScrollPane fx:id="overviewScrollPane" fitToWidth="true" styleClass="transparent-scroll-pane">
+            <VBox fx:id="overviewContentBox" spacing="18">
+                <padding>
+                    <Insets top="2" right="4" bottom="14" left="2"/>
+                </padding>
+
+                <!-- Hàng 3 thẻ thống kê Bento -->
+                <HBox spacing="14" fillHeight="true">
+                    <!-- Thẻ 1: Vòng tròn tiến độ -->
+                    <VBox styleClass="card-panel, radical-bento-stat-card" spacing="10" HBox.hgrow="ALWAYS" prefWidth="320">
+                        <Label fx:id="progressCardTitleLabel" styleClass="card-title"/>
+                        <HBox alignment="CENTER_LEFT" spacing="16">
+                            <StackPane fx:id="progressRingHost"/>
+                            <VBox spacing="8" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT">
+                                <HBox alignment="CENTER_LEFT" spacing="8">
+                                    <Region styleClass="radical-legend-dot, radical-dot-mastered"/>
+                                    <Label fx:id="masteredLegendLabel" styleClass="radical-legend-text" HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="masteredCountValueLabel" styleClass="radical-legend-value"/>
+                                </HBox>
+                                <HBox alignment="CENTER_LEFT" spacing="8">
+                                    <Region styleClass="radical-legend-dot, radical-dot-learning"/>
+                                    <Label fx:id="learningLegendLabel" styleClass="radical-legend-text" HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="learningCountValueLabel" styleClass="radical-legend-value"/>
+                                </HBox>
+                                <HBox alignment="CENTER_LEFT" spacing="8">
+                                    <Region styleClass="radical-legend-dot, radical-dot-unlearned"/>
+                                    <Label fx:id="unlearnedLegendLabel" styleClass="radical-legend-text" HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="unlearnedCountValueLabel" styleClass="radical-legend-value"/>
+                                </HBox>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Thẻ 2: Cần ôn / Đang học -->
+                    <VBox styleClass="card-panel, radical-bento-stat-card" spacing="10" HBox.hgrow="ALWAYS" prefWidth="260">
+                        <Label fx:id="learningCardTitleLabel" styleClass="card-title"/>
+                        <Label fx:id="learningBigCountLabel" styleClass="radical-big-stat-number"/>
+                        <Region VBox.vgrow="ALWAYS"/>
+                        <HBox alignment="CENTER_LEFT" spacing="8">
+                            <Label fx:id="learningCardCaptionLabel" styleClass="screen-subtitle" HBox.hgrow="ALWAYS"/>
+                            <Button fx:id="continueLearningLink" styleClass="radical-inline-link-button"
+                                    onAction="#handleContinueLearning"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Thẻ 3: Mục tiêu 50 bộ thủ phổ biến -->
+                    <VBox styleClass="card-panel, radical-bento-stat-card" spacing="10" HBox.hgrow="ALWAYS" prefWidth="260">
+                        <Label fx:id="milestoneCardTitleLabel" styleClass="card-title"/>
+                        <Region VBox.vgrow="ALWAYS"/>
+                        <HBox alignment="CENTER_RIGHT">
+                            <Label fx:id="milestoneCountLabel" styleClass="radical-milestone-value"/>
+                        </HBox>
+                        <ProgressBar fx:id="milestoneProgressBar" progress="0.0" maxWidth="Infinity"
+                                     styleClass="radical-pink-progress"/>
+                        <Label fx:id="milestoneCaptionLabel" styleClass="screen-subtitle" wrapText="true"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Khối Bộ sưu tập 6 chủ đề (mặc định hiển thị) -->
+                <VBox fx:id="collectionsSectionBox" spacing="12">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label fx:id="collectionsHeadingLabel" styleClass="section-heading" HBox.hgrow="ALWAYS"/>
+                        <HBox spacing="6" alignment="CENTER_RIGHT">
+                            <Button fx:id="quickAllTopicsButton" styleClass="radical-quick-pill, radical-quick-pill-active"
+                                    onAction="#handleShowCategoriesOverview"/>
+                            <Button fx:id="quickAll214Button" styleClass="radical-quick-pill"
+                                    onAction="#handleOpenAll214List"/>
+                            <Button fx:id="quickCommonButton" styleClass="radical-quick-pill"
+                                    onAction="#handleOpenCommonList"/>
+                        </HBox>
+                    </HBox>
+
+                    <GridPane fx:id="categoryGridPane" hgap="14" vgap="14">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS"/>
+                            <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS"/>
+                            <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS"/>
+                        </columnConstraints>
+                    </GridPane>
+                </VBox>
+
+                <!-- Khối danh sách bộ thủ chi tiết khi mở 1 chủ đề / Bảng tra 214 / Bộ phổ biến -->
+                <VBox fx:id="categoryDrillDownBox" spacing="12" visible="false" managed="false">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Button fx:id="backToCategoriesButton" styleClass="secondary-button"
+                                onAction="#handleShowCategoriesOverview"/>
+                        <Label fx:id="drillDownTitleLabel" styleClass="section-heading" HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="drillDownCountLabel" styleClass="badge-pill"/>
+                    </HBox>
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <TextField fx:id="drillDownSearchField" styleClass="search-field" HBox.hgrow="ALWAYS"/>
+                        <ComboBox fx:id="drillDownStrokeFilter" prefWidth="136"/>
+                        <ComboBox fx:id="drillDownStatusFilter" prefWidth="150"/>
+                    </HBox>
+                    <FlowPane fx:id="drillDownGridPane" hgap="12" vgap="12"/>
+                    <Label fx:id="drillDownEmptyLabel" styleClass="empty-state-subtitle" visible="false" managed="false"/>
+                </VBox>
+
+                <!-- Thanh Đang mở gần đây ở chân trang -->
+                <HBox fx:id="recentBarBox" styleClass="card-panel, radical-recent-bar" alignment="CENTER_LEFT" spacing="10">
+                    <Label fx:id="recentHeadingLabel" styleClass="radical-recent-heading"/>
+                    <FlowPane fx:id="recentPillsPane" hgap="8" vgap="8" HBox.hgrow="ALWAYS"/>
+                </HBox>
+            </VBox>
+        </ScrollPane>
+
+        <!-- TAB 2: Giải phẫu 7 vị trí (Concept 2 Interactive Anatomy Explorer) -->
+        <VBox fx:id="anatomyPane" spacing="10" visible="false" managed="false">
+            <!-- Dải nút lọc 7 vị trí ghép chữ -->
+            <FlowPane fx:id="positionStripPane" hgap="6" vgap="6" styleClass="radical-position-strip"/>
+
+            <!-- Bố cục 2 cột: Trái 39% (Sơ đồ + Công thức + Chi tiết) | Phải 61% (Lưới bộ thủ) -->
+            <SplitPane fx:id="anatomySplitPane" dividerPositions="0.39" VBox.vgrow="ALWAYS" styleClass="radical-split-pane">
+                <!-- Cột trái -->
+                <ScrollPane fx:id="anatomyLeftScrollPane" fitToWidth="true" styleClass="transparent-scroll-pane">
+                    <VBox fx:id="anatomyLeftBox" spacing="12">
+                        <padding>
+                            <Insets top="2" right="8" bottom="12" left="2"/>
+                        </padding>
+
+                        <!-- Thẻ sơ đồ giải phẫu 7 vị trí -->
+                        <VBox styleClass="card-panel" spacing="8">
+                            <HBox alignment="CENTER_LEFT" spacing="8">
+                                <Label fx:id="diagramCardTitleLabel" styleClass="card-title" HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="diagramPositionBadge" styleClass="badge-pill"/>
+                            </HBox>
+                            <StackPane fx:id="diagramHostPane" alignment="CENTER"/>
+                        </VBox>
+
+                        <!-- Thẻ Công thức ghép chữ (hiển thị ngay dưới sơ đồ như Concept 2) -->
+                        <VBox fx:id="formulasCard" styleClass="card-panel" spacing="8">
+                            <Label fx:id="formulasCardTitleLabel" styleClass="card-title"/>
+                            <VBox fx:id="formulasListBox" spacing="8"/>
+                        </VBox>
+
+                        <!-- Thẻ chi tiết bộ thủ đang chọn + thanh thao tác -->
+                        <VBox fx:id="selectedDetailCard" styleClass="card-panel" spacing="10">
+                            <HBox alignment="CENTER_LEFT" spacing="12">
+                                <Label fx:id="selectedGlyphLabel" styleClass="radical-detail-glyph, japanese-text"/>
+                                <VBox spacing="3" HBox.hgrow="ALWAYS">
+                                    <HBox alignment="CENTER_LEFT" spacing="8">
+                                        <Label fx:id="selectedNameLabel" styleClass="radical-detail-name"/>
+                                        <Label fx:id="selectedNumberBadge" styleClass="radical-stroke-badge"/>
+                                        <Label fx:id="selectedStrokeBadge" styleClass="radical-stroke-badge"/>
+                                    </HBox>
+                                    <Label fx:id="selectedMeaningLabel" styleClass="radical-detail-meaning" wrapText="true"/>
+                                    <Label fx:id="selectedReadingLabel" styleClass="screen-subtitle" wrapText="true"/>
+                                </VBox>
+                            </HBox>
+                            <Label fx:id="selectedVariantsLabel" styleClass="radical-variants-label" visible="false" managed="false"/>
+                            <Label fx:id="selectedMnemonicLabel" styleClass="radical-mnemonic-label" wrapText="true"/>
+                            <HBox spacing="8" alignment="CENTER_LEFT">
+                                <Button fx:id="toggleMasteryButton" styleClass="secondary-button"
+                                        onAction="#handleToggleSelectedMastery"/>
+                                <Button fx:id="strokeOrderButton" styleClass="secondary-button"
+                                        onAction="#handleOpenStrokeOrder"/>
+                                <Button fx:id="addToDeckButton" styleClass="primary-button"
+                                        onAction="#handleAddSelectedToDeck"/>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+                </ScrollPane>
+
+                <!-- Cột phải -->
+                <ScrollPane fx:id="anatomyRightScrollPane" fitToWidth="true" styleClass="transparent-scroll-pane">
+                    <VBox fx:id="anatomyRightBox" spacing="10">
+                        <padding>
+                            <Insets top="2" right="4" bottom="12" left="8"/>
+                        </padding>
+
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Label fx:id="anatomyGridHeadingLabel" styleClass="section-heading" HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="anatomyResultCountLabel" styleClass="badge-pill"/>
+                        </HBox>
+
+                        <HBox alignment="CENTER_LEFT" spacing="8">
+                            <TextField fx:id="anatomySearchField" styleClass="search-field" HBox.hgrow="ALWAYS"/>
+                            <ComboBox fx:id="anatomyStrokeFilter" prefWidth="128"/>
+                            <ComboBox fx:id="anatomyStatusFilter" prefWidth="142"/>
+                        </HBox>
+
+                        <FlowPane fx:id="anatomyGridPane" hgap="10" vgap="10"/>
+                        <Label fx:id="anatomyEmptyLabel" styleClass="empty-state-subtitle" visible="false" managed="false"/>
+                    </VBox>
+                </ScrollPane>
+            </SplitPane>
+        </VBox>
+    </StackPane>
+</VBox>

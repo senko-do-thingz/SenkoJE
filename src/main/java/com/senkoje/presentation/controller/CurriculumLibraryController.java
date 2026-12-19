@@ -390,6 +390,8 @@ public class CurriculumLibraryController implements RefreshableView {
         );
         SakuraHoverEffectHelper.installScrollPaneViewportRoundedClip(grammarDetailScrollPane, 13.0);
         SakuraHoverEffectHelper.installScrollPaneViewportRoundedClip(packDetailScrollPane, 13.0);
+        SakuraHoverEffectHelper.installScrollPaneAutoMinWidth(grammarDetailScrollPane, grammarDetailHost, 380.0);
+        SakuraHoverEffectHelper.installScrollPaneAutoMinWidth(packDetailScrollPane, packDetailHost, 380.0);
         bindStaticLocalization();
         configureTtsSpeedSelector();
         configureGrammarControls();

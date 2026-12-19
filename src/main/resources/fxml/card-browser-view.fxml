@@ -34,7 +34,7 @@
         <ComboBox fx:id="statusFilterBox" prefWidth="160"/>
     </HBox>
 
-    <SplitPane dividerPositions="0.67" styleClass="dictionary-split-pane" VBox.vgrow="ALWAYS">
+    <SplitPane fx:id="browserSplitPane" dividerPositions="0.67" styleClass="dictionary-split-pane" VBox.vgrow="ALWAYS">
         <TableView fx:id="cardsTable" minWidth="360">
             <columns>
                 <TableColumn fx:id="termColumn" minWidth="115" prefWidth="145"/>
@@ -45,7 +45,7 @@
             </columns>
         </TableView>
 
-        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" minWidth="280">
+        <ScrollPane fx:id="previewScrollPane" fitToWidth="true" hbarPolicy="NEVER" minWidth="360">
             <VBox fx:id="previewPane" styleClass="card-panel" spacing="12">
                 <!-- Thanh thao tác ngữ cảnh gọn gàng đặt ngay đầu khung Xem trước thẻ -->
                 <HBox fx:id="previewActionBar" spacing="8" alignment="CENTER_LEFT">
@@ -59,8 +59,10 @@
                             minWidth="-Infinity" HBox.hgrow="ALWAYS" maxWidth="Infinity"
                             onAction="#handleDeleteSelected" disable="true"/>
                 </HBox>
-                <Label fx:id="selectionCountLabel" styleClass="muted-label" visible="false" managed="false"/>
-                <Label fx:id="previewEmptyLabel" styleClass="muted-label" wrapText="true"/>
+                <Label fx:id="selectionCountLabel" styleClass="muted-label" wrapText="true"
+                       maxWidth="Infinity" minHeight="-Infinity" visible="false" managed="false"/>
+                <Label fx:id="previewEmptyLabel" styleClass="muted-label" wrapText="true"
+                       maxWidth="Infinity" minHeight="-Infinity"/>
                 <VBox fx:id="previewContentBox" spacing="10" visible="false" managed="false"/>
             </VBox>
         </ScrollPane>

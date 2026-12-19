@@ -35,20 +35,21 @@ import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
-import javafx.geometry.Orientation;
-import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
-import javafx.scene.control.ScrollBar;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.SelectionMode;
 import javafx.scene.control.Separator;
+import javafx.scene.control.SplitPane;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.Window;
 import javafx.util.StringConverter;
@@ -72,11 +73,9 @@ public class CardBrowserController implements RefreshableView {
     private static final double STATUS_MIN_WIDTH = 124.0;
     private static final double TOTAL_MIN_TABLE_WIDTH =
             TERM_MIN_WIDTH + READING_MIN_WIDTH + MEANING_MIN_WIDTH + LEVEL_MIN_WIDTH + STATUS_MIN_WIDTH;
-
-    private static final double TERM_GROW_WEIGHT = 0.24;
-    private static final double READING_GROW_WEIGHT = 0.21;
-    private static final double MEANING_GROW_WEIGHT = 0.39;
-    private static final double LEVEL_GROW_WEIGHT = 0.06;
+    // Vùng trễ 2px để tránh chuyển đổi qua lại chính sách chia cột khi kéo sát ngưỡng 583px
+    private static final double POLICY_HYSTERESIS_PX = 2.0;
+    private static final double PREVIEW_MIN_WIDTH_FLOOR = 360.0;
 
     private final DeckService deckService;
     private final CardService cardService;
@@ -90,6 +89,8 @@ public class CardBrowserController implements RefreshableView {
     private List<Deck> cachedDecks = List.of();
     private Map<Long, String> deckTitlesById = new HashMap<>();
     private boolean updatingDeckFilter = false;
+    private boolean unconstrainedTableMode = false;
+    private boolean updatingResizePolicy = false;
     private Long pendingDeckFilterId;
 
     @FXML
@@ -120,6 +121,8 @@ public class CardBrowserController implements RefreshableView {
     private Button deleteButton;
 
     @FXML
+    private SplitPane browserSplitPane;
+    @FXML
     private TableView<Card> cardsTable;
     @FXML
     private TableColumn<Card, String> termColumn;
@@ -133,7 +136,11 @@ public class CardBrowserController implements RefreshableView {
     private TableColumn<Card, String> statusColumn;
 
     @FXML
+    private ScrollPane previewScrollPane;
+    @FXML
     private VBox previewPane;
+    @FXML
+    private HBox previewActionBar;
     @FXML
     private Label previewEmptyLabel;
     @FXML
@@ -217,11 +224,15 @@ public class CardBrowserController implements RefreshableView {
         bindLocalizedLabels();
         configureFilters();
         configureTable();
+        SakuraHoverEffectHelper.installScrollPaneAutoMinWidth(
+                previewScrollPane, previewPane, PREVIEW_MIN_WIDTH_FLOOR);
 
         localizationManager.localeProperty().addListener((obs, oldVal, newVal) -> {
             refreshFilterDisplays();
             updateSelectionState();
-            updateTableColumnWidths();
+            syncTableResizePolicy();
+            SakuraHoverEffectHelper.syncScrollPaneMinWidthToContent(
+                    previewScrollPane, previewPane, PREVIEW_MIN_WIDTH_FLOOR);
             cardsTable.refresh();
             Card selected = cardsTable.getSelectionModel().getSelectedItem();
             if (selected != null) {
@@ -404,8 +415,7 @@ public class CardBrowserController implements RefreshableView {
             return List.copyOf(filtered);
         }, cards -> {
             cardsTable.setItems(FXCollections.observableArrayList(cards));
-            updateTableColumnWidths();
-            Platform.runLater(this::updateTableColumnWidths);
+            syncTableResizePolicy();
             updateSelectionState();
             if (cards.isEmpty()) {
                 clearPreview();
@@ -643,17 +653,18 @@ public class CardBrowserController implements RefreshableView {
 
     private void configureTable() {
         cardsTable.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
-        // Dùng UNCONSTRAINED_RESIZE_POLICY kết hợp phân bổ độ rộng động để tự hiện thanh cuộn ngang khi kéo hẹp
-        cardsTable.setColumnResizePolicy(TableView.UNCONSTRAINED_RESIZE_POLICY);
+        // Chuyển động giữa CONSTRAINED (ẩn tuyệt đối thanh cuộn ngang khi đủ rộng) và UNCONSTRAINED (khi kéo hẹp < 583px)
+        unconstrainedTableMode = false;
+        cardsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS);
         termColumn.setMinWidth(TERM_MIN_WIDTH);
         readingColumn.setMinWidth(READING_MIN_WIDTH);
         meaningColumn.setMinWidth(MEANING_MIN_WIDTH);
         levelColumn.setMinWidth(LEVEL_MIN_WIDTH);
         statusColumn.setMinWidth(STATUS_MIN_WIDTH);
-        cardsTable.widthProperty().addListener((obs, oldWidth, newWidth) -> updateTableColumnWidths());
+        cardsTable.widthProperty().addListener((obs, oldWidth, newWidth) -> syncTableResizePolicy());
         cardsTable.sceneProperty().addListener((obs, oldScene, newScene) -> {
             if (newScene != null) {
-                Platform.runLater(this::updateTableColumnWidths);
+                Platform.runLater(this::syncTableResizePolicy);
             }
         });
         cardsTable.setRowFactory(table -> {
@@ -680,54 +691,51 @@ public class CardBrowserController implements RefreshableView {
                 loadCardPreview(newCard);
             }
         });
-        updateTableColumnWidths();
+        syncTableResizePolicy();
         updateSelectionState();
     }
 
     /**
-     * Phân bổ độ rộng 5 cột bảng thẻ theo chiều ngang thực tế của khung nhìn:
-     * khi đủ rộng sẽ chia đều vừa khít để ẩn thanh cuộn ngang; khi kéo hẹp nhỏ hơn tổng độ rộng tối thiểu
-     * sẽ giữ nguyên minWidth của từng cột để JavaFX tự động hiển thị thanh cuộn ngang mượt mà.
+     * Đồng bộ chính sách co giãn cột của bảng thẻ theo chiều rộng thực tế:
+     * khi đủ rộng (>= 583px) dùng CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS để JavaFX tự căn khít
+     * và đảm bảo tuyệt đối không hiện thanh cuộn ngang; khi kéo hẹp nhỏ hơn 583px sẽ chuyển sang
+     * UNCONSTRAINED_RESIZE_POLICY với từng cột giữ đúng minWidth để bật thanh cuộn ngang mượt mà.
      */
-    private void updateTableColumnWidths() {
+    private void syncTableResizePolicy() {
+        if (updatingResizePolicy) {
+            return;
+        }
         double tableWidth = cardsTable.getWidth();
         if (tableWidth <= 0.0) {
             return;
         }
         Insets insets = cardsTable.getInsets();
         double horizontalInsets = insets != null ? insets.getLeft() + insets.getRight() : 6.0;
-        double verticalScrollBarWidth = 0.0;
-        for (Node node : cardsTable.lookupAll(".scroll-bar")) {
-            if (node instanceof ScrollBar scrollBar
-                    && scrollBar.getOrientation() == Orientation.VERTICAL
-                    && scrollBar.isVisible()) {
-                double barWidth = scrollBar.getWidth() > 0.0 ? scrollBar.getWidth() : 10.0;
-                verticalScrollBarWidth = Math.max(verticalScrollBarWidth, barWidth);
+        double availableWidth = tableWidth - horizontalInsets;
+
+        updatingResizePolicy = true;
+        try {
+            if (!unconstrainedTableMode && availableWidth < TOTAL_MIN_TABLE_WIDTH - POLICY_HYSTERESIS_PX) {
+                unconstrainedTableMode = true;
+                cardsTable.setColumnResizePolicy(TableView.UNCONSTRAINED_RESIZE_POLICY);
+                applyMinimumColumnWidths();
+                cardsTable.requestLayout();
+            } else if (unconstrainedTableMode && availableWidth >= TOTAL_MIN_TABLE_WIDTH + POLICY_HYSTERESIS_PX) {
+                unconstrainedTableMode = false;
+                cardsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS);
+                cardsTable.requestLayout();
             }
+        } finally {
+            updatingResizePolicy = false;
         }
-        double availableWidth = Math.floor(tableWidth - horizontalInsets - verticalScrollBarWidth - 12.0);
-        if (availableWidth <= TOTAL_MIN_TABLE_WIDTH) {
-            termColumn.setPrefWidth(TERM_MIN_WIDTH);
-            readingColumn.setPrefWidth(READING_MIN_WIDTH);
-            meaningColumn.setPrefWidth(MEANING_MIN_WIDTH);
-            levelColumn.setPrefWidth(LEVEL_MIN_WIDTH);
-            statusColumn.setPrefWidth(STATUS_MIN_WIDTH);
-            return;
-        }
-        double extraWidth = availableWidth - TOTAL_MIN_TABLE_WIDTH;
-        double termWidth = Math.floor(TERM_MIN_WIDTH + extraWidth * TERM_GROW_WEIGHT);
-        double readingWidth = Math.floor(READING_MIN_WIDTH + extraWidth * READING_GROW_WEIGHT);
-        double meaningWidth = Math.floor(MEANING_MIN_WIDTH + extraWidth * MEANING_GROW_WEIGHT);
-        double levelWidth = Math.floor(LEVEL_MIN_WIDTH + extraWidth * LEVEL_GROW_WEIGHT);
-        double statusWidth = Math.max(
-                STATUS_MIN_WIDTH,
-                availableWidth - (termWidth + readingWidth + meaningWidth + levelWidth)
-        );
-        termColumn.setPrefWidth(termWidth);
-        readingColumn.setPrefWidth(readingWidth);
-        meaningColumn.setPrefWidth(meaningWidth);
-        levelColumn.setPrefWidth(levelWidth);
-        statusColumn.setPrefWidth(statusWidth);
+    }
+
+    private void applyMinimumColumnWidths() {
+        termColumn.setPrefWidth(TERM_MIN_WIDTH);
+        readingColumn.setPrefWidth(READING_MIN_WIDTH);
+        meaningColumn.setPrefWidth(MEANING_MIN_WIDTH);
+        levelColumn.setPrefWidth(LEVEL_MIN_WIDTH);
+        statusColumn.setPrefWidth(STATUS_MIN_WIDTH);
     }
 
     private void updateSelectionState() {
@@ -747,6 +755,8 @@ public class CardBrowserController implements RefreshableView {
                 allSuspended ? "cards.action.activate" : "cards.action.suspend"));
         toggleSuspendButton.setGraphic(VectorIconHelper.createIcon(
                 allSuspended ? Icon.CHECK : Icon.PAUSE, 14.0));
+        SakuraHoverEffectHelper.syncScrollPaneMinWidthToContent(
+                previewScrollPane, previewPane, PREVIEW_MIN_WIDTH_FLOOR);
     }
 
     private void loadCardPreview(Card card) {
@@ -767,10 +777,10 @@ public class CardBrowserController implements RefreshableView {
 
         Label termLabel = new Label(card.term());
         termLabel.getStyleClass().add("screen-title");
-        termLabel.setWrapText(true);
+        configureWrappingLabel(termLabel);
         SelectableTextHelper.makeSelectable(termLabel);
 
-        HBox badges = new HBox(6);
+        FlowPane badges = new FlowPane(6, 6);
         Label typeBadge = new Label(localizationManager.get("cardType." + card.cardType().name()));
         typeBadge.getStyleClass().addAll("badge", "badge-accent");
         badges.getChildren().add(typeBadge);
@@ -789,13 +799,13 @@ public class CardBrowserController implements RefreshableView {
         if (card.reading() != null && !card.reading().isBlank()) {
             Label readingLabel = new Label(card.reading());
             readingLabel.getStyleClass().add("section-title");
-            readingLabel.setWrapText(true);
+            configureWrappingLabel(readingLabel);
             SelectableTextHelper.makeSelectable(readingLabel);
             previewContentBox.getChildren().add(readingLabel);
         }
 
         Label meaningLabel = new Label(card.meaning());
-        meaningLabel.setWrapText(true);
+        configureWrappingLabel(meaningLabel);
         SelectableTextHelper.makeSelectable(meaningLabel);
         previewContentBox.getChildren().add(meaningLabel);
 
@@ -827,6 +837,7 @@ public class CardBrowserController implements RefreshableView {
             previewContentBox.getChildren().add(new Separator());
             Label extraHeader = new Label(localizationManager.get("cards.preview.extraFields"));
             extraHeader.getStyleClass().add("section-title");
+            configureWrappingLabel(extraHeader);
             previewContentBox.getChildren().add(extraHeader);
 
             addIfPresent("cardEditor.field.ja.furigana", extra.furigana());
@@ -847,10 +858,11 @@ public class CardBrowserController implements RefreshableView {
             previewContentBox.getChildren().add(new Separator());
             Label meaningsHeader = new Label(localizationManager.get("cards.preview.meanings"));
             meaningsHeader.getStyleClass().add("section-title");
+            configureWrappingLabel(meaningsHeader);
             previewContentBox.getChildren().add(meaningsHeader);
             for (CardMeaning meaning : details.meanings()) {
                 Label item = new Label("[" + meaning.languageCode().getCode() + "] " + meaning.meaning());
-                item.setWrapText(true);
+                configureWrappingLabel(item);
                 SelectableTextHelper.makeSelectable(item);
                 previewContentBox.getChildren().add(item);
             }
@@ -860,16 +872,17 @@ public class CardBrowserController implements RefreshableView {
             previewContentBox.getChildren().add(new Separator());
             Label examplesHeader = new Label(localizationManager.get("cards.preview.examples"));
             examplesHeader.getStyleClass().add("section-title");
+            configureWrappingLabel(examplesHeader);
             previewContentBox.getChildren().add(examplesHeader);
             for (CardExample example : details.examples()) {
                 Label sentence = new Label(example.sentence());
-                sentence.setWrapText(true);
+                configureWrappingLabel(sentence);
                 SelectableTextHelper.makeSelectable(sentence);
                 previewContentBox.getChildren().add(sentence);
                 if (example.translation() != null && !example.translation().isBlank()) {
                     Label translation = new Label("  - " + example.translation());
                     translation.getStyleClass().add("muted-label");
-                    translation.setWrapText(true);
+                    configureWrappingLabel(translation);
                     SelectableTextHelper.makeSelectable(translation);
                     previewContentBox.getChildren().add(translation);
                 }
@@ -881,6 +894,8 @@ public class CardBrowserController implements RefreshableView {
             previewContentBox.getChildren().add(createFieldRow(
                     localizationManager.get("cards.preview.notes"), card.notes()));
         }
+        SakuraHoverEffectHelper.syncScrollPaneMinWidthToContent(
+                previewScrollPane, previewPane, PREVIEW_MIN_WIDTH_FLOOR);
     }
 
     private void addIfPresent(String labelKey, String value) {
@@ -892,10 +907,17 @@ public class CardBrowserController implements RefreshableView {
     private VBox createFieldRow(String labelText, String valueText) {
         Label keyLabel = new Label(labelText);
         keyLabel.getStyleClass().add("muted-label");
+        configureWrappingLabel(keyLabel);
         Label valueLabel = new Label(valueText);
-        valueLabel.setWrapText(true);
+        configureWrappingLabel(valueLabel);
         SelectableTextHelper.makeSelectable(valueLabel);
         return new VBox(2, keyLabel, valueLabel);
+    }
+
+    private static void configureWrappingLabel(Label label) {
+        label.setWrapText(true);
+        label.setMaxWidth(Double.MAX_VALUE);
+        label.setMinHeight(Region.USE_PREF_SIZE);
     }
 
     private void clearPreview() {

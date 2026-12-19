@@ -383,6 +383,7 @@ public class DictionaryController implements RefreshableView {
     private void initialize() {
         configureActionIconsAndMotion();
         SakuraHoverEffectHelper.installScrollPaneViewportRoundedClip(detailScrollPane, 13.0);
+        SakuraHoverEffectHelper.installScrollPaneAutoMinWidth(detailScrollPane, detailHostPane, 380.0);
         bindStaticLocalization();
         configureTtsSpeedSelector();
         configureLanguageSelector();

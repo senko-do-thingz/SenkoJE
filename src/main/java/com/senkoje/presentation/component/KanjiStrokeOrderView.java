@@ -503,7 +503,7 @@ public class KanjiStrokeOrderView extends VBox {
     }
 
     private void updateStepsStripVisibility() {
-        boolean show = showStepsToggle.isSelected() && !strokePaths.isEmpty();
+        boolean show = showStepsToggle.isSelected() && strokePaths.size() > 1;
         MotionHelper.animateVisibility(stepsStrip, show);
     }
 
@@ -578,18 +578,29 @@ public class KanjiStrokeOrderView extends VBox {
 
     private void refreshControlsState() {
         int total = strokePaths.size();
-        boolean showStepNav = total > 1;
+        boolean showMultiStrokeControls = total > 1;
         playPauseButton.setText(localizationManager.get(
                 playing ? "kanji.stroke.pause" : "kanji.stroke.play"));
         playPauseButton.setDisable(total == 0);
-        prevButton.setVisible(showStepNav);
-        prevButton.setManaged(showStepNav);
+        prevButton.setVisible(showMultiStrokeControls);
+        prevButton.setManaged(showMultiStrokeControls);
         prevButton.setDisable(total == 0 || visibleStrokeCount <= 1);
-        nextButton.setVisible(showStepNav);
-        nextButton.setManaged(showStepNav);
+        nextButton.setVisible(showMultiStrokeControls);
+        nextButton.setManaged(showMultiStrokeControls);
         nextButton.setDisable(total == 0 || visibleStrokeCount >= total);
+        resetButton.setVisible(showMultiStrokeControls);
+        resetButton.setManaged(showMultiStrokeControls);
         resetButton.setDisable(total == 0);
+        showStepsToggle.setVisible(showMultiStrokeControls);
+        showStepsToggle.setManaged(showMultiStrokeControls);
         showStepsToggle.setDisable(total == 0);
+        stepsToggleRow.setVisible(showMultiStrokeControls);
+        stepsToggleRow.setManaged(showMultiStrokeControls);
+        if (!showMultiStrokeControls) {
+            showStepsToggle.setSelected(false);
+            stepsStrip.setVisible(false);
+            stepsStrip.setManaged(false);
+        }
     }
 
     private static SVGPath createScaledSvgPath(String pathData) {

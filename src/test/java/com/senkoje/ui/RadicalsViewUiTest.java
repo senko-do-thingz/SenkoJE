@@ -233,11 +233,15 @@ class RadicalsViewUiTest {
                         strokeView.getPracticeCanvas().getClearButton()
                 );
 
-                // Xác minh bộ nhiều nét (#85 水 - 4 nét) hiển thị đầy đủ 2 nút bước nét < và >
+                // Xác minh bộ nhiều nét (#85 水 - 4 nét) hiển thị đầy đủ 4 nút điều khiển nhiều nét (<, >, Đặt lại, Hiện bước viết)
                 assertTrue(strokeView.getPrevButton().isVisible() && strokeView.getPrevButton().isManaged(),
                         "Bộ nhiều nét phải hiển thị nút lùi nét <");
                 assertTrue(strokeView.getNextButton().isVisible() && strokeView.getNextButton().isManaged(),
                         "Bộ nhiều nét phải hiển thị nút tiến nét >");
+                assertTrue(strokeView.getResetButton().isVisible() && strokeView.getResetButton().isManaged(),
+                        "Bộ nhiều nét phải hiển thị nút Đặt lại");
+                assertTrue(strokeView.getShowStepsToggle().isVisible() && strokeView.getShowStepsToggle().isManaged(),
+                        "Bộ nhiều nét phải hiển thị nút Hiện bước viết");
 
                 // Xác minh nút Phát cố định rộng >= 100px để không cắt chữ ở cả Phát và Tạm dừng
                 assertTrue(strokeView.getPlayPauseButton().getWidth() >= 100.0);
@@ -319,6 +323,11 @@ class RadicalsViewUiTest {
                 assertFalse(strokeView.getPrevButton().isManaged(), "Bộ 1 nét phải bỏ chiếm chỗ nút lùi nét <");
                 assertFalse(strokeView.getNextButton().isVisible(), "Bộ 1 nét phải ẩn nút tiến nét >");
                 assertFalse(strokeView.getNextButton().isManaged(), "Bộ 1 nét phải bỏ chiếm chỗ nút tiến nét >");
+                assertFalse(strokeView.getResetButton().isVisible(), "Bộ 1 nét phải ẩn nút Đặt lại");
+                assertFalse(strokeView.getResetButton().isManaged(), "Bộ 1 nét phải bỏ chiếm chỗ nút Đặt lại");
+                assertFalse(strokeView.getShowStepsToggle().isVisible(), "Bộ 1 nét phải ẩn nút Hiện bước viết");
+                assertFalse(strokeView.getShowStepsToggle().isManaged(), "Bộ 1 nét phải bỏ chiếm chỗ nút Hiện bước viết");
+                assertFalse(strokeView.getStepsStrip().isVisible(), "Bộ 1 nét phải ẩn dải bước viết");
                 double practiceXOneStroke = strokeView.getPracticeCanvas().localToScene(0, 0).getX();
                 assertEquals(practiceXMultiStroke, practiceXOneStroke, 0.5,
                         "Bảng luyện viết tay không được dịch ngang khi chuyển từ bộ nhiều nét sang bộ 1 nét");

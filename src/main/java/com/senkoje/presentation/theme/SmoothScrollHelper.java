@@ -35,14 +35,14 @@ public final class SmoothScrollHelper {
     private static final double WHEEL_MULTIPLIER = 2.2;
     private static final double TRACKPAD_MULTIPLIER = 1.15;
     private static final double TRACKPAD_DELTA_THRESHOLD = 28.0;
-    private static final double MAX_DT_SECONDS = 0.05;
+    private static final double MAX_DT_SECONDS = 0.033;
     private static final double DEFAULT_FIRST_FRAME_DT = 1.0 / 60.0;
 
-    private static final double SCROLL_PANE_DAMPING = 15.0;
-    private static final double SCROLL_PANE_STOP_EPSILON = 0.0002;
+    private static final double SCROLL_PANE_DAMPING = 12.5;
+    private static final double SCROLL_PANE_STOP_EPSILON = 0.00015;
 
-    private static final double VIRTUAL_FLOW_DAMPING = 17.0;
-    private static final double VIRTUAL_FLOW_STOP_PIXELS = 0.35;
+    private static final double VIRTUAL_FLOW_DAMPING = 14.0;
+    private static final double VIRTUAL_FLOW_STOP_PIXELS = 0.30;
     private static final double VIRTUAL_FLOW_MAX_PENDING_PIXELS = 1800.0;
 
     private SmoothScrollHelper() {
@@ -76,6 +76,12 @@ public final class SmoothScrollHelper {
                 state.stopAndSync();
             }
         });
+
+        // Đồng bộ an toàn khi nội dung hoặc chiều cao bên trong ScrollPane thay đổi (lọc, chuyển tab, nạp thẻ mới)
+        scrollPane.contentProperty().addListener((obs, oldContent, newContent) -> state.bindContentHeightGuard(newContent));
+        if (scrollPane.getContent() != null) {
+            state.bindContentHeightGuard(scrollPane.getContent());
+        }
 
         scrollPane.addEventFilter(ScrollEvent.SCROLL, event -> handleScrollPaneEvent(scrollPane, state, event));
     }
@@ -114,6 +120,24 @@ public final class SmoothScrollHelper {
         }
         Set<Node> visited = Collections.newSetFromMap(new IdentityHashMap<>());
         walkScrollSubtree(root, visited);
+    }
+
+    /**
+     * Dừng mọi quán tính cuộn đang chạy và đặt sạch khung cuộn về đầu trang (vvalue = vmin)
+     * mà không còn tồn đọng targetVvalue cũ khi chuyển mục hoặc đổi bộ lọc.
+     *
+     * @param scrollPane khung cuộn cần đặt lại vị trí
+     */
+    public static void resetToTop(ScrollPane scrollPane) {
+        if (scrollPane == null) {
+            return;
+        }
+        Object raw = scrollPane.getProperties().get(SCROLL_PANE_STATE_KEY);
+        if (raw instanceof ScrollPaneSmoothState state) {
+            state.resetToTop();
+        } else {
+            scrollPane.setVvalue(scrollPane.getVmin());
+        }
     }
 
     /**
@@ -273,6 +297,11 @@ public final class SmoothScrollHelper {
                     return true;
                 }
             } else if (current instanceof ScrollPane innerScrollPane) {
+                // Bỏ qua ScrollPane nội bộ của TextArea chỉ đọc (SelectableTextHelper) để ScrollPane cha luôn cuộn mượt
+                if (isInsideSelectableTextArea(innerScrollPane)) {
+                    current = current.getParent();
+                    continue;
+                }
                 if (canScrollPaneScroll(innerScrollPane, deltaY)) {
                     return true;
                 }
@@ -282,6 +311,20 @@ public final class SmoothScrollHelper {
                 }
             }
             current = current.getParent();
+        }
+        return false;
+    }
+
+    private static boolean isInsideSelectableTextArea(Node node) {
+        Node ancestor = node.getParent();
+        int depth = 0;
+        while (ancestor != null && depth < 6) {
+            if (ancestor instanceof TextArea area
+                    && area.getStyleClass().contains(SelectableTextHelper.SELECTABLE_TEXT_AREA_STYLE_CLASS)) {
+                return true;
+            }
+            ancestor = ancestor.getParent();
+            depth++;
         }
         return false;
     }
@@ -421,11 +464,17 @@ public final class SmoothScrollHelper {
         private boolean active;
         private boolean updatingFromTimer;
         private long lastNanos;
+        private double lastObservedOverflow = -1.0;
 
         private final AnimationTimer timer = new AnimationTimer() {
             @Override
             public void handle(long now) {
                 if (!active || scrollPane.getScene() == null || !scrollPane.isVisible()) {
+                    stopAndSync();
+                    return;
+                }
+                ScrollBar vbar = findVerticalScrollBar(scrollPane);
+                if (vbar != null && vbar.isPressed()) {
                     stopAndSync();
                     return;
                 }
@@ -440,6 +489,32 @@ public final class SmoothScrollHelper {
         private ScrollPaneSmoothState(ScrollPane scrollPane) {
             this.scrollPane = scrollPane;
             this.targetVvalue = scrollPane.getVvalue();
+        }
+
+        private void bindContentHeightGuard(Node content) {
+            stopAndSync();
+            lastObservedOverflow = computeVerticalOverflow(scrollPane);
+            if (content == null) {
+                return;
+            }
+            content.layoutBoundsProperty().addListener((obs, oldBounds, newBounds) -> {
+                double newOverflow = computeVerticalOverflow(scrollPane);
+                if (newOverflow <= 1.0) {
+                    stopAndSync();
+                } else if (!active) {
+                    targetVvalue = clamp(scrollPane.getVvalue(), scrollPane.getVmin(), scrollPane.getVmax());
+                } else if (lastObservedOverflow > 1.0 && Math.abs(newOverflow - lastObservedOverflow) > 2.0) {
+                    // Quy đổi lại đích cuộn theo tỉ lệ chiều cao mới để tránh giật đột ngột khi nội dung co giãn
+                    double vmin = scrollPane.getVmin();
+                    double vmax = scrollPane.getVmax();
+                    double vRange = vmax - vmin;
+                    if (vRange > 0.0) {
+                        double targetPixels = ((targetVvalue - vmin) / vRange) * lastObservedOverflow;
+                        targetVvalue = clamp(vmin + (targetPixels / newOverflow) * vRange, vmin, vmax);
+                    }
+                }
+                lastObservedOverflow = newOverflow;
+            });
         }
 
         private void startOrWake() {
@@ -464,6 +539,20 @@ public final class SmoothScrollHelper {
             lastNanos = 0L;
             targetVvalue = scrollPane.getVvalue();
             timer.stop();
+        }
+
+        private void resetToTop() {
+            active = false;
+            lastNanos = 0L;
+            timer.stop();
+            double top = scrollPane.getVmin();
+            targetVvalue = top;
+            updatingFromTimer = true;
+            try {
+                scrollPane.setVvalue(top);
+            } finally {
+                updatingFromTimer = false;
+            }
         }
 
         private boolean stepFrame(double rawDtSeconds) {

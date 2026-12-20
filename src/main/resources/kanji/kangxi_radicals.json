@@ -1,0 +1,7594 @@
+[
+  {
+    "number": 1,
+    "symbol": "一",
+    "variants": [],
+    "strokeCount": 1,
+    "sinoVietnamese": "Nhất",
+    "meaningVi": "Một, ngang",
+    "meaningEn": "One",
+    "readingJa": "ichi / hitotsu",
+    "category": "ACTION_ABSTRACT",
+    "position": "KANMURI",
+    "common": true,
+    "mnemonicVi": "Một nét ngang đơn giản tượng trưng cho số một hoặc đường chân trời.",
+    "mnemonicEn": "A single horizontal stroke representing the number one or the horizon.",
+    "exampleKanji": [
+      "三",
+      "上",
+      "下",
+      "天",
+      "万"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "一",
+        "radicalMeaningVi": "Một",
+        "other": "大",
+        "otherMeaningVi": "Lớn",
+        "result": "天",
+        "resultMeaningVi": "Trời - Thiên"
+      },
+      {
+        "radical": "一",
+        "radicalMeaningVi": "Một",
+        "other": "十",
+        "otherMeaningVi": "Mười",
+        "result": "土",
+        "resultMeaningVi": "Đất - Thổ"
+      }
+    ]
+  },
+  {
+    "number": 2,
+    "symbol": "丨",
+    "variants": [],
+    "strokeCount": 1,
+    "sinoVietnamese": "Cổn",
+    "meaningVi": "Nét sổ thẳng",
+    "meaningEn": "Line, stick",
+    "readingJa": "bou / tatebou",
+    "category": "ACTION_ABSTRACT",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Một nét sổ dọc xuyên suốt từ trên xuống dưới như chiếc gậy thẳng.",
+    "mnemonicEn": "A vertical line piercing straight through like a rod.",
+    "exampleKanji": [
+      "中",
+      "串",
+      "個",
+      "引"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "丨",
+        "radicalMeaningVi": "Sổ thẳng",
+        "other": "口",
+        "otherMeaningVi": "Khung",
+        "result": "中",
+        "resultMeaningVi": "Giữa - Trung"
+      }
+    ]
+  },
+  {
+    "number": 3,
+    "symbol": "丶",
+    "variants": [],
+    "strokeCount": 1,
+    "sinoVietnamese": "Chủ",
+    "meaningVi": "Điểm, chấm",
+    "meaningEn": "Dot",
+    "readingJa": "ten",
+    "category": "ACTION_ABSTRACT",
+    "position": "KANMURI",
+    "common": false,
+    "mnemonicVi": "Một nét chấm nhỏ như ngọn lửa trên đèn dầu hay giọt mực.",
+    "mnemonicEn": "A tiny dot like a flame tip on an oil lamp or a drop of ink.",
+    "exampleKanji": [
+      "主",
+      "丸",
+      "丹",
+      "丼"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "丶",
+        "radicalMeaningVi": "Chấm",
+        "other": "王",
+        "otherMeaningVi": "Vua",
+        "result": "主",
+        "resultMeaningVi": "Chủ nhân - Chủ"
+      }
+    ]
+  },
+  {
+    "number": 4,
+    "symbol": "丿",
+    "variants": [],
+    "strokeCount": 1,
+    "sinoVietnamese": "Phiệt",
+    "meaningVi": "Nét phẩy cong",
+    "meaningEn": "Slash, bend",
+    "readingJa": "no / harai",
+    "category": "ACTION_ABSTRACT",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Nét phẩy nghiêng xuống trái như nhát cắt mềm mại.",
+    "mnemonicEn": "A curved diagonal slash sweeping down to the left.",
+    "exampleKanji": [
+      "久",
+      "乏",
+      "乗",
+      "之"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "丿",
+        "radicalMeaningVi": "Phẩy",
+        "other": "十",
+        "otherMeaningVi": "Mười",
+        "result": "千",
+        "resultMeaningVi": "Nghìn - Thiên"
+      }
+    ]
+  },
+  {
+    "number": 5,
+    "symbol": "乙",
+    "variants": [
+      "乚",
+      "⺄"
+    ],
+    "strokeCount": 1,
+    "sinoVietnamese": "Ất",
+    "meaningVi": "Vị trí thứ hai, cong",
+    "meaningEn": "Second, twist",
+    "readingJa": "otsu / tsuribari",
+    "category": "ACTION_ABSTRACT",
+    "position": "ASHI",
+    "common": false,
+    "mnemonicVi": "Nét móc cong như chiếc lưỡi câu hoặc mầm non đang vươn lên.",
+    "mnemonicEn": "A curved hook resembling a fishing hook or a sprouting shoot.",
+    "exampleKanji": [
+      "九",
+      "乞",
+      "乱",
+      "乳",
+      "乾"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "乙",
+        "radicalMeaningVi": "Uốn cong",
+        "other": "舌",
+        "otherMeaningVi": "Lưỡi",
+        "result": "乱",
+        "resultMeaningVi": "Loạn - Loạn"
+      }
+    ]
+  },
+  {
+    "number": 6,
+    "symbol": "亅",
+    "variants": [],
+    "strokeCount": 1,
+    "sinoVietnamese": "Quyết",
+    "meaningVi": "Nét sổ có móc",
+    "meaningEn": "Hook",
+    "readingJa": "hanebou / kagi",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Nét sổ thẳng kết thúc bằng móc nhọn hướng lên bên trái.",
+    "mnemonicEn": "A vertical stroke ending with a sharp upward hook to the left.",
+    "exampleKanji": [
+      "了",
+      "予",
+      "事",
+      "争"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "亅",
+        "radicalMeaningVi": "Móc",
+        "other": "一",
+        "otherMeaningVi": "Ngang",
+        "result": "丁",
+        "resultMeaningVi": "Đinh - Đinh"
+      }
+    ]
+  },
+  {
+    "number": 7,
+    "symbol": "二",
+    "variants": [],
+    "strokeCount": 2,
+    "sinoVietnamese": "Nhị",
+    "meaningVi": "Số hai",
+    "meaningEn": "Two",
+    "readingJa": "ni / futatsu",
+    "category": "ACTION_ABSTRACT",
+    "position": "KANMURI",
+    "common": false,
+    "mnemonicVi": "Hai nét ngang song song tượng trưng cho trời trên và đất dưới.",
+    "mnemonicEn": "Two parallel horizontal lines symbolizing heaven above and earth below.",
+    "exampleKanji": [
+      "五",
+      "井",
+      "亜",
+      "互",
+      "雲"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "二",
+        "radicalMeaningVi": "Hai",
+        "other": "小",
+        "otherMeaningVi": "Nhỏ",
+        "result": "示",
+        "resultMeaningVi": "Chỉ bày - Thị"
+      }
+    ]
+  },
+  {
+    "number": 8,
+    "symbol": "亠",
+    "variants": [],
+    "strokeCount": 2,
+    "sinoVietnamese": "Đầu",
+    "meaningVi": "Nắp đậy, phần đầu",
+    "meaningEn": "Lid, top",
+    "readingJa": "keisan-kanmuri / nabebuta",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "KANMURI",
+    "common": false,
+    "mnemonicVi": "Nét chấm đặt trên nét ngang giống chiếc vung nồi úp phía trên.",
+    "mnemonicEn": "A dot over a horizontal bar looking like a pot lid on top.",
+    "exampleKanji": [
+      "京",
+      "交",
+      "亡",
+      "市",
+      "高"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "亠",
+        "radicalMeaningVi": "Nắp trên",
+        "other": "口",
+        "otherMeaningVi": "Miệng",
+        "result": "京",
+        "resultMeaningVi": "Kinh đô - Kinh"
+      }
+    ]
+  },
+  {
+    "number": 9,
+    "symbol": "人",
+    "variants": [
+      "亻",
+      "𠆢"
+    ],
+    "strokeCount": 2,
+    "sinoVietnamese": "Nhân",
+    "meaningVi": "Con người",
+    "meaningEn": "Person",
+    "readingJa": "hito / ninben",
+    "category": "PEOPLE_BODY",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Hai nét tựa vào nhau như dáng người đang bước đi; dạng đứng gọi là nhân đứng.",
+    "mnemonicEn": "Two strokes leaning together like a walking person; side form is ninben.",
+    "exampleKanji": [
+      "休",
+      "体",
+      "作",
+      "会",
+      "今"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "亻",
+        "radicalMeaningVi": "Người",
+        "other": "木",
+        "otherMeaningVi": "Cây",
+        "result": "休",
+        "resultMeaningVi": "Nghỉ ngơi - Hưu"
+      },
+      {
+        "radical": "亻",
+        "radicalMeaningVi": "Người",
+        "other": "本",
+        "otherMeaningVi": "Gốc",
+        "result": "体",
+        "resultMeaningVi": "Cơ thể - Thể"
+      }
+    ]
+  },
+  {
+    "number": 10,
+    "symbol": "儿",
+    "variants": [],
+    "strokeCount": 2,
+    "sinoVietnamese": "Nhi",
+    "meaningVi": "Đôi chân, trẻ nhỏ",
+    "meaningEn": "Legs, child",
+    "readingJa": "hitoashi / ninnyou",
+    "category": "PEOPLE_BODY",
+    "position": "ASHI",
+    "common": false,
+    "mnemonicVi": "Hai nét cong phía dưới như đôi chân đang bước đi vững vàng.",
+    "mnemonicEn": "Two curved legs underneath representing human legs walking.",
+    "exampleKanji": [
+      "元",
+      "兄",
+      "先",
+      "光",
+      "児"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "口",
+        "radicalMeaningVi": "Miệng",
+        "other": "儿",
+        "otherMeaningVi": "Đôi chân",
+        "result": "兄",
+        "resultMeaningVi": "Anh trai - Huynh"
+      }
+    ]
+  },
+  {
+    "number": 11,
+    "symbol": "入",
+    "variants": [],
+    "strokeCount": 2,
+    "sinoVietnamese": "Nhập",
+    "meaningVi": "Đi vào",
+    "meaningEn": "Enter",
+    "readingJa": "iru / nyuu",
+    "category": "ACTION_ABSTRACT",
+    "position": "KANMURI",
+    "common": false,
+    "mnemonicVi": "Hai nét chụm vào như rễ cây đâm sâu hoặc người bước qua cửa.",
+    "mnemonicEn": "Two strokes converging like roots going in or someone entering a doorway.",
+    "exampleKanji": [
+      "入",
+      "全",
+      "両",
+      "内"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "入",
+        "radicalMeaningVi": "Vào",
+        "other": "王",
+        "otherMeaningVi": "Ngọc",
+        "result": "全",
+        "resultMeaningVi": "Toàn bộ - Toàn"
+      }
+    ]
+  },
+  {
+    "number": 12,
+    "symbol": "八",
+    "variants": [
+      "ハ"
+    ],
+    "strokeCount": 2,
+    "sinoVietnamese": "Bát",
+    "meaningVi": "Số tám, chia tách",
+    "meaningEn": "Eight, divide",
+    "readingJa": "hachi / hachigashira",
+    "category": "ACTION_ABSTRACT",
+    "position": "KANMURI",
+    "common": false,
+    "mnemonicVi": "Hai nét mở rộng sang hai phía biểu thị sự phân chia làm đôi.",
+    "mnemonicEn": "Two strokes spreading apart symbolizing division and the number eight.",
+    "exampleKanji": [
+      "公",
+      "六",
+      "共",
+      "兵",
+      "具"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "八",
+        "radicalMeaningVi": "Chia tách",
+        "other": "刀",
+        "otherMeaningVi": "Dao",
+        "result": "分",
+        "resultMeaningVi": "Chia - Phân"
+      }
+    ]
+  },
+  {
+    "number": 13,
+    "symbol": "冂",
+    "variants": [],
+    "strokeCount": 2,
+    "sinoVietnamese": "Quynh",
+    "meaningVi": "Vùng biên, khung mở",
+    "meaningEn": "Wide, border",
+    "readingJa": "keigamae / makigamae",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "KAMAE",
+    "common": false,
+    "mnemonicVi": "Khung bao ba mặt mở phía dưới như ranh giới vùng đất rộng.",
+    "mnemonicEn": "An upside-down box enclosing three sides like a borderland.",
+    "exampleKanji": [
+      "円",
+      "内",
+      "再",
+      "冊",
+      "同"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "冂",
+        "radicalMeaningVi": "Khung bao",
+        "other": "人",
+        "otherMeaningVi": "Người",
+        "result": "内",
+        "resultMeaningVi": "Bên trong - Nội"
+      }
+    ]
+  },
+  {
+    "number": 14,
+    "symbol": "冖",
+    "variants": [],
+    "strokeCount": 2,
+    "sinoVietnamese": "Mịch",
+    "meaningVi": "Khăn trùm, mái che",
+    "meaningEn": "Cover, crown",
+    "readingJa": "wakanmuri",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "KANMURI",
+    "common": false,
+    "mnemonicVi": "Nét gập phẳng phía trên như tấm vải phủ trùm đồ vật.",
+    "mnemonicEn": "A flat roof-like cover draped over something underneath.",
+    "exampleKanji": [
+      "写",
+      "冠",
+      "冥",
+      "冗",
+      "軍"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "冖",
+        "radicalMeaningVi": "Che phủ",
+        "other": "車",
+        "otherMeaningVi": "Xe",
+        "result": "軍",
+        "resultMeaningVi": "Quân đội - Quân"
+      }
+    ]
+  },
+  {
+    "number": 15,
+    "symbol": "冫",
+    "variants": [],
+    "strokeCount": 2,
+    "sinoVietnamese": "Băng",
+    "meaningVi": "Nước đá, lạnh giá",
+    "meaningEn": "Ice",
+    "readingJa": "nisui",
+    "category": "NATURE_WEATHER",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Hai giọt nước đóng băng ở bên trái, luôn gợi cảm giác lạnh buốt.",
+    "mnemonicEn": "Two frozen drops on the left side evoking coldness and ice.",
+    "exampleKanji": [
+      "冷",
+      "凍",
+      "冬",
+      "決",
+      "次"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "冫",
+        "radicalMeaningVi": "Băng lạnh",
+        "other": "令",
+        "otherMeaningVi": "Lệnh",
+        "result": "冷",
+        "resultMeaningVi": "Lạnh - Lãnh"
+      },
+      {
+        "radical": "冫",
+        "radicalMeaningVi": "Băng lạnh",
+        "other": "東",
+        "otherMeaningVi": "Đông",
+        "result": "凍",
+        "resultMeaningVi": "Đông cứng - Đống"
+      }
+    ]
+  },
+  {
+    "number": 16,
+    "symbol": "几",
+    "variants": [],
+    "strokeCount": 2,
+    "sinoVietnamese": "Kỷ",
+    "meaningVi": "Cái bàn nhỏ, ghế tựa",
+    "meaningEn": "Table, wind",
+    "readingJa": "tsukue / kinyou",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "KAMAE",
+    "common": false,
+    "mnemonicVi": "Hình dáng chiếc bàn thấp cổ điển của người Á Đông.",
+    "mnemonicEn": "Shape of a traditional low side table.",
+    "exampleKanji": [
+      "机",
+      "凡",
+      "処",
+      "風",
+      "凱"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "木",
+        "radicalMeaningVi": "Gỗ",
+        "other": "几",
+        "otherMeaningVi": "Bàn",
+        "result": "机",
+        "resultMeaningVi": "Cái bàn - Cơ"
+      }
+    ]
+  },
+  {
+    "number": 17,
+    "symbol": "凵",
+    "variants": [],
+    "strokeCount": 2,
+    "sinoVietnamese": "Khảm",
+    "meaningVi": "Hố sâu, há miệng",
+    "meaningEn": "Open box, container",
+    "readingJa": "ukebako / kannyou",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "KAMAE",
+    "common": false,
+    "mnemonicVi": "Khung mở phía trên giống chiếc hộp hoặc hố đất đào sâu.",
+    "mnemonicEn": "An open-top container or pit waiting to hold something.",
+    "exampleKanji": [
+      "出",
+      "凶",
+      "凸",
+      "凹",
+      "画"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "山",
+        "radicalMeaningVi": "Núi",
+        "other": "凵",
+        "otherMeaningVi": "Khung mở",
+        "result": "出",
+        "resultMeaningVi": "Ra ngoài - Xuất"
+      }
+    ]
+  },
+  {
+    "number": 18,
+    "symbol": "刀",
+    "variants": [
+      "刂"
+    ],
+    "strokeCount": 2,
+    "sinoVietnamese": "Đao",
+    "meaningVi": "Con dao, lưỡi kiếm",
+    "meaningEn": "Knife, sword",
+    "readingJa": "katana / ritto",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "TSUKURI",
+    "common": true,
+    "mnemonicVi": "Lưỡi dao sắc bén; khi đứng bên phải thu gọn thành hai nét thẳng đứng (đao đứng).",
+    "mnemonicEn": "A sharp blade; on the right side it simplifies to two vertical strokes.",
+    "exampleKanji": [
+      "切",
+      "分",
+      "列",
+      "判",
+      "利"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "七",
+        "radicalMeaningVi": "Bảy",
+        "other": "刀",
+        "otherMeaningVi": "Dao",
+        "result": "切",
+        "resultMeaningVi": "Cắt - Thiết"
+      },
+      {
+        "radical": "禾",
+        "radicalMeaningVi": "Lúa",
+        "other": "刂",
+        "otherMeaningVi": "Dao",
+        "result": "利",
+        "resultMeaningVi": "Lợi ích - Lợi"
+      }
+    ]
+  },
+  {
+    "number": 19,
+    "symbol": "力",
+    "variants": [],
+    "strokeCount": 2,
+    "sinoVietnamese": "Lực",
+    "meaningVi": "Sức mạnh, cơ bắp",
+    "meaningEn": "Power, strength",
+    "readingJa": "chikara",
+    "category": "PEOPLE_BODY",
+    "position": "TSUKURI",
+    "common": true,
+    "mnemonicVi": "Hình bắp tay cuồn cuộn hoặc lưỡi cày cần sức người kéo.",
+    "mnemonicEn": "A flexed muscular arm or a plow requiring physical strength.",
+    "exampleKanji": [
+      "男",
+      "動",
+      "助",
+      "努",
+      "効"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "田",
+        "radicalMeaningVi": "Ruộng",
+        "other": "力",
+        "otherMeaningVi": "Sức lực",
+        "result": "男",
+        "resultMeaningVi": "Đàn ông - Nam"
+      },
+      {
+        "radical": "重",
+        "radicalMeaningVi": "Nặng",
+        "other": "力",
+        "otherMeaningVi": "Sức lực",
+        "result": "動",
+        "resultMeaningVi": "Chuyển động - Động"
+      }
+    ]
+  },
+  {
+    "number": 20,
+    "symbol": "勹",
+    "variants": [],
+    "strokeCount": 2,
+    "sinoVietnamese": "Bao",
+    "meaningVi": "Bao bọc, ôm lấy",
+    "meaningEn": "Wrap, embrace",
+    "readingJa": "tsutsumigamae",
+    "category": "ACTION_ABSTRACT",
+    "position": "KAMAE",
+    "common": false,
+    "mnemonicVi": "Dáng người cúi xuống ôm bọc vật gì đó vào lòng.",
+    "mnemonicEn": "A curved arm wrapping around and cradling something inside.",
+    "exampleKanji": [
+      "包",
+      "句",
+      "匂",
+      "旬",
+      "勾"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "勹",
+        "radicalMeaningVi": "Bao bọc",
+        "other": "口",
+        "otherMeaningVi": "Miệng",
+        "result": "句",
+        "resultMeaningVi": "Câu chữ - Cú"
+      }
+    ]
+  },
+  {
+    "number": 21,
+    "symbol": "匕",
+    "variants": [],
+    "strokeCount": 2,
+    "sinoVietnamese": "Chủy",
+    "meaningVi": "Cái thìa, muỗng",
+    "meaningEn": "Spoon, ladle",
+    "readingJa": "saji / hi",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "TSUKURI",
+    "common": false,
+    "mnemonicVi": "Hình chiếc thìa múc thức ăn hoặc người đang ngồi xoay lưng.",
+    "mnemonicEn": "Resembles a ladle or spoon, or a seated figure turning around.",
+    "exampleKanji": [
+      "北",
+      "化",
+      "比",
+      "旨",
+      "老"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "亻",
+        "radicalMeaningVi": "Người",
+        "other": "匕",
+        "otherMeaningVi": "Biến đổi",
+        "result": "化",
+        "resultMeaningVi": "Hóa đổi - Hóa"
+      }
+    ]
+  },
+  {
+    "number": 22,
+    "symbol": "匚",
+    "variants": [],
+    "strokeCount": 2,
+    "sinoVietnamese": "Phương",
+    "meaningVi": "Hộp vuông đựng đồ",
+    "meaningEn": "Box, chest",
+    "readingJa": "hakogamae",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "KAMAE",
+    "common": false,
+    "mnemonicVi": "Chiếc rương gỗ nhìn từ bên hông để cất giữ vật dụng.",
+    "mnemonicEn": "A rectangular chest seen from the side for storing items.",
+    "exampleKanji": [
+      "区",
+      "医",
+      "匠",
+      "匹",
+      "匿"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "匚",
+        "radicalMeaningVi": "Hộp",
+        "other": "矢",
+        "otherMeaningVi": "Mũi tên",
+        "result": "医",
+        "resultMeaningVi": "Y học - Y"
+      }
+    ]
+  },
+  {
+    "number": 23,
+    "symbol": "匸",
+    "variants": [],
+    "strokeCount": 2,
+    "sinoVietnamese": "Hệ",
+    "meaningVi": "Che giấu, cất kín",
+    "meaningEn": "Hiding enclosure",
+    "readingJa": "kakushigamae",
+    "category": "ACTION_ABSTRACT",
+    "position": "KAMAE",
+    "common": false,
+    "mnemonicVi": "Khung che chắn ba mặt dùng để ẩn nấp và cất giấu đồ vật.",
+    "mnemonicEn": "A three-sided cover used to conceal or shelter something.",
+    "exampleKanji": [
+      "匹",
+      "区",
+      "匿",
+      "医"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "匸",
+        "radicalMeaningVi": "Che giấu",
+        "other": "若",
+        "otherMeaningVi": "Trẻ",
+        "result": "匿",
+        "resultMeaningVi": "Ẩn nấp - Nặc"
+      }
+    ]
+  },
+  {
+    "number": 24,
+    "symbol": "十",
+    "variants": [],
+    "strokeCount": 2,
+    "sinoVietnamese": "Thập",
+    "meaningVi": "Số mười, đầy đủ",
+    "meaningEn": "Ten, complete",
+    "readingJa": "juu / too",
+    "category": "ACTION_ABSTRACT",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Hai nét giao nhau vuông góc biểu thị mười phương hội tụ đầy đủ.",
+    "mnemonicEn": "Two intersecting strokes representing ten and completeness.",
+    "exampleKanji": [
+      "千",
+      "午",
+      "半",
+      "協",
+      "博"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "十",
+        "radicalMeaningVi": "Mười",
+        "other": "口",
+        "otherMeaningVi": "Miệng",
+        "result": "古",
+        "resultMeaningVi": "Cổ xưa - Cổ"
+      }
+    ]
+  },
+  {
+    "number": 25,
+    "symbol": "卜",
+    "variants": [],
+    "strokeCount": 2,
+    "sinoVietnamese": "Bốc",
+    "meaningVi": "Xem bói, vết nứt",
+    "meaningEn": "Divination, oracle",
+    "readingJa": "boku / uranai",
+    "category": "ACTION_ABSTRACT",
+    "position": "TSUKURI",
+    "common": false,
+    "mnemonicVi": "Vết nứt hình nhánh trên mai rùa khi đem hơ lửa xem bói thời cổ.",
+    "mnemonicEn": "Cracks on an oracle bone used in ancient divination.",
+    "exampleKanji": [
+      "占",
+      "外",
+      "処",
+      "卦",
+      "撲"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "卜",
+        "radicalMeaningVi": "Xem bói",
+        "other": "口",
+        "otherMeaningVi": "Miệng",
+        "result": "占",
+        "resultMeaningVi": "Chiếm, bói - Chiêm"
+      }
+    ]
+  },
+  {
+    "number": 26,
+    "symbol": "卩",
+    "variants": [
+      "㔾"
+    ],
+    "strokeCount": 2,
+    "sinoVietnamese": "Tiết",
+    "meaningVi": "Đốt tre, con dấu",
+    "meaningEn": "Seal, kneel",
+    "readingJa": "fushizukuri",
+    "category": "PEOPLE_BODY",
+    "position": "TSUKURI",
+    "common": false,
+    "mnemonicVi": "Hình dáng người đang quỳ gối nhận lệnh hoặc mảnh thẻ tre làm dấu.",
+    "mnemonicEn": "A kneeling figure receiving an official seal or bamboo tally.",
+    "exampleKanji": [
+      "印",
+      "危",
+      "即",
+      "却",
+      "卵"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "卩",
+        "radicalMeaningVi": "Con dấu",
+        "other": "夕",
+        "otherMeaningVi": "Chiều tối",
+        "result": "危",
+        "resultMeaningVi": "Nguy hiểm - Nguy"
+      }
+    ]
+  },
+  {
+    "number": 27,
+    "symbol": "厂",
+    "variants": [],
+    "strokeCount": 2,
+    "sinoVietnamese": "Hán",
+    "meaningVi": "Vách đá, sườn núi",
+    "meaningEn": "Cliff",
+    "readingJa": "gandare",
+    "category": "NATURE_WEATHER",
+    "position": "TARE",
+    "common": false,
+    "mnemonicVi": "Vách đá nhô ra che chắn từ phía trên và bên trái.",
+    "mnemonicEn": "An overhanging cliff sheltering the space beneath it.",
+    "exampleKanji": [
+      "原",
+      "厚",
+      "圧",
+      "歴",
+      "厄"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "厂",
+        "radicalMeaningVi": "Vách đá",
+        "other": "土",
+        "otherMeaningVi": "Đất",
+        "result": "圧",
+        "resultMeaningVi": "Áp lực - Áp"
+      },
+      {
+        "radical": "厂",
+        "radicalMeaningVi": "Vách đá",
+        "other": "白",
+        "otherMeaningVi": "Trắng",
+        "result": "原",
+        "resultMeaningVi": "Nguyên bản - Nguyên"
+      }
+    ]
+  },
+  {
+    "number": 28,
+    "symbol": "厶",
+    "variants": [],
+    "strokeCount": 2,
+    "sinoVietnamese": "Tư",
+    "meaningVi": "Riêng tư, cuộn lại",
+    "meaningEn": "Private, self",
+    "readingJa": "mu / watakushi",
+    "category": "ACTION_ABSTRACT",
+    "position": "ASHI",
+    "common": false,
+    "mnemonicVi": "Nét khoanh tròn hướng vào trong như vòng tay giữ của riêng.",
+    "mnemonicEn": "A curled triangle curving inward like keeping something private.",
+    "exampleKanji": [
+      "去",
+      "参",
+      "私",
+      "弘",
+      "台"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "土",
+        "radicalMeaningVi": "Đất",
+        "other": "厶",
+        "otherMeaningVi": "Riêng",
+        "result": "去",
+        "resultMeaningVi": "Rời đi - Khứ"
+      }
+    ]
+  },
+  {
+    "number": 29,
+    "symbol": "又",
+    "variants": [],
+    "strokeCount": 2,
+    "sinoVietnamese": "Hựu",
+    "meaningVi": "Bàn tay phải, lại nữa",
+    "meaningEn": "Right hand, again",
+    "readingJa": "mata",
+    "category": "PEOPLE_BODY",
+    "position": "TSUKURI",
+    "common": true,
+    "mnemonicVi": "Hình bàn tay phải đang vươn ra nắm lấy hoặc làm lại lần nữa.",
+    "mnemonicEn": "Depicts a right hand reaching out to grasp or repeat an action.",
+    "exampleKanji": [
+      "友",
+      "反",
+      "収",
+      "取",
+      "受"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "耳",
+        "radicalMeaningVi": "Tai",
+        "other": "又",
+        "otherMeaningVi": "Bàn tay",
+        "result": "取",
+        "resultMeaningVi": "Lấy - Thủ"
+      },
+      {
+        "radical": "厂",
+        "radicalMeaningVi": "Vách",
+        "other": "又",
+        "otherMeaningVi": "Tay",
+        "result": "反",
+        "resultMeaningVi": "Phản lại - Phản"
+      }
+    ]
+  },
+  {
+    "number": 30,
+    "symbol": "口",
+    "variants": [],
+    "strokeCount": 3,
+    "sinoVietnamese": "Khẩu",
+    "meaningVi": "Cái miệng, lối vào",
+    "meaningEn": "Mouth, opening",
+    "readingJa": "kuchi / kuchihen",
+    "category": "PEOPLE_BODY",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Ô vuông mở rộng giống khuôn miệng khi phát âm hoặc cửa ngõ.",
+    "mnemonicEn": "A square shape resembling an open mouth or entrance.",
+    "exampleKanji": [
+      "味",
+      "呼",
+      "吸",
+      "品",
+      "吃"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "口",
+        "radicalMeaningVi": "Miệng",
+        "other": "未",
+        "otherMeaningVi": "Chưa",
+        "result": "味",
+        "resultMeaningVi": "Mùi vị - Vị"
+      },
+      {
+        "radical": "口",
+        "radicalMeaningVi": "Miệng",
+        "other": "鳥",
+        "otherMeaningVi": "Chim",
+        "result": "鳴",
+        "resultMeaningVi": "Tiếng kêu - Minh"
+      }
+    ]
+  },
+  {
+    "number": 31,
+    "symbol": "囗",
+    "variants": [],
+    "strokeCount": 3,
+    "sinoVietnamese": "Vi",
+    "meaningVi": "Bao vây, khung kín",
+    "meaningEn": "Enclosure, border",
+    "readingJa": "kunigamae",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "KAMAE",
+    "common": true,
+    "mnemonicVi": "Khung vuông khép kín hoàn toàn bao trọn lấy phần tử bên trong.",
+    "mnemonicEn": "A full square frame completely enclosing the inner component.",
+    "exampleKanji": [
+      "国",
+      "園",
+      "図",
+      "回",
+      "困"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "囗",
+        "radicalMeaningVi": "Khung bao",
+        "other": "玉",
+        "otherMeaningVi": "Ngọc",
+        "result": "国",
+        "resultMeaningVi": "Đất nước - Quốc"
+      },
+      {
+        "radical": "囗",
+        "radicalMeaningVi": "Khung bao",
+        "other": "木",
+        "otherMeaningVi": "Cây",
+        "result": "困",
+        "resultMeaningVi": "Khốn khó - Khốn"
+      }
+    ]
+  },
+  {
+    "number": 32,
+    "symbol": "土",
+    "variants": [],
+    "strokeCount": 3,
+    "sinoVietnamese": "Thổ",
+    "meaningVi": "Đất đai, mặt đất",
+    "meaningEn": "Earth, soil",
+    "readingJa": "tsuchi / tsuchihen",
+    "category": "NATURE_WEATHER",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Nét ngang dài dưới cùng là mặt đất, nét chữ thập phía trên là mầm đất nhô lên.",
+    "mnemonicEn": "A long ground line with a mound of soil rising above it.",
+    "exampleKanji": [
+      "地",
+      "場",
+      "坂",
+      "城",
+      "圧"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "土",
+        "radicalMeaningVi": "Đất",
+        "other": "也",
+        "otherMeaningVi": "Cũng",
+        "result": "地",
+        "resultMeaningVi": "Mặt đất - Địa"
+      },
+      {
+        "radical": "土",
+        "radicalMeaningVi": "Đất",
+        "other": "成",
+        "otherMeaningVi": "Thành",
+        "result": "城",
+        "resultMeaningVi": "Tòa thành - Thành"
+      }
+    ]
+  },
+  {
+    "number": 33,
+    "symbol": "士",
+    "variants": [],
+    "strokeCount": 3,
+    "sinoVietnamese": "Sĩ",
+    "meaningVi": "Kẻ sĩ, học giả",
+    "meaningEn": "Scholar, samurai",
+    "readingJa": "samurai / shi",
+    "category": "PEOPLE_BODY",
+    "position": "KANMURI",
+    "common": false,
+    "mnemonicVi": "Giống chữ Thổ nhưng nét ngang trên dài hơn, gợi hình mũ đội đầu của bậc trí thức.",
+    "mnemonicEn": "Similar to earth, but with a longer top stroke like a scholar's cap.",
+    "exampleKanji": [
+      "士",
+      "声",
+      "売",
+      "吉",
+      "壮"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "士",
+        "radicalMeaningVi": "Kẻ sĩ",
+        "other": "口",
+        "otherMeaningVi": "Miệng",
+        "result": "吉",
+        "resultMeaningVi": "Tốt lành - Cát"
+      }
+    ]
+  },
+  {
+    "number": 34,
+    "symbol": "夂",
+    "variants": [],
+    "strokeCount": 3,
+    "sinoVietnamese": "Truy",
+    "meaningVi": "Bước chậm theo sau",
+    "meaningEn": "Go slowly",
+    "readingJa": "fuyugashira",
+    "category": "ACTION_ABSTRACT",
+    "position": "KANMURI",
+    "common": false,
+    "mnemonicVi": "Hình bàn chân bước chậm rãi hướng xuống phía dưới.",
+    "mnemonicEn": "A foot stepping downward slowly, following from behind.",
+    "exampleKanji": [
+      "冬",
+      "各",
+      "条",
+      "変",
+      "夏"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "夂",
+        "radicalMeaningVi": "Bước chậm",
+        "other": "冫",
+        "otherMeaningVi": "Băng",
+        "result": "冬",
+        "resultMeaningVi": "Mùa đông - Đông"
+      }
+    ]
+  },
+  {
+    "number": 35,
+    "symbol": "夊",
+    "variants": [],
+    "strokeCount": 3,
+    "sinoVietnamese": "Tuy",
+    "meaningVi": "Đi chậm chạp",
+    "meaningEn": "Walk slowly",
+    "readingJa": "suinyou",
+    "category": "ACTION_ABSTRACT",
+    "position": "ASHI",
+    "common": false,
+    "mnemonicVi": "Hình bàn chân kéo lê bước chậm ở phần chân chữ.",
+    "mnemonicEn": "Slowly dragging feet appearing at the bottom of a character.",
+    "exampleKanji": [
+      "夏",
+      "復",
+      "愛",
+      "慶",
+      "優"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "心",
+        "radicalMeaningVi": "Trái tim",
+        "other": "夊",
+        "otherMeaningVi": "Bước đi",
+        "result": "愛",
+        "resultMeaningVi": "Tình yêu - Ái"
+      }
+    ]
+  },
+  {
+    "number": 36,
+    "symbol": "夕",
+    "variants": [],
+    "strokeCount": 3,
+    "sinoVietnamese": "Tịch",
+    "meaningVi": "Buổi tối, trăng khuyết",
+    "meaningEn": "Evening, sunset",
+    "readingJa": "yuu / ta",
+    "category": "NATURE_WEATHER",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Vầng trăng lưỡi liềm ló dạng khi hoàng hôn vừa buông xuống.",
+    "mnemonicEn": "A crescent moon appearing in the twilight sky.",
+    "exampleKanji": [
+      "外",
+      "多",
+      "夜",
+      "名",
+      "夢"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "夕",
+        "radicalMeaningVi": "Buổi tối",
+        "other": "口",
+        "otherMeaningVi": "Miệng",
+        "result": "名",
+        "resultMeaningVi": "Tên gọi - Danh"
+      },
+      {
+        "radical": "夕",
+        "radicalMeaningVi": "Buổi tối",
+        "other": "夕",
+        "otherMeaningVi": "Buổi tối",
+        "result": "多",
+        "resultMeaningVi": "Nhiều - Đa"
+      }
+    ]
+  },
+  {
+    "number": 37,
+    "symbol": "大",
+    "variants": [],
+    "strokeCount": 3,
+    "sinoVietnamese": "Đại",
+    "meaningVi": "To lớn",
+    "meaningEn": "Big, large",
+    "readingJa": "oo / dai",
+    "category": "PEOPLE_BODY",
+    "position": "KANMURI",
+    "common": true,
+    "mnemonicVi": "Dáng người dang rộng hai tay hai chân để tỏ ra thật to lớn.",
+    "mnemonicEn": "A person stretching arms and legs wide to appear big.",
+    "exampleKanji": [
+      "天",
+      "太",
+      "夫",
+      "奇",
+      "奥"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "一",
+        "radicalMeaningVi": "Một",
+        "other": "大",
+        "otherMeaningVi": "To lớn",
+        "result": "天",
+        "resultMeaningVi": "Bầu trời - Thiên"
+      },
+      {
+        "radical": "大",
+        "radicalMeaningVi": "To lớn",
+        "other": "可",
+        "otherMeaningVi": "Có thể",
+        "result": "奇",
+        "resultMeaningVi": "Kỳ lạ - Kỳ"
+      }
+    ]
+  },
+  {
+    "number": 38,
+    "symbol": "女",
+    "variants": [],
+    "strokeCount": 3,
+    "sinoVietnamese": "Nữ",
+    "meaningVi": "Phụ nữ, con gái",
+    "meaningEn": "Woman, female",
+    "readingJa": "onna / onnahen",
+    "category": "PEOPLE_BODY",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Dáng người phụ nữ duyên dáng đang quỳ ngồi trang nhã.",
+    "mnemonicEn": "A graceful silhouette of a kneeling woman.",
+    "exampleKanji": [
+      "好",
+      "妹",
+      "始",
+      "姉",
+      "安"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "女",
+        "radicalMeaningVi": "Phụ nữ",
+        "other": "子",
+        "otherMeaningVi": "Trẻ con",
+        "result": "好",
+        "resultMeaningVi": "Yêu thích - Hảo"
+      },
+      {
+        "radical": "女",
+        "radicalMeaningVi": "Phụ nữ",
+        "other": "台",
+        "otherMeaningVi": "Bệ",
+        "result": "始",
+        "resultMeaningVi": "Bắt đầu - Thủy"
+      }
+    ]
+  },
+  {
+    "number": 39,
+    "symbol": "子",
+    "variants": [],
+    "strokeCount": 3,
+    "sinoVietnamese": "Tử",
+    "meaningVi": "Trẻ con, con cái",
+    "meaningEn": "Child, seed",
+    "readingJa": "ko / kohen",
+    "category": "PEOPLE_BODY",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Hình em bé quấn tã dang hai tay nhỏ xíu ra phía trước.",
+    "mnemonicEn": "A swaddled infant with little arms outstretched.",
+    "exampleKanji": [
+      "学",
+      "字",
+      "好",
+      "季",
+      "孫"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "宀",
+        "radicalMeaningVi": "Mái nhà",
+        "other": "子",
+        "otherMeaningVi": "Trẻ nhỏ",
+        "result": "字",
+        "resultMeaningVi": "Chữ viết - Tự"
+      }
+    ]
+  },
+  {
+    "number": 40,
+    "symbol": "宀",
+    "variants": [],
+    "strokeCount": 3,
+    "sinoVietnamese": "Miên",
+    "meaningVi": "Mái nhà che chở",
+    "meaningEn": "Roof",
+    "readingJa": "ukanmuri",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "KANMURI",
+    "common": true,
+    "mnemonicVi": "Hình mái nhà kiên cố che chở cho mọi thứ nằm bên dưới.",
+    "mnemonicEn": "A sturdy pitched roof sheltering everything underneath.",
+    "exampleKanji": [
+      "家",
+      "安",
+      "室",
+      "字",
+      "守"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "宀",
+        "radicalMeaningVi": "Mái nhà",
+        "other": "女",
+        "otherMeaningVi": "Phụ nữ",
+        "result": "安",
+        "resultMeaningVi": "Bình yên - An"
+      },
+      {
+        "radical": "宀",
+        "radicalMeaningVi": "Mái nhà",
+        "other": "豕",
+        "otherMeaningVi": "Lợn",
+        "result": "家",
+        "resultMeaningVi": "Gia đình - Gia"
+      }
+    ]
+  },
+  {
+    "number": 41,
+    "symbol": "寸",
+    "variants": [],
+    "strokeCount": 3,
+    "sinoVietnamese": "Thốn",
+    "meaningVi": "Tấc, đơn vị đo tay",
+    "meaningEn": "Inch, measure",
+    "readingJa": "sun",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "TSUKURI",
+    "common": true,
+    "mnemonicVi": "Bàn tay kèm dấu chấm ở cổ tay đo khoảng cách một tấc.",
+    "mnemonicEn": "A hand with a mark at the wrist measuring one traditional inch.",
+    "exampleKanji": [
+      "時",
+      "寺",
+      "対",
+      "導",
+      "守"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "宀",
+        "radicalMeaningVi": "Mái nhà",
+        "other": "寸",
+        "otherMeaningVi": "Bàn tay",
+        "result": "守",
+        "resultMeaningVi": "Bảo vệ - Thủ"
+      },
+      {
+        "radical": "日",
+        "radicalMeaningVi": "Mặt trời",
+        "other": "寺",
+        "otherMeaningVi": "Chùa",
+        "result": "時",
+        "resultMeaningVi": "Thời gian - Thời"
+      }
+    ]
+  },
+  {
+    "number": 42,
+    "symbol": "小",
+    "variants": [
+      "⺌",
+      "⺍"
+    ],
+    "strokeCount": 3,
+    "sinoVietnamese": "Tiểu",
+    "meaningVi": "Nhỏ bé",
+    "meaningEn": "Small, little",
+    "readingJa": "chiisai / shou",
+    "category": "ACTION_ABSTRACT",
+    "position": "KANMURI",
+    "common": true,
+    "mnemonicVi": "Một vật nhỏ nằm giữa hai hạt bụi li ti hai bên.",
+    "mnemonicEn": "A tiny object flanked by two small specks.",
+    "exampleKanji": [
+      "少",
+      "当",
+      "尚",
+      "光",
+      "省"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "小",
+        "radicalMeaningVi": "Nhỏ",
+        "other": "丿",
+        "otherMeaningVi": "Phẩy",
+        "result": "少",
+        "resultMeaningVi": "Ít - Thiểu"
+      }
+    ]
+  },
+  {
+    "number": 43,
+    "symbol": "尢",
+    "variants": [
+      "尣"
+    ],
+    "strokeCount": 3,
+    "sinoVietnamese": "Uông",
+    "meaningVi": "Bước đi khập khiễng",
+    "meaningEn": "Lame, crooked",
+    "readingJa": "mageashi",
+    "category": "PEOPLE_BODY",
+    "position": "NYO",
+    "common": false,
+    "mnemonicVi": "Hình dáng bàn chân hơi cong vẹo bước đi khó khăn.",
+    "mnemonicEn": "A figure with a bent leg walking unevenly.",
+    "exampleKanji": [
+      "就",
+      "尤",
+      "龍"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "京",
+        "radicalMeaningVi": "Kinh đô",
+        "other": "尤",
+        "otherMeaningVi": "Nổi bật",
+        "result": "就",
+        "resultMeaningVi": "Đạt được - Tựu"
+      }
+    ]
+  },
+  {
+    "number": 44,
+    "symbol": "尸",
+    "variants": [],
+    "strokeCount": 3,
+    "sinoVietnamese": "Thi",
+    "meaningVi": "Thân xác, dáng ngồi",
+    "meaningEn": "Corpse, body",
+    "readingJa": "shikabane / kabane",
+    "category": "PEOPLE_BODY",
+    "position": "TARE",
+    "common": false,
+    "mnemonicVi": "Dáng người nằm hoặc ngồi nghiêng, cũng gợi mái hiên che bên trên.",
+    "mnemonicEn": "A reclining or seated body form, also serving as an overhanging shelter.",
+    "exampleKanji": [
+      "屋",
+      "居",
+      "局",
+      "届",
+      "層"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "尸",
+        "radicalMeaningVi": "Mái che",
+        "other": "至",
+        "otherMeaningVi": "Đến",
+        "result": "屋",
+        "resultMeaningVi": "Ngôi nhà - Ốc"
+      },
+      {
+        "radical": "尸",
+        "radicalMeaningVi": "Dáng ngồi",
+        "other": "古",
+        "otherMeaningVi": "Cũ",
+        "result": "居",
+        "resultMeaningVi": "Cư trú - Cư"
+      }
+    ]
+  },
+  {
+    "number": 45,
+    "symbol": "屮",
+    "variants": [],
+    "strokeCount": 3,
+    "sinoVietnamese": "Triệt",
+    "meaningVi": "Mầm cỏ mới nhú",
+    "meaningEn": "Sprout",
+    "readingJa": "kusa / tetsu",
+    "category": "PLANTS_BOTANY",
+    "position": "KANMURI",
+    "common": false,
+    "mnemonicVi": "Ba nét nhọn vươn lên như chồi non vừa đội đất mọc ra.",
+    "mnemonicEn": "Three tender shoots sprouting upward from the soil.",
+    "exampleKanji": [
+      "屯",
+      "出",
+      "逆"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "屮",
+        "radicalMeaningVi": "Mầm non",
+        "other": "一",
+        "otherMeaningVi": "Mặt đất",
+        "result": "屯",
+        "resultMeaningVi": "Đồn trú - Đồn"
+      }
+    ]
+  },
+  {
+    "number": 46,
+    "symbol": "山",
+    "variants": [],
+    "strokeCount": 3,
+    "sinoVietnamese": "Sơn",
+    "meaningVi": "Ngọn núi",
+    "meaningEn": "Mountain",
+    "readingJa": "yama / yamahen",
+    "category": "NATURE_WEATHER",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Ba đỉnh núi cao thấp nối liền nhau trên đường chân trời.",
+    "mnemonicEn": "Three mountain peaks rising side by side.",
+    "exampleKanji": [
+      "岩",
+      "島",
+      "岸",
+      "峰",
+      "岳"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "山",
+        "radicalMeaningVi": "Núi",
+        "other": "石",
+        "otherMeaningVi": "Đá",
+        "result": "岩",
+        "resultMeaningVi": "Đá tảng - Nham"
+      },
+      {
+        "radical": "山",
+        "radicalMeaningVi": "Núi",
+        "other": "鳥",
+        "otherMeaningVi": "Chim",
+        "result": "島",
+        "resultMeaningVi": "Hòn đảo - Đảo"
+      }
+    ]
+  },
+  {
+    "number": 47,
+    "symbol": "川",
+    "variants": [
+      "巛"
+    ],
+    "strokeCount": 3,
+    "sinoVietnamese": "Xuyên",
+    "meaningVi": "Dòng sông chảy",
+    "meaningEn": "River, stream",
+    "readingJa": "kawa / magarigawa",
+    "category": "NATURE_WEATHER",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Ba dòng nước song song uốn lượn chảy về phía trước.",
+    "mnemonicEn": "Three parallel flowing streams of a river.",
+    "exampleKanji": [
+      "州",
+      "巡",
+      "巣",
+      "順",
+      "訓"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "川",
+        "radicalMeaningVi": "Sông",
+        "other": "頁",
+        "otherMeaningVi": "Đầu",
+        "result": "順",
+        "resultMeaningVi": "Thuận theo - Thuận"
+      }
+    ]
+  },
+  {
+    "number": 48,
+    "symbol": "工",
+    "variants": [],
+    "strokeCount": 3,
+    "sinoVietnamese": "Công",
+    "meaningVi": "Công việc, thợ thủ công",
+    "meaningEn": "Work, craft",
+    "readingJa": "takumi / kou",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Hình chiếc thước thợ mộc dùng để đo đạc xây dựng.",
+    "mnemonicEn": "A carpenter's square tool representing craftsmanship and work.",
+    "exampleKanji": [
+      "左",
+      "巧",
+      "差",
+      "功",
+      "江"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "工",
+        "radicalMeaningVi": "Công việc",
+        "other": "力",
+        "otherMeaningVi": "Sức lực",
+        "result": "功",
+        "resultMeaningVi": "Công lao - Công"
+      },
+      {
+        "radical": "氵",
+        "radicalMeaningVi": "Nước",
+        "other": "工",
+        "otherMeaningVi": "Công",
+        "result": "江",
+        "resultMeaningVi": "Sông lớn - Giang"
+      }
+    ]
+  },
+  {
+    "number": 49,
+    "symbol": "己",
+    "variants": [
+      "已",
+      "巳"
+    ],
+    "strokeCount": 3,
+    "sinoVietnamese": "Kỷ",
+    "meaningVi": "Bản thân mình",
+    "meaningEn": "Oneself",
+    "readingJa": "onore / ki",
+    "category": "PEOPLE_BODY",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Sợi dây cuộn tròn tự khép lại biểu trưng cho cái tôi bản thân.",
+    "mnemonicEn": "A coiled thread folding back on itself representing the self.",
+    "exampleKanji": [
+      "起",
+      "記",
+      "改",
+      "配",
+      "紀"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "走",
+        "radicalMeaningVi": "Chạy",
+        "other": "己",
+        "otherMeaningVi": "Bản thân",
+        "result": "起",
+        "resultMeaningVi": "Đứng dậy - Khởi"
+      },
+      {
+        "radical": "言",
+        "radicalMeaningVi": "Lời nói",
+        "other": "己",
+        "otherMeaningVi": "Mình",
+        "result": "記",
+        "resultMeaningVi": "Ghi chép - Ký"
+      }
+    ]
+  },
+  {
+    "number": 50,
+    "symbol": "巾",
+    "variants": [],
+    "strokeCount": 3,
+    "sinoVietnamese": "Cân",
+    "meaningVi": "Khăn vải, rèm",
+    "meaningEn": "Cloth, towel",
+    "readingJa": "haba / habahen",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Tấm khăn vải vắt ngang trên thanh treo buông rủ xuống.",
+    "mnemonicEn": "A piece of cloth hanging neatly down from a bar.",
+    "exampleKanji": [
+      "布",
+      "市",
+      "帆",
+      "帳",
+      "幅"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "巾",
+        "radicalMeaningVi": "Vải",
+        "other": "凡",
+        "otherMeaningVi": "Phàm",
+        "result": "帆",
+        "resultMeaningVi": "Cánh buồm - Phàm"
+      },
+      {
+        "radical": "巾",
+        "radicalMeaningVi": "Vải",
+        "other": "長",
+        "otherMeaningVi": "Dài",
+        "result": "帳",
+        "resultMeaningVi": "Sổ sách - Trướng"
+      }
+    ]
+  },
+  {
+    "number": 51,
+    "symbol": "干",
+    "variants": [],
+    "strokeCount": 3,
+    "sinoVietnamese": "Can",
+    "meaningVi": "Khô ráo, cái khiên",
+    "meaningEn": "Dry, shield",
+    "readingJa": "hosu / kan",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Chiếc giá phơi đồ hoặc cây gậy chắn đứng vững vàng.",
+    "mnemonicEn": "A drying rack or ancient shield standing upright.",
+    "exampleKanji": [
+      "平",
+      "年",
+      "幹",
+      "刊",
+      "汗"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "氵",
+        "radicalMeaningVi": "Nước",
+        "other": "干",
+        "otherMeaningVi": "Khô",
+        "result": "汗",
+        "resultMeaningVi": "Mồ hôi - Hãn"
+      },
+      {
+        "radical": "干",
+        "radicalMeaningVi": "Can",
+        "other": "刂",
+        "otherMeaningVi": "Dao",
+        "result": "刊",
+        "resultMeaningVi": "Xuất bản - San"
+      }
+    ]
+  },
+  {
+    "number": 52,
+    "symbol": "幺",
+    "variants": [],
+    "strokeCount": 3,
+    "sinoVietnamese": "Yêu",
+    "meaningVi": "Nhỏ nhắn, sợi tơ non",
+    "meaningEn": "Short thread, tiny",
+    "readingJa": "itogashira",
+    "category": "PLANTS_BOTANY",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Hai vòng sợi tơ quấn nhỏ xíu như kén tằm mới ươm.",
+    "mnemonicEn": "Tiny twisted loops of a delicate silk thread.",
+    "exampleKanji": [
+      "幼",
+      "幻",
+      "幽",
+      "幾",
+      "後"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "幺",
+        "radicalMeaningVi": "Nhỏ bé",
+        "other": "力",
+        "otherMeaningVi": "Sức",
+        "result": "幼",
+        "resultMeaningVi": "Thơ ấu - Ấu"
+      }
+    ]
+  },
+  {
+    "number": 53,
+    "symbol": "广",
+    "variants": [],
+    "strokeCount": 3,
+    "sinoVietnamese": "Nghiễm",
+    "meaningVi": "Mái nhà rộng, hiên",
+    "meaningEn": "Dotted cliff, shelter",
+    "readingJa": "madare",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "TARE",
+    "common": true,
+    "mnemonicVi": "Mái nhà rộng có đỉnh nhọn che phủ từ trên và bên trái.",
+    "mnemonicEn": "A broad roof with a chimney dot sheltering from above and left.",
+    "exampleKanji": [
+      "店",
+      "広",
+      "度",
+      "庭",
+      "府"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "广",
+        "radicalMeaningVi": "Mái nhà",
+        "other": "占",
+        "otherMeaningVi": "Chiếm",
+        "result": "店",
+        "resultMeaningVi": "Cửa hàng - Điếm"
+      },
+      {
+        "radical": "广",
+        "radicalMeaningVi": "Mái nhà",
+        "other": "付",
+        "otherMeaningVi": "Gắn",
+        "result": "府",
+        "resultMeaningVi": "Phủ - Phủ"
+      }
+    ]
+  },
+  {
+    "number": 54,
+    "symbol": "廴",
+    "variants": [],
+    "strokeCount": 3,
+    "sinoVietnamese": "Dẫn",
+    "meaningVi": "Bước đi dài",
+    "meaningEn": "Long stride",
+    "readingJa": "ennyou / innyou",
+    "category": "ACTION_ABSTRACT",
+    "position": "NYO",
+    "common": false,
+    "mnemonicVi": "Dáng bước chân sải dài nâng đỡ phần chữ ở góc dưới-trái.",
+    "mnemonicEn": "A long striding path sweeping along the bottom-left.",
+    "exampleKanji": [
+      "建",
+      "延",
+      "廷",
+      "庭"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "廴",
+        "radicalMeaningVi": "Bước dài",
+        "other": "聿",
+        "otherMeaningVi": "Bút",
+        "result": "建",
+        "resultMeaningVi": "Xây dựng - Kiến"
+      }
+    ]
+  },
+  {
+    "number": 55,
+    "symbol": "廾",
+    "variants": [],
+    "strokeCount": 3,
+    "sinoVietnamese": "Củng",
+    "meaningVi": "Hai tay chắp nâng",
+    "meaningEn": "Two hands",
+    "readingJa": "nijuuashi",
+    "category": "PEOPLE_BODY",
+    "position": "ASHI",
+    "common": false,
+    "mnemonicVi": "Đôi bàn tay cùng nâng đỡ một vật quý ở phía trên.",
+    "mnemonicEn": "Two hands joined together lifting something up.",
+    "exampleKanji": [
+      "弁",
+      "弄",
+      "弊",
+      "戒",
+      "異"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "厶",
+        "radicalMeaningVi": "Riêng",
+        "other": "廾",
+        "otherMeaningVi": "Hai tay",
+        "result": "弁",
+        "resultMeaningVi": "Biện luận - Biện"
+      }
+    ]
+  },
+  {
+    "number": 56,
+    "symbol": "弋",
+    "variants": [],
+    "strokeCount": 3,
+    "sinoVietnamese": "Dặc",
+    "meaningVi": "Bắn tên, cọc gỗ",
+    "meaningEn": "Shoot, arrow",
+    "readingJa": "shikigamae",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "KAMAE",
+    "common": false,
+    "mnemonicVi": "Chiếc cọc gỗ hoặc mũi tên buộc dây chuẩn bị phóng đi.",
+    "mnemonicEn": "A wooden stake or corded arrow ready to be shot.",
+    "exampleKanji": [
+      "式",
+      "弐",
+      "代",
+      "武"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "弋",
+        "radicalMeaningVi": "Khuôn mẫu",
+        "other": "工",
+        "otherMeaningVi": "Công việc",
+        "result": "式",
+        "resultMeaningVi": "Nghi thức - Thức"
+      }
+    ]
+  },
+  {
+    "number": 57,
+    "symbol": "弓",
+    "variants": [],
+    "strokeCount": 3,
+    "sinoVietnamese": "Cung",
+    "meaningVi": "Cây cung bắn tên",
+    "meaningEn": "Bow",
+    "readingJa": "yumi / yumihen",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Hình dáng uốn cong đặc trưng của cánh cung kéo căng.",
+    "mnemonicEn": "The distinctive curved silhouette of an archery bow.",
+    "exampleKanji": [
+      "引",
+      "強",
+      "張",
+      "弱",
+      "弾"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "弓",
+        "radicalMeaningVi": "Cây cung",
+        "other": "丨",
+        "otherMeaningVi": "Dây kéo",
+        "result": "引",
+        "resultMeaningVi": "Kéo - Dẫn"
+      },
+      {
+        "radical": "弓",
+        "radicalMeaningVi": "Cây cung",
+        "other": "長",
+        "otherMeaningVi": "Dài",
+        "result": "張",
+        "resultMeaningVi": "Căng ra - Trương"
+      }
+    ]
+  },
+  {
+    "number": 58,
+    "symbol": "彐",
+    "variants": [
+      "彑"
+    ],
+    "strokeCount": 3,
+    "sinoVietnamese": "Kệ",
+    "meaningVi": "Đầu con nhím, bàn tay",
+    "meaningEn": "Snout, pig head",
+    "readingJa": "keigashira",
+    "category": "ANIMALS_CREATURES",
+    "position": "KANMURI",
+    "common": false,
+    "mnemonicVi": "Hình mõm nhọn của con nhím hoặc bàn tay cầm nắm.",
+    "mnemonicEn": "Resembles a hedgehog snout or a grasping hand.",
+    "exampleKanji": [
+      "当",
+      "録",
+      "雪",
+      "尋",
+      "帰"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "雨",
+        "radicalMeaningVi": "Mưa",
+        "other": "彐",
+        "otherMeaningVi": "Tay quét",
+        "result": "雪",
+        "resultMeaningVi": "Tuyết - Tuyết"
+      }
+    ]
+  },
+  {
+    "number": 59,
+    "symbol": "彡",
+    "variants": [],
+    "strokeCount": 3,
+    "sinoVietnamese": "Sam",
+    "meaningVi": "Lông dài, hoa văn",
+    "meaningEn": "Bristle, rays",
+    "readingJa": "sanzukuri",
+    "category": "ANIMALS_CREATURES",
+    "position": "TSUKURI",
+    "common": false,
+    "mnemonicVi": "Ba nét phẩy song song như sợi lông mềm, mái tóc hay tia sáng trang trí.",
+    "mnemonicEn": "Three parallel strokes like soft hair, decorative patterns, or light rays.",
+    "exampleKanji": [
+      "形",
+      "影",
+      "彩",
+      "彫",
+      "杉"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "景",
+        "radicalMeaningVi": "Cảnh vật",
+        "other": "彡",
+        "otherMeaningVi": "Tia sáng",
+        "result": "影",
+        "resultMeaningVi": "Cái bóng - Ảnh"
+      },
+      {
+        "radical": "木",
+        "radicalMeaningVi": "Cây",
+        "other": "彡",
+        "otherMeaningVi": "Sợi lá",
+        "result": "杉",
+        "resultMeaningVi": "Cây tuyết tùng - Sam"
+      }
+    ]
+  },
+  {
+    "number": 60,
+    "symbol": "彳",
+    "variants": [],
+    "strokeCount": 3,
+    "sinoVietnamese": "Xích",
+    "meaningVi": "Bước chân trái, đi lại",
+    "meaningEn": "Step, go",
+    "readingJa": "gyouninben",
+    "category": "ACTION_ABSTRACT",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Hình ngã tư đường và bước chân đang tiến lên phía trước.",
+    "mnemonicEn": "Represents a street crossing and footsteps moving forward.",
+    "exampleKanji": [
+      "行",
+      "待",
+      "後",
+      "役",
+      "彼"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "彳",
+        "radicalMeaningVi": "Bước đi",
+        "other": "寺",
+        "otherMeaningVi": "Chùa",
+        "result": "待",
+        "resultMeaningVi": "Chờ đợi - Đãi"
+      },
+      {
+        "radical": "彳",
+        "radicalMeaningVi": "Bước đi",
+        "other": "殳",
+        "otherMeaningVi": "Binh khí",
+        "result": "役",
+        "resultMeaningVi": "Vai trò - Dịch"
+      }
+    ]
+  },
+  {
+    "number": 61,
+    "symbol": "心",
+    "variants": [
+      "忄",
+      "⺗"
+    ],
+    "strokeCount": 4,
+    "sinoVietnamese": "Tâm",
+    "meaningVi": "Trái tim, cảm xúc",
+    "meaningEn": "Heart, mind",
+    "readingJa": "kokoro / risshinben",
+    "category": "PEOPLE_BODY",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Hình trái tim với các ngăn đập; đứng bên trái gọn lại thành tâm đứng.",
+    "mnemonicEn": "A beating heart; on the left side it transforms into the three-stroke risshinben.",
+    "exampleKanji": [
+      "思",
+      "忙",
+      "性",
+      "情",
+      "感"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "田",
+        "radicalMeaningVi": "Ruộng",
+        "other": "心",
+        "otherMeaningVi": "Trái tim",
+        "result": "思",
+        "resultMeaningVi": "Suy nghĩ - Tư"
+      },
+      {
+        "radical": "忄",
+        "radicalMeaningVi": "Tâm trạng",
+        "other": "亡",
+        "otherMeaningVi": "Mất",
+        "result": "忙",
+        "resultMeaningVi": "Bận rộn - Mang"
+      }
+    ]
+  },
+  {
+    "number": 62,
+    "symbol": "戈",
+    "variants": [],
+    "strokeCount": 4,
+    "sinoVietnamese": "Qua",
+    "meaningVi": "Cây kích, vũ khí cổ",
+    "meaningEn": "Halberd, spear",
+    "readingJa": "hoko / hokozukuri",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "TSUKURI",
+    "common": false,
+    "mnemonicVi": "Ngọn giáo dài có lưỡi móc ngang dùng trong chiến trận xưa.",
+    "mnemonicEn": "An ancient halberd spear with a horizontal blade.",
+    "exampleKanji": [
+      "戦",
+      "成",
+      "我",
+      "武",
+      "戒"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "単",
+        "radicalMeaningVi": "Đơn",
+        "other": "戈",
+        "otherMeaningVi": "Vũ khí",
+        "result": "戦",
+        "resultMeaningVi": "Chiến đấu - Chiến"
+      }
+    ]
+  },
+  {
+    "number": 63,
+    "symbol": "戸",
+    "variants": [
+      "戶"
+    ],
+    "strokeCount": 4,
+    "sinoVietnamese": "Hộ",
+    "meaningVi": "Cánh cửa một cánh",
+    "meaningEn": "Door, house",
+    "readingJa": "to / todare",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "TARE",
+    "common": false,
+    "mnemonicVi": "Một cánh cửa đơn mở ra không gian bên trong ngôi nhà.",
+    "mnemonicEn": "A single swinging door opening into a house.",
+    "exampleKanji": [
+      "所",
+      "戻",
+      "房",
+      "扇",
+      "肩"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "戸",
+        "radicalMeaningVi": "Cánh cửa",
+        "other": "斤",
+        "otherMeaningVi": "Cái rìu",
+        "result": "所",
+        "resultMeaningVi": "Nơi chốn - Sở"
+      },
+      {
+        "radical": "戸",
+        "radicalMeaningVi": "Cánh cửa",
+        "other": "羽",
+        "otherMeaningVi": "Cánh",
+        "result": "扇",
+        "resultMeaningVi": "Cái quạt - Phiến"
+      }
+    ]
+  },
+  {
+    "number": 64,
+    "symbol": "手",
+    "variants": [
+      "扌",
+      "龵"
+    ],
+    "strokeCount": 4,
+    "sinoVietnamese": "Thủ",
+    "meaningVi": "Bàn tay",
+    "meaningEn": "Hand",
+    "readingJa": "te / tehen",
+    "category": "PEOPLE_BODY",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Bàn tay năm ngón xòe ra; khi ghép bên trái trở thành bộ tài gảy quen thuộc.",
+    "mnemonicEn": "A five-fingered hand; on the left it becomes the common tehen form.",
+    "exampleKanji": [
+      "打",
+      "持",
+      "押",
+      "指",
+      "払"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "扌",
+        "radicalMeaningVi": "Bàn tay",
+        "other": "丁",
+        "otherMeaningVi": "Đinh",
+        "result": "打",
+        "resultMeaningVi": "Đánh - Đả"
+      },
+      {
+        "radical": "扌",
+        "radicalMeaningVi": "Bàn tay",
+        "other": "寺",
+        "otherMeaningVi": "Chùa",
+        "result": "持",
+        "resultMeaningVi": "Cầm nắm - Trì"
+      }
+    ]
+  },
+  {
+    "number": 65,
+    "symbol": "支",
+    "variants": [],
+    "strokeCount": 4,
+    "sinoVietnamese": "Chi",
+    "meaningVi": "Cành cây, nâng đỡ",
+    "meaningEn": "Branch, support",
+    "readingJa": "shibun / eda",
+    "category": "PLANTS_BOTANY",
+    "position": "TSUKURI",
+    "common": false,
+    "mnemonicVi": "Bàn tay đang nâng giữ một nhánh tre mềm vươn lên.",
+    "mnemonicEn": "A hand holding and supporting a bamboo branch.",
+    "exampleKanji": [
+      "支",
+      "技",
+      "枝",
+      "鼓",
+      "岐"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "木",
+        "radicalMeaningVi": "Cây",
+        "other": "支",
+        "otherMeaningVi": "Nhánh",
+        "result": "枝",
+        "resultMeaningVi": "Cành cây - Chi"
+      },
+      {
+        "radical": "扌",
+        "radicalMeaningVi": "Tay",
+        "other": "支",
+        "otherMeaningVi": "Nhánh",
+        "result": "技",
+        "resultMeaningVi": "Kỹ năng - Kỹ"
+      }
+    ]
+  },
+  {
+    "number": 66,
+    "symbol": "攴",
+    "variants": [
+      "攵"
+    ],
+    "strokeCount": 4,
+    "sinoVietnamese": "Phộc",
+    "meaningVi": "Gõ nhẹ, đánh khẽ",
+    "meaningEn": "Tap, strike",
+    "readingJa": "bokuzukuri / nobun",
+    "category": "ACTION_ABSTRACT",
+    "position": "TSUKURI",
+    "common": true,
+    "mnemonicVi": "Bàn tay cầm que gỗ nhỏ gõ nhẹ để đốc thúc hoặc giảng dạy.",
+    "mnemonicEn": "A hand holding a small rod to tap, teach, or guide.",
+    "exampleKanji": [
+      "教",
+      "政",
+      "放",
+      "数",
+      "改"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "孝",
+        "radicalMeaningVi": "Hiếu",
+        "other": "攵",
+        "otherMeaningVi": "Dạy bảo",
+        "result": "教",
+        "resultMeaningVi": "Dạy học - Giáo"
+      },
+      {
+        "radical": "正",
+        "radicalMeaningVi": "Chính",
+        "other": "攵",
+        "otherMeaningVi": "Điều hành",
+        "result": "政",
+        "resultMeaningVi": "Chính trị - Chính"
+      }
+    ]
+  },
+  {
+    "number": 67,
+    "symbol": "文",
+    "variants": [],
+    "strokeCount": 4,
+    "sinoVietnamese": "Văn",
+    "meaningVi": "Văn chương, hoa văn",
+    "meaningEn": "Script, literature",
+    "readingJa": "bun / fumi",
+    "category": "ACTION_ABSTRACT",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Các nét giao nhau tạo nên họa tiết đẹp mắt và chữ viết văn chương.",
+    "mnemonicEn": "Intersecting strokes forming decorative patterns and written literature.",
+    "exampleKanji": [
+      "文",
+      "対",
+      "斉",
+      "紋",
+      "産"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "糸",
+        "radicalMeaningVi": "Sợi tơ",
+        "other": "文",
+        "otherMeaningVi": "Hoa văn",
+        "result": "紋",
+        "resultMeaningVi": "Huy hiệu - Văn"
+      }
+    ]
+  },
+  {
+    "number": 68,
+    "symbol": "斗",
+    "variants": [],
+    "strokeCount": 4,
+    "sinoVietnamese": "Đẩu",
+    "meaningVi": "Cái đấu đong gạo",
+    "meaningEn": "Dipper, ladle",
+    "readingJa": "to / tomasu",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "TSUKURI",
+    "common": false,
+    "mnemonicVi": "Chiếc gáo cán dài dùng đong ngũ cốc, giống chòm sao Bắc Đẩu.",
+    "mnemonicEn": "A long-handled ladle for measuring grain, like the Big Dipper.",
+    "exampleKanji": [
+      "料",
+      "斜",
+      "科",
+      "斗"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "米",
+        "radicalMeaningVi": "Gạo",
+        "other": "斗",
+        "otherMeaningVi": "Đấu đong",
+        "result": "料",
+        "resultMeaningVi": "Nguyên liệu - Liệu"
+      }
+    ]
+  },
+  {
+    "number": 69,
+    "symbol": "斤",
+    "variants": [],
+    "strokeCount": 4,
+    "sinoVietnamese": "Cân",
+    "meaningVi": "Cái rìu, đơn vị cân",
+    "meaningEn": "Axe, catty",
+    "readingJa": "ono / kin",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "TSUKURI",
+    "common": false,
+    "mnemonicVi": "Hình chiếc rìu sắc có cán gỗ cong để đốn củi.",
+    "mnemonicEn": "An axe with a curved wooden handle used for chopping.",
+    "exampleKanji": [
+      "新",
+      "断",
+      "近",
+      "析",
+      "折"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "扌",
+        "radicalMeaningVi": "Tay",
+        "other": "斤",
+        "otherMeaningVi": "Rìu",
+        "result": "折",
+        "resultMeaningVi": "Bẻ gãy - Chiết"
+      },
+      {
+        "radical": "木",
+        "radicalMeaningVi": "Cây",
+        "other": "斤",
+        "otherMeaningVi": "Rìu",
+        "result": "析",
+        "resultMeaningVi": "Phân tích - Tích"
+      }
+    ]
+  },
+  {
+    "number": 70,
+    "symbol": "方",
+    "variants": [],
+    "strokeCount": 4,
+    "sinoVietnamese": "Phương",
+    "meaningVi": "Phương hướng, vuông vắn",
+    "meaningEn": "Direction, square",
+    "readingJa": "hou / katahen",
+    "category": "ACTION_ABSTRACT",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Mũi thuyền hoặc lưỡi cày chỉ rõ phương hướng tiến tới.",
+    "mnemonicEn": "A boat prow or plow pointing in a clear direction.",
+    "exampleKanji": [
+      "旅",
+      "族",
+      "放",
+      "旗",
+      "施"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "方",
+        "radicalMeaningVi": "Phương hướng",
+        "other": "攵",
+        "otherMeaningVi": "Đẩy đi",
+        "result": "放",
+        "resultMeaningVi": "Thả ra - Phóng"
+      }
+    ]
+  },
+  {
+    "number": 71,
+    "symbol": "无",
+    "variants": [
+      "旡"
+    ],
+    "strokeCount": 4,
+    "sinoVietnamese": "Vô",
+    "meaningVi": "Không có",
+    "meaningEn": "Not, have not",
+    "readingJa": "nashi / munyou",
+    "category": "ACTION_ABSTRACT",
+    "position": "TSUKURI",
+    "common": false,
+    "mnemonicVi": "Dáng người ngửa đầu thở hắt ra vì không còn gì nữa.",
+    "mnemonicEn": "A figure tilting back empty-handed, signifying nothingness.",
+    "exampleKanji": [
+      "既",
+      "概",
+      "慨"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "皀",
+        "radicalMeaningVi": "Hạt gạo",
+        "other": "旡",
+        "otherMeaningVi": "Hết",
+        "result": "既",
+        "resultMeaningVi": "Đã xong - Ký"
+      }
+    ]
+  },
+  {
+    "number": 72,
+    "symbol": "日",
+    "variants": [],
+    "strokeCount": 4,
+    "sinoVietnamese": "Nhật",
+    "meaningVi": "Mặt trời, ngày",
+    "meaningEn": "Sun, day",
+    "readingJa": "hi / nichihen",
+    "category": "NATURE_WEATHER",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Vầng mặt trời tròn rực rỡ được vuông hóa khi viết bằng bút lông.",
+    "mnemonicEn": "The bright sun squared off for brush calligraphy.",
+    "exampleKanji": [
+      "明",
+      "時",
+      "晴",
+      "早",
+      "春"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "日",
+        "radicalMeaningVi": "Mặt trời",
+        "other": "月",
+        "otherMeaningVi": "Mặt trăng",
+        "result": "明",
+        "resultMeaningVi": "Sáng sủa - Minh"
+      },
+      {
+        "radical": "日",
+        "radicalMeaningVi": "Mặt trời",
+        "other": "青",
+        "otherMeaningVi": "Xanh",
+        "result": "晴",
+        "resultMeaningVi": "Trời quang - Tình"
+      }
+    ]
+  },
+  {
+    "number": 73,
+    "symbol": "曰",
+    "variants": [],
+    "strokeCount": 4,
+    "sinoVietnamese": "Viết",
+    "meaningVi": "Nói rằng",
+    "meaningEn": "Say, speak",
+    "readingJa": "iwaku / hirabi",
+    "category": "ACTION_ABSTRACT",
+    "position": "KANMURI",
+    "common": false,
+    "mnemonicVi": "Giống chữ Nhật nhưng bè ngang hơn, tượng trưng miệng mở phát lời.",
+    "mnemonicEn": "Wider than the sun radical, showing a mouth emitting speech.",
+    "exampleKanji": [
+      "書",
+      "最",
+      "曲",
+      "更",
+      "替"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "聿",
+        "radicalMeaningVi": "Bút",
+        "other": "曰",
+        "otherMeaningVi": "Lời nói",
+        "result": "書",
+        "resultMeaningVi": "Sách, viết - Thư"
+      }
+    ]
+  },
+  {
+    "number": 74,
+    "symbol": "月",
+    "variants": [],
+    "strokeCount": 4,
+    "sinoVietnamese": "Nguyệt",
+    "meaningVi": "Mặt trăng, tháng",
+    "meaningEn": "Moon, month",
+    "readingJa": "tsuki / nikuzuki",
+    "category": "NATURE_WEATHER",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Vầng trăng khuyết trên bầu trời đêm; khi ở bên trái cũng thường mang nghĩa thịt (nhục).",
+    "mnemonicEn": "A crescent moon in the night sky; on the left it often also represents flesh.",
+    "exampleKanji": [
+      "明",
+      "朝",
+      "期",
+      "望",
+      "服"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "日",
+        "radicalMeaningVi": "Mặt trời",
+        "other": "月",
+        "otherMeaningVi": "Mặt trăng",
+        "result": "明",
+        "resultMeaningVi": "Sáng - Minh"
+      },
+      {
+        "radical": "其",
+        "radicalMeaningVi": "Đó",
+        "other": "月",
+        "otherMeaningVi": "Tháng",
+        "result": "期",
+        "resultMeaningVi": "Kỳ hạn - Kỳ"
+      }
+    ]
+  },
+  {
+    "number": 75,
+    "symbol": "木",
+    "variants": [],
+    "strokeCount": 4,
+    "sinoVietnamese": "Mộc",
+    "meaningVi": "Cây cối, gỗ",
+    "meaningEn": "Tree, wood",
+    "readingJa": "ki / kihen",
+    "category": "PLANTS_BOTANY",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Thân cây thẳng đứng có cành vươn ngang và rễ bám chặt xuống đất.",
+    "mnemonicEn": "A sturdy trunk with spreading branches and grounded roots.",
+    "exampleKanji": [
+      "林",
+      "森",
+      "村",
+      "本",
+      "校"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "木",
+        "radicalMeaningVi": "Cây",
+        "other": "木",
+        "otherMeaningVi": "Cây",
+        "result": "林",
+        "resultMeaningVi": "Rừng thưa - Lâm"
+      },
+      {
+        "radical": "木",
+        "radicalMeaningVi": "Cây",
+        "other": "寸",
+        "otherMeaningVi": "Tấc",
+        "result": "村",
+        "resultMeaningVi": "Ngôi làng - Thôn"
+      }
+    ]
+  },
+  {
+    "number": 76,
+    "symbol": "欠",
+    "variants": [],
+    "strokeCount": 4,
+    "sinoVietnamese": "Khiếm",
+    "meaningVi": "Thiếu hụt, ngáp",
+    "meaningEn": "Lack, yawn",
+    "readingJa": "akubi / kakeru",
+    "category": "PEOPLE_BODY",
+    "position": "TSUKURI",
+    "common": false,
+    "mnemonicVi": "Dáng người mở rộng miệng ngáp dài hoặc thở ra hơi.",
+    "mnemonicEn": "A person opening their mouth wide to yawn or exhale.",
+    "exampleKanji": [
+      "歌",
+      "次",
+      "欲",
+      "飲",
+      "欧"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "可",
+        "radicalMeaningVi": "Hát",
+        "other": "欠",
+        "otherMeaningVi": "Hơi thở",
+        "result": "歌",
+        "resultMeaningVi": "Bài hát - Ca"
+      },
+      {
+        "radical": "谷",
+        "radicalMeaningVi": "Thung lũng",
+        "other": "欠",
+        "otherMeaningVi": "Khao khát",
+        "result": "欲",
+        "resultMeaningVi": "Mong muốn - Dục"
+      }
+    ]
+  },
+  {
+    "number": 77,
+    "symbol": "止",
+    "variants": [],
+    "strokeCount": 4,
+    "sinoVietnamese": "Chỉ",
+    "meaningVi": "Dừng lại, bàn chân",
+    "meaningEn": "Stop, foot",
+    "readingJa": "tomeru / tomehen",
+    "category": "ACTION_ABSTRACT",
+    "position": "ASHI",
+    "common": false,
+    "mnemonicVi": "Dấu bàn chân đặt phẳng xuống đất báo hiệu dừng bước.",
+    "mnemonicEn": "A footprint planted firmly on the ground meaning to stop.",
+    "exampleKanji": [
+      "正",
+      "歩",
+      "武",
+      "歴",
+      "歳"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "一",
+        "radicalMeaningVi": "Một",
+        "other": "止",
+        "otherMeaningVi": "Dừng lại",
+        "result": "正",
+        "resultMeaningVi": "Đúng đắn - Chính"
+      },
+      {
+        "radical": "止",
+        "radicalMeaningVi": "Bàn chân",
+        "other": "少",
+        "otherMeaningVi": "Ít",
+        "result": "歩",
+        "resultMeaningVi": "Bước đi - Bộ"
+      }
+    ]
+  },
+  {
+    "number": 78,
+    "symbol": "歹",
+    "variants": [
+      "歺"
+    ],
+    "strokeCount": 4,
+    "sinoVietnamese": "Đãi",
+    "meaningVi": "Xương tàn, cái chết",
+    "meaningEn": "Death, decay",
+    "readingJa": "gatsu / ichitahen",
+    "category": "PEOPLE_BODY",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Mảnh xương khô gãy biểu thị sự tàn phai và cái chết.",
+    "mnemonicEn": "A fractured bone fragment representing decay or death.",
+    "exampleKanji": [
+      "死",
+      "残",
+      "殖",
+      "列",
+      "殊"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "歹",
+        "radicalMeaningVi": "Tàn",
+        "other": "匕",
+        "otherMeaningVi": "Người",
+        "result": "死",
+        "resultMeaningVi": "Cái chết - Tử"
+      },
+      {
+        "radical": "歹",
+        "radicalMeaningVi": "Tàn",
+        "other": "戔",
+        "otherMeaningVi": "Nhỏ",
+        "result": "残",
+        "resultMeaningVi": "Còn sót - Tàn"
+      }
+    ]
+  },
+  {
+    "number": 79,
+    "symbol": "殳",
+    "variants": [],
+    "strokeCount": 4,
+    "sinoVietnamese": "Thù",
+    "meaningVi": "Binh khí gậy dài",
+    "meaningEn": "Weapon, lance",
+    "readingJa": "rumata / hokozukuri",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "TSUKURI",
+    "common": false,
+    "mnemonicVi": "Bàn tay nắm chặt cây gậy dài để đánh hoặc thực thi công vụ.",
+    "mnemonicEn": "A hand wielding a long club or ceremonial staff.",
+    "exampleKanji": [
+      "段",
+      "殺",
+      "殻",
+      "殿",
+      "設"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "言",
+        "radicalMeaningVi": "Lời nói",
+        "other": "殳",
+        "otherMeaningVi": "Hành động",
+        "result": "設",
+        "resultMeaningVi": "Thiết lập - Thiết"
+      }
+    ]
+  },
+  {
+    "number": 80,
+    "symbol": "毋",
+    "variants": [
+      "母"
+    ],
+    "strokeCount": 4,
+    "sinoVietnamese": "Vô",
+    "meaningVi": "Chớ, đừng, người mẹ",
+    "meaningEn": "Do not, mother",
+    "readingJa": "nakare / haha",
+    "category": "PEOPLE_BODY",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Dáng người mẹ ôm con hoặc nét gạch ngang ngăn cấm.",
+    "mnemonicEn": "A mother cradling a child, or crossed strokes warning not to act.",
+    "exampleKanji": [
+      "母",
+      "毎",
+      "毒",
+      "貫"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "母",
+        "radicalMeaningVi": "Mẹ",
+        "other": "一",
+        "otherMeaningVi": "Đội mũ",
+        "result": "毎",
+        "resultMeaningVi": "Mỗi - Mỗi"
+      }
+    ]
+  },
+  {
+    "number": 81,
+    "symbol": "比",
+    "variants": [],
+    "strokeCount": 4,
+    "sinoVietnamese": "Tỷ",
+    "meaningVi": "So sánh, kề vai",
+    "meaningEn": "Compare",
+    "readingJa": "kuraberu / hi",
+    "category": "ACTION_ABSTRACT",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Hai người đứng song song cạnh nhau để so sánh cao thấp.",
+    "mnemonicEn": "Two figures standing side by side to compare.",
+    "exampleKanji": [
+      "比",
+      "皆",
+      "批",
+      "昆"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "比",
+        "radicalMeaningVi": "So sánh",
+        "other": "白",
+        "otherMeaningVi": "Trắng",
+        "result": "皆",
+        "resultMeaningVi": "Tất cả - Giai"
+      }
+    ]
+  },
+  {
+    "number": 82,
+    "symbol": "毛",
+    "variants": [],
+    "strokeCount": 4,
+    "sinoVietnamese": "Mao",
+    "meaningVi": "Lông thú, sợi tóc",
+    "meaningEn": "Fur, hair",
+    "readingJa": "ke",
+    "category": "ANIMALS_CREATURES",
+    "position": "NYO",
+    "common": false,
+    "mnemonicVi": "Ba sợi lông mềm uốn cong vươn ra từ một thân mảnh.",
+    "mnemonicEn": "Soft strands of fur curving gently upward.",
+    "exampleKanji": [
+      "毛",
+      "尾",
+      "耗",
+      "筆"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "尸",
+        "radicalMeaningVi": "Thân",
+        "other": "毛",
+        "otherMeaningVi": "Lông",
+        "result": "尾",
+        "resultMeaningVi": "Cái đuôi - Vĩ"
+      }
+    ]
+  },
+  {
+    "number": 83,
+    "symbol": "氏",
+    "variants": [],
+    "strokeCount": 4,
+    "sinoVietnamese": "Thị",
+    "meaningVi": "Họ tộc, dòng dõi",
+    "meaningEn": "Clan, family",
+    "readingJa": "uji / shi",
+    "category": "PEOPLE_BODY",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Gốc rễ lớn cắm sâu xuống đất tượng trưng cho dòng họ lâu đời.",
+    "mnemonicEn": "A deep-rooted trunk symbolizing an ancestral clan.",
+    "exampleKanji": [
+      "氏",
+      "民",
+      "紙",
+      "低",
+      "抵"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "糸",
+        "radicalMeaningVi": "Sợi tơ",
+        "other": "氏",
+        "otherMeaningVi": "Họ tộc",
+        "result": "紙",
+        "resultMeaningVi": "Giấy - Chỉ"
+      }
+    ]
+  },
+  {
+    "number": 84,
+    "symbol": "气",
+    "variants": [],
+    "strokeCount": 4,
+    "sinoVietnamese": "Khí",
+    "meaningVi": "Hơi nước, không khí",
+    "meaningEn": "Steam, breath",
+    "readingJa": "kigamae",
+    "category": "NATURE_WEATHER",
+    "position": "KAMAE",
+    "common": false,
+    "mnemonicVi": "Những làn hơi nước bốc lên cuộn tròn trong không trung.",
+    "mnemonicEn": "Wisps of steam and vapor rising into the air.",
+    "exampleKanji": [
+      "気",
+      "汽",
+      "雰"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "气",
+        "radicalMeaningVi": "Hơi khí",
+        "other": "メ",
+        "otherMeaningVi": "Gạo",
+        "result": "気",
+        "resultMeaningVi": "Khí chất - Khí"
+      }
+    ]
+  },
+  {
+    "number": 85,
+    "symbol": "水",
+    "variants": [
+      "氵",
+      "氺"
+    ],
+    "strokeCount": 4,
+    "sinoVietnamese": "Thủy",
+    "meaningVi": "Nước, dòng chảy",
+    "meaningEn": "Water",
+    "readingJa": "mizu / sanzui",
+    "category": "NATURE_WEATHER",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Dòng nước chảy ở giữa có sóng vỗ hai bên; dạng 3 chấm gọi là chấm thủy.",
+    "mnemonicEn": "Flowing stream with splashes on both sides; left form is three water drops (sanzui).",
+    "exampleKanji": [
+      "海",
+      "河",
+      "池",
+      "泳",
+      "洗"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "氵",
+        "radicalMeaningVi": "Nước",
+        "other": "毎",
+        "otherMeaningVi": "Mỗi",
+        "result": "海",
+        "resultMeaningVi": "Biển - Hải"
+      },
+      {
+        "radical": "氵",
+        "radicalMeaningVi": "Nước",
+        "other": "工",
+        "otherMeaningVi": "Công",
+        "result": "江",
+        "resultMeaningVi": "Sông - Giang"
+      }
+    ]
+  },
+  {
+    "number": 86,
+    "symbol": "火",
+    "variants": [
+      "灬"
+    ],
+    "strokeCount": 4,
+    "sinoVietnamese": "Hỏa",
+    "meaningVi": "Ngọn lửa",
+    "meaningEn": "Fire",
+    "readingJa": "hi / hihen / rekka",
+    "category": "NATURE_WEATHER",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Ngọn lửa bùng cháy tỏa tia sáng; khi nằm dưới chân biến thành 4 chấm hỏa.",
+    "mnemonicEn": "Blazing flames leaping up; at the bottom it becomes four fire dots (rekka).",
+    "exampleKanji": [
+      "焼",
+      "煙",
+      "灯",
+      "熱",
+      "煮"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "火",
+        "radicalMeaningVi": "Lửa",
+        "other": "丁",
+        "otherMeaningVi": "Đinh",
+        "result": "灯",
+        "resultMeaningVi": "Ngọn đèn - Đăng"
+      },
+      {
+        "radical": "火",
+        "radicalMeaningVi": "Lửa",
+        "other": "尭",
+        "otherMeaningVi": "Cao",
+        "result": "焼",
+        "resultMeaningVi": "Nướng, đốt - Thiêu"
+      }
+    ]
+  },
+  {
+    "number": 87,
+    "symbol": "爪",
+    "variants": [
+      "爫"
+    ],
+    "strokeCount": 4,
+    "sinoVietnamese": "Trảo",
+    "meaningVi": "Móng vuốt, bàn tay úp",
+    "meaningEn": "Claw, nail",
+    "readingJa": "tsume / tsumekanmuri",
+    "category": "ANIMALS_CREATURES",
+    "position": "KANMURI",
+    "common": false,
+    "mnemonicVi": "Bàn tay úp xuống với các ngón cong như móng vuốt chim ưng.",
+    "mnemonicEn": "A downward-facing hand or bird talons clutching from above.",
+    "exampleKanji": [
+      "爪",
+      "愛",
+      "受",
+      "争",
+      "採"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "爫",
+        "radicalMeaningVi": "Tay úp",
+        "other": "木",
+        "otherMeaningVi": "Cây",
+        "result": "采",
+        "resultMeaningVi": "Hái lượm - Thái"
+      }
+    ]
+  },
+  {
+    "number": 88,
+    "symbol": "父",
+    "variants": [],
+    "strokeCount": 4,
+    "sinoVietnamese": "Phụ",
+    "meaningVi": "Người cha",
+    "meaningEn": "Father",
+    "readingJa": "chichi",
+    "category": "PEOPLE_BODY",
+    "position": "KANMURI",
+    "common": false,
+    "mnemonicVi": "Hình bàn tay người cha cầm chiếc rìu đá hoặc gậy trụ cột gia đình.",
+    "mnemonicEn": "Depicts a father holding an axe as the pillar of the household.",
+    "exampleKanji": [
+      "父",
+      "交",
+      "効",
+      "釜"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "父",
+        "radicalMeaningVi": "Cha",
+        "other": "金",
+        "otherMeaningVi": "Kim loại",
+        "result": "釜",
+        "resultMeaningVi": "Cái nồi - Phủ"
+      }
+    ]
+  },
+  {
+    "number": 89,
+    "symbol": "爻",
+    "variants": [],
+    "strokeCount": 4,
+    "sinoVietnamese": "Hào",
+    "meaningVi": "Quẻ dịch, đan chéo",
+    "meaningEn": "Trigrams, mix",
+    "readingJa": "majiwaru / kou",
+    "category": "ACTION_ABSTRACT",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Hai dấu chéo xếp chồng lên nhau biểu thị sự giao hòa âm dương.",
+    "mnemonicEn": "Two crossed lines stacked to symbolize intertwining forces.",
+    "exampleKanji": [
+      "爽",
+      "爾",
+      "学"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "大",
+        "radicalMeaningVi": "Lớn",
+        "other": "爻",
+        "otherMeaningVi": "Đan chéo",
+        "result": "爽",
+        "resultMeaningVi": "Sảng khoái - Sảng"
+      }
+    ]
+  },
+  {
+    "number": 90,
+    "symbol": "爿",
+    "variants": [
+      "丬"
+    ],
+    "strokeCount": 4,
+    "sinoVietnamese": "Tường",
+    "meaningVi": "Mảnh gỗ xẻ, giường",
+    "meaningEn": "Split wood",
+    "readingJa": "shouhen",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Nửa bên trái của thân cây gỗ được xẻ ra làm ván giường.",
+    "mnemonicEn": "The left half of a split tree trunk used as a wooden plank.",
+    "exampleKanji": [
+      "壮",
+      "状",
+      "将",
+      "装",
+      "寝"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "丬",
+        "radicalMeaningVi": "Mảnh gỗ",
+        "other": "士",
+        "otherMeaningVi": "Kẻ sĩ",
+        "result": "壮",
+        "resultMeaningVi": "Tráng kiện - Tráng"
+      }
+    ]
+  },
+  {
+    "number": 91,
+    "symbol": "片",
+    "variants": [],
+    "strokeCount": 4,
+    "sinoVietnamese": "Phiến",
+    "meaningVi": "Mảnh mỏng, một bên",
+    "meaningEn": "Slice, piece",
+    "readingJa": "kata / katahen",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Nửa bên phải của thân cây gỗ xẻ thành tấm ván mỏng.",
+    "mnemonicEn": "The right half of a split tree trunk forming a thin board.",
+    "exampleKanji": [
+      "版",
+      "牌",
+      "片"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "片",
+        "radicalMeaningVi": "Mảnh ván",
+        "other": "反",
+        "otherMeaningVi": "Lật lại",
+        "result": "版",
+        "resultMeaningVi": "Bản in - Bản"
+      }
+    ]
+  },
+  {
+    "number": 92,
+    "symbol": "牙",
+    "variants": [],
+    "strokeCount": 4,
+    "sinoVietnamese": "Nha",
+    "meaningVi": "Răng nanh",
+    "meaningEn": "Fang, tusk",
+    "readingJa": "kiba / ga",
+    "category": "ANIMALS_CREATURES",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Chiếc răng nanh sắc nhọn khớp vào nhau của mãnh thú.",
+    "mnemonicEn": "Interlocking sharp fangs of a wild beast.",
+    "exampleKanji": [
+      "牙",
+      "芽",
+      "雅",
+      "邪"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "艹",
+        "radicalMeaningVi": "Cỏ",
+        "other": "牙",
+        "otherMeaningVi": "Nanh",
+        "result": "芽",
+        "resultMeaningVi": "Chồi mầm - Nha"
+      }
+    ]
+  },
+  {
+    "number": 93,
+    "symbol": "牛",
+    "variants": [
+      "牜"
+    ],
+    "strokeCount": 4,
+    "sinoVietnamese": "Ngưu",
+    "meaningVi": "Con trâu, con bò",
+    "meaningEn": "Cow, ox",
+    "readingJa": "ushi / ushihen",
+    "category": "ANIMALS_CREATURES",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Đầu con bò với cặp sừng vươn lên và đôi tai hai bên.",
+    "mnemonicEn": "An ox head with curved horns rising at the top.",
+    "exampleKanji": [
+      "物",
+      "特",
+      "牧",
+      "犠",
+      "牛"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "牜",
+        "radicalMeaningVi": "Trâu bò",
+        "other": "寺",
+        "otherMeaningVi": "Chùa",
+        "result": "特",
+        "resultMeaningVi": "Đặc biệt - Đặc"
+      },
+      {
+        "radical": "牜",
+        "radicalMeaningVi": "Trâu bò",
+        "other": "攵",
+        "otherMeaningVi": "Chăn dắt",
+        "result": "牧",
+        "resultMeaningVi": "Chăn nuôi - Mục"
+      }
+    ]
+  },
+  {
+    "number": 94,
+    "symbol": "犬",
+    "variants": [
+      "犭"
+    ],
+    "strokeCount": 4,
+    "sinoVietnamese": "Khuyển",
+    "meaningVi": "Con chó, loài thú",
+    "meaningEn": "Dog, beast",
+    "readingJa": "inu / kemonohen",
+    "category": "ANIMALS_CREATURES",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Hình chú chó trung thành; đứng bên trái thành bộ khuyển chỉ các loài thú.",
+    "mnemonicEn": "A loyal dog; on the left side it becomes kemonohen for mammals and beasts.",
+    "exampleKanji": [
+      "猫",
+      "狗",
+      "犯",
+      "独",
+      "狂"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "犭",
+        "radicalMeaningVi": "Loài thú",
+        "other": "苗",
+        "otherMeaningVi": "Mầm",
+        "result": "猫",
+        "resultMeaningVi": "Con mèo - Miêu"
+      },
+      {
+        "radical": "犭",
+        "radicalMeaningVi": "Loài thú",
+        "other": "虫",
+        "otherMeaningVi": "Sâu",
+        "result": "独",
+        "resultMeaningVi": "Độc lập - Độc"
+      }
+    ]
+  },
+  {
+    "number": 95,
+    "symbol": "玄",
+    "variants": [],
+    "strokeCount": 5,
+    "sinoVietnamese": "Huyền",
+    "meaningVi": "Màu đen huyền, sâu kín",
+    "meaningEn": "Dark, profound",
+    "readingJa": "gen / kuro",
+    "category": "ACTION_ABSTRACT",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Sợi tơ nhuộm màu đen thẫm gợi chiều sâu huyền bí.",
+    "mnemonicEn": "Dyed silk threads evoking mysterious dark depth.",
+    "exampleKanji": [
+      "玄",
+      "率",
+      "弦",
+      "畜"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "弓",
+        "radicalMeaningVi": "Cung",
+        "other": "玄",
+        "otherMeaningVi": "Dây tối",
+        "result": "弦",
+        "resultMeaningVi": "Dây cung - Huyền"
+      }
+    ]
+  },
+  {
+    "number": 96,
+    "symbol": "玉",
+    "variants": [
+      "王"
+    ],
+    "strokeCount": 5,
+    "sinoVietnamese": "Ngọc",
+    "meaningVi": "Viên ngọc quý",
+    "meaningEn": "Jade, jewel",
+    "readingJa": "tama / tamahen",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Ba miếng ngọc xâu chuỗi trên sợi dây kèm nét chấm sáng lấp lánh.",
+    "mnemonicEn": "Three jade pieces strung on a cord with a sparkling dot.",
+    "exampleKanji": [
+      "現",
+      "理",
+      "球",
+      "珍",
+      "珠"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "王",
+        "radicalMeaningVi": "Ngọc",
+        "other": "里",
+        "otherMeaningVi": "Làng",
+        "result": "理",
+        "resultMeaningVi": "Lý lẽ - Lý"
+      },
+      {
+        "radical": "王",
+        "radicalMeaningVi": "Ngọc",
+        "other": "見",
+        "otherMeaningVi": "Nhìn",
+        "result": "現",
+        "resultMeaningVi": "Hiện ra - Hiện"
+      }
+    ]
+  },
+  {
+    "number": 97,
+    "symbol": "瓜",
+    "variants": [],
+    "strokeCount": 5,
+    "sinoVietnamese": "Qua",
+    "meaningVi": "Quả dưa, dây leo",
+    "meaningEn": "Melon, gourd",
+    "readingJa": "uri",
+    "category": "PLANTS_BOTANY",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Quả dưa tròn treo lủng lẳng giữa những dây leo uốn lượn.",
+    "mnemonicEn": "A ripe melon hanging amid curling vines.",
+    "exampleKanji": [
+      "孤",
+      "弧",
+      "瓜"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "子",
+        "radicalMeaningVi": "Trẻ nhỏ",
+        "other": "瓜",
+        "otherMeaningVi": "Quả dưa",
+        "result": "孤",
+        "resultMeaningVi": "Cô độc - Cô"
+      }
+    ]
+  },
+  {
+    "number": 98,
+    "symbol": "瓦",
+    "variants": [],
+    "strokeCount": 5,
+    "sinoVietnamese": "Ngõa",
+    "meaningVi": "Viên ngói lợp nhà",
+    "meaningEn": "Tile",
+    "readingJa": "kawara",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "TSUKURI",
+    "common": false,
+    "mnemonicVi": "Các viên ngói đất nung uốn lượn xếp khớp vào nhau trên mái nhà.",
+    "mnemonicEn": "Curved terracotta roof tiles interlocking neatly.",
+    "exampleKanji": [
+      "瓶",
+      "瓦"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "并",
+        "radicalMeaningVi": "Ghép",
+        "other": "瓦",
+        "otherMeaningVi": "Gốm",
+        "result": "瓶",
+        "resultMeaningVi": "Cái bình - Bình"
+      }
+    ]
+  },
+  {
+    "number": 99,
+    "symbol": "甘",
+    "variants": [],
+    "strokeCount": 5,
+    "sinoVietnamese": "Cam",
+    "meaningVi": "Ngọt ngào",
+    "meaningEn": "Sweet",
+    "readingJa": "amai / kan",
+    "category": "PLANTS_BOTANY",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Chiếc miệng đang ngậm một viên mật ngọt bên trong.",
+    "mnemonicEn": "A mouth holding a sweet morsel inside.",
+    "exampleKanji": [
+      "甘",
+      "甚",
+      "紺",
+      "某"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "甘",
+        "radicalMeaningVi": "Ngọt",
+        "other": "木",
+        "otherMeaningVi": "Cây",
+        "result": "某",
+        "resultMeaningVi": "Nào đó - Mỗ"
+      }
+    ]
+  },
+  {
+    "number": 100,
+    "symbol": "生",
+    "variants": [],
+    "strokeCount": 5,
+    "sinoVietnamese": "Sinh",
+    "meaningVi": "Sinh trưởng, sự sống",
+    "meaningEn": "Life, birth",
+    "readingJa": "umareru / ikiru",
+    "category": "PLANTS_BOTANY",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Mầm cây tươi xanh vươn cao khỏi mặt đất tràn đầy sức sống.",
+    "mnemonicEn": "A vibrant green plant sprouting vigorously from the earth.",
+    "exampleKanji": [
+      "生",
+      "産",
+      "星",
+      "性",
+      "姓"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "日",
+        "radicalMeaningVi": "Mặt trời",
+        "other": "生",
+        "otherMeaningVi": "Sinh ra",
+        "result": "星",
+        "resultMeaningVi": "Ngôi sao - Tinh"
+      }
+    ]
+  },
+  {
+    "number": 101,
+    "symbol": "用",
+    "variants": [],
+    "strokeCount": 5,
+    "sinoVietnamese": "Dụng",
+    "meaningVi": "Sử dụng, công dụng",
+    "meaningEn": "Use",
+    "readingJa": "mochiiru / you",
+    "category": "ACTION_ABSTRACT",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Chiếc thùng gỗ hoặc khung dệt hữu ích trong đời sống hằng ngày.",
+    "mnemonicEn": "A practical wooden barrel or loom used in daily work.",
+    "exampleKanji": [
+      "用",
+      "角",
+      "通",
+      "痛",
+      "勇"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "用",
+        "radicalMeaningVi": "Dùng",
+        "other": "力",
+        "otherMeaningVi": "Sức",
+        "result": "勇",
+        "resultMeaningVi": "Dũng cảm - Dũng"
+      }
+    ]
+  },
+  {
+    "number": 102,
+    "symbol": "田",
+    "variants": [],
+    "strokeCount": 5,
+    "sinoVietnamese": "Điền",
+    "meaningVi": "Ruộng đồng",
+    "meaningEn": "Rice field",
+    "readingJa": "ta / tahen",
+    "category": "NATURE_WEATHER",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Thửa ruộng vuông vắn được chia thành bốn ô bờ mương ngăn nắp.",
+    "mnemonicEn": "A square rice paddy neatly divided into four plots.",
+    "exampleKanji": [
+      "男",
+      "町",
+      "界",
+      "畑",
+      "番"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "田",
+        "radicalMeaningVi": "Ruộng",
+        "other": "丁",
+        "otherMeaningVi": "Đinh",
+        "result": "町",
+        "resultMeaningVi": "Thị trấn - Đinh"
+      },
+      {
+        "radical": "田",
+        "radicalMeaningVi": "Ruộng",
+        "other": "火",
+        "otherMeaningVi": "Lửa",
+        "result": "畑",
+        "resultMeaningVi": "Nương rẫy - Điền"
+      }
+    ]
+  },
+  {
+    "number": 103,
+    "symbol": "疋",
+    "variants": [
+      "⺪"
+    ],
+    "strokeCount": 5,
+    "sinoVietnamese": "Sơ",
+    "meaningVi": "Tấm vải, bàn chân",
+    "meaningEn": "Bolt of cloth, foot",
+    "readingJa": "hiki / hikihen",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Cuộn vải lụa hoặc dáng bàn chân bước đi.",
+    "mnemonicEn": "A rolled bolt of cloth or a stepping foot.",
+    "exampleKanji": [
+      "疎",
+      "疑",
+      "定",
+      "足"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "⺪",
+        "radicalMeaningVi": "Bàn chân",
+        "other": "束",
+        "otherMeaningVi": "Bó",
+        "result": "疎",
+        "resultMeaningVi": "Thưa thớt - Sơ"
+      }
+    ]
+  },
+  {
+    "number": 104,
+    "symbol": "疒",
+    "variants": [],
+    "strokeCount": 5,
+    "sinoVietnamese": "Nạch",
+    "meaningVi": "Bệnh tật, nằm giường",
+    "meaningEn": "Sickness",
+    "readingJa": "yamaidare",
+    "category": "PEOPLE_BODY",
+    "position": "TARE",
+    "common": true,
+    "mnemonicVi": "Hình người bệnh nằm trên giường nghỉ dưỡng dưới mái che.",
+    "mnemonicEn": "A sick person resting on a bed under a shelter.",
+    "exampleKanji": [
+      "病",
+      "痛",
+      "疲",
+      "症",
+      "療"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "疒",
+        "radicalMeaningVi": "Bệnh tật",
+        "other": "丙",
+        "otherMeaningVi": "Bính",
+        "result": "病",
+        "resultMeaningVi": "Bệnh - Bệnh"
+      },
+      {
+        "radical": "疒",
+        "radicalMeaningVi": "Bệnh tật",
+        "other": "皮",
+        "otherMeaningVi": "Da",
+        "result": "疲",
+        "resultMeaningVi": "Mệt mỏi - Bì"
+      }
+    ]
+  },
+  {
+    "number": 105,
+    "symbol": "癶",
+    "variants": [],
+    "strokeCount": 5,
+    "sinoVietnamese": "Bát",
+    "meaningVi": "Hai bàn chân bước lên",
+    "meaningEn": "Footsteps, tent",
+    "readingJa": "hatsugashira",
+    "category": "ACTION_ABSTRACT",
+    "position": "KANMURI",
+    "common": false,
+    "mnemonicVi": "Hai bàn chân hướng ra hai phía chuẩn bị khởi hành.",
+    "mnemonicEn": "Two feet stepping outward at the start of a journey.",
+    "exampleKanji": [
+      "発",
+      "登",
+      "癸"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "癶",
+        "radicalMeaningVi": "Bước lên",
+        "other": "豆",
+        "otherMeaningVi": "Đậu",
+        "result": "登",
+        "resultMeaningVi": "Leo lên - Đăng"
+      }
+    ]
+  },
+  {
+    "number": 106,
+    "symbol": "白",
+    "variants": [],
+    "strokeCount": 5,
+    "sinoVietnamese": "Bạch",
+    "meaningVi": "Màu trắng, rõ ràng",
+    "meaningEn": "White",
+    "readingJa": "shiro / shirohen",
+    "category": "NATURE_WEATHER",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Hạt gạo trắng tinh hoặc ánh bình minh vừa ló rạng.",
+    "mnemonicEn": "A pure white grain of rice or the first glow of dawn.",
+    "exampleKanji": [
+      "百",
+      "的",
+      "皇",
+      "泉",
+      "皆"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "白",
+        "radicalMeaningVi": "Trắng",
+        "other": "勺",
+        "otherMeaningVi": "Gáo",
+        "result": "的",
+        "resultMeaningVi": "Mục tiêu - Đích"
+      },
+      {
+        "radical": "白",
+        "radicalMeaningVi": "Trắng",
+        "other": "水",
+        "otherMeaningVi": "Nước",
+        "result": "泉",
+        "resultMeaningVi": "Suối nguồn - Tuyền"
+      }
+    ]
+  },
+  {
+    "number": 107,
+    "symbol": "皮",
+    "variants": [],
+    "strokeCount": 5,
+    "sinoVietnamese": "Bì",
+    "meaningVi": "Da thú, vỏ ngoài",
+    "meaningEn": "Skin, hide",
+    "readingJa": "kawa / kegawa",
+    "category": "PEOPLE_BODY",
+    "position": "TSUKURI",
+    "common": false,
+    "mnemonicVi": "Bàn tay đang lột lớp da bên ngoài của tấm da thú.",
+    "mnemonicEn": "A hand peeling away the outer skin or hide.",
+    "exampleKanji": [
+      "皮",
+      "波",
+      "破",
+      "被",
+      "彼"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "氵",
+        "radicalMeaningVi": "Nước",
+        "other": "皮",
+        "otherMeaningVi": "Lớp vỏ",
+        "result": "波",
+        "resultMeaningVi": "Con sóng - Ba"
+      },
+      {
+        "radical": "石",
+        "radicalMeaningVi": "Đá",
+        "other": "皮",
+        "otherMeaningVi": "Vỏ",
+        "result": "破",
+        "resultMeaningVi": "Vỡ nát - Phá"
+      }
+    ]
+  },
+  {
+    "number": 108,
+    "symbol": "皿",
+    "variants": [],
+    "strokeCount": 5,
+    "sinoVietnamese": "Mãnh",
+    "meaningVi": "Cái đĩa, bát đựng",
+    "meaningEn": "Dish, vessel",
+    "readingJa": "sara",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "ASHI",
+    "common": false,
+    "mnemonicVi": "Hình chiếc đĩa sâu lòng đặt vững chãi trên mặt bàn.",
+    "mnemonicEn": "A shallow serving dish resting firmly on a table.",
+    "exampleKanji": [
+      "皿",
+      "血",
+      "盆",
+      "盛",
+      "監"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "分",
+        "radicalMeaningVi": "Chia",
+        "other": "皿",
+        "otherMeaningVi": "Đĩa",
+        "result": "盆",
+        "resultMeaningVi": "Cái khay - Bồn"
+      },
+      {
+        "radical": "成",
+        "radicalMeaningVi": "Thành",
+        "other": "皿",
+        "otherMeaningVi": "Đĩa",
+        "result": "盛",
+        "resultMeaningVi": "Thịnh vượng - Thịnh"
+      }
+    ]
+  },
+  {
+    "number": 109,
+    "symbol": "目",
+    "variants": [],
+    "strokeCount": 5,
+    "sinoVietnamese": "Mục",
+    "meaningVi": "Đôi mắt, nhìn ngắm",
+    "meaningEn": "Eye",
+    "readingJa": "me / mehen",
+    "category": "PEOPLE_BODY",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Con mắt nằm dọc với tròng đen rõ ràng nhìn thẳng về phía trước.",
+    "mnemonicEn": "An upright eye looking straight ahead.",
+    "exampleKanji": [
+      "見",
+      "眠",
+      "相",
+      "看",
+      "着"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "木",
+        "radicalMeaningVi": "Cây",
+        "other": "目",
+        "otherMeaningVi": "Mắt",
+        "result": "相",
+        "resultMeaningVi": "Tương hỗ - Tương"
+      },
+      {
+        "radical": "目",
+        "radicalMeaningVi": "Mắt",
+        "other": "民",
+        "otherMeaningVi": "Dân",
+        "result": "眠",
+        "resultMeaningVi": "Ngủ - Miên"
+      }
+    ]
+  },
+  {
+    "number": 110,
+    "symbol": "矛",
+    "variants": [],
+    "strokeCount": 5,
+    "sinoVietnamese": "Mâu",
+    "meaningVi": "Cây giáo dài",
+    "meaningEn": "Spear, halberd",
+    "readingJa": "hoko / hokohen",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Ngọn giáo nhọn có dây tua rua treo dưới mũi sắt.",
+    "mnemonicEn": "A sharp spearhead adorned with a tassel underneath.",
+    "exampleKanji": [
+      "矛",
+      "柔",
+      "務",
+      "霧",
+      "野"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "矛",
+        "radicalMeaningVi": "Giáo",
+        "other": "木",
+        "otherMeaningVi": "Gỗ",
+        "result": "柔",
+        "resultMeaningVi": "Mềm mại - Nhu"
+      }
+    ]
+  },
+  {
+    "number": 111,
+    "symbol": "矢",
+    "variants": [],
+    "strokeCount": 5,
+    "sinoVietnamese": "Thỉ",
+    "meaningVi": "Mũi tên",
+    "meaningEn": "Arrow",
+    "readingJa": "ya / yahen",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Mũi tên có đầu nhọn phía trên và đuôi lông vũ phía dưới.",
+    "mnemonicEn": "An arrow with a pointed tip on top and fletching below.",
+    "exampleKanji": [
+      "知",
+      "短",
+      "族",
+      "矯",
+      "医"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "矢",
+        "radicalMeaningVi": "Mũi tên",
+        "other": "口",
+        "otherMeaningVi": "Miệng",
+        "result": "知",
+        "resultMeaningVi": "Hiểu biết - Tri"
+      },
+      {
+        "radical": "矢",
+        "radicalMeaningVi": "Mũi tên",
+        "other": "豆",
+        "otherMeaningVi": "Đậu",
+        "result": "短",
+        "resultMeaningVi": "Ngắn - Đoản"
+      }
+    ]
+  },
+  {
+    "number": 112,
+    "symbol": "石",
+    "variants": [],
+    "strokeCount": 5,
+    "sinoVietnamese": "Thạch",
+    "meaningVi": "Hòn đá, tảng đá",
+    "meaningEn": "Stone, rock",
+    "readingJa": "ishi / ishihen",
+    "category": "NATURE_WEATHER",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Hòn đá lớn nằm ngay dưới chân vách núi dựng đứng.",
+    "mnemonicEn": "A solid boulder resting beneath an overhanging cliff.",
+    "exampleKanji": [
+      "研",
+      "破",
+      "砂",
+      "岩",
+      "硬"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "石",
+        "radicalMeaningVi": "Đá",
+        "other": "少",
+        "otherMeaningVi": "Nhỏ",
+        "result": "砂",
+        "resultMeaningVi": "Cát - Sa"
+      },
+      {
+        "radical": "石",
+        "radicalMeaningVi": "Đá",
+        "other": "開",
+        "otherMeaningVi": "Mở",
+        "result": "研",
+        "resultMeaningVi": "Nghiên cứu - Nghiên"
+      }
+    ]
+  },
+  {
+    "number": 113,
+    "symbol": "示",
+    "variants": [
+      "礻"
+    ],
+    "strokeCount": 5,
+    "sinoVietnamese": "Thị",
+    "meaningVi": "Bàn thờ, thần linh",
+    "meaningEn": "Spirit, altar",
+    "readingJa": "shimesu / shimesuhen",
+    "category": "ACTION_ABSTRACT",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Hình chiếc bàn thờ dâng lễ vật; bên trái biến thành bộ thị liên quan đến lễ nghi.",
+    "mnemonicEn": "A ceremonial altar; on the left it becomes shimesuhen for rituals and blessings.",
+    "exampleKanji": [
+      "神",
+      "社",
+      "祝",
+      "礼",
+      "福"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "礻",
+        "radicalMeaningVi": "Thần linh",
+        "other": "土",
+        "otherMeaningVi": "Đất",
+        "result": "社",
+        "resultMeaningVi": "Xã hội, đền - Xã"
+      },
+      {
+        "radical": "礻",
+        "radicalMeaningVi": "Thần linh",
+        "other": "申",
+        "otherMeaningVi": "Trình",
+        "result": "神",
+        "resultMeaningVi": "Thần - Thần"
+      }
+    ]
+  },
+  {
+    "number": 114,
+    "symbol": "禸",
+    "variants": [],
+    "strokeCount": 5,
+    "sinoVietnamese": "Nhựu",
+    "meaningVi": "Dấu chân thú",
+    "meaningEn": "Track, footprint",
+    "readingJa": "guu / ashiato",
+    "category": "ANIMALS_CREATURES",
+    "position": "ASHI",
+    "common": false,
+    "mnemonicVi": "Dấu chân dã thú in hằn trên mặt đất rừng sâu.",
+    "mnemonicEn": "Animal tracks imprinted deep in the forest soil.",
+    "exampleKanji": [
+      "禹",
+      "離",
+      "禽",
+      "偶"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "人",
+        "radicalMeaningVi": "Người",
+        "other": "禺",
+        "otherMeaningVi": "Khỉ",
+        "result": "偶",
+        "resultMeaningVi": "Ngẫu nhiên - Ngẫu"
+      }
+    ]
+  },
+  {
+    "number": 115,
+    "symbol": "禾",
+    "variants": [],
+    "strokeCount": 5,
+    "sinoVietnamese": "Hòa",
+    "meaningVi": "Cây lúa, ngũ cốc",
+    "meaningEn": "Grain, rice plant",
+    "readingJa": "nogi / nogihen",
+    "category": "PLANTS_BOTANY",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Thân cây lúa có bông trĩu hạt cúi rạp đầu xuống đất.",
+    "mnemonicEn": "A grain stalk with its heavy ripe ear drooping at the top.",
+    "exampleKanji": [
+      "秋",
+      "私",
+      "科",
+      "種",
+      "積"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "禾",
+        "radicalMeaningVi": "Lúa",
+        "other": "火",
+        "otherMeaningVi": "Lửa",
+        "result": "秋",
+        "resultMeaningVi": "Mùa thu - Thu"
+      },
+      {
+        "radical": "禾",
+        "radicalMeaningVi": "Lúa",
+        "other": "斗",
+        "otherMeaningVi": "Đấu",
+        "result": "科",
+        "resultMeaningVi": "Khoa học - Khoa"
+      }
+    ]
+  },
+  {
+    "number": 116,
+    "symbol": "穴",
+    "variants": [],
+    "strokeCount": 5,
+    "sinoVietnamese": "Huyệt",
+    "meaningVi": "Hang động, lỗ hổng",
+    "meaningEn": "Cave, hole",
+    "readingJa": "ana / anakanmuri",
+    "category": "NATURE_WEATHER",
+    "position": "KANMURI",
+    "common": false,
+    "mnemonicVi": "Mái hang đá che phía trên một khoảng trống đào sâu vào lòng đất.",
+    "mnemonicEn": "A cave roof arching over an open hollow space.",
+    "exampleKanji": [
+      "空",
+      "究",
+      "突",
+      "窓",
+      "窮"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "穴",
+        "radicalMeaningVi": "Hang trống",
+        "other": "工",
+        "otherMeaningVi": "Công",
+        "result": "空",
+        "resultMeaningVi": "Bầu trời, rỗng - Không"
+      },
+      {
+        "radical": "穴",
+        "radicalMeaningVi": "Hang",
+        "other": "九",
+        "otherMeaningVi": "Chín",
+        "result": "究",
+        "resultMeaningVi": "Nghiên cứu - Cứu"
+      }
+    ]
+  },
+  {
+    "number": 117,
+    "symbol": "立",
+    "variants": [],
+    "strokeCount": 5,
+    "sinoVietnamese": "Lập",
+    "meaningVi": "Đứng thẳng",
+    "meaningEn": "Stand, erect",
+    "readingJa": "tatsu / tatsuhen",
+    "category": "PEOPLE_BODY",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Hình người đứng hai chân vững vàng trên mặt đất phẳng.",
+    "mnemonicEn": "A person standing firmly with both feet on level ground.",
+    "exampleKanji": [
+      "音",
+      "童",
+      "站",
+      "端",
+      "競"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "立",
+        "radicalMeaningVi": "Đứng",
+        "other": "日",
+        "otherMeaningVi": "Mặt trời",
+        "result": "音",
+        "resultMeaningVi": "Âm thanh - Âm"
+      },
+      {
+        "radical": "立",
+        "radicalMeaningVi": "Đứng",
+        "other": "十",
+        "otherMeaningVi": "Mười",
+        "result": "辛",
+        "resultMeaningVi": "Cay đắng - Tân"
+      }
+    ]
+  },
+  {
+    "number": 118,
+    "symbol": "竹",
+    "variants": [
+      "⺮"
+    ],
+    "strokeCount": 6,
+    "sinoVietnamese": "Trúc",
+    "meaningVi": "Cây tre, trúc",
+    "meaningEn": "Bamboo",
+    "readingJa": "take / takekanmuri",
+    "category": "PLANTS_BOTANY",
+    "position": "KANMURI",
+    "common": true,
+    "mnemonicVi": "Hai chùm lá tre xanh rủ xuống xếp cạnh nhau ở phần đầu chữ.",
+    "mnemonicEn": "Two clusters of drooping bamboo leaves sitting at the top.",
+    "exampleKanji": [
+      "笑",
+      "答",
+      "箱",
+      "笛",
+      "筆"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "⺮",
+        "radicalMeaningVi": "Tre",
+        "other": "合",
+        "otherMeaningVi": "Hợp",
+        "result": "答",
+        "resultMeaningVi": "Trả lời - Đáp"
+      },
+      {
+        "radical": "⺮",
+        "radicalMeaningVi": "Tre",
+        "other": "相",
+        "otherMeaningVi": "Tương",
+        "result": "箱",
+        "resultMeaningVi": "Cái hộp - Tương"
+      }
+    ]
+  },
+  {
+    "number": 119,
+    "symbol": "米",
+    "variants": [],
+    "strokeCount": 6,
+    "sinoVietnamese": "Mễ",
+    "meaningVi": "Hạt gạo",
+    "meaningEn": "Rice",
+    "readingJa": "kome / komehen",
+    "category": "PLANTS_BOTANY",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Bông lúa tách ra bốn hạt gạo tròn đầy tỏa đều bốn phía.",
+    "mnemonicEn": "Plump rice grains radiating outward from a central stalk.",
+    "exampleKanji": [
+      "料",
+      "粉",
+      "精",
+      "糖",
+      "粒"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "米",
+        "radicalMeaningVi": "Gạo",
+        "other": "分",
+        "otherMeaningVi": "Chia nhỏ",
+        "result": "粉",
+        "resultMeaningVi": "Bột mịn - Phấn"
+      },
+      {
+        "radical": "米",
+        "radicalMeaningVi": "Gạo",
+        "other": "立",
+        "otherMeaningVi": "Đứng",
+        "result": "粒",
+        "resultMeaningVi": "Hạt nhỏ - Lạp"
+      }
+    ]
+  },
+  {
+    "number": 120,
+    "symbol": "糸",
+    "variants": [
+      "糹"
+    ],
+    "strokeCount": 6,
+    "sinoVietnamese": "Mịch",
+    "meaningVi": "Sợi tơ, dây chỉ",
+    "meaningEn": "Silk, thread",
+    "readingJa": "ito / itohen",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Sợi tơ tằm xoắn bện chặt lại với nhau thành cuộn chỉ mịn.",
+    "mnemonicEn": "Twisted silk threads spun tightly into a fine strand.",
+    "exampleKanji": [
+      "紙",
+      "絵",
+      "線",
+      "組",
+      "続"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "糸",
+        "radicalMeaningVi": "Sợi tơ",
+        "other": "会",
+        "otherMeaningVi": "Hội",
+        "result": "絵",
+        "resultMeaningVi": "Bức tranh - Hội"
+      },
+      {
+        "radical": "糸",
+        "radicalMeaningVi": "Sợi tơ",
+        "other": "泉",
+        "otherMeaningVi": "Suối",
+        "result": "線",
+        "resultMeaningVi": "Đường thẳng - Tuyến"
+      }
+    ]
+  },
+  {
+    "number": 121,
+    "symbol": "缶",
+    "variants": [],
+    "strokeCount": 6,
+    "sinoVietnamese": "Phẫu",
+    "meaningVi": "Vò gốm, bình đất",
+    "meaningEn": "Jar, pottery",
+    "readingJa": "hotogi / kan",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Chiếc vò gốm nung có nắp đậy kín để chứa nước hoặc rượu.",
+    "mnemonicEn": "An earthenware jar with a lid for storing water or wine.",
+    "exampleKanji": [
+      "缶",
+      "欠",
+      "陶",
+      "窯"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "缶",
+        "radicalMeaningVi": "Vò gốm",
+        "other": "山",
+        "otherMeaningVi": "Núi",
+        "result": "缶",
+        "resultMeaningVi": "Hộp thiếc, vò - Phẫu"
+      }
+    ]
+  },
+  {
+    "number": 122,
+    "symbol": "网",
+    "variants": [
+      "罒",
+      "⺳"
+    ],
+    "strokeCount": 6,
+    "sinoVietnamese": "Võng",
+    "meaningVi": "Tấm lưới đánh bắt",
+    "meaningEn": "Net",
+    "readingJa": "amigashira",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "KANMURI",
+    "common": false,
+    "mnemonicVi": "Mắt lưới đan dày đặt nằm ngang phía trên để giăng bẫy.",
+    "mnemonicEn": "Woven mesh of a fishing or hunting net spread across the top.",
+    "exampleKanji": [
+      "置",
+      "罪",
+      "買",
+      "罰",
+      "羅"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "罒",
+        "radicalMeaningVi": "Lưới",
+        "other": "貝",
+        "otherMeaningVi": "Tiền vỏ sò",
+        "result": "買",
+        "resultMeaningVi": "Mua sắm - Mãi"
+      },
+      {
+        "radical": "罒",
+        "radicalMeaningVi": "Lưới",
+        "other": "直",
+        "otherMeaningVi": "Thẳng",
+        "result": "置",
+        "resultMeaningVi": "Đặt để - Trí"
+      }
+    ]
+  },
+  {
+    "number": 123,
+    "symbol": "羊",
+    "variants": [
+      "⺶",
+      "⺷"
+    ],
+    "strokeCount": 6,
+    "sinoVietnamese": "Dương",
+    "meaningVi": "Con cừu, con dê",
+    "meaningEn": "Sheep, goat",
+    "readingJa": "hitsuji",
+    "category": "ANIMALS_CREATURES",
+    "position": "KANMURI",
+    "common": false,
+    "mnemonicVi": "Đầu chú cừu hiền lành với đôi sừng cong nổi bật phía trên.",
+    "mnemonicEn": "A gentle sheep's head crowned with two curved horns.",
+    "exampleKanji": [
+      "美",
+      "群",
+      "義",
+      "着",
+      "洋"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "羊",
+        "radicalMeaningVi": "Cừu",
+        "other": "大",
+        "otherMeaningVi": "To lớn",
+        "result": "美",
+        "resultMeaningVi": "Đẹp đẽ - Mỹ"
+      },
+      {
+        "radical": "氵",
+        "radicalMeaningVi": "Nước",
+        "other": "羊",
+        "otherMeaningVi": "Cừu",
+        "result": "洋",
+        "resultMeaningVi": "Đại dương - Dương"
+      }
+    ]
+  },
+  {
+    "number": 124,
+    "symbol": "羽",
+    "variants": [],
+    "strokeCount": 6,
+    "sinoVietnamese": "Vũ",
+    "meaningVi": "Đôi cánh chim, lông vũ",
+    "meaningEn": "Feather, wing",
+    "readingJa": "hane",
+    "category": "ANIMALS_CREATURES",
+    "position": "KANMURI",
+    "common": false,
+    "mnemonicVi": "Hai chiếc cánh lông vũ dang rộng sẵn sàng cất cánh bay lên.",
+    "mnemonicEn": "A pair of feathered wings spread wide for flight.",
+    "exampleKanji": [
+      "習",
+      "翼",
+      "翻",
+      "翌",
+      "翁"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "羽",
+        "radicalMeaningVi": "Đôi cánh",
+        "other": "白",
+        "otherMeaningVi": "Trắng",
+        "result": "習",
+        "resultMeaningVi": "Học tập - Tập"
+      },
+      {
+        "radical": "羽",
+        "radicalMeaningVi": "Đôi cánh",
+        "other": "立",
+        "otherMeaningVi": "Đứng",
+        "result": "翌",
+        "resultMeaningVi": "Ngày hôm sau - Dực"
+      }
+    ]
+  },
+  {
+    "number": 125,
+    "symbol": "老",
+    "variants": [
+      "耂"
+    ],
+    "strokeCount": 6,
+    "sinoVietnamese": "Lão",
+    "meaningVi": "Người già, cao tuổi",
+    "meaningEn": "Old, aged",
+    "readingJa": "oikanmuri",
+    "category": "PEOPLE_BODY",
+    "position": "KANMURI",
+    "common": false,
+    "mnemonicVi": "Dáng cụ già tóc dài lưng còng chống gậy bước đi.",
+    "mnemonicEn": "An elderly person with long hair leaning on a walking cane.",
+    "exampleKanji": [
+      "老",
+      "考",
+      "者",
+      "孝",
+      "煮"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "耂",
+        "radicalMeaningVi": "Người già",
+        "other": "子",
+        "otherMeaningVi": "Con cái",
+        "result": "孝",
+        "resultMeaningVi": "Hiếu thảo - Hiếu"
+      }
+    ]
+  },
+  {
+    "number": 126,
+    "symbol": "而",
+    "variants": [],
+    "strokeCount": 6,
+    "sinoVietnamese": "Nhi",
+    "meaningVi": "Bộ râu, mà lại",
+    "meaningEn": "Beard, and yet",
+    "readingJa": "shikashite",
+    "category": "PEOPLE_BODY",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Bộ râu dài rủ xuống từ cằm người đàn ông trưởng thành.",
+    "mnemonicEn": "A flowing beard hanging neatly from the chin.",
+    "exampleKanji": [
+      "耐",
+      "端",
+      "需",
+      "軟"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "而",
+        "radicalMeaningVi": "Râu",
+        "other": "寸",
+        "otherMeaningVi": "Tấc",
+        "result": "耐",
+        "resultMeaningVi": "Chịu đựng - Nại"
+      }
+    ]
+  },
+  {
+    "number": 127,
+    "symbol": "耒",
+    "variants": [],
+    "strokeCount": 6,
+    "sinoVietnamese": "Lỗi",
+    "meaningVi": "Cái cày ruộng",
+    "meaningEn": "Plow",
+    "readingJa": "sukihen",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Cây cày gỗ có ba lưỡi ngang dùng cày xới đất canh tác.",
+    "mnemonicEn": "A wooden plow with horizontal blades for tilling soil.",
+    "exampleKanji": [
+      "耕",
+      "耗",
+      "籍"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "耒",
+        "radicalMeaningVi": "Cái cày",
+        "other": "井",
+        "otherMeaningVi": "Giếng",
+        "result": "耕",
+        "resultMeaningVi": "Cày cấy - Canh"
+      }
+    ]
+  },
+  {
+    "number": 128,
+    "symbol": "耳",
+    "variants": [],
+    "strokeCount": 6,
+    "sinoVietnamese": "Nhĩ",
+    "meaningVi": "Đôi tai, lắng nghe",
+    "meaningEn": "Ear",
+    "readingJa": "mimi / mimihen",
+    "category": "PEOPLE_BODY",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Vành tai ngoài hướng sang bên để lắng nghe âm thanh.",
+    "mnemonicEn": "The outline of a human ear listening attentively.",
+    "exampleKanji": [
+      "聞",
+      "聴",
+      "職",
+      "取",
+      "聖"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "門",
+        "radicalMeaningVi": "Cổng",
+        "other": "耳",
+        "otherMeaningVi": "Tai",
+        "result": "聞",
+        "resultMeaningVi": "Nghe - Văn"
+      },
+      {
+        "radical": "耳",
+        "radicalMeaningVi": "Tai",
+        "other": "又",
+        "otherMeaningVi": "Tay",
+        "result": "取",
+        "resultMeaningVi": "Lấy - Thủ"
+      }
+    ]
+  },
+  {
+    "number": 129,
+    "symbol": "聿",
+    "variants": [
+      "⺻"
+    ],
+    "strokeCount": 6,
+    "sinoVietnamese": "Duật",
+    "meaningVi": "Cây bút lông",
+    "meaningEn": "Brush, pen",
+    "readingJa": "fudezukuri",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "TSUKURI",
+    "common": false,
+    "mnemonicVi": "Bàn tay cầm thẳng cây bút lông chuẩn bị viết chữ.",
+    "mnemonicEn": "A hand gripping an upright calligraphy brush.",
+    "exampleKanji": [
+      "筆",
+      "書",
+      "建",
+      "津",
+      "律"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "⺮",
+        "radicalMeaningVi": "Tre",
+        "other": "聿",
+        "otherMeaningVi": "Bút",
+        "result": "筆",
+        "resultMeaningVi": "Bút viết - Bút"
+      }
+    ]
+  },
+  {
+    "number": 130,
+    "symbol": "肉",
+    "variants": [
+      "⺼"
+    ],
+    "strokeCount": 6,
+    "sinoVietnamese": "Nhục",
+    "meaningVi": "Thịt, bộ phận cơ thể",
+    "meaningEn": "Meat, flesh",
+    "readingJa": "niku / nikuzuki",
+    "category": "PEOPLE_BODY",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Miếng thịt cắt lát; khi ghép chữ viết giống chữ Nguyệt để chỉ cơ quan cơ thể.",
+    "mnemonicEn": "A cut of meat; in compounds it takes the moon-like nikuzuki form for body parts.",
+    "exampleKanji": [
+      "腹",
+      "腕",
+      "肩",
+      "胃",
+      "脳"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "⺼",
+        "radicalMeaningVi": "Cơ thể",
+        "other": "田",
+        "otherMeaningVi": "Ruộng",
+        "result": "胃",
+        "resultMeaningVi": "Dạ dày - Vị"
+      },
+      {
+        "radical": "⺼",
+        "radicalMeaningVi": "Cơ thể",
+        "other": "戸",
+        "otherMeaningVi": "Cửa",
+        "result": "肩",
+        "resultMeaningVi": "Bờ vai - Kiên"
+      }
+    ]
+  },
+  {
+    "number": 131,
+    "symbol": "臣",
+    "variants": [],
+    "strokeCount": 6,
+    "sinoVietnamese": "Thần",
+    "meaningVi": "Bề tôi, quan lại",
+    "meaningEn": "Minister, official",
+    "readingJa": "shin / omi",
+    "category": "PEOPLE_BODY",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Con mắt cúi xuống đầy cung kính của vị quan trước nhà vua.",
+    "mnemonicEn": "A bowed, attentive eye of a court minister serving the ruler.",
+    "exampleKanji": [
+      "臣",
+      "臨",
+      "堅",
+      "賢",
+      "監"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "臣",
+        "radicalMeaningVi": "Bề tôi",
+        "other": "土",
+        "otherMeaningVi": "Đất",
+        "result": "堅",
+        "resultMeaningVi": "Kiên cố - Kiên"
+      }
+    ]
+  },
+  {
+    "number": 132,
+    "symbol": "自",
+    "variants": [],
+    "strokeCount": 6,
+    "sinoVietnamese": "Tự",
+    "meaningVi": "Cái mũi, tự mình",
+    "meaningEn": "Self, nose",
+    "readingJa": "mizukara / ji",
+    "category": "PEOPLE_BODY",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Hình sống mũi ở chính giữa khuôn mặt - người Nhật thường chỉ mũi khi nói về mình.",
+    "mnemonicEn": "Shape of a nose at the center of the face, pointed to when referring to oneself.",
+    "exampleKanji": [
+      "自",
+      "息",
+      "鼻",
+      "臭",
+      "習"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "自",
+        "radicalMeaningVi": "Mũi",
+        "other": "心",
+        "otherMeaningVi": "Tim",
+        "result": "息",
+        "resultMeaningVi": "Hơi thở - Tức"
+      }
+    ]
+  },
+  {
+    "number": 133,
+    "symbol": "至",
+    "variants": [],
+    "strokeCount": 6,
+    "sinoVietnamese": "Chí",
+    "meaningVi": "Đi đến, đạt tới",
+    "meaningEn": "Arrive, reach",
+    "readingJa": "itaru / itaruhen",
+    "category": "ACTION_ABSTRACT",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Mũi tên bay cắm thẳng xuống mặt đất đánh dấu đích đến.",
+    "mnemonicEn": "An arrow landing straight into the ground marking arrival.",
+    "exampleKanji": [
+      "至",
+      "室",
+      "屋",
+      "到",
+      "致"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "宀",
+        "radicalMeaningVi": "Mái nhà",
+        "other": "至",
+        "otherMeaningVi": "Đến nơi",
+        "result": "室",
+        "resultMeaningVi": "Căn phòng - Thất"
+      },
+      {
+        "radical": "至",
+        "radicalMeaningVi": "Đến",
+        "other": "刂",
+        "otherMeaningVi": "Dao",
+        "result": "到",
+        "resultMeaningVi": "Đạt đến - Đáo"
+      }
+    ]
+  },
+  {
+    "number": 134,
+    "symbol": "臼",
+    "variants": [],
+    "strokeCount": 6,
+    "sinoVietnamese": "Cữu",
+    "meaningVi": "Cái cối giã gạo",
+    "meaningEn": "Mortar",
+    "readingJa": "usu",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "KANMURI",
+    "common": false,
+    "mnemonicVi": "Chiếc cối đá tròn lõm sâu ở giữa dùng để giã ngũ cốc.",
+    "mnemonicEn": "A hollowed stone mortar used for pounding rice.",
+    "exampleKanji": [
+      "旧",
+      "興",
+      "児",
+      "陥"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "臼",
+        "radicalMeaningVi": "Cối",
+        "other": "儿",
+        "otherMeaningVi": "Chân",
+        "result": "児",
+        "resultMeaningVi": "Trẻ em - Nhi"
+      }
+    ]
+  },
+  {
+    "number": 135,
+    "symbol": "舌",
+    "variants": [],
+    "strokeCount": 6,
+    "sinoVietnamese": "Thiệt",
+    "meaningVi": "Cái lưỡi",
+    "meaningEn": "Tongue",
+    "readingJa": "shita / shitahen",
+    "category": "PEOPLE_BODY",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Chiếc lưỡi nhỏ vươn ra từ khuôn miệng để nếm và phát âm.",
+    "mnemonicEn": "A tongue extending out from the mouth to taste and speak.",
+    "exampleKanji": [
+      "舌",
+      "話",
+      "活",
+      "乱",
+      "辞"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "言",
+        "radicalMeaningVi": "Lời nói",
+        "other": "舌",
+        "otherMeaningVi": "Lưỡi",
+        "result": "話",
+        "resultMeaningVi": "Câu chuyện - Thoại"
+      },
+      {
+        "radical": "氵",
+        "radicalMeaningVi": "Nước",
+        "other": "舌",
+        "otherMeaningVi": "Lưỡi",
+        "result": "活",
+        "resultMeaningVi": "Sống động - Hoạt"
+      }
+    ]
+  },
+  {
+    "number": 136,
+    "symbol": "舛",
+    "variants": [],
+    "strokeCount": 6,
+    "sinoVietnamese": "Suyễn",
+    "meaningVi": "Trái ngược, đối nghịch",
+    "meaningEn": "Oppose, contrary",
+    "readingJa": "masu / sen",
+    "category": "ACTION_ABSTRACT",
+    "position": "ASHI",
+    "common": false,
+    "mnemonicVi": "Hai bàn chân hướng ngược chiều nhau biểu thị sự đối lập.",
+    "mnemonicEn": "Two feet pointing in opposite directions showing contrast.",
+    "exampleKanji": [
+      "舞",
+      "瞬",
+      "隣"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "無",
+        "radicalMeaningVi": "Không",
+        "other": "舛",
+        "otherMeaningVi": "Bước múa",
+        "result": "舞",
+        "resultMeaningVi": "Nhảy múa - Vũ"
+      }
+    ]
+  },
+  {
+    "number": 137,
+    "symbol": "舟",
+    "variants": [],
+    "strokeCount": 6,
+    "sinoVietnamese": "Chu",
+    "meaningVi": "Con thuyền",
+    "meaningEn": "Boat, ship",
+    "readingJa": "fune / funehen",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Thân chiếc thuyền gỗ thon dài lướt nhẹ trên mặt sông.",
+    "mnemonicEn": "The sleek wooden hull of a boat gliding over water.",
+    "exampleKanji": [
+      "船",
+      "航",
+      "艦",
+      "般",
+      "艇"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "舟",
+        "radicalMeaningVi": "Thuyền",
+        "other": "亢",
+        "otherMeaningVi": "Cao",
+        "result": "航",
+        "resultMeaningVi": "Hàng hải - Hàng"
+      },
+      {
+        "radical": "舟",
+        "radicalMeaningVi": "Thuyền",
+        "other": "鉛",
+        "otherMeaningVi": "Chì",
+        "result": "船",
+        "resultMeaningVi": "Con tàu - Thuyền"
+      }
+    ]
+  },
+  {
+    "number": 138,
+    "symbol": "艮",
+    "variants": [],
+    "strokeCount": 6,
+    "sinoVietnamese": "Cấn",
+    "meaningVi": "Dừng lại, ngoái nhìn",
+    "meaningEn": "Stopping, stubborn",
+    "readingJa": "kon / ushitora",
+    "category": "ACTION_ABSTRACT",
+    "position": "TSUKURI",
+    "common": false,
+    "mnemonicVi": "Con mắt ngoái lại nhìn phía sau khiến bước chân dừng lại.",
+    "mnemonicEn": "An eye glancing backward, bringing forward motion to a halt.",
+    "exampleKanji": [
+      "良",
+      "根",
+      "銀",
+      "限",
+      "退"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "木",
+        "radicalMeaningVi": "Cây",
+        "other": "艮",
+        "otherMeaningVi": "Cố định",
+        "result": "根",
+        "resultMeaningVi": "Rễ cây - Căn"
+      },
+      {
+        "radical": "金",
+        "radicalMeaningVi": "Kim loại",
+        "other": "艮",
+        "otherMeaningVi": "Bền",
+        "result": "銀",
+        "resultMeaningVi": "Bạc - Ngân"
+      }
+    ]
+  },
+  {
+    "number": 139,
+    "symbol": "色",
+    "variants": [],
+    "strokeCount": 6,
+    "sinoVietnamese": "Sắc",
+    "meaningVi": "Màu sắc, sắc mặt",
+    "meaningEn": "Color, appearance",
+    "readingJa": "iro",
+    "category": "ACTION_ABSTRACT",
+    "position": "TSUKURI",
+    "common": false,
+    "mnemonicVi": "Biểu cảm sắc thái hiện lên rõ rệt trên gương mặt con người.",
+    "mnemonicEn": "Expressive color and countenance visible on a person.",
+    "exampleKanji": [
+      "色",
+      "絶",
+      "艶"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "糸",
+        "radicalMeaningVi": "Sợi tơ",
+        "other": "色",
+        "otherMeaningVi": "Màu sắc",
+        "result": "絶",
+        "resultMeaningVi": "Tuyệt đối - Tuyệt"
+      }
+    ]
+  },
+  {
+    "number": 140,
+    "symbol": "艸",
+    "variants": [
+      "艹"
+    ],
+    "strokeCount": 6,
+    "sinoVietnamese": "Thảo",
+    "meaningVi": "Cỏ cây, thực vật",
+    "meaningEn": "Grass, herb",
+    "readingJa": "kusakanmuri",
+    "category": "PLANTS_BOTANY",
+    "position": "KANMURI",
+    "common": true,
+    "mnemonicVi": "Hai cụm cỏ xanh mọc liền nhau trên đầu chữ (bộ thảo đầu rất phổ biến).",
+    "mnemonicEn": "Two tufts of grass sprouting side by side at the top (kusakanmuri).",
+    "exampleKanji": [
+      "花",
+      "草",
+      "茶",
+      "葉",
+      "薬"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "艹",
+        "radicalMeaningVi": "Cỏ cây",
+        "other": "化",
+        "otherMeaningVi": "Biến hóa",
+        "result": "花",
+        "resultMeaningVi": "Bông hoa - Hoa"
+      },
+      {
+        "radical": "艹",
+        "radicalMeaningVi": "Cỏ cây",
+        "other": "早",
+        "otherMeaningVi": "Sớm",
+        "result": "草",
+        "resultMeaningVi": "Ngọn cỏ - Thảo"
+      }
+    ]
+  },
+  {
+    "number": 141,
+    "symbol": "虍",
+    "variants": [],
+    "strokeCount": 6,
+    "sinoVietnamese": "Hô",
+    "meaningVi": "Vằn hổ, con cọp",
+    "meaningEn": "Tiger stripes",
+    "readingJa": "toragashira / torakanmuri",
+    "category": "ANIMALS_CREATURES",
+    "position": "TARE",
+    "common": false,
+    "mnemonicVi": "Những đường vằn oai vệ trên đầu chúa sơn lâm.",
+    "mnemonicEn": "Bold stripes across the head of a fierce tiger.",
+    "exampleKanji": [
+      "虎",
+      "処",
+      "虚",
+      "劇",
+      "慮"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "虍",
+        "radicalMeaningVi": "Hổ",
+        "other": "儿",
+        "otherMeaningVi": "Chân",
+        "result": "虎",
+        "resultMeaningVi": "Con hổ - Hổ"
+      }
+    ]
+  },
+  {
+    "number": 142,
+    "symbol": "虫",
+    "variants": [],
+    "strokeCount": 6,
+    "sinoVietnamese": "Trùng",
+    "meaningVi": "Côn trùng, sâu bọ",
+    "meaningEn": "Insect, bug",
+    "readingJa": "mushi / mushihen",
+    "category": "ANIMALS_CREATURES",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Hình con sâu hoặc rắn nhỏ đang uốn lượn bò trên đất.",
+    "mnemonicEn": "A wriggling insect or small serpent crawling along.",
+    "exampleKanji": [
+      "虫",
+      "虹",
+      "蚊",
+      "蜂",
+      "蛍"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "虫",
+        "radicalMeaningVi": "Côn trùng",
+        "other": "工",
+        "otherMeaningVi": "Vòm cầu",
+        "result": "虹",
+        "resultMeaningVi": "Cầu vồng - Hồng"
+      },
+      {
+        "radical": "虫",
+        "radicalMeaningVi": "Côn trùng",
+        "other": "文",
+        "otherMeaningVi": "Hoa văn",
+        "result": "蚊",
+        "resultMeaningVi": "Con muỗi - Văn"
+      }
+    ]
+  },
+  {
+    "number": 143,
+    "symbol": "血",
+    "variants": [],
+    "strokeCount": 6,
+    "sinoVietnamese": "Huyết",
+    "meaningVi": "Máu, huyết mạch",
+    "meaningEn": "Blood",
+    "readingJa": "chi",
+    "category": "PEOPLE_BODY",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Một giọt máu nhỏ rơi vào trong chiếc bát tế lễ.",
+    "mnemonicEn": "A single drop of blood resting inside a ceremonial dish.",
+    "exampleKanji": [
+      "血",
+      "衆",
+      "監"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "丶",
+        "radicalMeaningVi": "Giọt",
+        "other": "皿",
+        "otherMeaningVi": "Bát",
+        "result": "血",
+        "resultMeaningVi": "Máu - Huyết"
+      }
+    ]
+  },
+  {
+    "number": 144,
+    "symbol": "行",
+    "variants": [],
+    "strokeCount": 6,
+    "sinoVietnamese": "Hành",
+    "meaningVi": "Đi lại, con đường",
+    "meaningEn": "Go, walk, row",
+    "readingJa": "yukigamae",
+    "category": "ACTION_ABSTRACT",
+    "position": "KAMAE",
+    "common": false,
+    "mnemonicVi": "Ngã tư đường rộng lớn chia hai bên cho người qua lại.",
+    "mnemonicEn": "A wide city crossroads framing movement in the center.",
+    "exampleKanji": [
+      "行",
+      "街",
+      "衛",
+      "衝",
+      "術"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "行",
+        "radicalMeaningVi": "Đường phố",
+        "other": "圭",
+        "otherMeaningVi": "Đất",
+        "result": "街",
+        "resultMeaningVi": "Con phố - Nhai"
+      }
+    ]
+  },
+  {
+    "number": 145,
+    "symbol": "衣",
+    "variants": [
+      "衤"
+    ],
+    "strokeCount": 6,
+    "sinoVietnamese": "Y",
+    "meaningVi": "Quần áo, trang phục",
+    "meaningEn": "Clothes, garment",
+    "readingJa": "koromo / koromohen",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Cổ áo và vạt áo dài phủ xuống; bên trái rút gọn thành bộ y (có 2 nét chấm).",
+    "mnemonicEn": "Collar and flowing robes; on the left it becomes koromohen.",
+    "exampleKanji": [
+      "服",
+      "袋",
+      "補",
+      "被",
+      "装"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "衤",
+        "radicalMeaningVi": "Áo",
+        "other": "皮",
+        "otherMeaningVi": "Da",
+        "result": "被",
+        "resultMeaningVi": "Khoác lên - Bị"
+      },
+      {
+        "radical": "代",
+        "radicalMeaningVi": "Thay",
+        "other": "衣",
+        "otherMeaningVi": "Áo",
+        "result": "袋",
+        "resultMeaningVi": "Cái túi - Đại"
+      }
+    ]
+  },
+  {
+    "number": 146,
+    "symbol": "襾",
+    "variants": [
+      "西",
+      "覀"
+    ],
+    "strokeCount": 6,
+    "sinoVietnamese": "Á",
+    "meaningVi": "Che đậy, hướng Tây",
+    "meaningEn": "Cover, west",
+    "readingJa": "nishi / kanmuri",
+    "category": "ACTION_ABSTRACT",
+    "position": "KANMURI",
+    "common": false,
+    "mnemonicVi": "Tổ chim trên cành cây khi mặt trời lặn về hướng Tây.",
+    "mnemonicEn": "A bird settling into its nest as the sun sets in the west.",
+    "exampleKanji": [
+      "西",
+      "要",
+      "票",
+      "覆",
+      "覇"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "覀",
+        "radicalMeaningVi": "Che trên",
+        "other": "女",
+        "otherMeaningVi": "Phụ nữ",
+        "result": "要",
+        "resultMeaningVi": "Cần thiết - Yếu"
+      }
+    ]
+  },
+  {
+    "number": 147,
+    "symbol": "見",
+    "variants": [],
+    "strokeCount": 7,
+    "sinoVietnamese": "Kiến",
+    "meaningVi": "Nhìn thấy, quan sát",
+    "meaningEn": "See, look",
+    "readingJa": "miru / ken",
+    "category": "PEOPLE_BODY",
+    "position": "TSUKURI",
+    "common": true,
+    "mnemonicVi": "Đôi mắt to đặt trên đôi chân bước tới để tận mắt quan sát.",
+    "mnemonicEn": "A large eye mounted on walking legs going to see for itself.",
+    "exampleKanji": [
+      "見",
+      "観",
+      "覚",
+      "親",
+      "規"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "目",
+        "radicalMeaningVi": "Mắt",
+        "other": "儿",
+        "otherMeaningVi": "Đôi chân",
+        "result": "見",
+        "resultMeaningVi": "Nhìn thấy - Kiến"
+      },
+      {
+        "radical": "夫",
+        "radicalMeaningVi": "Chồng",
+        "other": "見",
+        "otherMeaningVi": "Nhìn",
+        "result": "規",
+        "resultMeaningVi": "Quy tắc - Quy"
+      }
+    ]
+  },
+  {
+    "number": 148,
+    "symbol": "角",
+    "variants": [],
+    "strokeCount": 7,
+    "sinoVietnamese": "Giác",
+    "meaningVi": "Cái sừng, góc nhọn",
+    "meaningEn": "Horn, corner",
+    "readingJa": "tsuno / kaku",
+    "category": "ANIMALS_CREATURES",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Chiếc sừng thú nhọn hoắt tỏa ra góc cạnh sắc nét.",
+    "mnemonicEn": "A pointed animal horn evoking sharp angles and corners.",
+    "exampleKanji": [
+      "角",
+      "解",
+      "触",
+      "確"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "角",
+        "radicalMeaningVi": "Sừng",
+        "other": "刀",
+        "otherMeaningVi": "Dao",
+        "result": "解",
+        "resultMeaningVi": "Giải thích - Giải"
+      },
+      {
+        "radical": "角",
+        "radicalMeaningVi": "Sừng",
+        "other": "虫",
+        "otherMeaningVi": "Côn trùng",
+        "result": "触",
+        "resultMeaningVi": "Chạm vào - Xúc"
+      }
+    ]
+  },
+  {
+    "number": 149,
+    "symbol": "言",
+    "variants": [
+      "訁"
+    ],
+    "strokeCount": 7,
+    "sinoVietnamese": "Ngôn",
+    "meaningVi": "Lời nói, ngôn ngữ",
+    "meaningEn": "Speech, word",
+    "readingJa": "kotoba / gonben",
+    "category": "ACTION_ABSTRACT",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Sóng âm thanh vang lên từ khuôn miệng tạo thành lời nói.",
+    "mnemonicEn": "Sound waves rising from a mouth forming spoken words.",
+    "exampleKanji": [
+      "語",
+      "話",
+      "読",
+      "記",
+      "計"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "言",
+        "radicalMeaningVi": "Lời nói",
+        "other": "十",
+        "otherMeaningVi": "Mười",
+        "result": "計",
+        "resultMeaningVi": "Tính toán - Kế"
+      },
+      {
+        "radical": "言",
+        "radicalMeaningVi": "Lời nói",
+        "other": "売",
+        "otherMeaningVi": "Bán",
+        "result": "読",
+        "resultMeaningVi": "Đọc - Độc"
+      }
+    ]
+  },
+  {
+    "number": 150,
+    "symbol": "谷",
+    "variants": [],
+    "strokeCount": 7,
+    "sinoVietnamese": "Cốc",
+    "meaningVi": "Thung lũng",
+    "meaningEn": "Valley",
+    "readingJa": "tani / tanihen",
+    "category": "NATURE_WEATHER",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Dòng suối chảy xuôi giữa hai sườn núi đổ ra cửa thung lũng.",
+    "mnemonicEn": "Water flowing between mountain slopes into a valley opening.",
+    "exampleKanji": [
+      "谷",
+      "欲",
+      "浴",
+      "容",
+      "俗"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "氵",
+        "radicalMeaningVi": "Nước",
+        "other": "谷",
+        "otherMeaningVi": "Thung lũng",
+        "result": "浴",
+        "resultMeaningVi": "Tắm gội - Dục"
+      }
+    ]
+  },
+  {
+    "number": 151,
+    "symbol": "豆",
+    "variants": [],
+    "strokeCount": 7,
+    "sinoVietnamese": "Đậu",
+    "meaningVi": "Hạt đậu, chén lễ",
+    "meaningEn": "Bean, vessel",
+    "readingJa": "mame / mamehen",
+    "category": "PLANTS_BOTANY",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Chiếc chén cao chân đựng các hạt đậu trong lễ tế cổ xưa.",
+    "mnemonicEn": "A stemmed ceremonial bowl heaped with beans.",
+    "exampleKanji": [
+      "豆",
+      "頭",
+      "短",
+      "豊",
+      "登"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "豆",
+        "radicalMeaningVi": "Chén lễ",
+        "other": "頁",
+        "otherMeaningVi": "Đầu",
+        "result": "頭",
+        "resultMeaningVi": "Cái đầu - Đầu"
+      }
+    ]
+  },
+  {
+    "number": 152,
+    "symbol": "豕",
+    "variants": [],
+    "strokeCount": 7,
+    "sinoVietnamese": "Thỉ",
+    "meaningVi": "Con lợn, heo",
+    "meaningEn": "Pig, boar",
+    "readingJa": "inoko / buta",
+    "category": "ANIMALS_CREATURES",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Thân hình tròn trịa có bốn chân và đuôi của chú lợn.",
+    "mnemonicEn": "A plump pig body with four legs and a tail.",
+    "exampleKanji": [
+      "家",
+      "豚",
+      "象",
+      "豪",
+      "縁"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "⺼",
+        "radicalMeaningVi": "Thịt",
+        "other": "豕",
+        "otherMeaningVi": "Lợn",
+        "result": "豚",
+        "resultMeaningVi": "Con heo - Đồn"
+      }
+    ]
+  },
+  {
+    "number": 153,
+    "symbol": "豸",
+    "variants": [],
+    "strokeCount": 7,
+    "sinoVietnamese": "Trĩ",
+    "meaningVi": "Thú hoang, loài báo",
+    "meaningEn": "Badger, beast",
+    "readingJa": "mujinahen",
+    "category": "ANIMALS_CREATURES",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Dáng loài thú ăn thịt thân dài đang rình mồi uyển chuyển.",
+    "mnemonicEn": "A sleek predatory beast stalking quietly on the left.",
+    "exampleKanji": [
+      "貌",
+      "豹",
+      "猫"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "豸",
+        "radicalMeaningVi": "Thú",
+        "other": "白",
+        "otherMeaningVi": "Trắng",
+        "result": "貌",
+        "resultMeaningVi": "Diện mạo - Mạo"
+      }
+    ]
+  },
+  {
+    "number": 154,
+    "symbol": "貝",
+    "variants": [],
+    "strokeCount": 7,
+    "sinoVietnamese": "Bối",
+    "meaningVi": "Vỏ sò, tiền bạc",
+    "meaningEn": "Shell, money",
+    "readingJa": "kai / kaihen",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Vỏ sò biển xưa từng được dùng làm tiền tệ trao đổi quý giá.",
+    "mnemonicEn": "A cowrie shell once used as currency and treasure.",
+    "exampleKanji": [
+      "買",
+      "財",
+      "貯",
+      "費",
+      "資"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "貝",
+        "radicalMeaningVi": "Tiền bạc",
+        "other": "才",
+        "otherMeaningVi": "Tài năng",
+        "result": "財",
+        "resultMeaningVi": "Tài sản - Tài"
+      },
+      {
+        "radical": "次",
+        "radicalMeaningVi": "Tiếp",
+        "other": "貝",
+        "otherMeaningVi": "Tiền",
+        "result": "資",
+        "resultMeaningVi": "Tư bản - Tư"
+      }
+    ]
+  },
+  {
+    "number": 155,
+    "symbol": "赤",
+    "variants": [],
+    "strokeCount": 7,
+    "sinoVietnamese": "Xích",
+    "meaningVi": "Màu đỏ rực",
+    "meaningEn": "Red",
+    "readingJa": "aka",
+    "category": "NATURE_WEATHER",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Ngọn lửa lớn bùng cháy trên mặt đất tỏa ánh đỏ rực rỡ.",
+    "mnemonicEn": "A blazing fire over earth radiating deep red heat.",
+    "exampleKanji": [
+      "赤",
+      "赦",
+      "赫"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "赤",
+        "radicalMeaningVi": "Đỏ",
+        "other": "攵",
+        "otherMeaningVi": "Đánh",
+        "result": "赦",
+        "resultMeaningVi": "Ân xá - Xá"
+      }
+    ]
+  },
+  {
+    "number": 156,
+    "symbol": "走",
+    "variants": [],
+    "strokeCount": 7,
+    "sinoVietnamese": "Tẩu",
+    "meaningVi": "Chạy nhanh",
+    "meaningEn": "Run",
+    "readingJa": "hashiru / sounyou",
+    "category": "ACTION_ABSTRACT",
+    "position": "NYO",
+    "common": true,
+    "mnemonicVi": "Dáng người sải chân chạy nhanh trên mặt đất (ôm ở góc dưới-trái).",
+    "mnemonicEn": "A runner sprinting across the earth, wrapping from the bottom-left.",
+    "exampleKanji": [
+      "走",
+      "起",
+      "越",
+      "超",
+      "趣"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "走",
+        "radicalMeaningVi": "Chạy",
+        "other": "召",
+        "otherMeaningVi": "Gọi",
+        "result": "超",
+        "resultMeaningVi": "Vượt qua - Siêu"
+      },
+      {
+        "radical": "走",
+        "radicalMeaningVi": "Chạy",
+        "other": "取",
+        "otherMeaningVi": "Lấy",
+        "result": "趣",
+        "resultMeaningVi": "Hứng thú - Thú"
+      }
+    ]
+  },
+  {
+    "number": 157,
+    "symbol": "足",
+    "variants": [
+      "足"
+    ],
+    "strokeCount": 7,
+    "sinoVietnamese": "Túc",
+    "meaningVi": "Bàn chân, đầy đủ",
+    "meaningEn": "Foot, suffice",
+    "readingJa": "ashi / ashihen",
+    "category": "PEOPLE_BODY",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Đầu gối và bàn chân bước đi vững vàng; liên quan đến mọi động tác của chân.",
+    "mnemonicEn": "A knee and foot stepping forward; relates to walking, jumping, and kicking.",
+    "exampleKanji": [
+      "足",
+      "路",
+      "踊",
+      "跳",
+      "踏"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "足",
+        "radicalMeaningVi": "Bàn chân",
+        "other": "各",
+        "otherMeaningVi": "Mỗi",
+        "result": "路",
+        "resultMeaningVi": "Con đường - Lộ"
+      },
+      {
+        "radical": "足",
+        "radicalMeaningVi": "Bàn chân",
+        "other": "兆",
+        "otherMeaningVi": "Triệu",
+        "result": "跳",
+        "resultMeaningVi": "Nhảy lên - Khiêu"
+      }
+    ]
+  },
+  {
+    "number": 158,
+    "symbol": "身",
+    "variants": [],
+    "strokeCount": 7,
+    "sinoVietnamese": "Thân",
+    "meaningVi": "Thân thể, bản thân",
+    "meaningEn": "Body",
+    "readingJa": "mi / mihen",
+    "category": "PEOPLE_BODY",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Thân hình con người đứng nghiêng đầy đặn.",
+    "mnemonicEn": "Side profile of a human torso standing upright.",
+    "exampleKanji": [
+      "身",
+      "射",
+      "謝",
+      "躯"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "身",
+        "radicalMeaningVi": "Thân thể",
+        "other": "寸",
+        "otherMeaningVi": "Tấc",
+        "result": "射",
+        "resultMeaningVi": "Bắn - Xạ"
+      }
+    ]
+  },
+  {
+    "number": 159,
+    "symbol": "車",
+    "variants": [],
+    "strokeCount": 7,
+    "sinoVietnamese": "Xa",
+    "meaningVi": "Cỗ xe, bánh xe",
+    "meaningEn": "Cart, vehicle",
+    "readingJa": "kuruma / kurumahen",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Cỗ xe ngựa nhìn từ trên cao với trục ngang và hai bánh xe tròn.",
+    "mnemonicEn": "Top-down view of a wheeled cart with its axle.",
+    "exampleKanji": [
+      "車",
+      "転",
+      "軽",
+      "輪",
+      "輸"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "車",
+        "radicalMeaningVi": "Xe",
+        "other": "云",
+        "otherMeaningVi": "Xoay",
+        "result": "転",
+        "resultMeaningVi": "Lăn, chuyển - Chuyển"
+      },
+      {
+        "radical": "車",
+        "radicalMeaningVi": "Xe",
+        "other": "侖",
+        "otherMeaningVi": "Tròn",
+        "result": "輪",
+        "resultMeaningVi": "Bánh xe - Luân"
+      }
+    ]
+  },
+  {
+    "number": 160,
+    "symbol": "辛",
+    "variants": [],
+    "strokeCount": 7,
+    "sinoVietnamese": "Tân",
+    "meaningVi": "Cay đắng, vất vả",
+    "meaningEn": "Bitter, spicy",
+    "readingJa": "karai / shin",
+    "category": "ACTION_ABSTRACT",
+    "position": "TSUKURI",
+    "common": false,
+    "mnemonicVi": "Chiếc kim khắc dấu hình phạt gợi vị cay nồng và sự gian khổ.",
+    "mnemonicEn": "An ancient needle tool associated with spice and hardship.",
+    "exampleKanji": [
+      "辛",
+      "辞",
+      "弁",
+      "幸",
+      "壁"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "舌",
+        "radicalMeaningVi": "Lưỡi",
+        "other": "辛",
+        "otherMeaningVi": "Cay",
+        "result": "辞",
+        "resultMeaningVi": "Từ ngữ, từ chức - Từ"
+      }
+    ]
+  },
+  {
+    "number": 161,
+    "symbol": "辰",
+    "variants": [],
+    "strokeCount": 7,
+    "sinoVietnamese": "Thần",
+    "meaningVi": "Sáng sớm, con rồng",
+    "meaningEn": "Morning, dragon",
+    "readingJa": "shin / tatsu",
+    "category": "NATURE_WEATHER",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Lưỡi hái vỏ sò dùng cắt cỏ làm nông vào buổi sớm mai.",
+    "mnemonicEn": "A shell sickle used for farming in the early morning.",
+    "exampleKanji": [
+      "農",
+      "振",
+      "震",
+      "唇",
+      "辱"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "雨",
+        "radicalMeaningVi": "Mưa",
+        "other": "辰",
+        "otherMeaningVi": "Rung động",
+        "result": "震",
+        "resultMeaningVi": "Chấn động - Chấn"
+      },
+      {
+        "radical": "扌",
+        "radicalMeaningVi": "Tay",
+        "other": "辰",
+        "otherMeaningVi": "Rung",
+        "result": "振",
+        "resultMeaningVi": "Vẫy, rung - Chấn"
+      }
+    ]
+  },
+  {
+    "number": 162,
+    "symbol": "辵",
+    "variants": [
+      "辶",
+      "⻌"
+    ],
+    "strokeCount": 7,
+    "sinoVietnamese": "Sước",
+    "meaningVi": "Bước đi, con đường",
+    "meaningEn": "Walk, road",
+    "readingJa": "shinnyou",
+    "category": "ACTION_ABSTRACT",
+    "position": "NYO",
+    "common": true,
+    "mnemonicVi": "Con đường uốn lượn nâng đỡ toàn bộ chữ từ bên trái xuống đáy (bộ quai xước).",
+    "mnemonicEn": "A winding road sweeping along the left and bottom (shinnyou).",
+    "exampleKanji": [
+      "道",
+      "近",
+      "遠",
+      "進",
+      "送"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "辶",
+        "radicalMeaningVi": "Con đường",
+        "other": "首",
+        "otherMeaningVi": "Cái đầu",
+        "result": "道",
+        "resultMeaningVi": "Đạo, con đường - Đạo"
+      },
+      {
+        "radical": "辶",
+        "radicalMeaningVi": "Con đường",
+        "other": "斤",
+        "otherMeaningVi": "Rìu",
+        "result": "近",
+        "resultMeaningVi": "Gần - Cận"
+      }
+    ]
+  },
+  {
+    "number": 163,
+    "symbol": "邑",
+    "variants": [
+      "阝"
+    ],
+    "strokeCount": 7,
+    "sinoVietnamese": "Ấp",
+    "meaningVi": "Làng mạc, đô thị",
+    "meaningEn": "City, village",
+    "readingJa": "oozato",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "TSUKURI",
+    "common": true,
+    "mnemonicVi": "Khi đặt ở bên phải tạo thành hình cờ làng (oozato) chỉ vùng đất, đô thị.",
+    "mnemonicEn": "On the right side it forms oozato, denoting towns, districts, and places.",
+    "exampleKanji": [
+      "都",
+      "部",
+      "郡",
+      "郵",
+      "郷"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "者",
+        "radicalMeaningVi": "Người",
+        "other": "阝",
+        "otherMeaningVi": "Đô thị",
+        "result": "都",
+        "resultMeaningVi": "Thủ đô - Đô"
+      },
+      {
+        "radical": "立",
+        "radicalMeaningVi": "Đứng",
+        "other": "阝",
+        "otherMeaningVi": "Vùng",
+        "result": "部",
+        "resultMeaningVi": "Bộ phận - Bộ"
+      }
+    ]
+  },
+  {
+    "number": 164,
+    "symbol": "酉",
+    "variants": [],
+    "strokeCount": 7,
+    "sinoVietnamese": "Dậu",
+    "meaningVi": "Bình rượu, lên men",
+    "meaningEn": "Wine, alcohol",
+    "readingJa": "tori / hiyomi-no-tori",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Chiếc vò ủ rượu thơm nồng có mực nước sóng sánh bên trong.",
+    "mnemonicEn": "A fermenting jar filled with aged wine or sake.",
+    "exampleKanji": [
+      "酒",
+      "配",
+      "酔",
+      "酸",
+      "醒"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "氵",
+        "radicalMeaningVi": "Nước",
+        "other": "酉",
+        "otherMeaningVi": "Bình rượu",
+        "result": "酒",
+        "resultMeaningVi": "Rượu - Tửu"
+      },
+      {
+        "radical": "酉",
+        "radicalMeaningVi": "Rượu",
+        "other": "己",
+        "otherMeaningVi": "Bản thân",
+        "result": "配",
+        "resultMeaningVi": "Phân phối - Phối"
+      }
+    ]
+  },
+  {
+    "number": 165,
+    "symbol": "釆",
+    "variants": [],
+    "strokeCount": 7,
+    "sinoVietnamese": "Biện",
+    "meaningVi": "Phân biệt, dấu chân",
+    "meaningEn": "Distinguish",
+    "readingJa": "nogome / han",
+    "category": "ACTION_ABSTRACT",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Dấu vết rõ ràng giúp tách bạch và nhận diện từng thứ riêng biệt.",
+    "mnemonicEn": "Distinct paw prints that make it easy to tell things apart.",
+    "exampleKanji": [
+      "番",
+      "釈",
+      "審",
+      "採"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "釆",
+        "radicalMeaningVi": "Phân biệt",
+        "other": "田",
+        "otherMeaningVi": "Ruộng",
+        "result": "番",
+        "resultMeaningVi": "Số thứ tự - Phiên"
+      }
+    ]
+  },
+  {
+    "number": 166,
+    "symbol": "里",
+    "variants": [],
+    "strokeCount": 7,
+    "sinoVietnamese": "Lý",
+    "meaningVi": "Làng quê, dặm đường",
+    "meaningEn": "Village, league",
+    "readingJa": "sato / satohen",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Thửa ruộng đặt trên mặt đất tạo nên xóm làng yên bình.",
+    "mnemonicEn": "Rice fields resting over earth forming a peaceful village.",
+    "exampleKanji": [
+      "里",
+      "野",
+      "重",
+      "量",
+      "黒"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "里",
+        "radicalMeaningVi": "Làng quê",
+        "other": "予",
+        "otherMeaningVi": "Trước",
+        "result": "野",
+        "resultMeaningVi": "Cánh đồng - Dã"
+      }
+    ]
+  },
+  {
+    "number": 167,
+    "symbol": "金",
+    "variants": [
+      "釒"
+    ],
+    "strokeCount": 8,
+    "sinoVietnamese": "Kim",
+    "meaningVi": "Kim loại, vàng bạc",
+    "meaningEn": "Metal, gold",
+    "readingJa": "kane / kanehen",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Hạt vàng lấp lánh ẩn giấu dưới lớp đất sâu trong lòng núi.",
+    "mnemonicEn": "Gleaming nuggets of gold hidden beneath a mound of earth.",
+    "exampleKanji": [
+      "銀",
+      "鉄",
+      "銅",
+      "針",
+      "鏡"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "金",
+        "radicalMeaningVi": "Kim loại",
+        "other": "十",
+        "otherMeaningVi": "Mười",
+        "result": "針",
+        "resultMeaningVi": "Cây kim - Châm"
+      },
+      {
+        "radical": "金",
+        "radicalMeaningVi": "Kim loại",
+        "other": "失",
+        "otherMeaningVi": "Mất",
+        "result": "鉄",
+        "resultMeaningVi": "Sắt - Thiết"
+      }
+    ]
+  },
+  {
+    "number": 168,
+    "symbol": "長",
+    "variants": [
+      "镸"
+    ],
+    "strokeCount": 8,
+    "sinoVietnamese": "Trường",
+    "meaningVi": "Dài lâu, trưởng thành",
+    "meaningEn": "Long, leader",
+    "readingJa": "nagai / chou",
+    "category": "ACTION_ABSTRACT",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Mái tóc bạc dài bay phất phơ của bậc trưởng lão.",
+    "mnemonicEn": "Long flowing hair of a respected elder.",
+    "exampleKanji": [
+      "長",
+      "張",
+      "帳",
+      "髪"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "弓",
+        "radicalMeaningVi": "Cung",
+        "other": "長",
+        "otherMeaningVi": "Dài",
+        "result": "張",
+        "resultMeaningVi": "Căng ra - Trương"
+      }
+    ]
+  },
+  {
+    "number": 169,
+    "symbol": "門",
+    "variants": [],
+    "strokeCount": 8,
+    "sinoVietnamese": "Môn",
+    "meaningVi": "Cổng lớn hai cánh",
+    "meaningEn": "Gate, door",
+    "readingJa": "mon / mongamae",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "KAMAE",
+    "common": true,
+    "mnemonicVi": "Cánh cổng lớn uy nghi gồm hai cánh đối xứng nhau.",
+    "mnemonicEn": "A grand double-leaved gate framing the center.",
+    "exampleKanji": [
+      "間",
+      "開",
+      "閉",
+      "聞",
+      "問"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "門",
+        "radicalMeaningVi": "Cổng",
+        "other": "日",
+        "otherMeaningVi": "Mặt trời",
+        "result": "間",
+        "resultMeaningVi": "Khoảng giữa - Gian"
+      },
+      {
+        "radical": "門",
+        "radicalMeaningVi": "Cổng",
+        "other": "口",
+        "otherMeaningVi": "Miệng",
+        "result": "問",
+        "resultMeaningVi": "Hỏi - Vấn"
+      }
+    ]
+  },
+  {
+    "number": 170,
+    "symbol": "阜",
+    "variants": [
+      "阝"
+    ],
+    "strokeCount": 8,
+    "sinoVietnamese": "Phụ",
+    "meaningVi": "Gò đất, bậc thang",
+    "meaningEn": "Mound, hill",
+    "readingJa": "kozatohen",
+    "category": "NATURE_WEATHER",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Khi đứng bên trái thành hình bậc đồi (kozatohen) chỉ địa hình dốc, thành lũy.",
+    "mnemonicEn": "On the left side it forms kozatohen, indicating hills, slopes, and walls.",
+    "exampleKanji": [
+      "院",
+      "階",
+      "陸",
+      "限",
+      "防"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "阝",
+        "radicalMeaningVi": "Gò đất",
+        "other": "皆",
+        "otherMeaningVi": "Tất cả",
+        "result": "階",
+        "resultMeaningVi": "Tầng lầu - Giai"
+      },
+      {
+        "radical": "阝",
+        "radicalMeaningVi": "Gò đất",
+        "other": "方",
+        "otherMeaningVi": "Phương",
+        "result": "防",
+        "resultMeaningVi": "Phòng ngừa - Phòng"
+      }
+    ]
+  },
+  {
+    "number": 171,
+    "symbol": "隶",
+    "variants": [],
+    "strokeCount": 8,
+    "sinoVietnamese": "Đãi",
+    "meaningVi": "Nắm bắt, lệ thuộc",
+    "meaningEn": "Capture, slave",
+    "readingJa": "reizu / tai",
+    "category": "ACTION_ABSTRACT",
+    "position": "TSUKURI",
+    "common": false,
+    "mnemonicVi": "Bàn tay vươn từ phía sau nắm giữ lấy chiếc đuôi.",
+    "mnemonicEn": "A hand reaching from behind to grasp and hold fast.",
+    "exampleKanji": [
+      "隷",
+      "康",
+      "逮"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "辶",
+        "radicalMeaningVi": "Đường",
+        "other": "隶",
+        "otherMeaningVi": "Bắt giữ",
+        "result": "逮",
+        "resultMeaningVi": "Bắt giữ - Đãi"
+      }
+    ]
+  },
+  {
+    "number": 172,
+    "symbol": "隹",
+    "variants": [],
+    "strokeCount": 8,
+    "sinoVietnamese": "Chuy",
+    "meaningVi": "Chim đuôi ngắn",
+    "meaningEn": "Short-tailed bird",
+    "readingJa": "furutori",
+    "category": "ANIMALS_CREATURES",
+    "position": "TSUKURI",
+    "common": true,
+    "mnemonicVi": "Chú chim nhỏ đuôi ngắn đang đậu trên cành cây.",
+    "mnemonicEn": "A compact short-tailed bird perched neatly.",
+    "exampleKanji": [
+      "集",
+      "進",
+      "雑",
+      "難",
+      "離"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "隹",
+        "radicalMeaningVi": "Chim",
+        "other": "木",
+        "otherMeaningVi": "Cây",
+        "result": "集",
+        "resultMeaningVi": "Tập hợp - Tập"
+      },
+      {
+        "radical": "辶",
+        "radicalMeaningVi": "Đường",
+        "other": "隹",
+        "otherMeaningVi": "Chim",
+        "result": "進",
+        "resultMeaningVi": "Tiến lên - Tiến"
+      }
+    ]
+  },
+  {
+    "number": 173,
+    "symbol": "雨",
+    "variants": [
+      "⻗"
+    ],
+    "strokeCount": 8,
+    "sinoVietnamese": "Vũ",
+    "meaningVi": "Cơn mưa, thời tiết",
+    "meaningEn": "Rain",
+    "readingJa": "ame / amekanmuri",
+    "category": "NATURE_WEATHER",
+    "position": "KANMURI",
+    "common": true,
+    "mnemonicVi": "Bầu trời mây phủ với bốn hạt mưa rơi đều từ trên cao xuống.",
+    "mnemonicEn": "Cloudy sky with four raindrops falling steadily from above.",
+    "exampleKanji": [
+      "雪",
+      "雲",
+      "電",
+      "霧",
+      "雷"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "雨",
+        "radicalMeaningVi": "Mưa",
+        "other": "云",
+        "otherMeaningVi": "Cuộn",
+        "result": "雲",
+        "resultMeaningVi": "Đám mây - Vân"
+      },
+      {
+        "radical": "雨",
+        "radicalMeaningVi": "Mưa",
+        "other": "田",
+        "otherMeaningVi": "Ruộng",
+        "result": "雷",
+        "resultMeaningVi": "Sấm sét - Lôi"
+      }
+    ]
+  },
+  {
+    "number": 174,
+    "symbol": "青",
+    "variants": [
+      "靑"
+    ],
+    "strokeCount": 8,
+    "sinoVietnamese": "Thanh",
+    "meaningVi": "Màu xanh biếc, tuổi trẻ",
+    "meaningEn": "Blue, green",
+    "readingJa": "ao / sei",
+    "category": "NATURE_WEATHER",
+    "position": "TSUKURI",
+    "common": false,
+    "mnemonicVi": "Cây cỏ tươi tốt mọc bên giếng nước trong xanh mát lành.",
+    "mnemonicEn": "Lush plants growing beside a clear blue-green well.",
+    "exampleKanji": [
+      "青",
+      "晴",
+      "静",
+      "清",
+      "情"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "氵",
+        "radicalMeaningVi": "Nước",
+        "other": "青",
+        "otherMeaningVi": "Xanh trong",
+        "result": "清",
+        "resultMeaningVi": "Trong sạch - Thanh"
+      },
+      {
+        "radical": "忄",
+        "radicalMeaningVi": "Tâm",
+        "other": "青",
+        "otherMeaningVi": "Xanh",
+        "result": "情",
+        "resultMeaningVi": "Tình cảm - Tình"
+      }
+    ]
+  },
+  {
+    "number": 175,
+    "symbol": "非",
+    "variants": [],
+    "strokeCount": 8,
+    "sinoVietnamese": "Phi",
+    "meaningVi": "Không phải, trái ngược",
+    "meaningEn": "Wrong, not",
+    "readingJa": "arazu / hi",
+    "category": "ACTION_ABSTRACT",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Đôi cánh quay lưng ngược chiều nhau biểu thị sự phủ định.",
+    "mnemonicEn": "Two wings facing away from each other symbolizing opposition.",
+    "exampleKanji": [
+      "非",
+      "悲",
+      "罪",
+      "排",
+      "俳"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "非",
+        "radicalMeaningVi": "Trái ngược",
+        "other": "心",
+        "otherMeaningVi": "Trái tim",
+        "result": "悲",
+        "resultMeaningVi": "Buồn bã - Bi"
+      }
+    ]
+  },
+  {
+    "number": 176,
+    "symbol": "面",
+    "variants": [],
+    "strokeCount": 9,
+    "sinoVietnamese": "Diện",
+    "meaningVi": "Gương mặt, bề mặt",
+    "meaningEn": "Face, surface",
+    "readingJa": "men / omo",
+    "category": "PEOPLE_BODY",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Khung khuôn mặt bao quanh đôi mắt và sống mũi chính diện.",
+    "mnemonicEn": "Outline of a human face framing the eyes and nose.",
+    "exampleKanji": [
+      "面",
+      "麺"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "麦",
+        "radicalMeaningVi": "Lúa mì",
+        "other": "面",
+        "otherMeaningVi": "Bề mặt",
+        "result": "麺",
+        "resultMeaningVi": "Sợi mì - Miến"
+      }
+    ]
+  },
+  {
+    "number": 177,
+    "symbol": "革",
+    "variants": [],
+    "strokeCount": 9,
+    "sinoVietnamese": "Cách",
+    "meaningVi": "Da thuộc, cải cách",
+    "meaningEn": "Leather, reform",
+    "readingJa": "kawa / kawahen",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Tấm da thú căng phẳng để thuộc thành đồ dùng bền bỉ.",
+    "mnemonicEn": "An animal hide stretched flat to be tanned into leather.",
+    "exampleKanji": [
+      "革",
+      "靴",
+      "鞄",
+      "覇"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "革",
+        "radicalMeaningVi": "Da thuộc",
+        "other": "化",
+        "otherMeaningVi": "Biến hóa",
+        "result": "靴",
+        "resultMeaningVi": "Đôi giày - Ngoa"
+      }
+    ]
+  },
+  {
+    "number": 178,
+    "symbol": "韋",
+    "variants": [],
+    "strokeCount": 9,
+    "sinoVietnamese": "Vi",
+    "meaningVi": "Da mềm, bao quanh",
+    "meaningEn": "Tanned leather",
+    "readingJa": "nameshigawa",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "TSUKURI",
+    "common": false,
+    "mnemonicVi": "Bước chân đi vòng quanh tường thành, sau mượn chỉ da thuộc mềm.",
+    "mnemonicEn": "Footsteps patrolling around a city wall, later meaning soft leather.",
+    "exampleKanji": [
+      "偉",
+      "違",
+      "緯",
+      "韓"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "辶",
+        "radicalMeaningVi": "Đường",
+        "other": "韋",
+        "otherMeaningVi": "Quay vòng",
+        "result": "違",
+        "resultMeaningVi": "Khác biệt - Vi"
+      }
+    ]
+  },
+  {
+    "number": 179,
+    "symbol": "韭",
+    "variants": [],
+    "strokeCount": 9,
+    "sinoVietnamese": "Cửu",
+    "meaningVi": "Cây hẹ",
+    "meaningEn": "Leek, chive",
+    "readingJa": "nira",
+    "category": "PLANTS_BOTANY",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Khóm lá hẹ xanh mọc thẳng thành bụi trên luống đất.",
+    "mnemonicEn": "Clumps of slender green leek leaves sprouting from the earth.",
+    "exampleKanji": [
+      "非",
+      "繊"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "韭",
+        "radicalMeaningVi": "Cây hẹ",
+        "other": "一",
+        "otherMeaningVi": "Mặt đất",
+        "result": "韭",
+        "resultMeaningVi": "Cây hẹ - Cửu"
+      }
+    ]
+  },
+  {
+    "number": 180,
+    "symbol": "音",
+    "variants": [],
+    "strokeCount": 9,
+    "sinoVietnamese": "Âm",
+    "meaningVi": "Âm thanh, tiếng vang",
+    "meaningEn": "Sound, tone",
+    "readingJa": "oto / otohen",
+    "category": "ACTION_ABSTRACT",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Lời nói phát ra kèm nhịp rung tạo thành âm điệu du dương.",
+    "mnemonicEn": "Speech rising with resonance to produce musical sound.",
+    "exampleKanji": [
+      "音",
+      "暗",
+      "韻",
+      "響",
+      "意"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "音",
+        "radicalMeaningVi": "Âm thanh",
+        "other": "心",
+        "otherMeaningVi": "Trái tim",
+        "result": "意",
+        "resultMeaningVi": "Ý nghĩa - Ý"
+      },
+      {
+        "radical": "日",
+        "radicalMeaningVi": "Mặt trời",
+        "other": "音",
+        "otherMeaningVi": "Âm",
+        "result": "暗",
+        "resultMeaningVi": "Tối tăm - Ám"
+      }
+    ]
+  },
+  {
+    "number": 181,
+    "symbol": "頁",
+    "variants": [],
+    "strokeCount": 9,
+    "sinoVietnamese": "Hiệt",
+    "meaningVi": "Cái đầu, trang sách",
+    "meaningEn": "Head, page",
+    "readingJa": "oogai",
+    "category": "PEOPLE_BODY",
+    "position": "TSUKURI",
+    "common": true,
+    "mnemonicVi": "Phần đầu người đứng trên đôi chân, luôn liên quan tới đầu óc và gương mặt.",
+    "mnemonicEn": "A head atop legs; relates to the head, face, and thinking.",
+    "exampleKanji": [
+      "頭",
+      "顔",
+      "題",
+      "願",
+      "類"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "豆",
+        "radicalMeaningVi": "Đậu",
+        "other": "頁",
+        "otherMeaningVi": "Đầu",
+        "result": "頭",
+        "resultMeaningVi": "Cái đầu - Đầu"
+      },
+      {
+        "radical": "原",
+        "radicalMeaningVi": "Nguồn",
+        "other": "頁",
+        "otherMeaningVi": "Đầu",
+        "result": "願",
+        "resultMeaningVi": "Nguyện ước - Nguyện"
+      }
+    ]
+  },
+  {
+    "number": 182,
+    "symbol": "風",
+    "variants": [],
+    "strokeCount": 9,
+    "sinoVietnamese": "Phong",
+    "meaningVi": "Ngọn gió",
+    "meaningEn": "Wind",
+    "readingJa": "kaze / kazegamae",
+    "category": "NATURE_WEATHER",
+    "position": "KAMAE",
+    "common": false,
+    "mnemonicVi": "Cánh buồm căng gió thổi bạt qua không gian rộng lớn.",
+    "mnemonicEn": "A billowing sail catching gusts of wind.",
+    "exampleKanji": [
+      "風",
+      "嵐",
+      "楓"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "山",
+        "radicalMeaningVi": "Núi",
+        "other": "風",
+        "otherMeaningVi": "Gió",
+        "result": "嵐",
+        "resultMeaningVi": "Cơn bão - Lam"
+      }
+    ]
+  },
+  {
+    "number": 183,
+    "symbol": "飛",
+    "variants": [],
+    "strokeCount": 9,
+    "sinoVietnamese": "Phi",
+    "meaningVi": "Bay lượn",
+    "meaningEn": "Fly",
+    "readingJa": "tobu / hi",
+    "category": "ANIMALS_CREATURES",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Chim sải đôi cánh mạnh mẽ vút bay lên bầu trời cao.",
+    "mnemonicEn": "A bird spreading both wings high in soaring flight.",
+    "exampleKanji": [
+      "飛"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "飛",
+        "radicalMeaningVi": "Bay",
+        "other": "一",
+        "otherMeaningVi": "Trời",
+        "result": "飛",
+        "resultMeaningVi": "Bay lên - Phi"
+      }
+    ]
+  },
+  {
+    "number": 184,
+    "symbol": "食",
+    "variants": [
+      "飠",
+      "𩙿"
+    ],
+    "strokeCount": 9,
+    "sinoVietnamese": "Thực",
+    "meaningVi": "Thức ăn, ăn uống",
+    "meaningEn": "Food, eat",
+    "readingJa": "shoku / shokuhen",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Chiếc nắp đậy trên bát cơm nóng hổi thơm ngon.",
+    "mnemonicEn": "A lid over a steaming bowl of delicious food.",
+    "exampleKanji": [
+      "飯",
+      "飲",
+      "館",
+      "飢",
+      "養"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "飠",
+        "radicalMeaningVi": "Thức ăn",
+        "other": "反",
+        "otherMeaningVi": "Trở lại",
+        "result": "飯",
+        "resultMeaningVi": "Cơm - Phạn"
+      },
+      {
+        "radical": "飠",
+        "radicalMeaningVi": "Thức ăn",
+        "other": "欠",
+        "otherMeaningVi": "Há miệng",
+        "result": "飲",
+        "resultMeaningVi": "Uống - Ẩm"
+      }
+    ]
+  },
+  {
+    "number": 185,
+    "symbol": "首",
+    "variants": [],
+    "strokeCount": 9,
+    "sinoVietnamese": "Thủ",
+    "meaningVi": "Cái đầu, đứng đầu",
+    "meaningEn": "Head, neck",
+    "readingJa": "kubi / shu",
+    "category": "PEOPLE_BODY",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Gương mặt cùng chỏm tóc phía trên biểu thị cái đầu và người dẫn đầu.",
+    "mnemonicEn": "A face topped with strands of hair denoting the head or chief.",
+    "exampleKanji": [
+      "首",
+      "道",
+      "導"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "辶",
+        "radicalMeaningVi": "Đường",
+        "other": "首",
+        "otherMeaningVi": "Đầu",
+        "result": "道",
+        "resultMeaningVi": "Con đường - Đạo"
+      }
+    ]
+  },
+  {
+    "number": 186,
+    "symbol": "香",
+    "variants": [],
+    "strokeCount": 9,
+    "sinoVietnamese": "Hương",
+    "meaningVi": "Mùi thơm",
+    "meaningEn": "Fragrance, incense",
+    "readingJa": "kaori / kou",
+    "category": "PLANTS_BOTANY",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Hương lúa chín ngọt ngào lan tỏa dưới ánh nắng ban ngày.",
+    "mnemonicEn": "The sweet aroma of ripe grain wafting in the sunlight.",
+    "exampleKanji": [
+      "香",
+      "馨"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "禾",
+        "radicalMeaningVi": "Lúa",
+        "other": "日",
+        "otherMeaningVi": "Mặt trời",
+        "result": "香",
+        "resultMeaningVi": "Hương thơm - Hương"
+      }
+    ]
+  },
+  {
+    "number": 187,
+    "symbol": "馬",
+    "variants": [],
+    "strokeCount": 10,
+    "sinoVietnamese": "Mã",
+    "meaningVi": "Con ngựa",
+    "meaningEn": "Horse",
+    "readingJa": "uma / umahen",
+    "category": "ANIMALS_CREATURES",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Đầu ngựa, bờm dày và bốn vó đang phi nước đại mạnh mẽ.",
+    "mnemonicEn": "A horse with flowing mane and four galloping hooves.",
+    "exampleKanji": [
+      "駅",
+      "験",
+      "駐",
+      "駆",
+      "騒"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "馬",
+        "radicalMeaningVi": "Ngựa",
+        "other": "尺",
+        "otherMeaningVi": "Thước",
+        "result": "駅",
+        "resultMeaningVi": "Nhà ga - Dịch"
+      },
+      {
+        "radical": "馬",
+        "radicalMeaningVi": "Ngựa",
+        "other": "主",
+        "otherMeaningVi": "Chủ",
+        "result": "駐",
+        "resultMeaningVi": "Đỗ lại - Trú"
+      }
+    ]
+  },
+  {
+    "number": 188,
+    "symbol": "骨",
+    "variants": [],
+    "strokeCount": 10,
+    "sinoVietnamese": "Cốt",
+    "meaningVi": "Khung xương",
+    "meaningEn": "Bone",
+    "readingJa": "hone / honehen",
+    "category": "PEOPLE_BODY",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Khớp xương cứng cáp nối liền với phần thịt nâng đỡ cơ thể.",
+    "mnemonicEn": "Sturdy skeletal joints supporting the flesh.",
+    "exampleKanji": [
+      "骨",
+      "滑",
+      "骸",
+      "髄"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "氵",
+        "radicalMeaningVi": "Nước",
+        "other": "骨",
+        "otherMeaningVi": "Xương",
+        "result": "滑",
+        "resultMeaningVi": "Trơn trượt - Hoạt"
+      }
+    ]
+  },
+  {
+    "number": 189,
+    "symbol": "高",
+    "variants": [],
+    "strokeCount": 10,
+    "sinoVietnamese": "Cao",
+    "meaningVi": "Cao lớn, lầu cao",
+    "meaningEn": "Tall, high",
+    "readingJa": "takai / kou",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Tòa lầu hai tầng uy nghi có mái chóp vươn cao lên trời.",
+    "mnemonicEn": "A tall two-story pavilion crowned with a pointed roof.",
+    "exampleKanji": [
+      "高",
+      "稿",
+      "豪",
+      "橋"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "木",
+        "radicalMeaningVi": "Gỗ",
+        "other": "喬",
+        "otherMeaningVi": "Cao",
+        "result": "橋",
+        "resultMeaningVi": "Cây cầu - Kiều"
+      }
+    ]
+  },
+  {
+    "number": 190,
+    "symbol": "髟",
+    "variants": [],
+    "strokeCount": 10,
+    "sinoVietnamese": "Bưu",
+    "meaningVi": "Mái tóc dài",
+    "meaningEn": "Long hair",
+    "readingJa": "kamigashira",
+    "category": "PEOPLE_BODY",
+    "position": "KANMURI",
+    "common": false,
+    "mnemonicVi": "Chữ Trường kết hợp ba nét sợi dài miêu tả mái tóc mượt mà.",
+    "mnemonicEn": "Combines long with three hair strokes depicting flowing hair.",
+    "exampleKanji": [
+      "髪",
+      "髭",
+      "鬱"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "髟",
+        "radicalMeaningVi": "Tóc dài",
+        "other": "友",
+        "otherMeaningVi": "Bạn",
+        "result": "髪",
+        "resultMeaningVi": "Mái tóc - Phát"
+      }
+    ]
+  },
+  {
+    "number": 191,
+    "symbol": "鬥",
+    "variants": [],
+    "strokeCount": 10,
+    "sinoVietnamese": "Đấu",
+    "meaningVi": "Chiến đấu, tranh tài",
+    "meaningEn": "Fight, struggle",
+    "readingJa": "tougamae",
+    "category": "ACTION_ABSTRACT",
+    "position": "KAMAE",
+    "common": false,
+    "mnemonicVi": "Hai chiến binh đối diện giơ tay chuẩn bị tỉ thí.",
+    "mnemonicEn": "Two opponents facing off with arms raised to duel.",
+    "exampleKanji": [
+      "闘",
+      "鬧"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "門",
+        "radicalMeaningVi": "Khung",
+        "other": "豆",
+        "otherMeaningVi": "Đậu",
+        "result": "闘",
+        "resultMeaningVi": "Chiến đấu - Đấu"
+      }
+    ]
+  },
+  {
+    "number": 192,
+    "symbol": "鬯",
+    "variants": [],
+    "strokeCount": 10,
+    "sinoVietnamese": "Sưởng",
+    "meaningVi": "Rượu thơm tế lễ",
+    "meaningEn": "Sacrificial wine",
+    "readingJa": "chou / nioizake",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Chiếc vò ướp thảo mộc thơm dùng trong nghi lễ cổ đại.",
+    "mnemonicEn": "An aromatic herbal wine vessel used in ancient rites.",
+    "exampleKanji": [
+      "鬱"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "木",
+        "radicalMeaningVi": "Cây",
+        "other": "鬯",
+        "otherMeaningVi": "Rượu thơm",
+        "result": "鬱",
+        "resultMeaningVi": "Uất ức, rậm rạp - Uất"
+      }
+    ]
+  },
+  {
+    "number": 193,
+    "symbol": "鬲",
+    "variants": [],
+    "strokeCount": 10,
+    "sinoVietnamese": "Cách",
+    "meaningVi": "Cái vạc ba chân",
+    "meaningEn": "Cauldron, tripod",
+    "readingJa": "reki / kanae",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Chiếc vạc đồng ba chân cổ xưa dùng đun nấu lễ vật.",
+    "mnemonicEn": "An ancient bronze tripod cauldron for cooking.",
+    "exampleKanji": [
+      "隔",
+      "融"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "阝",
+        "radicalMeaningVi": "Đồi",
+        "other": "鬲",
+        "otherMeaningVi": "Vạc",
+        "result": "隔",
+        "resultMeaningVi": "Ngăn cách - Cách"
+      }
+    ]
+  },
+  {
+    "number": 194,
+    "symbol": "鬼",
+    "variants": [],
+    "strokeCount": 10,
+    "sinoVietnamese": "Quỷ",
+    "meaningVi": "Ma quỷ, tinh linh",
+    "meaningEn": "Ghost, demon",
+    "readingJa": "oni / kinyou",
+    "category": "ACTION_ABSTRACT",
+    "position": "NYO",
+    "common": false,
+    "mnemonicVi": "Chiếc mặt nạ đầu to kỳ bí của quỷ thần trong truyền thuyết.",
+    "mnemonicEn": "A large horned mask of a mythical spirit or oni.",
+    "exampleKanji": [
+      "鬼",
+      "魂",
+      "魔",
+      "魅",
+      "塊"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "云",
+        "radicalMeaningVi": "Mây",
+        "other": "鬼",
+        "otherMeaningVi": "Linh hồn",
+        "result": "魂",
+        "resultMeaningVi": "Tâm hồn - Hồn"
+      },
+      {
+        "radical": "麻",
+        "radicalMeaningVi": "Gai",
+        "other": "鬼",
+        "otherMeaningVi": "Quỷ",
+        "result": "魔",
+        "resultMeaningVi": "Ma thuật - Ma"
+      }
+    ]
+  },
+  {
+    "number": 195,
+    "symbol": "魚",
+    "variants": [],
+    "strokeCount": 11,
+    "sinoVietnamese": "Ngư",
+    "meaningVi": "Con cá",
+    "meaningEn": "Fish",
+    "readingJa": "uo / uohen / sakana",
+    "category": "ANIMALS_CREATURES",
+    "position": "HEN",
+    "common": true,
+    "mnemonicVi": "Đầu cá, thân có vảy hình ô ruộng và chiếc đuôi bốn nét vẫy nước.",
+    "mnemonicEn": "A fish with pointed head, scaled body, and four tail-fin strokes.",
+    "exampleKanji": [
+      "魚",
+      "鮮",
+      "鯨",
+      "漁",
+      "鮭"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "魚",
+        "radicalMeaningVi": "Cá",
+        "other": "羊",
+        "otherMeaningVi": "Cừu",
+        "result": "鮮",
+        "resultMeaningVi": "Tươi ngon - Tiên"
+      },
+      {
+        "radical": "氵",
+        "radicalMeaningVi": "Nước",
+        "other": "魚",
+        "otherMeaningVi": "Cá",
+        "result": "漁",
+        "resultMeaningVi": "Đánh cá - Ngư"
+      }
+    ]
+  },
+  {
+    "number": 196,
+    "symbol": "鳥",
+    "variants": [],
+    "strokeCount": 11,
+    "sinoVietnamese": "Điểu",
+    "meaningVi": "Loài chim",
+    "meaningEn": "Bird",
+    "readingJa": "tori / torihen",
+    "category": "ANIMALS_CREATURES",
+    "position": "TSUKURI",
+    "common": true,
+    "mnemonicVi": "Chú chim có mào, đôi mắt sáng và bộ đuôi lông dài thướt tha.",
+    "mnemonicEn": "A crested bird with bright eyes and long tail feathers.",
+    "exampleKanji": [
+      "鳥",
+      "鳴",
+      "島",
+      "鶴",
+      "鶏"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "口",
+        "radicalMeaningVi": "Miệng",
+        "other": "鳥",
+        "otherMeaningVi": "Chim",
+        "result": "鳴",
+        "resultMeaningVi": "Tiếng hót - Minh"
+      },
+      {
+        "radical": "山",
+        "radicalMeaningVi": "Núi",
+        "other": "鳥",
+        "otherMeaningVi": "Chim",
+        "result": "島",
+        "resultMeaningVi": "Hòn đảo - Đảo"
+      }
+    ]
+  },
+  {
+    "number": 197,
+    "symbol": "鹵",
+    "variants": [],
+    "strokeCount": 11,
+    "sinoVietnamese": "Lỗ",
+    "meaningVi": "Muối mặn, đất mặn",
+    "meaningEn": "Salt, alkali",
+    "readingJa": "ro / shio",
+    "category": "NATURE_WEATHER",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Hạt muối kết tinh lấp lánh trên ruộng muối ven biển.",
+    "mnemonicEn": "Salt crystals gleaming inside a coastal salt pan.",
+    "exampleKanji": [
+      "塩",
+      "虜",
+      "慮"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "土",
+        "radicalMeaningVi": "Đất",
+        "other": "鹵",
+        "otherMeaningVi": "Muối",
+        "result": "塩",
+        "resultMeaningVi": "Muối ăn - Diêm"
+      }
+    ]
+  },
+  {
+    "number": 198,
+    "symbol": "鹿",
+    "variants": [],
+    "strokeCount": 11,
+    "sinoVietnamese": "Lộc",
+    "meaningVi": "Con hươu, nai",
+    "meaningEn": "Deer",
+    "readingJa": "shika",
+    "category": "ANIMALS_CREATURES",
+    "position": "TARE",
+    "common": false,
+    "mnemonicVi": "Chú hươu thanh thoát với cặp gạc vươn cao trên đầu.",
+    "mnemonicEn": "A graceful deer crowned with branching antlers.",
+    "exampleKanji": [
+      "鹿",
+      "麗",
+      "麓",
+      "慶"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "鹿",
+        "radicalMeaningVi": "Hươu",
+        "other": "林",
+        "otherMeaningVi": "Rừng",
+        "result": "麓",
+        "resultMeaningVi": "Chân núi - Lộc"
+      }
+    ]
+  },
+  {
+    "number": 199,
+    "symbol": "麦",
+    "variants": [
+      "麥"
+    ],
+    "strokeCount": 11,
+    "sinoVietnamese": "Mạch",
+    "meaningVi": "Lúa mì, lúa mạch",
+    "meaningEn": "Wheat, barley",
+    "readingJa": "mugi / bakunyou",
+    "category": "PLANTS_BOTANY",
+    "position": "NYO",
+    "common": false,
+    "mnemonicVi": "Bông lúa mì trĩu hạt vươn cao trên cánh đồng mùa hạ.",
+    "mnemonicEn": "Golden ears of wheat swaying in a summer field.",
+    "exampleKanji": [
+      "麦",
+      "麺"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "麦",
+        "radicalMeaningVi": "Lúa mì",
+        "other": "面",
+        "otherMeaningVi": "Mặt",
+        "result": "麺",
+        "resultMeaningVi": "Mì sợi - Miến"
+      }
+    ]
+  },
+  {
+    "number": 200,
+    "symbol": "麻",
+    "variants": [],
+    "strokeCount": 11,
+    "sinoVietnamese": "Ma",
+    "meaningVi": "Cây gai, sợi đay",
+    "meaningEn": "Hemp, flax",
+    "readingJa": "asa / asakanmuri",
+    "category": "PLANTS_BOTANY",
+    "position": "TARE",
+    "common": false,
+    "mnemonicVi": "Hai khóm cây gai được phơi khô cẩn thận dưới mái hiên rộng.",
+    "mnemonicEn": "Two bundles of hemp plants drying under a broad shelter.",
+    "exampleKanji": [
+      "麻",
+      "磨",
+      "魔",
+      "摩"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "麻",
+        "radicalMeaningVi": "Cây gai",
+        "other": "石",
+        "otherMeaningVi": "Đá",
+        "result": "磨",
+        "resultMeaningVi": "Mài giũa - Ma"
+      },
+      {
+        "radical": "麻",
+        "radicalMeaningVi": "Cây gai",
+        "other": "手",
+        "otherMeaningVi": "Tay",
+        "result": "摩",
+        "resultMeaningVi": "Xoa bóp - Ma"
+      }
+    ]
+  },
+  {
+    "number": 201,
+    "symbol": "黄",
+    "variants": [
+      "黃"
+    ],
+    "strokeCount": 12,
+    "sinoVietnamese": "Hoàng",
+    "meaningVi": "Màu vàng rực",
+    "meaningEn": "Yellow",
+    "readingJa": "ki / kou",
+    "category": "NATURE_WEATHER",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Cánh đồng lúa chín vàng óng ánh dưới nắng thu.",
+    "mnemonicEn": "Golden fields of ripe grain glowing yellow in sunlight.",
+    "exampleKanji": [
+      "黄",
+      "横",
+      "広"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "木",
+        "radicalMeaningVi": "Gỗ",
+        "other": "黄",
+        "otherMeaningVi": "Vàng",
+        "result": "横",
+        "resultMeaningVi": "Ngang - Hoành"
+      }
+    ]
+  },
+  {
+    "number": 202,
+    "symbol": "黍",
+    "variants": [],
+    "strokeCount": 12,
+    "sinoVietnamese": "Thử",
+    "meaningVi": "Cây kê, lúa nếp",
+    "meaningEn": "Millet",
+    "readingJa": "kibi",
+    "category": "PLANTS_BOTANY",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Cây kê dẻo trồng gần nguồn nước mát lành.",
+    "mnemonicEn": "Sticky millet plants thriving beside clear water.",
+    "exampleKanji": [
+      "黎",
+      "粘"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "禾",
+        "radicalMeaningVi": "Lúa",
+        "other": "水",
+        "otherMeaningVi": "Nước",
+        "result": "黍",
+        "resultMeaningVi": "Cây kê - Thử"
+      }
+    ]
+  },
+  {
+    "number": 203,
+    "symbol": "黒",
+    "variants": [
+      "黑"
+    ],
+    "strokeCount": 12,
+    "sinoVietnamese": "Hắc",
+    "meaningVi": "Màu đen, bồ hóng",
+    "meaningEn": "Black",
+    "readingJa": "kuro",
+    "category": "NATURE_WEATHER",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Lớp muội khói đen bám lên ống khói phía trên ngọn lửa.",
+    "mnemonicEn": "Dark soot rising from flames to blacken a chimney.",
+    "exampleKanji": [
+      "黒",
+      "黙",
+      "墨",
+      "点",
+      "党"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "黒",
+        "radicalMeaningVi": "Đen",
+        "other": "土",
+        "otherMeaningVi": "Đất",
+        "result": "墨",
+        "resultMeaningVi": "Mực tàu - Mặc"
+      },
+      {
+        "radical": "黒",
+        "radicalMeaningVi": "Đen",
+        "other": "犬",
+        "otherMeaningVi": "Chó",
+        "result": "黙",
+        "resultMeaningVi": "Im lặng - Mặc"
+      }
+    ]
+  },
+  {
+    "number": 204,
+    "symbol": "黹",
+    "variants": [],
+    "strokeCount": 12,
+    "sinoVietnamese": "Chỉ",
+    "meaningVi": "Thêu thùa, may vá",
+    "meaningEn": "Embroidery",
+    "readingJa": "nuitori / fuchi",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Đường kim mũi chỉ thêu hoa văn tinh xảo trên tấm lụa.",
+    "mnemonicEn": "Fine needlework stitching decorative patterns onto silk.",
+    "exampleKanji": [
+      "黹"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "黹",
+        "radicalMeaningVi": "Thêu",
+        "other": "糸",
+        "otherMeaningVi": "Chỉ",
+        "result": "黹",
+        "resultMeaningVi": "Thêu thùa - Chỉ"
+      }
+    ]
+  },
+  {
+    "number": 205,
+    "symbol": "黽",
+    "variants": [],
+    "strokeCount": 13,
+    "sinoVietnamese": "Mãnh",
+    "meaningVi": "Con ếch, cố gắng",
+    "meaningEn": "Frog, amphibian",
+    "readingJa": "ben / kaeru",
+    "category": "ANIMALS_CREATURES",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Hình chú ếch xanh với bốn chân đang bật nhảy linh hoạt.",
+    "mnemonicEn": "A lively frog crouched with four legs ready to leap.",
+    "exampleKanji": [
+      "縄",
+      "蠅"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "糸",
+        "radicalMeaningVi": "Dây",
+        "other": "電",
+        "otherMeaningVi": "Chớp",
+        "result": "縄",
+        "resultMeaningVi": "Dây thừng - Thằng"
+      }
+    ]
+  },
+  {
+    "number": 206,
+    "symbol": "鼎",
+    "variants": [],
+    "strokeCount": 13,
+    "sinoVietnamese": "Đỉnh",
+    "meaningVi": "Cái đỉnh đồng ba chân",
+    "meaningEn": "Tripod cauldron",
+    "readingJa": "kanae / tei",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Chiếc đỉnh đồng uy nghi có hai tai và ba chân vững chãi.",
+    "mnemonicEn": "A stately ceremonial bronze tripod vessel with two handles.",
+    "exampleKanji": [
+      "鼎",
+      "貞"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "鼎",
+        "radicalMeaningVi": "Đỉnh đồng",
+        "other": "目",
+        "otherMeaningVi": "Mắt",
+        "result": "鼎",
+        "resultMeaningVi": "Đỉnh đồng - Đỉnh"
+      }
+    ]
+  },
+  {
+    "number": 207,
+    "symbol": "鼓",
+    "variants": [],
+    "strokeCount": 13,
+    "sinoVietnamese": "Cổ",
+    "meaningVi": "Cái trống",
+    "meaningEn": "Drum",
+    "readingJa": "tsuzumi / ko",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Chiếc trống da đặt trên giá gỗ cùng bàn tay cầm dùi đánh.",
+    "mnemonicEn": "A mounted drum with a hand holding a drumstick.",
+    "exampleKanji": [
+      "鼓",
+      "樹"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "壴",
+        "radicalMeaningVi": "Trống",
+        "other": "支",
+        "otherMeaningVi": "Dùi gõ",
+        "result": "鼓",
+        "resultMeaningVi": "Cái trống - Cổ"
+      }
+    ]
+  },
+  {
+    "number": 208,
+    "symbol": "鼠",
+    "variants": [],
+    "strokeCount": 13,
+    "sinoVietnamese": "Thử",
+    "meaningVi": "Con chuột",
+    "meaningEn": "Rat, mouse",
+    "readingJa": "nezumi",
+    "category": "ANIMALS_CREATURES",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Chú chuột nhỏ có hàm răng gặm nhấm và chiếc đuôi dài uốn cong.",
+    "mnemonicEn": "A nimble mouse with gnawing teeth and a long curving tail.",
+    "exampleKanji": [
+      "鼠",
+      "猟"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "臼",
+        "radicalMeaningVi": "Răng",
+        "other": "鼠",
+        "otherMeaningVi": "Chuột",
+        "result": "鼠",
+        "resultMeaningVi": "Con chuột - Thử"
+      }
+    ]
+  },
+  {
+    "number": 209,
+    "symbol": "鼻",
+    "variants": [],
+    "strokeCount": 14,
+    "sinoVietnamese": "Tỵ",
+    "meaningVi": "Cái mũi",
+    "meaningEn": "Nose",
+    "readingJa": "hana / hanahen",
+    "category": "PEOPLE_BODY",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Sống mũi phía trên giúp hít thở và cảm nhận hương thơm.",
+    "mnemonicEn": "A prominent nose at the top sensing scents and air.",
+    "exampleKanji": [
+      "鼻"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "自",
+        "radicalMeaningVi": "Mũi",
+        "other": "畀",
+        "otherMeaningVi": "Trao",
+        "result": "鼻",
+        "resultMeaningVi": "Cái mũi - Tỵ"
+      }
+    ]
+  },
+  {
+    "number": 210,
+    "symbol": "齊",
+    "variants": [
+      "斉"
+    ],
+    "strokeCount": 14,
+    "sinoVietnamese": "Tề",
+    "meaningVi": "Đều đặn, ngay ngắn",
+    "meaningEn": "Even, uniform",
+    "readingJa": "sei / hitoshii",
+    "category": "ACTION_ABSTRACT",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Những bông lúa mọc cao ngang bằng tăm tắp trên cánh đồng.",
+    "mnemonicEn": "Ears of grain standing perfectly level and uniform.",
+    "exampleKanji": [
+      "斉",
+      "済",
+      "剤",
+      "斎"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "氵",
+        "radicalMeaningVi": "Nước",
+        "other": "斉",
+        "otherMeaningVi": "Đều",
+        "result": "済",
+        "resultMeaningVi": "Hoàn thành - Tế"
+      }
+    ]
+  },
+  {
+    "number": 211,
+    "symbol": "歯",
+    "variants": [
+      "齒"
+    ],
+    "strokeCount": 15,
+    "sinoVietnamese": "Xỉ",
+    "meaningVi": "Hàm răng",
+    "meaningEn": "Tooth, age",
+    "readingJa": "ha / hahen",
+    "category": "PEOPLE_BODY",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Hàm răng đều đặn xếp thẳng hàng bên trong khuôn miệng.",
+    "mnemonicEn": "Neat rows of teeth aligned inside an open mouth.",
+    "exampleKanji": [
+      "歯",
+      "齢"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "歯",
+        "radicalMeaningVi": "Răng",
+        "other": "令",
+        "otherMeaningVi": "Tuổi",
+        "result": "齢",
+        "resultMeaningVi": "Tuổi tác - Linh"
+      }
+    ]
+  },
+  {
+    "number": 212,
+    "symbol": "龍",
+    "variants": [
+      "竜"
+    ],
+    "strokeCount": 16,
+    "sinoVietnamese": "Long",
+    "meaningVi": "Con rồng",
+    "meaningEn": "Dragon",
+    "readingJa": "ryuu / tatsu",
+    "category": "ANIMALS_CREATURES",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Thân rồng uốn lượn oai phong vươn cao giữa mây trời.",
+    "mnemonicEn": "A majestic serpentine dragon soaring through the clouds.",
+    "exampleKanji": [
+      "竜",
+      "滝",
+      "襲",
+      "籠"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "氵",
+        "radicalMeaningVi": "Nước",
+        "other": "竜",
+        "otherMeaningVi": "Rồng",
+        "result": "滝",
+        "resultMeaningVi": "Thác nước - Lang"
+      }
+    ]
+  },
+  {
+    "number": 213,
+    "symbol": "亀",
+    "variants": [
+      "龜"
+    ],
+    "strokeCount": 16,
+    "sinoVietnamese": "Quy",
+    "meaningVi": "Con rùa",
+    "meaningEn": "Turtle, tortoise",
+    "readingJa": "kame / ki",
+    "category": "ANIMALS_CREATURES",
+    "position": "STANDALONE",
+    "common": false,
+    "mnemonicVi": "Chú rùa chậm rãi với chiếc mai có hoa văn hình học đặc trưng.",
+    "mnemonicEn": "A tortoise carrying its patterned geometric shell.",
+    "exampleKanji": [
+      "亀",
+      "縄"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "亀",
+        "radicalMeaningVi": "Rùa",
+        "other": "一",
+        "otherMeaningVi": "Mai",
+        "result": "亀",
+        "resultMeaningVi": "Con rùa - Quy"
+      }
+    ]
+  },
+  {
+    "number": 214,
+    "symbol": "龠",
+    "variants": [],
+    "strokeCount": 17,
+    "sinoVietnamese": "Dược",
+    "meaningVi": "Ống sáo cổ",
+    "meaningEn": "Flute",
+    "readingJa": "yaku / fue",
+    "category": "DAILY_LIFE_TOOLS",
+    "position": "HEN",
+    "common": false,
+    "mnemonicVi": "Chùm ống sáo tre ghép đều nhau phát ra thanh âm trong trẻo.",
+    "mnemonicEn": "A traditional panpipe flute made of bound bamboo tubes.",
+    "exampleKanji": [
+      "躍",
+      "曜"
+    ],
+    "compositionFormulas": [
+      {
+        "radical": "足",
+        "radicalMeaningVi": "Chân",
+        "other": "翟",
+        "otherMeaningVi": "Lông",
+        "result": "躍",
+        "resultMeaningVi": "Nhảy vọt - Dược"
+      }
+    ]
+  }
+]

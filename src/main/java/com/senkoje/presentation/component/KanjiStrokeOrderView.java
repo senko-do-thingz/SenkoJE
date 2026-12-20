@@ -39,6 +39,11 @@ import javafx.util.Duration;
 public class KanjiStrokeOrderView extends VBox {
 
     public static final double CANVAS_SIZE = 180.0;
+    private static final double PLAY_PAUSE_FIXED_WIDTH = 104.0;
+    private static final double PREVIEW_COLUMN_FIXED_WIDTH = 286.0;
+    private static final double LABEL_ROW_HEIGHT = 20.0;
+    private static final double CONTROL_ROW_1_HEIGHT = 36.0;
+    private static final double CONTROL_ROW_2_HEIGHT = 34.0;
     private static final double KANJIVG_VIEWBOX = 109.0;
     private static final double CANVAS_PADDING = 12.0;
     private static final double DRAW_SCALE = (CANVAS_SIZE - 2.0 * CANVAS_PADDING) / KANJIVG_VIEWBOX;
@@ -64,8 +69,9 @@ public class KanjiStrokeOrderView extends VBox {
     private final Button resetButton;
     private final ToggleButton showStepsToggle;
     private final HBox controlsRow;
+    private final HBox stepsToggleRow;
     private final HBox workspaceRow;
-    private final VBox stepsSection;
+    private final VBox previewColumn;
     private final KanjiPracticeCanvas practiceCanvas;
     private final KanjiStrokeStepsStrip stepsStrip;
 
@@ -124,59 +130,83 @@ public class KanjiStrokeOrderView extends VBox {
 
         stepLabel = new Label();
         stepLabel.getStyleClass().add("kanji-stroke-step-label");
-        stepLabel.setWrapText(true);
+        stepLabel.setMinHeight(LABEL_ROW_HEIGHT);
+        stepLabel.setPrefHeight(LABEL_ROW_HEIGHT);
+        stepLabel.setMaxHeight(LABEL_ROW_HEIGHT);
+        stepLabel.setAlignment(Pos.CENTER_LEFT);
 
         unavailableLabel = new Label(localizationManager.get("kanji.stroke.unavailable"));
-        unavailableLabel.getStyleClass().add("muted-label");
+        unavailableLabel.getStyleClass().addAll("muted-label", "kanji-stroke-unavailable-label");
         unavailableLabel.setWrapText(true);
+        unavailableLabel.setAlignment(Pos.CENTER);
+        unavailableLabel.setMaxWidth(Double.MAX_VALUE);
         unavailableLabel.setVisible(false);
         unavailableLabel.setManaged(false);
 
         playPauseButton = new Button(localizationManager.get("kanji.stroke.play"));
         playPauseButton.getStyleClass().add("primary-button");
+        playPauseButton.setMinWidth(PLAY_PAUSE_FIXED_WIDTH);
+        playPauseButton.setPrefWidth(PLAY_PAUSE_FIXED_WIDTH);
+        playPauseButton.setMaxWidth(PLAY_PAUSE_FIXED_WIDTH);
+        playPauseButton.setAlignment(Pos.CENTER);
         playPauseButton.setOnAction(event -> togglePlayPause());
 
         prevButton = new Button("<");
         prevButton.getStyleClass().add("secondary-button");
+        prevButton.setMinWidth(34.0);
+        prevButton.setPrefWidth(34.0);
         prevButton.setTooltip(new Tooltip(localizationManager.get("kanji.stroke.previous")));
         prevButton.setOnAction(event -> stepPrevious());
 
         nextButton = new Button(">");
         nextButton.getStyleClass().add("secondary-button");
+        nextButton.setMinWidth(34.0);
+        nextButton.setPrefWidth(34.0);
         nextButton.setTooltip(new Tooltip(localizationManager.get("kanji.stroke.next")));
         nextButton.setOnAction(event -> stepNext());
 
         resetButton = new Button(localizationManager.get("kanji.stroke.reset"));
         resetButton.getStyleClass().add("secondary-button");
+        resetButton.setMinWidth(javafx.scene.layout.Region.USE_PREF_SIZE);
         resetButton.setOnAction(event -> reset());
 
-        // Nhóm nút điều khiển dành riêng cho trình phát hoạt ảnh nét viết (dùng HBox để không kéo rộng cột trái khi phóng to)
+        // Hàng 1 cột trái: cố định chiều cao 36px để thẳng hàng với hộp kiểm "Nét mờ gợi ý" ở cột phải
         controlsRow = new HBox(6, playPauseButton, prevButton, nextButton, resetButton);
         controlsRow.setAlignment(Pos.CENTER_LEFT);
+        controlsRow.setMinHeight(CONTROL_ROW_1_HEIGHT);
+        controlsRow.setPrefHeight(CONTROL_ROW_1_HEIGHT);
+        controlsRow.setMaxHeight(CONTROL_ROW_1_HEIGHT);
 
-        VBox previewColumn = new VBox(8, stepLabel, canvasPane, controlsRow);
-        previewColumn.setAlignment(Pos.TOP_LEFT);
-
-        // Bảng trắng luyện viết tay nằm gọn ngay bên phải khung xem thứ tự nét (không kéo giãn khi phóng to cửa sổ)
-        practiceCanvas = new KanjiPracticeCanvas(localizationManager);
-
-        workspaceRow = new HBox(28, previewColumn, practiceCanvas);
-        workspaceRow.setAlignment(Pos.TOP_LEFT);
-
-        // Khối dải bước viết kiểu Jisho.org tách riêng bên dưới, kèm nút bật/tắt độc lập
+        // Hàng 2 cột trái: nút "Hiện bước viết" cố định chiều cao 34px để thẳng hàng tuyệt đối với "Quay lại nét" / "Tẩy hết"
         showStepsToggle = new ToggleButton(localizationManager.get("kanji.stroke.showSteps"));
         showStepsToggle.getStyleClass().addAll("secondary-button", "kanji-steps-toggle");
         showStepsToggle.selectedProperty().addListener((obs, oldVal, newVal) -> updateStepsStripVisibility());
+
+        stepsToggleRow = new HBox(showStepsToggle);
+        stepsToggleRow.setAlignment(Pos.CENTER_LEFT);
+        stepsToggleRow.setMinHeight(CONTROL_ROW_2_HEIGHT);
+        stepsToggleRow.setPrefHeight(CONTROL_ROW_2_HEIGHT);
+        stepsToggleRow.setMaxHeight(CONTROL_ROW_2_HEIGHT);
+
+        // Cố định bề rộng cột trái để cột luyện viết tay bên phải không bao giờ dịch chuyển khi đổi Phát <-> Tạm dừng
+        previewColumn = new VBox(8, stepLabel, canvasPane, controlsRow, stepsToggleRow);
+        previewColumn.setAlignment(Pos.TOP_LEFT);
+        previewColumn.setMinWidth(PREVIEW_COLUMN_FIXED_WIDTH);
+        previewColumn.setPrefWidth(PREVIEW_COLUMN_FIXED_WIDTH);
+        previewColumn.setMaxWidth(PREVIEW_COLUMN_FIXED_WIDTH);
+
+        // Bảng luyện viết tay đồng bộ cùng chiều cao từng hàng với cột xem trước bên trái
+        practiceCanvas = new KanjiPracticeCanvas(localizationManager);
+
+        workspaceRow = new HBox(24, previewColumn, practiceCanvas);
+        workspaceRow.setAlignment(Pos.TOP_LEFT);
 
         stepsStrip = new KanjiStrokeStepsStrip();
         stepsStrip.setOnStepSelected(this::jumpToStroke);
         stepsStrip.setVisible(false);
         stepsStrip.setManaged(false);
 
-        stepsSection = new VBox(8, showStepsToggle, stepsStrip);
-        stepsSection.setAlignment(Pos.TOP_LEFT);
-
-        getChildren().addAll(headingLabel, workspaceRow, stepsSection, unavailableLabel);
+        getChildren().addAll(headingLabel, workspaceRow, stepsStrip, unavailableLabel);
 
         setStrokePaths(List.of());
     }
@@ -202,8 +232,8 @@ public class KanjiStrokeOrderView extends VBox {
             visibleStrokeCount = 0;
             workspaceRow.setVisible(false);
             workspaceRow.setManaged(false);
-            stepsSection.setVisible(false);
-            stepsSection.setManaged(false);
+            stepsStrip.setVisible(false);
+            stepsStrip.setManaged(false);
             unavailableLabel.setVisible(true);
             unavailableLabel.setManaged(true);
             updateStepsStripVisibility();
@@ -213,8 +243,6 @@ public class KanjiStrokeOrderView extends VBox {
 
         workspaceRow.setVisible(true);
         workspaceRow.setManaged(true);
-        stepsSection.setVisible(true);
-        stepsSection.setManaged(true);
         unavailableLabel.setVisible(false);
         unavailableLabel.setManaged(false);
 
@@ -374,6 +402,17 @@ public class KanjiStrokeOrderView extends VBox {
     }
 
     /**
+     * Tùy chỉnh thông báo hiển thị khi không có dữ liệu thứ tự nét viết (ví dụ ngữ cảnh bộ thủ thay vì chữ Hán).
+     *
+     * @param message nội dung thông báo thay thế
+     */
+    public void setUnavailableMessage(String message) {
+        if (message != null && !message.isBlank()) {
+            unavailableLabel.setText(message);
+        }
+    }
+
+    /**
      * Trả về nhãn thông báo khi không có dữ liệu thứ tự nét viết (phục vụ kiểm thử tự động).
      *
      * @return nhãn thông báo không khả dụng
@@ -437,6 +476,15 @@ public class KanjiStrokeOrderView extends VBox {
     }
 
     /**
+     * Trả về cột xem trước thứ tự nét bên trái (phục vụ kiểm thử cố định bố cục).
+     *
+     * @return VBox cột xem trước thứ tự nét
+     */
+    public VBox getPreviewColumn() {
+        return previewColumn;
+    }
+
+    /**
      * Trả về bảng trắng luyện viết tay tương tác (phục vụ kiểm thử tự động).
      *
      * @return thành phần KanjiPracticeCanvas
@@ -455,7 +503,7 @@ public class KanjiStrokeOrderView extends VBox {
     }
 
     private void updateStepsStripVisibility() {
-        boolean show = showStepsToggle.isSelected() && !strokePaths.isEmpty();
+        boolean show = showStepsToggle.isSelected() && strokePaths.size() > 1;
         MotionHelper.animateVisibility(stepsStrip, show);
     }
 
@@ -530,13 +578,29 @@ public class KanjiStrokeOrderView extends VBox {
 
     private void refreshControlsState() {
         int total = strokePaths.size();
+        boolean showMultiStrokeControls = total > 1;
         playPauseButton.setText(localizationManager.get(
                 playing ? "kanji.stroke.pause" : "kanji.stroke.play"));
         playPauseButton.setDisable(total == 0);
+        prevButton.setVisible(showMultiStrokeControls);
+        prevButton.setManaged(showMultiStrokeControls);
         prevButton.setDisable(total == 0 || visibleStrokeCount <= 1);
+        nextButton.setVisible(showMultiStrokeControls);
+        nextButton.setManaged(showMultiStrokeControls);
         nextButton.setDisable(total == 0 || visibleStrokeCount >= total);
+        resetButton.setVisible(showMultiStrokeControls);
+        resetButton.setManaged(showMultiStrokeControls);
         resetButton.setDisable(total == 0);
+        showStepsToggle.setVisible(showMultiStrokeControls);
+        showStepsToggle.setManaged(showMultiStrokeControls);
         showStepsToggle.setDisable(total == 0);
+        stepsToggleRow.setVisible(showMultiStrokeControls);
+        stepsToggleRow.setManaged(showMultiStrokeControls);
+        if (!showMultiStrokeControls) {
+            showStepsToggle.setSelected(false);
+            stepsStrip.setVisible(false);
+            stepsStrip.setManaged(false);
+        }
     }
 
     private static SVGPath createScaledSvgPath(String pathData) {

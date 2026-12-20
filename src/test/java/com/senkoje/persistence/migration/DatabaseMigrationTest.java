@@ -33,8 +33,8 @@ class DatabaseMigrationTest {
 
         MigrateResult result = migrator.migrate();
         assertTrue(result.success);
-        assertEquals(9, result.migrationsExecuted);
-        assertEquals("9", result.targetSchemaVersion);
+        assertEquals(10, result.migrationsExecuted);
+        assertEquals("10", result.targetSchemaVersion);
 
         Set<String> tables = new HashSet<>();
         Set<String> indexes = new HashSet<>();
@@ -68,6 +68,7 @@ class DatabaseMigrationTest {
                 "kanji_cache",
                 "dictionary_metadata",
                 "dictionary_entries",
+                "radical_progress",
                 "dictionary_entries_fts",
                 "installed_curriculum_packs",
                 "dictionary_online_cache"

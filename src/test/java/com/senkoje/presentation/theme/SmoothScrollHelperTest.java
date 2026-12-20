@@ -205,6 +205,14 @@ class SmoothScrollHelperTest {
 
             assertFalse(SmoothScrollHelper.isScrollPaneAnimating(scrollPane));
             assertEquals(previousTarget, scrollPane.getVvalue(), 1e-3);
+
+            // resetToTop phải hủy sạch quán tính và đưa ngay về đầu trang không còn targetVvalue tồn đọng
+            Event.fireEvent(scrollPane, createVerticalScrollEvent(scrollPane, -60.0));
+            assertTrue(SmoothScrollHelper.isScrollPaneAnimating(scrollPane));
+            SmoothScrollHelper.resetToTop(scrollPane);
+            assertFalse(SmoothScrollHelper.isScrollPaneAnimating(scrollPane));
+            assertEquals(0.0, scrollPane.getVvalue(), 1e-6);
+            assertEquals(0.0, SmoothScrollHelper.getScrollPaneTargetVvalue(scrollPane), 1e-6);
             return null;
         });
     }

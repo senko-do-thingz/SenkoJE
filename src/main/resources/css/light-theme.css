@@ -3017,19 +3017,303 @@
     -fx-text-fill: #BE185D;
 }
 
-/* Tab 3: Theo số nét - Light Mode */
-.radical-stroke-group-card {
+/* Tab 1: Học bộ thủ (2 cột kiểu Kanji) - Light Mode */
+.radical-study-sidebar {
+    -fx-background-color: transparent;
+}
+
+.radical-sidebar-progress-box {
     -fx-background-color: #FFFFFF;
     -fx-border-color: -senko-border;
-    -fx-border-radius: 16;
-    -fx-background-radius: 16;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 8 10 8 10;
+}
+
+.radical-sidebar-progress-text {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.radical-filter-mode-row {
+    -fx-background-color: #F1EAF6;
+    -fx-border-color: -senko-border;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 3;
+}
+
+.radical-filter-mode-pill {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+    -fx-text-fill: -senko-text-secondary;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 5 6 5 6;
+    -fx-cursor: hand;
+}
+
+.radical-filter-mode-pill:hover {
+    -fx-text-fill: -senko-text-primary;
+    -fx-background-color: rgba(236, 72, 153, 0.10);
+}
+
+.radical-filter-mode-pill-active,
+.radical-filter-mode-pill-active:hover {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #EC4899;
+    -fx-text-fill: #BE185D;
+}
+
+.radical-status-pill {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: -senko-border;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-text-fill: -senko-text-secondary;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 6 4 6;
+    -fx-cursor: hand;
+}
+
+.radical-status-pill:hover {
+    -fx-border-color: #EC4899;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.radical-status-pill-active,
+.radical-status-pill-active:hover {
+    -fx-background-color: #FFF1F6;
+    -fx-border-color: #EC4899;
+    -fx-text-fill: #BE185D;
+}
+
+.radical-study-tile {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1.2;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 6 7 7 7;
+    -fx-min-height: 78;
+}
+
+.radical-study-tile:hover {
+    -fx-border-color: #EC4899;
+    -fx-background-color: #FDF7FB;
+}
+
+.radical-study-tile:pressed {
+    -fx-background-color: #FCECF4;
+}
+
+.radical-study-tile-learned {
+    -fx-background-color: #FFF7FA;
+    -fx-border-color: #F4B4CE;
+}
+
+.radical-study-tile-selected,
+.radical-study-tile-selected:hover,
+.radical-study-tile-selected:pressed {
+    -fx-background-color: #FFF1F6;
+    -fx-border-color: #EC4899;
+    -fx-border-width: 1.8;
+}
+
+.radical-tile-meta {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-muted;
+}
+
+.radical-tile-dot {
+    -fx-min-width: 7;
+    -fx-pref-width: 7;
+    -fx-max-width: 7;
+    -fx-min-height: 7;
+    -fx-pref-height: 7;
+    -fx-max-height: 7;
+    -fx-background-radius: 999;
+}
+
+.radical-tile-glyph {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.radical-tile-name {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+.radical-study-tile-selected .radical-tile-name {
+    -fx-text-fill: #BE185D;
+}
+
+.radical-study-hero-card {
     -fx-padding: 14 16 14 16;
 }
 
-.radical-stroke-group-title {
-    -fx-font-size: 15px;
+.radical-study-hero-glyph {
+    -fx-font-size: 48px;
     -fx-font-weight: bold;
     -fx-text-fill: -senko-text-primary;
+    -fx-background-color: #FFF1F6;
+    -fx-border-color: #F4B4CE;
+    -fx-border-width: 1.4;
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-min-width: 82;
+    -fx-pref-width: 82;
+    -fx-min-height: 82;
+    -fx-pref-height: 82;
+    -fx-alignment: center;
+}
+
+.radical-variant-chip {
+    -fx-background-color: #FFF1F6;
+    -fx-border-color: #F4B4CE;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+    -fx-padding: 2 7 2 7;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #BE185D;
+}
+
+.radical-study-hero-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.radical-position-inline-badge {
+    -fx-background-color: #FFF1F6;
+    -fx-border-color: #F4B4CE;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 2 9 2 6;
+}
+
+.radical-position-inline-text {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #BE185D;
+}
+
+.radical-meta-prefix {
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+.radical-study-meaning {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #DB2777;
+}
+
+.radical-study-reading {
+    -fx-font-size: 13px;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.radical-study-learned-btn {
+    -fx-background-color: #FFF1F6;
+    -fx-border-color: #EC4899;
+    -fx-border-width: 1.3;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-text-fill: #BE185D;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 7 14 7 14;
+    -fx-cursor: hand;
+}
+
+.radical-study-learned-btn:hover {
+    -fx-background-color: #FCE7F3;
+    -fx-border-color: #DB2777;
+    -fx-text-fill: #9D174D;
+}
+
+.radical-study-learned-btn-active,
+.radical-study-learned-btn-active:hover {
+    -fx-background-color: -senko-cta-gradient;
+    -fx-border-color: transparent;
+    -fx-text-fill: #FFFFFF;
+}
+
+.radical-compact-info-card {
+    -fx-padding: 10 14 10 14;
+}
+
+.radical-mnemonic-body {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+.radical-formula-chip {
+    -fx-background-color: #F8F4FC;
+    -fx-border-color: -senko-border;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 5 9 5 9;
+}
+
+.radical-formula-chip-expr {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.radical-formula-chip-result {
+    -fx-background-color: #FFF1F6;
+    -fx-border-color: #EC4899;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+    -fx-padding: 2 8 2 8;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #DB2777;
+    -fx-cursor: hand;
+}
+
+.radical-formula-chip-result:hover {
+    -fx-background-color: #FCE7F3;
+    -fx-border-color: #DB2777;
+    -fx-text-fill: #9D174D;
+}
+
+.radical-formula-chip-caption {
+    -fx-font-size: 11px;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+.radical-example-chip {
+    -fx-background-color: #F8F4FC;
+    -fx-border-color: -senko-border;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-text-fill: -senko-text-primary;
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-min-width: 44;
+    -fx-min-height: 44;
+    -fx-padding: 4 10 4 10;
+    -fx-cursor: hand;
+}
+
+.radical-example-chip:hover {
+    -fx-background-color: #FFF1F6;
+    -fx-border-color: #EC4899;
+    -fx-text-fill: #BE185D;
 }
 
 .radical-group-mark-btn {
@@ -3038,9 +3322,9 @@
     -fx-border-radius: 9;
     -fx-background-radius: 9;
     -fx-text-fill: #BE185D;
-    -fx-font-size: 12px;
+    -fx-font-size: 11px;
     -fx-font-weight: bold;
-    -fx-padding: 5 12 5 12;
+    -fx-padding: 5 9 5 9;
     -fx-cursor: hand;
 }
 
@@ -3048,48 +3332,4 @@
     -fx-background-color: #FCE7F3;
     -fx-border-color: #EC4899;
     -fx-text-fill: #9D174D;
-}
-
-.radical-stroke-item-card {
-    -fx-background-color: #FAF7FD;
-    -fx-border-color: -senko-border;
-    -fx-border-width: 1.2;
-    -fx-border-radius: 13;
-    -fx-background-radius: 13;
-    -fx-padding: 10 12 10 12;
-    -fx-pref-width: 210;
-    -fx-min-width: 196;
-}
-
-.radical-stroke-item-card:hover {
-    -fx-border-color: #EC4899;
-}
-
-.radical-stroke-item-card-learned {
-    -fx-background-color: #FFF1F6;
-    -fx-border-color: #EC4899;
-}
-
-.radical-learned-toggle-btn {
-    -fx-background-color: #F1EAF6;
-    -fx-border-color: -senko-border;
-    -fx-border-radius: 999;
-    -fx-background-radius: 999;
-    -fx-text-fill: -senko-text-secondary;
-    -fx-font-size: 11px;
-    -fx-font-weight: bold;
-    -fx-padding: 3 9 3 9;
-    -fx-cursor: hand;
-}
-
-.radical-learned-toggle-btn:hover {
-    -fx-border-color: #EC4899;
-    -fx-text-fill: #BE185D;
-}
-
-.radical-learned-toggle-btn-active,
-.radical-learned-toggle-btn-active:hover {
-    -fx-background-color: -senko-cta-gradient;
-    -fx-border-color: transparent;
-    -fx-text-fill: #FFFFFF;
 }

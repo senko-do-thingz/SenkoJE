@@ -124,6 +124,20 @@ public class KanjiLookupService {
     }
 
     /**
+     * Tra cứu danh sách đường dẫn SVG thứ tự nét viết tay ngoại tuyến (KanjiVG) cho một ký tự Kanji hoặc bộ thủ.
+     *
+     * @param kanjiChar ký tự cần lấy thứ tự nét viết
+     * @return danh sách bất biến các chuỗi đường dẫn SVG, hoặc rỗng nếu không có dữ liệu
+     */
+    public List<String> findStrokePaths(String kanjiChar) {
+        String normalized = normalizeKanji(kanjiChar);
+        if (normalized == null) {
+            return List.of();
+        }
+        return offlineDatasetService.findStrokePaths(normalized);
+    }
+
+    /**
      * Kiểm tra tùy chọn tra cứu Kanji trực tuyến có đang được người dùng bật hay không.
      *
      * @return true nếu được phép gọi API trực tuyến

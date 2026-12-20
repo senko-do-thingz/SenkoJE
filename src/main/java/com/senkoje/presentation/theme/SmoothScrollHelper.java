@@ -123,6 +123,24 @@ public final class SmoothScrollHelper {
     }
 
     /**
+     * Dừng mọi quán tính cuộn đang chạy và đặt sạch khung cuộn về đầu trang (vvalue = vmin)
+     * mà không còn tồn đọng targetVvalue cũ khi chuyển mục hoặc đổi bộ lọc.
+     *
+     * @param scrollPane khung cuộn cần đặt lại vị trí
+     */
+    public static void resetToTop(ScrollPane scrollPane) {
+        if (scrollPane == null) {
+            return;
+        }
+        Object raw = scrollPane.getProperties().get(SCROLL_PANE_STATE_KEY);
+        if (raw instanceof ScrollPaneSmoothState state) {
+            state.resetToTop();
+        } else {
+            scrollPane.setVvalue(scrollPane.getVmin());
+        }
+    }
+
+    /**
      * Bước một khung nội suy thử nghiệm cho ScrollPane (dùng trong kiểm thử đơn vị xác định).
      */
     static boolean stepScrollPaneFrame(ScrollPane scrollPane, double dtSeconds) {
@@ -521,6 +539,20 @@ public final class SmoothScrollHelper {
             lastNanos = 0L;
             targetVvalue = scrollPane.getVvalue();
             timer.stop();
+        }
+
+        private void resetToTop() {
+            active = false;
+            lastNanos = 0L;
+            timer.stop();
+            double top = scrollPane.getVmin();
+            targetVvalue = top;
+            updatingFromTimer = true;
+            try {
+                scrollPane.setVvalue(top);
+            } finally {
+                updatingFromTimer = false;
+            }
         }
 
         private boolean stepFrame(double rawDtSeconds) {

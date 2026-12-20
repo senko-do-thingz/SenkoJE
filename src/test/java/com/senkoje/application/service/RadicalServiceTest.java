@@ -125,6 +125,10 @@ class RadicalServiceTest {
         RadicalDashboardSummary afterMark = service.getDashboardSummary();
         assertEquals(6, afterMark.masteredCount());
         assertEquals(208, afterMark.unlearnedCount());
+        int sumCategoryMastered = afterMark.categories().stream()
+                .mapToInt(RadicalService.RadicalCategorySummary::masteredCount)
+                .sum();
+        assertEquals(6, sumCategoryMastered, "Tổng số bộ đã học theo 6 chủ đề phải khớp chính xác 6");
         assertTrue(service.queryRadicals(new RadicalQuery(null, null, 1, null, false, ""))
                 .stream().allMatch(item -> item.status() == RadicalMasteryStatus.MASTERED));
 
@@ -133,6 +137,10 @@ class RadicalServiceTest {
         RadicalDashboardSummary afterReset = service.getDashboardSummary();
         assertEquals(0, afterReset.masteredCount());
         assertEquals(214, afterReset.unlearnedCount());
+        int sumCategoryAfterReset = afterReset.categories().stream()
+                .mapToInt(RadicalService.RadicalCategorySummary::masteredCount)
+                .sum();
+        assertEquals(0, sumCategoryAfterReset, "Tổng số bộ đã học theo 6 chủ đề phải quay về 0 sau khi đặt lại");
     }
 
     private RadicalService createService(Path dbPath, Instant fixedInstant) throws Exception {

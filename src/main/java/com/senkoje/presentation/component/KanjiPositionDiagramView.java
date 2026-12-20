@@ -227,6 +227,41 @@ public class KanjiPositionDiagramView extends VBox {
         drawPositionZone(gc, position, pad + 2.0, box - 4.0, fill, stroke, 1.0, 3.0);
     }
 
+    /**
+     * Vẽ biểu tượng thu nhỏ minh họa vị trí ghép chữ Kanji lên một Canvas kích thước tùy ý
+     * (tái sử dụng trong thẻ tiêu đề bộ thủ mà không cần cột sơ đồ cồng kềnh).
+     *
+     * @param canvas khung Canvas cần vẽ
+     * @param position vị trí giải phẫu cần tô sáng
+     * @param lightTheme true nếu đang bật Chế độ sáng
+     */
+    public static void drawCompactPositionBadge(Canvas canvas, RadicalPosition position, boolean lightTheme) {
+        if (canvas == null) {
+            return;
+        }
+        double size = Math.min(canvas.getWidth(), canvas.getHeight());
+        if (size <= 0.0) {
+            return;
+        }
+        RadicalPosition effective = position == null ? RadicalPosition.STANDALONE : position;
+        GraphicsContext gc = canvas.getGraphicsContext2D();
+        gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
+
+        double pad = 2.0;
+        double box = size - pad * 2.0;
+
+        gc.setFill(lightTheme ? Color.web("#FFF1F6") : Color.web("#261B34"));
+        gc.fillRoundRect(pad, pad, box, box, 4.0, 4.0);
+
+        gc.setStroke(lightTheme ? Color.web("#EC4899") : Color.web("#FF6B9D"));
+        gc.setLineWidth(1.2);
+        gc.strokeRoundRect(pad, pad, box, box, 4.0, 4.0);
+
+        Color fill = lightTheme ? Color.rgb(236, 72, 153, 0.36) : Color.rgb(255, 107, 157, 0.45);
+        Color stroke = lightTheme ? Color.web("#DB2777") : Color.web("#FF88B1");
+        drawPositionZoneStatic(gc, effective, pad + 1.5, box - 3.0, fill, stroke, 0.9, 2.5, lightTheme);
+    }
+
     private void drawPositionZone(
             GraphicsContext gc,
             RadicalPosition position,
@@ -236,6 +271,20 @@ public class KanjiPositionDiagramView extends VBox {
             Color stroke,
             double lineWidth,
             double radius
+    ) {
+        drawPositionZoneStatic(gc, position, pad, box, fill, stroke, lineWidth, radius, lightTheme);
+    }
+
+    private static void drawPositionZoneStatic(
+            GraphicsContext gc,
+            RadicalPosition position,
+            double pad,
+            double box,
+            Color fill,
+            Color stroke,
+            double lineWidth,
+            double radius,
+            boolean lightTheme
     ) {
         gc.setFill(fill);
         gc.setStroke(stroke);

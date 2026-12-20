@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.canvas.Canvas?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
@@ -21,11 +22,11 @@
       fx:controller="com.senkoje.presentation.controller.RadicalsController"
       fx:id="rootPane"
       styleClass="screen-container"
-      spacing="12">
+      spacing="10">
 
     <!-- Đầu trang 214 Bộ thủ Khang Hy -->
     <HBox alignment="CENTER_LEFT" spacing="16">
-        <VBox spacing="4" HBox.hgrow="ALWAYS">
+        <VBox spacing="2" HBox.hgrow="ALWAYS">
             <Label fx:id="titleLabel" styleClass="screen-title"/>
             <Label fx:id="subtitleLabel" styleClass="screen-subtitle" wrapText="true"/>
         </VBox>
@@ -35,12 +36,13 @@
         </HBox>
     </HBox>
 
-    <!-- Thanh chuyển đổi 3 chế độ: Tổng quan & Chủ đề / Giải phẫu 7 vị trí / Theo số nét -->
+    <!-- Thanh chuyển đổi 2 tab gọn gàng: Học bộ thủ (mặc định) / Tổng quan -->
     <HBox alignment="CENTER_LEFT" spacing="10">
         <HBox styleClass="radical-mode-switcher" spacing="6" alignment="CENTER_LEFT">
-            <Button fx:id="overviewTabButton" styleClass="radical-mode-tab" onAction="#handleShowOverviewTab"/>
-            <Button fx:id="anatomyTabButton" styleClass="radical-mode-tab" onAction="#handleShowAnatomyTab"/>
-            <Button fx:id="byStrokeTabButton" styleClass="radical-mode-tab" onAction="#handleShowByStrokeTab"/>
+            <Button fx:id="studyTabButton" styleClass="radical-mode-tab, radical-mode-tab-active"
+                    onAction="#handleShowStudyTab"/>
+            <Button fx:id="overviewTabButton" styleClass="radical-mode-tab"
+                    onAction="#handleShowOverviewTab"/>
         </HBox>
         <Region HBox.hgrow="ALWAYS"/>
         <Label fx:id="statusMessageLabel" styleClass="status-banner" visible="false" managed="false"/>
@@ -49,8 +51,172 @@
     <!-- Vùng nội dung chính chứa 2 tab -->
     <StackPane fx:id="tabContentHost" VBox.vgrow="ALWAYS">
 
-        <!-- TAB 1: Tổng quan & Chủ đề (Concept 4 Bento Dashboard) -->
-        <ScrollPane fx:id="overviewScrollPane" fitToWidth="true" styleClass="transparent-scroll-pane">
+        <!-- TAB 1 (Mặc định): Học bộ thủ (2 cột kiểu phòng học Kanji) -->
+        <SplitPane fx:id="studySplitPane" dividerPositions="0.31" styleClass="radical-split-pane">
+
+            <!-- Cột trái (~31%): Thanh tiến độ gọn + Bộ lọc 1 tầng + Lưới ô bộ thủ đồng đều -->
+            <VBox fx:id="studyLeftPane" spacing="8" styleClass="radical-study-sidebar" minWidth="270">
+                <padding>
+                    <Insets top="2" right="8" bottom="4" left="2"/>
+                </padding>
+
+                <!-- Dải tiến độ nhỏ gọn -->
+                <VBox spacing="5" styleClass="radical-sidebar-progress-box">
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Label fx:id="studyProgressLabel" styleClass="radical-sidebar-progress-text" HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="studyResultCountLabel" styleClass="radical-stroke-badge"/>
+                    </HBox>
+                    <ProgressBar fx:id="studyProgressBar" progress="0.0" maxWidth="Infinity"
+                                 styleClass="radical-pink-progress"/>
+                </VBox>
+
+                <!-- Ô tìm kiếm gọn -->
+                <TextField fx:id="studySearchField" styleClass="search-field"/>
+
+                <!-- Bộ chọn chế độ lọc 1 tầng: Số nét | Chủ đề | Vị trí -->
+                <HBox spacing="4" styleClass="radical-filter-mode-row" alignment="CENTER_LEFT">
+                    <Button fx:id="filterModeStrokeBtn" styleClass="radical-filter-mode-pill, radical-filter-mode-pill-active"
+                            maxWidth="Infinity" HBox.hgrow="ALWAYS" onAction="#handleSelectStrokeFilterMode"/>
+                    <Button fx:id="filterModeTopicBtn" styleClass="radical-filter-mode-pill"
+                            maxWidth="Infinity" HBox.hgrow="ALWAYS" onAction="#handleSelectTopicFilterMode"/>
+                    <Button fx:id="filterModePositionBtn" styleClass="radical-filter-mode-pill"
+                            maxWidth="Infinity" HBox.hgrow="ALWAYS" onAction="#handleSelectPositionFilterMode"/>
+                </HBox>
+
+                <!-- ComboBox chọn giá trị lọc + nút đánh dấu nhóm khi chọn nhóm cụ thể -->
+                <HBox spacing="6" alignment="CENTER_LEFT">
+                    <ComboBox fx:id="studyFilterComboBox" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="groupMarkLearnedButton" styleClass="radical-group-mark-btn"
+                            minWidth="-Infinity" visible="false" managed="false"
+                            onAction="#handleToggleGroupLearned"/>
+                </HBox>
+
+                <!-- Bộ lọc trạng thái gọn: Tất cả / Chưa học / Đã học -->
+                <HBox spacing="4" alignment="CENTER_LEFT">
+                    <Button fx:id="statusFilterAllBtn" styleClass="radical-status-pill, radical-status-pill-active"
+                            maxWidth="Infinity" HBox.hgrow="ALWAYS" onAction="#handleStatusFilterAll"/>
+                    <Button fx:id="statusFilterUnlearnedBtn" styleClass="radical-status-pill"
+                            maxWidth="Infinity" HBox.hgrow="ALWAYS" onAction="#handleStatusFilterUnlearned"/>
+                    <Button fx:id="statusFilterLearnedBtn" styleClass="radical-status-pill"
+                            maxWidth="Infinity" HBox.hgrow="ALWAYS" onAction="#handleStatusFilterLearned"/>
+                </HBox>
+
+                <!-- Vùng cuộn dọc duy nhất chứa lưới 3 cột đồng đều -->
+                <ScrollPane fx:id="studyListScrollPane" fitToWidth="true" VBox.vgrow="ALWAYS"
+                            hbarPolicy="NEVER" styleClass="transparent-scroll-pane">
+                    <VBox spacing="6">
+                        <padding>
+                            <Insets top="2" right="2" bottom="8" left="0"/>
+                        </padding>
+                        <GridPane fx:id="studyTileGridPane" hgap="7" vgap="7">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS"/>
+                                <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS"/>
+                                <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS"/>
+                            </columnConstraints>
+                        </GridPane>
+                        <Label fx:id="studyEmptyLabel" styleClass="empty-state-subtitle"
+                               wrapText="true" visible="false" managed="false"/>
+                    </VBox>
+                </ScrollPane>
+            </VBox>
+
+            <!-- Cột phải (~69%): Phòng học chi tiết + Thứ tự nét & Bảng tập viết tay -->
+            <ScrollPane fx:id="studyDetailScrollPane" fitToWidth="true" hbarPolicy="NEVER"
+                        styleClass="transparent-scroll-pane">
+                <VBox fx:id="studyDetailBox" spacing="12">
+                    <padding>
+                        <Insets top="2" right="8" bottom="16" left="10"/>
+                    </padding>
+
+                    <!-- Khối Hero: Ký tự lớn + Tiêu đề + Nghĩa + Cách đọc + Nút hành động -->
+                    <VBox styleClass="card-panel, radical-study-hero-card" spacing="10">
+                        <HBox alignment="TOP_LEFT" spacing="16">
+                            <!-- Ký tự bộ thủ lớn + biến thể -->
+                            <VBox alignment="CENTER" spacing="6">
+                                <Label fx:id="studyHeroGlyphLabel"
+                                       styleClass="radical-study-hero-glyph, japanese-text"/>
+                                <FlowPane fx:id="studyVariantsPane" hgap="4" vgap="4"
+                                          alignment="CENTER" prefWrapLength="92"
+                                          visible="false" managed="false"/>
+                            </VBox>
+
+                            <!-- Thông tin trung tâm -->
+                            <VBox spacing="6" HBox.hgrow="ALWAYS" minWidth="0">
+                                <HBox alignment="CENTER_LEFT" spacing="8">
+                                    <Label fx:id="studyHeroTitleLabel" styleClass="radical-study-hero-title"/>
+                                    <Label fx:id="studyHeroStrokeBadge" styleClass="radical-stroke-badge"/>
+                                    <HBox fx:id="studyPositionBadgeBox" alignment="CENTER_LEFT" spacing="5"
+                                          styleClass="radical-position-inline-badge">
+                                        <Canvas fx:id="studyPositionMiniCanvas" width="18" height="18"/>
+                                        <Label fx:id="studyHeroPositionLabel" styleClass="radical-position-inline-text"/>
+                                    </HBox>
+                                </HBox>
+
+                                <!-- Nghĩa Việt + Anh nội tuyến -->
+                                <HBox alignment="CENTER_LEFT" spacing="6" minWidth="0">
+                                    <Label fx:id="studyMeaningPrefixLabel" styleClass="radical-meta-prefix"
+                                           minWidth="-Infinity"/>
+                                    <Label fx:id="studyMeaningValueLabel" styleClass="radical-study-meaning"
+                                           wrapText="true" minHeight="-Infinity"/>
+                                    <Label fx:id="studyMeaningEnTag" text="EN"
+                                           styleClass="inline-meaning-lang-tag" minWidth="-Infinity"
+                                           visible="false" managed="false"/>
+                                    <Label fx:id="studyMeaningEnLabel" styleClass="dictionary-secondary-meaning"
+                                           wrapText="true" minHeight="-Infinity"
+                                           visible="false" managed="false"/>
+                                </HBox>
+
+                                <!-- Cách đọc tiếng Nhật -->
+                                <HBox alignment="CENTER_LEFT" spacing="6" minWidth="0">
+                                    <Label fx:id="studyReadingPrefixLabel" styleClass="radical-meta-prefix"
+                                           minWidth="-Infinity"/>
+                                    <Label fx:id="studyReadingValueLabel" styleClass="radical-study-reading"
+                                           wrapText="true" minHeight="-Infinity"/>
+                                </HBox>
+                            </VBox>
+
+                            <!-- Nút hành động căn phải -->
+                            <VBox alignment="TOP_RIGHT" spacing="8" minWidth="-Infinity">
+                                <Button fx:id="studyToggleLearnedButton" styleClass="radical-study-learned-btn"
+                                        minWidth="148" onAction="#handleToggleSelectedLearned"/>
+                                <Button fx:id="studyAddToDeckButton" styleClass="secondary-button"
+                                        minWidth="148" onAction="#handleAddSelectedToDeck"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Hàng gọn 1 dòng: Mẹo ghi nhớ + Công thức ghép chữ -->
+                    <HBox spacing="12" fillHeight="true">
+                        <VBox fx:id="studyMnemonicCard" styleClass="card-panel, radical-compact-info-card"
+                              spacing="6" HBox.hgrow="ALWAYS" prefWidth="260" minWidth="0">
+                            <Label fx:id="studyMnemonicHeadingLabel" styleClass="study-detail-heading"/>
+                            <Label fx:id="studyMnemonicValueLabel" styleClass="radical-mnemonic-body"
+                                   wrapText="true" minHeight="-Infinity"/>
+                        </VBox>
+
+                        <VBox fx:id="studyFormulasCard" styleClass="card-panel, radical-compact-info-card"
+                              spacing="6" HBox.hgrow="ALWAYS" prefWidth="300" minWidth="0">
+                            <Label fx:id="studyFormulasHeadingLabel" styleClass="study-detail-heading"/>
+                            <FlowPane fx:id="studyFormulasPane" hgap="8" vgap="6"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- Thứ tự nét viết & Bảng tập viết tay (tái sử dụng trực tiếp KanjiStrokeOrderView) -->
+                    <VBox fx:id="studyStrokeOrderHost" spacing="0"/>
+
+                    <!-- Chữ Kanji tiêu biểu -->
+                    <VBox styleClass="card-panel, radical-compact-info-card" spacing="8">
+                        <Label fx:id="studyExampleKanjiHeadingLabel" styleClass="study-detail-heading"/>
+                        <FlowPane fx:id="studyExampleKanjiPane" hgap="8" vgap="8"/>
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+        </SplitPane>
+
+        <!-- TAB 2: Tổng quan (Bento gọn vừa khít 1280x720) -->
+        <ScrollPane fx:id="overviewScrollPane" fitToWidth="true" hbarPolicy="NEVER"
+                    styleClass="transparent-scroll-pane" visible="false" managed="false">
             <VBox fx:id="overviewContentBox" spacing="9">
                 <padding>
                     <Insets top="0" right="4" bottom="6" left="2"/>
@@ -84,20 +250,19 @@
                     </VBox>
 
                     <!-- Thẻ 2: Cần ôn / Đang học -->
-                    <VBox styleClass="card-panel, radical-bento-stat-card" spacing="10" HBox.hgrow="ALWAYS" prefWidth="260">
+                    <VBox styleClass="card-panel, radical-bento-stat-card" spacing="8" HBox.hgrow="ALWAYS" prefWidth="260">
                         <Label fx:id="learningCardTitleLabel" styleClass="card-title"/>
                         <Label fx:id="learningBigCountLabel" styleClass="radical-big-stat-number"/>
                         <Region VBox.vgrow="ALWAYS"/>
                         <HBox alignment="CENTER_LEFT" spacing="8">
                             <Label fx:id="learningCardCaptionLabel" styleClass="screen-subtitle" HBox.hgrow="ALWAYS"/>
                             <Button fx:id="continueLearningLink" styleClass="radical-inline-link-button"
-                                    minWidth="-Infinity"
-                                    onAction="#handleContinueLearning"/>
+                                    minWidth="-Infinity" onAction="#handleContinueLearning"/>
                         </HBox>
                     </VBox>
 
                     <!-- Thẻ 3: Mục tiêu 50 bộ thủ phổ biến -->
-                    <VBox styleClass="card-panel, radical-bento-stat-card" spacing="10" HBox.hgrow="ALWAYS" prefWidth="260">
+                    <VBox styleClass="card-panel, radical-bento-stat-card" spacing="8" HBox.hgrow="ALWAYS" prefWidth="260">
                         <Label fx:id="milestoneCardTitleLabel" styleClass="card-title"/>
                         <Region VBox.vgrow="ALWAYS"/>
                         <HBox alignment="CENTER_RIGHT">
@@ -109,20 +274,9 @@
                     </VBox>
                 </HBox>
 
-                <!-- Khối Bộ sưu tập 6 chủ đề (mặc định hiển thị) -->
-                <VBox fx:id="collectionsSectionBox" spacing="8">
-                    <HBox alignment="CENTER_LEFT" spacing="10">
-                        <Label fx:id="collectionsHeadingLabel" styleClass="section-heading" HBox.hgrow="ALWAYS"/>
-                        <HBox spacing="6" alignment="CENTER_RIGHT">
-                            <Button fx:id="quickAllTopicsButton" styleClass="radical-quick-pill, radical-quick-pill-active"
-                                    onAction="#handleShowCategoriesOverview"/>
-                            <Button fx:id="quickAll214Button" styleClass="radical-quick-pill"
-                                    onAction="#handleOpenAll214List"/>
-                            <Button fx:id="quickCommonButton" styleClass="radical-quick-pill"
-                                    onAction="#handleOpenCommonList"/>
-                        </HBox>
-                    </HBox>
-
+                <!-- Khối Bộ sưu tập 6 chủ đề -->
+                <VBox fx:id="collectionsSectionBox" spacing="7">
+                    <Label fx:id="collectionsHeadingLabel" styleClass="section-heading"/>
                     <GridPane fx:id="categoryGridPane" hgap="12" vgap="9">
                         <columnConstraints>
                             <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS"/>
@@ -132,132 +286,12 @@
                     </GridPane>
                 </VBox>
 
-                <!-- Khối danh sách bộ thủ chi tiết khi mở 1 chủ đề / Bảng tra 214 / Bộ phổ biến -->
-                <VBox fx:id="categoryDrillDownBox" spacing="12" visible="false" managed="false">
-                    <HBox alignment="CENTER_LEFT" spacing="10">
-                        <Button fx:id="backToCategoriesButton" styleClass="secondary-button"
-                                onAction="#handleShowCategoriesOverview"/>
-                        <Label fx:id="drillDownTitleLabel" styleClass="section-heading" HBox.hgrow="ALWAYS"/>
-                        <Label fx:id="drillDownCountLabel" styleClass="badge-pill"/>
-                    </HBox>
-                    <HBox alignment="CENTER_LEFT" spacing="10">
-                        <TextField fx:id="drillDownSearchField" styleClass="search-field" HBox.hgrow="ALWAYS"/>
-                        <ComboBox fx:id="drillDownStrokeFilter" prefWidth="136"/>
-                        <ComboBox fx:id="drillDownStatusFilter" prefWidth="150"/>
-                    </HBox>
-                    <FlowPane fx:id="drillDownGridPane" hgap="12" vgap="12"/>
-                    <Label fx:id="drillDownEmptyLabel" styleClass="empty-state-subtitle" visible="false" managed="false"/>
-                </VBox>
-
                 <!-- Thanh Đang mở gần đây ở chân trang -->
                 <HBox fx:id="recentBarBox" styleClass="card-panel, radical-recent-bar" alignment="CENTER_LEFT" spacing="10">
                     <Label fx:id="recentHeadingLabel" styleClass="radical-recent-heading"/>
-                    <FlowPane fx:id="recentPillsPane" hgap="8" vgap="8" HBox.hgrow="ALWAYS"/>
+                    <FlowPane fx:id="recentPillsPane" hgap="8" vgap="6" prefWrapLength="780" HBox.hgrow="ALWAYS"/>
                 </HBox>
             </VBox>
         </ScrollPane>
-
-        <!-- TAB 2: Giải phẫu 7 vị trí (Concept 2 Interactive Anatomy Explorer) -->
-        <VBox fx:id="anatomyPane" spacing="10" visible="false" managed="false">
-            <!-- Dải nút lọc 7 vị trí ghép chữ -->
-            <FlowPane fx:id="positionStripPane" hgap="6" vgap="6" styleClass="radical-position-strip"/>
-
-            <!-- Bố cục 2 cột: Trái 39% (Sơ đồ + Công thức + Chi tiết) | Phải 61% (Lưới bộ thủ) -->
-            <SplitPane fx:id="anatomySplitPane" dividerPositions="0.39" VBox.vgrow="ALWAYS" styleClass="radical-split-pane">
-                <!-- Cột trái -->
-                <ScrollPane fx:id="anatomyLeftScrollPane" fitToWidth="true" styleClass="transparent-scroll-pane">
-                    <VBox fx:id="anatomyLeftBox" spacing="12">
-                        <padding>
-                            <Insets top="2" right="8" bottom="12" left="2"/>
-                        </padding>
-
-                        <!-- Thẻ sơ đồ giải phẫu 7 vị trí -->
-                        <VBox styleClass="card-panel" spacing="8">
-                            <HBox alignment="CENTER_LEFT" spacing="8">
-                                <Label fx:id="diagramCardTitleLabel" styleClass="card-title" HBox.hgrow="ALWAYS"/>
-                                <Label fx:id="diagramPositionBadge" styleClass="badge-pill"/>
-                            </HBox>
-                            <StackPane fx:id="diagramHostPane" alignment="CENTER"/>
-                        </VBox>
-
-                        <!-- Thẻ Công thức ghép chữ (hiển thị ngay dưới sơ đồ như Concept 2) -->
-                        <VBox fx:id="formulasCard" styleClass="card-panel" spacing="8">
-                            <Label fx:id="formulasCardTitleLabel" styleClass="card-title"/>
-                            <VBox fx:id="formulasListBox" spacing="8"/>
-                        </VBox>
-
-                        <!-- Thẻ chi tiết bộ thủ đang chọn + thanh thao tác -->
-                        <VBox fx:id="selectedDetailCard" styleClass="card-panel" spacing="10">
-                            <HBox alignment="CENTER_LEFT" spacing="12">
-                                <Label fx:id="selectedGlyphLabel" styleClass="radical-detail-glyph, japanese-text"/>
-                                <VBox spacing="3" HBox.hgrow="ALWAYS">
-                                    <HBox alignment="CENTER_LEFT" spacing="8">
-                                        <Label fx:id="selectedNameLabel" styleClass="radical-detail-name"/>
-                                        <Label fx:id="selectedNumberBadge" styleClass="radical-stroke-badge"/>
-                                        <Label fx:id="selectedStrokeBadge" styleClass="radical-stroke-badge"/>
-                                    </HBox>
-                                    <Label fx:id="selectedMeaningLabel" styleClass="radical-detail-meaning" wrapText="true"/>
-                                    <Label fx:id="selectedReadingLabel" styleClass="screen-subtitle" wrapText="true"/>
-                                </VBox>
-                            </HBox>
-                            <Label fx:id="selectedVariantsLabel" styleClass="radical-variants-label" visible="false" managed="false"/>
-                            <Label fx:id="selectedMnemonicLabel" styleClass="radical-mnemonic-label" wrapText="true"/>
-                            <HBox spacing="8" alignment="CENTER_LEFT">
-                                <Button fx:id="toggleMasteryButton" styleClass="secondary-button"
-                                        onAction="#handleToggleSelectedMastery"/>
-                                <Button fx:id="strokeOrderButton" styleClass="secondary-button"
-                                        onAction="#handleOpenStrokeOrder"/>
-                                <Button fx:id="addToDeckButton" styleClass="primary-button"
-                                        onAction="#handleAddSelectedToDeck"/>
-                            </HBox>
-                        </VBox>
-                    </VBox>
-                </ScrollPane>
-
-                <!-- Cột phải -->
-                <ScrollPane fx:id="anatomyRightScrollPane" fitToWidth="true" styleClass="transparent-scroll-pane">
-                    <VBox fx:id="anatomyRightBox" spacing="10">
-                        <padding>
-                            <Insets top="2" right="4" bottom="12" left="8"/>
-                        </padding>
-
-                        <HBox alignment="CENTER_LEFT" spacing="10">
-                            <Label fx:id="anatomyGridHeadingLabel" styleClass="section-heading" HBox.hgrow="ALWAYS"/>
-                            <Label fx:id="anatomyResultCountLabel" styleClass="badge-pill"/>
-                        </HBox>
-
-                        <HBox alignment="CENTER_LEFT" spacing="8">
-                            <TextField fx:id="anatomySearchField" styleClass="search-field" HBox.hgrow="ALWAYS"/>
-                            <ComboBox fx:id="anatomyStrokeFilter" prefWidth="128"/>
-                            <ComboBox fx:id="anatomyStatusFilter" prefWidth="142"/>
-                        </HBox>
-
-                        <FlowPane fx:id="anatomyGridPane" hgap="10" vgap="10"/>
-                        <Label fx:id="anatomyEmptyLabel" styleClass="empty-state-subtitle" visible="false" managed="false"/>
-                    </VBox>
-                </ScrollPane>
-            </SplitPane>
-        </VBox>
-
-        <!-- TAB 3: Theo số nét (Grouped by Stroke Count 1..17) -->
-        <VBox fx:id="byStrokePane" spacing="10" visible="false" managed="false">
-            <FlowPane fx:id="strokeStripPane" hgap="6" vgap="6" styleClass="radical-position-strip"/>
-
-            <HBox alignment="CENTER_LEFT" spacing="10">
-                <TextField fx:id="byStrokeSearchField" styleClass="search-field" HBox.hgrow="ALWAYS"/>
-                <ComboBox fx:id="byStrokeStatusFilter" prefWidth="156"/>
-                <Label fx:id="byStrokeCountBadge" styleClass="badge-pill"/>
-            </HBox>
-
-            <ScrollPane fx:id="byStrokeScrollPane" fitToWidth="true" VBox.vgrow="ALWAYS"
-                        styleClass="transparent-scroll-pane">
-                <VBox fx:id="byStrokeGroupsBox" spacing="12">
-                    <padding>
-                        <Insets top="2" right="4" bottom="12" left="2"/>
-                    </padding>
-                </VBox>
-            </ScrollPane>
-            <Label fx:id="byStrokeEmptyLabel" styleClass="empty-state-subtitle" visible="false" managed="false"/>
-        </VBox>
     </StackPane>
 </VBox>

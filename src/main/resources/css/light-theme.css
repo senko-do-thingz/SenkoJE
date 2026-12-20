@@ -1652,7 +1652,7 @@
 
 /* Bảng trắng luyện viết tay chữ Hán */
 .kanji-practice-canvas {
-    -fx-background-color: #FAF7FB;
+    -fx-background-color: #FFFFFF;
     -fx-border-color: -senko-border-strong;
     -fx-border-width: 1.5;
     -fx-border-radius: 12;

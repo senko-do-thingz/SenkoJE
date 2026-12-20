@@ -18,6 +18,7 @@ import com.senkoje.presentation.controller.RadicalsController.FilterOption;
 import com.senkoje.presentation.controller.RadicalsController.ViewMode;
 import com.senkoje.presentation.navigation.NavigationSection;
 import com.senkoje.presentation.theme.ThemeManager;
+import com.senkoje.presentation.view.RadicalDetailWindow;
 import java.awt.image.BufferedImage;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -64,6 +65,7 @@ class RadicalsViewUiTest {
             latch.countDown();
         }
         assertTrue(latch.await(15, TimeUnit.SECONDS), "JavaFX toolkit failed to start");
+        Platform.setImplicitExit(false);
     }
 
     @Test
@@ -202,17 +204,93 @@ class RadicalsViewUiTest {
                 assertEquals(mnemonicBounds.getHeight(), formulasBounds.getHeight(), 1.5,
                         "Thẻ Mẹo ghi nhớ và Công thức ghép chữ phải có cùng chiều cao");
 
-                // Kiểm tra 2 nút hành động Hero cùng bề rộng và thẳng cạnh phải
+                // Kiểm tra 3 nút hành động Hero cùng bề rộng và thẳng cạnh phải
+                Button popOutBtn = (Button) shellRootRef.get().lookup("#studyPopOutButton");
+                assertNotNull(popOutBtn);
                 Bounds learnedBounds = learnedBtn.localToScene(learnedBtn.getBoundsInLocal());
                 Bounds addDeckBounds = addDeckBtn.localToScene(addDeckBtn.getBoundsInLocal());
+                Bounds popOutBounds = popOutBtn.localToScene(popOutBtn.getBoundsInLocal());
                 assertEquals(learnedBounds.getWidth(), addDeckBounds.getWidth(), 1.0,
                         "Hai nút hành động Hero phải có cùng bề rộng");
+                assertEquals(learnedBounds.getWidth(), popOutBounds.getWidth(), 1.0,
+                        "Nút mở cửa sổ riêng phải có cùng bề rộng");
                 assertEquals(learnedBounds.getMaxX(), addDeckBounds.getMaxX(), 1.0,
                         "Hai nút hành động Hero phải thẳng cạnh phải");
+                assertEquals(learnedBounds.getMaxX(), popOutBounds.getMaxX(), 1.0,
+                        "Nút mở cửa sổ riêng phải thẳng cạnh phải");
+
+                // Kiểm tra cố định bề rộng Phát <-> Tạm dừng: cột luyện viết tay KHÔNG dịch chuyển quá 0.5px
+                double practiceXBefore = strokeView.getPracticeCanvas().localToScene(0, 0).getX();
+                Bounds previewBoundsBefore = strokeView.getPreviewColumn().localToScene(
+                        strokeView.getPreviewColumn().getBoundsInLocal());
+                double gapBefore = practiceXBefore - previewBoundsBefore.getMaxX();
+
+                // Kiểm tra Hiện bước viết và Quay lại nét / Tẩy hết thẳng hàng tâm ngang (<= 2.0px)
+                assertCenterLinesAligned(
+                        2.0,
+                        strokeView.getShowStepsToggle(),
+                        strokeView.getPracticeCanvas().getUndoButton(),
+                        strokeView.getPracticeCanvas().getClearButton()
+                );
+
+                // Xác minh nút Phát cố định rộng >= 100px để không cắt chữ ở cả Phát và Tạm dừng
+                assertTrue(strokeView.getPlayPauseButton().getWidth() >= 100.0);
+                assertEquals("Phát", strokeView.getPlayPauseButton().getText());
+
                 return null;
             });
 
             captureScreenshotIfRequested(sceneRef.get(), "radicals_study_dark.png");
+
+            // Cuộn xuống khối Thứ tự nét để ảnh radicals_stroke_* hiển thị trọn vẹn 2 hàng nút điều khiển
+            runOnFxThread(() -> {
+                javafx.scene.control.ScrollPane detailScroll =
+                        (javafx.scene.control.ScrollPane) shellRootRef.get().lookup("#studyDetailScrollPane");
+                if (detailScroll != null) {
+                    detailScroll.setVvalue(1.0);
+                }
+                shellRootRef.get().applyCss();
+                shellRootRef.get().layout();
+                return null;
+            });
+            captureScreenshotIfRequested(sceneRef.get(), "radicals_stroke_play_dark.png");
+
+            // Bấm Phát -> chuyển sang trạng thái Tạm dừng và xác minh bảng luyện viết tay đứng yên tuyệt đối
+            runOnFxThread(() -> {
+                KanjiStrokeOrderView strokeView = (KanjiStrokeOrderView) shellRootRef.get().lookup("#radicalStrokeOrderView");
+                double practiceXBefore = strokeView.getPracticeCanvas().localToScene(0, 0).getX();
+                Bounds previewBoundsBefore = strokeView.getPreviewColumn().localToScene(
+                        strokeView.getPreviewColumn().getBoundsInLocal());
+                double gapBefore = practiceXBefore - previewBoundsBefore.getMaxX();
+
+                strokeView.play();
+                shellRootRef.get().applyCss();
+                shellRootRef.get().layout();
+
+                assertEquals("Tạm dừng", strokeView.getPlayPauseButton().getText());
+                double practiceXAfter = strokeView.getPracticeCanvas().localToScene(0, 0).getX();
+                Bounds previewBoundsAfter = strokeView.getPreviewColumn().localToScene(
+                        strokeView.getPreviewColumn().getBoundsInLocal());
+                double gapAfter = practiceXAfter - previewBoundsAfter.getMaxX();
+
+                assertEquals(practiceXBefore, practiceXAfter, 0.5,
+                        "Vị trí X của bảng luyện viết tay không được dịch chuyển khi đổi Phát <-> Tạm dừng");
+                assertEquals(gapBefore, gapAfter, 0.5,
+                        "Khoảng cách giữa 2 khung vẽ không được thay đổi khi đổi Phát <-> Tạm dừng");
+                return null;
+            });
+
+            captureScreenshotIfRequested(sceneRef.get(), "radicals_stroke_pause_dark.png");
+
+            // Dừng hoạt ảnh trước khi chuyển bộ thủ khác và kiểm tra tách cửa sổ nổi đa cửa sổ
+            runOnFxThread(() -> {
+                KanjiStrokeOrderView strokeView = (KanjiStrokeOrderView) shellRootRef.get().lookup("#radicalStrokeOrderView");
+                strokeView.pause();
+                Button popOutBtn = (Button) shellRootRef.get().lookup("#studyPopOutButton");
+                popOutBtn.fire();
+                assertEquals(1, RadicalDetailWindow.getOpenWindowCount(), "Phải mở được cửa sổ riêng cho bộ #85");
+                return null;
+            });
 
             // Chọn bộ #214 (龠 - Dược, 17 nét, không có dữ liệu KanjiVG) để xác minh căn dòng Nghĩa + thông báo dự phòng sạch
             runOnFxThread(() -> {
@@ -254,6 +332,17 @@ class RadicalsViewUiTest {
             });
 
             captureScreenshotIfRequested(sceneRef.get(), "radicals_study_214_dark.png");
+
+            // Mở thêm cửa sổ riêng cho #214 song song với #85 rồi đóng sạch toàn bộ cửa sổ nổi
+            runOnFxThread(() -> {
+                Button popOutBtn = (Button) shellRootRef.get().lookup("#studyPopOutButton");
+                popOutBtn.fire();
+                assertEquals(2, RadicalDetailWindow.getOpenWindowCount(),
+                        "Phải hỗ trợ mở song song nhiều cửa sổ bộ thủ cùng lúc");
+                RadicalDetailWindow.closeAllOpenWindows();
+                assertEquals(0, RadicalDetailWindow.getOpenWindowCount());
+                return null;
+            });
 
             // Chuyển sang Tab 2 (Tổng quan - Bento) ở Dark Mode và chụp ảnh
             runOnFxThread(() -> {
@@ -344,6 +433,17 @@ class RadicalsViewUiTest {
             });
             Thread.sleep(150);
             captureScreenshotIfRequested(sceneRef.get(), "radicals_study_light.png");
+            runOnFxThread(() -> {
+                javafx.scene.control.ScrollPane detailScroll =
+                        (javafx.scene.control.ScrollPane) shellRootRef.get().lookup("#studyDetailScrollPane");
+                if (detailScroll != null) {
+                    detailScroll.setVvalue(1.0);
+                }
+                shellRootRef.get().applyCss();
+                shellRootRef.get().layout();
+                return null;
+            });
+            captureScreenshotIfRequested(sceneRef.get(), "radicals_stroke_play_light.png");
 
             // Chụp Tab 2 Tổng quan ở Light Mode (đã đồng bộ 10 / 214)
             runOnFxThread(() -> {

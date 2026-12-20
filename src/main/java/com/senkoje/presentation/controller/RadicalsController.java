@@ -34,6 +34,7 @@ import com.senkoje.presentation.theme.VectorIconHelper.Icon;
 import com.senkoje.presentation.util.BackgroundTaskExecutor;
 import com.senkoje.presentation.util.DialogHelper;
 import com.senkoje.presentation.view.KanjiDetailDialog;
+import com.senkoje.presentation.view.RadicalDetailWindow;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -270,6 +271,9 @@ public class RadicalsController implements RefreshableView {
 
     @FXML
     private Button studyAddToDeckButton;
+
+    @FXML
+    private Button studyPopOutButton;
 
     @FXML
     private VBox studyMnemonicCard;
@@ -562,6 +566,7 @@ public class RadicalsController implements RefreshableView {
                     if (updated != null) {
                         selectedRadical = updated;
                         renderSelectedRadicalDetail(updated);
+                        RadicalDetailWindow.syncMasteryStatus(updated.radical().number(), updated.status());
                     }
                     loadAllAsync(false);
                 },
@@ -604,7 +609,37 @@ public class RadicalsController implements RefreshableView {
         if (selectedRadical == null) {
             return;
         }
-        CardEditorDialog.CardPrefillData prefill = buildRadicalCardPrefill(selectedRadical.radical());
+        openAddToDeckForRadical(selectedRadical.radical());
+    }
+
+    /**
+     * Tách bộ thủ đang học ra cửa sổ nổi độc lập (hỗ trợ mở song song nhiều bộ thủ giống KanjiDetailDialog).
+     */
+    @FXML
+    public void handlePopOutSelectedRadical() {
+        if (selectedRadical == null) {
+            return;
+        }
+        Window owner = rootPane.getScene() == null ? null : rootPane.getScene().getWindow();
+        RadicalDetailWindow.show(
+                owner,
+                selectedRadical,
+                radicalService,
+                kanjiLookupService,
+                dictionaryLookupService,
+                localizationManager,
+                themeManager,
+                backgroundTaskExecutor,
+                this::openAddToDeckForRadical,
+                () -> loadAllAsync(false)
+        );
+    }
+
+    private void openAddToDeckForRadical(KangxiRadical radical) {
+        if (radical == null) {
+            return;
+        }
+        CardEditorDialog.CardPrefillData prefill = buildRadicalCardPrefill(radical);
         backgroundTaskExecutor.runAsync(
                 deckService::listAllDecks,
                 decks -> openAddToDeckDialog(decks, prefill),
@@ -824,6 +859,9 @@ public class RadicalsController implements RefreshableView {
         studyAddToDeckButton.setGraphic(VectorIconHelper.createIcon(Icon.PLUS, 13.0));
         studyAddToDeckButton.setContentDisplay(ContentDisplay.LEFT);
 
+        studyPopOutButton.setGraphic(VectorIconHelper.createIcon(Icon.EXTERNAL_LINK, 13.0));
+        studyPopOutButton.setContentDisplay(ContentDisplay.LEFT);
+
         MotionHelper.installTactileFeedback(startReviewButton);
         MotionHelper.installTactileFeedback(studyTabButton);
         MotionHelper.installTactileFeedback(overviewTabButton);
@@ -836,6 +874,7 @@ public class RadicalsController implements RefreshableView {
         MotionHelper.installTactileFeedback(groupMarkLearnedButton);
         MotionHelper.installTactileFeedback(studyToggleLearnedButton);
         MotionHelper.installTactileFeedback(studyAddToDeckButton);
+        MotionHelper.installTactileFeedback(studyPopOutButton);
         MotionHelper.installTactileFeedback(studyToggleEnglishButton);
         studyToggleEnglishButton.setTooltip(new Tooltip(localizationManager.get("radicals.study.toggleEnglishTooltip")));
     }
@@ -864,6 +903,7 @@ public class RadicalsController implements RefreshableView {
         localizationManager.bind(studyMeaningPrefixLabel, "radicals.study.meaningPrefix");
         localizationManager.bind(studyReadingPrefixLabel, "radicals.study.readingPrefix");
         localizationManager.bind(studyAddToDeckButton, "radicals.action.addToDeck");
+        localizationManager.bind(studyPopOutButton, "radicals.action.popOut");
         localizationManager.bind(studyMnemonicHeadingLabel, "radicals.study.mnemonicTitle");
         localizationManager.bind(studyFormulasHeadingLabel, "radicals.study.formulasTitle");
         localizationManager.bind(studyExampleKanjiHeadingLabel, "radicals.study.exampleKanjiTitle");

@@ -64,6 +64,10 @@ public class KanjiPracticeCanvas extends VBox {
 
         Label titleLabel = new Label(localizationManager.get("kanji.practice.title"));
         titleLabel.getStyleClass().add("kanji-stroke-step-label");
+        titleLabel.setMinHeight(20.0);
+        titleLabel.setPrefHeight(20.0);
+        titleLabel.setMaxHeight(20.0);
+        titleLabel.setAlignment(Pos.CENTER_LEFT);
 
         // Bề mặt bảng trắng 180x180 cắt gọn nghiêm ngặt trong khung viền
         canvasPane = new Pane();
@@ -103,6 +107,12 @@ public class KanjiPracticeCanvas extends VBox {
         traceGuideCheckBox.selectedProperty().addListener((obs, oldVal, newVal) ->
                 traceWatermarkGroup.setVisible(Boolean.TRUE.equals(newVal)));
 
+        HBox traceGuideRow = new HBox(traceGuideCheckBox);
+        traceGuideRow.setAlignment(Pos.CENTER_LEFT);
+        traceGuideRow.setMinHeight(36.0);
+        traceGuideRow.setPrefHeight(36.0);
+        traceGuideRow.setMaxHeight(36.0);
+
         undoButton = new Button(localizationManager.get("kanji.practice.undo"));
         undoButton.getStyleClass().add("secondary-button");
         undoButton.setOnAction(event -> undoLastStroke());
@@ -113,8 +123,11 @@ public class KanjiPracticeCanvas extends VBox {
 
         HBox actionButtons = new HBox(8, undoButton, clearButton);
         actionButtons.setAlignment(Pos.CENTER_LEFT);
+        actionButtons.setMinHeight(34.0);
+        actionButtons.setPrefHeight(34.0);
+        actionButtons.setMaxHeight(34.0);
 
-        getChildren().addAll(titleLabel, canvasPane, traceGuideCheckBox, actionButtons);
+        getChildren().addAll(titleLabel, canvasPane, traceGuideRow, actionButtons);
         refreshButtonStates();
     }
 

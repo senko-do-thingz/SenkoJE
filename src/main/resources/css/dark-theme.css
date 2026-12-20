@@ -1646,7 +1646,7 @@
 
 /* Bảng trắng luyện viết tay chữ Hán (nền sáng độ tương phản cao) */
 .kanji-practice-canvas {
-    -fx-background-color: #161321;
+    -fx-background-color: -senko-bg-elevated;
     -fx-border-color: -senko-border-strong;
     -fx-border-width: 1.5;
     -fx-border-radius: 12;

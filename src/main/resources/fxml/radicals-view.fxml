@@ -181,13 +181,16 @@
                             </VBox>
 
                             <!-- Nút hành động căn phải cùng bề rộng chuẩn -->
-                            <VBox alignment="CENTER_RIGHT" spacing="8" minWidth="-Infinity">
+                            <VBox alignment="CENTER_RIGHT" spacing="7" minWidth="-Infinity">
                                 <Button fx:id="studyToggleLearnedButton" styleClass="radical-study-learned-btn"
                                         alignment="CENTER" minWidth="156" prefWidth="156" maxWidth="156"
                                         onAction="#handleToggleSelectedLearned"/>
                                 <Button fx:id="studyAddToDeckButton" styleClass="secondary-button"
                                         alignment="CENTER" minWidth="156" prefWidth="156" maxWidth="156"
                                         onAction="#handleAddSelectedToDeck"/>
+                                <Button fx:id="studyPopOutButton" styleClass="secondary-button"
+                                        alignment="CENTER" minWidth="156" prefWidth="156" maxWidth="156"
+                                        onAction="#handlePopOutSelectedRadical"/>
                             </VBox>
                         </HBox>
                     </VBox>

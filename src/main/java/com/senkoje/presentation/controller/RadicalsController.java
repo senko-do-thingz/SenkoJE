@@ -56,6 +56,7 @@ import javafx.scene.control.ProgressBar;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.SplitPane;
 import javafx.scene.control.TextField;
+import javafx.scene.control.ToggleButton;
 import javafx.scene.control.Tooltip;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
@@ -244,13 +245,16 @@ public class RadicalsController implements RefreshableView {
     private Label studyHeroPositionLabel;
 
     @FXML
+    private HBox studyMeaningRow;
+
+    @FXML
     private Label studyMeaningPrefixLabel;
 
     @FXML
     private Label studyMeaningValueLabel;
 
     @FXML
-    private Label studyMeaningEnTag;
+    private ToggleButton studyToggleEnglishButton;
 
     @FXML
     private Label studyMeaningEnLabel;
@@ -529,6 +533,14 @@ public class RadicalsController implements RefreshableView {
     }
 
     /**
+     * Bật hoặc tắt hiển thị nghĩa tiếng Anh nội tuyến ngay trên dòng Nghĩa của thẻ Hero.
+     */
+    @FXML
+    public void handleToggleEnglishMeaning() {
+        updateEnglishMeaningVisibility();
+    }
+
+    /**
      * Đánh dấu Đã học / Chưa học cho bộ thủ đang chọn và đồng bộ tức thì toàn bộ màn hình.
      */
     @FXML
@@ -722,6 +734,7 @@ public class RadicalsController implements RefreshableView {
 
         this.strokeOrderView = new KanjiStrokeOrderView(localizationManager);
         this.strokeOrderView.setId("radicalStrokeOrderView");
+        this.strokeOrderView.setUnavailableMessage(localizationManager.get("radicals.stroke.unavailable"));
         studyStrokeOrderHost.getChildren().setAll(strokeOrderView);
     }
 
@@ -823,16 +836,13 @@ public class RadicalsController implements RefreshableView {
         MotionHelper.installTactileFeedback(groupMarkLearnedButton);
         MotionHelper.installTactileFeedback(studyToggleLearnedButton);
         MotionHelper.installTactileFeedback(studyAddToDeckButton);
+        MotionHelper.installTactileFeedback(studyToggleEnglishButton);
+        studyToggleEnglishButton.setTooltip(new Tooltip(localizationManager.get("radicals.study.toggleEnglishTooltip")));
     }
 
     private void setupSelectableLabels() {
-        SelectableTextHelper.makeSelectable(
-                studyHeroTitleLabel,
-                studyMeaningValueLabel,
-                studyMeaningEnLabel,
-                studyReadingValueLabel,
-                studyMnemonicValueLabel
-        );
+        // Chỉ gắn TextArea chọn văn bản cho đoạn Mẹo ghi nhớ nhiều dòng; giữ các nhãn một dòng trên Hero là Label thuần để căn đường tâm ngang tuyệt đối
+        SelectableTextHelper.makeSelectable(studyMnemonicValueLabel);
     }
 
     private void bindLocalizedLabels() {
@@ -873,6 +883,12 @@ public class RadicalsController implements RefreshableView {
 
     private void onLocaleChanged() {
         refreshComboBoxDisplay(studyFilterComboBox);
+        if (strokeOrderView != null) {
+            strokeOrderView.setUnavailableMessage(localizationManager.get("radicals.stroke.unavailable"));
+        }
+        if (studyToggleEnglishButton != null && studyToggleEnglishButton.getTooltip() != null) {
+            studyToggleEnglishButton.getTooltip().setText(localizationManager.get("radicals.study.toggleEnglishTooltip"));
+        }
         if (latestSummary != null) {
             renderDashboardSummary(latestSummary);
         }
@@ -1167,19 +1183,12 @@ public class RadicalsController implements RefreshableView {
 
         if (isVietnameseLocale()) {
             studyMeaningValueLabel.setText(radical.meaningVi());
-            boolean hasEn = radical.meaningEn() != null && !radical.meaningEn().isBlank();
-            studyMeaningEnTag.setVisible(hasEn);
-            studyMeaningEnTag.setManaged(hasEn);
-            studyMeaningEnLabel.setText(hasEn ? radical.meaningEn() : "");
-            studyMeaningEnLabel.setVisible(hasEn);
-            studyMeaningEnLabel.setManaged(hasEn);
+            studyMeaningEnLabel.setText(radical.meaningEn() == null ? "" : radical.meaningEn());
         } else {
             studyMeaningValueLabel.setText(radical.meaningEn());
-            studyMeaningEnTag.setVisible(false);
-            studyMeaningEnTag.setManaged(false);
-            studyMeaningEnLabel.setVisible(false);
-            studyMeaningEnLabel.setManaged(false);
+            studyMeaningEnLabel.setText("");
         }
+        updateEnglishMeaningVisibility();
 
         studyReadingValueLabel.setText(radical.readingJa() == null ? "" : radical.readingJa());
         updateStudyLearnedButton(item.status());
@@ -1196,6 +1205,19 @@ public class RadicalsController implements RefreshableView {
 
         SakuraHoverEffectHelper.scheduleScrollPaneMinWidthSync(
                 studyDetailScrollPane, studyDetailBox, DETAIL_PANE_FLOOR_MIN_WIDTH);
+    }
+
+    private void updateEnglishMeaningVisibility() {
+        boolean showToggle = isVietnameseLocale()
+                && selectedRadical != null
+                && selectedRadical.radical().meaningEn() != null
+                && !selectedRadical.radical().meaningEn().isBlank();
+        studyToggleEnglishButton.setVisible(showToggle);
+        studyToggleEnglishButton.setManaged(showToggle);
+
+        boolean showEnText = showToggle && studyToggleEnglishButton.isSelected();
+        studyMeaningEnLabel.setVisible(showEnText);
+        studyMeaningEnLabel.setManaged(showEnText);
     }
 
     private List<String> resolveStrokePaths(KangxiRadical radical) {
@@ -1255,17 +1277,23 @@ public class RadicalsController implements RefreshableView {
             RadicalFormula formula = formulas.get(i);
             Label exprLabel = new Label(formula.radical() + " + " + formula.other() + " =");
             exprLabel.getStyleClass().addAll("radical-formula-chip-expr", "japanese-text");
+            exprLabel.setAlignment(Pos.CENTER_LEFT);
+            exprLabel.setMinHeight(26.0);
 
             Button resultBtn = new Button(formula.result());
             resultBtn.getStyleClass().addAll("radical-formula-chip-result", "japanese-text");
+            resultBtn.setAlignment(Pos.CENTER);
+            resultBtn.setMinHeight(26.0);
             resultBtn.setTooltip(new Tooltip(formula.resultMeaningVi()));
             resultBtn.setOnAction(event -> openKanjiDialog(formula.result()));
             MotionHelper.installTactileFeedback(resultBtn);
 
             Label meaningLbl = new Label(formula.resultMeaningVi());
             meaningLbl.getStyleClass().add("radical-formula-chip-caption");
+            meaningLbl.setAlignment(Pos.CENTER_LEFT);
+            meaningLbl.setMinHeight(26.0);
 
-            HBox chip = new HBox(6.0, exprLabel, resultBtn, meaningLbl);
+            HBox chip = new HBox(7.0, exprLabel, resultBtn, meaningLbl);
             chip.setAlignment(Pos.CENTER_LEFT);
             chip.getStyleClass().add("radical-formula-chip");
             studyFormulasPane.getChildren().add(chip);

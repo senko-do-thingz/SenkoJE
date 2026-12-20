@@ -127,8 +127,10 @@ public class KanjiStrokeOrderView extends VBox {
         stepLabel.setWrapText(true);
 
         unavailableLabel = new Label(localizationManager.get("kanji.stroke.unavailable"));
-        unavailableLabel.getStyleClass().add("muted-label");
+        unavailableLabel.getStyleClass().addAll("muted-label", "kanji-stroke-unavailable-label");
         unavailableLabel.setWrapText(true);
+        unavailableLabel.setAlignment(Pos.CENTER);
+        unavailableLabel.setMaxWidth(Double.MAX_VALUE);
         unavailableLabel.setVisible(false);
         unavailableLabel.setManaged(false);
 
@@ -371,6 +373,17 @@ public class KanjiStrokeOrderView extends VBox {
      */
     public Label getStepLabel() {
         return stepLabel;
+    }
+
+    /**
+     * Tùy chỉnh thông báo hiển thị khi không có dữ liệu thứ tự nét viết (ví dụ ngữ cảnh bộ thủ thay vì chữ Hán).
+     *
+     * @param message nội dung thông báo thay thế
+     */
+    public void setUnavailableMessage(String message) {
+        if (message != null && !message.isBlank()) {
+            unavailableLabel.setText(message);
+        }
     }
 
     /**

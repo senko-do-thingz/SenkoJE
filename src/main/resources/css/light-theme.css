@@ -1584,6 +1584,16 @@
     -fx-stroke-width: 1;
 }
 
+.kanji-stroke-unavailable-label {
+    -fx-background-color: #F8F4FC;
+    -fx-border-color: -senko-border;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 18 16 18 16;
+    -fx-font-size: 13px;
+    -fx-alignment: center;
+}
+
 .kanji-steps-toggle:selected {
     -fx-background-color: #FFF1F6;
     -fx-text-fill: #DB2777;
@@ -1642,7 +1652,7 @@
 
 /* Bảng trắng luyện viết tay chữ Hán */
 .kanji-practice-canvas {
-    -fx-background-color: #FFFFFF;
+    -fx-background-color: #FAF7FB;
     -fx-border-color: -senko-border-strong;
     -fx-border-width: 1.5;
     -fx-border-radius: 12;
@@ -2993,9 +3003,11 @@
 
 .radical-stroke-badge {
     -fx-background-color: #F5EFFA;
-    -fx-background-radius: 999;
-    -fx-padding: 2 8 2 8;
-    -fx-font-size: 10.5px;
+    -fx-border-color: -senko-border;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 3 8 3 8;
+    -fx-font-size: 11px;
     -fx-font-weight: bold;
     -fx-text-fill: -senko-text-secondary;
 }
@@ -3196,9 +3208,9 @@
 .radical-position-inline-badge {
     -fx-background-color: #FFF1F6;
     -fx-border-color: #F4B4CE;
-    -fx-border-radius: 999;
-    -fx-background-radius: 999;
-    -fx-padding: 2 9 2 6;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 3 9 3 6;
 }
 
 .radical-position-inline-text {
@@ -3211,17 +3223,50 @@
     -fx-font-size: 12.5px;
     -fx-font-weight: bold;
     -fx-text-fill: -senko-text-secondary;
+    -fx-padding: 0;
 }
 
 .radical-study-meaning {
-    -fx-font-size: 15px;
+    -fx-font-size: 14.5px;
     -fx-font-weight: bold;
     -fx-text-fill: #DB2777;
+    -fx-padding: 0;
+}
+
+.radical-en-toggle-btn {
+    -fx-background-color: #F5EFFA;
+    -fx-border-color: -senko-border-strong;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 0 7 0 7;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-secondary;
+    -fx-cursor: hand;
+}
+
+.radical-en-toggle-btn:hover {
+    -fx-border-color: #EC4899;
+    -fx-text-fill: #BE185D;
+}
+
+.radical-en-toggle-btn:selected {
+    -fx-background-color: #FFF1F6;
+    -fx-border-color: #EC4899;
+    -fx-text-fill: #BE185D;
+}
+
+.radical-study-meaning-en {
+    -fx-font-size: 13.5px;
+    -fx-text-fill: -senko-text-secondary;
+    -fx-padding: 0;
 }
 
 .radical-study-reading {
     -fx-font-size: 13px;
     -fx-text-fill: -senko-text-primary;
+    -fx-padding: 0;
 }
 
 .radical-study-learned-btn {

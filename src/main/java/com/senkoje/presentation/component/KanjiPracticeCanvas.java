@@ -292,7 +292,6 @@ public class KanjiPracticeCanvas extends VBox {
     private static Path createInkPath(double startX, double startY) {
         Path path = new Path(new MoveTo(startX, startY));
         path.setFill(Color.TRANSPARENT);
-        path.setStroke(Color.web("#111827"));
         path.setStrokeWidth(PEN_STROKE_WIDTH);
         path.setStrokeLineCap(StrokeLineCap.ROUND);
         path.setStrokeLineJoin(StrokeLineJoin.ROUND);

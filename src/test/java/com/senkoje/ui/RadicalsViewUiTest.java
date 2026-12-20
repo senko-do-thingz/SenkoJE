@@ -233,6 +233,12 @@ class RadicalsViewUiTest {
                         strokeView.getPracticeCanvas().getClearButton()
                 );
 
+                // Xác minh bộ nhiều nét (#85 水 - 4 nét) hiển thị đầy đủ 2 nút bước nét < và >
+                assertTrue(strokeView.getPrevButton().isVisible() && strokeView.getPrevButton().isManaged(),
+                        "Bộ nhiều nét phải hiển thị nút lùi nét <");
+                assertTrue(strokeView.getNextButton().isVisible() && strokeView.getNextButton().isManaged(),
+                        "Bộ nhiều nét phải hiển thị nút tiến nét >");
+
                 // Xác minh nút Phát cố định rộng >= 100px để không cắt chữ ở cả Phát và Tạm dừng
                 assertTrue(strokeView.getPlayPauseButton().getWidth() >= 100.0);
                 assertEquals("Phát", strokeView.getPlayPauseButton().getText());
@@ -289,6 +295,33 @@ class RadicalsViewUiTest {
                 Button popOutBtn = (Button) shellRootRef.get().lookup("#studyPopOutButton");
                 popOutBtn.fire();
                 assertEquals(1, RadicalDetailWindow.getOpenWindowCount(), "Phải mở được cửa sổ riêng cho bộ #85");
+                return null;
+            });
+
+            // Chọn bộ 1 nét (#1 一 - Nhất) để xác minh ẩn nút < và > nhưng không làm dịch chuyển bảng luyện viết tay
+            runOnFxThread(() -> {
+                KanjiStrokeOrderView strokeView = (KanjiStrokeOrderView) shellRootRef.get().lookup("#radicalStrokeOrderView");
+                double practiceXMultiStroke = strokeView.getPracticeCanvas().localToScene(0, 0).getX();
+                Node tile1 = shellRootRef.get().lookup("#studyTile_1");
+                assertNotNull(tile1, "Ô bộ thủ #1 (Nhất) phải có mặt trong lưới");
+                tile1.fireEvent(new javafx.scene.input.MouseEvent(
+                        javafx.scene.input.MouseEvent.MOUSE_CLICKED,
+                        10, 10, 10, 10,
+                        javafx.scene.input.MouseButton.PRIMARY, 1,
+                        false, false, false, false,
+                        true, false, false, true, false, false, null
+                ));
+                shellRootRef.get().applyCss();
+                shellRootRef.get().layout();
+
+                assertEquals(1, strokeView.getTotalStrokes(), "Bộ #1 一 phải có đúng 1 nét");
+                assertFalse(strokeView.getPrevButton().isVisible(), "Bộ 1 nét phải ẩn nút lùi nét <");
+                assertFalse(strokeView.getPrevButton().isManaged(), "Bộ 1 nét phải bỏ chiếm chỗ nút lùi nét <");
+                assertFalse(strokeView.getNextButton().isVisible(), "Bộ 1 nét phải ẩn nút tiến nét >");
+                assertFalse(strokeView.getNextButton().isManaged(), "Bộ 1 nét phải bỏ chiếm chỗ nút tiến nét >");
+                double practiceXOneStroke = strokeView.getPracticeCanvas().localToScene(0, 0).getX();
+                assertEquals(practiceXMultiStroke, practiceXOneStroke, 0.5,
+                        "Bảng luyện viết tay không được dịch ngang khi chuyển từ bộ nhiều nét sang bộ 1 nét");
                 return null;
             });
 

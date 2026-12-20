@@ -578,10 +578,15 @@ public class KanjiStrokeOrderView extends VBox {
 
     private void refreshControlsState() {
         int total = strokePaths.size();
+        boolean showStepNav = total > 1;
         playPauseButton.setText(localizationManager.get(
                 playing ? "kanji.stroke.pause" : "kanji.stroke.play"));
         playPauseButton.setDisable(total == 0);
+        prevButton.setVisible(showStepNav);
+        prevButton.setManaged(showStepNav);
         prevButton.setDisable(total == 0 || visibleStrokeCount <= 1);
+        nextButton.setVisible(showStepNav);
+        nextButton.setManaged(showStepNav);
         nextButton.setDisable(total == 0 || visibleStrokeCount >= total);
         resetButton.setDisable(total == 0);
         showStepsToggle.setDisable(total == 0);

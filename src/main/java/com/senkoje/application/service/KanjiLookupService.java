@@ -205,6 +205,12 @@ public class KanjiLookupService {
         List<String> mergedMeaningsVi = !fetched.meaningsVi().isEmpty()
                 ? fetched.meaningsVi()
                 : offlineFallback.map(KanjiInfo::meaningsVi).orElse(List.of());
+        Integer mergedMainRadical = fetched.mainRadicalNumber() != null
+                ? fetched.mainRadicalNumber()
+                : offlineFallback.map(KanjiInfo::mainRadicalNumber).orElse(null);
+        List<String> mergedComponents = !fetched.components().isEmpty()
+                ? fetched.components()
+                : offlineFallback.map(KanjiInfo::components).orElse(List.of());
 
         KanjiInfo enriched = new KanjiInfo(
                 fetched.kanji(),
@@ -226,7 +232,9 @@ public class KanjiLookupService {
                 mergedStrokePaths,
                 mergedHanViet,
                 mergedRadicalsVi,
-                mergedMeaningsVi
+                mergedMeaningsVi,
+                mergedMainRadical,
+                mergedComponents
         );
         kanjiCacheRepository.save(enriched);
         return Optional.of(enriched);
@@ -240,14 +248,30 @@ public class KanjiLookupService {
                 result = result.withStrokePaths(offlineStrokes);
             }
         }
-        if (result.hanViet().isEmpty() || result.radicalsVi().isEmpty() || result.meaningsVi().isEmpty()) {
+        boolean missingVietnamese = result.hanViet().isEmpty()
+                || result.radicalsVi().isEmpty()
+                || result.meaningsVi().isEmpty();
+        boolean missingRadicalStructure = result.mainRadicalNumber() == null
+                || result.components().isEmpty();
+        if (missingVietnamese || missingRadicalStructure) {
             Optional<KanjiInfo> offlineOpt = offlineDatasetService.findByKanji(result.kanji());
             if (offlineOpt.isPresent()) {
                 KanjiInfo offline = offlineOpt.get();
-                List<String> hv = result.hanViet().isEmpty() ? offline.hanViet() : result.hanViet();
-                List<String> radVi = result.radicalsVi().isEmpty() ? offline.radicalsVi() : result.radicalsVi();
-                List<String> meanVi = result.meaningsVi().isEmpty() ? offline.meaningsVi() : result.meaningsVi();
-                result = result.withVietnameseDetails(hv, radVi, meanVi);
+                if (missingVietnamese) {
+                    List<String> hv = result.hanViet().isEmpty() ? offline.hanViet() : result.hanViet();
+                    List<String> radVi = result.radicalsVi().isEmpty() ? offline.radicalsVi() : result.radicalsVi();
+                    List<String> meanVi = result.meaningsVi().isEmpty() ? offline.meaningsVi() : result.meaningsVi();
+                    result = result.withVietnameseDetails(hv, radVi, meanVi);
+                }
+                if (missingRadicalStructure) {
+                    Integer mainRad = result.mainRadicalNumber() != null
+                            ? result.mainRadicalNumber()
+                            : offline.mainRadicalNumber();
+                    List<String> comps = result.components().isEmpty()
+                            ? offline.components()
+                            : result.components();
+                    result = result.withRadicalStructure(mainRad, comps);
+                }
             }
         }
         return result;

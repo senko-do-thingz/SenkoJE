@@ -371,7 +371,9 @@ public class OfflineKanjiDatasetService {
                             List.of(),
                             data.hanViet(),
                             data.radicalsVi(),
-                            data.meaningsVi()
+                            data.meaningsVi(),
+                            data.mainRadical(),
+                            data.components()
                     ));
                 }
                 cachedEntries = Collections.unmodifiableMap(resolved);
@@ -388,6 +390,8 @@ public class OfflineKanjiDatasetService {
             int strokes,
             Integer jlpt,
             Integer grade,
+            @JsonProperty("main_radical") Integer mainRadical,
+            List<String> components,
             List<String> radicals,
             List<String> onyomi,
             List<String> kunyomi,

@@ -3086,9 +3086,9 @@
     -fx-border-radius: 8;
     -fx-background-radius: 8;
     -fx-text-fill: -senko-text-secondary;
-    -fx-font-size: 11px;
+    -fx-font-size: 10.5px;
     -fx-font-weight: bold;
-    -fx-padding: 4 6 4 6;
+    -fx-padding: 4 4 4 4;
     -fx-cursor: hand;
 }
 
@@ -3099,6 +3099,37 @@
 
 .radical-status-pill-active,
 .radical-status-pill-active:hover {
+    -fx-background-color: #FFF1F6;
+    -fx-border-color: #EC4899;
+    -fx-text-fill: #BE185D;
+}
+
+.radical-status-pill-learning-active,
+.radical-status-pill-learning-active:hover {
+    -fx-background-color: #FEF3C7;
+    -fx-border-color: #D97706;
+    -fx-text-fill: #92400E;
+}
+
+.radical-common-toggle-pill {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: -senko-border;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-text-fill: -senko-text-secondary;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 10 6 10;
+    -fx-cursor: hand;
+}
+
+.radical-common-toggle-pill:hover {
+    -fx-border-color: #EC4899;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.radical-common-toggle-pill:selected,
+.radical-common-toggle-pill:selected:hover {
     -fx-background-color: #FFF1F6;
     -fx-border-color: #EC4899;
     -fx-text-fill: #BE185D;
@@ -3126,6 +3157,11 @@
 .radical-study-tile-learned {
     -fx-background-color: #FFF7FA;
     -fx-border-color: #F4B4CE;
+}
+
+.radical-study-tile-learning {
+    -fx-background-color: #FFFBEB;
+    -fx-border-color: #F59E0B;
 }
 
 .radical-study-tile-selected,
@@ -3288,11 +3324,22 @@
     -fx-text-fill: #9D174D;
 }
 
+.radical-study-learned-btn-learning,
+.radical-study-learned-btn-learning:hover {
+    -fx-background-color: #FEF3C7;
+    -fx-border-color: #D97706;
+    -fx-text-fill: #92400E;
+}
+
 .radical-study-learned-btn-active,
 .radical-study-learned-btn-active:hover {
     -fx-background-color: -senko-cta-gradient;
     -fx-border-color: transparent;
     -fx-text-fill: #FFFFFF;
+}
+
+.radical-clickable-card:hover {
+    -fx-border-color: #EC4899;
 }
 
 .radical-compact-info-card {

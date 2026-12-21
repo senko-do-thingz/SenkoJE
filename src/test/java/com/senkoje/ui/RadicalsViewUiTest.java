@@ -170,25 +170,26 @@ class RadicalsViewUiTest {
                 assertEquals(4, strokeView.getTotalStrokes(), "Bộ 水 phải nạp đúng 4 nét từ KanjiVG");
                 assertNotNull(strokeView.getPracticeCanvas(), "Phải có bảng luyện viết tay");
 
-                // Kiểm tra căn đường tâm ngang tuyệt đối của dòng Nghĩa khi bật EN (sai số <= 2.5px)
+                // Kiểm tra nút EN mặc định TẮT ở chế độ tiếng Việt và các phần tử trên dòng Nghĩa thẳng đường tâm ngang (<= 2.5px)
+                assertFalse(toggleEn.isSelected(), "Nút EN phải mặc định tắt ở chế độ tiếng Việt");
+                assertFalse(meaningEn.isVisible(), "Nghĩa tiếng Anh phải ẩn mặc định khi chưa bật nút EN");
+                assertCenterLinesAligned(2.5, meaningPrefix, meaning, toggleEn);
+
+                // Bật EN -> meaningEn hiện ra và tất cả phần tử vẫn thẳng đường tâm ngang
+                toggleEn.fire();
+                shellRootRef.get().applyCss();
+                shellRootRef.get().layout();
                 assertTrue(toggleEn.isSelected());
                 assertTrue(meaningEn.isVisible());
                 assertCenterLinesAligned(2.5, meaningPrefix, meaning, toggleEn, meaningEn);
 
-                // Tắt EN -> meaningEn ẩn sạch, các phần tử còn lại vẫn thẳng đường tâm ngang
+                // Tắt lại EN -> meaningEn ẩn sạch, đường tâm ngang không xê dịch
                 toggleEn.fire();
                 shellRootRef.get().applyCss();
                 shellRootRef.get().layout();
                 assertFalse(toggleEn.isSelected());
                 assertFalse(meaningEn.isVisible());
                 assertCenterLinesAligned(2.5, meaningPrefix, meaning, toggleEn);
-
-                // Bật lại EN cho ảnh chụp
-                toggleEn.fire();
-                shellRootRef.get().applyCss();
-                shellRootRef.get().layout();
-                assertTrue(meaningEn.isVisible());
-                assertCenterLinesAligned(2.5, meaningPrefix, meaning, toggleEn, meaningEn);
 
                 // Kiểm tra huy hiệu vị trí dùng hình chữ nhật bo góc (radius = 8), không phải viên thuốc 999
                 assertNotNull(positionBadgeBox.getBackground());
@@ -361,8 +362,8 @@ class RadicalsViewUiTest {
                 Label meaningPrefix = (Label) shellRootRef.get().lookup("#studyMeaningPrefixLabel");
                 Label meaning = (Label) shellRootRef.get().lookup("#studyMeaningValueLabel");
                 ToggleButton toggleEn = (ToggleButton) shellRootRef.get().lookup("#studyToggleEnglishButton");
-                Label meaningEn = (Label) shellRootRef.get().lookup("#studyMeaningEnLabel");
-                assertCenterLinesAligned(2.5, meaningPrefix, meaning, toggleEn, meaningEn);
+                assertFalse(toggleEn.isSelected());
+                assertCenterLinesAligned(2.5, meaningPrefix, meaning, toggleEn);
 
                 KanjiStrokeOrderView strokeView = (KanjiStrokeOrderView) shellRootRef.get().lookup("#radicalStrokeOrderView");
                 assertEquals(17, strokeView.getTotalStrokes(),
@@ -387,6 +388,46 @@ class RadicalsViewUiTest {
                 return null;
             });
 
+            // Xác minh chuyển vòng 3 trạng thái trên nút Hero: bộ #214 từ UNLEARNED -> LEARNING cập nhật chấm hổ phách và Bento learningBigCountLabel (2 -> 3)
+            runOnFxThread(() -> {
+                Button learnedBtn = (Button) shellRootRef.get().lookup("#studyToggleLearnedButton");
+                learnedBtn.fire();
+                return null;
+            });
+
+            waitForFxCondition(() -> {
+                Label learningBig = (Label) shellRootRef.get().lookup("#learningBigCountLabel");
+                Node dot214 = shellRootRef.get().lookup("#studyTileDot_214");
+                return learningBig != null && "3".equals(learningBig.getText())
+                        && dot214 != null && dot214.getStyleClass().contains("radical-dot-learning");
+            });
+
+            // Xác minh bộ lọc trạng thái Đang học hiển thị đúng 3 bộ thủ (#61, #86, #214)
+            runOnFxThread(() -> {
+                Button learningFilterBtn = (Button) shellRootRef.get().lookup("#statusFilterLearningBtn");
+                assertNotNull(learningFilterBtn);
+                learningFilterBtn.fire();
+                return null;
+            });
+
+            waitForFxCondition(() -> {
+                GridPane tileGrid = (GridPane) shellRootRef.get().lookup("#studyTileGridPane");
+                return tileGrid != null && tileGrid.getChildren().size() == 3
+                        && shellRootRef.get().lookup("#studyTile_214") != null;
+            });
+
+            // Khôi phục lọc Tất cả trước khi chuyển sang Tab 2
+            runOnFxThread(() -> {
+                Button allFilterBtn = (Button) shellRootRef.get().lookup("#statusFilterAllBtn");
+                allFilterBtn.fire();
+                return null;
+            });
+
+            waitForFxCondition(() -> {
+                GridPane tileGrid = (GridPane) shellRootRef.get().lookup("#studyTileGridPane");
+                return tileGrid != null && tileGrid.getChildren().size() == 214;
+            });
+
             // Chuyển sang Tab 2 (Tổng quan - Bento) ở Dark Mode và chụp ảnh
             runOnFxThread(() -> {
                 Button overviewTab = (Button) shellRootRef.get().lookup("#overviewTabButton");
@@ -394,15 +435,42 @@ class RadicalsViewUiTest {
                 overviewTab.fire();
                 shellRootRef.get().applyCss();
                 shellRootRef.get().layout();
+                Label milestoneTitle = (Label) shellRootRef.get().lookup("#milestoneCardTitleLabel");
+                Label milestoneCount = (Label) shellRootRef.get().lookup("#milestoneCountLabel");
+                assertTrue(milestoneTitle.getText().contains("59"),
+                        "Tiêu đề mục tiêu bộ phổ biến phải hiển thị đúng 59: " + milestoneTitle.getText());
+                assertTrue(milestoneCount.getText().endsWith("/ 59"),
+                        "Bộ đếm mục tiêu bộ phổ biến phải có mẫu số 59: " + milestoneCount.getText());
                 return null;
             });
             Thread.sleep(150);
             captureScreenshotIfRequested(sceneRef.get(), "radicals_bento_dark.png");
 
-            // Quay lại Tab 1, lọc nhóm "1 nét" và nhấn đánh dấu cả nhóm đã học -> xác minh đồng bộ tức thì
+            // Nhấp thẻ mục tiêu bộ phổ biến trên Tab 2 -> nhảy thẳng sang Tab 1 bật lọc Phổ biến (59 bộ)
             runOnFxThread(() -> {
-                Button studyTab = (Button) shellRootRef.get().lookup("#studyTabButton");
-                studyTab.fire();
+                Node milestoneCard = shellRootRef.get().lookup("#milestoneCardBox");
+                assertNotNull(milestoneCard);
+                milestoneCard.fireEvent(new javafx.scene.input.MouseEvent(
+                        javafx.scene.input.MouseEvent.MOUSE_CLICKED,
+                        10, 10, 10, 10,
+                        javafx.scene.input.MouseButton.PRIMARY, 1,
+                        false, false, false, false,
+                        true, false, false, true, false, false, null
+                ));
+                return null;
+            });
+
+            waitForFxCondition(() -> {
+                ToggleButton commonToggle = (ToggleButton) shellRootRef.get().lookup("#commonOnlyToggleBtn");
+                GridPane tileGrid = (GridPane) shellRootRef.get().lookup("#studyTileGridPane");
+                return commonToggle != null && commonToggle.isSelected()
+                        && tileGrid != null && tileGrid.getChildren().size() == 59;
+            });
+
+            // Tắt bộ lọc Phổ biến, lọc nhóm "1 nét" và nhấn đánh dấu cả nhóm đã học -> xác minh đồng bộ tức thì
+            runOnFxThread(() -> {
+                ToggleButton commonToggle = (ToggleButton) shellRootRef.get().lookup("#commonOnlyToggleBtn");
+                commonToggle.fire();
                 @SuppressWarnings("unchecked")
                 ComboBox<FilterOption> filterCombo = (ComboBox<FilterOption>) shellRootRef.get().lookup("#studyFilterComboBox");
                 assertNotNull(filterCombo);
@@ -435,7 +503,7 @@ class RadicalsViewUiTest {
                         && overviewMastered != null && "10".equals(overviewMastered.getText());
             });
 
-            // Xác minh chính tả Nyō trong bộ lọc Vị trí
+            // Xác minh chính tả Nyō và tùy chọn STANDALONE (40 bộ thủ) trong bộ lọc Vị trí
             runOnFxThread(() -> {
                 Button posModeBtn = (Button) shellRootRef.get().lookup("#filterModePositionBtn");
                 posModeBtn.fire();
@@ -446,7 +514,19 @@ class RadicalsViewUiTest {
                 assertTrue(hasNyo, "Bộ lọc Vị trí phải có tùy chọn NYO");
                 assertTrue(container.getLocalizationManager().get("radicals.position.nyo").contains("Nyō"),
                         "Nhãn vị trí NYO phải giữ đúng chính tả Nyō");
+                boolean hasStandalone = filterCombo.getItems().stream()
+                        .anyMatch(opt -> "STANDALONE".equals(opt.key()));
+                assertTrue(hasStandalone, "Bộ lọc Vị trí phải có tùy chọn STANDALONE");
+                filterCombo.getItems().stream()
+                        .filter(opt -> "STANDALONE".equals(opt.key()))
+                        .findFirst()
+                        .ifPresent(filterCombo::setValue);
                 return null;
+            });
+
+            waitForFxCondition(() -> {
+                GridPane tileGrid = (GridPane) shellRootRef.get().lookup("#studyTileGridPane");
+                return tileGrid != null && tileGrid.getChildren().size() == 40;
             });
 
             // Chuyển sang Light Mode, mở lại bộ #85 (水) để chụp ảnh đối chiếu Light Mode

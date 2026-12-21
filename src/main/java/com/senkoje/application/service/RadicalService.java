@@ -29,7 +29,6 @@ public class RadicalService {
 
     private static final Pattern COMBINING_MARKS = Pattern.compile("\\p{InCombiningDiacriticalMarks}+");
     private static final int RECENT_RADICALS_LIMIT = 6;
-    private static final int COMMON_MILESTONE_TARGET = 50;
 
     private final OfflineRadicalDatasetLoader datasetLoader;
     private final RadicalProgressRepository progressRepository;
@@ -68,10 +67,75 @@ public class RadicalService {
      * @return danh sách bộ thủ phù hợp kèm trạng thái hiện tại
      */
     public List<RadicalItem> queryRadicals(RadicalQuery query) {
-        RadicalQuery effectiveQuery = query == null ? RadicalQuery.all() : query;
+        List<KangxiRadical> allRadicals = datasetLoader.loadAll();
+        Map<Integer, RadicalProgress> progressMap = loadProgressMap();
+        return filterRadicals(allRadicals, progressMap, query);
+    }
+
+    /**
+     * Truy vấn đồng thời danh sách hiển thị và danh sách cả nhóm đang chọn từ cùng một bản chụp SQLite duy nhất
+     * để tránh mở truy vấn cơ sở dữ liệu hai lần cho mỗi thao tác gõ phím hoặc chuyển bộ lọc.
+     *
+     * @param listQuery tiêu chí lọc danh sách bộ thủ (có thể bao gồm từ khóa tìm kiếm và trạng thái)
+     * @param groupQuery tiêu chí lọc cả nhóm phục vụ đánh dấu hàng loạt (có thể null khi chọn Tất cả)
+     * @return kết quả gộp danh sách hiển thị và danh sách nhóm từ cùng một thời điểm
+     */
+    public StudyQuerySnapshot queryStudySnapshot(RadicalQuery listQuery, RadicalQuery groupQuery) {
+        List<KangxiRadical> allRadicals = datasetLoader.loadAll();
+        Map<Integer, RadicalProgress> progressMap = loadProgressMap();
+        List<RadicalItem> listItems = filterRadicals(allRadicals, progressMap, listQuery);
+        List<RadicalItem> groupItems = groupQuery == null
+                ? List.of()
+                : filterRadicals(allRadicals, progressMap, groupQuery);
+        return new StudyQuerySnapshot(listItems, groupItems);
+    }
+
+    /**
+     * Tải toàn bộ dữ liệu màn hình 214 Bộ thủ (tổng quan Bento, danh sách đang lọc, nhóm hiện tại và bộ thủ đang chọn)
+     * trong đúng một lần đọc bản chụp tiến độ từ SQLite.
+     *
+     * @param listQuery tiêu chí lọc danh sách bộ thủ
+     * @param groupQuery tiêu chí lọc nhóm hiện tại (có thể null)
+     * @param selectedNumber số thứ tự bộ thủ đang chọn cần làm mới (có thể null)
+     * @return bản chụp đồng nhất cho toàn bộ giao diện 214 Bộ thủ
+     */
+    public FullStudySnapshot loadFullSnapshot(
+            RadicalQuery listQuery,
+            RadicalQuery groupQuery,
+            Integer selectedNumber
+    ) {
         List<KangxiRadical> allRadicals = datasetLoader.loadAll();
         Map<Integer, RadicalProgress> progressMap = loadProgressMap();
 
+        RadicalDashboardSummary summary = buildDashboardSummary(allRadicals, progressMap);
+        List<RadicalItem> listItems = filterRadicals(allRadicals, progressMap, listQuery);
+        List<RadicalItem> groupItems = groupQuery == null
+                ? List.of()
+                : filterRadicals(allRadicals, progressMap, groupQuery);
+
+        RadicalItem refreshedSelected = null;
+        if (selectedNumber != null && selectedNumber >= 1 && selectedNumber <= 214) {
+            for (KangxiRadical radical : allRadicals) {
+                if (radical.number() == selectedNumber) {
+                    RadicalProgress progress = progressMap.get(selectedNumber);
+                    RadicalMasteryStatus status = progress == null
+                            ? RadicalMasteryStatus.UNLEARNED
+                            : progress.status();
+                    refreshedSelected = new RadicalItem(
+                            radical, status, progress == null ? null : progress.lastViewedAt());
+                    break;
+                }
+            }
+        }
+        return new FullStudySnapshot(summary, listItems, groupItems, refreshedSelected);
+    }
+
+    private List<RadicalItem> filterRadicals(
+            List<KangxiRadical> allRadicals,
+            Map<Integer, RadicalProgress> progressMap,
+            RadicalQuery query
+    ) {
+        RadicalQuery effectiveQuery = query == null ? RadicalQuery.all() : query;
         String rawSearch = effectiveQuery.searchQuery() == null ? "" : effectiveQuery.searchQuery().trim();
         String lowerSearch = rawSearch.toLowerCase(Locale.ROOT);
         String foldedSearch = foldDiacritics(rawSearch);
@@ -133,6 +197,13 @@ public class RadicalService {
     public RadicalDashboardSummary getDashboardSummary() {
         List<KangxiRadical> allRadicals = datasetLoader.loadAll();
         Map<Integer, RadicalProgress> progressMap = loadProgressMap();
+        return buildDashboardSummary(allRadicals, progressMap);
+    }
+
+    private RadicalDashboardSummary buildDashboardSummary(
+            List<KangxiRadical> allRadicals,
+            Map<Integer, RadicalProgress> progressMap
+    ) {
 
         int mastered = 0;
         int learning = 0;
@@ -213,7 +284,6 @@ public class RadicalService {
 
         int totalCount = allRadicals.size();
         double masteredPercent = totalCount == 0 ? 0.0 : (mastered * 100.0) / totalCount;
-        int milestoneTarget = Math.min(COMMON_MILESTONE_TARGET, Math.max(1, commonTotal));
 
         return new RadicalDashboardSummary(
                 totalCount,
@@ -221,8 +291,8 @@ public class RadicalService {
                 learning,
                 unlearned,
                 masteredPercent,
-                Math.min(commonMastered, milestoneTarget),
-                milestoneTarget,
+                commonMastered,
+                commonTotal,
                 List.copyOf(categories),
                 recentRadicals
         );
@@ -396,6 +466,26 @@ public class RadicalService {
         public double progressRatio() {
             return totalCount <= 0 ? 0.0 : (double) masteredCount / (double) totalCount;
         }
+    }
+
+    /**
+     * Kết quả truy vấn gộp danh sách hiển thị và danh sách nhóm từ cùng một bản chụp tiến độ SQLite.
+     */
+    public record StudyQuerySnapshot(
+            List<RadicalItem> studyItems,
+            List<RadicalItem> groupItems
+    ) {
+    }
+
+    /**
+     * Bản chụp đồng nhất toàn bộ dữ liệu giao diện 214 Bộ thủ từ một lần đọc SQLite duy nhất.
+     */
+    public record FullStudySnapshot(
+            RadicalDashboardSummary summary,
+            List<RadicalItem> studyItems,
+            List<RadicalItem> groupItems,
+            RadicalItem refreshedSelected
+    ) {
     }
 
     /**

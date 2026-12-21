@@ -83,18 +83,19 @@ Attribution and License:
 * **Source:** `https://github.com/notofonts/noto-cjk`
 * Permission is granted, free of charge, to use, study, copy, merge, embed, modify, redistribute, and sell modified and unmodified copies of the Font Software under the terms of SIL OFL 1.1, provided the copyright notice and license terms are retained.
 
-### 4.4. Bundled Offline Kanji Dataset (KANJIDIC2, KanjiDictVN, and Unicode Unihan Derived)
+### 4.4. Bundled Offline Kanji Dataset (KANJIDIC2, KRADFILE/RADKFILE, KanjiDictVN, and Unicode Unihan Derived)
 
 * `src/main/resources/kanji/jouyou_kanji.json`
 
 Attribution and License:
 
-* **Component:** Jouyou Kanji Offline Dictionary Dataset (2,136 Jouyou Kanji entries with English glosses, Sino-Vietnamese Han-Viet readings, Vietnamese radicals, and Vietnamese meanings)
+* **Component:** Jouyou Kanji Offline Dictionary Dataset (2,136 Jouyou Kanji entries with classical Kangxi main radical numbers, structural component decompositions, canonical English/Vietnamese radical names, Katakana On'yomi and Hiragana Kun'yomi readings, English glosses, Sino-Vietnamese Han-Viet readings, and Vietnamese meanings)
 * **Sources / Copyright:**
-  * Electronic Dictionary Research and Development Group (EDRDG) - KANJIDIC2 (`https://www.edrdg.org/wiki/index.php/KANJIDIC_Project`) - Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+  * Electronic Dictionary Research and Development Group (EDRDG) - KANJIDIC2 (`https://www.edrdg.org/wiki/index.php/KANJIDIC_Project`, archive: `https://www.edrdg.org/kanjidic/kanjidic2.xml.gz`), Copyright (c) Electronic Dictionary Research and Development Group (EDRDG) and Jim Breen - Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+  * Electronic Dictionary Research and Development Group (EDRDG) - KRADFILE / RADKFILE (`https://www.edrdg.org/krad/kradinf.html`, archive: `http://ftp.edrdg.org/pub/Nihongo/kradfile-u.gz`), Copyright (c) Electronic Dictionary Research and Development Group (EDRDG) and Jim Breen - Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
   * KanjiDictVN (`https://github.com/trungnt2910/KanjiDictVN`) - MIT License
   * Unicode Consortium - Unihan Database (`https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip`) - Unicode License v3
-* This dataset is bundled locally so all 2,136 Jouyou Kanji resolve instantaneously in both Vietnamese and English without network access.
+* This dataset is bundled locally and rebuilt reproducibly via `scripts/rebuild_jouyou_kanji_data.py` so all 2,136 Jouyou Kanji resolve instantaneously in both Vietnamese and English without network access.
 
 ### 4.5. Bundled Offline Kanji Stroke Order Dataset (KanjiVG Derived)
 

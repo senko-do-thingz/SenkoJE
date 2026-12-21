@@ -2,10 +2,13 @@ package com.senkoje.infrastructure.kanji;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.senkoje.domain.model.KanjiDataSource;
 import com.senkoje.domain.model.KanjiInfo;
+import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
@@ -75,6 +78,68 @@ class OfflineKanjiDatasetServiceTest {
             assertFalse(entry.radicalsVi().isEmpty(), "Missing radicalsVi for " + entry.kanji());
             assertFalse(entry.meaningsVi().isEmpty(), "Missing meaningsVi for " + entry.kanji());
         }
+    }
+
+    @Test
+    void shouldProvideValidKangxiMainRadicalComponentsAndCleanCanonicalNamesForAll2136JouyouKanji() {
+        OfflineKanjiDatasetService service = new OfflineKanjiDatasetService();
+        assertEquals(2136, service.size());
+
+        List<String> bannedTokens = List.of(
+                "psychopath", "viking", "cleat", "geoduck", "jackhammer",
+                "drunkard", "yakuza", "poop", "helicopter", "narwhal",
+                "tsunami", "scooter"
+        );
+
+        // Kiểm tra toàn bộ 2.136 chữ đều có bộ thủ chính 1..214, danh sách thành phần và tên bộ thủ sạch
+        for (KanjiInfo entry : service.findAll()) {
+            Integer mainRadical = entry.mainRadicalNumber();
+            assertNotNull(mainRadical, "Missing mainRadicalNumber for " + entry.kanji());
+            assertTrue(mainRadical >= 1 && mainRadical <= 214,
+                    "Out-of-range mainRadicalNumber " + mainRadical + " for " + entry.kanji());
+            assertFalse(entry.components().isEmpty(), "Empty components for " + entry.kanji());
+            assertFalse(entry.radicals().isEmpty(), "Empty English radicals for " + entry.kanji());
+            assertFalse(entry.radicalsVi().isEmpty(), "Empty Vietnamese radicals for " + entry.kanji());
+
+            for (String radicalEn : entry.radicals()) {
+                String lower = radicalEn.toLowerCase(Locale.ROOT);
+                for (String banned : bannedTokens) {
+                    assertFalse(lower.contains(banned),
+                            "Found banned WaniKani token '" + banned + "' in " + entry.kanji() + ": " + radicalEn);
+                }
+            }
+        }
+    }
+
+    @Test
+    void shouldStoreAllOnyomiInKatakanaWithoutHiraganaAndProvideAccurateKokujiMeanings() {
+        OfflineKanjiDatasetService service = new OfflineKanjiDatasetService();
+
+        // Xác minh toàn bộ âm On'yomi đều dùng Katakana và không chứa bất kỳ ký tự Hiragana nào
+        for (KanjiInfo entry : service.findAll()) {
+            for (String reading : entry.onyomi()) {
+                assertFalse(reading.isBlank(), "Blank onyomi for " + entry.kanji());
+                boolean hasKatakana = false;
+                for (int i = 0; i < reading.length(); i++) {
+                    char ch = reading.charAt(i);
+                    assertFalse(ch >= 0x3041 && ch <= 0x3096,
+                            "Found Hiragana in onyomi for " + entry.kanji() + ": " + reading);
+                    if (ch >= 0x30A1 && ch <= 0x30F6) {
+                        hasKatakana = true;
+                    }
+                }
+                assertTrue(hasKatakana, "Expected Katakana in onyomi for " + entry.kanji() + ": " + reading);
+            }
+        }
+
+        // Xác minh chữ Quốc tự 働 có nghĩa tiếng Việt chính xác về lao động / làm việc
+        KanjiInfo work = service.findByKanji("働").orElseThrow();
+        assertEquals(9, work.mainRadicalNumber());
+        assertEquals(List.of("ドウ"), work.onyomi());
+        assertTrue(
+                work.meaningsVi().stream().anyMatch(m -> m.toLowerCase(Locale.ROOT).contains("làm việc")),
+                "Expected work-related Vietnamese meaning for 働, got: " + work.meaningsVi()
+        );
     }
 
     @Test

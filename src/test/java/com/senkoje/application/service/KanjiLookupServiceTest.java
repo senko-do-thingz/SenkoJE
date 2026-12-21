@@ -75,6 +75,8 @@ class KanjiLookupServiceTest {
         KanjiInfo sunOffline = service.lookup("日").orElseThrow();
         assertEquals(KanjiDataSource.OFFLINE_DATASET, sunOffline.source());
         assertEquals(4, sunOffline.strokePaths().size());
+        assertEquals(72, sunOffline.mainRadicalNumber());
+        assertFalse(sunOffline.components().isEmpty());
         assertTrue(service.lookup("螢").isEmpty());
         assertEquals(0, apiCalls.get());
 
@@ -90,14 +92,17 @@ class KanjiLookupServiceTest {
         assertEquals(KanjiDataSource.ONLINE_CACHE, cachedFetch.source());
         assertEquals(1, apiCalls.get());
 
-        // Khi bản ghi SQLite cache của chữ Jouyou không lưu strokePaths và dữ liệu tiếng Việt, dịch vụ vẫn tự gắn đủ từ tập ngoại tuyến
+        // Khi bản ghi SQLite cache của chữ Jouyou không lưu strokePaths, dữ liệu tiếng Việt và cấu trúc bộ thủ, dịch vụ vẫn tự gắn đủ từ tập ngoại tuyến
         cacheRepo.save(sunOffline
                 .withStrokePaths(List.of())
                 .withVietnameseDetails(List.of(), List.of(), List.of())
+                .withRadicalStructure(null, List.of())
                 .withSource(KanjiDataSource.ONLINE_CACHE, FIXED_NOW));
         KanjiInfo sunCached = service.lookup("日").orElseThrow();
         assertEquals(KanjiDataSource.ONLINE_CACHE, sunCached.source());
         assertEquals(4, sunCached.strokePaths().size());
+        assertEquals(72, sunCached.mainRadicalNumber());
+        assertFalse(sunCached.components().isEmpty());
         assertFalse(sunCached.hanViet().isEmpty());
         assertFalse(sunCached.radicalsVi().isEmpty());
         assertFalse(sunCached.meaningsVi().isEmpty());

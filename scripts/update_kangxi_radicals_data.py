@@ -107,6 +107,7 @@ EXAMPLE_KANJI_OVERRIDES: Dict[int, List[str]] = {
     155: ["赤", "赦", "跡"],
     158: ["身", "射", "謝", "窮"],
     177: ["革", "靴", "覇"],
+    179: ["繊"],
     182: ["風", "嵐", "繭"],
     186: ["香"],
     189: ["高", "稿", "豪"],
@@ -117,7 +118,7 @@ EXAMPLE_KANJI_OVERRIDES: Dict[int, List[str]] = {
     204: ["黹"],
     205: ["縄"],
     206: ["貞"],
-    208: ["猟"],
+    208: ["鼠"],
     214: ["龠"],
 }
 
@@ -346,6 +347,11 @@ def primary_en_gloss(raw: str) -> str:
     return raw.split(",", 1)[0].strip()
 
 
+def normalize_en_gloss(text: str) -> str:
+    """Chuẩn hóa cách viết hoa tiếng Anh cho các cụm viết tắt như 'Etc.' -> 'etc.'."""
+    return re.sub(r"\bEtc\.", "etc.", text.strip())
+
+
 def resolve_glyph_meaning_en(
     glyph: str,
     kangxi_en: Dict[str, str],
@@ -353,11 +359,11 @@ def resolve_glyph_meaning_en(
 ) -> str:
     """Tra cứu nghĩa tiếng Anh chuẩn cho ký tự trong công thức ghép chữ."""
     if glyph in kangxi_en:
-        return kangxi_en[glyph]
+        return normalize_en_gloss(kangxi_en[glyph])
     if glyph in jouyou and jouyou[glyph].get("meanings"):
-        return jouyou[glyph]["meanings"][0].strip()
+        return normalize_en_gloss(jouyou[glyph]["meanings"][0])
     if glyph in EXTRA_GLYPH_EN:
-        return EXTRA_GLYPH_EN[glyph]
+        return normalize_en_gloss(EXTRA_GLYPH_EN[glyph])
     raise ValueError(f"Missing English meaning for formula glyph: {glyph!r}")
 
 
@@ -369,14 +375,14 @@ def resolve_result_meaning_en(
     """Tra cứu nghĩa tiếng Anh cho chữ Kanji kết quả trong công thức ghép chữ."""
     if result_glyph in jouyou and jouyou[result_glyph].get("meanings"):
         meanings = jouyou[result_glyph]["meanings"]
-        primary = meanings[0].strip()
+        primary = normalize_en_gloss(meanings[0])
         if len(meanings) > 1 and len(primary) <= 14:
-            second = meanings[1].strip()
+            second = normalize_en_gloss(meanings[1])
             if "(kokuji)" not in second.lower() and "radical" not in second.lower() and len(second) <= 18:
                 return f"{primary}, {second}"
         return primary
     if result_glyph in kangxi_en:
-        return kangxi_en[result_glyph]
+        return normalize_en_gloss(kangxi_en[result_glyph])
     raise ValueError(f"Missing English result meaning for glyph: {result_glyph!r}")
 
 
@@ -471,13 +477,13 @@ def main() -> int:
             enriched_formulas.append({
                 "radical": rad_glyph,
                 "radicalMeaningVi": f["radicalMeaningVi"],
-                "radicalMeaningEn": f.get("radicalMeaningEn") or resolve_glyph_meaning_en(rad_glyph, kangxi_en, jouyou),
+                "radicalMeaningEn": resolve_glyph_meaning_en(rad_glyph, kangxi_en, jouyou),
                 "other": other_glyph,
                 "otherMeaningVi": f["otherMeaningVi"],
-                "otherMeaningEn": f.get("otherMeaningEn") or resolve_glyph_meaning_en(other_glyph, kangxi_en, jouyou),
+                "otherMeaningEn": resolve_glyph_meaning_en(other_glyph, kangxi_en, jouyou),
                 "result": res_glyph,
                 "resultMeaningVi": f["resultMeaningVi"],
-                "resultMeaningEn": f.get("resultMeaningEn") or resolve_result_meaning_en(res_glyph, kangxi_en, jouyou),
+                "resultMeaningEn": resolve_result_meaning_en(res_glyph, kangxi_en, jouyou),
                 "etymology": is_etym,
             })
 

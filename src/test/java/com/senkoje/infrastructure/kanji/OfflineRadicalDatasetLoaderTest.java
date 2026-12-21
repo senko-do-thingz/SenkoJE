@@ -83,7 +83,7 @@ class OfflineRadicalDatasetLoaderTest {
         List<KangxiRadical> radicals = loader.loadAll();
 
         // Các bộ hiếm không có chữ ghép Jouyou nào ngoài chính ký tự gốc của bộ thủ
-        Set<Integer> rareStandaloneOnlyRadicals = Set.of(204, 214);
+        Set<Integer> rareStandaloneOnlyRadicals = Set.of(204, 208, 214);
         // Bộ #114 (禸) dùng công thức thành phần lồng nhau hợp lệ (人 + 禺 = 偶, trong đó 偶 chứa thành phần 禸)
         Set<Integer> nestedComponentRadicals = Set.of(114);
 
@@ -150,6 +150,16 @@ class OfflineRadicalDatasetLoaderTest {
         KangxiRadical wheat = radicals.get(199 - 1);
         assertEquals(7, wheat.strokeCount());
         assertEquals(11, wheat.traditionalStrokeCount());
+
+        KangxiRadical leek = radicals.get(179 - 1);
+        assertEquals(List.of("繊"), leek.exampleKanji());
+
+        KangxiRadical rat = radicals.get(208 - 1);
+        assertEquals(List.of("鼠"), rat.exampleKanji());
+
+        KangxiRadical even = radicals.get(210 - 1);
+        assertTrue(even.compositionFormulas().stream()
+                .noneMatch(f -> f.resultMeaningEn().contains("Etc.")));
     }
 
     @Test

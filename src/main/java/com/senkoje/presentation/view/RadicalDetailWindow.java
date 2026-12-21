@@ -216,9 +216,8 @@ public final class RadicalDetailWindow {
                 && !radical.traditionalStrokeCount().equals(radical.strokeCount())) {
             strokeBadge.setText(strokeText + " (" + radical.traditionalStrokeCount() + ")");
             strokeBadge.setTooltip(new Tooltip(
-                    viLocale
-                            ? "Số nét Khang Hy truyền thống: " + radical.traditionalStrokeCount()
-                            : "Traditional Kangxi strokes: " + radical.traditionalStrokeCount()));
+                    localizationManager.get(
+                            "radicals.strokes.traditionalTooltip", radical.traditionalStrokeCount())));
         }
         strokeBadge.getStyleClass().add("radical-stroke-badge");
 

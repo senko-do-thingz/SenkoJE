@@ -1816,7 +1816,7 @@
         "radicalMeaningEn": "Capital",
         "other": "尤",
         "otherMeaningVi": "Nổi bật",
-        "otherMeaningEn": "Especially",
+        "otherMeaningEn": "Lame",
         "result": "就",
         "resultMeaningVi": "Đạt được - Tựu",
         "resultMeaningEn": "Concerning, Settle",
@@ -7849,7 +7849,6 @@
     "mnemonicVi": "Khóm lá hẹ xanh mọc thẳng thành bụi trên luống đất.",
     "mnemonicEn": "Clumps of slender green leek leaves sprouting from the earth.",
     "exampleKanji": [
-      "非",
       "繊"
     ],
     "compositionFormulas": [
@@ -8968,7 +8967,7 @@
     "mnemonicVi": "Chú chuột nhỏ có hàm răng gặm nhấm và chiếc đuôi dài uốn cong.",
     "mnemonicEn": "A nimble mouse with gnawing teeth and a long curving tail.",
     "exampleKanji": [
-      "猟"
+      "鼠"
     ],
     "compositionFormulas": []
   },
@@ -9040,7 +9039,7 @@
         "otherMeaningEn": "Even",
         "result": "済",
         "resultMeaningVi": "Hoàn thành - Tế",
-        "resultMeaningEn": "Settle (debt, Etc.)",
+        "resultMeaningEn": "Settle (debt, etc.)",
         "etymology": false
       }
     ]

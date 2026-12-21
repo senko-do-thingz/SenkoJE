@@ -1221,9 +1221,8 @@ public class RadicalsController implements RefreshableView {
                 && !radical.traditionalStrokeCount().equals(radical.strokeCount())) {
             strokeText = strokeText + " (" + radical.traditionalStrokeCount() + ")";
             studyHeroStrokeBadge.setTooltip(new Tooltip(
-                    isVietnameseLocale()
-                            ? "Số nét Khang Hy truyền thống: " + radical.traditionalStrokeCount()
-                            : "Traditional Kangxi strokes: " + radical.traditionalStrokeCount()));
+                    localizationManager.get(
+                            "radicals.strokes.traditionalTooltip", radical.traditionalStrokeCount())));
         } else {
             studyHeroStrokeBadge.setTooltip(null);
         }

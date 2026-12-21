@@ -5,10 +5,12 @@ import com.senkoje.application.service.DeckService;
 import com.senkoje.application.service.DictionaryLookupService;
 import com.senkoje.application.service.KanjiLookupService;
 import com.senkoje.application.service.RadicalService;
+import com.senkoje.application.service.RadicalService.FullStudySnapshot;
 import com.senkoje.application.service.RadicalService.RadicalCategorySummary;
 import com.senkoje.application.service.RadicalService.RadicalDashboardSummary;
 import com.senkoje.application.service.RadicalService.RadicalItem;
 import com.senkoje.application.service.RadicalService.RadicalQuery;
+import com.senkoje.application.service.RadicalService.StudyQuerySnapshot;
 import com.senkoje.domain.model.CardExample;
 import com.senkoje.domain.model.CardType;
 import com.senkoje.domain.model.Deck;
@@ -19,8 +21,8 @@ import com.senkoje.domain.model.RadicalFormula;
 import com.senkoje.domain.model.RadicalMasteryStatus;
 import com.senkoje.domain.model.RadicalPosition;
 import com.senkoje.domain.model.TargetLanguage;
-import com.senkoje.presentation.component.KanjiPositionDiagramView;
 import com.senkoje.presentation.component.KanjiStrokeOrderView;
+import com.senkoje.presentation.component.RadicalPositionBadgeHelper;
 import com.senkoje.presentation.component.RadicalProgressRingView;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.RefreshableView;
@@ -42,8 +44,10 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicLong;
 import javafx.animation.PauseTransition;
 import javafx.fxml.FXML;
+import javafx.geometry.Bounds;
 import javafx.geometry.Pos;
 import javafx.scene.Cursor;
 import javafx.scene.Node;
@@ -57,8 +61,11 @@ import javafx.scene.control.ProgressBar;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.SplitPane;
 import javafx.scene.control.TextField;
+import javafx.scene.control.TextInputControl;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.Tooltip;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
@@ -92,6 +99,7 @@ public class RadicalsController implements RefreshableView {
     private enum StatusFilter {
         ALL,
         UNLEARNED,
+        LEARNING,
         LEARNED
     }
 
@@ -110,6 +118,8 @@ public class RadicalsController implements RefreshableView {
 
     private static final String ALL_FILTER_KEY = "ALL";
     private static final double DETAIL_PANE_FLOOR_MIN_WIDTH = 460.0;
+    private static final double SEARCH_DEBOUNCE_MS = 150.0;
+    private static final int SIDEBAR_GRID_COLUMNS = 3;
 
     private final RadicalService radicalService;
     private final KanjiLookupService kanjiLookupService;
@@ -128,6 +138,7 @@ public class RadicalsController implements RefreshableView {
     private FilterMode activeFilterMode = FilterMode.STROKE;
     private StatusFilter activeStatusFilter = StatusFilter.ALL;
     private FilterOption activeFilterOption = new FilterOption(ALL_FILTER_KEY, null);
+    private boolean activeCommonOnly;
 
     private RadicalItem selectedRadical;
     private RadicalDashboardSummary latestSummary;
@@ -135,7 +146,9 @@ public class RadicalsController implements RefreshableView {
     private List<RadicalItem> latestGroupItems = List.of();
 
     private final Map<Integer, VBox> studyTileNodes = new LinkedHashMap<>();
+    private final AtomicLong querySequence = new AtomicLong(0L);
 
+    private PauseTransition searchDebounce;
     private PauseTransition statusAutoHide;
     private boolean updatingControls;
 
@@ -186,6 +199,9 @@ public class RadicalsController implements RefreshableView {
     private TextField studySearchField;
 
     @FXML
+    private ToggleButton commonOnlyToggleBtn;
+
+    @FXML
     private Button filterModeStrokeBtn;
 
     @FXML
@@ -205,6 +221,9 @@ public class RadicalsController implements RefreshableView {
 
     @FXML
     private Button statusFilterUnlearnedBtn;
+
+    @FXML
+    private Button statusFilterLearningBtn;
 
     @FXML
     private Button statusFilterLearnedBtn;
@@ -346,6 +365,9 @@ public class RadicalsController implements RefreshableView {
     private Button continueLearningLink;
 
     @FXML
+    private VBox milestoneCardBox;
+
+    @FXML
     private Label milestoneCardTitleLabel;
 
     @FXML
@@ -412,6 +434,7 @@ public class RadicalsController implements RefreshableView {
         setupFilterControls();
         setupIconsAndPolish();
         setupSelectableLabels();
+        setupKeyboardNavigation();
         bindLocalizedLabels();
 
         applyThemeToCanvasComponents();
@@ -487,11 +510,13 @@ public class RadicalsController implements RefreshableView {
     }
 
     /**
-     * Nhảy thẳng sang Tab 1 lọc theo các bộ thủ chưa học để bắt đầu ôn tập ngay.
+     * Nhảy thẳng sang Tab 1 ưu tiên lọc các bộ thủ Đang học (chuyển về Chưa học nếu chưa có bộ Đang học nào).
      */
     @FXML
     public void handleStartReview() {
-        activeStatusFilter = StatusFilter.UNLEARNED;
+        boolean hasLearning = latestSummary != null && latestSummary.learningCount() > 0;
+        activeStatusFilter = hasLearning ? StatusFilter.LEARNING : StatusFilter.UNLEARNED;
+        setCommonOnlyState(false);
         updateStatusPillStyles();
         switchViewMode(ViewMode.STUDY, true);
         SmoothScrollHelper.resetToTop(studyListScrollPane);
@@ -499,11 +524,48 @@ public class RadicalsController implements RefreshableView {
     }
 
     /**
-     * Chuyển từ thẻ "Cần ôn / Đang học" trên tab Tổng quan sang tab Học bộ thủ lọc các bộ chưa học.
+     * Chuyển từ thẻ "Cần ôn / Đang học" trên tab Tổng quan sang tab Học bộ thủ ưu tiên các bộ đang học.
      */
     @FXML
     public void handleContinueLearning() {
         handleStartReview();
+    }
+
+    /**
+     * Nhấp vào thẻ mục tiêu bộ thủ phổ biến trên Tab 2 để nhảy thẳng sang Tab 1 với bộ lọc Phổ biến bật sẵn.
+     */
+    @FXML
+    public void handleOpenCommonRadicals() {
+        openCommonRadicalsInStudy();
+    }
+
+    /**
+     * Chuyển sang Tab 1 và kích hoạt bộ lọc chỉ hiển thị các bộ thủ phổ biến.
+     */
+    public void openCommonRadicalsInStudy() {
+        this.activeFilterMode = FilterMode.STROKE;
+        this.activeStatusFilter = StatusFilter.ALL;
+        setCommonOnlyState(true);
+        updateFilterModePillStyles();
+        updateStatusPillStyles();
+        clearSearchSilently();
+        populateFilterComboBox(FilterMode.STROKE, ALL_FILTER_KEY);
+        switchViewMode(ViewMode.STUDY, true);
+        SmoothScrollHelper.resetToTop(studyListScrollPane);
+        reloadStudyListAsync(true);
+    }
+
+    /**
+     * Bật hoặc tắt bộ lọc chỉ hiển thị các bộ thủ phổ biến trên thanh bên Tab 1.
+     */
+    @FXML
+    public void handleToggleCommonOnly() {
+        if (updatingControls) {
+            return;
+        }
+        activeCommonOnly = commonOnlyToggleBtn != null && commonOnlyToggleBtn.isSelected();
+        SmoothScrollHelper.resetToTop(studyListScrollPane);
+        reloadStudyListAsync(true);
     }
 
     @FXML
@@ -532,6 +594,11 @@ public class RadicalsController implements RefreshableView {
     }
 
     @FXML
+    public void handleStatusFilterLearning() {
+        selectStatusFilter(StatusFilter.LEARNING);
+    }
+
+    @FXML
     public void handleStatusFilterLearned() {
         selectStatusFilter(StatusFilter.LEARNED);
     }
@@ -545,7 +612,8 @@ public class RadicalsController implements RefreshableView {
     }
 
     /**
-     * Đánh dấu Đã học / Chưa học cho bộ thủ đang chọn và đồng bộ tức thì toàn bộ màn hình.
+     * Chuyển vòng 3 trạng thái (Chưa học -> Đang học -> Đã học -> Chưa học) cho bộ thủ đang chọn
+     * và đồng bộ tức thì toàn bộ màn hình cùng các cửa sổ nổi đang mở.
      */
     @FXML
     public void handleToggleSelectedLearned() {
@@ -553,13 +621,10 @@ public class RadicalsController implements RefreshableView {
             return;
         }
         int targetNumber = selectedRadical.radical().number();
-        RadicalMasteryStatus nextStatus = selectedRadical.status() == RadicalMasteryStatus.MASTERED
-                ? RadicalMasteryStatus.UNLEARNED
-                : RadicalMasteryStatus.MASTERED;
 
         backgroundTaskExecutor.runAsync(
                 () -> {
-                    radicalService.setStatus(targetNumber, nextStatus);
+                    radicalService.toggleStatus(targetNumber);
                     return radicalService.findByNumber(targetNumber).orElse(null);
                 },
                 updated -> {
@@ -685,14 +750,10 @@ public class RadicalsController implements RefreshableView {
     public void openTopicInStudy(RadicalCategory category) {
         this.activeFilterMode = FilterMode.TOPIC;
         this.activeStatusFilter = StatusFilter.ALL;
+        setCommonOnlyState(false);
         updateFilterModePillStyles();
         updateStatusPillStyles();
-        updatingControls = true;
-        try {
-            studySearchField.setText("");
-        } finally {
-            updatingControls = false;
-        }
+        clearSearchSilently();
         String key = category == null ? ALL_FILTER_KEY : category.name();
         populateFilterComboBox(FilterMode.TOPIC, key);
         switchViewMode(ViewMode.STUDY, true);
@@ -711,14 +772,10 @@ public class RadicalsController implements RefreshableView {
         }
         this.activeFilterMode = FilterMode.STROKE;
         this.activeStatusFilter = StatusFilter.ALL;
+        setCommonOnlyState(false);
         updateFilterModePillStyles();
         updateStatusPillStyles();
-        updatingControls = true;
-        try {
-            studySearchField.setText("");
-        } finally {
-            updatingControls = false;
-        }
+        clearSearchSilently();
         populateFilterComboBox(FilterMode.STROKE, ALL_FILTER_KEY);
         switchViewMode(ViewMode.STUDY, true);
         selectRadical(item);
@@ -796,16 +853,47 @@ public class RadicalsController implements RefreshableView {
             }
         });
 
+        searchDebounce = new PauseTransition(Duration.millis(SEARCH_DEBOUNCE_MS));
+        searchDebounce.setOnFinished(event -> {
+            SmoothScrollHelper.resetToTop(studyListScrollPane);
+            reloadStudyListAsync(true);
+        });
+
         studySearchField.textProperty().addListener((obs, oldVal, newVal) -> {
             if (!updatingControls) {
-                SmoothScrollHelper.resetToTop(studyListScrollPane);
-                reloadStudyListAsync(true);
+                searchDebounce.playFromStart();
             }
         });
 
         populateFilterComboBox(FilterMode.STROKE, ALL_FILTER_KEY);
         updateFilterModePillStyles();
         updateStatusPillStyles();
+    }
+
+    private void clearSearchSilently() {
+        if (searchDebounce != null) {
+            searchDebounce.stop();
+        }
+        updatingControls = true;
+        try {
+            if (studySearchField != null) {
+                studySearchField.setText("");
+            }
+        } finally {
+            updatingControls = false;
+        }
+    }
+
+    private void setCommonOnlyState(boolean commonOnly) {
+        this.activeCommonOnly = commonOnly;
+        if (commonOnlyToggleBtn != null) {
+            updatingControls = true;
+            try {
+                commonOnlyToggleBtn.setSelected(commonOnly);
+            } finally {
+                updatingControls = false;
+            }
+        }
     }
 
     private void populateFilterComboBox(FilterMode mode, String targetKey) {
@@ -831,7 +919,8 @@ public class RadicalsController implements RefreshableView {
                         RadicalPosition.ASHI,
                         RadicalPosition.TARE,
                         RadicalPosition.NYO,
-                        RadicalPosition.KAMAE)) {
+                        RadicalPosition.KAMAE,
+                        RadicalPosition.STANDALONE)) {
                     options.add(new FilterOption(pos.name(), pos));
                 }
             }
@@ -870,18 +959,102 @@ public class RadicalsController implements RefreshableView {
         MotionHelper.installTactileFeedback(filterModePositionBtn);
         MotionHelper.installTactileFeedback(statusFilterAllBtn);
         MotionHelper.installTactileFeedback(statusFilterUnlearnedBtn);
+        MotionHelper.installTactileFeedback(statusFilterLearningBtn);
         MotionHelper.installTactileFeedback(statusFilterLearnedBtn);
+        MotionHelper.installTactileFeedback(commonOnlyToggleBtn);
         MotionHelper.installTactileFeedback(groupMarkLearnedButton);
         MotionHelper.installTactileFeedback(studyToggleLearnedButton);
         MotionHelper.installTactileFeedback(studyAddToDeckButton);
         MotionHelper.installTactileFeedback(studyPopOutButton);
         MotionHelper.installTactileFeedback(studyToggleEnglishButton);
+
+        Region learningFilterDot = new Region();
+        learningFilterDot.getStyleClass().addAll("radical-tile-dot", "radical-dot-learning");
+        statusFilterLearningBtn.setGraphic(learningFilterDot);
+        statusFilterLearningBtn.setContentDisplay(ContentDisplay.LEFT);
+        statusFilterLearningBtn.setGraphicTextGap(4.0);
+
         studyToggleEnglishButton.setTooltip(new Tooltip(localizationManager.get("radicals.study.toggleEnglishTooltip")));
+        studyToggleLearnedButton.setTooltip(new Tooltip(localizationManager.get("radicals.action.cycleStatusTooltip")));
+        commonOnlyToggleBtn.setTooltip(new Tooltip(localizationManager.get("radicals.study.filter.commonTooltip")));
+
+        if (milestoneCardBox != null) {
+            milestoneCardBox.setCursor(Cursor.HAND);
+            SakuraHoverEffectHelper.installCursorGlow(milestoneCardBox);
+            MotionHelper.installTactileFeedback(milestoneCardBox);
+        }
     }
 
     private void setupSelectableLabels() {
         // Chỉ gắn TextArea chọn văn bản cho đoạn Mẹo ghi nhớ nhiều dòng; giữ các nhãn một dòng trên Hero là Label thuần để căn đường tâm ngang tuyệt đối
         SelectableTextHelper.makeSelectable(studyMnemonicValueLabel);
+    }
+
+    private void setupKeyboardNavigation() {
+        // Cho phép dùng phím mũi tên hoặc J/K để duyệt nhanh các bộ thủ trong lưới cột trái khi không nhập ô tìm kiếm
+        studySplitPane.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
+            if (activeViewMode != ViewMode.STUDY || latestStudyItems == null || latestStudyItems.isEmpty()) {
+                return;
+            }
+            if (event.getTarget() instanceof TextInputControl) {
+                return;
+            }
+            KeyCode code = event.getCode();
+            int delta = switch (code) {
+                case RIGHT, J -> 1;
+                case LEFT, K -> -1;
+                case DOWN -> SIDEBAR_GRID_COLUMNS;
+                case UP -> -SIDEBAR_GRID_COLUMNS;
+                default -> 0;
+            };
+            if (delta == 0) {
+                return;
+            }
+            stepSelectedRadical(delta);
+            event.consume();
+        });
+    }
+
+    private void stepSelectedRadical(int delta) {
+        if (latestStudyItems == null || latestStudyItems.isEmpty()) {
+            return;
+        }
+        int currentIndex = -1;
+        if (selectedRadical != null) {
+            int currentNumber = selectedRadical.radical().number();
+            for (int i = 0; i < latestStudyItems.size(); i++) {
+                if (latestStudyItems.get(i).radical().number() == currentNumber) {
+                    currentIndex = i;
+                    break;
+                }
+            }
+        }
+        int nextIndex = currentIndex < 0
+                ? 0
+                : Math.max(0, Math.min(latestStudyItems.size() - 1, currentIndex + delta));
+        if (nextIndex == currentIndex && selectedRadical != null) {
+            return;
+        }
+        RadicalItem target = latestStudyItems.get(nextIndex);
+        selectRadical(target);
+        scrollTileIntoView(target.radical().number());
+    }
+
+    private void scrollTileIntoView(int radicalNumber) {
+        VBox tile = studyTileNodes.get(radicalNumber);
+        if (tile == null || studyListScrollPane == null || studyListScrollPane.getContent() == null) {
+            return;
+        }
+        Bounds contentBounds = studyListScrollPane.getContent().getBoundsInLocal();
+        Bounds viewportBounds = studyListScrollPane.getViewportBounds();
+        double scrollableHeight = contentBounds.getHeight() - viewportBounds.getHeight();
+        if (scrollableHeight <= 0.0) {
+            return;
+        }
+        Bounds tileBounds = tile.getBoundsInParent();
+        double targetCenterY = tileBounds.getMinY() + (tileBounds.getHeight() / 2.0);
+        double desiredVvalue = (targetCenterY - (viewportBounds.getHeight() / 2.0)) / scrollableHeight;
+        studyListScrollPane.setVvalue(Math.max(0.0, Math.min(1.0, desiredVvalue)));
     }
 
     private void bindLocalizedLabels() {
@@ -896,7 +1069,9 @@ public class RadicalsController implements RefreshableView {
         localizationManager.bind(filterModePositionBtn, "radicals.study.filter.position");
         localizationManager.bind(statusFilterAllBtn, "radicals.study.status.all");
         localizationManager.bind(statusFilterUnlearnedBtn, "radicals.study.status.unlearned");
+        localizationManager.bind(statusFilterLearningBtn, "radicals.study.status.learning");
         localizationManager.bind(statusFilterLearnedBtn, "radicals.study.status.learned");
+        localizationManager.bind(commonOnlyToggleBtn, "radicals.study.filter.common");
         localizationManager.bindPrompt(studySearchField, "radicals.search.prompt");
         localizationManager.bind(studyEmptyLabel, "radicals.empty.noMatches");
 
@@ -915,7 +1090,6 @@ public class RadicalsController implements RefreshableView {
         localizationManager.bind(learningCardTitleLabel, "radicals.bento.learningTitle");
         localizationManager.bind(learningCardCaptionLabel, "radicals.bento.learningCaption");
         localizationManager.bind(continueLearningLink, "radicals.bento.continueLearning");
-        localizationManager.bind(milestoneCardTitleLabel, "radicals.bento.milestoneTitle");
         localizationManager.bind(milestoneCaptionLabel, "radicals.bento.milestoneCaption");
         localizationManager.bind(collectionsHeadingLabel, "radicals.bento.collectionsHeading");
         localizationManager.bind(recentHeadingLabel, "radicals.recent.heading");
@@ -928,6 +1102,12 @@ public class RadicalsController implements RefreshableView {
         }
         if (studyToggleEnglishButton != null && studyToggleEnglishButton.getTooltip() != null) {
             studyToggleEnglishButton.getTooltip().setText(localizationManager.get("radicals.study.toggleEnglishTooltip"));
+        }
+        if (studyToggleLearnedButton != null && studyToggleLearnedButton.getTooltip() != null) {
+            studyToggleLearnedButton.getTooltip().setText(localizationManager.get("radicals.action.cycleStatusTooltip"));
+        }
+        if (commonOnlyToggleBtn != null && commonOnlyToggleBtn.getTooltip() != null) {
+            commonOnlyToggleBtn.getTooltip().setText(localizationManager.get("radicals.study.filter.commonTooltip"));
         }
         if (latestSummary != null) {
             renderDashboardSummary(latestSummary);
@@ -959,7 +1139,7 @@ public class RadicalsController implements RefreshableView {
             progressRingView.setLightTheme(isLight);
         }
         if (selectedRadical != null && studyPositionMiniCanvas != null) {
-            KanjiPositionDiagramView.drawCompactPositionBadge(
+            RadicalPositionBadgeHelper.drawCompactPositionBadge(
                     studyPositionMiniCanvas, selectedRadical.radical().position(), isLight);
         }
     }
@@ -996,25 +1176,20 @@ public class RadicalsController implements RefreshableView {
     }
 
     private void loadAllAsync(boolean selectFirstIfMissing) {
-        RadicalQuery listQuery = buildStudyQuery(true);
-        RadicalQuery groupQuery = buildStudyQuery(false);
+        long sequence = querySequence.incrementAndGet();
+        RadicalQuery listQuery = buildStudyQuery(true, true);
+        RadicalQuery groupQuery = isAllFilterSelected() ? null : buildStudyQuery(false, false);
+        Integer selectedNumber = selectedRadical == null ? null : selectedRadical.radical().number();
 
         backgroundTaskExecutor.runAsync(
-                () -> {
-                    RadicalDashboardSummary summary = radicalService.getDashboardSummary();
-                    List<RadicalItem> listItems = filterByStatus(radicalService.queryRadicals(listQuery));
-                    List<RadicalItem> groupItems = isAllFilterSelected()
-                            ? List.of()
-                            : radicalService.queryRadicals(groupQuery);
-                    Optional<RadicalItem> refreshedSelected = selectedRadical == null
-                            ? Optional.empty()
-                            : radicalService.findByNumber(selectedRadical.radical().number());
-                    return new LoadedSnapshot(summary, listItems, groupItems, refreshedSelected.orElse(null));
-                },
+                () -> radicalService.loadFullSnapshot(listQuery, groupQuery, selectedNumber),
                 snapshot -> {
                     latestSummary = snapshot.summary();
                     renderDashboardSummary(snapshot.summary());
 
+                    if (sequence != querySequence.get()) {
+                        return;
+                    }
                     latestStudyItems = snapshot.studyItems();
                     latestGroupItems = snapshot.groupItems();
                     updateGroupActionButton();
@@ -1037,18 +1212,16 @@ public class RadicalsController implements RefreshableView {
     }
 
     private void reloadStudyListAsync(boolean reselectIfMissing) {
-        RadicalQuery listQuery = buildStudyQuery(true);
-        RadicalQuery groupQuery = buildStudyQuery(false);
+        long sequence = querySequence.incrementAndGet();
+        RadicalQuery listQuery = buildStudyQuery(true, true);
+        RadicalQuery groupQuery = isAllFilterSelected() ? null : buildStudyQuery(false, false);
 
         backgroundTaskExecutor.runAsync(
-                () -> {
-                    List<RadicalItem> listItems = filterByStatus(radicalService.queryRadicals(listQuery));
-                    List<RadicalItem> groupItems = isAllFilterSelected()
-                            ? List.of()
-                            : radicalService.queryRadicals(groupQuery);
-                    return new StudyListSnapshot(listItems, groupItems);
-                },
+                () -> radicalService.queryStudySnapshot(listQuery, groupQuery),
                 snapshot -> {
+                    if (sequence != querySequence.get()) {
+                        return;
+                    }
                     latestStudyItems = snapshot.studyItems();
                     latestGroupItems = snapshot.groupItems();
                     updateGroupActionButton();
@@ -1071,7 +1244,7 @@ public class RadicalsController implements RefreshableView {
         );
     }
 
-    private RadicalQuery buildStudyQuery(boolean includeSearch) {
+    private RadicalQuery buildStudyQuery(boolean includeSearch, boolean includeStatus) {
         RadicalCategory category = null;
         RadicalPosition position = null;
         Integer strokeCount = null;
@@ -1084,18 +1257,17 @@ public class RadicalsController implements RefreshableView {
             }
         }
         String search = includeSearch && studySearchField != null ? studySearchField.getText() : "";
-        return new RadicalQuery(category, position, strokeCount, null, false, search);
+        RadicalMasteryStatus statusFilter = includeStatus ? resolveStatusFilter() : null;
+        return new RadicalQuery(category, position, strokeCount, statusFilter, activeCommonOnly, search);
     }
 
-    private List<RadicalItem> filterByStatus(List<RadicalItem> items) {
-        if (items == null || items.isEmpty() || activeStatusFilter == StatusFilter.ALL) {
-            return items == null ? List.of() : items;
-        }
-        return items.stream()
-                .filter(item -> activeStatusFilter == StatusFilter.LEARNED
-                        ? item.status() == RadicalMasteryStatus.MASTERED
-                        : item.status() != RadicalMasteryStatus.MASTERED)
-                .toList();
+    private RadicalMasteryStatus resolveStatusFilter() {
+        return switch (activeStatusFilter) {
+            case ALL -> null;
+            case UNLEARNED -> RadicalMasteryStatus.UNLEARNED;
+            case LEARNING -> RadicalMasteryStatus.LEARNING;
+            case LEARNED -> RadicalMasteryStatus.MASTERED;
+        };
     }
 
     private boolean isAllFilterSelected() {
@@ -1160,7 +1332,7 @@ public class RadicalsController implements RefreshableView {
 
     private VBox buildStudyTile(RadicalItem item) {
         KangxiRadical radical = item.radical();
-        boolean learned = item.status() == RadicalMasteryStatus.MASTERED;
+        RadicalMasteryStatus status = item.status() == null ? RadicalMasteryStatus.UNLEARNED : item.status();
 
         Label metaLabel = new Label("#" + radical.number());
         metaLabel.getStyleClass().add("radical-tile-meta");
@@ -1170,7 +1342,12 @@ public class RadicalsController implements RefreshableView {
 
         Region masteryDot = new Region();
         masteryDot.setId("studyTileDot_" + radical.number());
-        masteryDot.getStyleClass().addAll("radical-tile-dot", learned ? "radical-dot-mastered" : "radical-dot-unlearned");
+        String dotClass = switch (status) {
+            case MASTERED -> "radical-dot-mastered";
+            case LEARNING -> "radical-dot-learning";
+            case UNLEARNED -> "radical-dot-unlearned";
+        };
+        masteryDot.getStyleClass().addAll("radical-tile-dot", dotClass);
 
         HBox topRow = new HBox(4.0, metaLabel, spacer, masteryDot);
         topRow.setAlignment(Pos.CENTER_LEFT);
@@ -1189,10 +1366,15 @@ public class RadicalsController implements RefreshableView {
         tile.setCursor(Cursor.HAND);
         tile.setMaxWidth(Double.MAX_VALUE);
         tile.getStyleClass().add("radical-study-tile");
-        if (learned) {
+        if (status == RadicalMasteryStatus.MASTERED) {
             tile.getStyleClass().add("radical-study-tile-learned");
+        } else if (status == RadicalMasteryStatus.LEARNING) {
+            tile.getStyleClass().add("radical-study-tile-learning");
         }
-        tile.setOnMouseClicked(event -> selectRadical(item));
+        tile.setOnMouseClicked(event -> {
+            studyLeftPane.requestFocus();
+            selectRadical(item);
+        });
         return tile;
     }
 
@@ -1228,7 +1410,7 @@ public class RadicalsController implements RefreshableView {
         }
         studyHeroStrokeBadge.setText(strokeText);
         studyHeroPositionLabel.setText(localizationManager.get(radical.position().getLabelKey()));
-        KanjiPositionDiagramView.drawCompactPositionBadge(
+        RadicalPositionBadgeHelper.drawCompactPositionBadge(
                 studyPositionMiniCanvas, radical.position(), !themeManager.isDarkTheme());
 
         if (isVietnameseLocale()) {
@@ -1306,15 +1488,29 @@ public class RadicalsController implements RefreshableView {
     }
 
     private void updateStudyLearnedButton(RadicalMasteryStatus status) {
-        boolean learned = status == RadicalMasteryStatus.MASTERED;
-        studyToggleLearnedButton.setText(localizationManager.get(
-                learned ? "radicals.action.statusLearned" : "radicals.action.markLearned"));
-        studyToggleLearnedButton.getStyleClass().remove("radical-study-learned-btn-active");
-        if (learned) {
-            studyToggleLearnedButton.getStyleClass().add("radical-study-learned-btn-active");
-            studyToggleLearnedButton.setGraphic(VectorIconHelper.createIcon(Icon.CHECK, 13.0, "vector-icon-white"));
-        } else {
-            studyToggleLearnedButton.setGraphic(VectorIconHelper.createIcon(Icon.CHECK, 13.0, "vector-icon-accent"));
+        RadicalMasteryStatus effective = status == null ? RadicalMasteryStatus.UNLEARNED : status;
+        studyToggleLearnedButton.getStyleClass().removeAll(
+                "radical-study-learned-btn-active",
+                "radical-study-learned-btn-learning");
+        switch (effective) {
+            case MASTERED -> {
+                studyToggleLearnedButton.setText(localizationManager.get("radicals.action.statusLearned"));
+                studyToggleLearnedButton.getStyleClass().add("radical-study-learned-btn-active");
+                studyToggleLearnedButton.setGraphic(VectorIconHelper.createIcon(Icon.CHECK, 13.0, "vector-icon-white"));
+            }
+            case LEARNING -> {
+                studyToggleLearnedButton.setText(localizationManager.get("radicals.action.statusLearning"));
+                studyToggleLearnedButton.getStyleClass().add("radical-study-learned-btn-learning");
+                Region dot = new Region();
+                dot.getStyleClass().addAll("radical-tile-dot", "radical-dot-learning");
+                studyToggleLearnedButton.setGraphic(dot);
+            }
+            case UNLEARNED -> {
+                studyToggleLearnedButton.setText(localizationManager.get("radicals.action.statusUnlearned"));
+                Region dot = new Region();
+                dot.getStyleClass().addAll("radical-tile-dot", "radical-dot-unlearned");
+                studyToggleLearnedButton.setGraphic(dot);
+            }
         }
         studyToggleLearnedButton.setContentDisplay(ContentDisplay.LEFT);
     }
@@ -1409,6 +1605,8 @@ public class RadicalsController implements RefreshableView {
         unlearnedCountValueLabel.setText(String.valueOf(summary.unlearnedCount()));
         learningBigCountLabel.setText(String.valueOf(summary.learningCount()));
 
+        milestoneCardTitleLabel.setText(localizationManager.get(
+                "radicals.bento.milestoneTitle", summary.commonMilestoneTarget()));
         milestoneCountLabel.setText(summary.commonMilestoneCompleted() + " / " + summary.commonMilestoneTarget());
         double milestoneRatio = summary.commonMilestoneTarget() <= 0
                 ? 0.0
@@ -1508,11 +1706,14 @@ public class RadicalsController implements RefreshableView {
     private void updateStatusPillStyles() {
         statusFilterAllBtn.getStyleClass().remove("radical-status-pill-active");
         statusFilterUnlearnedBtn.getStyleClass().remove("radical-status-pill-active");
+        statusFilterLearningBtn.getStyleClass().removeAll(
+                "radical-status-pill-active", "radical-status-pill-learning-active");
         statusFilterLearnedBtn.getStyleClass().remove("radical-status-pill-active");
 
         switch (activeStatusFilter) {
             case ALL -> statusFilterAllBtn.getStyleClass().add("radical-status-pill-active");
             case UNLEARNED -> statusFilterUnlearnedBtn.getStyleClass().add("radical-status-pill-active");
+            case LEARNING -> statusFilterLearningBtn.getStyleClass().add("radical-status-pill-learning-active");
             case LEARNED -> statusFilterLearnedBtn.getStyleClass().add("radical-status-pill-active");
         }
     }
@@ -1673,19 +1874,5 @@ public class RadicalsController implements RefreshableView {
             case DAILY_LIFE_TOOLS -> Icon.CATEGORY_TOOLS;
             case ACTION_ABSTRACT -> Icon.CATEGORY_ACTION;
         };
-    }
-
-    private record LoadedSnapshot(
-            RadicalDashboardSummary summary,
-            List<RadicalItem> studyItems,
-            List<RadicalItem> groupItems,
-            RadicalItem refreshedSelected
-    ) {
-    }
-
-    private record StudyListSnapshot(
-            List<RadicalItem> studyItems,
-            List<RadicalItem> groupItems
-    ) {
     }
 }

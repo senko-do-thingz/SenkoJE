@@ -97,15 +97,6 @@ public record KangxiRadical(
     }
 
     /**
-     * Trả về ký tự đại diện ưu tiên hiển thị khi ghép chữ (ưu tiên biến thể đầu tiên nếu có, ngược lại dùng ký tự chính).
-     *
-     * @return ký tự hiển thị trên sơ đồ giải phẫu
-     */
-    public String primaryDisplayGlyph() {
-        return symbol;
-    }
-
-    /**
      * Định dạng chuỗi cách đọc tiếng Nhật gồm Kana kèm Romaji (ví dụ: "みず / さんずい (mizu / sanzui)").
      *
      * @return chuỗi hiển thị cách đọc tiếng Nhật đầy đủ

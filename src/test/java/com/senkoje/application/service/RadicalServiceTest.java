@@ -106,10 +106,53 @@ class RadicalServiceTest {
         assertEquals(149, summary.recentRadicals().getFirst().radical().number());
         assertEquals(30, summary.recentRadicals().getLast().radical().number());
 
-        // Lọc theo trạng thái MASTERED trả về đúng 3 bộ thủ
+        // Lọc theo trạng thái MASTERED trả về đúng 3 bộ thủ và LEARNING trả về đúng 1 bộ thủ
         List<RadicalItem> mastered = service.queryRadicals(
                 new RadicalQuery(null, null, null, RadicalMasteryStatus.MASTERED, false, ""));
         assertEquals(3, mastered.size());
+        List<RadicalItem> learning = service.queryRadicals(
+                new RadicalQuery(null, null, null, RadicalMasteryStatus.LEARNING, false, ""));
+        assertEquals(1, learning.size());
+        assertEquals(9, learning.getFirst().radical().number());
+    }
+
+    @Test
+    void shouldFilterStandaloneAndCommonMilestoneRadicalsAndSupportSingleSnapshotQueries() throws Exception {
+        RadicalService service = createService(
+                tempDir.resolve("radicals-filters-snapshot.db"), Instant.parse("2026-12-19T10:00:00Z"));
+
+        // Kiểm tra bộ lọc vị trí STANDALONE trả về đúng 40 bộ thủ đứng độc lập
+        List<RadicalItem> standalone = service.queryRadicals(
+                new RadicalQuery(null, RadicalPosition.STANDALONE, null, null, false, ""));
+        assertEquals(40, standalone.size(), "Phải có đúng 40 bộ thủ vị trí STANDALONE");
+        assertTrue(standalone.stream().allMatch(item -> item.radical().position() == RadicalPosition.STANDALONE));
+
+        // Kiểm tra bộ lọc commonOnly khớp chính xác mục tiêu commonMilestoneTarget (59 bộ phổ biến)
+        List<RadicalItem> commonRadicals = service.queryRadicals(
+                new RadicalQuery(null, null, null, null, true, ""));
+        RadicalDashboardSummary summary = service.getDashboardSummary();
+        assertEquals(59, commonRadicals.size(), "Phải có đúng 59 bộ thủ phổ biến");
+        assertEquals(commonRadicals.size(), summary.commonMilestoneTarget(),
+                "commonMilestoneTarget phải khớp chính xác tổng số bộ phổ biến trong bộ dữ liệu");
+
+        // Kiểm tra truy vấn gộp một bản chụp duy nhất
+        service.setStatus(commonRadicals.getFirst().radical().number(), RadicalMasteryStatus.LEARNING);
+        RadicalService.StudyQuerySnapshot studySnapshot = service.queryStudySnapshot(
+                new RadicalQuery(null, null, null, RadicalMasteryStatus.LEARNING, true, ""),
+                new RadicalQuery(null, null, null, null, true, "")
+        );
+        assertEquals(1, studySnapshot.studyItems().size());
+        assertEquals(59, studySnapshot.groupItems().size());
+
+        RadicalService.FullStudySnapshot fullSnapshot = service.loadFullSnapshot(
+                new RadicalQuery(null, RadicalPosition.STANDALONE, null, null, false, ""),
+                null,
+                commonRadicals.getFirst().radical().number()
+        );
+        assertEquals(1, fullSnapshot.summary().learningCount());
+        assertEquals(40, fullSnapshot.studyItems().size());
+        assertTrue(fullSnapshot.groupItems().isEmpty());
+        assertEquals(RadicalMasteryStatus.LEARNING, fullSnapshot.refreshedSelected().status());
     }
 
     @Test

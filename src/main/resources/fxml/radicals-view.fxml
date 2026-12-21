@@ -71,8 +71,12 @@
                                  styleClass="radical-pink-progress"/>
                 </VBox>
 
-                <!-- Ô tìm kiếm gọn -->
-                <TextField fx:id="studySearchField" styleClass="search-field"/>
+                <!-- Ô tìm kiếm gọn + bộ lọc nhanh bộ phổ biến -->
+                <HBox spacing="6" alignment="CENTER_LEFT">
+                    <TextField fx:id="studySearchField" styleClass="search-field" HBox.hgrow="ALWAYS"/>
+                    <ToggleButton fx:id="commonOnlyToggleBtn" styleClass="radical-common-toggle-pill"
+                                  minWidth="-Infinity" onAction="#handleToggleCommonOnly"/>
+                </HBox>
 
                 <!-- Bộ chọn chế độ lọc 1 tầng: Số nét | Chủ đề | Vị trí -->
                 <HBox spacing="4" styleClass="radical-filter-mode-row" alignment="CENTER_LEFT">
@@ -92,12 +96,14 @@
                             onAction="#handleToggleGroupLearned"/>
                 </HBox>
 
-                <!-- Bộ lọc trạng thái gọn: Tất cả / Chưa học / Đã học -->
+                <!-- Bộ lọc trạng thái gọn: Tất cả / Chưa học / Đang học / Đã học -->
                 <HBox spacing="4" alignment="CENTER_LEFT">
                     <Button fx:id="statusFilterAllBtn" styleClass="radical-status-pill, radical-status-pill-active"
                             maxWidth="Infinity" HBox.hgrow="ALWAYS" onAction="#handleStatusFilterAll"/>
                     <Button fx:id="statusFilterUnlearnedBtn" styleClass="radical-status-pill"
                             maxWidth="Infinity" HBox.hgrow="ALWAYS" onAction="#handleStatusFilterUnlearned"/>
+                    <Button fx:id="statusFilterLearningBtn" styleClass="radical-status-pill"
+                            maxWidth="Infinity" HBox.hgrow="ALWAYS" onAction="#handleStatusFilterLearning"/>
                     <Button fx:id="statusFilterLearnedBtn" styleClass="radical-status-pill"
                             maxWidth="Infinity" HBox.hgrow="ALWAYS" onAction="#handleStatusFilterLearned"/>
                 </HBox>
@@ -162,7 +168,7 @@
                                     <Label fx:id="studyMeaningValueLabel" styleClass="radical-study-meaning"
                                            alignment="CENTER_LEFT" minWidth="-Infinity"
                                            minHeight="24" prefHeight="24" maxHeight="24"/>
-                                    <ToggleButton fx:id="studyToggleEnglishButton" text="EN" selected="true"
+                                    <ToggleButton fx:id="studyToggleEnglishButton" text="EN" selected="false"
                                                   styleClass="radical-en-toggle-btn" alignment="CENTER"
                                                   minWidth="-Infinity" minHeight="24" prefHeight="24" maxHeight="24"
                                                   onAction="#handleToggleEnglishMeaning"/>
@@ -270,8 +276,11 @@
                         </HBox>
                     </VBox>
 
-                    <!-- Thẻ 3: Mục tiêu 50 bộ thủ phổ biến -->
-                    <VBox styleClass="card-panel, radical-bento-stat-card" spacing="8" HBox.hgrow="ALWAYS" prefWidth="260">
+                    <!-- Thẻ 3: Mục tiêu bộ thủ phổ biến (nhấp để lọc nhanh trên Tab 1) -->
+                    <VBox fx:id="milestoneCardBox"
+                          styleClass="card-panel, radical-bento-stat-card, radical-clickable-card"
+                          spacing="8" HBox.hgrow="ALWAYS" prefWidth="260"
+                          onMouseClicked="#handleOpenCommonRadicals">
                         <Label fx:id="milestoneCardTitleLabel" styleClass="card-title"/>
                         <Region VBox.vgrow="ALWAYS"/>
                         <HBox alignment="CENTER_RIGHT">

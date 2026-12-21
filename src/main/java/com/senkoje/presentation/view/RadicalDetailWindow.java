@@ -7,8 +7,8 @@ import com.senkoje.application.service.RadicalService.RadicalItem;
 import com.senkoje.domain.model.KangxiRadical;
 import com.senkoje.domain.model.RadicalFormula;
 import com.senkoje.domain.model.RadicalMasteryStatus;
-import com.senkoje.presentation.component.KanjiPositionDiagramView;
 import com.senkoje.presentation.component.KanjiStrokeOrderView;
+import com.senkoje.presentation.component.RadicalPositionBadgeHelper;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.theme.AppIconHelper;
 import com.senkoje.presentation.theme.MotionHelper;
@@ -43,6 +43,7 @@ import javafx.scene.control.Tooltip;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.stage.Screen;
@@ -222,7 +223,7 @@ public final class RadicalDetailWindow {
         strokeBadge.getStyleClass().add("radical-stroke-badge");
 
         Canvas miniPosCanvas = new Canvas(16, 16);
-        KanjiPositionDiagramView.drawCompactPositionBadge(
+        RadicalPositionBadgeHelper.drawCompactPositionBadge(
                 miniPosCanvas, radical.position(), !themeManager.isDarkTheme());
         Label posLabel = new Label(localizationManager.get(radical.position().getLabelKey()));
         posLabel.getStyleClass().add("radical-position-inline-text");
@@ -242,7 +243,7 @@ public final class RadicalDetailWindow {
         configureSingleLineHeight(meaningValue, 24.0);
 
         ToggleButton toggleEnBtn = new ToggleButton("EN");
-        toggleEnBtn.setSelected(true);
+        toggleEnBtn.setSelected(false);
         toggleEnBtn.getStyleClass().add("radical-en-toggle-btn");
         toggleEnBtn.setAlignment(Pos.CENTER);
         toggleEnBtn.setMinHeight(24.0);
@@ -258,8 +259,8 @@ public final class RadicalDetailWindow {
         boolean hasInlineEn = viLocale && radical.meaningEn() != null && !radical.meaningEn().isBlank();
         toggleEnBtn.setVisible(hasInlineEn);
         toggleEnBtn.setManaged(hasInlineEn);
-        meaningEn.setVisible(hasInlineEn);
-        meaningEn.setManaged(hasInlineEn);
+        meaningEn.setVisible(false);
+        meaningEn.setManaged(false);
         toggleEnBtn.setOnAction(event -> {
             boolean show = hasInlineEn && toggleEnBtn.isSelected();
             meaningEn.setVisible(show);
@@ -291,42 +292,49 @@ public final class RadicalDetailWindow {
         learnedBtn.setMinWidth(152.0);
         learnedBtn.setPrefWidth(152.0);
         learnedBtn.setMaxWidth(152.0);
+        learnedBtn.setTooltip(new Tooltip(localizationManager.get("radicals.action.cycleStatusTooltip")));
         MotionHelper.installTactileFeedback(learnedBtn);
 
         Consumer<RadicalMasteryStatus> applyLearnedVisual = status -> {
-            statusRef.set(status);
-            boolean learned = status == RadicalMasteryStatus.MASTERED;
-            learnedBtn.setText(localizationManager.get(
-                    learned ? "radicals.action.statusLearned" : "radicals.action.markLearned"));
-            learnedBtn.getStyleClass().remove("radical-study-learned-btn-active");
-            if (learned) {
-                learnedBtn.getStyleClass().add("radical-study-learned-btn-active");
-                learnedBtn.setGraphic(VectorIconHelper.createIcon(Icon.CHECK, 13.0, "vector-icon-white"));
-            } else {
-                learnedBtn.setGraphic(VectorIconHelper.createIcon(Icon.CHECK, 13.0, "vector-icon-accent"));
+            RadicalMasteryStatus effective = status == null ? RadicalMasteryStatus.UNLEARNED : status;
+            statusRef.set(effective);
+            learnedBtn.getStyleClass().removeAll(
+                    "radical-study-learned-btn-active",
+                    "radical-study-learned-btn-learning");
+            switch (effective) {
+                case MASTERED -> {
+                    learnedBtn.setText(localizationManager.get("radicals.action.statusLearned"));
+                    learnedBtn.getStyleClass().add("radical-study-learned-btn-active");
+                    learnedBtn.setGraphic(VectorIconHelper.createIcon(Icon.CHECK, 13.0, "vector-icon-white"));
+                }
+                case LEARNING -> {
+                    learnedBtn.setText(localizationManager.get("radicals.action.statusLearning"));
+                    learnedBtn.getStyleClass().add("radical-study-learned-btn-learning");
+                    Region dot = new Region();
+                    dot.getStyleClass().addAll("radical-tile-dot", "radical-dot-learning");
+                    learnedBtn.setGraphic(dot);
+                }
+                case UNLEARNED -> {
+                    learnedBtn.setText(localizationManager.get("radicals.action.statusUnlearned"));
+                    Region dot = new Region();
+                    dot.getStyleClass().addAll("radical-tile-dot", "radical-dot-unlearned");
+                    learnedBtn.setGraphic(dot);
+                }
             }
             learnedBtn.setContentDisplay(ContentDisplay.LEFT);
         };
         applyLearnedVisual.accept(initialItem.status());
 
-        learnedBtn.setOnAction(event -> {
-            RadicalMasteryStatus next = statusRef.get() == RadicalMasteryStatus.MASTERED
-                    ? RadicalMasteryStatus.UNLEARNED
-                    : RadicalMasteryStatus.MASTERED;
-            backgroundTaskExecutor.runAsync(
-                    () -> {
-                        radicalService.setStatus(radical.number(), next);
-                        return next;
-                    },
-                    updated -> {
-                        applyLearnedVisual.accept(updated);
-                        if (onProgressChanged != null) {
-                            onProgressChanged.run();
-                        }
-                    },
-                    error -> { }
-            );
-        });
+        learnedBtn.setOnAction(event -> backgroundTaskExecutor.runAsync(
+                () -> radicalService.toggleStatus(radical.number()).status(),
+                updated -> {
+                    applyLearnedVisual.accept(updated);
+                    if (onProgressChanged != null) {
+                        onProgressChanged.run();
+                    }
+                },
+                error -> { }
+        ));
 
         Button addToDeckBtn = new Button(localizationManager.get("radicals.action.addToDeck"));
         addToDeckBtn.getStyleClass().add("secondary-button");
@@ -462,7 +470,7 @@ public final class RadicalDetailWindow {
 
         ChangeListener<String> themeListener = (obs, oldTheme, newTheme) -> {
             scene.setFill(resolveThemeCanvasFill(themeManager));
-            KanjiPositionDiagramView.drawCompactPositionBadge(
+            RadicalPositionBadgeHelper.drawCompactPositionBadge(
                     miniPosCanvas, radical.position(), !themeManager.isDarkTheme());
             SakuraHoverEffectHelper.resetAllTrackedGlows();
         };

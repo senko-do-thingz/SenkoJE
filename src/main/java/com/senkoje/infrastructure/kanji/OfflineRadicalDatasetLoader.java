@@ -81,10 +81,14 @@ public class OfflineRadicalDatasetLoader {
                             formulas.add(new RadicalFormula(
                                     rawFormula.radical(),
                                     rawFormula.radicalMeaningVi(),
+                                    rawFormula.radicalMeaningEn(),
                                     rawFormula.other(),
                                     rawFormula.otherMeaningVi(),
+                                    rawFormula.otherMeaningEn(),
                                     rawFormula.result(),
-                                    rawFormula.resultMeaningVi()
+                                    rawFormula.resultMeaningVi(),
+                                    rawFormula.resultMeaningEn(),
+                                    Boolean.TRUE.equals(rawFormula.etymology())
                             ));
                         }
                     }
@@ -93,10 +97,12 @@ public class OfflineRadicalDatasetLoader {
                             raw.symbol(),
                             raw.variants() == null ? List.of() : raw.variants(),
                             raw.strokeCount(),
+                            raw.traditionalStrokeCount(),
                             raw.sinoVietnamese(),
                             raw.meaningVi(),
                             raw.meaningEn(),
                             raw.readingJa(),
+                            raw.readingJaKana(),
                             RadicalCategory.valueOf(raw.category()),
                             RadicalPosition.valueOf(raw.position()),
                             raw.common(),
@@ -123,10 +129,12 @@ public class OfflineRadicalDatasetLoader {
             String symbol,
             List<String> variants,
             int strokeCount,
+            Integer traditionalStrokeCount,
             String sinoVietnamese,
             String meaningVi,
             String meaningEn,
             String readingJa,
+            String readingJaKana,
             String category,
             String position,
             boolean common,
@@ -141,10 +149,14 @@ public class OfflineRadicalDatasetLoader {
     private record RawFormula(
             String radical,
             String radicalMeaningVi,
+            String radicalMeaningEn,
             String other,
             String otherMeaningVi,
+            String otherMeaningEn,
             String result,
-            String resultMeaningVi
+            String resultMeaningVi,
+            String resultMeaningEn,
+            Boolean etymology
     ) {
     }
 }

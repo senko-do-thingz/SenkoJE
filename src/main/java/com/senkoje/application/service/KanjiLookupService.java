@@ -138,6 +138,17 @@ public class KanjiLookupService {
     }
 
     /**
+     * Kiểm tra nhanh trong bộ nhớ xem ký tự chữ Hán có tồn tại trong tập Jouyou Kanji ngoại tuyến hay không.
+     *
+     * @param kanjiChar ký tự cần kiểm tra
+     * @return true nếu có sẵn trong tập dữ liệu ngoại tuyến (không truy vấn SQLite hay mạng)
+     */
+    public boolean hasOfflineKanji(String kanjiChar) {
+        String normalized = normalizeKanji(kanjiChar);
+        return normalized != null && offlineDatasetService.findByKanji(normalized).isPresent();
+    }
+
+    /**
      * Kiểm tra tùy chọn tra cứu Kanji trực tuyến có đang được người dùng bật hay không.
      *
      * @return true nếu được phép gọi API trực tuyến

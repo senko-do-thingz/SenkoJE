@@ -1216,7 +1216,18 @@ public class RadicalsController implements RefreshableView {
         renderVariantChips(radical.variants());
 
         studyHeroTitleLabel.setText("#" + radical.number() + "  " + radical.sinoVietnamese());
-        studyHeroStrokeBadge.setText(localizationManager.get("radicals.strokes.short", radical.strokeCount()));
+        String strokeText = localizationManager.get("radicals.strokes.short", radical.strokeCount());
+        if (radical.traditionalStrokeCount() != null
+                && !radical.traditionalStrokeCount().equals(radical.strokeCount())) {
+            strokeText = strokeText + " (" + radical.traditionalStrokeCount() + ")";
+            studyHeroStrokeBadge.setTooltip(new Tooltip(
+                    isVietnameseLocale()
+                            ? "Số nét Khang Hy truyền thống: " + radical.traditionalStrokeCount()
+                            : "Traditional Kangxi strokes: " + radical.traditionalStrokeCount()));
+        } else {
+            studyHeroStrokeBadge.setTooltip(null);
+        }
+        studyHeroStrokeBadge.setText(strokeText);
         studyHeroPositionLabel.setText(localizationManager.get(radical.position().getLabelKey()));
         KanjiPositionDiagramView.drawCompactPositionBadge(
                 studyPositionMiniCanvas, radical.position(), !themeManager.isDarkTheme());
@@ -1230,7 +1241,7 @@ public class RadicalsController implements RefreshableView {
         }
         updateEnglishMeaningVisibility();
 
-        studyReadingValueLabel.setText(radical.readingJa() == null ? "" : radical.readingJa());
+        studyReadingValueLabel.setText(radical.formattedJapaneseReading());
         updateStudyLearnedButton(item.status());
 
         String mnemonic = isVietnameseLocale() ? radical.mnemonicVi() : radical.mnemonicEn();
@@ -1313,6 +1324,7 @@ public class RadicalsController implements RefreshableView {
             return;
         }
         int limit = Math.min(2, formulas.size());
+        boolean viLocale = isVietnameseLocale();
         for (int i = 0; i < limit; i++) {
             RadicalFormula formula = formulas.get(i);
             Label exprLabel = new Label(formula.radical() + " + " + formula.other() + " =");
@@ -1320,15 +1332,23 @@ public class RadicalsController implements RefreshableView {
             exprLabel.setAlignment(Pos.CENTER_LEFT);
             exprLabel.setMinHeight(26.0);
 
+            String resultMeaning = formula.localizedResultMeaning(viLocale);
+            boolean availableOffline = kanjiLookupService.hasOfflineKanji(formula.result());
+
             Button resultBtn = new Button(formula.result());
             resultBtn.getStyleClass().addAll("radical-formula-chip-result", "japanese-text");
             resultBtn.setAlignment(Pos.CENTER);
             resultBtn.setMinHeight(26.0);
-            resultBtn.setTooltip(new Tooltip(formula.resultMeaningVi()));
-            resultBtn.setOnAction(event -> openKanjiDialog(formula.result()));
-            MotionHelper.installTactileFeedback(resultBtn);
+            resultBtn.setTooltip(new Tooltip(formula.localizedTooltip(viLocale)));
+            if (availableOffline) {
+                resultBtn.setOnAction(event -> openKanjiDialog(formula.result()));
+                MotionHelper.installTactileFeedback(resultBtn);
+            } else {
+                // Vô hiệu hóa nhấn mở hộp thoại với ký tự hiếm ngoài bộ Jouyou ngoại tuyến để tránh báo lỗi không tìm thấy
+                resultBtn.setDisable(true);
+            }
 
-            Label meaningLbl = new Label(formula.resultMeaningVi());
+            Label meaningLbl = new Label(resultMeaning);
             meaningLbl.getStyleClass().add("radical-formula-chip-caption");
             meaningLbl.setAlignment(Pos.CENTER_LEFT);
             meaningLbl.setMinHeight(26.0);
@@ -1348,8 +1368,13 @@ public class RadicalsController implements RefreshableView {
         for (String kanji : examples) {
             Button chip = new Button(kanji);
             chip.getStyleClass().addAll("radical-example-chip", "japanese-text");
-            chip.setOnAction(event -> openKanjiDialog(kanji));
-            MotionHelper.installTactileFeedback(chip);
+            if (kanjiLookupService.hasOfflineKanji(kanji)) {
+                chip.setOnAction(event -> openKanjiDialog(kanji));
+                MotionHelper.installTactileFeedback(chip);
+            } else {
+                // Không mở hộp thoại tra cứu với ký tự hiếm không có trong tập Jouyou ngoại tuyến
+                chip.setDisable(true);
+            }
             studyExampleKanjiPane.getChildren().add(chip);
         }
     }
@@ -1531,7 +1556,7 @@ public class RadicalsController implements RefreshableView {
                     null,
                     null,
                     first.radical() + " + " + first.other() + " = " + first.result(),
-                    first.resultMeaningVi(),
+                    first.localizedResultMeaning(isVietnameseLocale()),
                     isVietnameseLocale() ? DefinitionLanguage.VI : DefinitionLanguage.EN,
                     0
             ));
@@ -1540,7 +1565,7 @@ public class RadicalsController implements RefreshableView {
                 TargetLanguage.JA,
                 CardType.VOCABULARY,
                 radical.symbol(),
-                radical.readingJa(),
+                radical.formattedJapaneseReading(),
                 meaning,
                 "Radical #" + radical.number(),
                 "",

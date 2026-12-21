@@ -209,7 +209,17 @@ public final class RadicalDetailWindow {
         Label titleLabel = new Label("#" + radical.number() + "  " + radical.sinoVietnamese());
         titleLabel.getStyleClass().add("radical-study-hero-title");
 
-        Label strokeBadge = new Label(localizationManager.get("radicals.strokes.short", radical.strokeCount()));
+        boolean viLocale = isVietnameseLocale(localizationManager);
+        String strokeText = localizationManager.get("radicals.strokes.short", radical.strokeCount());
+        Label strokeBadge = new Label(strokeText);
+        if (radical.traditionalStrokeCount() != null
+                && !radical.traditionalStrokeCount().equals(radical.strokeCount())) {
+            strokeBadge.setText(strokeText + " (" + radical.traditionalStrokeCount() + ")");
+            strokeBadge.setTooltip(new Tooltip(
+                    viLocale
+                            ? "Số nét Khang Hy truyền thống: " + radical.traditionalStrokeCount()
+                            : "Traditional Kangxi strokes: " + radical.traditionalStrokeCount()));
+        }
         strokeBadge.getStyleClass().add("radical-stroke-badge");
 
         Canvas miniPosCanvas = new Canvas(16, 16);
@@ -224,7 +234,6 @@ public final class RadicalDetailWindow {
         HBox titleRow = new HBox(8, titleLabel, strokeBadge, posBadgeBox);
         titleRow.setAlignment(Pos.CENTER_LEFT);
 
-        boolean viLocale = isVietnameseLocale(localizationManager);
         Label meaningPrefix = new Label(localizationManager.get("radicals.study.meaningPrefix"));
         meaningPrefix.getStyleClass().add("radical-meta-prefix");
         configureSingleLineHeight(meaningPrefix, 24.0);
@@ -265,7 +274,7 @@ public final class RadicalDetailWindow {
         readingPrefix.getStyleClass().add("radical-meta-prefix");
         configureSingleLineHeight(readingPrefix, 22.0);
 
-        Label readingValue = new Label(radical.readingJa() == null ? "" : radical.readingJa());
+        Label readingValue = new Label(radical.formattedJapaneseReading());
         readingValue.getStyleClass().add("radical-study-reading");
         configureSingleLineHeight(readingValue, 22.0);
 
@@ -373,17 +382,24 @@ public final class RadicalDetailWindow {
                 expr.setMinHeight(26.0);
                 expr.setAlignment(Pos.CENTER_LEFT);
 
+                String resMeaning = f.localizedResultMeaning(viLocale);
+                boolean availableOffline = kanjiLookupService.hasOfflineKanji(f.result());
+
                 Button resBtn = new Button(f.result());
                 resBtn.getStyleClass().addAll("radical-formula-chip-result", "japanese-text");
                 resBtn.setMinHeight(26.0);
                 resBtn.setAlignment(Pos.CENTER);
-                resBtn.setTooltip(new Tooltip(f.resultMeaningVi()));
-                resBtn.setOnAction(ev -> KanjiDetailDialog.show(
-                        stage, f.result(), kanjiLookupService, localizationManager,
-                        themeManager, backgroundTaskExecutor, dictionaryLookupService));
-                MotionHelper.installTactileFeedback(resBtn);
+                resBtn.setTooltip(new Tooltip(f.localizedTooltip(viLocale)));
+                if (availableOffline) {
+                    resBtn.setOnAction(ev -> KanjiDetailDialog.show(
+                            stage, f.result(), kanjiLookupService, localizationManager,
+                            themeManager, backgroundTaskExecutor, dictionaryLookupService));
+                    MotionHelper.installTactileFeedback(resBtn);
+                } else {
+                    resBtn.setDisable(true);
+                }
 
-                Label cap = new Label(f.resultMeaningVi());
+                Label cap = new Label(resMeaning);
                 cap.getStyleClass().add("radical-formula-chip-caption");
                 cap.setMinHeight(26.0);
                 cap.setAlignment(Pos.CENTER_LEFT);
@@ -415,10 +431,14 @@ public final class RadicalDetailWindow {
         for (String kanji : radical.exampleKanji()) {
             Button chip = new Button(kanji);
             chip.getStyleClass().addAll("radical-example-chip", "japanese-text");
-            chip.setOnAction(ev -> KanjiDetailDialog.show(
-                    stage, kanji, kanjiLookupService, localizationManager,
-                    themeManager, backgroundTaskExecutor, dictionaryLookupService));
-            MotionHelper.installTactileFeedback(chip);
+            if (kanjiLookupService.hasOfflineKanji(kanji)) {
+                chip.setOnAction(ev -> KanjiDetailDialog.show(
+                        stage, kanji, kanjiLookupService, localizationManager,
+                        themeManager, backgroundTaskExecutor, dictionaryLookupService));
+                MotionHelper.installTactileFeedback(chip);
+            } else {
+                chip.setDisable(true);
+            }
             examplesPane.getChildren().add(chip);
         }
         VBox examplesCard = new VBox(8, examplesHeading, examplesPane);

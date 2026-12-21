@@ -44,6 +44,7 @@ class OfflineRadicalDatasetLoaderTest {
             assertFalse(radical.meaningVi().isBlank(), "Nghĩa tiếng Việt không được rỗng: #" + radical.number());
             assertFalse(radical.meaningEn().isBlank(), "Nghĩa tiếng Anh không được rỗng: #" + radical.number());
             assertFalse(radical.readingJa().isBlank(), "Cách đọc tiếng Nhật không được rỗng: #" + radical.number());
+            assertFalse(radical.readingJaKana().isBlank(), "Cách đọc Kana không được rỗng: #" + radical.number());
             assertFalse(radical.mnemonicVi().isBlank(), "Mẹo ghi nhớ tiếng Việt không được rỗng: #" + radical.number());
             assertFalse(radical.mnemonicEn().isBlank(), "Mẹo ghi nhớ tiếng Anh không được rỗng: #" + radical.number());
             assertNotNull(radical.category());
@@ -52,9 +53,12 @@ class OfflineRadicalDatasetLoaderTest {
 
             for (RadicalFormula formula : radical.compositionFormulas()) {
                 assertFalse(formula.radical().isBlank());
+                assertFalse(formula.radicalMeaningEn().isBlank(), "Thiếu radicalMeaningEn ở #" + radical.number());
                 assertFalse(formula.other().isBlank());
+                assertFalse(formula.otherMeaningEn().isBlank(), "Thiếu otherMeaningEn ở #" + radical.number());
                 assertFalse(formula.result().isBlank());
                 assertFalse(formula.resultMeaningVi().isBlank());
+                assertFalse(formula.resultMeaningEn().isBlank(), "Thiếu resultMeaningEn ở #" + radical.number());
             }
 
             seenCategories.add(radical.category());
@@ -70,6 +74,82 @@ class OfflineRadicalDatasetLoaderTest {
             assertTrue(seenPositions.contains(pos), "Thiếu vị trí giải phẫu: " + pos);
         }
         assertTrue(commonCount >= 50, "Phải có ít nhất 50 bộ thủ phổ biến, hiện có: " + commonCount);
+    }
+
+    @Test
+    void shouldVerifyAcademicAccuracyBilingualFormulasKanaReadingsAndOfflineLinks() {
+        OfflineRadicalDatasetLoader loader = new OfflineRadicalDatasetLoader();
+        OfflineKanjiDatasetService kanjiDataset = new OfflineKanjiDatasetService();
+        List<KangxiRadical> radicals = loader.loadAll();
+
+        // Các bộ hiếm không có chữ ghép Jouyou nào ngoài chính ký tự gốc của bộ thủ
+        Set<Integer> rareStandaloneOnlyRadicals = Set.of(204, 214);
+        // Bộ #114 (禸) dùng công thức thành phần lồng nhau hợp lệ (人 + 禺 = 偶, trong đó 偶 chứa thành phần 禸)
+        Set<Integer> nestedComponentRadicals = Set.of(114);
+
+        for (KangxiRadical radical : radicals) {
+            // 1. Xác minh 214/214 có readingJaKana thuần Kana, không lẫn ký tự Latin
+            assertFalse(radical.readingJaKana().isBlank(), "Thiếu readingJaKana ở #" + radical.number());
+            assertFalse(radical.readingJaKana().matches(".*[A-Za-z].*"),
+                    "readingJaKana không được chứa ký tự Latin ở #" + radical.number() + ": " + radical.readingJaKana());
+
+            // 2. Xác minh số nét hiển thị khớp với SVG nếu ký tự chính có dữ liệu KanjiVG
+            List<String> primaryStrokes = kanjiDataset.findStrokePaths(radical.symbol());
+            if (!primaryStrokes.isEmpty()) {
+                assertEquals(primaryStrokes.size(), radical.strokeCount(),
+                        "Số nét của #" + radical.number() + " (" + radical.symbol() + ") phải khớp SVG");
+            }
+
+            // 3. Xác minh mọi chữ exampleKanji có thể bấm đều tồn tại trong jouyou_kanji.json
+            for (String example : radical.exampleKanji()) {
+                if (rareStandaloneOnlyRadicals.contains(radical.number()) && example.equals(radical.symbol())) {
+                    continue;
+                }
+                assertTrue(kanjiDataset.findByKanji(example).isPresent(),
+                        "exampleKanji không tồn tại ngoại tuyến ở #" + radical.number() + ": " + example);
+            }
+
+            // 4. Xác minh công thức ghép chữ không vòng tròn vô nghĩa, chứa bộ thủ/biến thể và kết quả hợp lệ
+            Set<String> allowedGlyphs = new HashSet<>();
+            allowedGlyphs.add(radical.symbol());
+            allowedGlyphs.addAll(radical.variants());
+
+            for (RadicalFormula formula : radical.compositionFormulas()) {
+                assertFalse(formula.radical().equals(formula.result()),
+                        "Công thức vòng tròn (radical == result) ở #" + radical.number());
+                assertFalse(formula.other().equals(formula.result()),
+                        "Công thức vòng tròn (other == result) ở #" + radical.number());
+
+                if (!formula.etymology()) {
+                    assertFalse(formula.result().equals(radical.symbol()),
+                            "Công thức thường không được tự tham chiếu ở #" + radical.number());
+                    boolean containsDirect = allowedGlyphs.contains(formula.radical())
+                            || allowedGlyphs.contains(formula.other());
+                    assertTrue(containsDirect || nestedComponentRadicals.contains(radical.number()),
+                            "Công thức ở #" + radical.number() + " không chứa bộ thủ hay biến thể: "
+                                    + formula.radical() + " + " + formula.other() + " = " + formula.result());
+                    assertTrue(kanjiDataset.findByKanji(formula.result()).isPresent(),
+                            "Kết quả công thức không có trong jouyou_kanji.json ở #" + radical.number()
+                                    + ": " + formula.result());
+                }
+            }
+        }
+
+        // Kiểm tra điểm các bộ thủ trọng yếu đã được sửa chuẩn học thuật
+        KangxiRadical blood = radicals.get(143 - 1);
+        assertTrue(blood.compositionFormulas().stream().anyMatch(f -> f.etymology() && "血".equals(f.result())));
+
+        KangxiRadical see = radicals.get(147 - 1);
+        assertTrue(see.compositionFormulas().stream().anyMatch(f -> f.etymology() && "見".equals(f.result())));
+
+        KangxiRadical flute = radicals.get(214 - 1);
+        assertFalse(flute.exampleKanji().contains("躍"));
+        assertFalse(flute.exampleKanji().contains("曜"));
+        assertTrue(flute.compositionFormulas().isEmpty());
+
+        KangxiRadical wheat = radicals.get(199 - 1);
+        assertEquals(7, wheat.strokeCount());
+        assertEquals(11, wheat.traditionalStrokeCount());
     }
 
     @Test

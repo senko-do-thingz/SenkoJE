@@ -7,9 +7,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.senkoje.domain.model.KanjiDataSource;
 import com.senkoje.domain.model.KanjiInfo;
+import com.senkoje.domain.model.KangxiRadical;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
+import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -140,6 +142,45 @@ class OfflineKanjiDatasetServiceTest {
                 work.meaningsVi().stream().anyMatch(m -> m.toLowerCase(Locale.ROOT).contains("làm việc")),
                 "Expected work-related Vietnamese meaning for 働, got: " + work.meaningsVi()
         );
+    }
+
+    @Test
+    void shouldProvideKanjiVgStrokePathsForAll214KangxiRadicalsAndKeyVariants() {
+        OfflineKanjiDatasetService kanjiService = new OfflineKanjiDatasetService();
+        OfflineRadicalDatasetLoader radicalLoader = new OfflineRadicalDatasetLoader();
+        List<KangxiRadical> radicals = radicalLoader.loadAll();
+        Pattern validMoveCommand = Pattern.compile("^[Mm]\\s*-?\\d+(?:\\.\\d+)?[\\s,]+-?\\d+(?:\\.\\d+)?");
+
+        assertEquals(214, radicals.size());
+        assertTrue(kanjiService.radicalStrokeDatasetSize() >= 100,
+                "Expected supplemental radical/variant stroke entries in radical_strokes.json");
+
+        // Xác minh 214/214 bộ thủ Khang Hy đều có đường dẫn SVG hợp lệ (trực tiếp hoặc qua biến thể)
+        for (KangxiRadical radical : radicals) {
+            List<String> paths = kanjiService.findStrokePaths(radical.symbol());
+            if (paths.isEmpty()) {
+                for (String variant : radical.variants()) {
+                    paths = kanjiService.findStrokePaths(variant);
+                    if (!paths.isEmpty()) {
+                        break;
+                    }
+                }
+            }
+            assertFalse(paths.isEmpty(), "Missing stroke paths for radical #" + radical.number() + " " + radical.symbol());
+            for (String path : paths) {
+                assertTrue(validMoveCommand.matcher(path.trim()).find(),
+                        "Invalid SVG path start for radical #" + radical.number() + ": " + path);
+            }
+        }
+
+        // Xác minh 12 bộ thủ phổ biến từng bị thiếu cùng các biến thể vị trí quan trọng đều có nét viết SVG
+        for (String commonGlyph : new String[] {
+                "囗", "宀", "广", "彳", "攵", "疒", "禾", "艹", "辶", "阝", "隹", "頁",
+                "亻", "氵", "扌", "忄", "犭", "礻", "衤", "刂", "灬"
+        }) {
+            List<String> paths = kanjiService.findStrokePaths(commonGlyph);
+            assertFalse(paths.isEmpty(), "Missing stroke paths for common radical/variant: " + commonGlyph);
+        }
     }
 
     @Test

@@ -365,11 +365,12 @@ class RadicalsViewUiTest {
                 assertCenterLinesAligned(2.5, meaningPrefix, meaning, toggleEn, meaningEn);
 
                 KanjiStrokeOrderView strokeView = (KanjiStrokeOrderView) shellRootRef.get().lookup("#radicalStrokeOrderView");
-                assertEquals(0, strokeView.getTotalStrokes());
-                assertTrue(strokeView.getUnavailableLabel().isVisible());
-                String fallbackText = strokeView.getUnavailableLabel().getText();
-                assertTrue(fallbackText.contains("bộ thủ"), "Thông báo dự phòng phải nói rõ ngữ cảnh bộ thủ: " + fallbackText);
-                assertFalse(fallbackText.contains("chữ Hán"), "Thông báo dự phòng không được dùng từ chữ Hán: " + fallbackText);
+                assertEquals(17, strokeView.getTotalStrokes(),
+                        "Bộ #214 龠 phải nạp đủ 17 nét từ radical_strokes.json");
+                assertFalse(strokeView.getUnavailableLabel().isVisible(),
+                        "Bộ #214 龠 đã có dữ liệu nét viết nên không còn hiển thị thông báo chưa có dữ liệu");
+                assertTrue(strokeView.getPracticeCanvas().isVisible(),
+                        "Bảng luyện viết tay phải hiển thị cho bộ #214 龠");
                 return null;
             });
 

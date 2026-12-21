@@ -44,10 +44,26 @@ class KanjiStrokeOrderViewTest {
 
             KanjiStrokeOrderView view = new KanjiStrokeOrderView(i18n);
 
-            // Khi chưa có dữ liệu nét viết, hiển thị thông báo song ngữ và vô hiệu hóa nút điều khiển
+            // Khi chưa có dữ liệu nét viết, hiển thị thông báo song ngữ, vô hiệu hóa nút hoạt ảnh
+            // nhưng vẫn giữ bảng luyện viết tay hiển thị và vẽ được tự do
             assertEquals(0, view.getTotalStrokes());
             assertTrue(view.getUnavailableLabel().isVisible());
             assertTrue(view.getPlayPauseButton().isDisabled());
+            assertTrue(view.getPracticeCanvas().isVisible());
+            assertTrue(view.getPracticeCanvas().isManaged());
+            assertTrue(view.getPracticeCanvas().getTraceGuideCheckBox().isDisabled());
+            view.getPracticeCanvas().addStroke(15, 15, 95, 95);
+            assertEquals(1, view.getPracticeCanvas().getUserStrokes().size());
+
+            // Kiểm tra hiển thị và ẩn chú thích biến thể
+            assertFalse(view.getVariantNoticeLabel().isVisible());
+            view.setVariantNotice("Showing stroke order for variant: 辶");
+            assertTrue(view.getVariantNoticeLabel().isVisible());
+            assertTrue(view.getVariantNoticeLabel().isManaged());
+            assertEquals("Showing stroke order for variant: 辶", view.getVariantNoticeLabel().getText());
+            view.setVariantNotice(null);
+            assertFalse(view.getVariantNoticeLabel().isVisible());
+            assertFalse(view.getVariantNoticeLabel().isManaged());
 
             // Nạp 4 nét của chữ 日: mặc định hiển thị đủ 4/4 nét kèm số thứ tự
             view.setStrokePaths(sunStrokes);

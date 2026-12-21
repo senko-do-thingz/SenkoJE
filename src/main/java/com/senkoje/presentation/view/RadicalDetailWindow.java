@@ -421,7 +421,11 @@ public final class RadicalDetailWindow {
         KanjiStrokeOrderView strokeOrderView = new KanjiStrokeOrderView(localizationManager);
         strokeOrderView.setId("detachedStrokeOrderView");
         strokeOrderView.setUnavailableMessage(localizationManager.get("radicals.stroke.unavailable"));
-        strokeOrderView.setStrokePaths(resolveStrokePaths(radical, kanjiLookupService));
+        ResolvedStrokePaths resolvedStrokes = resolveStrokePaths(radical, kanjiLookupService);
+        strokeOrderView.setStrokePaths(resolvedStrokes.paths());
+        strokeOrderView.setVariantNotice(resolvedStrokes.variantFallback()
+                ? localizationManager.get("radicals.stroke.variantNotice", resolvedStrokes.glyph())
+                : null);
 
         // 4. Example Kanji row
         Label examplesHeading = new Label(localizationManager.get("radicals.study.exampleKanjiTitle"));
@@ -476,18 +480,24 @@ public final class RadicalDetailWindow {
         return handle;
     }
 
-    private static List<String> resolveStrokePaths(KangxiRadical radical, KanjiLookupService kanjiLookupService) {
+    private static ResolvedStrokePaths resolveStrokePaths(
+            KangxiRadical radical,
+            KanjiLookupService kanjiLookupService
+    ) {
         List<String> primary = kanjiLookupService.findStrokePaths(radical.symbol());
         if (!primary.isEmpty()) {
-            return primary;
+            return new ResolvedStrokePaths(radical.symbol(), primary, false);
         }
         for (String variant : radical.variants()) {
             List<String> fallback = kanjiLookupService.findStrokePaths(variant);
             if (!fallback.isEmpty()) {
-                return fallback;
+                return new ResolvedStrokePaths(variant, fallback, true);
             }
         }
-        return List.of();
+        return new ResolvedStrokePaths(radical.symbol(), List.of(), false);
+    }
+
+    private record ResolvedStrokePaths(String glyph, List<String> paths, boolean variantFallback) {
     }
 
     private static void configureSingleLineHeight(Label label, double height) {

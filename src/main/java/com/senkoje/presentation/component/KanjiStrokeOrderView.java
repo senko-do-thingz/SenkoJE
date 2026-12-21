@@ -60,6 +60,7 @@ public class KanjiStrokeOrderView extends VBox {
     private final Group strokesGroup;
     private final Circle activeStrokeStartDot;
     private final Label unavailableLabel;
+    private final Label variantNoticeLabel;
 
     private final Label headingLabel;
     private final Label stepLabel;
@@ -138,10 +139,18 @@ public class KanjiStrokeOrderView extends VBox {
         unavailableLabel = new Label(localizationManager.get("kanji.stroke.unavailable"));
         unavailableLabel.getStyleClass().addAll("muted-label", "kanji-stroke-unavailable-label");
         unavailableLabel.setWrapText(true);
-        unavailableLabel.setAlignment(Pos.CENTER);
+        unavailableLabel.setAlignment(Pos.CENTER_LEFT);
         unavailableLabel.setMaxWidth(Double.MAX_VALUE);
         unavailableLabel.setVisible(false);
         unavailableLabel.setManaged(false);
+
+        variantNoticeLabel = new Label();
+        variantNoticeLabel.getStyleClass().addAll("muted-label", "kanji-stroke-variant-notice");
+        variantNoticeLabel.setWrapText(true);
+        variantNoticeLabel.setAlignment(Pos.CENTER_LEFT);
+        variantNoticeLabel.setMaxWidth(Double.MAX_VALUE);
+        variantNoticeLabel.setVisible(false);
+        variantNoticeLabel.setManaged(false);
 
         playPauseButton = new Button(localizationManager.get("kanji.stroke.play"));
         playPauseButton.getStyleClass().add("primary-button");
@@ -189,7 +198,7 @@ public class KanjiStrokeOrderView extends VBox {
         stepsToggleRow.setMaxHeight(CONTROL_ROW_2_HEIGHT);
 
         // Cố định bề rộng cột trái để cột luyện viết tay bên phải không bao giờ dịch chuyển khi đổi Phát <-> Tạm dừng
-        previewColumn = new VBox(8, stepLabel, canvasPane, controlsRow, stepsToggleRow);
+        previewColumn = new VBox(8, stepLabel, canvasPane, unavailableLabel, controlsRow, stepsToggleRow);
         previewColumn.setAlignment(Pos.TOP_LEFT);
         previewColumn.setMinWidth(PREVIEW_COLUMN_FIXED_WIDTH);
         previewColumn.setPrefWidth(PREVIEW_COLUMN_FIXED_WIDTH);
@@ -206,7 +215,7 @@ public class KanjiStrokeOrderView extends VBox {
         stepsStrip.setVisible(false);
         stepsStrip.setManaged(false);
 
-        getChildren().addAll(headingLabel, workspaceRow, stepsStrip, unavailableLabel);
+        getChildren().addAll(headingLabel, variantNoticeLabel, workspaceRow, stepsStrip);
 
         setStrokePaths(List.of());
     }
@@ -214,6 +223,7 @@ public class KanjiStrokeOrderView extends VBox {
     /**
      * Nạp danh sách đường dẫn SVG thứ tự nét viết cho chữ Hán hiện tại.
      * Mặc định hiển thị đầy đủ tất cả các nét kèm số thứ tự và làm sạch bảng luyện viết.
+     * Khi không có dữ liệu SVG, giữ nguyên bảng luyện viết tay bên phải để người học vẫn tập viết tự do.
      *
      * @param paths danh sách chuỗi đường dẫn SVG theo đúng thứ tự nét viết (có thể rỗng hoặc null)
      */
@@ -228,10 +238,19 @@ public class KanjiStrokeOrderView extends VBox {
         stepsStrip.setStrokePaths(this.strokePaths);
         practiceCanvas.setGuideStrokePaths(this.strokePaths);
 
+        workspaceRow.setVisible(true);
+        workspaceRow.setManaged(true);
+
         if (this.strokePaths.isEmpty()) {
             visibleStrokeCount = 0;
-            workspaceRow.setVisible(false);
-            workspaceRow.setManaged(false);
+            stepLabel.setVisible(false);
+            stepLabel.setManaged(false);
+            canvasPane.setVisible(false);
+            canvasPane.setManaged(false);
+            controlsRow.setVisible(false);
+            controlsRow.setManaged(false);
+            stepsToggleRow.setVisible(false);
+            stepsToggleRow.setManaged(false);
             stepsStrip.setVisible(false);
             stepsStrip.setManaged(false);
             unavailableLabel.setVisible(true);
@@ -241,8 +260,12 @@ public class KanjiStrokeOrderView extends VBox {
             return;
         }
 
-        workspaceRow.setVisible(true);
-        workspaceRow.setManaged(true);
+        stepLabel.setVisible(true);
+        stepLabel.setManaged(true);
+        canvasPane.setVisible(true);
+        canvasPane.setManaged(true);
+        controlsRow.setVisible(true);
+        controlsRow.setManaged(true);
         unavailableLabel.setVisible(false);
         unavailableLabel.setManaged(false);
 
@@ -419,6 +442,27 @@ public class KanjiStrokeOrderView extends VBox {
      */
     public Label getUnavailableLabel() {
         return unavailableLabel;
+    }
+
+    /**
+     * Hiển thị hoặc ẩn chú thích nhỏ khi thứ tự nét viết đang hiển thị theo một biến thể của bộ thủ.
+     *
+     * @param notice nội dung chú thích (null hoặc chuỗi rỗng để ẩn)
+     */
+    public void setVariantNotice(String notice) {
+        boolean show = notice != null && !notice.isBlank();
+        variantNoticeLabel.setText(show ? notice.trim() : "");
+        variantNoticeLabel.setVisible(show);
+        variantNoticeLabel.setManaged(show);
+    }
+
+    /**
+     * Trả về nhãn chú thích biến thể (phục vụ kiểm thử tự động).
+     *
+     * @return nhãn chú thích biến thể
+     */
+    public Label getVariantNoticeLabel() {
+        return variantNoticeLabel;
     }
 
     /**

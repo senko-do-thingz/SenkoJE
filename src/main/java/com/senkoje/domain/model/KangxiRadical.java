@@ -5,16 +5,19 @@ import java.util.Objects;
 
 /**
  * Mô hình miền bất biến biểu diễn một trong 214 bộ thủ Khang Hy kèm biến thể, nghĩa song ngữ,
- * phân loại chủ đề, vị trí giải phẫu, mẹo ghi nhớ và các công thức ghép chữ Kanji.
+ * cách đọc tiếng Nhật (Kana và Romaji), số nét hiện đại/truyền thống, phân loại chủ đề,
+ * vị trí giải phẫu, mẹo ghi nhớ và các công thức ghép chữ Kanji.
  *
  * @param number số thứ tự chuẩn Khang Hy (1..214)
  * @param symbol ký tự bộ thủ chính
  * @param variants danh sách biến thể thường gặp khi ghép chữ
- * @param strokeCount số nét viết (1..17)
+ * @param strokeCount số nét viết của ký tự hiển thị chính (1..17)
+ * @param traditionalStrokeCount số nét theo Khang Hy truyền thống khi khác với dạng Shinjitai (có thể null)
  * @param sinoVietnamese tên gọi Hán-Việt
  * @param meaningVi nghĩa tiếng Việt ngắn gọn
  * @param meaningEn nghĩa tiếng Anh ngắn gọn
- * @param readingJa cách đọc và tên gọi tiếng Nhật
+ * @param readingJa cách đọc và tên gọi tiếng Nhật bằng Romaji
+ * @param readingJaKana cách đọc và tên gọi tiếng Nhật bằng Hiragana/Katakana
  * @param category nhóm chủ đề ngữ nghĩa (6 chủ đề Bento)
  * @param position vị trí ghép chữ điển hình trong cấu trúc Kanji
  * @param common đánh dấu bộ thủ tần suất cao cần ưu tiên học trước
@@ -28,10 +31,12 @@ public record KangxiRadical(
         String symbol,
         List<String> variants,
         int strokeCount,
+        Integer traditionalStrokeCount,
         String sinoVietnamese,
         String meaningVi,
         String meaningEn,
         String readingJa,
+        String readingJaKana,
         RadicalCategory category,
         RadicalPosition position,
         boolean common,
@@ -48,12 +53,17 @@ public record KangxiRadical(
         if (strokeCount < 1 || strokeCount > 17) {
             throw new IllegalArgumentException("Stroke count must be between 1 and 17: " + strokeCount);
         }
+        if (traditionalStrokeCount != null && (traditionalStrokeCount < 1 || traditionalStrokeCount > 17)) {
+            throw new IllegalArgumentException(
+                    "Traditional stroke count must be between 1 and 17: " + traditionalStrokeCount);
+        }
         symbol = Objects.requireNonNull(symbol, "symbol must not be null").trim();
         variants = variants == null ? List.of() : List.copyOf(variants);
         sinoVietnamese = Objects.requireNonNull(sinoVietnamese, "sinoVietnamese must not be null").trim();
         meaningVi = Objects.requireNonNull(meaningVi, "meaningVi must not be null").trim();
         meaningEn = Objects.requireNonNull(meaningEn, "meaningEn must not be null").trim();
         readingJa = Objects.requireNonNull(readingJa, "readingJa must not be null").trim();
+        readingJaKana = readingJaKana == null ? "" : readingJaKana.trim();
         category = Objects.requireNonNull(category, "category must not be null");
         position = Objects.requireNonNull(position, "position must not be null");
         mnemonicVi = mnemonicVi == null ? "" : mnemonicVi.trim();
@@ -63,11 +73,47 @@ public record KangxiRadical(
     }
 
     /**
+     * Hàm khởi tạo tương thích ngược chưa có readingJaKana và traditionalStrokeCount.
+     */
+    public KangxiRadical(
+            int number,
+            String symbol,
+            List<String> variants,
+            int strokeCount,
+            String sinoVietnamese,
+            String meaningVi,
+            String meaningEn,
+            String readingJa,
+            RadicalCategory category,
+            RadicalPosition position,
+            boolean common,
+            String mnemonicVi,
+            String mnemonicEn,
+            List<String> exampleKanji,
+            List<RadicalFormula> compositionFormulas
+    ) {
+        this(number, symbol, variants, strokeCount, null, sinoVietnamese, meaningVi, meaningEn,
+                readingJa, "", category, position, common, mnemonicVi, mnemonicEn, exampleKanji, compositionFormulas);
+    }
+
+    /**
      * Trả về ký tự đại diện ưu tiên hiển thị khi ghép chữ (ưu tiên biến thể đầu tiên nếu có, ngược lại dùng ký tự chính).
      *
      * @return ký tự hiển thị trên sơ đồ giải phẫu
      */
     public String primaryDisplayGlyph() {
         return symbol;
+    }
+
+    /**
+     * Định dạng chuỗi cách đọc tiếng Nhật gồm Kana kèm Romaji (ví dụ: "みず / さんずい (mizu / sanzui)").
+     *
+     * @return chuỗi hiển thị cách đọc tiếng Nhật đầy đủ
+     */
+    public String formattedJapaneseReading() {
+        if (!readingJaKana.isBlank() && !readingJa.isBlank()) {
+            return readingJaKana + " (" + readingJa + ")";
+        }
+        return !readingJaKana.isBlank() ? readingJaKana : readingJa;
     }
 }

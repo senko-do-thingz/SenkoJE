@@ -1250,8 +1250,11 @@ public class RadicalsController implements RefreshableView {
         renderExampleKanjiChips(radical.exampleKanji());
 
         // Nạp thứ tự nét viết vào KanjiStrokeOrderView (tự động dự phòng biến thể nếu ký tự chính chưa có dữ liệu KanjiVG)
-        List<String> strokePaths = resolveStrokePaths(radical);
-        strokeOrderView.setStrokePaths(strokePaths);
+        ResolvedStrokePaths resolved = resolveStrokePaths(radical);
+        strokeOrderView.setStrokePaths(resolved.paths());
+        strokeOrderView.setVariantNotice(resolved.variantFallback()
+                ? localizationManager.get("radicals.stroke.variantNotice", resolved.glyph())
+                : null);
 
         SakuraHoverEffectHelper.scheduleScrollPaneMinWidthSync(
                 studyDetailScrollPane, studyDetailBox, DETAIL_PANE_FLOOR_MIN_WIDTH);
@@ -1270,18 +1273,21 @@ public class RadicalsController implements RefreshableView {
         studyMeaningEnLabel.setManaged(showEnText);
     }
 
-    private List<String> resolveStrokePaths(KangxiRadical radical) {
+    private ResolvedStrokePaths resolveStrokePaths(KangxiRadical radical) {
         List<String> primary = kanjiLookupService.findStrokePaths(radical.symbol());
         if (!primary.isEmpty()) {
-            return primary;
+            return new ResolvedStrokePaths(radical.symbol(), primary, false);
         }
         for (String variant : radical.variants()) {
             List<String> fallback = kanjiLookupService.findStrokePaths(variant);
             if (!fallback.isEmpty()) {
-                return fallback;
+                return new ResolvedStrokePaths(variant, fallback, true);
             }
         }
-        return List.of();
+        return new ResolvedStrokePaths(radical.symbol(), List.of(), false);
+    }
+
+    private record ResolvedStrokePaths(String glyph, List<String> paths, boolean variantFallback) {
     }
 
     private void renderVariantChips(List<String> variants) {

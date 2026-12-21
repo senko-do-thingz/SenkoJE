@@ -37,6 +37,7 @@ public class OfflineKanjiDatasetService {
 
     public static final String DEFAULT_DATASET_RESOURCE = "/kanji/jouyou_kanji.json";
     public static final String DEFAULT_STROKES_RESOURCE = "/kanji/kanji_strokes.json";
+    public static final String DEFAULT_RADICAL_STROKES_RESOURCE = "/kanji/radical_strokes.json";
 
     private static final TypeReference<Map<String, DatasetEntry>> DATASET_MAP_TYPE = new TypeReference<>() {
     };
@@ -45,15 +46,17 @@ public class OfflineKanjiDatasetService {
 
     private final String resourcePath;
     private final String strokesResourcePath;
+    private final String radicalStrokesResourcePath;
     private final ObjectMapper objectMapper;
     private volatile Map<String, KanjiInfo> cachedEntries;
     private volatile Map<String, List<String>> cachedStrokePaths;
+    private volatile Map<String, List<String>> cachedRadicalStrokePaths;
 
     /**
      * Khởi tạo dịch vụ với tệp dữ liệu Jouyou Kanji và tệp thứ tự nét viết mặc định trong classpath.
      */
     public OfflineKanjiDatasetService() {
-        this(DEFAULT_DATASET_RESOURCE, DEFAULT_STROKES_RESOURCE);
+        this(DEFAULT_DATASET_RESOURCE, DEFAULT_STROKES_RESOURCE, DEFAULT_RADICAL_STROKES_RESOURCE);
     }
 
     /**
@@ -62,7 +65,7 @@ public class OfflineKanjiDatasetService {
      * @param resourcePath đường dẫn tài nguyên trong classpath
      */
     public OfflineKanjiDatasetService(String resourcePath) {
-        this(resourcePath, DEFAULT_STROKES_RESOURCE);
+        this(resourcePath, DEFAULT_STROKES_RESOURCE, DEFAULT_RADICAL_STROKES_RESOURCE);
     }
 
     /**
@@ -72,8 +75,25 @@ public class OfflineKanjiDatasetService {
      * @param strokesResourcePath đường dẫn tệp dữ liệu nét viết KanjiVG trong classpath
      */
     public OfflineKanjiDatasetService(String resourcePath, String strokesResourcePath) {
+        this(resourcePath, strokesResourcePath, DEFAULT_RADICAL_STROKES_RESOURCE);
+    }
+
+    /**
+     * Khởi tạo dịch vụ với đường dẫn tùy chỉnh cho dữ liệu Kanji, nét viết Kanji và nét viết bộ thủ Khang Hy.
+     *
+     * @param resourcePath đường dẫn tệp dữ liệu từ điển Kanji trong classpath
+     * @param strokesResourcePath đường dẫn tệp dữ liệu nét viết KanjiVG trong classpath
+     * @param radicalStrokesResourcePath đường dẫn tệp dữ liệu nét viết bổ sung cho bộ thủ và biến thể
+     */
+    public OfflineKanjiDatasetService(
+            String resourcePath,
+            String strokesResourcePath,
+            String radicalStrokesResourcePath
+    ) {
         this.resourcePath = Objects.requireNonNull(resourcePath, "resourcePath must not be null");
         this.strokesResourcePath = Objects.requireNonNull(strokesResourcePath, "strokesResourcePath must not be null");
+        this.radicalStrokesResourcePath = Objects.requireNonNull(
+                radicalStrokesResourcePath, "radicalStrokesResourcePath must not be null");
         this.objectMapper = new ObjectMapper();
     }
 
@@ -106,8 +126,22 @@ public class OfflineKanjiDatasetService {
         if (kanjiChar == null || kanjiChar.isBlank()) {
             return List.of();
         }
-        List<String> paths = loadStrokesIfNeeded().get(kanjiChar.trim());
-        return paths == null ? List.of() : paths;
+        String trimmed = kanjiChar.trim();
+        List<String> paths = loadStrokesIfNeeded().get(trimmed);
+        if (paths != null && !paths.isEmpty()) {
+            return paths;
+        }
+        List<String> radicalPaths = loadRadicalStrokesIfNeeded().get(trimmed);
+        return radicalPaths == null ? List.of() : radicalPaths;
+    }
+
+    /**
+     * Trả về tổng số bộ thủ và biến thể bổ sung có dữ liệu nét viết SVG trong radical_strokes.json.
+     *
+     * @return số lượng mục nét viết bổ sung của bộ thủ
+     */
+    public int radicalStrokeDatasetSize() {
+        return loadRadicalStrokesIfNeeded().size();
     }
 
     /**
@@ -332,6 +366,43 @@ public class OfflineKanjiDatasetService {
             } catch (IOException exception) {
                 throw new IllegalStateException(
                         "Failed to load bundled offline kanji strokes dataset: " + strokesResourcePath, exception);
+            }
+        }
+    }
+
+    private Map<String, List<String>> loadRadicalStrokesIfNeeded() {
+        Map<String, List<String>> existing = cachedRadicalStrokePaths;
+        if (existing != null) {
+            return existing;
+        }
+        synchronized (this) {
+            if (cachedRadicalStrokePaths != null) {
+                return cachedRadicalStrokePaths;
+            }
+            try (InputStream stream = getClass().getResourceAsStream(radicalStrokesResourcePath)) {
+                if (stream == null) {
+                    LOGGER.warn("Bundled offline radical strokes dataset not found: {}", radicalStrokesResourcePath);
+                    cachedRadicalStrokePaths = Map.of();
+                    return cachedRadicalStrokePaths;
+                }
+                Map<String, List<String>> rawMap = objectMapper.readValue(stream, STROKES_MAP_TYPE);
+                Map<String, List<String>> resolved = new LinkedHashMap<>(rawMap.size());
+                for (Map.Entry<String, List<String>> entry : rawMap.entrySet()) {
+                    String glyph = entry.getKey();
+                    List<String> paths = entry.getValue();
+                    if (glyph == null || glyph.isBlank() || paths == null || paths.isEmpty()) {
+                        continue;
+                    }
+                    resolved.put(glyph.trim(), List.copyOf(paths));
+                }
+                cachedRadicalStrokePaths = Collections.unmodifiableMap(resolved);
+                LOGGER.info("Loaded {} offline KanjiVG radical/variant stroke order entries from {}",
+                        cachedRadicalStrokePaths.size(), radicalStrokesResourcePath);
+                return cachedRadicalStrokePaths;
+            } catch (IOException exception) {
+                throw new IllegalStateException(
+                        "Failed to load bundled offline radical strokes dataset: " + radicalStrokesResourcePath,
+                        exception);
             }
         }
     }

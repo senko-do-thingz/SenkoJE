@@ -97,16 +97,17 @@ Attribution and License:
   * Unicode Consortium - Unihan Database (`https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip`) - Unicode License v3
 * This dataset is bundled locally and rebuilt reproducibly via `scripts/rebuild_jouyou_kanji_data.py` so all 2,136 Jouyou Kanji resolve instantaneously in both Vietnamese and English without network access.
 
-### 4.5. Bundled Offline Kanji Stroke Order Dataset (KanjiVG Derived)
+### 4.5. Bundled Offline Kanji and Radical Stroke Order Datasets (KanjiVG Derived)
 
 * `src/main/resources/kanji/kanji_strokes.json`
+* `src/main/resources/kanji/radical_strokes.json`
 
 Attribution and License:
 
-* **Component:** Jouyou Kanji Handwritten Stroke Order Vector Paths (2,136 Jouyou Kanji entries derived from KanjiVG)
+* **Component:** Jouyou Kanji (2,136 entries) and Kangxi Radical / Positional Variant (118 supplemental entries providing 214/214 radical coverage) Handwritten Stroke Order Vector Paths derived from KanjiVG
 * **Source / Copyright:** KanjiVG (`https://kanjivg.tagaini.net/` / `https://github.com/KanjiVG/kanjivg`), Copyright (c) 2009-2026 Ulrich Apel and KanjiVG contributors.
 * **License:** Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)
-* Stroke paths are stored as SVG path `d` commands in the standard `109x109` KanjiVG coordinate space so handwritten stroke order renders and animates 100% offline.
+* Stroke paths are stored as SVG path `d` commands in the standard `109x109` KanjiVG coordinate space (with `radical_strokes.json` generated reproducibly via `scripts/build_radical_strokes.py`) so handwritten stroke order renders and animates 100% offline.
 
 ### 4.6. Bundled Offline Bilingual Dictionary Datasets (Japanese and English)
 

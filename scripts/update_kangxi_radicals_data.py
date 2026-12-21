@@ -73,7 +73,9 @@ EXTRA_GLYPH_EN: Dict[str, str] = {
 
 # Đồng bộ số nét Shinjitai và số nét Khang Hy truyền thống
 STROKE_RECONCILIATIONS: Dict[int, dict] = {
+    97: {"strokeCount": 6, "traditionalStrokeCount": 5},
     131: {"strokeCount": 7, "traditionalStrokeCount": 6},
+    178: {"strokeCount": 10, "traditionalStrokeCount": 9},
     199: {"strokeCount": 7, "traditionalStrokeCount": 11},
     201: {"strokeCount": 11, "traditionalStrokeCount": 12},
     203: {"strokeCount": 11, "traditionalStrokeCount": 12},

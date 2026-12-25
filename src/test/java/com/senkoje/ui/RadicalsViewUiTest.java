@@ -3,14 +3,18 @@ package com.senkoje.ui;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.senkoje.app.ApplicationContainer;
+import com.senkoje.application.service.RadicalService.RadicalItem;
 import com.senkoje.domain.model.RadicalCategory;
 import com.senkoje.domain.model.RadicalMasteryStatus;
 import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.infrastructure.config.AppDataPathResolver;
 import com.senkoje.presentation.component.KanjiStrokeOrderView;
+import com.senkoje.presentation.component.RadicalDetailPane;
+import com.senkoje.presentation.component.RadicalDetailPane.PresentationMode;
 import com.senkoje.presentation.controller.MainShellController;
 import com.senkoje.presentation.controller.RadicalsController;
 import com.senkoje.presentation.controller.RadicalsController.FilterMode;
@@ -1004,6 +1008,59 @@ class RadicalsViewUiTest {
             ImageIO.write(buffered, "png", target.toFile());
             return null;
         });
+    }
+
+    @Test
+    void shouldShareRadicalLoaderInContainerAndLoadOfflineKanjiOffFxThread(@TempDir Path tempDir) throws Exception {
+        Path dbPath = tempDir.resolve("radicals-async-dataset.db");
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                dbPath,
+                new AppDataPathResolver(),
+                Clock.system(ApplicationContainer.DEFAULT_TIMEZONE)
+        )) {
+            // Xác minh ApplicationContainer chia sẻ duy nhất một OfflineRadicalDatasetLoader
+            assertSame(
+                    container.getOfflineRadicalDatasetLoader(),
+                    container.getOfflineKanjiDatasetService().getRadicalDatasetLoader(),
+                    "OfflineKanjiDatasetService must share ApplicationContainer's OfflineRadicalDatasetLoader"
+            );
+            assertFalse(
+                    container.getKanjiLookupService().isOfflineDatasetLoaded(),
+                    "Offline Kanji JSON datasets must stay lazy before background load"
+            );
+
+            RadicalItem waterRadical = container.getRadicalService().findByNumber(85).orElseThrow();
+            AtomicReference<RadicalDetailPane> paneRef = new AtomicReference<>();
+
+            runOnFxThread(() -> {
+                RadicalDetailPane pane = new RadicalDetailPane(
+                        PresentationMode.DETACHED_WINDOW,
+                        container.getKanjiLookupService(),
+                        container.getLocalizationManager(),
+                        container.getThemeManager(),
+                        container.getBackgroundTaskExecutor(),
+                        null,
+                        null,
+                        null,
+                        null,
+                        null
+                );
+                paneRef.set(pane);
+                pane.bindItem(waterRadical);
+                return null;
+            });
+
+            // Đợi tác vụ nền nạp xong dữ liệu nét viết SVG và công thức Kanji ngoài luồng JavaFX
+            waitForFxCondition(() -> container.getKanjiLookupService().isOfflineDatasetLoaded()
+                    && paneRef.get().getStrokeOrderView().getTotalStrokes() > 0);
+
+            runOnFxThread(() -> {
+                assertTrue(container.getKanjiLookupService().isOfflineDatasetLoaded());
+                assertTrue(paneRef.get().getStrokeOrderView().getTotalStrokes() > 0);
+                paneRef.get().dispose();
+                return null;
+            });
+        }
     }
 
     private static void waitForFxCondition(Callable<Boolean> condition) throws Exception {

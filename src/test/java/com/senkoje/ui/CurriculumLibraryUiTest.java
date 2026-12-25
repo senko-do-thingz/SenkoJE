@@ -84,8 +84,15 @@ class CurriculumLibraryUiTest {
 
                 controllerRef.set(controller);
                 rootRef.set(root);
+                return null;
+            });
 
-                // 1. Xác minh thẻ Lý thuyết ngữ pháp nạp đủ 50 điểm ngữ pháp tiếng Nhật mặc định
+            // 1. Đợi thẻ Lý thuyết ngữ pháp nạp bất đồng bộ đủ 50 điểm ngữ pháp tiếng Nhật ngoài luồng JavaFX
+            waitUntil(() -> runOnFxThread(() -> controllerRef.get().getDisplayedGrammarPoints().size() == 50), 10_000);
+
+            runOnFxThread(() -> {
+                Parent root = rootRef.get();
+                CurriculumLibraryController controller = controllerRef.get();
                 TabPane tabPane = (TabPane) root.lookup("#libraryTabPane");
                 assertNotNull(tabPane);
                 assertEquals(50, controller.getDisplayedGrammarPoints().size());
@@ -105,14 +112,28 @@ class CurriculumLibraryUiTest {
                 assertEquals(1.0, speedSelector.getValue(), 0.001);
                 speedSelector.setValue(1.5);
 
-                // 2. Lọc theo trình độ N3 và chuyển sang tiếng Anh A1-C2
+                // 2. Lọc theo trình độ N3 bất đồng bộ
                 controller.selectGrammarLevel("N3");
-                assertEquals(10, controller.getDisplayedGrammarPoints().size());
+                return null;
+            });
+            waitUntil(() -> runOnFxThread(() -> controllerRef.get().getDisplayedGrammarPoints().size() == 10), 10_000);
 
-                controller.selectGrammarLanguage(TargetLanguage.EN);
-                assertEquals(48, controller.getDisplayedGrammarPoints().size());
-                controller.selectGrammarLevel("C2");
-                assertEquals(8, controller.getDisplayedGrammarPoints().size());
+            runOnFxThread(() -> {
+                controllerRef.get().selectGrammarLanguage(TargetLanguage.EN);
+                return null;
+            });
+            waitUntil(() -> runOnFxThread(() -> controllerRef.get().getDisplayedGrammarPoints().size() == 48), 10_000);
+
+            runOnFxThread(() -> {
+                controllerRef.get().selectGrammarLevel("C2");
+                return null;
+            });
+            waitUntil(() -> runOnFxThread(() -> controllerRef.get().getDisplayedGrammarPoints().size() == 8), 10_000);
+
+            runOnFxThread(() -> {
+                Parent root = rootRef.get();
+                CurriculumLibraryController controller = controllerRef.get();
+                TabPane tabPane = (TabPane) root.lookup("#libraryTabPane");
 
                 // 3. Chuyển sang thẻ Kho bộ thẻ có sẵn và kiểm tra ngôn ngữ trực tiếp vi -> en
                 controller.selectTab(1);

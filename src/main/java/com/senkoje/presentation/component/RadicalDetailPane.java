@@ -13,9 +13,11 @@ import com.senkoje.presentation.theme.ThemeManager;
 import com.senkoje.presentation.theme.VectorIconHelper;
 import com.senkoje.presentation.theme.VectorIconHelper.Icon;
 import com.senkoje.presentation.util.BackgroundTaskExecutor;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Consumer;
 import javafx.beans.value.ChangeListener;
@@ -99,6 +101,7 @@ public class RadicalDetailPane extends VBox {
     private final FlowPane allRadicalKanjiPane;
 
     private final AtomicLong allKanjiSequence = new AtomicLong(0L);
+    private final AtomicLong detailLoadSequence = new AtomicLong(0L);
     private final ChangeListener<String> themeListener;
     private final ChangeListener<Locale> localeListener;
 
@@ -503,6 +506,7 @@ public class RadicalDetailPane extends VBox {
         }
         disposed = true;
         allKanjiSequence.incrementAndGet();
+        detailLoadSequence.incrementAndGet();
         strokeOrderView.stopAnimation();
         themeManager.themeProperty().removeListener(themeListener);
         localizationManager.localeProperty().removeListener(localeListener);
@@ -563,11 +567,68 @@ public class RadicalDetailPane extends VBox {
         String mnemonic = viLocale ? radical.mnemonicVi() : radical.mnemonicEn();
         mnemonicValueLabel.setText(mnemonic == null ? "" : mnemonic);
 
-        renderCompactFormulas(radical.compositionFormulas());
-        renderExampleKanjiChips(radical.exampleKanji());
         refreshDynamicRadicalKanjiCount(radical, resetAllKanjiSection);
 
+        long detailReqId = detailLoadSequence.incrementAndGet();
+        if (kanjiLookupService.isOfflineDatasetLoaded()) {
+            applyKanjiExtras(radical, computeKanjiExtras(radical), resetAllKanjiSection);
+        } else {
+            // Đẩy bước nạp JSON Jouyou Kanji và nét viết SVG sang luồng nền khi dữ liệu ngoại tuyến chưa ấm
+            backgroundTaskExecutor.runAsync(
+                    () -> {
+                        kanjiLookupService.warmUpOfflineDatasets();
+                        return computeKanjiExtras(radical);
+                    },
+                    extras -> {
+                        if (disposed || detailReqId != detailLoadSequence.get()
+                                || boundItem == null
+                                || boundItem.radical().number() != radical.number()) {
+                            return;
+                        }
+                        applyKanjiExtras(radical, extras, resetAllKanjiSection);
+                    },
+                    error -> LOGGER.warn(
+                            "Failed to load offline kanji extras for radical #{}", radical.number(), error)
+            );
+        }
+    }
+
+    private RadicalKanjiExtras computeKanjiExtras(KangxiRadical radical) {
+        Set<String> availableFormulas = new HashSet<>();
+        List<RadicalFormula> formulas = radical.compositionFormulas();
+        if (formulas != null) {
+            int limit = Math.min(2, formulas.size());
+            for (int i = 0; i < limit; i++) {
+                String resultKanji = formulas.get(i).result();
+                if (kanjiLookupService.hasOfflineKanji(resultKanji)) {
+                    availableFormulas.add(resultKanji);
+                }
+            }
+        }
+
+        Set<String> availableExamples = new HashSet<>();
+        List<String> examples = radical.exampleKanji();
+        if (examples != null) {
+            for (String kanji : examples) {
+                if (kanjiLookupService.hasOfflineKanji(kanji)) {
+                    availableExamples.add(kanji);
+                }
+            }
+        }
+
         ResolvedStrokePaths resolved = resolveStrokePaths(radical);
+        return new RadicalKanjiExtras(Set.copyOf(availableFormulas), Set.copyOf(availableExamples), resolved);
+    }
+
+    private void applyKanjiExtras(
+            KangxiRadical radical,
+            RadicalKanjiExtras extras,
+            boolean resetAllKanjiSection
+    ) {
+        renderCompactFormulas(radical.compositionFormulas(), extras.availableFormulaKanji());
+        renderExampleKanjiChips(radical.exampleKanji(), extras.availableExampleKanji());
+
+        ResolvedStrokePaths resolved = extras.strokePaths();
         if (resetAllKanjiSection || strokeOrderView.getTotalStrokes() == 0) {
             strokeOrderView.setStrokePaths(resolved.paths());
         }
@@ -632,7 +693,7 @@ public class RadicalDetailPane extends VBox {
         toggleLearnedButton.setContentDisplay(ContentDisplay.LEFT);
     }
 
-    private void renderCompactFormulas(List<RadicalFormula> formulas) {
+    private void renderCompactFormulas(List<RadicalFormula> formulas, Set<String> availableFormulaKanji) {
         formulasPane.getChildren().clear();
         if (formulas == null || formulas.isEmpty()) {
             Label empty = new Label(localizationManager.get("radicals.anatomy.noFormulas"));
@@ -651,7 +712,7 @@ public class RadicalDetailPane extends VBox {
             exprLabel.setMinHeight(26.0);
 
             String resultMeaning = formula.localizedResultMeaning(viLocale);
-            boolean availableOffline = kanjiLookupService.hasOfflineKanji(formula.result());
+            boolean availableOffline = availableFormulaKanji.contains(formula.result());
 
             Button resultBtn = new Button(formula.result());
             resultBtn.getStyleClass().addAll("radical-formula-chip-result", "japanese-text");
@@ -677,7 +738,7 @@ public class RadicalDetailPane extends VBox {
         }
     }
 
-    private void renderExampleKanjiChips(List<String> examples) {
+    private void renderExampleKanjiChips(List<String> examples, Set<String> availableExampleKanji) {
         exampleKanjiPane.getChildren().clear();
         if (examples == null || examples.isEmpty()) {
             return;
@@ -685,7 +746,7 @@ public class RadicalDetailPane extends VBox {
         for (String kanji : examples) {
             Button chip = new Button(kanji);
             chip.getStyleClass().addAll("radical-example-chip", "japanese-text");
-            if (kanjiLookupService.hasOfflineKanji(kanji) && onOpenKanji != null) {
+            if (availableExampleKanji.contains(kanji) && onOpenKanji != null) {
                 chip.setOnAction(event -> onOpenKanji.accept(kanji));
                 MotionHelper.installTactileFeedback(chip);
             } else {
@@ -804,6 +865,13 @@ public class RadicalDetailPane extends VBox {
     }
 
     private record ResolvedStrokePaths(String glyph, List<String> paths, boolean variantFallback) {
+    }
+
+    private record RadicalKanjiExtras(
+            Set<String> availableFormulaKanji,
+            Set<String> availableExampleKanji,
+            ResolvedStrokePaths strokePaths
+    ) {
     }
 
     private boolean isVietnameseLocale() {

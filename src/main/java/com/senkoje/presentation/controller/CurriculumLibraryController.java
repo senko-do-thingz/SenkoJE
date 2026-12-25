@@ -99,6 +99,7 @@ public class CurriculumLibraryController implements RefreshableView {
     private AppSettingsService appSettingsService;
 
     private final AtomicLong ttsPlaybackGeneration = new AtomicLong(0);
+    private final AtomicLong grammarLoadSequence = new AtomicLong(0);
     private final AtomicLong packLoadSequence = new AtomicLong(0);
     private final AtomicLong packPreviewSequence = new AtomicLong(0);
     private final Set<String> installingPackIds = new LinkedHashSet<>();
@@ -412,7 +413,7 @@ public class CurriculumLibraryController implements RefreshableView {
         localizationManager.localeProperty().addListener((obs, oldLocale, newLocale) -> refreshLocalizedState());
 
         applyActiveLearningLanguage();
-        loadGrammarPoints();
+        loadGrammarPointsAsync();
         loadPacksAsync();
     }
 
@@ -425,7 +426,7 @@ public class CurriculumLibraryController implements RefreshableView {
         this.appSettingsService = appSettingsService;
         if (grammarLanguageComboBox != null) {
             applyActiveLearningLanguage();
-            loadGrammarPoints();
+            loadGrammarPointsAsync();
             loadPacksAsync();
         }
     }
@@ -471,7 +472,7 @@ public class CurriculumLibraryController implements RefreshableView {
         if (packTtsSpeedSelector != null) {
             packTtsSpeedSelector.syncFromSettings();
         }
-        loadGrammarPoints();
+        loadGrammarPointsAsync();
         loadPacksAsync();
     }
 
@@ -696,7 +697,7 @@ public class CurriculumLibraryController implements RefreshableView {
         } finally {
             updatingSelectors = false;
         }
-        loadGrammarPoints();
+        loadGrammarPointsAsync();
     }
 
     @FXML
@@ -815,18 +816,18 @@ public class CurriculumLibraryController implements RefreshableView {
                 updatingSelectors = false;
             }
             updateGrammarSearchPrompt();
-            loadGrammarPoints();
+            loadGrammarPointsAsync();
         });
 
         grammarLevelComboBox.valueProperty().addListener((obs, oldVal, newVal) -> {
             if (!updatingSelectors) {
-                loadGrammarPoints();
+                loadGrammarPointsAsync();
             }
         });
 
         grammarSearchField.textProperty().addListener((obs, oldText, newText) -> {
             if (!updatingSelectors) {
-                loadGrammarPoints();
+                loadGrammarPointsAsync();
             }
         });
 
@@ -1031,25 +1032,43 @@ public class CurriculumLibraryController implements RefreshableView {
         showPackStatus("library.packs.status.ready", false);
     }
 
-    private void loadGrammarPoints() {
+    private void loadGrammarPointsAsync() {
         TargetLanguage language = grammarLanguageComboBox.getValue();
         String level = grammarLevelComboBox.getValue();
         String levelFilter = (level == null || LEVEL_ALL.equals(level)) ? null : level;
         String query = grammarSearchField.getText();
+        long requestId = grammarLoadSequence.incrementAndGet();
 
-        List<GrammarPoint> points = curriculumLibraryService.listGrammarPoints(language, levelFilter, query);
-        grammarListView.getItems().setAll(points);
-        grammarCountLabel.setText(localizationManager.get("library.grammar.count", points.size()));
-        updateGrammarListPlaceholder();
+        // Nạp và lọc tập dữ liệu ngữ pháp JSON trên luồng nền để không chặn luồng JavaFX
+        backgroundTaskExecutor.runAsync(
+                () -> curriculumLibraryService.listGrammarPoints(language, levelFilter, query),
+                points -> {
+                    if (requestId != grammarLoadSequence.get()) {
+                        return;
+                    }
+                    grammarListView.getItems().setAll(points);
+                    grammarCountLabel.setText(localizationManager.get("library.grammar.count", points.size()));
+                    updateGrammarListPlaceholder();
 
-        if (points.isEmpty()) {
-            selectedGrammarPoint = null;
-            showEmptyGrammarDetail();
-        } else if (selectedGrammarPoint != null && points.contains(selectedGrammarPoint)) {
-            grammarListView.getSelectionModel().select(selectedGrammarPoint);
-        } else {
-            grammarListView.getSelectionModel().selectFirst();
-        }
+                    if (points.isEmpty()) {
+                        selectedGrammarPoint = null;
+                        showEmptyGrammarDetail();
+                    } else if (selectedGrammarPoint != null && points.contains(selectedGrammarPoint)) {
+                        grammarListView.getSelectionModel().select(selectedGrammarPoint);
+                    } else {
+                        grammarListView.getSelectionModel().selectFirst();
+                    }
+                },
+                error -> {
+                    if (requestId == grammarLoadSequence.get()) {
+                        grammarListView.getItems().clear();
+                        grammarCountLabel.setText(localizationManager.get("library.grammar.count", 0));
+                        selectedGrammarPoint = null;
+                        showEmptyGrammarDetail();
+                        updateGrammarListPlaceholder();
+                    }
+                }
+        );
     }
 
     private void loadPacksAsync() {

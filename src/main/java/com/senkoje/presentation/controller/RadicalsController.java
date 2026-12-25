@@ -1271,7 +1271,11 @@ public class RadicalsController implements RefreshableView {
         Integer selectedNumber = selectedRadical == null ? null : selectedRadical.radical().number();
 
         backgroundTaskExecutor.runAsync(
-                () -> radicalService.loadFullSnapshot(listQuery, groupQuery, selectedNumber),
+                () -> {
+                    // Nạp trước tập dữ liệu Kanji và nét viết SVG trên luồng nền để tránh chặn luồng JavaFX
+                    kanjiLookupService.warmUpOfflineDatasets();
+                    return radicalService.loadFullSnapshot(listQuery, groupQuery, selectedNumber);
+                },
                 snapshot -> {
                     latestSummary = snapshot.summary();
                     renderDashboardSummary(snapshot.summary());
@@ -1306,7 +1310,12 @@ public class RadicalsController implements RefreshableView {
         RadicalQuery groupQuery = isAllFilterSelected() ? null : buildStudyQuery(false, false);
 
         backgroundTaskExecutor.runAsync(
-                () -> radicalService.queryStudySnapshot(listQuery, groupQuery),
+                () -> {
+                    if (!kanjiLookupService.isOfflineDatasetLoaded()) {
+                        kanjiLookupService.warmUpOfflineDatasets();
+                    }
+                    return radicalService.queryStudySnapshot(listQuery, groupQuery);
+                },
                 snapshot -> {
                     if (sequence != querySequence.get()) {
                         return;

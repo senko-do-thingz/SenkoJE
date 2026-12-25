@@ -3,6 +3,7 @@ package com.senkoje.infrastructure.kanji;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.senkoje.domain.model.KanjiDataSource;
@@ -11,6 +12,7 @@ import com.senkoje.domain.model.KangxiRadical;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
 
@@ -190,5 +192,34 @@ class OfflineKanjiDatasetServiceTest {
         assertTrue(service.findByKanji("   ").isEmpty());
         assertTrue(service.findByKanji("あ").isEmpty());
         assertTrue(service.findByKanji("A").isEmpty());
+    }
+
+    @Test
+    void shouldShareInjectedRadicalLoaderAndWarmUpIdempotently() {
+        AtomicInteger loadAllCalls = new AtomicInteger(0);
+        OfflineRadicalDatasetLoader sharedLoader = new OfflineRadicalDatasetLoader() {
+            @Override
+            public List<KangxiRadical> loadAll() {
+                loadAllCalls.incrementAndGet();
+                return super.loadAll();
+            }
+        };
+
+        OfflineKanjiDatasetService service = new OfflineKanjiDatasetService(sharedLoader);
+        assertSame(sharedLoader, service.getRadicalDatasetLoader());
+        assertFalse(service.isLoaded());
+
+        service.warmUp();
+        assertTrue(service.isLoaded());
+        // Gọi warmUp() lặp lại phải lũy đẳng và giữ nguyên dữ liệu trong bộ nhớ đệm
+        service.warmUp();
+        assertTrue(service.isLoaded());
+
+        // Xây dựng bảng thành phần tra cứu phải tái sử dụng đúng sharedLoader thay vì tạo bộ nạp mới
+        assertFalse(service.listAvailableLookupComponents().isEmpty());
+        assertEquals(1, loadAllCalls.get());
+        // Kết quả listAvailableLookupComponents đã được đệm, không gọi lại loadAll()
+        assertFalse(service.listAvailableLookupComponents().isEmpty());
+        assertEquals(1, loadAllCalls.get());
     }
 }

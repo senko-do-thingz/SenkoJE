@@ -216,8 +216,10 @@ public class ApplicationContainer implements AutoCloseable {
                 studySessionRepository,
                 this.clock
         );
+        // Dùng chung một thể hiện OfflineRadicalDatasetLoader cho cả OfflineKanjiDatasetService và RadicalService
+        this.offlineRadicalDatasetLoader = new OfflineRadicalDatasetLoader();
         // Dịch vụ từ điển Kanji ưu tiên ngoại tuyến kèm tùy chọn gọi API trực tuyến và lưu đệm SQLite
-        this.offlineKanjiDatasetService = new OfflineKanjiDatasetService();
+        this.offlineKanjiDatasetService = new OfflineKanjiDatasetService(this.offlineRadicalDatasetLoader);
         this.onlineKanjiApiClient = new OnlineKanjiApiClient(this.clock);
         this.kanjiLookupService = new KanjiLookupService(
                 kanjiCacheRepository,
@@ -271,8 +273,7 @@ public class ApplicationContainer implements AutoCloseable {
                 this.atomicDeckImporter,
                 this.clock
         );
-        // Dịch vụ 214 bộ thủ Khang Hy ngoại tuyến kèm lưu tiến độ trong SQLite
-        this.offlineRadicalDatasetLoader = new OfflineRadicalDatasetLoader();
+        // Dịch vụ 214 bộ thủ Khang Hy ngoại tuyến kèm lưu tiến độ trong SQLite (dùng lại bộ nạp chung)
         this.radicalService = new RadicalService(
                 this.offlineRadicalDatasetLoader,
                 this.radicalProgressRepository,

@@ -2095,6 +2095,99 @@
     -fx-border-color: #EC4899;
 }
 
+/* Chip bộ thủ có thể nhấp bên trong chi tiết Kanji (liên kết hai chiều Kanji <-> Bộ thủ) */
+.kanji-radical-link-chip {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 4 10 4 10;
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-size: 13px;
+    -fx-text-fill: -senko-text-primary;
+    -fx-cursor: hand;
+}
+
+.kanji-radical-link-chip:hover {
+    -fx-border-color: #EC4899;
+    -fx-background-color: #FFF1F6;
+}
+
+.kanji-radical-link-chip-main {
+    -fx-background-color: #FCE7F3;
+    -fx-border-color: #F472B6;
+    -fx-text-fill: #9D174D;
+    -fx-font-weight: bold;
+}
+
+.kanji-radical-link-chip-main:hover {
+    -fx-background-color: #FBCFE8;
+    -fx-border-color: #EC4899;
+}
+
+.kanji-radical-link-chip-muted {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 4 10 4 10;
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-size: 13px;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+/* Nút phát âm TTS gọn trong thẻ chi tiết bộ thủ */
+.radical-speak-button {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 3 7 3 7;
+    -fx-min-width: 28;
+    -fx-min-height: 24;
+    -fx-cursor: hand;
+}
+
+.radical-speak-button:hover {
+    -fx-border-color: #EC4899;
+    -fx-background-color: #FFF1F6;
+}
+
+/* Chip Kanji mở rộng kèm huy hiệu JLPT trên màn hình Bộ thủ */
+.radical-all-kanji-chip {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-background-radius: 9;
+    -fx-border-radius: 9;
+    -fx-padding: 4 9 4 9;
+    -fx-cursor: hand;
+}
+
+.radical-all-kanji-chip:hover {
+    -fx-border-color: #EC4899;
+    -fx-background-color: #FFF1F6;
+}
+
+.radical-all-kanji-glyph {
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.radical-all-kanji-jlpt {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #BE185D;
+    -fx-background-color: #FCE7F3;
+    -fx-background-radius: 5;
+    -fx-padding: 1 5 1 5;
+}
+
 .dictionary-query-kanji-strip {
     -fx-background-color: #FFFFFF;
     -fx-border-color: -senko-border;

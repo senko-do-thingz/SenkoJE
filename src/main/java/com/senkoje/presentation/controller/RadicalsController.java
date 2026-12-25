@@ -16,11 +16,15 @@ import com.senkoje.domain.model.CardType;
 import com.senkoje.domain.model.Deck;
 import com.senkoje.domain.model.DefinitionLanguage;
 import com.senkoje.domain.model.KangxiRadical;
+import com.senkoje.domain.model.KanjiInfo;
 import com.senkoje.domain.model.RadicalCategory;
 import com.senkoje.domain.model.RadicalFormula;
 import com.senkoje.domain.model.RadicalMasteryStatus;
 import com.senkoje.domain.model.RadicalPosition;
 import com.senkoje.domain.model.TargetLanguage;
+import com.senkoje.infrastructure.tts.TtsManager;
+import com.senkoje.infrastructure.tts.TtsPlaybackResult;
+import com.senkoje.presentation.component.KanjiRadicalLinkChipHelper;
 import com.senkoje.presentation.component.KanjiStrokeOrderView;
 import com.senkoje.presentation.component.RadicalPositionBadgeHelper;
 import com.senkoje.presentation.component.RadicalProgressRingView;
@@ -130,6 +134,7 @@ public class RadicalsController implements RefreshableView {
     private final BackgroundTaskExecutor backgroundTaskExecutor;
 
     private DictionaryLookupService dictionaryLookupService;
+    private TtsManager ttsManager;
 
     private RadicalProgressRingView progressRingView;
     private KanjiStrokeOrderView strokeOrderView;
@@ -147,6 +152,12 @@ public class RadicalsController implements RefreshableView {
 
     private final Map<Integer, VBox> studyTileNodes = new LinkedHashMap<>();
     private final AtomicLong querySequence = new AtomicLong(0L);
+    private final AtomicLong allKanjiSequence = new AtomicLong(0L);
+    private final AtomicLong ttsPlaybackGeneration = new AtomicLong(0L);
+
+    private int currentAllKanjiRadicalNumber = -1;
+    private int currentRadicalTotalKanjiCount;
+    private boolean allRadicalKanjiExpanded;
 
     private PauseTransition searchDebounce;
     private PauseTransition statusAutoHide;
@@ -286,6 +297,9 @@ public class RadicalsController implements RefreshableView {
     private Label studyReadingValueLabel;
 
     @FXML
+    private Button studySpeakReadingButton;
+
+    @FXML
     private Button studyToggleLearnedButton;
 
     @FXML
@@ -319,7 +333,13 @@ public class RadicalsController implements RefreshableView {
     private Label studyExampleKanjiHeadingLabel;
 
     @FXML
+    private Button studyShowAllKanjiButton;
+
+    @FXML
     private FlowPane studyExampleKanjiPane;
+
+    @FXML
+    private FlowPane studyAllRadicalKanjiPane;
 
     // Tab 2: Tổng quan (Bento)
     @FXML
@@ -426,6 +446,18 @@ public class RadicalsController implements RefreshableView {
      */
     public void setDictionaryLookupService(DictionaryLookupService dictionaryLookupService) {
         this.dictionaryLookupService = dictionaryLookupService;
+    }
+
+    /**
+     * Tiêm tùy chọn trình phát âm TTS ngoại tuyến để phát âm cách đọc tiếng Nhật của từng bộ thủ.
+     *
+     * @param ttsManager trình quản lý phát âm TTS ngoại tuyến
+     */
+    public void setTtsManager(TtsManager ttsManager) {
+        this.ttsManager = ttsManager;
+        if (studySpeakReadingButton != null) {
+            studySpeakReadingButton.setDisable(ttsManager == null);
+        }
     }
 
     @FXML
@@ -678,6 +710,82 @@ public class RadicalsController implements RefreshableView {
     }
 
     /**
+     * Phát âm cách đọc tiếng Nhật (Kana chính trước dấu "/") của bộ thủ đang chọn qua TtsManager trên luồng nền.
+     */
+    @FXML
+    public void handleSpeakSelectedRadical() {
+        if (selectedRadical == null || ttsManager == null) {
+            return;
+        }
+        String kana = selectedRadical.radical().primaryJapaneseKanaReading();
+        if (kana == null || kana.isBlank()) {
+            return;
+        }
+        long generation = ttsPlaybackGeneration.incrementAndGet();
+        backgroundTaskExecutor.runAsync(
+                () -> ttsManager.speak(kana, TargetLanguage.JA),
+                result -> handleRadicalTtsResult(generation, result),
+                error -> {
+                    if (generation == ttsPlaybackGeneration.get()) {
+                        showLocalizedStatus("tts.status.playbackFailed", true);
+                    }
+                }
+        );
+    }
+
+    private void handleRadicalTtsResult(long generation, TtsPlaybackResult result) {
+        if (generation != ttsPlaybackGeneration.get() || result == null) {
+            return;
+        }
+        if (!result.cancelled() && !result.succeeded()) {
+            showLocalizedStatus(result.statusCode(), true);
+        }
+    }
+
+    /**
+     * Mở rộng hoặc thu gọn danh sách toàn bộ chữ Jouyou Kanji có chứa bộ thủ đang chọn.
+     */
+    @FXML
+    public void handleToggleShowAllKanji() {
+        if (selectedRadical == null || studyShowAllKanjiButton == null || studyAllRadicalKanjiPane == null) {
+            return;
+        }
+        if (allRadicalKanjiExpanded) {
+            allRadicalKanjiExpanded = false;
+            studyAllRadicalKanjiPane.setVisible(false);
+            studyAllRadicalKanjiPane.setManaged(false);
+            updateShowAllKanjiButtonText();
+            return;
+        }
+
+        allRadicalKanjiExpanded = true;
+        updateShowAllKanjiButtonText();
+        KangxiRadical radical = selectedRadical.radical();
+        long reqId = allKanjiSequence.incrementAndGet();
+        List<String> glyphs = radical.allGlyphs();
+
+        backgroundTaskExecutor.runAsync(
+                () -> kanjiLookupService.findKanjiByRadical(radical.number(), glyphs, 500),
+                kanjiList -> {
+                    if (reqId != allKanjiSequence.get()
+                            || selectedRadical == null
+                            || selectedRadical.radical().number() != radical.number()) {
+                        return;
+                    }
+                    studyAllRadicalKanjiPane.getChildren().clear();
+                    for (KanjiInfo info : kanjiList) {
+                        studyAllRadicalKanjiPane.getChildren().add(
+                                KanjiRadicalLinkChipHelper.createKanjiWithJlptChip(info, this::openKanjiDialog));
+                    }
+                    boolean show = allRadicalKanjiExpanded && !kanjiList.isEmpty();
+                    studyAllRadicalKanjiPane.setVisible(show);
+                    studyAllRadicalKanjiPane.setManaged(show);
+                },
+                error -> { }
+        );
+    }
+
+    /**
      * Tách bộ thủ đang học ra cửa sổ nổi độc lập (hỗ trợ mở song song nhiều bộ thủ giống KanjiDetailDialog).
      */
     @FXML
@@ -692,6 +800,7 @@ public class RadicalsController implements RefreshableView {
                 radicalService,
                 kanjiLookupService,
                 dictionaryLookupService,
+                ttsManager,
                 localizationManager,
                 themeManager,
                 backgroundTaskExecutor,
@@ -951,6 +1060,16 @@ public class RadicalsController implements RefreshableView {
         studyPopOutButton.setGraphic(VectorIconHelper.createIcon(Icon.EXTERNAL_LINK, 13.0));
         studyPopOutButton.setContentDisplay(ContentDisplay.LEFT);
 
+        if (studySpeakReadingButton != null) {
+            studySpeakReadingButton.setGraphic(VectorIconHelper.createIcon(Icon.SPEAKER, 14.0));
+            studySpeakReadingButton.setTooltip(new Tooltip(localizationManager.get("radicals.action.listenTooltip")));
+            studySpeakReadingButton.setDisable(ttsManager == null);
+            MotionHelper.installTactileFeedback(studySpeakReadingButton);
+        }
+        if (studyShowAllKanjiButton != null) {
+            MotionHelper.installTactileFeedback(studyShowAllKanjiButton);
+        }
+
         MotionHelper.installTactileFeedback(startReviewButton);
         MotionHelper.installTactileFeedback(studyTabButton);
         MotionHelper.installTactileFeedback(overviewTabButton);
@@ -1109,6 +1228,10 @@ public class RadicalsController implements RefreshableView {
         if (commonOnlyToggleBtn != null && commonOnlyToggleBtn.getTooltip() != null) {
             commonOnlyToggleBtn.getTooltip().setText(localizationManager.get("radicals.study.filter.commonTooltip"));
         }
+        if (studySpeakReadingButton != null && studySpeakReadingButton.getTooltip() != null) {
+            studySpeakReadingButton.getTooltip().setText(localizationManager.get("radicals.action.listenTooltip"));
+        }
+        updateShowAllKanjiButtonText();
         if (latestSummary != null) {
             renderDashboardSummary(latestSummary);
         }
@@ -1430,6 +1553,7 @@ public class RadicalsController implements RefreshableView {
 
         renderCompactFormulas(radical.compositionFormulas());
         renderExampleKanjiChips(radical.exampleKanji());
+        refreshDynamicRadicalKanjiCount(radical);
 
         // Nạp thứ tự nét viết vào KanjiStrokeOrderView (tự động dự phòng biến thể nếu ký tự chính chưa có dữ liệu KanjiVG)
         ResolvedStrokePaths resolved = resolveStrokePaths(radical);
@@ -1738,6 +1862,56 @@ public class RadicalsController implements RefreshableView {
         return option.key();
     }
 
+    private void refreshDynamicRadicalKanjiCount(KangxiRadical radical) {
+        if (studyShowAllKanjiButton == null || studyAllRadicalKanjiPane == null || radical == null) {
+            return;
+        }
+        if (currentAllKanjiRadicalNumber != radical.number()) {
+            currentAllKanjiRadicalNumber = radical.number();
+            allRadicalKanjiExpanded = false;
+            currentRadicalTotalKanjiCount = 0;
+            ttsPlaybackGeneration.incrementAndGet();
+            studyAllRadicalKanjiPane.getChildren().clear();
+            studyAllRadicalKanjiPane.setVisible(false);
+            studyAllRadicalKanjiPane.setManaged(false);
+            studyShowAllKanjiButton.setVisible(false);
+            studyShowAllKanjiButton.setManaged(false);
+
+            long reqId = allKanjiSequence.incrementAndGet();
+            List<String> glyphs = radical.allGlyphs();
+            backgroundTaskExecutor.runAsync(
+                    () -> kanjiLookupService.countKanjiByRadical(radical.number(), glyphs),
+                    count -> {
+                        if (reqId != allKanjiSequence.get()
+                                || selectedRadical == null
+                                || selectedRadical.radical().number() != radical.number()) {
+                            return;
+                        }
+                        currentRadicalTotalKanjiCount = count;
+                        updateShowAllKanjiButtonText();
+                    },
+                    error -> { }
+            );
+        } else {
+            updateShowAllKanjiButtonText();
+        }
+    }
+
+    private void updateShowAllKanjiButtonText() {
+        if (studyShowAllKanjiButton == null) {
+            return;
+        }
+        if (currentRadicalTotalKanjiCount <= 0) {
+            studyShowAllKanjiButton.setVisible(false);
+            studyShowAllKanjiButton.setManaged(false);
+            return;
+        }
+        String key = allRadicalKanjiExpanded ? "radicals.study.hideAllKanji" : "radicals.study.showAllKanji";
+        studyShowAllKanjiButton.setText(localizationManager.get(key, currentRadicalTotalKanjiCount));
+        studyShowAllKanjiButton.setVisible(true);
+        studyShowAllKanjiButton.setManaged(true);
+    }
+
     private void openKanjiDialog(String kanjiChar) {
         Window owner = rootPane.getScene() == null ? null : rootPane.getScene().getWindow();
         KanjiDetailDialog.show(
@@ -1747,7 +1921,9 @@ public class RadicalsController implements RefreshableView {
                 localizationManager,
                 themeManager,
                 backgroundTaskExecutor,
-                dictionaryLookupService
+                dictionaryLookupService,
+                radicalService,
+                ttsManager
         );
     }
 

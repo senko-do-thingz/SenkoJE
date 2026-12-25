@@ -321,6 +321,30 @@ public class KanjiLookupService {
     }
 
     /**
+     * Tìm danh sách chữ Jouyou Kanji chứa bộ thủ Khang Hi theo số bộ thủ chính và các ký tự biến thể,
+     * ưu tiên chữ lấy bộ thủ này làm bộ chính, sắp xếp theo JLPT N5 -> N1 và số nét tăng dần.
+     *
+     * @param radicalNumber số thứ tự bộ thủ Khang Hi (1..214)
+     * @param glyphs danh sách ký tự chính và biến thể của bộ thủ
+     * @param limit giới hạn số kết quả tối đa (<= 0 để lấy toàn bộ)
+     * @return danh sách bất biến các chữ Jouyou Kanji phù hợp
+     */
+    public List<KanjiInfo> findKanjiByRadical(int radicalNumber, List<String> glyphs, int limit) {
+        return offlineDatasetService.findKanjiByRadical(radicalNumber, glyphs, limit);
+    }
+
+    /**
+     * Đếm nhanh số lượng chữ Jouyou Kanji chứa một bộ thủ Khang Hi cụ thể.
+     *
+     * @param radicalNumber số thứ tự bộ thủ Khang Hi (1..214)
+     * @param glyphs danh sách ký tự chính và biến thể của bộ thủ
+     * @return tổng số chữ Jouyou Kanji chứa bộ thủ này
+     */
+    public int countKanjiByRadical(int radicalNumber, List<String> glyphs) {
+        return offlineDatasetService.countKanjiByRadical(radicalNumber, glyphs);
+    }
+
+    /**
      * Kiểm tra nhanh trong bộ nhớ xem ký tự chữ Hán có tồn tại trong tập Jouyou Kanji ngoại tuyến hay không.
      *
      * @param kanjiChar ký tự cần kiểm tra

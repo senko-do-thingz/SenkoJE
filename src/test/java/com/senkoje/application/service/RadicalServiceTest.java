@@ -186,6 +186,26 @@ class RadicalServiceTest {
         assertEquals(0, sumCategoryAfterReset, "Tổng số bộ đã học theo 6 chủ đề phải quay về 0 sau khi đặt lại");
     }
 
+    @Test
+    void shouldLookupRadicalsBySymbolVariantAndNumberAndExtractPrimaryKanaReading() throws Exception {
+        RadicalService service = createService(
+                tempDir.resolve("radicals-lookup-glyph.db"), Instant.parse("2026-12-19T11:00:00Z"));
+
+        RadicalItem bySymbol = service.findBySymbolOrVariant("水").orElseThrow();
+        assertEquals(85, bySymbol.radical().number());
+        assertEquals("みず", bySymbol.radical().primaryJapaneseKanaReading());
+
+        RadicalItem byVariant = service.findBySymbolOrVariant("氵").orElseThrow();
+        assertEquals(85, byVariant.radical().number());
+
+        RadicalItem grassVariant = service.findBySymbolOrVariant("艹").orElseThrow();
+        assertEquals(140, grassVariant.radical().number());
+
+        RadicalItem byNumber = service.findByNumber(75).orElseThrow();
+        assertEquals("木", byNumber.radical().symbol());
+        assertTrue(service.findBySymbolOrVariant("not-a-radical").isEmpty());
+    }
+
     private RadicalService createService(Path dbPath, Instant fixedInstant) throws Exception {
         SqliteConnectionManager connectionManager = new SqliteConnectionManager(dbPath);
         new DatabaseMigrator(connectionManager).migrate();

@@ -291,6 +291,8 @@
                                 </padding>
                                 <Label fx:id="kanjiDetailRadicalsHeadingLabel" styleClass="dictionary-section-heading"
                                        minHeight="-Infinity"/>
+                                <FlowPane fx:id="kanjiDetailRadicalsChipsPane" hgap="8" vgap="8"
+                                          alignment="CENTER_LEFT" visible="false" managed="false"/>
                                 <Label fx:id="kanjiDetailRadicalsLabel" styleClass="dictionary-secondary-meaning"
                                        wrapText="true" minHeight="-Infinity"/>
                             </VBox>

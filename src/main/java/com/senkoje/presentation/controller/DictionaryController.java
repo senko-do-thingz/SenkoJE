@@ -7,6 +7,7 @@ import com.senkoje.application.service.DictionaryLookupService;
 import com.senkoje.application.service.DictionaryLookupService.OnlineLookupSource;
 import com.senkoje.application.service.DictionaryLookupService.OnlineSearchOutcome;
 import com.senkoje.application.service.KanjiLookupService;
+import com.senkoje.application.service.RadicalService;
 import com.senkoje.domain.model.CardExample;
 import com.senkoje.domain.model.CardType;
 import com.senkoje.domain.model.Deck;
@@ -24,6 +25,7 @@ import com.senkoje.infrastructure.dictionary.OfflineDictionaryDatasetLoader;
 import com.senkoje.infrastructure.kanji.OfflineKanjiDatasetService;
 import com.senkoje.infrastructure.tts.TtsManager;
 import com.senkoje.infrastructure.tts.TtsPlaybackResult;
+import com.senkoje.presentation.component.KanjiRadicalLinkChipHelper;
 import com.senkoje.presentation.component.KanjiRadicalPickerPane;
 import com.senkoje.presentation.component.TtsSpeedSelector;
 import com.senkoje.presentation.i18n.LocalizationManager;
@@ -108,6 +110,7 @@ public class DictionaryController implements RefreshableView {
     private final ThemeManager themeManager;
     private final BackgroundTaskExecutor backgroundTaskExecutor;
     private AppSettingsService appSettingsService;
+    private RadicalService radicalService;
 
     private final AtomicLong searchSequence = new AtomicLong(0);
     private final AtomicLong kanjiWordsSequence = new AtomicLong(0);
@@ -378,6 +381,9 @@ public class DictionaryController implements RefreshableView {
     private Label kanjiDetailRadicalsHeadingLabel;
 
     @FXML
+    private FlowPane kanjiDetailRadicalsChipsPane;
+
+    @FXML
     private Label kanjiDetailRadicalsLabel;
 
     @FXML
@@ -451,6 +457,16 @@ public class DictionaryController implements RefreshableView {
         if (languageComboBox != null) {
             applyActiveLearningLanguage();
         }
+    }
+
+    /**
+     * Gắn tùy chọn dịch vụ 214 Bộ thủ Khang Hi để các chip bộ thủ trong khung chi tiết Kanji
+     * có thể nhấp mở trực tiếp cửa sổ {@link com.senkoje.presentation.view.RadicalDetailWindow}.
+     *
+     * @param radicalService dịch vụ bộ thủ Khang Hi (có thể null)
+     */
+    public void setRadicalService(RadicalService radicalService) {
+        this.radicalService = radicalService;
     }
 
     @Override
@@ -1681,10 +1697,29 @@ public class DictionaryController implements RefreshableView {
         String radicals = viLocale
                 ? firstNonBlank(String.join(", ", info.radicalsVi()), String.join(", ", info.radicals()))
                 : String.join(", ", info.radicals());
-        boolean hasRadicals = !radicals.isBlank();
+        boolean hasChips = kanjiDetailRadicalsChipsPane != null
+                && KanjiRadicalLinkChipHelper.populateRadicalChips(
+                        kanjiDetailRadicalsChipsPane,
+                        info,
+                        () -> rootPane == null || rootPane.getScene() == null ? null : rootPane.getScene().getWindow(),
+                        radicalService,
+                        kanjiLookupService,
+                        dictionaryLookupService,
+                        ttsManager,
+                        localizationManager,
+                        themeManager,
+                        backgroundTaskExecutor
+                );
+        boolean hasRadicals = hasChips || !radicals.isBlank();
         kanjiDetailRadicalsBox.setVisible(hasRadicals);
         kanjiDetailRadicalsBox.setManaged(hasRadicals);
+        if (kanjiDetailRadicalsChipsPane != null) {
+            kanjiDetailRadicalsChipsPane.setVisible(hasChips);
+            kanjiDetailRadicalsChipsPane.setManaged(hasChips);
+        }
         kanjiDetailRadicalsLabel.setText(radicals);
+        kanjiDetailRadicalsLabel.setVisible(!hasChips && !radicals.isBlank());
+        kanjiDetailRadicalsLabel.setManaged(!hasChips && !radicals.isBlank());
 
         loadKanjiExampleWordsAsync(info.kanji());
         detailScrollPane.setVvalue(0.0);
@@ -1879,7 +1914,9 @@ public class DictionaryController implements RefreshableView {
                 localizationManager,
                 themeManager,
                 backgroundTaskExecutor,
-                dictionaryLookupService
+                dictionaryLookupService,
+                radicalService,
+                ttsManager
         );
     }
 
@@ -2081,7 +2118,9 @@ public class DictionaryController implements RefreshableView {
                         localizationManager,
                         themeManager,
                         backgroundTaskExecutor,
-                        dictionaryLookupService
+                        dictionaryLookupService,
+                        radicalService,
+                        ttsManager
                 );
             });
             kanjiChipsPane.getChildren().add(chip);

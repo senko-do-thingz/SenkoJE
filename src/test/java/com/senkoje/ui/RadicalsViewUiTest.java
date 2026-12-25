@@ -635,6 +635,109 @@ class RadicalsViewUiTest {
         }
     }
 
+    @Test
+    void shouldExpandAllJouyouKanjiForRadicalAndInvokeOfflineJapaneseTts(@TempDir Path tempDir) throws Exception {
+        Path dbPath = tempDir.resolve("radicals-ui-kanji-tts.db");
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                dbPath,
+                new AppDataPathResolver(),
+                Clock.system(ApplicationContainer.DEFAULT_TIMEZONE)
+        )) {
+            AtomicReference<String> spokenTextRef = new AtomicReference<>();
+            AtomicReference<TargetLanguage> spokenLangRef = new AtomicReference<>();
+            com.senkoje.infrastructure.tts.TtsManager stubTts = new com.senkoje.infrastructure.tts.TtsManager(
+                    container.getAppSettingsService(),
+                    new com.senkoje.infrastructure.tts.UnsupportedTtsProvider(),
+                    new com.senkoje.infrastructure.tts.UnsupportedTtsProvider(),
+                    new com.senkoje.infrastructure.tts.UnsupportedTtsProvider()
+            ) {
+                @Override
+                public com.senkoje.infrastructure.tts.TtsPlaybackResult speak(String text, TargetLanguage language) {
+                    spokenTextRef.set(text);
+                    spokenLangRef.set(language);
+                    return new com.senkoje.infrastructure.tts.TtsPlaybackResult(
+                            true, "stub", "tts.status.ok", "");
+                }
+            };
+
+            AtomicReference<RadicalsController> controllerRef = new AtomicReference<>();
+            AtomicReference<Parent> rootRef = new AtomicReference<>();
+
+            runOnFxThread(() -> {
+                container.getLocalizationManager().setLanguage("vi");
+                RadicalsController controller = new RadicalsController(
+                        container.getRadicalService(),
+                        container.getKanjiLookupService(),
+                        container.getDeckService(),
+                        container.getCardService(),
+                        container.getLocalizationManager(),
+                        container.getThemeManager(),
+                        container.getBackgroundTaskExecutor()
+                );
+                controller.setDictionaryLookupService(container.getDictionaryLookupService());
+                controller.setTtsManager(stubTts);
+
+                FXMLLoader loader = new FXMLLoader(RadicalsController.class.getResource("/fxml/radicals-view.fxml"));
+                loader.setControllerFactory(type -> controller);
+                Parent root = loader.load();
+                Scene scene = new Scene(root, 1280, 720);
+                container.getThemeManager().registerScene(scene);
+                root.applyCss();
+                root.layout();
+
+                controllerRef.set(controller);
+                rootRef.set(root);
+                return null;
+            });
+
+            waitForFxCondition(() -> controllerRef.get().getSelectedRadical() != null);
+
+            // Chọn bộ #85 (水 - Thủy) để kiểm tra nút mở rộng tất cả chữ Jouyou Kanji và nút nghe phát âm TTS
+            runOnFxThread(() -> {
+                var waterItem = container.getRadicalService().findByNumber(85).orElseThrow();
+                controllerRef.get().selectRadical(waterItem);
+                return null;
+            });
+
+            waitForFxCondition(() -> {
+                Button showAllBtn = (Button) rootRef.get().lookup("#studyShowAllKanjiButton");
+                return showAllBtn != null && showAllBtn.isVisible() && showAllBtn.getText().contains("Jouyou Kanji");
+            });
+
+            runOnFxThread(() -> {
+                Button showAllBtn = (Button) rootRef.get().lookup("#studyShowAllKanjiButton");
+                assertNotNull(showAllBtn);
+                assertTrue(showAllBtn.isVisible() && showAllBtn.isManaged());
+                showAllBtn.fire();
+
+                Button speakBtn = (Button) rootRef.get().lookup("#studySpeakReadingButton");
+                assertNotNull(speakBtn, "studySpeakReadingButton must exist next to reading row");
+                assertFalse(speakBtn.isDisabled(), "studySpeakReadingButton must be enabled when TtsManager is set");
+                speakBtn.fire();
+                return null;
+            });
+
+            waitForFxCondition(() -> {
+                FlowPane allKanjiPane = (FlowPane) rootRef.get().lookup("#studyAllRadicalKanjiPane");
+                return allKanjiPane != null && allKanjiPane.isVisible() && allKanjiPane.getChildren().size() >= 50
+                        && "みず".equals(spokenTextRef.get());
+            });
+
+            runOnFxThread(() -> {
+                FlowPane allKanjiPane = (FlowPane) rootRef.get().lookup("#studyAllRadicalKanjiPane");
+                assertTrue(allKanjiPane.getChildren().size() >= 50,
+                        "Expected dynamic Jouyou Kanji list for radical #85 水 to contain >= 50 Kanji");
+                assertTrue(allKanjiPane.getChildren().stream()
+                        .anyMatch(node -> "海".equals(node.getUserData())),
+                        "Expected 海 inside expanded Jouyou Kanji list for radical #85");
+                assertEquals("みず", spokenTextRef.get(),
+                        "Radical TTS must speak primary Kana reading before '/'");
+                assertEquals(TargetLanguage.JA, spokenLangRef.get());
+                return null;
+            });
+        }
+    }
+
     private static void assertCenterLinesAligned(double tolerancePx, Region... nodes) {
         double firstCenterY = Double.NaN;
         for (Region node : nodes) {

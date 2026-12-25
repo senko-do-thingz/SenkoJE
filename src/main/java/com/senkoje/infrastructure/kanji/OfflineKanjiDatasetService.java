@@ -430,6 +430,87 @@ public class OfflineKanjiDatasetService {
         return Collections.unmodifiableSet(compatible);
     }
 
+    /**
+     * Tìm toàn bộ chữ Jouyou Kanji chứa một bộ thủ Khang Hi cụ thể (ưu tiên chữ có bộ thủ này làm
+     * bộ thủ chính {@code mainRadicalNumber} trước, sau đó tới các chữ chứa bộ thủ hoặc biến thể trong
+     * danh sách thành phần, sắp xếp theo JLPT N5 -> N1 và số nét tăng dần).
+     *
+     * @param radicalNumber số thứ tự bộ thủ Khang Hi (1..214)
+     * @param glyphs danh sách ký tự đại diện của bộ thủ (ký tự chính và các biến thể)
+     * @param limit giới hạn số kết quả tối đa (<= 0 để lấy toàn bộ)
+     * @return danh sách bất biến các chữ Hán phù hợp
+     */
+    public List<KanjiInfo> findKanjiByRadical(int radicalNumber, List<String> glyphs, int limit) {
+        Set<String> normalizedGlyphs = normalizeGlyphs(glyphs);
+        List<KanjiInfo> primaryMatches = new ArrayList<>();
+        List<KanjiInfo> componentMatches = new ArrayList<>();
+
+        for (IndexedKanji entry : loadIndexIfNeeded()) {
+            KanjiInfo info = entry.info();
+            if (Integer.valueOf(radicalNumber).equals(info.mainRadicalNumber())) {
+                primaryMatches.add(info);
+            } else if (!normalizedGlyphs.isEmpty() && containsAnyComponent(entry.rawComponentSet(), normalizedGlyphs)) {
+                componentMatches.add(info);
+            }
+        }
+
+        primaryMatches.sort(BROWSE_COMPARATOR);
+        componentMatches.sort(BROWSE_COMPARATOR);
+
+        List<KanjiInfo> combined = new ArrayList<>(primaryMatches.size() + componentMatches.size());
+        combined.addAll(primaryMatches);
+        combined.addAll(componentMatches);
+
+        int effectiveLimit = limit <= 0 ? combined.size() : Math.min(limit, combined.size());
+        return List.copyOf(combined.subList(0, effectiveLimit));
+    }
+
+    /**
+     * Đếm nhanh tổng số chữ Jouyou Kanji liên quan tới một bộ thủ Khang Hi (theo bộ thủ chính hoặc thành phần).
+     *
+     * @param radicalNumber số thứ tự bộ thủ Khang Hi (1..214)
+     * @param glyphs danh sách ký tự đại diện và biến thể của bộ thủ
+     * @return tổng số chữ Jouyou Kanji khớp
+     */
+    public int countKanjiByRadical(int radicalNumber, List<String> glyphs) {
+        Set<String> normalizedGlyphs = normalizeGlyphs(glyphs);
+        int count = 0;
+        for (IndexedKanji entry : loadIndexIfNeeded()) {
+            KanjiInfo info = entry.info();
+            if (Integer.valueOf(radicalNumber).equals(info.mainRadicalNumber())
+                    || (!normalizedGlyphs.isEmpty()
+                            && containsAnyComponent(entry.rawComponentSet(), normalizedGlyphs))) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    private static Set<String> normalizeGlyphs(List<String> glyphs) {
+        if (glyphs == null || glyphs.isEmpty()) {
+            return Set.of();
+        }
+        Set<String> result = new LinkedHashSet<>();
+        for (String glyph : glyphs) {
+            if (glyph != null && !glyph.isBlank()) {
+                result.add(glyph.trim());
+            }
+        }
+        return result;
+    }
+
+    private static boolean containsAnyComponent(Set<String> components, Set<String> targetGlyphs) {
+        if (components.isEmpty()) {
+            return false;
+        }
+        for (String glyph : targetGlyphs) {
+            if (components.contains(glyph)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private Map<String, KangxiRadical> buildRadicalLookupMap() {
         List<KangxiRadical> radicals = new OfflineRadicalDatasetLoader().loadAll();
         Map<String, KangxiRadical> map = new LinkedHashMap<>();

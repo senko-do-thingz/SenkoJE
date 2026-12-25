@@ -5,8 +5,12 @@ import com.senkoje.application.service.KanjiLookupService;
 import com.senkoje.application.service.RadicalService;
 import com.senkoje.application.service.RadicalService.RadicalItem;
 import com.senkoje.domain.model.KangxiRadical;
+import com.senkoje.domain.model.KanjiInfo;
 import com.senkoje.domain.model.RadicalFormula;
 import com.senkoje.domain.model.RadicalMasteryStatus;
+import com.senkoje.domain.model.TargetLanguage;
+import com.senkoje.infrastructure.tts.TtsManager;
+import com.senkoje.presentation.component.KanjiRadicalLinkChipHelper;
 import com.senkoje.presentation.component.KanjiStrokeOrderView;
 import com.senkoje.presentation.component.RadicalPositionBadgeHelper;
 import com.senkoje.presentation.i18n.LocalizationManager;
@@ -26,6 +30,9 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
 import javafx.beans.value.ChangeListener;
@@ -85,6 +92,38 @@ public final class RadicalDetailWindow {
             Consumer<KangxiRadical> onAddToDeck,
             Runnable onProgressChanged
     ) {
+        return show(
+                anchorOwner,
+                item,
+                radicalService,
+                kanjiLookupService,
+                dictionaryLookupService,
+                null,
+                localizationManager,
+                themeManager,
+                backgroundTaskExecutor,
+                onAddToDeck,
+                onProgressChanged
+        );
+    }
+
+    /**
+     * Mở cửa sổ nổi độc lập cho một bộ thủ kèm hỗ trợ phát âm TTS tiếng Nhật ngoại tuyến.
+     * Nếu bộ thủ đã có cửa sổ đang mở, tự động đưa lên phía trước.
+     */
+    public static RadicalWindowHandle show(
+            Window anchorOwner,
+            RadicalItem item,
+            RadicalService radicalService,
+            KanjiLookupService kanjiLookupService,
+            DictionaryLookupService dictionaryLookupService,
+            TtsManager ttsManager,
+            LocalizationManager localizationManager,
+            ThemeManager themeManager,
+            BackgroundTaskExecutor backgroundTaskExecutor,
+            Consumer<KangxiRadical> onAddToDeck,
+            Runnable onProgressChanged
+    ) {
         Objects.requireNonNull(item, "item must not be null");
         Objects.requireNonNull(radicalService, "radicalService must not be null");
         Objects.requireNonNull(kanjiLookupService, "kanjiLookupService must not be null");
@@ -108,6 +147,7 @@ public final class RadicalDetailWindow {
                 radicalService,
                 kanjiLookupService,
                 dictionaryLookupService,
+                ttsManager,
                 localizationManager,
                 themeManager,
                 backgroundTaskExecutor,
@@ -165,6 +205,7 @@ public final class RadicalDetailWindow {
             RadicalService radicalService,
             KanjiLookupService kanjiLookupService,
             DictionaryLookupService dictionaryLookupService,
+            TtsManager ttsManager,
             LocalizationManager localizationManager,
             ThemeManager themeManager,
             BackgroundTaskExecutor backgroundTaskExecutor,
@@ -278,7 +319,28 @@ public final class RadicalDetailWindow {
         readingValue.getStyleClass().add("radical-study-reading");
         configureSingleLineHeight(readingValue, 22.0);
 
-        HBox readingRow = new HBox(8, readingPrefix, readingValue);
+        AtomicLong ttsGeneration = new AtomicLong(0L);
+        Button speakBtn = new Button();
+        speakBtn.setId("detachedSpeakReadingButton");
+        speakBtn.getStyleClass().add("radical-speak-button");
+        speakBtn.setGraphic(VectorIconHelper.createIcon(Icon.SPEAKER, 14.0));
+        speakBtn.setTooltip(new Tooltip(localizationManager.get("radicals.action.listenTooltip")));
+        speakBtn.setDisable(ttsManager == null);
+        MotionHelper.installTactileFeedback(speakBtn);
+        speakBtn.setOnAction(event -> {
+            if (ttsManager == null) {
+                return;
+            }
+            String kana = radical.primaryJapaneseKanaReading();
+            ttsGeneration.incrementAndGet();
+            backgroundTaskExecutor.runAsync(
+                    () -> ttsManager.speak(kana, TargetLanguage.JA),
+                    ignored -> { },
+                    error -> { }
+            );
+        });
+
+        HBox readingRow = new HBox(8, readingPrefix, readingValue, speakBtn);
         readingRow.setAlignment(Pos.CENTER_LEFT);
 
         VBox centerCol = new VBox(7, titleRow, meaningRow, readingRow);
@@ -400,7 +462,8 @@ public final class RadicalDetailWindow {
                 if (availableOffline) {
                     resBtn.setOnAction(ev -> KanjiDetailDialog.show(
                             stage, f.result(), kanjiLookupService, localizationManager,
-                            themeManager, backgroundTaskExecutor, dictionaryLookupService));
+                            themeManager, backgroundTaskExecutor, dictionaryLookupService,
+                            radicalService, ttsManager));
                     MotionHelper.installTactileFeedback(resBtn);
                 } else {
                     resBtn.setDisable(true);
@@ -435,9 +498,22 @@ public final class RadicalDetailWindow {
                 ? localizationManager.get("radicals.stroke.variantNotice", resolvedStrokes.glyph())
                 : null);
 
-        // 4. Example Kanji row
+        // 4. Example Kanji row + expandable "Show all N Jouyou Kanji"
         Label examplesHeading = new Label(localizationManager.get("radicals.study.exampleKanjiTitle"));
         examplesHeading.getStyleClass().add("study-detail-heading");
+        Region examplesSpacer = new Region();
+        HBox.setHgrow(examplesSpacer, Priority.ALWAYS);
+
+        Button showAllKanjiBtn = new Button();
+        showAllKanjiBtn.setId("detachedShowAllKanjiButton");
+        showAllKanjiBtn.getStyleClass().add("radical-inline-link-button");
+        showAllKanjiBtn.setMinWidth(Region.USE_PREF_SIZE);
+        showAllKanjiBtn.setVisible(false);
+        showAllKanjiBtn.setManaged(false);
+
+        HBox examplesHeaderRow = new HBox(10, examplesHeading, examplesSpacer, showAllKanjiBtn);
+        examplesHeaderRow.setAlignment(Pos.CENTER_LEFT);
+
         FlowPane examplesPane = new FlowPane(8, 8);
         for (String kanji : radical.exampleKanji()) {
             Button chip = new Button(kanji);
@@ -445,14 +521,75 @@ public final class RadicalDetailWindow {
             if (kanjiLookupService.hasOfflineKanji(kanji)) {
                 chip.setOnAction(ev -> KanjiDetailDialog.show(
                         stage, kanji, kanjiLookupService, localizationManager,
-                        themeManager, backgroundTaskExecutor, dictionaryLookupService));
+                        themeManager, backgroundTaskExecutor, dictionaryLookupService,
+                        radicalService, ttsManager));
                 MotionHelper.installTactileFeedback(chip);
             } else {
                 chip.setDisable(true);
             }
             examplesPane.getChildren().add(chip);
         }
-        VBox examplesCard = new VBox(8, examplesHeading, examplesPane);
+
+        FlowPane allKanjiPane = new FlowPane(7, 7);
+        allKanjiPane.setId("detachedAllRadicalKanjiPane");
+        allKanjiPane.setVisible(false);
+        allKanjiPane.setManaged(false);
+
+        AtomicBoolean expandedRef = new AtomicBoolean(false);
+        AtomicInteger totalCountRef = new AtomicInteger(0);
+        List<String> allGlyphs = radical.allGlyphs();
+
+        backgroundTaskExecutor.runAsync(
+                () -> kanjiLookupService.countKanjiByRadical(radical.number(), allGlyphs),
+                count -> {
+                    totalCountRef.set(count);
+                    if (count > 0) {
+                        showAllKanjiBtn.setText(localizationManager.get("radicals.study.showAllKanji", count));
+                        showAllKanjiBtn.setVisible(true);
+                        showAllKanjiBtn.setManaged(true);
+                    }
+                },
+                error -> { }
+        );
+
+        showAllKanjiBtn.setOnAction(ev -> {
+            boolean nextExpanded = !expandedRef.get();
+            expandedRef.set(nextExpanded);
+            int total = totalCountRef.get();
+            if (!nextExpanded) {
+                allKanjiPane.setVisible(false);
+                allKanjiPane.setManaged(false);
+                showAllKanjiBtn.setText(localizationManager.get("radicals.study.showAllKanji", total));
+                return;
+            }
+            showAllKanjiBtn.setText(localizationManager.get("radicals.study.hideAllKanji", total));
+            if (!allKanjiPane.getChildren().isEmpty()) {
+                allKanjiPane.setVisible(true);
+                allKanjiPane.setManaged(true);
+                return;
+            }
+            backgroundTaskExecutor.runAsync(
+                    () -> kanjiLookupService.findKanjiByRadical(radical.number(), allGlyphs, 500),
+                    kanjiList -> {
+                        allKanjiPane.getChildren().clear();
+                        for (KanjiInfo info : kanjiList) {
+                            Button kChip = KanjiRadicalLinkChipHelper.createKanjiWithJlptChip(
+                                    info,
+                                    k -> KanjiDetailDialog.show(
+                                            stage, k, kanjiLookupService, localizationManager,
+                                            themeManager, backgroundTaskExecutor, dictionaryLookupService,
+                                            radicalService, ttsManager)
+                            );
+                            allKanjiPane.getChildren().add(kChip);
+                        }
+                        allKanjiPane.setVisible(expandedRef.get() && !kanjiList.isEmpty());
+                        allKanjiPane.setManaged(expandedRef.get() && !kanjiList.isEmpty());
+                    },
+                    error -> { }
+            );
+        });
+
+        VBox examplesCard = new VBox(8, examplesHeaderRow, examplesPane, allKanjiPane);
         examplesCard.getStyleClass().addAll("card-panel", "radical-compact-info-card");
 
         contentBox.getChildren().addAll(heroCard, infoRow, strokeOrderView, examplesCard);

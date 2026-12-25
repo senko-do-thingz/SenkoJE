@@ -11,9 +11,11 @@ import java.text.Normalizer;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -33,6 +35,8 @@ public class RadicalService {
     private final OfflineRadicalDatasetLoader datasetLoader;
     private final RadicalProgressRepository progressRepository;
     private final Clock clock;
+    private volatile Map<Integer, KangxiRadical> cachedByNumber;
+    private volatile Map<String, KangxiRadical> cachedByGlyph;
 
     /**
      * Khởi tạo dịch vụ 214 bộ thủ Khang Hy với bộ nạp ngoại tuyến, kho tiến độ SQLite và nguồn đồng hồ.
@@ -175,18 +179,81 @@ public class RadicalService {
      * @return bản ghi bộ thủ kèm tiến độ nếu tồn tại
      */
     public Optional<RadicalItem> findByNumber(int radicalNumber) {
+        return findRadicalDefinitionByNumber(radicalNumber).map(this::attachProgress);
+    }
+
+    /**
+     * Tìm một bộ thủ Khang Hy theo ký tự chính hoặc biến thể thường gặp (ví dụ: 水 hoặc 氵 -> bộ #85),
+     * ưu tiên khớp ký tự chính trước rồi mới xét biến thể.
+     *
+     * @param glyph ký tự bộ thủ hoặc biến thể cần tra cứu
+     * @return bản ghi bộ thủ kèm tiến độ học hiện tại nếu tìm thấy
+     */
+    public Optional<RadicalItem> findBySymbolOrVariant(String glyph) {
+        return findRadicalDefinitionBySymbolOrVariant(glyph).map(this::attachProgress);
+    }
+
+    /**
+     * Tra cứu nhanh định nghĩa tĩnh của bộ thủ theo số thứ tự (1..214) trong bộ nhớ mà không truy vấn SQLite.
+     *
+     * @param radicalNumber số thứ tự bộ thủ Khang Hy
+     * @return định nghĩa bộ thủ nếu hợp lệ
+     */
+    public Optional<KangxiRadical> findRadicalDefinitionByNumber(int radicalNumber) {
         if (radicalNumber < 1 || radicalNumber > 214) {
             return Optional.empty();
         }
-        Map<Integer, RadicalProgress> progressMap = loadProgressMap();
-        for (KangxiRadical radical : datasetLoader.loadAll()) {
-            if (radical.number() == radicalNumber) {
-                RadicalProgress progress = progressMap.get(radicalNumber);
-                RadicalMasteryStatus status = progress == null ? RadicalMasteryStatus.UNLEARNED : progress.status();
-                return Optional.of(new RadicalItem(radical, status, progress == null ? null : progress.lastViewedAt()));
-            }
+        ensureLookupMapsLoaded();
+        return Optional.ofNullable(cachedByNumber.get(radicalNumber));
+    }
+
+    /**
+     * Tra cứu nhanh định nghĩa tĩnh của bộ thủ theo ký tự chính hoặc biến thể trong bộ nhớ mà không truy vấn SQLite.
+     *
+     * @param glyph ký tự bộ thủ hoặc biến thể
+     * @return định nghĩa bộ thủ Khang Hy tương ứng nếu tìm thấy
+     */
+    public Optional<KangxiRadical> findRadicalDefinitionBySymbolOrVariant(String glyph) {
+        if (glyph == null || glyph.isBlank()) {
+            return Optional.empty();
         }
-        return Optional.empty();
+        ensureLookupMapsLoaded();
+        return Optional.ofNullable(cachedByGlyph.get(glyph.trim()));
+    }
+
+    private RadicalItem attachProgress(KangxiRadical radical) {
+        Optional<RadicalProgress> progressOpt = progressRepository.findByRadicalNumber(radical.number());
+        RadicalMasteryStatus status = progressOpt.map(RadicalProgress::status).orElse(RadicalMasteryStatus.UNLEARNED);
+        Instant lastViewedAt = progressOpt.map(RadicalProgress::lastViewedAt).orElse(null);
+        return new RadicalItem(radical, status, lastViewedAt);
+    }
+
+    private void ensureLookupMapsLoaded() {
+        if (cachedByNumber != null && cachedByGlyph != null) {
+            return;
+        }
+        synchronized (this) {
+            if (cachedByNumber != null && cachedByGlyph != null) {
+                return;
+            }
+            List<KangxiRadical> all = datasetLoader.loadAll();
+            Map<Integer, KangxiRadical> byNumber = new HashMap<>(all.size());
+            Map<String, KangxiRadical> byGlyph = new LinkedHashMap<>(all.size() * 2);
+            // Ưu tiên ánh xạ ký tự chính trước để biến thể không ghi đè ký tự gốc của bộ thủ khác
+            for (KangxiRadical radical : all) {
+                byNumber.put(radical.number(), radical);
+                byGlyph.putIfAbsent(radical.symbol(), radical);
+            }
+            for (KangxiRadical radical : all) {
+                for (String variant : radical.variants()) {
+                    if (variant != null && !variant.isBlank()) {
+                        byGlyph.putIfAbsent(variant.trim(), radical);
+                    }
+                }
+            }
+            cachedByNumber = Collections.unmodifiableMap(byNumber);
+            cachedByGlyph = Collections.unmodifiableMap(byGlyph);
+        }
     }
 
     /**

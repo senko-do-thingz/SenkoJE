@@ -512,6 +512,7 @@ public class MainShellController {
                         container.getBackgroundTaskExecutor()
                 );
                 dictionaryController.setAppSettingsService(container.getAppSettingsService());
+                dictionaryController.setRadicalService(container.getRadicalService());
                 yield loadFxml("/fxml/dictionary-view.fxml", dictionaryController);
             }
             case RADICALS -> {
@@ -525,6 +526,7 @@ public class MainShellController {
                         container.getBackgroundTaskExecutor()
                 );
                 radicalsController.setDictionaryLookupService(container.getDictionaryLookupService());
+                radicalsController.setTtsManager(container.getTtsManager());
                 yield loadFxml("/fxml/radicals-view.fxml", radicalsController);
             }
             case LIBRARY -> {

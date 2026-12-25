@@ -440,6 +440,73 @@ class KanjiDetailDialogUiTest {
         }
     }
 
+    @Test
+    void shouldRenderClickableRadicalChipsAndOpenRadicalDetailWindow() throws Exception {
+        Path dbPath = tempDir.resolve("kanji-dialog-radical-links.db");
+        AppDataPathResolver resolver = new AppDataPathResolver("Windows 11", tempDir.toString(), tempDir.toString());
+
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(dbPath, resolver, FIXED_CLOCK)) {
+            LocalizationManager i18n = container.getLocalizationManager();
+            ThemeManager themeManager = container.getThemeManager();
+
+            try {
+                KanjiDetailDialog.KanjiInspectorContent content = runOnFxThread(() -> {
+                    com.senkoje.presentation.view.RadicalDetailWindow.closeAllOpenWindows();
+                    i18n.setLanguage("vi");
+                    themeManager.setTheme("dark");
+                    KanjiDetailDialog.KanjiInspectorContent built = KanjiDetailDialog.buildContent(
+                            "海",
+                            container.getKanjiLookupService(),
+                            i18n,
+                            container.getBackgroundTaskExecutor(),
+                            container.getDictionaryLookupService(),
+                            container.getRadicalService(),
+                            themeManager,
+                            container.getTtsManager()
+                    );
+                    Scene scene = new Scene(built.root(), 640, 620);
+                    themeManager.registerScene(scene);
+                    return built;
+                });
+
+                waitUntil(() -> runOnFxThread(() -> content.detailsBox().isVisible()), 5000);
+
+                runOnFxThread(() -> {
+                    javafx.scene.layout.FlowPane chipsPane =
+                            (javafx.scene.layout.FlowPane) content.root().lookup("#kanjiDialogRadicalsChipsPane");
+                    assertNotNull(chipsPane, "kanjiDialogRadicalsChipsPane must exist");
+                    assertTrue(chipsPane.isVisible() && chipsPane.isManaged());
+                    assertTrue(chipsPane.getChildren().size() >= 2,
+                            "Expected clickable main + secondary radical chips for 海");
+
+                    javafx.scene.control.Button mainChip = (javafx.scene.control.Button) chipsPane.getChildren().getFirst();
+                    assertTrue(mainChip.getStyleClass().contains("kanji-radical-link-chip-main"),
+                            "First chip must highlight main Kangxi radical #85");
+                    assertTrue(mainChip.getText().contains("氵") && mainChip.getText().contains("Thủy"),
+                            "Expected main radical chip text for 海: " + mainChip.getText());
+                    assertFalse(mainChip.isDisabled(), "Main radical chip must be clickable when RadicalService is wired");
+
+                    mainChip.fire();
+                    return null;
+                });
+
+                waitUntil(() -> runOnFxThread(() ->
+                        com.senkoje.presentation.view.RadicalDetailWindow.getOpenWindow(85).isPresent()), 5000);
+
+                runOnFxThread(() -> {
+                    var winHandle = com.senkoje.presentation.view.RadicalDetailWindow.getOpenWindow(85).orElseThrow();
+                    assertTrue(winHandle.stage().isShowing(), "Clicking radical chip must open RadicalDetailWindow #85");
+                    return null;
+                });
+            } finally {
+                runOnFxThread(() -> {
+                    com.senkoje.presentation.view.RadicalDetailWindow.closeAllOpenWindows();
+                    return null;
+                });
+            }
+        }
+    }
+
     private static void waitUntil(Callable<Boolean> condition, long timeoutMs) throws Exception {
         long deadline = System.currentTimeMillis() + timeoutMs;
         while (System.currentTimeMillis() < deadline) {

@@ -2,9 +2,12 @@ package com.senkoje.presentation.view;
 
 import com.senkoje.application.service.DictionaryLookupService;
 import com.senkoje.application.service.KanjiLookupService;
+import com.senkoje.application.service.RadicalService;
 import com.senkoje.domain.model.DictionaryEntry;
 import com.senkoje.domain.model.KanjiDataSource;
 import com.senkoje.domain.model.KanjiInfo;
+import com.senkoje.infrastructure.tts.TtsManager;
+import com.senkoje.presentation.component.KanjiRadicalLinkChipHelper;
 import com.senkoje.presentation.component.KanjiStrokeOrderView;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.theme.AppIconHelper;
@@ -111,6 +114,25 @@ public final class KanjiDetailDialog {
             BackgroundTaskExecutor backgroundTaskExecutor,
             DictionaryLookupService dictionaryLookupService
     ) {
+        show(owner, kanjiChar, kanjiLookupService, localizationManager, themeManager,
+                backgroundTaskExecutor, dictionaryLookupService, null, null);
+    }
+
+    /**
+     * Mở cửa sổ chi tiết chữ Hán ở chế độ không khóa cửa sổ chính (non-modal multi-window),
+     * hỗ trợ chip bộ thủ Khang Hi có thể nhấp để mở {@link RadicalDetailWindow} và phát âm bộ thủ qua TTS.
+     */
+    public static void show(
+            Window owner,
+            String kanjiChar,
+            KanjiLookupService kanjiLookupService,
+            LocalizationManager localizationManager,
+            ThemeManager themeManager,
+            BackgroundTaskExecutor backgroundTaskExecutor,
+            DictionaryLookupService dictionaryLookupService,
+            RadicalService radicalService,
+            TtsManager ttsManager
+    ) {
         if (kanjiChar == null || kanjiChar.isBlank()) {
             return;
         }
@@ -132,7 +154,9 @@ public final class KanjiDetailDialog {
                 localizationManager,
                 themeManager,
                 backgroundTaskExecutor,
-                dictionaryLookupService
+                dictionaryLookupService,
+                radicalService,
+                ttsManager
         );
         if (handle == null) {
             return;
@@ -209,6 +233,25 @@ public final class KanjiDetailDialog {
             BackgroundTaskExecutor backgroundTaskExecutor,
             DictionaryLookupService dictionaryLookupService
     ) {
+        return createDialog(
+                owner, kanjiChar, kanjiLookupService, localizationManager, themeManager,
+                backgroundTaskExecutor, dictionaryLookupService, null, null);
+    }
+
+    /**
+     * Khởi tạo hộp thoại chi tiết chữ Hán kèm dịch vụ từ điển, bộ thủ Khang Hi và TTS tùy chọn.
+     */
+    public static KanjiDialogHandle createDialog(
+            Window owner,
+            String kanjiChar,
+            KanjiLookupService kanjiLookupService,
+            LocalizationManager localizationManager,
+            ThemeManager themeManager,
+            BackgroundTaskExecutor backgroundTaskExecutor,
+            DictionaryLookupService dictionaryLookupService,
+            RadicalService radicalService,
+            TtsManager ttsManager
+    ) {
         Objects.requireNonNull(kanjiLookupService, "kanjiLookupService must not be null");
         Objects.requireNonNull(localizationManager, "localizationManager must not be null");
         Objects.requireNonNull(themeManager, "themeManager must not be null");
@@ -263,7 +306,10 @@ public final class KanjiDetailDialog {
                 kanjiLookupService,
                 localizationManager,
                 backgroundTaskExecutor,
-                dictionaryLookupService
+                dictionaryLookupService,
+                radicalService,
+                themeManager,
+                ttsManager
         );
 
         // Bọc toàn bộ nội dung vào ScrollPane để không bao giờ bị cắt xén trên màn hình nhỏ hoặc sau khi tải bất đồng bộ
@@ -388,6 +434,24 @@ public final class KanjiDetailDialog {
             BackgroundTaskExecutor backgroundTaskExecutor,
             DictionaryLookupService dictionaryLookupService
     ) {
+        return buildContent(
+                kanjiChar, kanjiLookupService, localizationManager, backgroundTaskExecutor,
+                dictionaryLookupService, null, null, null);
+    }
+
+    /**
+     * Xây dựng khối nội dung chi tiết chữ Hán kèm danh sách từ vựng ví dụ và liên kết bộ thủ Khang Hi.
+     */
+    public static KanjiInspectorContent buildContent(
+            String kanjiChar,
+            KanjiLookupService kanjiLookupService,
+            LocalizationManager localizationManager,
+            BackgroundTaskExecutor backgroundTaskExecutor,
+            DictionaryLookupService dictionaryLookupService,
+            RadicalService radicalService,
+            ThemeManager themeManager,
+            TtsManager ttsManager
+    ) {
         Objects.requireNonNull(kanjiLookupService, "kanjiLookupService must not be null");
         Objects.requireNonNull(localizationManager, "localizationManager must not be null");
         Objects.requireNonNull(backgroundTaskExecutor, "backgroundTaskExecutor must not be null");
@@ -467,11 +531,16 @@ public final class KanjiDetailDialog {
 
         Label radicalsHeading = new Label(localizationManager.get("kanji.dialog.radicals"));
         radicalsHeading.getStyleClass().add("study-detail-heading");
+        FlowPane radicalsChipsPane = new FlowPane(7, 7);
+        radicalsChipsPane.setId("kanjiDialogRadicalsChipsPane");
+        radicalsChipsPane.setAlignment(Pos.CENTER_LEFT);
+        radicalsChipsPane.setVisible(false);
+        radicalsChipsPane.setManaged(false);
         Label radicalsValue = new Label();
         radicalsValue.getStyleClass().addAll("study-detail-body", "japanese-text");
         radicalsValue.setWrapText(true);
         radicalsValue.setMinHeight(Region.USE_PREF_SIZE);
-        VBox radicalsBlock = new VBox(4, radicalsHeading, radicalsValue);
+        VBox radicalsBlock = new VBox(6, radicalsHeading, radicalsChipsPane, radicalsValue);
         radicalsBlock.getStyleClass().add("study-detail-block");
 
         Label onyomiHeading = new Label(localizationManager.get("kanji.dialog.onyomi"));
@@ -788,6 +857,22 @@ public final class KanjiDetailDialog {
             } else {
                 radicalsValue.setText(formatList(info.radicals(), ", ", none));
             }
+            boolean hasChips = KanjiRadicalLinkChipHelper.populateRadicalChips(
+                    radicalsChipsPane,
+                    info,
+                    () -> root.getScene() == null ? null : root.getScene().getWindow(),
+                    radicalService,
+                    kanjiLookupService,
+                    dictionaryLookupService,
+                    ttsManager,
+                    localizationManager,
+                    themeManager,
+                    backgroundTaskExecutor
+            );
+            radicalsChipsPane.setVisible(hasChips);
+            radicalsChipsPane.setManaged(hasChips);
+            radicalsValue.setVisible(!hasChips);
+            radicalsValue.setManaged(!hasChips);
             updateMeaningsDisplay.run();
             onyomiValue.setText(formatList(info.onyomi(), " / ", none));
             kunyomiValue.setText(formatList(info.kunyomi(), " / ", none));

@@ -1699,13 +1699,15 @@ public class DictionaryController implements RefreshableView {
             exampleReadingLabel.setVisible(hasExReading);
             exampleReadingLabel.setManaged(hasExReading);
 
+            String exSentence = entry.exampleSentence().trim();
             String exVi = entry.exampleMeaningVi() == null ? "" : entry.exampleMeaningVi().trim();
             String exEn = entry.exampleMeaningEn() == null ? "" : entry.exampleMeaningEn().trim();
             String exMeaning;
             if (viLocale) {
                 if (exVi.isBlank()) {
                     exMeaning = exEn;
-                } else if (showEnglishMeanings && !exEn.isBlank() && !exEn.equals(exVi)) {
+                } else if (showEnglishMeanings && !exEn.isBlank()
+                        && !exEn.equals(exVi) && !exEn.equalsIgnoreCase(exSentence)) {
                     exMeaning = exVi + "\n" + exEn;
                 } else {
                     exMeaning = exVi;
@@ -1713,9 +1715,11 @@ public class DictionaryController implements RefreshableView {
             } else {
                 exMeaning = exEn;
             }
-            exampleMeaningLabel.setText(exMeaning);
-            exampleMeaningLabel.setVisible(!exMeaning.isBlank());
-            exampleMeaningLabel.setManaged(!exMeaning.isBlank());
+            // Ẩn dòng dịch câu ví dụ nếu rỗng hoặc trùng y hệt câu ví dụ gốc (tránh lặp dòng ở chế độ EN)
+            boolean showExampleMeaning = !exMeaning.isBlank() && !exMeaning.equalsIgnoreCase(exSentence);
+            exampleMeaningLabel.setText(showExampleMeaning ? exMeaning : "");
+            exampleMeaningLabel.setVisible(showExampleMeaning);
+            exampleMeaningLabel.setManaged(showExampleMeaning);
         }
     }
 

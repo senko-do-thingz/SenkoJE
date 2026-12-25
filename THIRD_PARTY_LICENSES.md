@@ -120,6 +120,7 @@ Attribution and License:
 * **Open-Licensed Sources / Copyright:**
   * Electronic Dictionary Research and Development Group (EDRDG) - JMdict / `jmdict-simplified` (`https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project` / `https://github.com/scriptin/jmdict-simplified`) - Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
   * Free Vietnamese Dictionary Project (FVDP / OVDP, Ho Ngoc Duc, `anhviet109K`) - GNU Free Documentation License (GFDL) / Open Dictionary
+  * Princeton University - WordNet 3.0 (`https://wordnet.princeton.edu/`) - WordNet License (offline English definitions in `en_dictionary_core.json.gz`)
   * `open-dict-data/ipa-dict` (`en_US.txt`, `https://github.com/open-dict-data/ipa-dict`) - MIT License
   * Curated SenkoJE core lexical entries and examples authored by `senko-do-thingz` under the repository root [LICENSE](LICENSE).
 * **Offline Execution:** Indexed locally inside SQLite FTS5 (`dictionary_entries` and `dictionary_entries_fts`) in a single atomic transaction on first use or dataset version upgrade (`seedIfOutdated`).

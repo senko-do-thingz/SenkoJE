@@ -169,13 +169,16 @@ class OfflineDictionaryDatasetLoaderTest {
 
         assertEquals(DictionaryLanguage.EN, dataset.language());
         assertEquals("en_dictionary_core", dataset.datasetKey());
-        assertFalse(dataset.version().isBlank());
-        assertTrue(dataset.entries().size() >= 1500,
-                "Expected expanded English dictionary with at least 1,500 entries");
+        assertEquals("1.2.0-en-complete", dataset.version());
+        assertEquals(2400, dataset.entries().size(),
+                "Expected full 2,400 offline English dictionary entries");
 
         Set<String> seenKeys = new HashSet<>();
         Map<String, Integer> countsByLevel = new HashMap<>();
+        Map<String, DictionaryEntry> byTerm = new HashMap<>();
 
+        int missingEnCount = 0;
+        int duplicateExampleCount = 0;
         for (DictionaryEntry entry : dataset.entries()) {
             assertTrue(seenKeys.add(entry.entryKey()), "Duplicate EN entryKey: " + entry.entryKey());
             assertEquals(DictionaryLanguage.EN, entry.language());
@@ -183,6 +186,27 @@ class OfflineDictionaryDatasetLoaderTest {
             assertFalse(entry.ipa().isBlank(), "EN IPA must not be blank for " + entry.term());
             assertFalse(entry.partOfSpeech().isBlank(), "EN partOfSpeech must not be blank for " + entry.term());
             assertFalse(entry.meaningsVi().isEmpty(), "EN meaningsVi must not be empty for " + entry.term());
+            if (entry.meaningsEn().isEmpty()) {
+                missingEnCount++;
+            } else {
+                for (String enMeaning : entry.meaningsEn()) {
+                    assertFalse(enMeaning.isBlank(), "Blank English meaning on " + entry.term());
+                    assertNoForbiddenDashOrEmoji(enMeaning, entry.term() + " meanings_en");
+                }
+            }
+            for (String viMeaning : entry.meaningsVi()) {
+                assertNoForbiddenDashOrEmoji(viMeaning, entry.term() + " meanings_vi");
+            }
+            assertNoForbiddenDashOrEmoji(entry.exampleSentence(), entry.term() + " example_sentence");
+            assertNoForbiddenDashOrEmoji(entry.exampleMeaningVi(), entry.term() + " example_meaning_vi");
+            assertNoForbiddenDashOrEmoji(entry.exampleMeaningEn(), entry.term() + " example_meaning_en");
+
+            String exSentence = entry.exampleSentence().trim();
+            String exMeaningEn = entry.exampleMeaningEn().trim();
+            if (!exSentence.isEmpty() && !exMeaningEn.isEmpty() && exSentence.equalsIgnoreCase(exMeaningEn)) {
+                duplicateExampleCount++;
+            }
+
             // Đảm bảo không còn chuỗi giữ chỗ giả dạng "word (pos)" trong meanings_en
             String fakePlaceholder = entry.term() + " (" + entry.partOfSpeech() + ")";
             assertFalse(entry.meaningsEn().contains(fakePlaceholder),
@@ -190,12 +214,36 @@ class OfflineDictionaryDatasetLoaderTest {
             assertTrue(entry.kanjiChars().isEmpty(), "EN entry must not contain kanjiChars");
 
             countsByLevel.merge(entry.level(), 1, Integer::sum);
+            byTerm.putIfAbsent(entry.term().toLowerCase(), entry);
         }
+
+        assertEquals(0, missingEnCount,
+                "Expected 100% of English dictionary entries to have non-empty meanings_en");
+        assertEquals(0, duplicateExampleCount,
+                "Expected 0 EN entries to repeat example_sentence verbatim in example_meaning_en");
+
+        // Xác minh mẫu từ "aback" trước đây bị trống meanings_en nay đã có định nghĩa tiếng Anh ngoại tuyến chuẩn
+        DictionaryEntry aback = byTerm.get("aback");
+        assertNotNull(aback, "Missing expected EN entry: aback");
+        assertFalse(aback.meaningsEn().isEmpty(), "Expected offline meanings_en for aback");
+        assertTrue(aback.exampleMeaningEn().isBlank(), "Expected deduplicated blank example_meaning_en for aback");
 
         // Xác minh đủ cả 6 trình độ CEFR A1-C2
         for (String level : List.of("A1", "A2", "B1", "B2", "C1", "C2")) {
             assertTrue(countsByLevel.getOrDefault(level, 0) >= 15,
                     "Expected at least 15 EN entries for level " + level);
         }
+    }
+
+    private static void assertNoForbiddenDashOrEmoji(String value, String context) {
+        if (value == null || value.isEmpty()) {
+            return;
+        }
+        assertFalse(value.contains("\u2014") || value.contains("\u2013"),
+                "Em/en-dash detected in " + context + ": " + value);
+        value.codePoints().forEach(cp -> assertFalse(
+                (cp >= 0x1F300 && cp <= 0x1FAFF) || (cp >= 0x2600 && cp <= 0x27BF),
+                "Emoji detected in " + context + ": " + value
+        ));
     }
 }

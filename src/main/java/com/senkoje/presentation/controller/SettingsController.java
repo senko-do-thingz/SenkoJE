@@ -880,13 +880,26 @@ public class SettingsController implements RefreshableView {
 
     private void applyLearningLanguageVisibility(TargetLanguage learningLanguage) {
         boolean isJa = learningLanguage != TargetLanguage.EN;
-        // Tab 2: Ẩn toàn bộ phần Kanji khi đang học tiếng Anh
+        // Tab 2: Cập nhật tiêu đề tab, ẩn toàn bộ phần Kanji và bỏ tên Jisho khi đang học tiếng Anh
+        if (dictionaryTabButton != null) {
+            localizationManager.bind(
+                    dictionaryTabButton,
+                    isJa ? "settings.tab.dictionary" : "settings.tab.dictionaryOnly"
+            );
+        }
         setRegionVisible(kanjiHeaderRow, isJa);
         setRegionVisible(kanjiToggleRow, isJa);
+        if (onlineDictionaryLookupCheckBox != null) {
+            localizationManager.bind(
+                    onlineDictionaryLookupCheckBox,
+                    isJa ? "settings.dictionary.onlineLookupEnabled" : "settings.dictionary.onlineLookupEnabled.en"
+            );
+        }
 
-        // Tab 3: Chỉ hiển thị giọng đọc và tùy chọn gõ của ngôn ngữ đang học
+        // Tab 3: Chỉ hiển thị giọng đọc, ghi chú gõ tiếng Nhật và tùy chọn gõ của ngôn ngữ đang học
         setRegionVisible(jaVoiceRow, isJa);
         setRegionVisible(enVoiceRow, !isJa);
+        setRegionVisible(typingNoteLabel, isJa);
         setRegionVisible(typingStrictMatchingCheckBox, isJa);
         setRegionVisible(typingEnCaseInsensitiveCheckBox, !isJa);
         setRegionVisible(typingEnIgnorePunctuationCheckBox, !isJa);

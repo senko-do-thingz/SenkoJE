@@ -1383,7 +1383,7 @@ public class DictionaryController implements RefreshableView {
             return;
         }
 
-        showLocalizedStatus("dictionary.status.resultCount", false, entries.size());
+        showSearchResultCountStatus(entries.size());
         resultsListView.getSelectionModel().selectFirst();
         displayEntryDetails(entries.getFirst());
     }
@@ -2166,7 +2166,16 @@ public class DictionaryController implements RefreshableView {
         } else if (lastSearchResult.entries().isEmpty()) {
             showLocalizedStatus("dictionary.status.noResults", false, lastSearchResult.query().rawQuery());
         } else {
-            showLocalizedStatus("dictionary.status.resultCount", false, lastSearchResult.entries().size());
+            showSearchResultCountStatus(lastSearchResult.entries().size());
+        }
+    }
+
+    // Chọn khóa trạng thái số ít/số nhiều phù hợp để tránh câu "Found 1 results" ở tiếng Anh
+    private void showSearchResultCountStatus(int count) {
+        if (count == 1) {
+            showLocalizedStatus("dictionary.status.resultCountSingular", false);
+        } else {
+            showLocalizedStatus("dictionary.status.resultCount", false, count);
         }
     }
 

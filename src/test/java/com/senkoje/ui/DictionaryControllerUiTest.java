@@ -1149,6 +1149,31 @@ class DictionaryControllerUiTest {
                 assertEquals("Add to Deck", addToDeckBtn.getText());
                 assertFalse(addToDeckBtn.getText().trim().startsWith("+"),
                         "Dictionary Add-to-Deck button text must not duplicate '+' prefix");
+
+                Label statusLabel = (Label) root.lookup("#resultStatusLabel");
+                assertNotNull(statusLabel);
+                assertEquals(1, controller.getResultsListView().getItems().size(),
+                        "Expected single match for 'aback'");
+                assertEquals("Found 1 result", statusLabel.getText());
+
+                // Chuyển nhanh sang tiếng Việt phải đổi tương ứng sang "Tìm thấy 1 kết quả"
+                container.getLocalizationManager().setLanguage("vi");
+                assertEquals("Tìm thấy 1 kết quả", statusLabel.getText());
+                container.getLocalizationManager().setLanguage("en");
+                assertEquals("Found 1 result", statusLabel.getText());
+
+                // Tra cứu nhiều kết quả phải dùng dạng số nhiều "Found N results"
+                controller.search("ab");
+                return null;
+            });
+
+            waitUntil(() -> controller.getResultsListView().getItems().size() > 1);
+
+            runOnFxThread(() -> {
+                Label statusLabel = (Label) root.lookup("#resultStatusLabel");
+                int count = controller.getResultsListView().getItems().size();
+                assertTrue(count > 1, "Expected multiple matches for 'ab'");
+                assertEquals("Found " + count + " results", statusLabel.getText());
                 return null;
             });
         }

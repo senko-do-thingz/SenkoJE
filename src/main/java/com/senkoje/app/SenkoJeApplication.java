@@ -10,6 +10,7 @@ import com.senkoje.presentation.theme.FontRegistry;
 import com.senkoje.presentation.theme.ThemeManager;
 import com.senkoje.presentation.view.KanjiDetailDialog;
 import com.senkoje.presentation.view.RadicalDetailWindow;
+import com.senkoje.presentation.view.RadicalQuickDrillDialog;
 import com.senkoje.presentation.view.StartupRecoveryDialog;
 import java.io.IOException;
 import java.sql.SQLException;
@@ -76,10 +77,12 @@ public class SenkoJeApplication extends Application {
                 saveWindowPreferencesAsync(primaryStage);
                 KanjiDetailDialog.closeAllOpenDialogs();
                 RadicalDetailWindow.closeAllOpenWindows();
+                RadicalQuickDrillDialog.closeAll();
             });
             primaryStage.setOnHidden(event -> {
                 KanjiDetailDialog.closeAllOpenDialogs();
                 RadicalDetailWindow.closeAllOpenWindows();
+                RadicalQuickDrillDialog.closeAll();
             });
             primaryStage.show();
 
@@ -103,6 +106,9 @@ public class SenkoJeApplication extends Application {
 
     @Override
     public void stop() {
+        KanjiDetailDialog.closeAllOpenDialogs();
+        RadicalDetailWindow.closeAllOpenWindows();
+        RadicalQuickDrillDialog.closeAll();
         if (container != null) {
             container.close();
         }

@@ -94,6 +94,17 @@ public final class RadicalQuickDrillDialog {
     }
 
     /**
+     * Đóng cửa sổ ôn tập nhanh bộ thủ đang mở (nếu có) khi thoát ứng dụng hoặc dọn dẹp kiểm thử.
+     */
+    public static void closeAll() {
+        Stage current = activeDrillStage;
+        activeDrillStage = null;
+        if (current != null && current.isShowing()) {
+            current.close();
+        }
+    }
+
+    /**
      * Mở cửa sổ luyện tập nhanh bộ thủ Khang Hy (100% ngoại tuyến, hỗ trợ Dark/Light và song ngữ VI/EN).
      * Dùng chế độ không khóa toàn cục ({@link Modality#NONE}) kèm bảo vệ đơn cửa sổ để các cửa sổ
      * {@link RadicalDetailWindow} mở từ danh sách bộ thủ trả lời sai vẫn tương tác bình thường.

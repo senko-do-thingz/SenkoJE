@@ -128,113 +128,13 @@
                 </ScrollPane>
             </VBox>
 
-            <!-- Cột phải (~69%): Phòng học chi tiết + Thứ tự nét & Bảng tập viết tay -->
+            <!-- Cột phải (~69%): Phòng học chi tiết dùng chung RadicalDetailPane -->
             <ScrollPane fx:id="studyDetailScrollPane" fitToWidth="true" hbarPolicy="NEVER"
                         styleClass="transparent-scroll-pane">
                 <VBox fx:id="studyDetailBox" spacing="12">
                     <padding>
                         <Insets top="2" right="2" bottom="16" left="10"/>
                     </padding>
-
-                    <!-- Khối Hero: Ký tự lớn + Tiêu đề + Nghĩa + Cách đọc + Nút hành động -->
-                    <VBox fx:id="studyHeroCard" styleClass="card-panel, radical-study-hero-card" spacing="10">
-                        <HBox alignment="CENTER_LEFT" spacing="16">
-                            <!-- Ký tự bộ thủ lớn + biến thể -->
-                            <VBox alignment="CENTER" spacing="6">
-                                <Label fx:id="studyHeroGlyphLabel"
-                                       styleClass="radical-study-hero-glyph, japanese-text"/>
-                                <FlowPane fx:id="studyVariantsPane" hgap="4" vgap="4"
-                                          alignment="CENTER" prefWrapLength="92"
-                                          visible="false" managed="false"/>
-                            </VBox>
-
-                            <!-- Thông tin trung tâm -->
-                            <VBox spacing="7" HBox.hgrow="ALWAYS" minWidth="0" alignment="CENTER_LEFT">
-                                <HBox fx:id="studyHeroTitleRow" alignment="CENTER_LEFT" spacing="8">
-                                    <Label fx:id="studyHeroTitleLabel" styleClass="radical-study-hero-title"/>
-                                    <Label fx:id="studyHeroStrokeBadge" styleClass="radical-stroke-badge"/>
-                                    <HBox fx:id="studyPositionBadgeBox" alignment="CENTER_LEFT" spacing="5"
-                                          styleClass="radical-position-inline-badge">
-                                        <Canvas fx:id="studyPositionMiniCanvas" width="16" height="16"/>
-                                        <Label fx:id="studyHeroPositionLabel" styleClass="radical-position-inline-text"/>
-                                    </HBox>
-                                </HBox>
-
-                                <!-- Nghĩa Việt + Nút bật/tắt EN + Nghĩa Anh căn thẳng một đường tâm ngang -->
-                                <HBox fx:id="studyMeaningRow" alignment="CENTER_LEFT" spacing="8" minWidth="0">
-                                    <Label fx:id="studyMeaningPrefixLabel" styleClass="radical-meta-prefix"
-                                           alignment="CENTER_LEFT" minWidth="-Infinity"
-                                           minHeight="24" prefHeight="24" maxHeight="24"/>
-                                    <Label fx:id="studyMeaningValueLabel" styleClass="radical-study-meaning"
-                                           alignment="CENTER_LEFT" minWidth="-Infinity"
-                                           minHeight="24" prefHeight="24" maxHeight="24"/>
-                                    <ToggleButton fx:id="studyToggleEnglishButton" text="EN" selected="false"
-                                                  styleClass="radical-en-toggle-btn" alignment="CENTER"
-                                                  minWidth="-Infinity" minHeight="24" prefHeight="24" maxHeight="24"
-                                                  onAction="#handleToggleEnglishMeaning"/>
-                                    <Label fx:id="studyMeaningEnLabel" styleClass="radical-study-meaning-en"
-                                           alignment="CENTER_LEFT" minHeight="24" prefHeight="24" maxHeight="24"/>
-                                </HBox>
-
-                                <!-- Cách đọc tiếng Nhật + nút phát âm TTS ngoại tuyến -->
-                                <HBox fx:id="studyReadingRow" alignment="CENTER_LEFT" spacing="8" minWidth="0">
-                                    <Label fx:id="studyReadingPrefixLabel" styleClass="radical-meta-prefix"
-                                           alignment="CENTER_LEFT" minWidth="-Infinity"
-                                           minHeight="22" prefHeight="22" maxHeight="22"/>
-                                    <Label fx:id="studyReadingValueLabel" styleClass="radical-study-reading"
-                                           alignment="CENTER_LEFT" minHeight="22" prefHeight="22" maxHeight="22"/>
-                                    <Button fx:id="studySpeakReadingButton" styleClass="radical-speak-button"
-                                            minWidth="-Infinity" onAction="#handleSpeakSelectedRadical"/>
-                                </HBox>
-                            </VBox>
-
-                            <!-- Nút hành động căn phải cùng bề rộng chuẩn -->
-                            <VBox alignment="CENTER_RIGHT" spacing="7" minWidth="-Infinity">
-                                <Button fx:id="studyToggleLearnedButton" styleClass="radical-study-learned-btn"
-                                        alignment="CENTER" minWidth="156" prefWidth="156" maxWidth="156"
-                                        onAction="#handleToggleSelectedLearned"/>
-                                <Button fx:id="studyAddToDeckButton" styleClass="secondary-button"
-                                        alignment="CENTER" minWidth="156" prefWidth="156" maxWidth="156"
-                                        onAction="#handleAddSelectedToDeck"/>
-                                <Button fx:id="studyPopOutButton" styleClass="secondary-button"
-                                        alignment="CENTER" minWidth="156" prefWidth="156" maxWidth="156"
-                                        onAction="#handlePopOutSelectedRadical"/>
-                            </VBox>
-                        </HBox>
-                    </VBox>
-
-                    <!-- Hàng gọn 1 dòng: Mẹo ghi nhớ + Công thức ghép chữ -->
-                    <HBox spacing="12" fillHeight="true">
-                        <VBox fx:id="studyMnemonicCard" styleClass="card-panel, radical-compact-info-card"
-                              spacing="6" HBox.hgrow="ALWAYS" prefWidth="260" minWidth="0">
-                            <Label fx:id="studyMnemonicHeadingLabel" styleClass="study-detail-heading"/>
-                            <Label fx:id="studyMnemonicValueLabel" styleClass="radical-mnemonic-body"
-                                   wrapText="true" minHeight="-Infinity"/>
-                        </VBox>
-
-                        <VBox fx:id="studyFormulasCard" styleClass="card-panel, radical-compact-info-card"
-                              spacing="6" HBox.hgrow="ALWAYS" prefWidth="300" minWidth="0">
-                            <Label fx:id="studyFormulasHeadingLabel" styleClass="study-detail-heading"/>
-                            <FlowPane fx:id="studyFormulasPane" hgap="8" vgap="6"/>
-                        </VBox>
-                    </HBox>
-
-                    <!-- Thứ tự nét viết & Bảng tập viết tay (tái sử dụng trực tiếp KanjiStrokeOrderView) -->
-                    <VBox fx:id="studyStrokeOrderHost" spacing="0"/>
-
-                    <!-- Chữ Kanji tiêu biểu + danh sách mở rộng tất cả chữ Jouyou Kanji chứa bộ thủ -->
-                    <VBox styleClass="card-panel, radical-compact-info-card" spacing="8">
-                        <HBox alignment="CENTER_LEFT" spacing="10">
-                            <Label fx:id="studyExampleKanjiHeadingLabel" styleClass="study-detail-heading"/>
-                            <Region HBox.hgrow="ALWAYS"/>
-                            <Button fx:id="studyShowAllKanjiButton" styleClass="radical-inline-link-button"
-                                    minWidth="-Infinity" visible="false" managed="false"
-                                    onAction="#handleToggleShowAllKanji"/>
-                        </HBox>
-                        <FlowPane fx:id="studyExampleKanjiPane" hgap="8" vgap="8"/>
-                        <FlowPane fx:id="studyAllRadicalKanjiPane" hgap="7" vgap="7"
-                                  visible="false" managed="false"/>
-                    </VBox>
                 </VBox>
             </ScrollPane>
         </SplitPane>

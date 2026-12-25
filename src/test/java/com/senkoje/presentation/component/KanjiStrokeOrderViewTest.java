@@ -405,6 +405,65 @@ class KanjiStrokeOrderViewTest {
         });
     }
 
+    @Test
+    void shouldHidePlaybackOptionsOnSingleStrokeAndFitAllControlsCleanlyInViAndEn() throws Exception {
+        OfflineKanjiDatasetService datasetService = new OfflineKanjiDatasetService();
+        List<String> oneStroke = datasetService.findStrokePaths("一");
+        List<String> twelveStrokes = datasetService.findStrokePaths("森");
+        assertEquals(1, oneStroke.size());
+        assertEquals(12, twelveStrokes.size());
+
+        runOnFxThread(() -> {
+            LocalizationManager i18n = new LocalizationManager("vi");
+            KanjiStrokeOrderView view = new KanjiStrokeOrderView(i18n);
+            javafx.scene.Scene scene = new javafx.scene.Scene(view, 620, 420);
+            scene.getStylesheets().add(
+                    getClass().getResource("/css/dark-theme.css").toExternalForm());
+
+            // 1. Với chữ nhiều nét (森 - 12 nét): kiểm tra mọi nút ở VI và EN đều vừa khít previewColumn và không cắt chữ
+            view.setStrokePaths(twelveStrokes);
+            view.setLoopEnabled(true);
+            for (String lang : List.of("vi", "en")) {
+                i18n.setLanguage(lang);
+                view.applyCss();
+                view.layout();
+
+                assertTrue(view.getPlaybackOptionsRow().isVisible() && view.getPlaybackOptionsRow().isManaged());
+                double previewMaxX = view.getPreviewColumn()
+                        .localToScene(view.getPreviewColumn().getBoundsInLocal()).getMaxX();
+                double showNumbersMaxX = view.getShowNumbersToggle()
+                        .localToScene(view.getShowNumbersToggle().getBoundsInLocal()).getMaxX();
+                double loopMaxX = view.getLoopToggle()
+                        .localToScene(view.getLoopToggle().getBoundsInLocal()).getMaxX();
+                double resetMaxX = view.getResetButton()
+                        .localToScene(view.getResetButton().getBoundsInLocal()).getMaxX();
+
+                assertTrue(resetMaxX <= previewMaxX + 1.0,
+                        "Row 1 Reset button clipped in " + lang + ": resetMaxX=" + resetMaxX + ", previewMaxX=" + previewMaxX);
+                assertTrue(showNumbersMaxX <= previewMaxX + 1.0,
+                        "Row 2 Numbers toggle clipped in " + lang + ": showNumbersMaxX=" + showNumbersMaxX + ", previewMaxX=" + previewMaxX);
+                assertTrue(loopMaxX <= previewMaxX + 1.0,
+                        "Row 3 Loop toggle clipped in " + lang + ": loopMaxX=" + loopMaxX + ", previewMaxX=" + previewMaxX);
+
+                // Xác minh checkbox Nét mờ gợi ý và bộ đếm nét không bị co nhỏ gây dấu ba chấm
+                KanjiPracticeCanvas practice = view.getPracticeCanvas();
+                assertTrue(practice.getTraceGuideCheckBox().getWidth()
+                        >= practice.getTraceGuideCheckBox().prefWidth(-1) - 1.0);
+                assertTrue(practice.getStrokeCountLabel().getWidth()
+                        >= practice.getStrokeCountLabel().prefWidth(-1) - 1.0);
+            }
+
+            // 2. Chuyển sang chữ 1 nét (一): ẩn sạch hàng tốc độ/lặp lại và tắt Loop
+            view.setStrokePaths(oneStroke);
+            view.applyCss();
+            view.layout();
+            assertFalse(view.getPlaybackOptionsRow().isVisible());
+            assertFalse(view.getPlaybackOptionsRow().isManaged());
+            assertFalse(view.isLoopEnabled());
+            return null;
+        });
+    }
+
     private static <T> T runOnFxThread(Callable<T> action) throws Exception {
         AtomicReference<T> result = new AtomicReference<>();
         AtomicReference<Throwable> error = new AtomicReference<>();

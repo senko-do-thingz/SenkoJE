@@ -22,6 +22,7 @@ import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
@@ -166,14 +167,16 @@ public class KanjiPracticeCanvas extends VBox {
         traceGuideCheckBox = new CheckBox();
         localizationManager.bind(traceGuideCheckBox, "kanji.practice.traceGuide");
         traceGuideCheckBox.setSelected(true);
+        traceGuideCheckBox.setMinWidth(Region.USE_PREF_SIZE);
         traceGuideCheckBox.getStyleClass().add("kanji-practice-trace-toggle");
         traceGuideCheckBox.selectedProperty().addListener((obs, oldVal, newVal) ->
                 traceWatermarkGroup.setVisible(Boolean.TRUE.equals(newVal) && !guideStrokePaths.isEmpty()));
 
         strokeCountLabel = new Label();
+        strokeCountLabel.setMinWidth(Region.USE_PREF_SIZE);
         strokeCountLabel.getStyleClass().add("kanji-practice-stroke-counter");
 
-        HBox traceGuideRow = new HBox(8, traceGuideCheckBox, strokeCountLabel);
+        HBox traceGuideRow = new HBox(6, traceGuideCheckBox, strokeCountLabel);
         traceGuideRow.setAlignment(Pos.CENTER_LEFT);
         traceGuideRow.setMinHeight(36.0);
         traceGuideRow.setPrefHeight(36.0);
@@ -181,11 +184,13 @@ public class KanjiPracticeCanvas extends VBox {
 
         undoButton = new Button();
         localizationManager.bind(undoButton, "kanji.practice.undo");
+        undoButton.setMinWidth(Region.USE_PREF_SIZE);
         undoButton.getStyleClass().add("secondary-button");
         undoButton.setOnAction(event -> undoLastStroke());
 
         clearButton = new Button();
         localizationManager.bind(clearButton, "kanji.practice.clear");
+        clearButton.setMinWidth(Region.USE_PREF_SIZE);
         clearButton.getStyleClass().add("secondary-button");
         clearButton.setOnAction(event -> clear());
 
@@ -199,6 +204,7 @@ public class KanjiPracticeCanvas extends VBox {
         ToggleGroup modeToggleGroup = new ToggleGroup();
         freehandModeButton = new ToggleButton();
         localizationManager.bind(freehandModeButton, "kanji.practice.mode.freehand");
+        freehandModeButton.setMinWidth(Region.USE_PREF_SIZE);
         freehandModeButton.getStyleClass().addAll("secondary-button", "kanji-compact-toggle");
         freehandModeButton.setToggleGroup(modeToggleGroup);
         freehandModeButton.setSelected(true);
@@ -212,6 +218,7 @@ public class KanjiPracticeCanvas extends VBox {
 
         guidedModeButton = new ToggleButton();
         localizationManager.bind(guidedModeButton, "kanji.practice.mode.guided");
+        guidedModeButton.setMinWidth(Region.USE_PREF_SIZE);
         guidedModeButton.getStyleClass().addAll("secondary-button", "kanji-compact-toggle");
         guidedModeButton.setToggleGroup(modeToggleGroup);
         guidedModeButton.setDisable(true);

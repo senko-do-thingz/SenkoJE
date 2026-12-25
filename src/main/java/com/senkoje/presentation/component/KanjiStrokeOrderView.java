@@ -235,11 +235,13 @@ public class KanjiStrokeOrderView extends VBox {
         showStepsToggle = new ToggleButton();
         localizationManager.bind(showStepsToggle, "kanji.stroke.showSteps");
         showStepsToggle.getStyleClass().addAll("secondary-button", "kanji-steps-toggle");
+        showStepsToggle.setMinWidth(javafx.scene.layout.Region.USE_PREF_SIZE);
         showStepsToggle.selectedProperty().addListener((obs, oldVal, newVal) -> updateStepsStripVisibility());
 
         showNumbersToggle = new ToggleButton();
         localizationManager.bind(showNumbersToggle, "kanji.stroke.showNumbers");
         showNumbersToggle.getStyleClass().addAll("secondary-button", "kanji-steps-toggle");
+        showNumbersToggle.setMinWidth(javafx.scene.layout.Region.USE_PREF_SIZE);
         showNumbersToggle.selectedProperty().addListener((obs, oldVal, newVal) -> rebuildStrokeNumberBadges());
 
         stepsToggleRow = new HBox(6, showStepsToggle, showNumbersToggle);
@@ -258,6 +260,7 @@ public class KanjiStrokeOrderView extends VBox {
         loopToggle = new ToggleButton();
         localizationManager.bind(loopToggle, "kanji.stroke.loop");
         loopToggle.getStyleClass().addAll("secondary-button", "kanji-compact-toggle");
+        loopToggle.setMinWidth(javafx.scene.layout.Region.USE_PREF_SIZE);
 
         playbackOptionsRow = new HBox(6, speed05Button, speed10Button, speed15Button, loopToggle);
         playbackOptionsRow.setAlignment(Pos.CENTER_LEFT);
@@ -745,6 +748,15 @@ public class KanjiStrokeOrderView extends VBox {
     }
 
     /**
+     * Trả về hàng tùy chọn tốc độ và lặp lại hoạt ảnh (phục vụ kiểm thử ẩn trên chữ 1 nét).
+     *
+     * @return HBox hàng tùy chọn tốc độ và lặp lại
+     */
+    public HBox getPlaybackOptionsRow() {
+        return playbackOptionsRow;
+    }
+
+    /**
      * Trả về dải khung bước viết kiểu Jisho.org (phục vụ kiểm thử tự động).
      *
      * @return thành phần KanjiStrokeStepsStrip
@@ -783,6 +795,7 @@ public class KanjiStrokeOrderView extends VBox {
     private ToggleButton createSpeedButton(String label, double speed, ToggleGroup group) {
         ToggleButton button = new ToggleButton(label);
         button.getStyleClass().addAll("secondary-button", "kanji-compact-toggle");
+        button.setMinWidth(javafx.scene.layout.Region.USE_PREF_SIZE);
         button.setToggleGroup(group);
         Tooltip tooltip = new Tooltip();
         localizationManager.bindTooltip(tooltip, "kanji.stroke.speedTooltip");
@@ -985,11 +998,13 @@ public class KanjiStrokeOrderView extends VBox {
         showNumbersToggle.setDisable(total == 0);
         stepsToggleRow.setVisible(showMultiStrokeControls);
         stepsToggleRow.setManaged(showMultiStrokeControls);
-        playbackOptionsRow.setVisible(total > 0);
-        playbackOptionsRow.setManaged(total > 0);
+        // Ẩn luôn hàng tốc độ / lặp lại đối với chữ 1 nét để giữ cột trái gọn sạch tuyệt đối chỉ có nút Phát
+        playbackOptionsRow.setVisible(showMultiStrokeControls);
+        playbackOptionsRow.setManaged(showMultiStrokeControls);
         if (!showMultiStrokeControls) {
             showStepsToggle.setSelected(false);
             showNumbersToggle.setSelected(false);
+            loopToggle.setSelected(false);
             stepsStrip.setVisible(false);
             stepsStrip.setManaged(false);
             strokeNumbersGroup.getChildren().clear();

@@ -145,4 +145,16 @@ class StrokeMatchEvaluatorTest {
         assertFalse(dotFar.accepted());
         assertEquals(FeedbackReason.WRONG_START, dotFar.reason());
     }
+
+    @Test
+    void shouldGracefullyRejectMalformedSvgTokensWithoutThrowing() {
+        List<StrokePoint> sampleUserStroke = List.of(new StrokePoint(10, 20), new StrokePoint(80, 20));
+        for (String malformed : List.of("M 10 -", "M . .", "C 1 2 +", "M 10 20 L 30 -", "-", ".", "M + -")) {
+            assertTrue(StrokeMatchEvaluator.sampleSvgPath(malformed).isEmpty(),
+                    "Đường dẫn SVG lỗi '" + malformed + "' phải trả về danh sách rỗng thay vì ném ngoại lệ");
+            StrokeEvaluationResult result = StrokeMatchEvaluator.evaluate(malformed, sampleUserStroke);
+            assertFalse(result.accepted());
+            assertEquals(FeedbackReason.OFF_PATH, result.reason());
+        }
+    }
 }

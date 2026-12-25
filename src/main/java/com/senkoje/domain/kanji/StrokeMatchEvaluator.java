@@ -199,7 +199,7 @@ public final class StrokeMatchEvaluator {
             switch (activeCommand) {
                 case 'M', 'm' -> {
                     if (!tokenizer.hasNumberPair()) {
-                        return points;
+                        return List.of();
                     }
                     double x = tokenizer.nextNumber();
                     double y = tokenizer.nextNumber();
@@ -218,7 +218,7 @@ public final class StrokeMatchEvaluator {
                 }
                 case 'L', 'l' -> {
                     if (!tokenizer.hasNumberPair()) {
-                        return points;
+                        return List.of();
                     }
                     double x = tokenizer.nextNumber();
                     double y = tokenizer.nextNumber();
@@ -233,7 +233,7 @@ public final class StrokeMatchEvaluator {
                 }
                 case 'H', 'h' -> {
                     if (!tokenizer.hasNumber()) {
-                        return points;
+                        return List.of();
                     }
                     double x = tokenizer.nextNumber();
                     if (activeCommand == 'h') {
@@ -245,7 +245,7 @@ public final class StrokeMatchEvaluator {
                 }
                 case 'V', 'v' -> {
                     if (!tokenizer.hasNumber()) {
-                        return points;
+                        return List.of();
                     }
                     double y = tokenizer.nextNumber();
                     if (activeCommand == 'v') {
@@ -257,7 +257,7 @@ public final class StrokeMatchEvaluator {
                 }
                 case 'C', 'c' -> {
                     if (!tokenizer.hasNumbers(6)) {
-                        return points;
+                        return List.of();
                     }
                     double x1 = tokenizer.nextNumber();
                     double y1 = tokenizer.nextNumber();
@@ -282,7 +282,7 @@ public final class StrokeMatchEvaluator {
                 }
                 case 'S', 's' -> {
                     if (!tokenizer.hasNumbers(4)) {
-                        return points;
+                        return List.of();
                     }
                     double x1;
                     double y1;
@@ -312,7 +312,7 @@ public final class StrokeMatchEvaluator {
                 }
                 case 'Q', 'q' -> {
                     if (!tokenizer.hasNumbers(4)) {
-                        return points;
+                        return List.of();
                     }
                     double x1 = tokenizer.nextNumber();
                     double y1 = tokenizer.nextNumber();
@@ -333,7 +333,7 @@ public final class StrokeMatchEvaluator {
                 }
                 case 'T', 't' -> {
                     if (!tokenizer.hasNumberPair()) {
-                        return points;
+                        return List.of();
                     }
                     double x1;
                     double y1;
@@ -359,7 +359,7 @@ public final class StrokeMatchEvaluator {
                 }
                 case 'A', 'a' -> {
                     if (!tokenizer.hasNumbers(7)) {
-                        return points;
+                        return List.of();
                     }
                     // Bỏ qua 5 tham số cung tròn và nối thẳng tới điểm cuối nếu dữ liệu SVG có lệnh A/a
                     tokenizer.nextNumber();
@@ -623,12 +623,7 @@ public final class StrokeMatchEvaluator {
         }
 
         boolean hasNumber() {
-            skipSeparators();
-            if (pos >= length) {
-                return false;
-            }
-            char c = input.charAt(pos);
-            return (c >= '0' && c <= '9') || c == '-' || c == '+' || c == '.';
+            return hasNumbers(1);
         }
 
         boolean hasNumberPair() {
@@ -638,11 +633,10 @@ public final class StrokeMatchEvaluator {
         boolean hasNumbers(int count) {
             int saved = pos;
             for (int i = 0; i < count; i++) {
-                if (!hasNumber()) {
+                if (!consumeNumberToken()) {
                     pos = saved;
                     return false;
                 }
-                consumeNumberToken();
             }
             pos = saved;
             return true;
@@ -651,23 +645,45 @@ public final class StrokeMatchEvaluator {
         double nextNumber() {
             skipSeparators();
             int start = pos;
-            consumeNumberToken();
-            return Double.parseDouble(input.substring(start, pos));
+            if (!consumeNumberToken()) {
+                return 0.0;
+            }
+            try {
+                return Double.parseDouble(input.substring(start, pos));
+            } catch (NumberFormatException exception) {
+                return 0.0;
+            }
         }
 
-        private void consumeNumberToken() {
+        /**
+         * Đọc một mã số hợp lệ trong đường dẫn SVG; chỉ trả về true nếu tiêu thụ được ít nhất 1 chữ số
+         * để tránh lỗi NumberFormatException với các ký tự rời rạc như '-', '+' hoặc '.'.
+         */
+        private boolean consumeNumberToken() {
             skipSeparators();
-            if (pos < length && (input.charAt(pos) == '+' || input.charAt(pos) == '-')) {
+            int start = pos;
+            if (pos >= length) {
+                return false;
+            }
+            if (input.charAt(pos) == '+' || input.charAt(pos) == '-') {
                 pos++;
             }
+            int intStart = pos;
             while (pos < length && Character.isDigit(input.charAt(pos))) {
                 pos++;
             }
+            boolean hasDigits = pos > intStart;
             if (pos < length && input.charAt(pos) == '.') {
                 pos++;
+                int fracStart = pos;
                 while (pos < length && Character.isDigit(input.charAt(pos))) {
                     pos++;
                 }
+                hasDigits = hasDigits || (pos > fracStart);
+            }
+            if (!hasDigits) {
+                pos = start;
+                return false;
             }
             if (pos < length && (input.charAt(pos) == 'e' || input.charAt(pos) == 'E')) {
                 int expStart = pos;
@@ -683,6 +699,7 @@ public final class StrokeMatchEvaluator {
                     pos = expStart;
                 }
             }
+            return true;
         }
 
         private void skipSeparators() {

@@ -68,6 +68,8 @@ import javafx.stage.Modality;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.stage.Window;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Hộp thoại tái sử dụng hiển thị thông tin chi tiết một chữ Hán (Kanji) song ngữ Việt/Anh,
@@ -82,6 +84,7 @@ public final class KanjiDetailDialog {
     public static final double DIALOG_MIN_HEIGHT = 460.0;
     public static final String DIALOG_PANE_STYLE_CLASS = "kanji-detail-dialog-pane";
 
+    private static final Logger LOGGER = LoggerFactory.getLogger(KanjiDetailDialog.class);
     private static final double CASCADE_OFFSET_PX = 28.0;
     private static final Color DARK_CANVAS_FILL = Color.web("#12101B");
     private static final Color LIGHT_CANVAS_FILL = Color.web("#FAF7FB");
@@ -829,11 +832,22 @@ public final class KanjiDetailDialog {
                                 speakBtn.setGraphic(VectorIconHelper.createIcon(Icon.SPEAKER, 13.0));
                                 speakBtn.setTooltip(new Tooltip(localizationManager.get("dictionary.action.listen")));
                                 speakBtn.setOnAction(ev -> {
-                                    ttsGeneration.incrementAndGet();
+                                    long gen = ttsGeneration.incrementAndGet();
                                     backgroundTaskExecutor.runAsync(
                                             () -> ttsManager.speak(word.term(), TargetLanguage.JA),
-                                            ignored -> { },
-                                            err -> { }
+                                            result -> {
+                                                if (gen == ttsGeneration.get() && result != null
+                                                        && !result.cancelled() && !result.succeeded()) {
+                                                    LOGGER.warn("Kanji example word TTS failed for '{}': {}",
+                                                            word.term(), result.statusCode());
+                                                }
+                                            },
+                                            err -> {
+                                                if (gen == ttsGeneration.get()) {
+                                                    LOGGER.warn("Kanji example word TTS threw error for '{}'",
+                                                            word.term(), err);
+                                                }
+                                            }
                                     );
                                 });
                                 MotionHelper.installTactileFeedback(speakBtn);
@@ -858,7 +872,7 @@ public final class KanjiDetailDialog {
                         exampleWordsBox.setVisible(true);
                         exampleWordsBox.setManaged(true);
                     },
-                    error -> { }
+                    error -> LOGGER.warn("Failed to load example words for Kanji '{}'", trimmedKanji, error)
             );
         }
 
@@ -1059,6 +1073,8 @@ public final class KanjiDetailDialog {
                     kanjiLookupService,
                     dictionaryLookupService,
                     ttsManager,
+                    deckService,
+                    cardService,
                     localizationManager,
                     themeManager,
                     backgroundTaskExecutor
@@ -1184,6 +1200,38 @@ public final class KanjiDetailDialog {
             ThemeManager themeManager,
             BackgroundTaskExecutor backgroundTaskExecutor
     ) {
+        return createKanjiChipSection(
+                sourceText,
+                ownerSupplier,
+                kanjiLookupService,
+                dictionaryLookupService,
+                null,
+                null,
+                null,
+                null,
+                localizationManager,
+                themeManager,
+                backgroundTaskExecutor
+        );
+    }
+
+    /**
+     * Tạo khối dải chip chữ Hán đầy đủ tính năng (từ vựng ví dụ có TTS, liên kết bộ thủ Khang Hi
+     * và nút Thêm vào bộ thẻ FSRS-6 khi được truyền dịch vụ tương ứng).
+     */
+    public static VBox createKanjiChipSection(
+            String sourceText,
+            Supplier<Window> ownerSupplier,
+            KanjiLookupService kanjiLookupService,
+            DictionaryLookupService dictionaryLookupService,
+            RadicalService radicalService,
+            TtsManager ttsManager,
+            DeckService deckService,
+            CardService cardService,
+            LocalizationManager localizationManager,
+            ThemeManager themeManager,
+            BackgroundTaskExecutor backgroundTaskExecutor
+    ) {
         if (kanjiLookupService == null || sourceText == null || sourceText.isBlank()) {
             return null;
         }
@@ -1214,7 +1262,11 @@ public final class KanjiDetailDialog {
                     localizationManager,
                     themeManager,
                     backgroundTaskExecutor,
-                    dictionaryLookupService
+                    dictionaryLookupService,
+                    radicalService,
+                    ttsManager,
+                    deckService,
+                    cardService
             ));
             chipsPane.getChildren().add(chip);
         }

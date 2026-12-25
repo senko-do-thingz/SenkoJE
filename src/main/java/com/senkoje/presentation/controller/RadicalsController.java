@@ -568,6 +568,7 @@ public class RadicalsController implements RefreshableView {
                 localizationManager,
                 themeManager,
                 backgroundTaskExecutor,
+                this::openAddToDeckForRadical,
                 () -> loadAllAsync(false)
         );
     }

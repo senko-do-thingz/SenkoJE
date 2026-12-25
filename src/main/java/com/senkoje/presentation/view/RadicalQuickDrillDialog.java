@@ -4,7 +4,6 @@ import com.senkoje.application.service.DictionaryLookupService;
 import com.senkoje.application.service.KanjiLookupService;
 import com.senkoje.application.service.RadicalService;
 import com.senkoje.application.service.RadicalService.RadicalItem;
-import com.senkoje.application.service.RadicalService.RadicalQuery;
 import com.senkoje.domain.model.KangxiRadical;
 import com.senkoje.domain.model.RadicalMasteryStatus;
 import com.senkoje.infrastructure.tts.TtsManager;
@@ -27,6 +26,8 @@ import java.util.Objects;
 import java.util.Random;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.concurrent.atomic.AtomicLong;
+import java.util.function.Consumer;
 import javafx.beans.value.ChangeListener;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -36,6 +37,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Tooltip;
+import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
@@ -46,6 +48,8 @@ import javafx.scene.paint.Color;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.Window;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Hộp thoại ôn tập chủ động nhanh (Radical Quick Drill) cho 214 Bộ thủ Khang Hy:
@@ -56,11 +60,13 @@ import javafx.stage.Window;
 public final class RadicalQuickDrillDialog {
 
     public static final int DEFAULT_SESSION_SIZE = 10;
+    private static final Logger LOGGER = LoggerFactory.getLogger(RadicalQuickDrillDialog.class);
     private static final int OPTION_COUNT = 4;
     private static final double WINDOW_WIDTH = 620.0;
     private static final double WINDOW_HEIGHT = 600.0;
     private static final Color DARK_CANVAS_FILL = Color.web("#12101B");
     private static final Color LIGHT_CANVAS_FILL = Color.web("#FAF7FB");
+    private static Stage activeDrillStage;
 
     /** Phạm vi tập bộ thủ dùng để tạo câu hỏi luyện tập nhanh. */
     public enum DrillScope {
@@ -89,6 +95,8 @@ public final class RadicalQuickDrillDialog {
 
     /**
      * Mở cửa sổ luyện tập nhanh bộ thủ Khang Hy (100% ngoại tuyến, hỗ trợ Dark/Light và song ngữ VI/EN).
+     * Dùng chế độ không khóa toàn cục ({@link Modality#NONE}) kèm bảo vệ đơn cửa sổ để các cửa sổ
+     * {@link RadicalDetailWindow} mở từ danh sách bộ thủ trả lời sai vẫn tương tác bình thường.
      */
     public static Stage show(
             Window owner,
@@ -102,16 +110,53 @@ public final class RadicalQuickDrillDialog {
             BackgroundTaskExecutor backgroundTaskExecutor,
             Runnable onProgressChanged
     ) {
+        return show(
+                owner,
+                currentFilteredItems,
+                radicalService,
+                kanjiLookupService,
+                dictionaryLookupService,
+                ttsManager,
+                localizationManager,
+                themeManager,
+                backgroundTaskExecutor,
+                null,
+                onProgressChanged
+        );
+    }
+
+    /**
+     * Mở cửa sổ luyện tập nhanh bộ thủ Khang Hy kèm hàm gọi lại thêm bộ thủ vào bộ thẻ tùy chọn.
+     */
+    public static Stage show(
+            Window owner,
+            List<RadicalItem> currentFilteredItems,
+            RadicalService radicalService,
+            KanjiLookupService kanjiLookupService,
+            DictionaryLookupService dictionaryLookupService,
+            TtsManager ttsManager,
+            LocalizationManager localizationManager,
+            ThemeManager themeManager,
+            BackgroundTaskExecutor backgroundTaskExecutor,
+            Consumer<KangxiRadical> onAddToDeck,
+            Runnable onProgressChanged
+    ) {
         Objects.requireNonNull(radicalService, "radicalService must not be null");
         Objects.requireNonNull(localizationManager, "localizationManager must not be null");
         Objects.requireNonNull(themeManager, "themeManager must not be null");
         Objects.requireNonNull(backgroundTaskExecutor, "backgroundTaskExecutor must not be null");
 
-        Stage stage = new Stage();
-        if (owner != null) {
-            stage.initOwner(owner);
+        if (activeDrillStage != null && activeDrillStage.isShowing()) {
+            if (activeDrillStage.isIconified()) {
+                activeDrillStage.setIconified(false);
+            }
+            activeDrillStage.toFront();
+            activeDrillStage.requestFocus();
+            return activeDrillStage;
         }
-        stage.initModality(Modality.APPLICATION_MODAL);
+
+        Stage stage = new Stage();
+        stage.initModality(Modality.NONE);
         stage.setTitle(localizationManager.get("radicals.drill.windowTitle"));
         stage.setResizable(true);
         stage.setMinWidth(520.0);
@@ -127,6 +172,7 @@ public final class RadicalQuickDrillDialog {
                 localizationManager,
                 themeManager,
                 backgroundTaskExecutor,
+                onAddToDeck,
                 onProgressChanged,
                 stage::close
         );
@@ -145,8 +191,12 @@ public final class RadicalQuickDrillDialog {
         ChangeListener<String> themeListener = (obs, oldTheme, newTheme) ->
                 scene.setFill(themeManager.isDarkTheme() ? DARK_CANVAS_FILL : LIGHT_CANVAS_FILL);
         themeManager.themeProperty().addListener(themeListener);
+        activeDrillStage = stage;
         stage.setOnHidden(event -> {
             themeManager.themeProperty().removeListener(themeListener);
+            if (activeDrillStage == stage) {
+                activeDrillStage = null;
+            }
             if (onProgressChanged != null) {
                 onProgressChanged.run();
             }
@@ -171,6 +221,37 @@ public final class RadicalQuickDrillDialog {
             Runnable onProgressChanged,
             Runnable onCloseRequested
     ) {
+        return buildContent(
+                currentFilteredItems,
+                radicalService,
+                kanjiLookupService,
+                dictionaryLookupService,
+                ttsManager,
+                localizationManager,
+                themeManager,
+                backgroundTaskExecutor,
+                null,
+                onProgressChanged,
+                onCloseRequested
+        );
+    }
+
+    /**
+     * Xây dựng nội dung tương tác của phiên luyện tập nhanh bộ thủ kèm hàm thêm vào bộ thẻ tùy chọn.
+     */
+    public static DrillSessionContent buildContent(
+            List<RadicalItem> currentFilteredItems,
+            RadicalService radicalService,
+            KanjiLookupService kanjiLookupService,
+            DictionaryLookupService dictionaryLookupService,
+            TtsManager ttsManager,
+            LocalizationManager localizationManager,
+            ThemeManager themeManager,
+            BackgroundTaskExecutor backgroundTaskExecutor,
+            Consumer<KangxiRadical> onAddToDeck,
+            Runnable onProgressChanged,
+            Runnable onCloseRequested
+    ) {
         return new DrillSessionContent(
                 currentFilteredItems,
                 radicalService,
@@ -180,14 +261,53 @@ public final class RadicalQuickDrillDialog {
                 localizationManager,
                 themeManager,
                 backgroundTaskExecutor,
+                onAddToDeck,
                 onProgressChanged,
                 onCloseRequested
         );
     }
 
     /**
+     * Ưu tiên xếp các bộ thủ đang ở trạng thái {@link RadicalMasteryStatus#LEARNING} lên trước
+     * các bộ thủ {@link RadicalMasteryStatus#UNLEARNED} và các trạng thái khác, trộn ngẫu nhiên riêng từng nhóm.
+     *
+     * @param items danh sách bộ thủ ứng viên
+     * @param random bộ sinh số ngẫu nhiên
+     * @return danh sách mới với toàn bộ bộ thủ Đang học nằm trước các bộ thủ Chưa thuộc
+     */
+    public static List<RadicalItem> prioritizeLearningFirst(List<RadicalItem> items, Random random) {
+        if (items == null || items.isEmpty()) {
+            return List.of();
+        }
+        List<RadicalItem> learning = new ArrayList<>();
+        List<RadicalItem> unlearned = new ArrayList<>();
+        List<RadicalItem> others = new ArrayList<>();
+        for (RadicalItem item : items) {
+            if (item == null) {
+                continue;
+            }
+            if (item.status() == RadicalMasteryStatus.LEARNING) {
+                learning.add(item);
+            } else if (item.status() == RadicalMasteryStatus.UNLEARNED) {
+                unlearned.add(item);
+            } else {
+                others.add(item);
+            }
+        }
+        Collections.shuffle(learning, random);
+        Collections.shuffle(unlearned, random);
+        Collections.shuffle(others, random);
+
+        List<RadicalItem> prioritized = new ArrayList<>(learning.size() + unlearned.size() + others.size());
+        prioritized.addAll(learning);
+        prioritized.addAll(unlearned);
+        prioritized.addAll(others);
+        return List.copyOf(prioritized);
+    }
+
+    /**
      * Tạo danh sách câu hỏi luyện tập nhanh (luân phiên Ký tự -> Nghĩa và Nghĩa -> Ký tự)
-     * với 4 phương án phân biệt hoàn toàn.
+     * với 4 phương án phân biệt hoàn toàn, ưu tiên các bộ thủ Đang học ({@code LEARNING}) lên đầu phiên.
      */
     public static List<DrillQuestion> generateQuestions(
             List<RadicalItem> candidatePool,
@@ -202,13 +322,12 @@ public final class RadicalQuickDrillDialog {
             return List.of();
         }
         List<RadicalItem> universe = (allRadicals == null || allRadicals.isEmpty()) ? pool : allRadicals;
-        List<RadicalItem> shuffled = new ArrayList<>(pool);
-        Collections.shuffle(shuffled, random);
+        List<RadicalItem> orderedPool = prioritizeLearningFirst(pool, random);
 
-        int count = Math.min(sessionSize, shuffled.size());
+        int count = Math.min(sessionSize, orderedPool.size());
         List<DrillQuestion> questions = new ArrayList<>(count);
         for (int i = 0; i < count; i++) {
-            RadicalItem target = shuffled.get(i);
+            RadicalItem target = orderedPool.get(i);
             QuestionDirection direction = (i % 2 == 0)
                     ? QuestionDirection.GLYPH_TO_MEANING
                     : QuestionDirection.MEANING_TO_GLYPH;
@@ -289,8 +408,10 @@ public final class RadicalQuickDrillDialog {
         private final LocalizationManager localizationManager;
         private final ThemeManager themeManager;
         private final BackgroundTaskExecutor backgroundTaskExecutor;
+        private final Consumer<KangxiRadical> onAddToDeck;
         private final Runnable onProgressChanged;
         private final Runnable onCloseRequested;
+        private final AtomicLong sessionSequence = new AtomicLong(0L);
 
         private final VBox root;
         private final Button scopeUnlearnedBtn;
@@ -335,6 +456,7 @@ public final class RadicalQuickDrillDialog {
                 LocalizationManager localizationManager,
                 ThemeManager themeManager,
                 BackgroundTaskExecutor backgroundTaskExecutor,
+                Consumer<KangxiRadical> onAddToDeck,
                 Runnable onProgressChanged,
                 Runnable onCloseRequested
         ) {
@@ -346,6 +468,7 @@ public final class RadicalQuickDrillDialog {
             this.localizationManager = localizationManager;
             this.themeManager = themeManager;
             this.backgroundTaskExecutor = backgroundTaskExecutor;
+            this.onAddToDeck = onAddToDeck;
             this.onProgressChanged = onProgressChanged;
             this.onCloseRequested = onCloseRequested;
 
@@ -419,8 +542,16 @@ public final class RadicalQuickDrillDialog {
             promptBox.setPadding(new Insets(10, 12, 10, 12));
 
             optionsGrid = new GridPane();
+            optionsGrid.setId("drillOptionsGrid");
             optionsGrid.setHgap(10);
             optionsGrid.setVgap(10);
+            ColumnConstraints leftOptionCol = new ColumnConstraints();
+            leftOptionCol.setPercentWidth(50.0);
+            leftOptionCol.setHgrow(Priority.ALWAYS);
+            ColumnConstraints rightOptionCol = new ColumnConstraints();
+            rightOptionCol.setPercentWidth(50.0);
+            rightOptionCol.setHgrow(Priority.ALWAYS);
+            optionsGrid.getColumnConstraints().addAll(leftOptionCol, rightOptionCol);
             for (int i = 0; i < OPTION_COUNT; i++) {
                 final int optionIdx = i;
                 Button btn = new Button();
@@ -538,6 +669,10 @@ public final class RadicalQuickDrillDialog {
             return List.copyOf(optionButtons);
         }
 
+        public GridPane getOptionsGrid() {
+            return optionsGrid;
+        }
+
         public Button getNextQuestionButton() {
             return nextQuestionButton;
         }
@@ -551,33 +686,63 @@ public final class RadicalQuickDrillDialog {
         }
 
         /**
-         * Khởi tạo một phiên ôn tập 10 câu hỏi mới theo phạm vi chỉ định.
+         * Khởi tạo bất đồng bộ một phiên ôn tập 10 câu hỏi mới trên luồng nền (không chặn luồng JavaFX)
+         * với bộ đếm thế hệ để chống tranh chấp khi người dùng bấm đổi phạm vi liên tục.
          */
         public void startSession(DrillScope scope) {
-            this.activeScope = scope == null ? DrillScope.LEARNING_AND_UNLEARNED : scope;
+            DrillScope targetScope = scope == null ? DrillScope.LEARNING_AND_UNLEARNED : scope;
+            this.activeScope = targetScope;
             updateScopeButtonStyles();
+            setScopeButtonsDisabled(true);
 
-            List<RadicalItem> allItems = radicalService.listAllRadicals();
-            List<RadicalItem> candidatePool = switch (activeScope) {
-                case LEARNING_AND_UNLEARNED -> allItems.stream()
-                        .filter(item -> item.status() != RadicalMasteryStatus.MASTERED)
-                        .toList();
-                case COMMON_RADICALS -> radicalService.queryRadicals(
-                        new RadicalQuery(null, null, null, null, true, ""));
-                case CURRENT_FILTER -> currentFilteredItems;
-            };
-            if (candidatePool.isEmpty()) {
-                candidatePool = allItems;
-            }
-            startWithQuestions(generateQuestions(
-                    candidatePool, allItems, DEFAULT_SESSION_SIZE, ThreadLocalRandom.current()));
+            long seq = sessionSequence.incrementAndGet();
+            backgroundTaskExecutor.runAsync(
+                    () -> {
+                        List<RadicalItem> allItems = radicalService.listAllRadicals();
+                        List<RadicalItem> candidatePool = switch (targetScope) {
+                            case LEARNING_AND_UNLEARNED -> allItems.stream()
+                                    .filter(item -> item.status() != RadicalMasteryStatus.MASTERED)
+                                    .toList();
+                            case COMMON_RADICALS -> allItems.stream()
+                                    .filter(item -> item.radical().common())
+                                    .toList();
+                            case CURRENT_FILTER -> currentFilteredItems;
+                        };
+                        if (candidatePool.isEmpty()) {
+                            candidatePool = allItems;
+                        }
+                        return generateQuestions(
+                                candidatePool, allItems, DEFAULT_SESSION_SIZE, ThreadLocalRandom.current());
+                    },
+                    generated -> {
+                        if (seq != sessionSequence.get()) {
+                            return;
+                        }
+                        setScopeButtonsDisabled(false);
+                        applyQuestions(generated);
+                    },
+                    error -> {
+                        if (seq != sessionSequence.get()) {
+                            return;
+                        }
+                        setScopeButtonsDisabled(false);
+                        LOGGER.warn("Failed to load radical quick drill session for scope {}", targetScope, error);
+                    }
+            );
         }
 
         /**
-         * Nạp danh sách câu hỏi xác định trước (thuận tiện cho kiểm thử tất định).
+         * Nạp danh sách câu hỏi xác định trước đồng bộ (thuận tiện cho kiểm thử tất định)
+         * và hủy mọi tác vụ tải phiên nền đang chờ để tránh ghi đè.
          */
         public void startWithQuestions(List<DrillQuestion> presetQuestions) {
-            this.questions = presetQuestions == null ? List.of() : List.copyOf(presetQuestions);
+            sessionSequence.incrementAndGet();
+            setScopeButtonsDisabled(false);
+            applyQuestions(presetQuestions);
+        }
+
+        private void applyQuestions(List<DrillQuestion> nextQuestions) {
+            this.questions = nextQuestions == null ? List.of() : List.copyOf(nextQuestions);
             this.currentIndex = 0;
             this.correctCount = 0;
             this.answeredCurrent = false;
@@ -591,6 +756,12 @@ public final class RadicalQuickDrillDialog {
             if (!questions.isEmpty()) {
                 renderCurrentQuestion();
             }
+        }
+
+        private void setScopeButtonsDisabled(boolean loading) {
+            scopeUnlearnedBtn.setDisable(loading);
+            scopeCommonBtn.setDisable(loading);
+            scopeFilteredBtn.setDisable(loading || currentFilteredItems.isEmpty());
         }
 
         /**
@@ -636,7 +807,8 @@ public final class RadicalQuickDrillDialog {
                             onProgressChanged.run();
                         }
                     },
-                    error -> { }
+                    error -> LOGGER.warn("Failed to update radical #{} progress during quick drill",
+                            target.number(), error)
             );
 
             boolean viLocale = isVietnameseLocale();
@@ -754,11 +926,12 @@ public final class RadicalQuickDrillDialog {
                 summaryMissedHeadingLabel.setText(localizationManager.get("radicals.drill.missedHeading"));
                 boolean viLocale = isVietnameseLocale();
                 for (KangxiRadical missed : missedByNumber.values()) {
-                    String label = missed.symbol() + " " + (viLocale ? missed.sinoVietnamese() : missed.meaningEn());
+                    String displayName = viLocale ? missed.sinoVietnamese() : missed.meaningEn();
+                    String label = missed.symbol() + " " + displayName;
                     Button chip = new Button(label);
                     chip.getStyleClass().addAll("kanji-radical-link-chip", "japanese-text");
                     chip.setTooltip(new Tooltip(localizationManager.get(
-                            "kanji.radicalChip.clickTooltip", missed.number(), missed.sinoVietnamese())));
+                            "kanji.radicalChip.clickTooltip", missed.number(), displayName)));
                     if (kanjiLookupService != null) {
                         chip.setOnAction(ev -> backgroundTaskExecutor.runAsync(
                                 () -> radicalService.findByNumber(missed.number()).orElse(null),
@@ -768,10 +941,11 @@ public final class RadicalQuickDrillDialog {
                                         RadicalDetailWindow.show(
                                                 owner, item, radicalService, kanjiLookupService,
                                                 dictionaryLookupService, ttsManager, localizationManager,
-                                                themeManager, backgroundTaskExecutor, null, onProgressChanged);
+                                                themeManager, backgroundTaskExecutor, onAddToDeck, onProgressChanged);
                                     }
                                 },
-                                error -> { }
+                                error -> LOGGER.warn("Failed to load missed radical #{} from drill summary",
+                                        missed.number(), error)
                         ));
                     }
                     summaryMissedPane.getChildren().add(chip);

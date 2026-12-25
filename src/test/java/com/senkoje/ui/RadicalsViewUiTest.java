@@ -850,6 +850,119 @@ class RadicalsViewUiTest {
         }
     }
 
+    @Test
+    void shouldPrioritizeLearningRadicalsUseSymmetricOptionGridHideDeadAddToDeckAndLocalizeMissedTooltip(
+            @TempDir Path tempDir) throws Exception {
+        Path dbPath = tempDir.resolve("radicals-ui-review-fixes.db");
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                dbPath,
+                new AppDataPathResolver(),
+                Clock.system(ApplicationContainer.DEFAULT_TIMEZONE)
+        )) {
+            // Đánh dấu 2 bộ thủ Đang học (#85 水, #75 木) giữa tập hàng chục bộ Chưa thuộc
+            container.getRadicalService().setStatus(85, RadicalMasteryStatus.LEARNING);
+            container.getRadicalService().setStatus(75, RadicalMasteryStatus.LEARNING);
+            var allRadicals = container.getRadicalService().listAllRadicals();
+            var unmasteredPool = allRadicals.stream()
+                    .filter(item -> item.status() != RadicalMasteryStatus.MASTERED)
+                    .toList();
+
+            // 1. Xác minh ưu tiên LEARNING lên đầu phiên ôn tập trước UNLEARNED
+            var generated = com.senkoje.presentation.view.RadicalQuickDrillDialog.generateQuestions(
+                    unmasteredPool, allRadicals, 10, new java.util.Random(7L));
+            assertEquals(10, generated.size());
+            java.util.Set<Integer> firstTwoNumbers = java.util.Set.of(
+                    generated.get(0).target().radical().number(),
+                    generated.get(1).target().radical().number()
+            );
+            assertEquals(java.util.Set.of(85, 75), firstTwoNumbers,
+                    "LEARNING radicals must always be prioritized ahead of UNLEARNED radicals");
+
+            // 2. Xác minh optionsGrid có đúng 2 cột đối xứng 50/50 và tooltip bộ trả lời sai ở chế độ EN dùng tiếng Anh
+            var waterItem = container.getRadicalService().findByNumber(85).orElseThrow();
+            var singleWaterQuestion = com.senkoje.presentation.view.RadicalQuickDrillDialog.generateQuestions(
+                    java.util.List.of(waterItem), allRadicals, 1, new java.util.Random(11L));
+
+            AtomicReference<com.senkoje.presentation.view.RadicalQuickDrillDialog.DrillSessionContent> enDrillRef =
+                    new AtomicReference<>();
+            runOnFxThread(() -> {
+                container.getLocalizationManager().setLanguage("en");
+                var content = com.senkoje.presentation.view.RadicalQuickDrillDialog.buildContent(
+                        java.util.List.of(waterItem),
+                        container.getRadicalService(),
+                        container.getKanjiLookupService(),
+                        container.getDictionaryLookupService(),
+                        container.getTtsManager(),
+                        container.getLocalizationManager(),
+                        container.getThemeManager(),
+                        container.getBackgroundTaskExecutor(),
+                        null,
+                        null
+                );
+                content.startWithQuestions(singleWaterQuestion);
+
+                GridPane optionsGrid = content.getOptionsGrid();
+                assertEquals(2, optionsGrid.getColumnConstraints().size(),
+                        "optionsGrid must define 2 symmetric ColumnConstraints");
+                assertEquals(50.0, optionsGrid.getColumnConstraints().get(0).getPercentWidth(), 0.01);
+                assertEquals(50.0, optionsGrid.getColumnConstraints().get(1).getPercentWidth(), 0.01);
+
+                // Trả lời sai để kiểm tra chip missed radical ở màn hình tổng kết dùng nghĩa tiếng Anh ("Water"), không lộ "Thủy"
+                var q = singleWaterQuestion.getFirst();
+                int wrongIdx = (q.correctIndex() + 1) % q.options().size();
+                content.selectOption(wrongIdx);
+                content.advanceQuestion();
+                enDrillRef.set(content);
+                return null;
+            });
+
+            waitForFxCondition(() -> enDrillRef.get().isSessionFinished());
+
+            runOnFxThread(() -> {
+                FlowPane missedPane = (FlowPane) enDrillRef.get().root().lookup("#drillSummaryMissedPane");
+                assertEquals(1, missedPane.getChildren().size());
+                Button missedChip = (Button) missedPane.getChildren().getFirst();
+                assertNotNull(missedChip.getTooltip());
+                String tooltipText = missedChip.getTooltip().getText();
+                assertTrue(tooltipText.contains("Water"),
+                        "Missed radical tooltip in EN locale must use English meaning: " + tooltipText);
+                assertFalse(tooltipText.contains("Thủy"),
+                        "Missed radical tooltip in EN locale must not leak Vietnamese Sino-Vietnamese: " + tooltipText);
+                return null;
+            });
+
+            // 3. Xác minh RadicalDetailWindow ẩn sạch nút Thêm vào bộ thẻ khi onAddToDeck == null
+            try {
+                runOnFxThread(() -> {
+                    RadicalDetailWindow.closeAllOpenWindows();
+                    var handle = RadicalDetailWindow.show(
+                            null,
+                            waterItem,
+                            container.getRadicalService(),
+                            container.getKanjiLookupService(),
+                            container.getDictionaryLookupService(),
+                            container.getTtsManager(),
+                            container.getLocalizationManager(),
+                            container.getThemeManager(),
+                            container.getBackgroundTaskExecutor(),
+                            null,
+                            null
+                    );
+                    Button detachedAddBtn = (Button) handle.stage().getScene().getRoot().lookup("#detachedAddToDeckButton");
+                    assertNotNull(detachedAddBtn);
+                    assertFalse(detachedAddBtn.isVisible() || detachedAddBtn.isManaged(),
+                            "Add-to-Deck button in RadicalDetailWindow must be hidden when onAddToDeck is null");
+                    return null;
+                });
+            } finally {
+                runOnFxThread(() -> {
+                    RadicalDetailWindow.closeAllOpenWindows();
+                    return null;
+                });
+            }
+        }
+    }
+
     private static void assertCenterLinesAligned(double tolerancePx, Region... nodes) {
         double firstCenterY = Double.NaN;
         for (Region node : nodes) {

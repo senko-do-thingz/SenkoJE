@@ -1735,6 +1735,8 @@ public class DictionaryController implements RefreshableView {
                         kanjiLookupService,
                         dictionaryLookupService,
                         ttsManager,
+                        deckService,
+                        cardService,
                         localizationManager,
                         themeManager,
                         backgroundTaskExecutor
@@ -1753,6 +1755,8 @@ public class DictionaryController implements RefreshableView {
         loadKanjiExampleWordsAsync(info.kanji());
         detailScrollPane.setVvalue(0.0);
         MotionHelper.animateContentSwap(kanjiDetailContentBox);
+        // Đồng bộ tức thì minWidth theo KanjiStrokeOrderView để không cắt mép phải bảng luyện viết ở 1280x720
+        SakuraHoverEffectHelper.syncScrollPaneMinWidthToContent(detailScrollPane, detailHostPane, 380.0);
         SakuraHoverEffectHelper.scheduleScrollPaneMinWidthSync(detailScrollPane, detailHostPane, 380.0);
     }
 
@@ -2018,6 +2022,7 @@ public class DictionaryController implements RefreshableView {
         populateKanjiChips(entry);
         detailScrollPane.setVvalue(0.0);
         MotionHelper.animateContentSwap(detailContentBox);
+        SakuraHoverEffectHelper.syncScrollPaneMinWidthToContent(detailScrollPane, detailHostPane, 380.0);
         SakuraHoverEffectHelper.scheduleScrollPaneMinWidthSync(detailScrollPane, detailHostPane, 380.0);
     }
 
@@ -2178,6 +2183,8 @@ public class DictionaryController implements RefreshableView {
         }
         detailEmptyBox.setVisible(true);
         detailEmptyBox.setManaged(true);
+        SakuraHoverEffectHelper.syncScrollPaneMinWidthToContent(detailScrollPane, detailHostPane, 380.0);
+        SakuraHoverEffectHelper.scheduleScrollPaneMinWidthSync(detailScrollPane, detailHostPane, 380.0);
     }
 
     private void configureLanguageSelector() {

@@ -1,5 +1,7 @@
 package com.senkoje.presentation.component;
 
+import com.senkoje.application.service.CardService;
+import com.senkoje.application.service.DeckService;
 import com.senkoje.application.service.DictionaryLookupService;
 import com.senkoje.application.service.KanjiLookupService;
 import com.senkoje.application.service.RadicalService;
@@ -30,6 +32,8 @@ import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.stage.Window;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Tiện ích dựng chip liên kết hai chiều giữa Chữ Hán (Kanji) và 214 Bộ thủ Khang Hi:
@@ -38,6 +42,7 @@ import javafx.stage.Window;
  */
 public final class KanjiRadicalLinkChipHelper {
 
+    private static final Logger LOGGER = LoggerFactory.getLogger(KanjiRadicalLinkChipHelper.class);
     private static volatile Map<Integer, KangxiRadical> fallbackByNumber;
     private static volatile Map<String, KangxiRadical> fallbackByGlyph;
 
@@ -73,6 +78,41 @@ public final class KanjiRadicalLinkChipHelper {
             ThemeManager themeManager,
             BackgroundTaskExecutor backgroundTaskExecutor
     ) {
+        return populateRadicalChips(
+                targetPane,
+                info,
+                ownerSupplier,
+                radicalService,
+                kanjiLookupService,
+                dictionaryLookupService,
+                ttsManager,
+                null,
+                null,
+                localizationManager,
+                themeManager,
+                backgroundTaskExecutor
+        );
+    }
+
+    /**
+     * Đổ danh sách chip bộ thủ và thành phần cấu tạo của một chữ Hán vào {@link FlowPane},
+     * truyền kèm {@link DeckService} và {@link CardService} (nếu có) để nút Thêm vào bộ thẻ trong
+     * {@link RadicalDetailWindow} hoạt động đầy đủ khi người dùng nhấp mở bộ thủ từ chữ Hán.
+     */
+    public static boolean populateRadicalChips(
+            FlowPane targetPane,
+            KanjiInfo info,
+            Supplier<Window> ownerSupplier,
+            RadicalService radicalService,
+            KanjiLookupService kanjiLookupService,
+            DictionaryLookupService dictionaryLookupService,
+            TtsManager ttsManager,
+            DeckService deckService,
+            CardService cardService,
+            LocalizationManager localizationManager,
+            ThemeManager themeManager,
+            BackgroundTaskExecutor backgroundTaskExecutor
+    ) {
         if (targetPane == null || info == null) {
             return false;
         }
@@ -103,6 +143,8 @@ public final class KanjiRadicalLinkChipHelper {
                         kanjiLookupService,
                         dictionaryLookupService,
                         ttsManager,
+                        deckService,
+                        cardService,
                         localizationManager,
                         themeManager,
                         backgroundTaskExecutor
@@ -135,6 +177,8 @@ public final class KanjiRadicalLinkChipHelper {
                             kanjiLookupService,
                             dictionaryLookupService,
                             ttsManager,
+                            deckService,
+                            cardService,
                             localizationManager,
                             themeManager,
                             backgroundTaskExecutor
@@ -197,6 +241,8 @@ public final class KanjiRadicalLinkChipHelper {
             KanjiLookupService kanjiLookupService,
             DictionaryLookupService dictionaryLookupService,
             TtsManager ttsManager,
+            DeckService deckService,
+            CardService cardService,
             LocalizationManager localizationManager,
             ThemeManager themeManager,
             BackgroundTaskExecutor backgroundTaskExecutor
@@ -212,6 +258,8 @@ public final class KanjiRadicalLinkChipHelper {
         String displayName = viLocale ? radical.sinoVietnamese() : radical.meaningEn();
         if (radicalService != null && kanjiLookupService != null && themeManager != null
                 && backgroundTaskExecutor != null) {
+            Consumer<KangxiRadical> addToDeckCallback = RadicalDetailWindow.createAddToDeckCallback(
+                    ownerSupplier, deckService, cardService, localizationManager, themeManager, backgroundTaskExecutor);
             chip.setTooltip(new Tooltip(localizationManager.get(
                     "kanji.radicalChip.clickTooltip", radical.number(), displayName)));
             chip.setOnAction(event -> backgroundTaskExecutor.runAsync(
@@ -231,11 +279,11 @@ public final class KanjiRadicalLinkChipHelper {
                                 localizationManager,
                                 themeManager,
                                 backgroundTaskExecutor,
-                                null,
+                                addToDeckCallback,
                                 null
                         );
                     },
-                    error -> { }
+                    error -> LOGGER.warn("Failed to load radical #{} from Kanji radical chip", radical.number(), error)
             ));
             MotionHelper.installTactileFeedback(chip);
         } else {

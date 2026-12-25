@@ -481,6 +481,8 @@ public class MainShellController {
                         () -> navigateTo(NavigationSection.DASHBOARD)
                 );
                 studyController.setDictionaryLookupService(container.getDictionaryLookupService());
+                studyController.setRadicalService(container.getRadicalService());
+                studyController.setCardService(container.getCardService());
                 yield loadFxml("/fxml/study-workspace-view.fxml", studyController);
             }
             case READING_SANDBOX -> {
@@ -497,6 +499,7 @@ public class MainShellController {
                         container.getBackgroundTaskExecutor()
                 );
                 readingController.setDictionaryLookupService(container.getDictionaryLookupService());
+                readingController.setRadicalService(container.getRadicalService());
                 readingController.setAppSettingsService(container.getAppSettingsService());
                 yield loadFxml("/fxml/reading-sandbox-view.fxml", readingController);
             }
@@ -542,6 +545,7 @@ public class MainShellController {
                         this::openStudyForDeck
                 );
                 libraryController.setDictionaryLookupService(container.getDictionaryLookupService());
+                libraryController.setRadicalService(container.getRadicalService());
                 libraryController.setOpenBrowserHandler(this::openCardBrowserForDeck);
                 libraryController.setReviewStateRepository(container.getReviewStateRepository());
                 libraryController.setAppSettingsService(container.getAppSettingsService());
@@ -557,6 +561,8 @@ public class MainShellController {
                         container.getBackgroundTaskExecutor()
                 );
                 cardBrowserController.setDictionaryLookupService(container.getDictionaryLookupService());
+                cardBrowserController.setRadicalService(container.getRadicalService());
+                cardBrowserController.setTtsManager(container.getTtsManager());
                 cardBrowserController.setAppSettingsService(container.getAppSettingsService());
                 yield loadFxml("/fxml/card-browser-view.fxml", cardBrowserController);
             }

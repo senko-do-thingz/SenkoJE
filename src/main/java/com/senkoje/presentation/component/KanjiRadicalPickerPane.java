@@ -206,7 +206,10 @@ public class KanjiRadicalPickerPane extends VBox {
         String trimmed = glyph.trim();
         ToggleButton button = buttonsByGlyph.get(trimmed);
         boolean nextSelected = !selectedGlyphs.contains(trimmed);
-        if (button != null && !button.isDisable()) {
+        if (button != null && button.isDisable() && nextSelected) {
+            return;
+        }
+        if (button != null) {
             button.setSelected(nextSelected);
         }
         handleButtonToggle(trimmed, nextSelected);

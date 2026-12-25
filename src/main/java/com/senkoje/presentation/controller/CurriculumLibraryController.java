@@ -9,6 +9,7 @@ import com.senkoje.application.service.CurriculumLibraryService.PackInstallResul
 import com.senkoje.application.service.DeckService;
 import com.senkoje.application.service.DictionaryLookupService;
 import com.senkoje.application.service.KanjiLookupService;
+import com.senkoje.application.service.RadicalService;
 import com.senkoje.domain.model.CardExample;
 import com.senkoje.domain.model.CardType;
 import com.senkoje.domain.model.CurriculumPack;
@@ -85,6 +86,7 @@ public class CurriculumLibraryController implements RefreshableView {
     private final CurriculumLibraryService curriculumLibraryService;
     private final KanjiLookupService kanjiLookupService;
     private DictionaryLookupService dictionaryLookupService;
+    private RadicalService radicalService;
     private final DeckService deckService;
     private final CardService cardService;
     private final TtsManager ttsManager;
@@ -1698,6 +1700,13 @@ public class CurriculumLibraryController implements RefreshableView {
         this.dictionaryLookupService = dictionaryLookupService;
     }
 
+    /**
+     * Gắn tùy chọn dịch vụ 214 Bộ thủ Khang Hi để hộp thoại KanjiDetailDialog mở từ Thư viện có liên kết bộ thủ.
+     */
+    public void setRadicalService(RadicalService radicalService) {
+        this.radicalService = radicalService;
+    }
+
     private void openKanjiInspector(String kanjiChar) {
         if (kanjiLookupService == null || kanjiChar == null || kanjiChar.isBlank()) {
             return;
@@ -1710,7 +1719,11 @@ public class CurriculumLibraryController implements RefreshableView {
                 localizationManager,
                 themeManager,
                 backgroundTaskExecutor,
-                dictionaryLookupService
+                dictionaryLookupService,
+                radicalService,
+                ttsManager,
+                deckService,
+                cardService
         );
     }
 

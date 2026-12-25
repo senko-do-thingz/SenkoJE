@@ -7,6 +7,8 @@ import com.senkoje.application.service.CardService;
 import com.senkoje.application.service.DeckService;
 import com.senkoje.application.service.DictionaryLookupService;
 import com.senkoje.application.service.KanjiLookupService;
+import com.senkoje.application.service.RadicalService;
+import com.senkoje.infrastructure.tts.TtsManager;
 import com.senkoje.domain.model.Card;
 import com.senkoje.domain.model.CardExample;
 import com.senkoje.domain.model.CardMeaning;
@@ -82,6 +84,8 @@ public class CardBrowserController implements RefreshableView {
     private final CardService cardService;
     private final KanjiLookupService kanjiLookupService;
     private DictionaryLookupService dictionaryLookupService;
+    private RadicalService radicalService;
+    private TtsManager ttsManager;
     private AppSettingsService appSettingsService;
     private final LocalizationManager localizationManager;
     private final ThemeManager themeManager;
@@ -194,6 +198,20 @@ public class CardBrowserController implements RefreshableView {
      */
     public void setDictionaryLookupService(DictionaryLookupService dictionaryLookupService) {
         this.dictionaryLookupService = dictionaryLookupService;
+    }
+
+    /**
+     * Gắn tùy chọn dịch vụ 214 Bộ thủ Khang Hi để hộp thoại KanjiDetailDialog hiển thị chip bộ thủ có thể nhấp.
+     */
+    public void setRadicalService(RadicalService radicalService) {
+        this.radicalService = radicalService;
+    }
+
+    /**
+     * Gắn tùy chọn trình phát âm TTS để hộp thoại KanjiDetailDialog phát âm các từ vựng ví dụ.
+     */
+    public void setTtsManager(TtsManager ttsManager) {
+        this.ttsManager = ttsManager;
     }
 
     /**
@@ -821,6 +839,10 @@ public class CardBrowserController implements RefreshableView {
                         this::getWindow,
                         kanjiLookupService,
                         dictionaryLookupService,
+                        radicalService,
+                        ttsManager,
+                        deckService,
+                        cardService,
                         localizationManager,
                         themeManager,
                         backgroundTaskExecutor

@@ -17,8 +17,10 @@ import com.senkoje.domain.model.DictionarySearchQuery;
 import com.senkoje.domain.model.DictionarySearchResult;
 import com.senkoje.domain.model.KanjiDataSource;
 import com.senkoje.domain.model.KanjiInfo;
+import com.senkoje.domain.model.KanjiSearchFilter;
 import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.infrastructure.dictionary.OfflineDictionaryDatasetLoader;
+import com.senkoje.infrastructure.kanji.OfflineKanjiDatasetService;
 import com.senkoje.infrastructure.tts.TtsManager;
 import com.senkoje.infrastructure.tts.TtsPlaybackResult;
 import com.senkoje.presentation.component.TtsSpeedSelector;
@@ -71,9 +73,18 @@ import javafx.util.StringConverter;
 public class DictionaryController implements RefreshableView {
 
     public static final String LEVEL_ALL = "ALL";
+    public static final String GRADE_ALL = "ALL";
+    public static final String STROKE_ALL = "ALL";
+    public static final String STROKE_20_PLUS = "20+";
     private static final List<String> JA_LEVELS = List.of(LEVEL_ALL, "N5", "N4", "N3", "N2", "N1");
     private static final List<String> EN_LEVELS = List.of(LEVEL_ALL, "A1", "A2", "B1", "B2", "C1", "C2");
-    private static final int KANJI_SEARCH_LIMIT = 50;
+    private static final List<String> KANJI_GRADES = List.of(GRADE_ALL, "1", "2", "3", "4", "5", "6", "8");
+    private static final List<String> KANJI_STROKES = List.of(
+            STROKE_ALL, "1", "2", "3", "4", "5", "6", "7", "8", "9", "10",
+            "11", "12", "13", "14", "15", "16", "17", "18", "19", STROKE_20_PLUS
+    );
+    private static final int KANJI_SEARCH_LIMIT = KanjiSearchFilter.DEFAULT_SEARCH_LIMIT;
+    private static final int KANJI_BROWSE_LIMIT = KanjiSearchFilter.DEFAULT_BROWSE_LIMIT;
 
     /**
      * Chế độ tra cứu trong màn hình Từ điển: tiếng Nhật (JA), chữ Hán (KANJI) hoặc tiếng Anh (EN).
@@ -127,6 +138,18 @@ public class DictionaryController implements RefreshableView {
 
     @FXML
     private ComboBox<String> levelFilterComboBox;
+
+    @FXML
+    private HBox kanjiFilterBar;
+
+    @FXML
+    private Label kanjiFilterHeadingLabel;
+
+    @FXML
+    private ComboBox<String> kanjiGradeFilterComboBox;
+
+    @FXML
+    private ComboBox<String> kanjiStrokeFilterComboBox;
 
     @FXML
     private TextField searchField;
@@ -390,6 +413,7 @@ public class DictionaryController implements RefreshableView {
         configureTtsSpeedSelector();
         configureLanguageSelector();
         configureLevelFilterSelector();
+        configureKanjiBrowseFilters();
         configureResultsListView();
         configureKanjiResultsListView();
         configureEnglishMeaningToggles();
@@ -460,10 +484,7 @@ public class DictionaryController implements RefreshableView {
         }
 
         if (activeLang == TargetLanguage.EN) {
-            kanjiResultsListView.setVisible(false);
-            kanjiResultsListView.setManaged(false);
-            resultsListView.setVisible(true);
-            resultsListView.setManaged(true);
+            updateResultsListVisibility(SearchMode.EN);
             renderQueryKanjiStrip(List.of());
             if (kanjiSectionBox != null) {
                 kanjiSectionBox.setVisible(false);
@@ -473,6 +494,8 @@ public class DictionaryController implements RefreshableView {
                 kanjiDetailContentBox.setVisible(false);
                 kanjiDetailContentBox.setManaged(false);
             }
+        } else {
+            updateResultsListVisibility(getSelectedSearchMode());
         }
 
         if (languageChanged) {
@@ -578,7 +601,8 @@ public class DictionaryController implements RefreshableView {
     @FXML
     public void handleSearch() {
         String rawQuery = searchField.getText();
-        if (rawQuery == null || rawQuery.isBlank()) {
+        SearchMode mode = getSelectedSearchMode();
+        if (mode != SearchMode.KANJI && (rawQuery == null || rawQuery.isBlank())) {
             searchSequence.incrementAndGet();
             lastSearchResult = null;
             selectedEntry = null;
@@ -596,7 +620,6 @@ public class DictionaryController implements RefreshableView {
             return;
         }
 
-        SearchMode mode = getSelectedSearchMode();
         String selectedLevel = getSelectedLevelFilter();
         String effectiveLevel = LEVEL_ALL.equals(selectedLevel) ? null : selectedLevel;
         long requestId = searchSequence.incrementAndGet();
@@ -604,18 +627,19 @@ public class DictionaryController implements RefreshableView {
         showLocalizedStatus("dictionary.status.searching", false);
 
         if (mode == SearchMode.KANJI) {
+            KanjiSearchFilter filter = buildKanjiSearchFilter(rawQuery);
             updateRelaxedHintVisibility(false);
             renderQueryKanjiStrip(List.of());
             backgroundTaskExecutor.runAsync(
                     () -> kanjiLookupService == null
                             ? List.<KanjiInfo>of()
-                            : kanjiLookupService.searchKanji(rawQuery, effectiveLevel, KANJI_SEARCH_LIMIT),
+                            : kanjiLookupService.searchKanji(filter),
                     kanjiResults -> {
                         if (requestId != searchSequence.get()) {
                             return;
                         }
                         setLoading(false);
-                        applyKanjiModeResults(rawQuery, kanjiResults);
+                        applyKanjiModeResults(filter, kanjiResults);
                     },
                     error -> {
                         if (requestId != searchSequence.get()) {
@@ -850,6 +874,7 @@ public class DictionaryController implements RefreshableView {
 
         if (currentMode == SearchMode.KANJI) {
             String excludeKanji = selectedKanjiInfo != null ? selectedKanjiInfo.kanji() : null;
+            KanjiSearchFilter randomFilter = buildKanjiSearchFilter("", KanjiSearchFilter.MAX_LIMIT);
             long requestId = searchSequence.incrementAndGet();
             setLoading(true);
             showLocalizedStatus("dictionary.kanji.pickingRandom", false);
@@ -857,7 +882,7 @@ public class DictionaryController implements RefreshableView {
             backgroundTaskExecutor.runAsync(
                     () -> kanjiLookupService == null
                             ? Optional.<KanjiInfo>empty()
-                            : kanjiLookupService.pickRandomKanji(effectiveLevel, excludeKanji),
+                            : kanjiLookupService.pickRandomKanji(randomFilter, excludeKanji),
                     kanjiOpt -> {
                         if (requestId != searchSequence.get()) {
                             return;
@@ -978,6 +1003,7 @@ public class DictionaryController implements RefreshableView {
         searchSequence.incrementAndGet();
         ttsPlaybackGeneration.incrementAndGet();
         searchField.clear();
+        resetKanjiBrowseFiltersSilently();
         lastSearchResult = null;
         selectedEntry = null;
         lastQueryKanjiMatches = List.of();
@@ -1205,6 +1231,77 @@ public class DictionaryController implements RefreshableView {
         return levelFilterComboBox;
     }
 
+    public ComboBox<String> getKanjiGradeFilterComboBox() {
+        return kanjiGradeFilterComboBox;
+    }
+
+    public ComboBox<String> getKanjiStrokeFilterComboBox() {
+        return kanjiStrokeFilterComboBox;
+    }
+
+    /**
+     * Xây dựng bộ lọc tìm kiếm hoặc duyệt chữ Hán {@link KanjiSearchFilter} từ trạng thái thanh công cụ hiện tại.
+     *
+     * @param rawQuery chuỗi từ khóa người dùng nhập (có thể rỗng khi duyệt)
+     * @return bản ghi bộ lọc chữ Hán tương ứng
+     */
+    public KanjiSearchFilter buildKanjiSearchFilter(String rawQuery) {
+        String normalized = rawQuery == null ? "" : rawQuery.trim();
+        int limit = normalized.isEmpty() ? KANJI_BROWSE_LIMIT : KANJI_SEARCH_LIMIT;
+        return buildKanjiSearchFilter(normalized, limit);
+    }
+
+    private KanjiSearchFilter buildKanjiSearchFilter(String rawQuery, int limit) {
+        Integer jlptLevel = OfflineKanjiDatasetService.parseJlptLevel(getSelectedLevelFilter());
+        Integer grade = parseSelectedKanjiGrade();
+        Integer minStrokes = null;
+        Integer maxStrokes = null;
+        String strokeValue = getSelectedKanjiStrokeFilter();
+        if (STROKE_20_PLUS.equals(strokeValue)) {
+            minStrokes = 20;
+        } else if (!STROKE_ALL.equals(strokeValue)) {
+            try {
+                int parsed = Integer.parseInt(strokeValue);
+                if (parsed >= 1) {
+                    minStrokes = parsed;
+                    maxStrokes = parsed;
+                }
+            } catch (NumberFormatException ignored) {
+                // Bỏ qua giá trị số nét không hợp lệ
+            }
+        }
+        return new KanjiSearchFilter(rawQuery, jlptLevel, grade, minStrokes, maxStrokes, List.of(), limit);
+    }
+
+    private Integer parseSelectedKanjiGrade() {
+        String gradeValue = getSelectedKanjiGradeFilter();
+        if (GRADE_ALL.equals(gradeValue)) {
+            return null;
+        }
+        try {
+            int parsed = Integer.parseInt(gradeValue);
+            return (parsed >= 1 && parsed <= 8) ? parsed : null;
+        } catch (NumberFormatException ignored) {
+            return null;
+        }
+    }
+
+    private String getSelectedKanjiGradeFilter() {
+        if (kanjiGradeFilterComboBox == null) {
+            return GRADE_ALL;
+        }
+        String value = kanjiGradeFilterComboBox.getValue();
+        return (value == null || value.isBlank()) ? GRADE_ALL : value;
+    }
+
+    private String getSelectedKanjiStrokeFilter() {
+        if (kanjiStrokeFilterComboBox == null) {
+            return STROKE_ALL;
+        }
+        String value = kanjiStrokeFilterComboBox.getValue();
+        return (value == null || value.isBlank()) ? STROKE_ALL : value;
+    }
+
     public FlowPane getKanjiChipsPane() {
         return kanjiChipsPane;
     }
@@ -1333,20 +1430,29 @@ public class DictionaryController implements RefreshableView {
         displayEntryDetails(entries.getFirst());
     }
 
-    private void applyKanjiModeResults(String rawQuery, List<KanjiInfo> kanjiResults) {
+    private void applyKanjiModeResults(KanjiSearchFilter filter, List<KanjiInfo> kanjiResults) {
         hasKanjiModeSearched = true;
         lastKanjiModeResults = kanjiResults == null ? List.of() : List.copyOf(kanjiResults);
         kanjiResultsListView.getItems().setAll(lastKanjiModeResults);
         updateListPlaceholder(true);
 
+        boolean isBrowse = filter == null || filter.isBlankQuery();
         if (lastKanjiModeResults.isEmpty()) {
             selectedKanjiInfo = null;
             showEmptyDetailState();
-            showLocalizedStatus("dictionary.kanji.noResults", false, rawQuery);
+            if (isBrowse) {
+                showLocalizedStatus("dictionary.kanji.browseNoResults", false);
+            } else {
+                showLocalizedStatus("dictionary.kanji.noResults", false, filter.rawQuery());
+            }
             return;
         }
 
-        showLocalizedStatus("dictionary.kanji.resultCount", false, lastKanjiModeResults.size());
+        if (isBrowse) {
+            showLocalizedStatus("dictionary.kanji.browseCount", false, lastKanjiModeResults.size());
+        } else {
+            showLocalizedStatus("dictionary.kanji.resultCount", false, lastKanjiModeResults.size());
+        }
         kanjiResultsListView.getSelectionModel().selectFirst();
         displayKanjiDetails(lastKanjiModeResults.getFirst());
     }
@@ -1894,6 +2000,7 @@ public class DictionaryController implements RefreshableView {
             ttsPlaybackGeneration.incrementAndGet();
             updateResultsListVisibility(newMode);
             populateLevelOptionsForMode(newMode, LEVEL_ALL);
+            resetKanjiBrowseFiltersSilently();
             updatePromptAndPlaceholder();
             renderQueryKanjiStrip(List.of());
             String currentText = searchField.getText();
@@ -1921,6 +2028,10 @@ public class DictionaryController implements RefreshableView {
         resultsListView.setManaged(!isKanji);
         kanjiResultsListView.setVisible(isKanji);
         kanjiResultsListView.setManaged(isKanji);
+        if (kanjiFilterBar != null) {
+            kanjiFilterBar.setVisible(isKanji);
+            kanjiFilterBar.setManaged(isKanji);
+        }
         if (searchOnlineButton != null) {
             searchOnlineButton.setVisible(true);
             searchOnlineButton.setManaged(true);
@@ -1968,11 +2079,95 @@ public class DictionaryController implements RefreshableView {
             if (updatingSelectors || newVal == null || Objects.equals(oldVal, newVal)) {
                 return;
             }
+            if (getSelectedSearchMode() == SearchMode.KANJI) {
+                // Ở chế độ Kanji, thay đổi bộ lọc JLPT sẽ tự động duyệt danh sách ngay cả khi ô tìm kiếm trống
+                handleSearch();
+                return;
+            }
             String currentText = searchField.getText();
             if (currentText != null && !currentText.isBlank()) {
                 handleSearch();
             }
         });
+    }
+
+    private void configureKanjiBrowseFilters() {
+        if (kanjiGradeFilterComboBox != null) {
+            kanjiGradeFilterComboBox.getItems().setAll(KANJI_GRADES);
+            kanjiGradeFilterComboBox.setValue(GRADE_ALL);
+            kanjiGradeFilterComboBox.setConverter(new StringConverter<>() {
+                @Override
+                public String toString(String gradeCode) {
+                    if (gradeCode == null || GRADE_ALL.equals(gradeCode)) {
+                        return localizationManager.get("dictionary.kanji.filter.gradeAll");
+                    }
+                    if ("8".equals(gradeCode)) {
+                        return localizationManager.get("dictionary.kanji.filter.gradeSecondary");
+                    }
+                    return localizationManager.get("dictionary.kanji.grade", gradeCode);
+                }
+
+                @Override
+                public String fromString(String string) {
+                    return null;
+                }
+            });
+            kanjiGradeFilterComboBox.valueProperty().addListener((obs, oldVal, newVal) -> {
+                if (updatingSelectors || newVal == null || Objects.equals(oldVal, newVal)) {
+                    return;
+                }
+                if (getSelectedSearchMode() == SearchMode.KANJI) {
+                    handleSearch();
+                }
+            });
+            MotionHelper.installSmoothDropdown(kanjiGradeFilterComboBox);
+        }
+
+        if (kanjiStrokeFilterComboBox != null) {
+            kanjiStrokeFilterComboBox.getItems().setAll(KANJI_STROKES);
+            kanjiStrokeFilterComboBox.setValue(STROKE_ALL);
+            kanjiStrokeFilterComboBox.setConverter(new StringConverter<>() {
+                @Override
+                public String toString(String strokeCode) {
+                    if (strokeCode == null || STROKE_ALL.equals(strokeCode)) {
+                        return localizationManager.get("dictionary.kanji.filter.strokesAll");
+                    }
+                    if (STROKE_20_PLUS.equals(strokeCode)) {
+                        return localizationManager.get("dictionary.kanji.filter.strokes20Plus");
+                    }
+                    return localizationManager.get("dictionary.kanji.strokes", strokeCode);
+                }
+
+                @Override
+                public String fromString(String string) {
+                    return null;
+                }
+            });
+            kanjiStrokeFilterComboBox.valueProperty().addListener((obs, oldVal, newVal) -> {
+                if (updatingSelectors || newVal == null || Objects.equals(oldVal, newVal)) {
+                    return;
+                }
+                if (getSelectedSearchMode() == SearchMode.KANJI) {
+                    handleSearch();
+                }
+            });
+            MotionHelper.installSmoothDropdown(kanjiStrokeFilterComboBox);
+        }
+    }
+
+    private void resetKanjiBrowseFiltersSilently() {
+        boolean previous = updatingSelectors;
+        updatingSelectors = true;
+        try {
+            if (kanjiGradeFilterComboBox != null) {
+                kanjiGradeFilterComboBox.setValue(GRADE_ALL);
+            }
+            if (kanjiStrokeFilterComboBox != null) {
+                kanjiStrokeFilterComboBox.setValue(STROKE_ALL);
+            }
+        } finally {
+            updatingSelectors = previous;
+        }
     }
 
     private void populateLevelOptionsForMode(SearchMode mode, String desiredValue) {
@@ -2032,6 +2227,9 @@ public class DictionaryController implements RefreshableView {
         localizationManager.bind(kanjiDetailOnyomiHeadingLabel, "dictionary.kanji.onyomi");
         localizationManager.bind(kanjiDetailKunyomiHeadingLabel, "dictionary.kanji.kunyomi");
         localizationManager.bind(kanjiDetailRadicalsHeadingLabel, "dictionary.kanji.radicals");
+        if (kanjiFilterHeadingLabel != null) {
+            localizationManager.bind(kanjiFilterHeadingLabel, "dictionary.kanji.filter.heading");
+        }
         if (kanjiExampleWordsHeadingLabel != null) {
             localizationManager.bind(kanjiExampleWordsHeadingLabel, "dictionary.kanji.exampleWords");
         }
@@ -2050,6 +2248,8 @@ public class DictionaryController implements RefreshableView {
         SakuraHoverEffectHelper.scheduleScrollPaneMinWidthSync(detailScrollPane, detailHostPane, 380.0);
         SearchMode currentMode = getSelectedSearchMode();
         String currentLevel = getSelectedLevelFilter();
+        String currentGrade = getSelectedKanjiGradeFilter();
+        String currentStroke = getSelectedKanjiStrokeFilter();
         updatingSelectors = true;
         try {
             if (appSettingsService != null) {
@@ -2071,6 +2271,14 @@ public class DictionaryController implements RefreshableView {
             List<String> levels = currentMode == SearchMode.EN ? EN_LEVELS : JA_LEVELS;
             levelFilterComboBox.getItems().setAll(levels);
             levelFilterComboBox.setValue(levels.contains(currentLevel) ? currentLevel : LEVEL_ALL);
+            if (kanjiGradeFilterComboBox != null) {
+                kanjiGradeFilterComboBox.getItems().setAll(KANJI_GRADES);
+                kanjiGradeFilterComboBox.setValue(KANJI_GRADES.contains(currentGrade) ? currentGrade : GRADE_ALL);
+            }
+            if (kanjiStrokeFilterComboBox != null) {
+                kanjiStrokeFilterComboBox.getItems().setAll(KANJI_STROKES);
+                kanjiStrokeFilterComboBox.setValue(KANJI_STROKES.contains(currentStroke) ? currentStroke : STROKE_ALL);
+            }
         } finally {
             updatingSelectors = false;
         }

@@ -2,6 +2,7 @@ package com.senkoje.application.service;
 
 import com.senkoje.domain.model.KanjiDataSource;
 import com.senkoje.domain.model.KanjiInfo;
+import com.senkoje.domain.model.KanjiSearchFilter;
 import com.senkoje.domain.repository.KanjiCacheRepository;
 import com.senkoje.infrastructure.kanji.OfflineKanjiDatasetService;
 import com.senkoje.infrastructure.kanji.OnlineKanjiApiClient;
@@ -116,7 +117,7 @@ public class KanjiLookupService {
 
     /**
      * Tìm kiếm toàn bộ 2.136 chữ Jouyou Kanji ngoại tuyến cùng các chữ Hán ngoài Jouyou đã lưu đệm trong kanji_cache
-     * theo ký tự Kanji, Hán-Việt (có hoặc không dấu), On/Kun (Kana hoặc Romaji) hoặc nghĩa Việt/Anh.
+     * theo ký tự Kanji, Hán-Việt (có hoặc không dấu), On/Kun (Kana hoặc Romaji), bộ thủ hoặc nghĩa Việt/Anh.
      *
      * @param rawQuery từ khóa tìm kiếm
      * @param levelFilter lọc JLPT N5-N1 (hoặc null/ALL)
@@ -127,25 +128,52 @@ public class KanjiLookupService {
         if (rawQuery == null || rawQuery.isBlank() || limit <= 0) {
             return List.of();
         }
-        List<KanjiInfo> offlineResults = offlineDatasetService.searchKanji(rawQuery, levelFilter, limit);
+        KanjiSearchFilter filter = new KanjiSearchFilter(
+                rawQuery,
+                OfflineKanjiDatasetService.parseJlptLevel(levelFilter),
+                null,
+                null,
+                null,
+                List.of(),
+                limit
+        );
+        return searchKanji(filter);
+    }
+
+    /**
+     * Tìm kiếm hoặc duyệt chữ Hán (bao gồm duyệt khi từ khóa trống) trên cả tập 2.136 Jouyou Kanji ngoại tuyến
+     * và các chữ Hán ngoài Jouyou đã lưu đệm trong bảng kanji_cache.
+     *
+     * @param filter bộ lọc tìm kiếm hoặc duyệt chữ Hán có cấu trúc
+     * @return danh sách bất biến các chữ Hán phù hợp
+     */
+    public List<KanjiInfo> searchKanji(KanjiSearchFilter filter) {
+        if (filter == null) {
+            return List.of();
+        }
+        List<KanjiInfo> offlineResults = offlineDatasetService.searchKanji(filter);
         List<KanjiInfo> cachedEntries = kanjiCacheRepository.findAll();
         if (cachedEntries.isEmpty()) {
             return offlineResults;
         }
 
-        Integer targetJlpt = OfflineKanjiDatasetService.parseJlptLevel(levelFilter);
         List<ScoredCachedKanji> cachedMatches = new ArrayList<>();
         for (KanjiInfo cached : cachedEntries) {
             // Bỏ qua chữ thuộc tập Jouyou vì đã được lập chỉ mục và xếp hạng sẵn trong offlineResults
             if (offlineDatasetService.findByKanji(cached.kanji()).isPresent()) {
                 continue;
             }
-            if (targetJlpt != null && !targetJlpt.equals(cached.jlptLevel())) {
+            KanjiInfo enriched = attachOfflineEnrichment(cached);
+            if (!filter.matchesMetadata(enriched)) {
                 continue;
             }
-            int score = offlineDatasetService.scoreMatch(cached, rawQuery);
-            if (score > 0) {
-                cachedMatches.add(new ScoredCachedKanji(attachOfflineEnrichment(cached), score));
+            if (filter.isBlankQuery()) {
+                cachedMatches.add(new ScoredCachedKanji(enriched, 1));
+            } else {
+                int score = offlineDatasetService.scoreMatch(enriched, filter.rawQuery());
+                if (score > 0) {
+                    cachedMatches.add(new ScoredCachedKanji(enriched, score));
+                }
             }
         }
         if (cachedMatches.isEmpty()) {
@@ -154,7 +182,8 @@ public class KanjiLookupService {
 
         cachedMatches.sort(Comparator
                 .comparingInt(ScoredCachedKanji::score).reversed()
-                .thenComparingInt(item -> item.info().strokes()));
+                .thenComparingInt(item -> item.info().strokes())
+                .thenComparing(item -> item.info().kanji()));
 
         Map<String, KanjiInfo> merged = new LinkedHashMap<>();
         // Ưu tiên đặt các chữ ngoài Jouyou khớp chính xác ký tự Kanji lên đầu danh sách
@@ -172,6 +201,7 @@ public class KanjiLookupService {
             }
         }
 
+        int limit = filter.limit();
         List<KanjiInfo> result = new ArrayList<>(Math.min(limit, merged.size()));
         for (KanjiInfo item : merged.values()) {
             if (result.size() >= limit) {
@@ -191,10 +221,30 @@ public class KanjiLookupService {
      * @return thông tin chữ Hán ngẫu nhiên kèm dữ liệu nét viết SVG nếu có
      */
     public Optional<KanjiInfo> pickRandomKanji(String levelFilter, String excludeKanji) {
-        Integer targetJlpt = OfflineKanjiDatasetService.parseJlptLevel(levelFilter);
+        KanjiSearchFilter filter = new KanjiSearchFilter(
+                "",
+                OfflineKanjiDatasetService.parseJlptLevel(levelFilter),
+                null,
+                null,
+                null,
+                List.of(),
+                KanjiSearchFilter.MAX_LIMIT
+        );
+        return pickRandomKanji(filter, excludeKanji);
+    }
+
+    /**
+     * Chọn ngẫu nhiên một chữ Hán trong tập Jouyou Kanji ngoại tuyến thỏa mãn toàn bộ bộ lọc
+     * (JLPT, khối lớp, số nét và thành phần bộ thủ), tránh lặp lại chữ vừa hiển thị nếu có thể.
+     *
+     * @param filter bộ lọc siêu dữ liệu cần áp dụng (có thể null để chọn toàn bộ Jouyou)
+     * @param excludeKanji ký tự chữ Hán cần tránh lặp lại (có thể null)
+     * @return thông tin chữ Hán ngẫu nhiên kèm dữ liệu nét viết SVG nếu có
+     */
+    public Optional<KanjiInfo> pickRandomKanji(KanjiSearchFilter filter, String excludeKanji) {
         List<KanjiInfo> candidates = new ArrayList<>();
         for (KanjiInfo info : offlineDatasetService.findAll()) {
-            if (targetJlpt == null || targetJlpt.equals(info.jlptLevel())) {
+            if (filter == null || filter.matchesMetadata(info)) {
                 candidates.add(info);
             }
         }

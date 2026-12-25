@@ -45,6 +45,15 @@
                 onAction="#handleRandomWord"/>
     </HBox>
 
+    <HBox fx:id="kanjiFilterBar" spacing="10" alignment="CENTER_LEFT"
+          styleClass="dictionary-kanji-filter-bar"
+          visible="false" managed="false">
+        <Label fx:id="kanjiFilterHeadingLabel" styleClass="dictionary-sub-heading" minWidth="-Infinity"/>
+        <ComboBox fx:id="kanjiGradeFilterComboBox" minWidth="148" prefWidth="166"/>
+        <ComboBox fx:id="kanjiStrokeFilterComboBox" minWidth="144" prefWidth="162"/>
+        <Region HBox.hgrow="ALWAYS"/>
+    </HBox>
+
     <HBox fx:id="statusBar" spacing="10" alignment="CENTER_LEFT">
         <ProgressIndicator fx:id="loadingIndicator" maxWidth="16" maxHeight="16"
                            visible="false" managed="false"/>

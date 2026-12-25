@@ -804,6 +804,84 @@ class DictionaryControllerUiTest {
         }
     }
 
+    @Test
+    void shouldBrowseKanjiWithEmptyQueryUsingJlptGradeAndStrokeFilters(@TempDir Path tempDir) throws Exception {
+        Path dbPath = tempDir.resolve("dictionary-ui-kanji-browse.db");
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                dbPath,
+                new AppDataPathResolver(),
+                Clock.system(ApplicationContainer.DEFAULT_TIMEZONE)
+        )) {
+            LoadedDictionaryView loaded = runOnFxThread(() -> {
+                container.getLocalizationManager().setLanguage("vi");
+                return loadDictionaryView(container);
+            });
+            DictionaryController controller = loaded.controller();
+            Parent root = loaded.root();
+
+            // 1. Ở chế độ JA, thanh lọc Kanji (Grade / Strokes) phải ẩn hoàn toàn
+            runOnFxThread(() -> {
+                Node kanjiFilterBar = root.lookup("#kanjiFilterBar");
+                assertNotNull(kanjiFilterBar, "kanjiFilterBar must exist in dictionary-view.fxml");
+                assertFalse(kanjiFilterBar.isVisible() || kanjiFilterBar.isManaged(),
+                        "kanjiFilterBar must be hidden in JA mode");
+
+                // 2. Chuyển sang SearchMode.KANJI -> thanh lọc Kanji hiện lên, chọn N5 với ô tìm kiếm rỗng
+                controller.setSearchMode(DictionaryController.SearchMode.KANJI);
+                assertTrue(kanjiFilterBar.isVisible() && kanjiFilterBar.isManaged(),
+                        "kanjiFilterBar must be visible in KANJI mode");
+                controller.getLevelFilterComboBox().setValue("N5");
+                return null;
+            });
+            waitUntil(() -> !controller.getKanjiResultsListView().getItems().isEmpty()
+                    && controller.getKanjiResultsListView().getItems().stream()
+                            .allMatch(info -> Integer.valueOf(5).equals(info.jlptLevel())));
+
+            // 3. Kết hợp thêm bộ lọc 4 nét -> tất cả kết quả phải là N5 và có đúng 4 nét
+            runOnFxThread(() -> {
+                controller.getKanjiStrokeFilterComboBox().setValue("4");
+                return null;
+            });
+            waitUntil(() -> !controller.getKanjiResultsListView().getItems().isEmpty()
+                    && controller.getKanjiResultsListView().getItems().stream()
+                            .allMatch(info -> Integer.valueOf(5).equals(info.jlptLevel()) && info.strokes() == 4));
+
+            // 4. Lọc theo khối lớp 1 (Grade 1) + đặt lại JLPT về ALL và Số nét về ALL
+            runOnFxThread(() -> {
+                controller.getLevelFilterComboBox().setValue(DictionaryController.LEVEL_ALL);
+                controller.getKanjiStrokeFilterComboBox().setValue(DictionaryController.STROKE_ALL);
+                controller.getKanjiGradeFilterComboBox().setValue("1");
+                return null;
+            });
+            waitUntil(() -> controller.getKanjiResultsListView().getItems().size() == 80
+                    && controller.getKanjiResultsListView().getItems().stream()
+                            .allMatch(info -> Integer.valueOf(1).equals(info.grade())));
+
+            // 5. Đổi ngôn ngữ VI -> EN phải cập nhật nhãn bộ lọc Kanji trực tiếp
+            runOnFxThread(() -> {
+                container.getLocalizationManager().setLanguage("en");
+                Label filterHeading = (Label) root.lookup("#kanjiFilterHeadingLabel");
+                assertEquals(
+                        container.getLocalizationManager().get("dictionary.kanji.filter.heading"),
+                        filterHeading.getText()
+                );
+                assertEquals(
+                        container.getLocalizationManager().get("dictionary.kanji.grade", "1"),
+                        controller.getKanjiGradeFilterComboBox().getConverter().toString("1")
+                );
+                assertEquals(
+                        container.getLocalizationManager().get("dictionary.kanji.filter.gradeSecondary"),
+                        controller.getKanjiGradeFilterComboBox().getConverter().toString("8")
+                );
+                assertEquals(
+                        container.getLocalizationManager().get("dictionary.kanji.filter.strokes20Plus"),
+                        controller.getKanjiStrokeFilterComboBox().getConverter().toString(DictionaryController.STROKE_20_PLUS)
+                );
+                return null;
+            });
+        }
+    }
+
     private static LoadedDictionaryView loadDictionaryView(ApplicationContainer container) throws Exception {
         DictionaryController controller = new DictionaryController(
                 container.getDictionaryLookupService(),

@@ -56,6 +56,7 @@ public class SqliteReviewStateRepository implements ReviewStateRepository {
     @Override
     public List<ReviewState> findDueByDeckId(long deckId, Instant asOf) {
         Objects.requireNonNull(asOf, "asOf must not be null");
+        // Loại trừ thẻ trạng thái NEW khỏi danh sách đến hạn ngay cả khi dữ liệu cũ có due_at khác NULL
         String sql = """
                 SELECT rs.card_id, rs.state, rs.stability, rs.difficulty, rs.step, rs.due_at, rs.last_reviewed_at,
                        rs.scheduled_days, rs.elapsed_days, rs.repetitions, rs.lapses, rs.updated_at
@@ -63,6 +64,7 @@ public class SqliteReviewStateRepository implements ReviewStateRepository {
                 INNER JOIN cards c ON c.id = rs.card_id
                 WHERE c.deck_id = ?
                   AND c.suspended = 0
+                  AND rs.state != 'NEW'
                   AND rs.due_at IS NOT NULL
                   AND rs.due_at <= ?
                 ORDER BY rs.due_at ASC, rs.card_id ASC

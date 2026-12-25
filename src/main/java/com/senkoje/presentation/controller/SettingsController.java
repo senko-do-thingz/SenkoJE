@@ -326,6 +326,10 @@ public class SettingsController implements RefreshableView {
                 return;
             }
             updateActiveTabPane();
+            // Khi chuyển sang tab TTS, xóa bộ nhớ đệm và quét lại giọng đọc hệ điều hành mới nhất
+            if (newToggle == ttsTabButton && !loadingControls) {
+                refreshTtsVoicesOnTabActivation();
+            }
         });
         // Mặc định mở Tab 1 (Giao diện & Ngôn ngữ) khi người dùng truy cập màn hình Cài đặt
         appearanceTabButton.setSelected(true);
@@ -682,7 +686,8 @@ public class SettingsController implements RefreshableView {
             loadVoicesForProviderAsync(
                     loaded.tts().provider(),
                     loaded.tts().japaneseVoice(),
-                    loaded.tts().englishVoice()
+                    loaded.tts().englishVoice(),
+                    true
             );
         } finally {
             loadingControls = false;
@@ -870,7 +875,7 @@ public class SettingsController implements RefreshableView {
             if (!loadingControls && newVal != null) {
                 String currentJa = jaVoiceComboBox.getValue() == null ? "" : jaVoiceComboBox.getValue().id();
                 String currentEn = enVoiceComboBox.getValue() == null ? "" : enVoiceComboBox.getValue().id();
-                loadVoicesForProviderAsync(newVal, currentJa, currentEn);
+                loadVoicesForProviderAsync(newVal, currentJa, currentEn, true);
             }
         });
 
@@ -958,11 +963,36 @@ public class SettingsController implements RefreshableView {
         return option.displayName();
     }
 
-    private void loadVoicesForProviderAsync(String providerId, String savedJaVoice, String savedEnVoice) {
+    /**
+     * Xóa bộ nhớ đệm giọng đọc TTS và nạp lại danh sách giọng hệ điều hành khi người dùng mở tab TTS.
+     */
+    private void refreshTtsVoicesOnTabActivation() {
+        if (ttsManager == null) {
+            return;
+        }
+        String providerId = ttsProviderComboBox.getValue();
+        if (providerId == null || providerId.isBlank()) {
+            ttsManager.invalidateVoiceCache();
+            return;
+        }
+        String currentJa = jaVoiceComboBox.getValue() == null ? "" : jaVoiceComboBox.getValue().id();
+        String currentEn = enVoiceComboBox.getValue() == null ? "" : enVoiceComboBox.getValue().id();
+        loadVoicesForProviderAsync(providerId, currentJa, currentEn, true);
+    }
+
+    private void loadVoicesForProviderAsync(
+            String providerId,
+            String savedJaVoice,
+            String savedEnVoice,
+            boolean invalidateCache
+    ) {
         if (ttsManager == null) {
             applyVoiceChoices(jaVoiceComboBox, List.of(), savedJaVoice);
             applyVoiceChoices(enVoiceComboBox, List.of(), savedEnVoice);
             return;
+        }
+        if (invalidateCache) {
+            ttsManager.invalidateVoiceCache();
         }
         backgroundTaskExecutor.runAsync(
                 () -> new DetectedVoices(

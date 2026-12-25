@@ -1,6 +1,8 @@
 package com.senkoje.domain.repository;
 
 import com.senkoje.domain.model.StudySession;
+import com.senkoje.domain.model.TargetLanguage;
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 
@@ -40,6 +42,27 @@ public interface StudySessionRepository {
      * @return danh sách phiên học theo thứ tự thời gian giảm dần
      */
     List<StudySession> findRecent(int limit);
+
+    /**
+     * Lấy danh sách các phiên học gần nhất khớp ngôn ngữ mục tiêu theo giới hạn số lượng.
+     * Bao gồm cả phiên gắn bộ thẻ cụ thể lẫn phiên học toàn bộ bộ thẻ (deck_id IS NULL) thông qua nhật ký ôn tập.
+     *
+     * @param limit số phiên học tối đa cần lấy
+     * @param language ngôn ngữ mục tiêu cần lọc (JA hoặc EN)
+     * @return danh sách phiên học khớp ngôn ngữ theo thứ tự thời gian giảm dần
+     */
+    List<StudySession> findRecentByLanguage(int limit, TargetLanguage language);
+
+    /**
+     * Tính tổng thời lượng học tập (giây) của toàn bộ phiên học bắt đầu trong khoảng thời gian chỉ định,
+     * có thể lọc tùy chọn theo ngôn ngữ mục tiêu mà không bị giới hạn số phiên gần đây.
+     *
+     * @param startInclusive thời điểm bắt đầu (bao gồm)
+     * @param endExclusive thời điểm kết thúc (không bao gồm)
+     * @param languageFilter ngôn ngữ mục tiêu cần lọc (null để tính tổng trên mọi ngôn ngữ)
+     * @return tổng thời lượng học theo giây
+     */
+    int sumDurationSecondsBetween(Instant startInclusive, Instant endExclusive, TargetLanguage languageFilter);
 
     /**
      * Cập nhật tiến độ hoặc thời điểm hoàn thành của một phiên học đã tồn tại.

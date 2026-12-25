@@ -1,6 +1,7 @@
 package com.senkoje.persistence.repository;
 
 import com.senkoje.domain.model.StudySession;
+import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.domain.repository.PersistenceException;
 import com.senkoje.domain.repository.StudySessionRepository;
 import com.senkoje.persistence.sqlite.SqliteConnectionManager;
@@ -136,6 +137,108 @@ public class SqliteStudySessionRepository implements StudySessionRepository {
                 }
             }
             return sessions;
+        });
+    }
+
+    @Override
+    public List<StudySession> findRecentByLanguage(int limit, TargetLanguage language) {
+        Objects.requireNonNull(language, "language must not be null");
+        if (limit <= 0) {
+            return List.of();
+        }
+        // Lọc phiên theo ngôn ngữ bộ thẻ, đồng thời suy diễn ngôn ngữ cho phiên tổng hợp (deck_id IS NULL) qua review_logs
+        String sql = """
+                SELECT ss.id, ss.deck_id, ss.started_at, ss.completed_at, ss.cards_reviewed, ss.duration_seconds
+                FROM study_sessions ss
+                LEFT JOIN decks d ON d.id = ss.deck_id
+                WHERE (ss.deck_id IS NOT NULL AND d.target_language = ?)
+                   OR (ss.deck_id IS NULL AND EXISTS (
+                       SELECT 1
+                       FROM review_logs rl
+                       INNER JOIN cards c ON c.id = rl.card_id
+                       INNER JOIN decks d2 ON d2.id = c.deck_id
+                       WHERE rl.session_id = ss.id
+                         AND d2.target_language = ?
+                   ))
+                ORDER BY ss.started_at DESC, ss.id DESC
+                LIMIT ?
+                """;
+        return transactionExecutor.executeRead("find recent study sessions by language", connection -> {
+            List<StudySession> sessions = new ArrayList<>();
+            try (PreparedStatement ps = connection.prepareStatement(sql)) {
+                ps.setString(1, language.name());
+                ps.setString(2, language.name());
+                ps.setInt(3, limit);
+                try (ResultSet rs = ps.executeQuery()) {
+                    while (rs.next()) {
+                        sessions.add(mapStudySession(rs));
+                    }
+                }
+            }
+            return sessions;
+        });
+    }
+
+    @Override
+    public int sumDurationSecondsBetween(
+            Instant startInclusive,
+            Instant endExclusive,
+            TargetLanguage languageFilter
+    ) {
+        Objects.requireNonNull(startInclusive, "startInclusive must not be null");
+        Objects.requireNonNull(endExclusive, "endExclusive must not be null");
+
+        if (languageFilter == null) {
+            String sql = """
+                    SELECT COALESCE(SUM(ss.duration_seconds), 0)
+                    FROM study_sessions ss
+                    WHERE ss.started_at >= ?
+                      AND ss.started_at < ?
+                      AND ss.duration_seconds > 0
+                    """;
+            return transactionExecutor.executeRead("sum study session duration between", connection -> {
+                try (PreparedStatement ps = connection.prepareStatement(sql)) {
+                    ps.setString(1, startInclusive.toString());
+                    ps.setString(2, endExclusive.toString());
+                    try (ResultSet rs = ps.executeQuery()) {
+                        long total = rs.next() ? rs.getLong(1) : 0L;
+                        return (int) Math.min(Integer.MAX_VALUE, Math.max(0L, total));
+                    }
+                }
+            });
+        }
+
+        // Tính tổng thời lượng mọi phiên trong khoảng thời gian khớp ngôn ngữ (cả phiên đơn bộ thẻ lẫn phiên tổng hợp)
+        String sql = """
+                SELECT COALESCE(SUM(ss.duration_seconds), 0)
+                FROM study_sessions ss
+                LEFT JOIN decks d ON d.id = ss.deck_id
+                WHERE ss.started_at >= ?
+                  AND ss.started_at < ?
+                  AND ss.duration_seconds > 0
+                  AND (
+                      (ss.deck_id IS NOT NULL AND d.target_language = ?)
+                      OR (ss.deck_id IS NULL AND EXISTS (
+                          SELECT 1
+                          FROM review_logs rl
+                          INNER JOIN cards c ON c.id = rl.card_id
+                          INNER JOIN decks d2 ON d2.id = c.deck_id
+                          WHERE rl.session_id = ss.id
+                            AND d2.target_language = ?
+                      ))
+                  )
+                """;
+        return transactionExecutor.executeRead("sum study session duration between by language", connection -> {
+            try (PreparedStatement ps = connection.prepareStatement(sql)) {
+                ps.setString(1, startInclusive.toString());
+                ps.setString(2, endExclusive.toString());
+                ps.setString(3, languageFilter.name());
+                ps.setString(4, languageFilter.name());
+                try (ResultSet rs = ps.executeQuery()) {
+                    long total = rs.next() ? rs.getLong(1) : 0L;
+                    return (int) Math.min(Integer.MAX_VALUE, Math.max(0L, total));
+                }
+            }
         });
     }
 

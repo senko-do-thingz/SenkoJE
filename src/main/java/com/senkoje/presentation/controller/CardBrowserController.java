@@ -37,10 +37,13 @@ import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
+import javafx.geometry.Orientation;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
+import javafx.scene.control.ScrollBar;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.SelectionMode;
 import javafx.scene.control.Separator;
@@ -68,15 +71,17 @@ public class CardBrowserController implements RefreshableView {
     private static final String FILTER_SUSPENDED = "SUSPENDED";
     private static final String FILTER_CUSTOM = "CUSTOM";
 
-    // Độ rộng tối thiểu an toàn cho 5 cột bảng thẻ (tổng 583px) để tiêu đề tiếng Việt không bị cắt cụt
-    private static final double TERM_MIN_WIDTH = 115.0;
-    private static final double READING_MIN_WIDTH = 105.0;
-    private static final double MEANING_MIN_WIDTH = 155.0;
+    // Độ rộng tối thiểu an toàn cho 5 cột bảng thẻ (tổng 538px) để vừa khít 1280x720 cả khi có thanh cuộn dọc
+    private static final double TERM_MIN_WIDTH = 100.0;
+    private static final double READING_MIN_WIDTH = 95.0;
+    private static final double MEANING_MIN_WIDTH = 135.0;
     private static final double LEVEL_MIN_WIDTH = 84.0;
     private static final double STATUS_MIN_WIDTH = 124.0;
     private static final double TOTAL_MIN_TABLE_WIDTH =
             TERM_MIN_WIDTH + READING_MIN_WIDTH + MEANING_MIN_WIDTH + LEVEL_MIN_WIDTH + STATUS_MIN_WIDTH;
-    // Vùng trễ 2px để tránh chuyển đổi qua lại chính sách chia cột khi kéo sát ngưỡng 583px
+    // Dự phòng chiều rộng thanh cuộn dọc khi vừa hiển thị nhưng chưa hoàn tất lượt bố cục
+    private static final double DEFAULT_VERTICAL_SCROLLBAR_WIDTH = 14.0;
+    // Vùng trễ 2px để tránh chuyển đổi qua lại chính sách chia cột khi kéo sát ngưỡng tối thiểu
     private static final double POLICY_HYSTERESIS_PX = 2.0;
     private static final double PREVIEW_MIN_WIDTH_FLOOR = 360.0;
 
@@ -96,6 +101,7 @@ public class CardBrowserController implements RefreshableView {
     private boolean updatingDeckFilter = false;
     private boolean unconstrainedTableMode = false;
     private boolean updatingResizePolicy = false;
+    private boolean verticalScrollBarListenerBound = false;
     private Long pendingDeckFilterId;
 
     @FXML
@@ -437,6 +443,7 @@ public class CardBrowserController implements RefreshableView {
         }, cards -> {
             cardsTable.setItems(FXCollections.observableArrayList(cards));
             syncTableResizePolicy();
+            Platform.runLater(this::syncTableResizePolicy);
             updateSelectionState();
             if (cards.isEmpty()) {
                 clearPreview();
@@ -674,7 +681,7 @@ public class CardBrowserController implements RefreshableView {
 
     private void configureTable() {
         cardsTable.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
-        // Chuyển động giữa CONSTRAINED (ẩn tuyệt đối thanh cuộn ngang khi đủ rộng) và UNCONSTRAINED (khi kéo hẹp < 583px)
+        // Chuyển động giữa CONSTRAINED (ẩn tuyệt đối thanh cuộn ngang khi đủ rộng) và UNCONSTRAINED (khi kéo hẹp < 538px)
         unconstrainedTableMode = false;
         cardsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS);
         termColumn.setMinWidth(TERM_MIN_WIDTH);
@@ -683,6 +690,12 @@ public class CardBrowserController implements RefreshableView {
         levelColumn.setMinWidth(LEVEL_MIN_WIDTH);
         statusColumn.setMinWidth(STATUS_MIN_WIDTH);
         cardsTable.widthProperty().addListener((obs, oldWidth, newWidth) -> syncTableResizePolicy());
+        cardsTable.skinProperty().addListener((obs, oldSkin, newSkin) -> {
+            verticalScrollBarListenerBound = false;
+            if (newSkin != null) {
+                Platform.runLater(this::syncTableResizePolicy);
+            }
+        });
         cardsTable.sceneProperty().addListener((obs, oldScene, newScene) -> {
             if (newScene != null) {
                 Platform.runLater(this::syncTableResizePolicy);
@@ -717,22 +730,25 @@ public class CardBrowserController implements RefreshableView {
     }
 
     /**
-     * Đồng bộ chính sách co giãn cột của bảng thẻ theo chiều rộng thực tế:
-     * khi đủ rộng (>= 583px) dùng CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS để JavaFX tự căn khít
-     * và đảm bảo tuyệt đối không hiện thanh cuộn ngang; khi kéo hẹp nhỏ hơn 583px sẽ chuyển sang
+     * Đồng bộ chính sách co giãn cột của bảng thẻ theo chiều rộng khung nhìn thực tế:
+     * trừ cả viền/đệm ngang lẫn độ rộng thanh cuộn dọc khi đang hiển thị.
+     * Khi đủ rộng (>= 538px) dùng CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS để JavaFX tự căn khít
+     * và ẩn tuyệt đối thanh cuộn ngang; khi kéo hẹp hơn 538px sẽ chuyển sang
      * UNCONSTRAINED_RESIZE_POLICY với từng cột giữ đúng minWidth để bật thanh cuộn ngang mượt mà.
      */
     private void syncTableResizePolicy() {
         if (updatingResizePolicy) {
             return;
         }
+        bindVerticalScrollBarListenerIfPresent();
         double tableWidth = cardsTable.getWidth();
         if (tableWidth <= 0.0) {
             return;
         }
         Insets insets = cardsTable.getInsets();
         double horizontalInsets = insets != null ? insets.getLeft() + insets.getRight() : 6.0;
-        double availableWidth = tableWidth - horizontalInsets;
+        double verticalScrollBarWidth = measureVerticalScrollBarWidth();
+        double availableWidth = tableWidth - horizontalInsets - verticalScrollBarWidth;
 
         updatingResizePolicy = true;
         try {
@@ -749,6 +765,38 @@ public class CardBrowserController implements RefreshableView {
         } finally {
             updatingResizePolicy = false;
         }
+    }
+
+    // Lắng nghe thay đổi trạng thái hiển thị của thanh cuộn dọc để đồng bộ lại chính sách cột ngay lập tức
+    private void bindVerticalScrollBarListenerIfPresent() {
+        if (verticalScrollBarListenerBound) {
+            return;
+        }
+        for (Node node : cardsTable.lookupAll(".scroll-bar")) {
+            if (node instanceof ScrollBar scrollBar && scrollBar.getOrientation() == Orientation.VERTICAL) {
+                verticalScrollBarListenerBound = true;
+                scrollBar.visibleProperty().addListener((obs, oldVisible, newVisible) -> syncTableResizePolicy());
+                scrollBar.widthProperty().addListener((obs, oldWidth, newWidth) -> syncTableResizePolicy());
+                break;
+            }
+        }
+    }
+
+    // Đo độ rộng thực tế của thanh cuộn dọc khi đang hiển thị nhằm tránh tràn ngang và đè viền dòng đang chọn
+    private double measureVerticalScrollBarWidth() {
+        for (Node node : cardsTable.lookupAll(".scroll-bar")) {
+            if (node instanceof ScrollBar scrollBar
+                    && scrollBar.getOrientation() == Orientation.VERTICAL
+                    && scrollBar.isVisible()) {
+                double actualWidth = scrollBar.getWidth();
+                if (actualWidth > 0.0) {
+                    return actualWidth;
+                }
+                double prefWidth = scrollBar.prefWidth(-1);
+                return prefWidth > 0.0 ? prefWidth : DEFAULT_VERTICAL_SCROLLBAR_WIDTH;
+            }
+        }
+        return 0.0;
     }
 
     private void applyMinimumColumnWidths() {

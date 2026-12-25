@@ -798,6 +798,17 @@
     -fx-effect: dropshadow(gaussian, rgba(255, 107, 157, 0.4), 8, 0, 0, 1);
 }
 
+/* Đồng bộ màu nhãn mốc số và vạch chia thanh trượt giữa chế độ tối và chế độ sáng */
+.slider .axis {
+    -fx-tick-label-fill: -senko-text-secondary;
+    -fx-tick-label-font-size: 11px;
+}
+
+.slider .axis-tick-mark,
+.slider .axis-minor-tick-mark {
+    -fx-stroke: -senko-border-strong;
+}
+
 /* Thanh cuộn mỏng hiện đại không mũi tên */
 .scroll-bar:vertical,
 .scroll-bar:horizontal {

@@ -321,13 +321,14 @@ public class SettingsController implements RefreshableView {
                 if (oldToggle != null) {
                     oldToggle.setSelected(true);
                 } else {
-                    ttsTabButton.setSelected(true);
+                    appearanceTabButton.setSelected(true);
                 }
                 return;
             }
             updateActiveTabPane();
         });
-        ttsTabButton.setSelected(true);
+        // Mặc định mở Tab 1 (Giao diện & Ngôn ngữ) khi người dùng truy cập màn hình Cài đặt
+        appearanceTabButton.setSelected(true);
         updateActiveTabPane();
     }
 

@@ -434,7 +434,7 @@ class RadicalsViewUiTest {
                 return tileGrid != null && tileGrid.getChildren().size() == 214;
             });
 
-            // Chuyển sang Tab 2 (Tổng quan - Bento) ở Dark Mode và chụp ảnh
+            // Chuyển sang Tab 2 (Tổng quan - Bento) ở Dark Mode và xác minh vừa khít 1280x720 cho cả VI và EN
             runOnFxThread(() -> {
                 Button overviewTab = (Button) shellRootRef.get().lookup("#overviewTabButton");
                 assertNotNull(overviewTab);
@@ -447,6 +447,48 @@ class RadicalsViewUiTest {
                         "Tiêu đề mục tiêu bộ phổ biến phải hiển thị đúng 59: " + milestoneTitle.getText());
                 assertTrue(milestoneCount.getText().endsWith("/ 59"),
                         "Bộ đếm mục tiêu bộ phổ biến phải có mẫu số 59: " + milestoneCount.getText());
+
+                javafx.scene.control.ScrollPane overviewScroll =
+                        (javafx.scene.control.ScrollPane) shellRootRef.get().lookup("#overviewScrollPane");
+                VBox overviewContent = (VBox) shellRootRef.get().lookup("#overviewContentBox");
+                HBox recentBar = (HBox) shellRootRef.get().lookup("#recentBarBox");
+                Button syncDeckBtn = (Button) shellRootRef.get().lookup("#syncCommonRadicalsDeckButton");
+                assertNotNull(overviewScroll);
+                assertNotNull(overviewContent);
+                assertNotNull(recentBar);
+                assertNotNull(syncDeckBtn);
+
+                for (String lang : java.util.List.of("vi", "en")) {
+                    container.getLocalizationManager().setLanguage(lang);
+                    shellRootRef.get().applyCss();
+                    shellRootRef.get().layout();
+                    shellRootRef.get().applyCss();
+                    shellRootRef.get().layout();
+
+                    double contentHeight = overviewContent.getBoundsInLocal().getHeight();
+                    double viewportHeight = overviewScroll.getViewportBounds().getHeight();
+                    assertTrue(
+                            contentHeight <= viewportHeight + 1.0,
+                            "Bento overview content overflows viewport at 1280x720 in lang=" + lang
+                                    + ": contentHeight=" + contentHeight + " > viewportHeight=" + viewportHeight
+                    );
+
+                    Bounds recentBounds = recentBar.localToScene(recentBar.getBoundsInLocal());
+                    Bounds scrollBounds = overviewScroll.localToScene(overviewScroll.getBoundsInLocal());
+                    assertTrue(
+                            recentBounds.getMaxY() <= scrollBounds.getMaxY() + 1.0,
+                            "Bottom recentBarBox clipped at 1280x720 in lang=" + lang
+                                    + ": recentMaxY=" + recentBounds.getMaxY()
+                                    + " > scrollMaxY=" + scrollBounds.getMaxY()
+                    );
+                    assertTrue(
+                            syncDeckBtn.getWidth() + 0.5 >= syncDeckBtn.prefWidth(-1),
+                            "syncCommonRadicalsDeckButton truncated in lang=" + lang
+                    );
+                }
+                container.getLocalizationManager().setLanguage("vi");
+                shellRootRef.get().applyCss();
+                shellRootRef.get().layout();
                 return null;
             });
             Thread.sleep(150);

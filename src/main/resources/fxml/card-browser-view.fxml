@@ -32,18 +32,18 @@
         <TextField fx:id="searchField" HBox.hgrow="ALWAYS"/>
         <ComboBox fx:id="deckFilterBox" prefWidth="175"/>
         <ComboBox fx:id="typeFilterBox" prefWidth="150"/>
-        <ComboBox fx:id="levelFilterBox" prefWidth="140"/>
+        <ComboBox fx:id="levelFilterBox" minWidth="156" prefWidth="162"/>
         <ComboBox fx:id="statusFilterBox" prefWidth="160"/>
     </HBox>
 
     <SplitPane fx:id="browserSplitPane" dividerPositions="0.67" styleClass="dictionary-split-pane" VBox.vgrow="ALWAYS">
         <TableView fx:id="cardsTable" minWidth="360">
             <columns>
-                <TableColumn fx:id="termColumn" minWidth="115" prefWidth="145"/>
-                <TableColumn fx:id="readingColumn" minWidth="105" prefWidth="135"/>
-                <TableColumn fx:id="meaningColumn" minWidth="155" prefWidth="205"/>
-                <TableColumn fx:id="levelColumn" minWidth="84" prefWidth="92"/>
-                <TableColumn fx:id="statusColumn" minWidth="124" prefWidth="138"/>
+                <TableColumn fx:id="termColumn" minWidth="100" prefWidth="135"/>
+                <TableColumn fx:id="readingColumn" minWidth="95" prefWidth="125"/>
+                <TableColumn fx:id="meaningColumn" minWidth="135" prefWidth="195"/>
+                <TableColumn fx:id="levelColumn" minWidth="84" prefWidth="88"/>
+                <TableColumn fx:id="statusColumn" minWidth="124" prefWidth="136"/>
             </columns>
         </TableView>
 

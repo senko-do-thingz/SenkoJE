@@ -33,7 +33,12 @@ import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.chart.Axis;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Slider;
+import javafx.scene.control.ToggleButton;
+import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -126,6 +131,33 @@ class SettingsVoiceUiTest {
 
             runOnFxThread(() -> {
                 Parent root = scene.getRoot();
+                ToggleButton appearanceTabButton = (ToggleButton) root.lookup("#appearanceTabButton");
+                ToggleButton ttsTabButton = (ToggleButton) root.lookup("#ttsTabButton");
+                VBox appearanceTabPane = (VBox) root.lookup("#appearanceTabPane");
+                VBox ttsTabPane = (VBox) root.lookup("#ttsTabPane");
+                assertNotNull(appearanceTabButton);
+                assertNotNull(ttsTabButton);
+                assertNotNull(appearanceTabPane);
+                assertNotNull(ttsTabPane);
+
+                // Màn hình Cài đặt phải mở mặc định ở Tab 1 (Giao diện & Ngôn ngữ)
+                assertTrue(appearanceTabButton.isSelected(),
+                        "Settings screen must open on Appearance and Language tab by default");
+                assertTrue(appearanceTabPane.isVisible(),
+                        "Appearance tab pane must be visible by default");
+                assertFalse(ttsTabButton.isSelected(),
+                        "TTS tab must not be selected by default");
+                assertFalse(ttsTabPane.isVisible(),
+                        "TTS tab pane must be hidden by default");
+
+                // Chuyển chủ động sang Tab 3 (Phát âm TTS & Gõ) trước khi kiểm tra các bộ chọn giọng đọc
+                ttsTabButton.fire();
+                root.applyCss();
+                root.layout();
+                assertTrue(ttsTabButton.isSelected(), "TTS tab must be selected after clicking ttsTabButton");
+                assertTrue(ttsTabPane.isVisible(), "TTS tab pane must be visible after selecting TTS tab");
+                assertFalse(appearanceTabPane.isVisible(), "Appearance tab pane must hide when TTS tab is active");
+
                 ComboBox<VoiceOption> jaBox = (ComboBox<VoiceOption>) root.lookup("#jaVoiceComboBox");
                 ComboBox<VoiceOption> enBox = (ComboBox<VoiceOption>) root.lookup("#enVoiceComboBox");
                 assertNotNull(jaBox);
@@ -161,6 +193,36 @@ class SettingsVoiceUiTest {
                 learningBox.setValue(TargetLanguage.EN);
                 assertFalse(root.lookup("#jaVoiceRow").isVisible());
                 assertTrue(root.lookup("#enVoiceRow").isVisible());
+
+                // Xác minh nhãn mốc thanh trượt tốc độ đọc (0.5, 1, 1.5, 2) hiển thị rõ nét ở cả Light và Dark Mode
+                Slider speechRateSlider = (Slider) root.lookup("#speechRateSlider");
+                assertNotNull(speechRateSlider, "speechRateSlider must exist on TTS tab");
+
+                themeManager.setTheme("light");
+                root.applyCss();
+                root.layout();
+                Axis<?> lightAxis = (Axis<?>) speechRateSlider.lookup(".axis");
+                assertNotNull(lightAxis, "Slider axis must exist in Light Mode");
+                assertTrue(
+                        lightAxis.getTickLabelFill() instanceof Color,
+                        "Light Mode slider tick label fill must resolve to a Color"
+                );
+                assertEquals(
+                        Color.web("#5F5378"),
+                        lightAxis.getTickLabelFill(),
+                        "Light Mode slider tick labels must use high-contrast -senko-text-secondary (#5F5378)"
+                );
+
+                themeManager.setTheme("dark");
+                root.applyCss();
+                root.layout();
+                Axis<?> darkAxis = (Axis<?>) speechRateSlider.lookup(".axis");
+                assertNotNull(darkAxis, "Slider axis must exist in Dark Mode");
+                assertEquals(
+                        Color.web("#A9A0C2"),
+                        darkAxis.getTickLabelFill(),
+                        "Dark Mode slider tick labels must use high-contrast -senko-text-secondary (#A9A0C2)"
+                );
                 return null;
             });
         }

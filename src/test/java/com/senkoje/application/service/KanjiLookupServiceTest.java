@@ -179,4 +179,120 @@ class KanjiLookupServiceTest {
         List<KanjiInfo> n5Matches = service.searchKanji("鞄", "N5", 20);
         assertTrue(n5Matches.isEmpty());
     }
+
+    @Test
+    void shouldApplyOfflineSafeTtlPolicyAndPreserveRicherJouyouMetadata() throws SQLException {
+        SqliteConnectionManager manager = new SqliteConnectionManager(tempDir.resolve("kanji-ttl.db"));
+        new DatabaseMigrator(manager).migrate();
+
+        AppSettingsService settingsService = new AppSettingsService(new SqliteAppSettingRepository(manager), FIXED_CLOCK);
+        SqliteKanjiCacheRepository cacheRepo = new SqliteKanjiCacheRepository(manager);
+        OfflineKanjiDatasetService offlineDataset = new OfflineKanjiDatasetService();
+
+        AtomicInteger apiCalls = new AtomicInteger(0);
+        AtomicInteger shouldFailOnline = new AtomicInteger(0);
+        OnlineKanjiApiClient mockClient = new OnlineKanjiApiClient(FIXED_CLOCK) {
+            @Override
+            public Optional<KanjiInfo> fetchKanji(String kanjiChar) {
+                apiCalls.incrementAndGet();
+                if (shouldFailOnline.get() > 0) {
+                    return Optional.empty();
+                }
+                if ("螢".equals(kanjiChar)) {
+                    return Optional.of(new KanjiInfo(
+                            "螢",
+                            16,
+                            1,
+                            9,
+                            List.of("Insect"),
+                            List.of("ケイ"),
+                            List.of("ほたる"),
+                            List.of("firefly", "lightning bug"),
+                            KanjiDataSource.ONLINE_API,
+                            FIXED_NOW
+                    ));
+                }
+                return Optional.empty();
+            }
+        };
+
+        KanjiLookupService service = new KanjiLookupService(
+                cacheRepo, offlineDataset, mockClient, settingsService, FIXED_CLOCK);
+
+        // Chèn bản ghi ONLINE_CACHE đã quá hạn 31 ngày (vượt ngưỡng TTL 30 ngày)
+        Instant staleTimestamp = FIXED_NOW.minus(KanjiLookupService.ONLINE_CACHE_TTL.plusDays(1));
+        cacheRepo.save(new KanjiInfo(
+                "螢",
+                16,
+                1,
+                9,
+                List.of("Insect"),
+                List.of("ケイ"),
+                List.of("ほたる"),
+                List.of("old firefly"),
+                KanjiDataSource.ONLINE_CACHE,
+                staleTimestamp,
+                List.of(),
+                List.of("HUỲNH"),
+                List.of("Trùng"),
+                List.of("đom đóm"),
+                142,
+                List.of("虫")
+        ));
+
+        // 1. Khi tùy chọn trực tuyến đang TẮT: bản ghi quá hạn vẫn trả về ngoại tuyến với 0 kết nối mạng
+        assertFalse(settingsService.isOnlineKanjiLookupEnabled());
+        KanjiInfo offlineStale = service.lookup("螢").orElseThrow();
+        assertEquals(KanjiDataSource.ONLINE_CACHE, offlineStale.source());
+        assertEquals(List.of("old firefly"), offlineStale.meanings());
+        assertEquals(0, apiCalls.get());
+
+        // 2. Khi tùy chọn trực tuyến BẬT nhưng mất mạng/API lỗi: dự phòng êm ái về bản ghi cache cũ
+        settingsService.setOnlineKanjiLookupEnabled(true);
+        shouldFailOnline.set(1);
+        KanjiInfo fallbackStale = service.lookup("螢").orElseThrow();
+        assertEquals(1, apiCalls.get());
+        assertEquals(KanjiDataSource.ONLINE_CACHE, fallbackStale.source());
+        assertEquals(List.of("old firefly"), fallbackStale.meanings());
+
+        // 3. Khi tùy chọn trực tuyến BẬT và API phản hồi: làm mới bản ghi, giữ lại trường tiếng Việt đã có và cập nhật fetchedAt
+        shouldFailOnline.set(0);
+        KanjiInfo refreshed = service.lookup("螢").orElseThrow();
+        assertEquals(2, apiCalls.get());
+        assertEquals(KanjiDataSource.ONLINE_API, refreshed.source());
+        assertEquals(List.of("firefly", "lightning bug"), refreshed.meanings());
+        assertEquals(List.of("HUỲNH"), refreshed.hanViet());
+        assertEquals(142, refreshed.mainRadicalNumber());
+
+        // 4. Lần tra cứu tiếp theo trong hạn TTL không gọi mạng nữa
+        KanjiInfo freshAgain = service.lookup("螢").orElseThrow();
+        assertEquals(2, apiCalls.get());
+        assertEquals(KanjiDataSource.ONLINE_CACHE, freshAgain.source());
+        assertEquals(List.of("firefly", "lightning bug"), freshAgain.meanings());
+
+        // 5. Bản ghi cache rỗng siêu dữ liệu của chữ Jouyou (日) không bao giờ được ghi đè dữ liệu ngoại tuyến giàu hơn
+        cacheRepo.save(new KanjiInfo(
+                "日",
+                0,
+                null,
+                null,
+                List.of(),
+                List.of(),
+                List.of(),
+                List.of(),
+                KanjiDataSource.ONLINE_CACHE,
+                FIXED_NOW
+        ));
+        KanjiInfo protectedJouyou = service.lookup("日").orElseThrow();
+        assertEquals(4, protectedJouyou.strokes());
+        assertEquals(5, protectedJouyou.jlptLevel());
+        assertEquals(1, protectedJouyou.grade());
+        assertEquals(72, protectedJouyou.mainRadicalNumber());
+        assertFalse(protectedJouyou.onyomi().isEmpty());
+        assertFalse(protectedJouyou.kunyomi().isEmpty());
+        assertFalse(protectedJouyou.meanings().isEmpty());
+        assertFalse(protectedJouyou.hanViet().isEmpty());
+        assertFalse(protectedJouyou.meaningsVi().isEmpty());
+        assertEquals(4, protectedJouyou.strokePaths().size());
+    }
 }

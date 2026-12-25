@@ -328,6 +328,8 @@ class RadicalsViewUiTest {
                 assertFalse(strokeView.getResetButton().isManaged(), "Bộ 1 nét phải bỏ chiếm chỗ nút Đặt lại");
                 assertFalse(strokeView.getShowStepsToggle().isVisible(), "Bộ 1 nét phải ẩn nút Hiện bước viết");
                 assertFalse(strokeView.getShowStepsToggle().isManaged(), "Bộ 1 nét phải bỏ chiếm chỗ nút Hiện bước viết");
+                assertFalse(strokeView.getPlaybackOptionsRow().isVisible(), "Bộ 1 nét phải ẩn hàng tốc độ và lặp lại");
+                assertFalse(strokeView.getPlaybackOptionsRow().isManaged(), "Bộ 1 nét phải bỏ chiếm chỗ hàng tốc độ và lặp lại");
                 assertFalse(strokeView.getStepsStrip().isVisible(), "Bộ 1 nét phải ẩn dải bước viết");
                 double practiceXOneStroke = strokeView.getPracticeCanvas().localToScene(0, 0).getX();
                 assertEquals(practiceXMultiStroke, practiceXOneStroke, 0.5,

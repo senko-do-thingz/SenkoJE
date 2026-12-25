@@ -44,7 +44,13 @@ class SqliteKanjiCacheRepositoryTest {
                 List.of("ねこ"),
                 List.of("cat"),
                 KanjiDataSource.ONLINE_API,
-                fetchedAt
+                fetchedAt,
+                List.of("M15,20 L40,45", "M50,15 L50,90"),
+                List.of("MIÊU"),
+                List.of("Khuyển", "Thảo", "Điền"),
+                List.of("con mèo"),
+                94,
+                List.of("犭", "艹", "田")
         );
         repository.save(cat);
 
@@ -60,11 +66,17 @@ class SqliteKanjiCacheRepositoryTest {
         assertEquals(List.of("ビョウ"), loaded.onyomi());
         assertEquals(List.of("ねこ"), loaded.kunyomi());
         assertEquals(List.of("cat"), loaded.meanings());
+        assertEquals(94, loaded.mainRadicalNumber());
+        assertEquals(List.of("犭", "艹", "田"), loaded.components());
+        assertEquals(List.of("MIÊU"), loaded.hanViet());
+        assertEquals(List.of("Khuyển", "Thảo", "Điền"), loaded.radicalsVi());
+        assertEquals(List.of("con mèo"), loaded.meaningsVi());
+        assertEquals(List.of("M15,20 L40,45", "M50,15 L50,90"), loaded.strokePaths());
         // Bản ghi tải từ ONLINE_API sau khi lưu đệm phải được đọc lại với nguồn ONLINE_CACHE
         assertEquals(KanjiDataSource.ONLINE_CACHE, loaded.source());
         assertEquals(fetchedAt, loaded.fetchedAt());
 
-        // Kiểm tra cập nhật ghi đè (upsert) khi làm mới dữ liệu
+        // Kiểm tra cập nhật ghi đè (upsert) toàn bộ trường mở rộng khi làm mới dữ liệu
         Instant refreshedAt = Instant.parse("2026-12-13T05:00:00Z");
         KanjiInfo updatedCat = new KanjiInfo(
                 "猫",
@@ -76,11 +88,24 @@ class SqliteKanjiCacheRepositoryTest {
                 List.of("ねこ"),
                 List.of("cat", "feline"),
                 KanjiDataSource.ONLINE_API,
-                refreshedAt
+                refreshedAt,
+                List.of("M15,20 L40,45"),
+                List.of("MIÊU", "MÈO"),
+                List.of("Khuyển"),
+                List.of("con mèo", "họ mèo"),
+                94,
+                List.of("犭", "苗")
         );
         repository.save(updatedCat);
         assertEquals(1L, repository.countCached());
-        assertEquals(List.of("cat", "feline"), repository.findByKanji("猫").orElseThrow().meanings());
+        KanjiInfo reloaded = repository.findByKanji("猫").orElseThrow();
+        assertEquals(List.of("cat", "feline"), reloaded.meanings());
+        assertEquals(94, reloaded.mainRadicalNumber());
+        assertEquals(List.of("犭", "苗"), reloaded.components());
+        assertEquals(List.of("MIÊU", "MÈO"), reloaded.hanViet());
+        assertEquals(List.of("Khuyển"), reloaded.radicalsVi());
+        assertEquals(List.of("con mèo", "họ mèo"), reloaded.meaningsVi());
+        assertEquals(List.of("M15,20 L40,45"), reloaded.strokePaths());
 
         // Kiểm tra xóa bản ghi
         assertTrue(repository.deleteByKanji("猫"));

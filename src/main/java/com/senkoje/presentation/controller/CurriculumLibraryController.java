@@ -397,6 +397,8 @@ public class CurriculumLibraryController implements RefreshableView {
         if (packsTab != null) {
             packsTab.selectedProperty().addListener((obs, wasSelected, isSelected) -> {
                 if (Boolean.TRUE.equals(isSelected)) {
+                    SakuraHoverEffectHelper.syncScrollPaneMinWidthToContent(
+                            packDetailScrollPane, packDetailHost, 380.0);
                     SakuraHoverEffectHelper.scheduleScrollPaneMinWidthSync(
                             packDetailScrollPane, packDetailHost, 380.0);
                 }
@@ -1184,6 +1186,7 @@ public class CurriculumLibraryController implements RefreshableView {
 
         grammarDetailScrollPane.setVvalue(0.0);
         MotionHelper.animateContentSwap(grammarDetailContentBox);
+        SakuraHoverEffectHelper.syncScrollPaneMinWidthToContent(grammarDetailScrollPane, grammarDetailHost, 380.0);
         SakuraHoverEffectHelper.scheduleScrollPaneMinWidthSync(grammarDetailScrollPane, grammarDetailHost, 380.0);
     }
 
@@ -1316,6 +1319,7 @@ public class CurriculumLibraryController implements RefreshableView {
 
         packDetailScrollPane.setVvalue(0.0);
         MotionHelper.animateContentSwap(packDetailContentBox);
+        SakuraHoverEffectHelper.syncScrollPaneMinWidthToContent(packDetailScrollPane, packDetailHost, 380.0);
         SakuraHoverEffectHelper.scheduleScrollPaneMinWidthSync(packDetailScrollPane, packDetailHost, 380.0);
     }
 
@@ -1748,7 +1752,9 @@ public class CurriculumLibraryController implements RefreshableView {
     }
 
     private void refreshLocalizedState() {
+        SakuraHoverEffectHelper.syncScrollPaneMinWidthToContent(grammarDetailScrollPane, grammarDetailHost, 380.0);
         SakuraHoverEffectHelper.scheduleScrollPaneMinWidthSync(grammarDetailScrollPane, grammarDetailHost, 380.0);
+        SakuraHoverEffectHelper.syncScrollPaneMinWidthToContent(packDetailScrollPane, packDetailHost, 380.0);
         SakuraHoverEffectHelper.scheduleScrollPaneMinWidthSync(packDetailScrollPane, packDetailHost, 380.0);
         updatingSelectors = true;
         try {

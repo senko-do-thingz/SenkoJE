@@ -1,5 +1,6 @@
 package com.senkoje.presentation.component;
 
+import com.senkoje.domain.kanji.StrokeMatchEvaluator;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.theme.MotionHelper;
 import java.util.ArrayList;
@@ -10,6 +11,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
+import javafx.animation.PauseTransition;
 import javafx.animation.Timeline;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.WeakChangeListener;
@@ -19,6 +21,7 @@ import javafx.scene.Group;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ToggleButton;
+import javafx.scene.control.ToggleGroup;
 import javafx.scene.control.Tooltip;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
@@ -36,8 +39,9 @@ import javafx.util.Duration;
 /**
  * Thành phần giao diện JavaFX hiển thị và mô phỏng tương tác thứ tự nét viết tay của chữ Hán (Kanji)
  * dựa trên dữ liệu vector ngoại tuyến KanjiVG (hệ tọa độ chuẩn 109x109).
- * Tích hợp trình phát hoạt ảnh từng nét kèm chấm đỏ điểm bắt đầu, dải bước viết kiểu Jisho.org bật/tắt được
- * và bảng trắng luyện viết tay tự do ngay bên cạnh.
+ * Tích hợp trình phát hoạt ảnh theo tốc độ tùy chỉnh (0.5x / 1x / 1.5x), chế độ lặp lại,
+ * tùy chọn bật/tắt số thứ tự nét 1..N chống chồng lấn, độ dày nét thích ứng cho chữ nhiều nét,
+ * dải bước viết kiểu Jisho.org và bảng trắng luyện viết tay (Tự do / Theo nét) ngay bên cạnh.
  */
 public class KanjiStrokeOrderView extends VBox {
 
@@ -47,11 +51,26 @@ public class KanjiStrokeOrderView extends VBox {
     private static final double LABEL_ROW_HEIGHT = 20.0;
     private static final double CONTROL_ROW_1_HEIGHT = 36.0;
     private static final double CONTROL_ROW_2_HEIGHT = 34.0;
+    private static final double CONTROL_ROW_3_HEIGHT = 32.0;
     private static final double KANJIVG_VIEWBOX = 109.0;
     private static final double CANVAS_PADDING = 12.0;
     private static final double DRAW_SCALE = (CANVAS_SIZE - 2.0 * CANVAS_PADDING) / KANJIVG_VIEWBOX;
-    private static final double STROKE_ANIMATION_MS = 520.0;
+    private static final double MIN_STROKE_DURATION_MS = 260.0;
+    private static final double MAX_STROKE_DURATION_MS = 780.0;
+    private static final double LOOP_RESTART_DELAY_MS = 420.0;
     private static final double ACTIVE_START_DOT_RADIUS = 4.0;
+    private static final double BADGE_MIN_CLEARANCE = 14.0;
+
+    private static final double[][] BADGE_NUDGE_OFFSETS = {
+            { 6.0, -10.0 },
+            { -14.0, -10.0 },
+            { 6.0, 6.0 },
+            { -14.0, 6.0 },
+            { 0.0, -14.0 },
+            { 0.0, 10.0 },
+            { 12.0, -2.0 },
+            { -18.0, -2.0 }
+    };
 
     private static final Pattern MOVE_TO_PATTERN = Pattern.compile(
             "^[Mm]\\s*(-?\\d+(?:\\.\\d+)?)[\\s,]+(-?\\d+(?:\\.\\d+)?)");
@@ -61,6 +80,7 @@ public class KanjiStrokeOrderView extends VBox {
     private final Pane canvasPane;
     private final Group watermarkGroup;
     private final Group strokesGroup;
+    private final Group strokeNumbersGroup;
     private final Circle activeStrokeStartDot;
     private final Label unavailableLabel;
     private final Label variantNoticeLabel;
@@ -72,8 +92,14 @@ public class KanjiStrokeOrderView extends VBox {
     private final Button nextButton;
     private final Button resetButton;
     private final ToggleButton showStepsToggle;
+    private final ToggleButton showNumbersToggle;
+    private final ToggleButton speed05Button;
+    private final ToggleButton speed10Button;
+    private final ToggleButton speed15Button;
+    private final ToggleButton loopToggle;
     private final HBox controlsRow;
     private final HBox stepsToggleRow;
+    private final HBox playbackOptionsRow;
     private final HBox workspaceRow;
     private final VBox previewColumn;
     private final KanjiPracticeCanvas practiceCanvas;
@@ -83,10 +109,14 @@ public class KanjiStrokeOrderView extends VBox {
     private final List<SVGPath> activeStrokeNodes = new ArrayList<>();
     private int visibleStrokeCount;
     private boolean playing;
+    private double playbackSpeed = 1.0;
+    private double currentStrokeWidth = 3.4;
     private Timeline activeTimeline;
+    private PauseTransition loopDelayTransition;
     private String customUnavailableMessage;
     // Giữ tham chiếu mạnh tới bộ lắng nghe cục bộ để đăng ký WeakChangeListener tránh rò rỉ bộ nhớ ở cửa sổ phụ
-    private final ChangeListener<Locale> localeChangeListener = (obs, oldLocale, newLocale) -> refreshLocalizedDynamicText();
+    private final ChangeListener<Locale> localeChangeListener =
+            (obs, oldLocale, newLocale) -> refreshLocalizedDynamicText();
 
     /**
      * Khởi tạo thành phần xem thứ tự nét viết chữ Hán tương tác kèm bảng luyện viết và dải bước viết.
@@ -121,6 +151,8 @@ public class KanjiStrokeOrderView extends VBox {
 
         watermarkGroup = new Group();
         strokesGroup = new Group();
+        strokeNumbersGroup = new Group();
+        strokeNumbersGroup.setMouseTransparent(true);
 
         // Chấm đỏ duy nhất đánh dấu điểm bắt đầu của nét đang hoạt ảnh hoặc đang chọn trên khung xem trước
         activeStrokeStartDot = new Circle(ACTIVE_START_DOT_RADIUS);
@@ -133,6 +165,7 @@ public class KanjiStrokeOrderView extends VBox {
                 horizontalGuide,
                 watermarkGroup,
                 strokesGroup,
+                strokeNumbersGroup,
                 activeStrokeStartDot
         );
 
@@ -198,20 +231,45 @@ public class KanjiStrokeOrderView extends VBox {
         controlsRow.setPrefHeight(CONTROL_ROW_1_HEIGHT);
         controlsRow.setMaxHeight(CONTROL_ROW_1_HEIGHT);
 
-        // Hàng 2 cột trái: nút "Hiện bước viết" cố định chiều cao 34px để thẳng hàng tuyệt đối với "Quay lại nét" / "Tẩy hết"
+        // Hàng 2 cột trái: "Hiện bước viết" + "Số thứ tự" cố định 34px để thẳng hàng tuyệt đối với "Quay lại nét" / "Tẩy hết"
         showStepsToggle = new ToggleButton();
         localizationManager.bind(showStepsToggle, "kanji.stroke.showSteps");
         showStepsToggle.getStyleClass().addAll("secondary-button", "kanji-steps-toggle");
+        showStepsToggle.setMinWidth(javafx.scene.layout.Region.USE_PREF_SIZE);
         showStepsToggle.selectedProperty().addListener((obs, oldVal, newVal) -> updateStepsStripVisibility());
 
-        stepsToggleRow = new HBox(showStepsToggle);
+        showNumbersToggle = new ToggleButton();
+        localizationManager.bind(showNumbersToggle, "kanji.stroke.showNumbers");
+        showNumbersToggle.getStyleClass().addAll("secondary-button", "kanji-steps-toggle");
+        showNumbersToggle.setMinWidth(javafx.scene.layout.Region.USE_PREF_SIZE);
+        showNumbersToggle.selectedProperty().addListener((obs, oldVal, newVal) -> rebuildStrokeNumberBadges());
+
+        stepsToggleRow = new HBox(6, showStepsToggle, showNumbersToggle);
         stepsToggleRow.setAlignment(Pos.CENTER_LEFT);
         stepsToggleRow.setMinHeight(CONTROL_ROW_2_HEIGHT);
         stepsToggleRow.setPrefHeight(CONTROL_ROW_2_HEIGHT);
         stepsToggleRow.setMaxHeight(CONTROL_ROW_2_HEIGHT);
 
+        // Hàng 3 cột trái: bộ chọn tốc độ 0.5x / 1x / 1.5x và nút bật/tắt Lặp lại
+        ToggleGroup speedGroup = new ToggleGroup();
+        speed05Button = createSpeedButton("0.5x", 0.5, speedGroup);
+        speed10Button = createSpeedButton("1x", 1.0, speedGroup);
+        speed15Button = createSpeedButton("1.5x", 1.5, speedGroup);
+        speed10Button.setSelected(true);
+
+        loopToggle = new ToggleButton();
+        localizationManager.bind(loopToggle, "kanji.stroke.loop");
+        loopToggle.getStyleClass().addAll("secondary-button", "kanji-compact-toggle");
+        loopToggle.setMinWidth(javafx.scene.layout.Region.USE_PREF_SIZE);
+
+        playbackOptionsRow = new HBox(6, speed05Button, speed10Button, speed15Button, loopToggle);
+        playbackOptionsRow.setAlignment(Pos.CENTER_LEFT);
+        playbackOptionsRow.setMinHeight(CONTROL_ROW_3_HEIGHT);
+        playbackOptionsRow.setPrefHeight(CONTROL_ROW_3_HEIGHT);
+        playbackOptionsRow.setMaxHeight(CONTROL_ROW_3_HEIGHT);
+
         // Cố định bề rộng cột trái để cột luyện viết tay bên phải không bao giờ dịch chuyển khi đổi Phát <-> Tạm dừng
-        previewColumn = new VBox(8, stepLabel, canvasPane, unavailableLabel, controlsRow, stepsToggleRow);
+        previewColumn = new VBox(8, stepLabel, canvasPane, unavailableLabel, controlsRow, stepsToggleRow, playbackOptionsRow);
         previewColumn.setAlignment(Pos.TOP_LEFT);
         previewColumn.setMinWidth(PREVIEW_COLUMN_FIXED_WIDTH);
         previewColumn.setPrefWidth(PREVIEW_COLUMN_FIXED_WIDTH);
@@ -237,7 +295,7 @@ public class KanjiStrokeOrderView extends VBox {
 
     /**
      * Nạp danh sách đường dẫn SVG thứ tự nét viết cho chữ Hán hiện tại.
-     * Mặc định hiển thị đầy đủ tất cả các nét kèm số thứ tự và làm sạch bảng luyện viết.
+     * Tự động điều chỉnh độ dày nét theo tổng số nét để chữ nhiều nét luôn rõ ràng.
      * Khi không có dữ liệu SVG, giữ nguyên bảng luyện viết tay bên phải để người học vẫn tập viết tự do.
      *
      * @param paths danh sách chuỗi đường dẫn SVG theo đúng thứ tự nét viết (có thể rỗng hoặc null)
@@ -245,8 +303,10 @@ public class KanjiStrokeOrderView extends VBox {
     public void setStrokePaths(List<String> paths) {
         stopAnimation();
         this.strokePaths = paths == null ? List.of() : List.copyOf(paths);
+        this.currentStrokeWidth = computeAdaptiveStrokeWidth(this.strokePaths.size());
         watermarkGroup.getChildren().clear();
         strokesGroup.getChildren().clear();
+        strokeNumbersGroup.getChildren().clear();
         activeStrokeNodes.clear();
         activeStrokeStartDot.setVisible(false);
 
@@ -266,6 +326,8 @@ public class KanjiStrokeOrderView extends VBox {
             controlsRow.setManaged(false);
             stepsToggleRow.setVisible(false);
             stepsToggleRow.setManaged(false);
+            playbackOptionsRow.setVisible(false);
+            playbackOptionsRow.setManaged(false);
             stepsStrip.setVisible(false);
             stepsStrip.setManaged(false);
             unavailableLabel.setVisible(true);
@@ -281,15 +343,17 @@ public class KanjiStrokeOrderView extends VBox {
         canvasPane.setManaged(true);
         controlsRow.setVisible(true);
         controlsRow.setManaged(true);
+        playbackOptionsRow.setVisible(true);
+        playbackOptionsRow.setManaged(true);
         unavailableLabel.setVisible(false);
         unavailableLabel.setManaged(false);
 
         for (String pathData : this.strokePaths) {
-            SVGPath watermarkPath = createScaledSvgPath(pathData);
+            SVGPath watermarkPath = createScaledSvgPath(pathData, currentStrokeWidth);
             watermarkPath.getStyleClass().add("kanji-stroke-watermark");
             watermarkGroup.getChildren().add(watermarkPath);
 
-            SVGPath strokePath = createScaledSvgPath(pathData);
+            SVGPath strokePath = createScaledSvgPath(pathData, currentStrokeWidth);
             strokePath.getStyleClass().add("kanji-stroke-completed");
             strokesGroup.getChildren().add(strokePath);
             activeStrokeNodes.add(strokePath);
@@ -329,7 +393,7 @@ public class KanjiStrokeOrderView extends VBox {
     }
 
     /**
-     * Bắt đầu hoặc tiếp tục phát hoạt ảnh vẽ từng nét theo đúng thứ tự.
+     * Bắt đầu hoặc tiếp tục phát hoạt ảnh vẽ từng nét theo đúng thứ tự và tốc độ đang chọn.
      * Nếu đang hiển thị đầy đủ toàn bộ nét, hoạt ảnh sẽ tự động chạy lại từ nét đầu tiên.
      */
     public void play() {
@@ -391,7 +455,7 @@ public class KanjiStrokeOrderView extends VBox {
     }
 
     /**
-     * Dừng hoàn toàn mọi hoạt ảnh JavaFX Timeline đang chạy (nên gọi khi đóng hộp thoại).
+     * Dừng hoàn toàn mọi hoạt ảnh JavaFX Timeline hoặc bộ trễ lặp đang chạy (nên gọi khi đóng hộp thoại).
      */
     public void stopAnimation() {
         stopActiveTimelineOnly();
@@ -401,6 +465,109 @@ public class KanjiStrokeOrderView extends VBox {
             node.setStrokeDashOffset(0.0);
         }
         refreshControlsState();
+    }
+
+    /**
+     * Thiết lập tốc độ phát hoạt ảnh (0.5, 1.0 hoặc 1.5).
+     *
+     * @param speed hệ số tốc độ phát
+     */
+    public void setPlaybackSpeed(double speed) {
+        if (speed <= 0.75) {
+            playbackSpeed = 0.5;
+            speed05Button.setSelected(true);
+        } else if (speed >= 1.25) {
+            playbackSpeed = 1.5;
+            speed15Button.setSelected(true);
+        } else {
+            playbackSpeed = 1.0;
+            speed10Button.setSelected(true);
+        }
+    }
+
+    /**
+     * Trả về hệ số tốc độ phát hoạt ảnh hiện tại.
+     *
+     * @return hệ số tốc độ (0.5, 1.0 hoặc 1.5)
+     */
+    public double getPlaybackSpeed() {
+        return playbackSpeed;
+    }
+
+    /**
+     * Bật hoặc tắt chế độ lặp lại liên tục khi phát hoạt ảnh.
+     *
+     * @param enabled true để bật lặp lại
+     */
+    public void setLoopEnabled(boolean enabled) {
+        loopToggle.setSelected(enabled);
+    }
+
+    /**
+     * Kiểm tra chế độ lặp lại có đang bật hay không.
+     *
+     * @return true nếu đang bật lặp lại
+     */
+    public boolean isLoopEnabled() {
+        return loopToggle.isSelected();
+    }
+
+    /**
+     * Bật hoặc tắt lớp hiển thị số thứ tự nét 1..N trên khung xem trước.
+     *
+     * @param enabled true để hiển thị số thứ tự nét
+     */
+    public void setShowNumbersEnabled(boolean enabled) {
+        showNumbersToggle.setSelected(enabled);
+    }
+
+    /**
+     * Kiểm tra lớp hiển thị số thứ tự nét có đang bật hay không.
+     *
+     * @return true nếu đang bật số thứ tự nét
+     */
+    public boolean isShowNumbersEnabled() {
+        return showNumbersToggle.isSelected();
+    }
+
+    /**
+     * Trả về độ dày nét vẽ thích ứng hiện đang áp dụng cho chữ Hán.
+     *
+     * @return độ dày nét (px)
+     */
+    public double getCurrentStrokeWidth() {
+        return currentStrokeWidth;
+    }
+
+    /**
+     * Tính độ dày nét thích ứng theo tổng số nét để chữ nhiều nét (như 鬱, 難, 響) vẫn tách bạch rõ nét.
+     *
+     * @param totalStrokes tổng số nét
+     * @return độ dày nét vẽ (3.4px cho <= 10 nét, 2.8px cho 11..18 nét, 2.2px cho >= 19 nét)
+     */
+    public static double computeAdaptiveStrokeWidth(int totalStrokes) {
+        if (totalStrokes >= 19) {
+            return 2.2;
+        }
+        if (totalStrokes >= 11) {
+            return 2.8;
+        }
+        return 3.4;
+    }
+
+    /**
+     * Tính thời lượng hoạt ảnh tỉ lệ thuận theo độ dài đường dẫn SVG (giới hạn 260ms - 780ms ở tốc độ 1x)
+     * và chia theo hệ số tốc độ phát hiện tại.
+     *
+     * @param svgPath chuỗi đường dẫn SVG KanjiVG
+     * @param speed hệ số tốc độ (0.5, 1.0, 1.5)
+     * @return thời lượng hoạt ảnh tính bằng mili-giây
+     */
+    public static double calculateStrokeDurationMillis(String svgPath, double speed) {
+        double pathLength = StrokeMatchEvaluator.estimatePathLength(svgPath);
+        double baseDuration = clamp(220.0 + pathLength * 4.5, MIN_STROKE_DURATION_MS, MAX_STROKE_DURATION_MS);
+        double safeSpeed = speed <= 0.0 ? 1.0 : speed;
+        return baseDuration / safeSpeed;
     }
 
     /**
@@ -536,6 +703,60 @@ public class KanjiStrokeOrderView extends VBox {
     }
 
     /**
+     * Trả về nút bật/tắt số thứ tự nét 1..N (phục vụ kiểm thử tự động).
+     *
+     * @return ToggleButton bật/tắt số thứ tự nét
+     */
+    public ToggleButton getShowNumbersToggle() {
+        return showNumbersToggle;
+    }
+
+    /**
+     * Trả về nút tốc độ 0.5x (phục vụ kiểm thử tự động).
+     *
+     * @return ToggleButton 0.5x
+     */
+    public ToggleButton getSpeed05Button() {
+        return speed05Button;
+    }
+
+    /**
+     * Trả về nút tốc độ 1x (phục vụ kiểm thử tự động).
+     *
+     * @return ToggleButton 1x
+     */
+    public ToggleButton getSpeed10Button() {
+        return speed10Button;
+    }
+
+    /**
+     * Trả về nút tốc độ 1.5x (phục vụ kiểm thử tự động).
+     *
+     * @return ToggleButton 1.5x
+     */
+    public ToggleButton getSpeed15Button() {
+        return speed15Button;
+    }
+
+    /**
+     * Trả về nút bật/tắt lặp lại hoạt ảnh (phục vụ kiểm thử tự động).
+     *
+     * @return ToggleButton lặp lại
+     */
+    public ToggleButton getLoopToggle() {
+        return loopToggle;
+    }
+
+    /**
+     * Trả về hàng tùy chọn tốc độ và lặp lại hoạt ảnh (phục vụ kiểm thử ẩn trên chữ 1 nét).
+     *
+     * @return HBox hàng tùy chọn tốc độ và lặp lại
+     */
+    public HBox getPlaybackOptionsRow() {
+        return playbackOptionsRow;
+    }
+
+    /**
      * Trả về dải khung bước viết kiểu Jisho.org (phục vụ kiểm thử tự động).
      *
      * @return thành phần KanjiStrokeStepsStrip
@@ -571,6 +792,24 @@ public class KanjiStrokeOrderView extends VBox {
         return activeStrokeStartDot;
     }
 
+    private ToggleButton createSpeedButton(String label, double speed, ToggleGroup group) {
+        ToggleButton button = new ToggleButton(label);
+        button.getStyleClass().addAll("secondary-button", "kanji-compact-toggle");
+        button.setMinWidth(javafx.scene.layout.Region.USE_PREF_SIZE);
+        button.setToggleGroup(group);
+        Tooltip tooltip = new Tooltip();
+        localizationManager.bindTooltip(tooltip, "kanji.stroke.speedTooltip");
+        button.setTooltip(tooltip);
+        button.setOnAction(event -> {
+            if (!button.isSelected()) {
+                button.setSelected(true);
+                return;
+            }
+            playbackSpeed = speed;
+        });
+        return button;
+    }
+
     private void refreshLocalizedDynamicText() {
         int total = strokePaths.size();
         if (total > 0 && visibleStrokeCount > 0) {
@@ -589,23 +828,42 @@ public class KanjiStrokeOrderView extends VBox {
     }
 
     private void animateNextStroke() {
-        if (!playing || visibleStrokeCount >= strokePaths.size()) {
-            playing = false;
-            refreshStrokeVisuals();
+        if (!playing) {
             return;
         }
+        if (visibleStrokeCount >= strokePaths.size()) {
+            if (loopToggle.isSelected() && !strokePaths.isEmpty()) {
+                PauseTransition delay = new PauseTransition(Duration.millis(LOOP_RESTART_DELAY_MS));
+                delay.setOnFinished(event -> {
+                    loopDelayTransition = null;
+                    if (playing) {
+                        visibleStrokeCount = 0;
+                        animateNextStroke();
+                    }
+                });
+                loopDelayTransition = delay;
+                delay.play();
+            } else {
+                playing = false;
+                refreshStrokeVisuals();
+            }
+            return;
+        }
+
         int targetIndex = visibleStrokeCount;
         visibleStrokeCount++;
         refreshStrokeVisuals();
 
         SVGPath currentStroke = activeStrokeNodes.get(targetIndex);
-        double dashLength = estimateStrokeLength(currentStroke);
+        double dashLength = estimateStrokeDashLength(currentStroke, strokePaths.get(targetIndex));
+        double durationMs = calculateStrokeDurationMillis(strokePaths.get(targetIndex), playbackSpeed);
+
         currentStroke.getStrokeDashArray().setAll(dashLength, dashLength);
         currentStroke.setStrokeDashOffset(dashLength);
 
         Timeline timeline = new Timeline(
                 new KeyFrame(Duration.ZERO, new KeyValue(currentStroke.strokeDashOffsetProperty(), dashLength)),
-                new KeyFrame(Duration.millis(STROKE_ANIMATION_MS),
+                new KeyFrame(Duration.millis(durationMs),
                         new KeyValue(currentStroke.strokeDashOffsetProperty(), 0.0))
         );
         timeline.setOnFinished(event -> {
@@ -626,6 +884,10 @@ public class KanjiStrokeOrderView extends VBox {
         if (activeTimeline != null) {
             activeTimeline.stop();
             activeTimeline = null;
+        }
+        if (loopDelayTransition != null) {
+            loopDelayTransition.stop();
+            loopDelayTransition = null;
         }
     }
 
@@ -654,7 +916,63 @@ public class KanjiStrokeOrderView extends VBox {
         } else {
             activeStrokeStartDot.setVisible(false);
         }
+        rebuildStrokeNumberBadges();
         refreshControlsState();
+    }
+
+    private void rebuildStrokeNumberBadges() {
+        strokeNumbersGroup.getChildren().clear();
+        if (!showNumbersToggle.isSelected() || strokePaths.size() <= 1 || visibleStrokeCount <= 0) {
+            return;
+        }
+
+        List<double[]> placedCenters = new ArrayList<>();
+        int limit = Math.min(visibleStrokeCount, strokePaths.size());
+        for (int i = 0; i < limit; i++) {
+            double[] start = extractStartPoint(strokePaths.get(i));
+            double anchorX = CANVAS_PADDING + start[0] * DRAW_SCALE;
+            double anchorY = CANVAS_PADDING + start[1] * DRAW_SCALE;
+            double[] pos = findNonOverlappingBadgePosition(anchorX, anchorY, placedCenters);
+            placedCenters.add(pos);
+
+            Label badge = new Label(String.valueOf(i + 1));
+            badge.getStyleClass().add("kanji-stroke-number-badge");
+            badge.setMouseTransparent(true);
+            badge.setLayoutX(pos[0]);
+            badge.setLayoutY(pos[1]);
+            strokeNumbersGroup.getChildren().add(badge);
+        }
+    }
+
+    private static double[] findNonOverlappingBadgePosition(
+            double anchorX,
+            double anchorY,
+            List<double[]> placed
+    ) {
+        double bestX = clamp(anchorX + BADGE_NUDGE_OFFSETS[0][0], 3.0, CANVAS_SIZE - 18.0);
+        double bestY = clamp(anchorY + BADGE_NUDGE_OFFSETS[0][1], 3.0, CANVAS_SIZE - 16.0);
+        double bestMinDist = -1.0;
+
+        for (double[] offset : BADGE_NUDGE_OFFSETS) {
+            double candidateX = clamp(anchorX + offset[0], 3.0, CANVAS_SIZE - 18.0);
+            double candidateY = clamp(anchorY + offset[1], 3.0, CANVAS_SIZE - 16.0);
+            double minDist = Double.MAX_VALUE;
+            for (double[] other : placed) {
+                double d = Math.hypot(candidateX - other[0], candidateY - other[1]);
+                if (d < minDist) {
+                    minDist = d;
+                }
+            }
+            if (minDist >= BADGE_MIN_CLEARANCE) {
+                return new double[] { candidateX, candidateY };
+            }
+            if (minDist > bestMinDist) {
+                bestMinDist = minDist;
+                bestX = candidateX;
+                bestY = candidateY;
+            }
+        }
+        return new double[] { bestX, bestY };
     }
 
     private void refreshControlsState() {
@@ -675,20 +993,29 @@ public class KanjiStrokeOrderView extends VBox {
         showStepsToggle.setVisible(showMultiStrokeControls);
         showStepsToggle.setManaged(showMultiStrokeControls);
         showStepsToggle.setDisable(total == 0);
+        showNumbersToggle.setVisible(showMultiStrokeControls);
+        showNumbersToggle.setManaged(showMultiStrokeControls);
+        showNumbersToggle.setDisable(total == 0);
         stepsToggleRow.setVisible(showMultiStrokeControls);
         stepsToggleRow.setManaged(showMultiStrokeControls);
+        // Ẩn luôn hàng tốc độ / lặp lại đối với chữ 1 nét để giữ cột trái gọn sạch tuyệt đối chỉ có nút Phát
+        playbackOptionsRow.setVisible(showMultiStrokeControls);
+        playbackOptionsRow.setManaged(showMultiStrokeControls);
         if (!showMultiStrokeControls) {
             showStepsToggle.setSelected(false);
+            showNumbersToggle.setSelected(false);
+            loopToggle.setSelected(false);
             stepsStrip.setVisible(false);
             stepsStrip.setManaged(false);
+            strokeNumbersGroup.getChildren().clear();
         }
     }
 
-    private static SVGPath createScaledSvgPath(String pathData) {
+    private static SVGPath createScaledSvgPath(String pathData, double strokeWidth) {
         SVGPath svgPath = new SVGPath();
         svgPath.setContent(pathData);
         svgPath.setFill(Color.TRANSPARENT);
-        svgPath.setStrokeWidth(3.4);
+        svgPath.setStrokeWidth(strokeWidth);
         svgPath.setStrokeLineCap(StrokeLineCap.ROUND);
         svgPath.setStrokeLineJoin(StrokeLineJoin.ROUND);
         svgPath.getTransforms().addAll(
@@ -721,7 +1048,11 @@ public class KanjiStrokeOrderView extends VBox {
         return new double[] { KANJIVG_VIEWBOX / 2.0, KANJIVG_VIEWBOX / 2.0 };
     }
 
-    private static double estimateStrokeLength(SVGPath stroke) {
+    private static double estimateStrokeDashLength(SVGPath stroke, String pathData) {
+        double exactSvgLength = StrokeMatchEvaluator.estimatePathLength(pathData);
+        if (exactSvgLength > 1.0) {
+            return Math.max(48.0, exactSvgLength * 1.15 + 12.0);
+        }
         Bounds bounds = stroke.getBoundsInLocal();
         double rough = (bounds.getWidth() + bounds.getHeight()) * 1.65 + 24.0;
         return Math.max(48.0, rough);

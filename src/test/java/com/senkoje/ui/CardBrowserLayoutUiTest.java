@@ -543,7 +543,13 @@ class CardBrowserLayoutUiTest {
                     grammarList.getSelectionModel().select(0);
                 }
                 Node grammarDetail = root.lookup("#grammarDetailContentBox");
-                return grammarDetail != null && grammarDetail.isVisible();
+                ScrollPane grammarDetailScrollPane = (ScrollPane) root.lookup("#grammarDetailScrollPane");
+                Region grammarDetailHost = (Region) root.lookup("#grammarDetailHost");
+                return grammarDetail != null
+                        && grammarDetail.isVisible()
+                        && grammarDetailScrollPane != null
+                        && grammarDetailHost != null
+                        && grammarDetailScrollPane.getMinWidth() + 0.5 >= grammarDetailHost.minWidth(-1);
             }));
 
             // Kiểm tra tab Ngữ pháp của Thư viện khi kéo thanh chia hết cỡ sang phải (1.0)
@@ -586,7 +592,13 @@ class CardBrowserLayoutUiTest {
                     packsList.getSelectionModel().select(0);
                 }
                 Node packDetail = root.lookup("#packDetailContentBox");
-                return packDetail != null && packDetail.isVisible();
+                ScrollPane packDetailScrollPane = (ScrollPane) root.lookup("#packDetailScrollPane");
+                Region packDetailHost = (Region) root.lookup("#packDetailHost");
+                return packDetail != null
+                        && packDetail.isVisible()
+                        && packDetailScrollPane != null
+                        && packDetailHost != null
+                        && packDetailScrollPane.getMinWidth() + 0.5 >= packDetailHost.minWidth(-1);
             }));
 
             // Kiểm tra tab Gói bài học khi kéo thanh chia hết cỡ sang phải (1.0)

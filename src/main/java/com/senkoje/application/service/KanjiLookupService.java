@@ -8,6 +8,8 @@ import com.senkoje.domain.repository.KanjiCacheRepository;
 import com.senkoje.infrastructure.kanji.OfflineKanjiDatasetService;
 import com.senkoje.infrastructure.kanji.OnlineKanjiApiClient;
 import java.time.Clock;
+import java.time.Duration;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -18,14 +20,24 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Dịch vụ điều phối tra cứu chữ Hán theo kiến trúc ưu tiên ngoại tuyến (offline-first):
- * 1. Bộ nhớ đệm SQLite cục bộ (kanji_cache)
+ * 1. Bộ nhớ đệm SQLite cục bộ (kanji_cache) kèm chính sách hết hạn TTL an toàn ngoại tuyến (30 ngày)
  * 2. Bộ dữ liệu 2.136 Jouyou Kanji ngoại tuyến đóng gói sẵn
  * 3. Trình khách API trực tuyến tùy chọn (chỉ gọi khi người dùng đã bật trong Cài đặt) và ghi đệm vào SQLite.
  */
 public class KanjiLookupService {
+
+    /**
+     * Thời hạn tươi mặc định cho bản ghi bộ nhớ đệm trực tuyến (30 ngày).
+     * Khi quá hạn, dịch vụ chỉ thử làm mới nếu tùy chọn tra cứu trực tuyến đang bật và luôn dự phòng về cache nếu mất mạng.
+     */
+    public static final Duration ONLINE_CACHE_TTL = Duration.ofDays(30);
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(KanjiLookupService.class);
 
     private final KanjiCacheRepository kanjiCacheRepository;
     private final OfflineKanjiDatasetService offlineDatasetService;
@@ -71,10 +83,30 @@ public class KanjiLookupService {
             return Optional.empty();
         }
 
-        // Bước 1: Kiểm tra bộ nhớ đệm SQLite cục bộ trước và gắn kèm dữ liệu nét viết + tiếng Việt ngoại tuyến nếu có
+        // Bước 1: Kiểm tra bộ nhớ đệm SQLite cục bộ trước và áp dụng chính sách TTL an toàn ngoại tuyến
         Optional<KanjiInfo> cached = kanjiCacheRepository.findByKanji(normalized);
         if (cached.isPresent()) {
-            return Optional.of(attachOfflineEnrichment(cached.get()));
+            KanjiInfo cachedEntry = cached.get();
+            KanjiInfo enrichedCached = attachOfflineEnrichment(cachedEntry);
+            // Nếu bản ghi còn hạn hoặc tra cứu trực tuyến đang tắt -> trả về ngay ngoại tuyến với 0 kết nối mạng
+            if (!isOnlineCacheExpired(cachedEntry) || !isOnlineLookupAllowed()) {
+                return Optional.of(enrichedCached);
+            }
+            // Bản ghi ONLINE_CACHE đã quá hạn TTL và người dùng cho phép tra cứu trực tuyến -> thử làm mới có dự phòng an toàn
+            Optional<KanjiInfo> offlineFallback = offlineDatasetService.findByKanji(normalized);
+            try {
+                Optional<KanjiInfo> refreshed = fetchAndCacheOnline(
+                        normalized,
+                        offlineFallback.isPresent() ? offlineFallback : Optional.of(enrichedCached)
+                );
+                if (refreshed.isPresent()) {
+                    return refreshed;
+                }
+            } catch (RuntimeException exception) {
+                LOGGER.warn("Failed to refresh expired cached Kanji {} online; falling back to local cache",
+                        normalized, exception);
+            }
+            return Optional.of(enrichedCached);
         }
 
         // Bước 2: Tra cứu tức thì trong tập dữ liệu 2.136 Jouyou Kanji ngoại tuyến
@@ -401,6 +433,17 @@ public class KanjiLookupService {
         return onlineApiClient != null && appSettingsService.isOnlineKanjiLookupEnabled();
     }
 
+    private boolean isOnlineCacheExpired(KanjiInfo cached) {
+        if (cached == null || cached.source() != KanjiDataSource.ONLINE_CACHE) {
+            return false;
+        }
+        Instant fetchedAt = cached.fetchedAt();
+        if (fetchedAt == null) {
+            return false;
+        }
+        return fetchedAt.plus(ONLINE_CACHE_TTL).isBefore(clock.instant());
+    }
+
     private Optional<KanjiInfo> fetchAndCacheOnline(String normalizedKanji, Optional<KanjiInfo> offlineFallback) {
         Optional<KanjiInfo> fetchedOpt = onlineApiClient.fetchKanji(normalizedKanji);
         if (fetchedOpt.isEmpty()) {
@@ -466,33 +509,47 @@ public class KanjiLookupService {
                 result = result.withStrokePaths(offlineStrokes);
             }
         }
-        boolean missingVietnamese = result.hanViet().isEmpty()
-                || result.radicalsVi().isEmpty()
-                || result.meaningsVi().isEmpty();
-        boolean missingRadicalStructure = result.mainRadicalNumber() == null
-                || result.components().isEmpty();
-        if (missingVietnamese || missingRadicalStructure) {
-            Optional<KanjiInfo> offlineOpt = offlineDatasetService.findByKanji(result.kanji());
-            if (offlineOpt.isPresent()) {
-                KanjiInfo offline = offlineOpt.get();
-                if (missingVietnamese) {
-                    List<String> hv = result.hanViet().isEmpty() ? offline.hanViet() : result.hanViet();
-                    List<String> radVi = result.radicalsVi().isEmpty() ? offline.radicalsVi() : result.radicalsVi();
-                    List<String> meanVi = result.meaningsVi().isEmpty() ? offline.meaningsVi() : result.meaningsVi();
-                    result = result.withVietnameseDetails(hv, radVi, meanVi);
-                }
-                if (missingRadicalStructure) {
-                    Integer mainRad = result.mainRadicalNumber() != null
-                            ? result.mainRadicalNumber()
-                            : offline.mainRadicalNumber();
-                    List<String> comps = result.components().isEmpty()
-                            ? offline.components()
-                            : result.components();
-                    result = result.withRadicalStructure(mainRad, comps);
-                }
-            }
+        Optional<KanjiInfo> offlineOpt = offlineDatasetService.findByKanji(result.kanji());
+        if (offlineOpt.isEmpty()) {
+            return result;
         }
-        return result;
+
+        // Không bao giờ để bản ghi kanji_cache làm mất hoặc ghi đè bằng trường rỗng các siêu dữ liệu giàu hơn của bộ Jouyou ngoại tuyến
+        KanjiInfo offline = offlineOpt.get();
+        int strokes = result.strokes() > 0 ? result.strokes() : offline.strokes();
+        Integer jlptLevel = result.jlptLevel() != null ? result.jlptLevel() : offline.jlptLevel();
+        Integer grade = result.grade() != null ? result.grade() : offline.grade();
+        List<String> radicals = result.radicals().isEmpty() ? offline.radicals() : result.radicals();
+        List<String> onyomi = result.onyomi().isEmpty() ? offline.onyomi() : result.onyomi();
+        List<String> kunyomi = result.kunyomi().isEmpty() ? offline.kunyomi() : result.kunyomi();
+        List<String> meanings = result.meanings().isEmpty() ? offline.meanings() : result.meanings();
+        List<String> strokePaths = result.strokePaths().isEmpty() ? offline.strokePaths() : result.strokePaths();
+        List<String> hanViet = result.hanViet().isEmpty() ? offline.hanViet() : result.hanViet();
+        List<String> radicalsVi = result.radicalsVi().isEmpty() ? offline.radicalsVi() : result.radicalsVi();
+        List<String> meaningsVi = result.meaningsVi().isEmpty() ? offline.meaningsVi() : result.meaningsVi();
+        Integer mainRadicalNumber = result.mainRadicalNumber() != null
+                ? result.mainRadicalNumber()
+                : offline.mainRadicalNumber();
+        List<String> components = result.components().isEmpty() ? offline.components() : result.components();
+
+        return new KanjiInfo(
+                result.kanji(),
+                strokes,
+                jlptLevel,
+                grade,
+                radicals,
+                onyomi,
+                kunyomi,
+                meanings,
+                result.source(),
+                result.fetchedAt(),
+                strokePaths,
+                hanViet,
+                radicalsVi,
+                meaningsVi,
+                mainRadicalNumber,
+                components
+        );
     }
 
     private static String normalizeKanji(String raw) {

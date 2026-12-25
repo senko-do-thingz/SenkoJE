@@ -47,8 +47,8 @@ jobs:
         shell: bash
         run: |
           if [ -d "src/main/java/com/senkoje/domain" ]; then
-            if grep -rnE '^\s*import\s+(javafx\.|java\.sql\.|java\.net\.http\.|org\.sqlite\.|org\.apache\.commons\.csv\.|com\.atilika\.kuromoji\.)' src/main/java/com/senkoje/domain; then
-              echo "Error: Forbidden UI, SQL, HTTP, CSV, or Kuromoji import detected inside com.senkoje.domain."
+            if grep -rnE '^\s*import\s+(javafx\.|java\.sql\.|java\.net\.http\.|org\.sqlite\.|org\.flywaydb\.|org\.apache\.commons\.csv\.|com\.atilika\.kuromoji\.|com\.fasterxml\.jackson\.)' src/main/java/com/senkoje/domain; then
+              echo "Error: Forbidden UI, SQL, Flyway, HTTP, CSV, Kuromoji, or Jackson import detected inside com.senkoje.domain."
               exit 1
             fi
           fi

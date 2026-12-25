@@ -36,7 +36,7 @@
             <StackPane fx:id="navLayerHost" VBox.vgrow="ALWAYS">
                 <Region fx:id="sidebarHoverPill" styleClass="sidebar-hover-pill"
                         mouseTransparent="true" managed="false" opacity="0.0"/>
-                <VBox fx:id="navigationList" spacing="5">
+                <VBox spacing="5">
                     <Button fx:id="navDashboardButton" styleClass="nav-button" maxWidth="Infinity"
                             onAction="#handleNavigateDashboard"/>
                     <Button fx:id="navDecksButton" styleClass="nav-button" maxWidth="Infinity"

@@ -11,6 +11,7 @@ import com.senkoje.domain.model.CardType;
 import com.senkoje.domain.model.DefinitionLanguage;
 import com.senkoje.domain.model.ProficiencyLevel;
 import java.time.Instant;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -116,5 +117,98 @@ class CardValidatorTest {
                 new CardMeaning(null, 1L, null, "", -1)));
         assertThrows(DomainValidationException.class, () -> validator.validateExample(
                 new CardExample(null, 1L, "   ", null, null, -1)));
+    }
+
+    @Test
+    void shouldAcceptDiverseValidRfc8259JsonPayloads() {
+        List<String> validPayloads = List.of(
+                "{}",
+                "[]",
+                "null",
+                "true",
+                "false",
+                "0",
+                "-0",
+                "-123.45e+6",
+                "1.5E-2",
+                "\"escaped \\\" \\\\ \\/ \\b \\f \\n \\r \\t \\u3042\"",
+                "{\"nested\":{\"arr\":[1,2.5,-3e2,true,false,null,{\"k\":\"v\"}]},\"empty\":[]}",
+                " \t\r\n { \"furigana\" : \"[勉強|べんきょう]\" , \"score\" : 42 } \n "
+        );
+
+        for (String payload : validPayloads) {
+            assertDoesNotThrow(
+                    () -> validator.validate(cardWithExtraData(payload)),
+                    "Expected valid JSON to pass: " + payload
+            );
+        }
+
+        // Kiểm tra độ sâu lồng nhau đúng bằng giới hạn cho phép
+        String maxDepthJson = "[".repeat(JsonSyntaxChecker.MAX_NESTING_DEPTH)
+                + "]".repeat(JsonSyntaxChecker.MAX_NESTING_DEPTH);
+        assertDoesNotThrow(() -> validator.validate(cardWithExtraData(maxDepthJson)));
+    }
+
+    @Test
+    void shouldRejectInvalidRfc8259JsonPayloadsAndExcessiveDepth() {
+        List<String> invalidPayloads = List.of(
+                "{\"a\":1,}",
+                "[1,2,]",
+                "{\"a\":1} garbage",
+                "{\"a\":1}{\"b\":2}",
+                "{a:1}",
+                "{'a':'b'}",
+                "{\"a\":\"line\nbreak\"}",
+                "{\"a\":\"tab\tchar\"}",
+                "{\"a\":\"unterminated",
+                "{\"a\":\"\\x20\"}",
+                "{\"a\":\"\\u123\"}",
+                "{\"a\":\"\\u123G\"}",
+                "01",
+                "-01",
+                "+1",
+                ".5",
+                "1.",
+                "1e",
+                "1e+",
+                "NaN",
+                "Infinity",
+                "tru",
+                "{\"a\":}",
+                "[,1]",
+                "{\"a\":1 \"b\":2}"
+        );
+
+        for (String payload : invalidPayloads) {
+            assertThrows(
+                    DomainValidationException.class,
+                    () -> validator.validate(cardWithExtraData(payload)),
+                    "Expected invalid JSON to fail: " + payload
+            );
+        }
+
+        // Vượt quá độ sâu lồng nhau tối đa phải bị từ chối
+        String tooDeepJson = "[".repeat(JsonSyntaxChecker.MAX_NESTING_DEPTH + 1)
+                + "]".repeat(JsonSyntaxChecker.MAX_NESTING_DEPTH + 1);
+        assertThrows(DomainValidationException.class, () -> validator.validate(cardWithExtraData(tooDeepJson)));
+    }
+
+    private Card cardWithExtraData(String extraData) {
+        Instant now = Instant.parse("2026-01-01T00:00:00Z");
+        return new Card(
+                null,
+                1L,
+                CardType.VOCABULARY,
+                "勉強",
+                "べんきょう",
+                "học tập",
+                "noun",
+                ProficiencyLevel.JLPT_N5,
+                extraData,
+                null,
+                false,
+                now,
+                now
+        );
     }
 }

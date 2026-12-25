@@ -76,7 +76,7 @@ class VocabularyCsvExporterTest {
         String csvString = exporter.exportCardsToString(List.of(bundle1, bundle2));
         assertNotNull(csvString);
 
-        CSVFormat format = CSVFormat.DEFAULT.builder().setHeader().setSkipHeaderRecord(true).build();
+        CSVFormat format = CSVFormat.DEFAULT.builder().setHeader().setSkipHeaderRecord(true).get();
         try (CSVParser parser = format.parse(new java.io.StringReader(csvString))) {
             List<CSVRecord> records = parser.getRecords();
             assertEquals(2, records.size());

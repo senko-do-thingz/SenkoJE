@@ -12,6 +12,8 @@ import java.util.Objects;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Tooltip;
 import javafx.util.StringConverter;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Bộ chọn tốc độ phát âm TTS nhỏ gọn có thể tái sử dụng trực tiếp cạnh các nút phát âm,
@@ -19,6 +21,7 @@ import javafx.util.StringConverter;
  */
 public class TtsSpeedSelector extends ComboBox<Double> {
 
+    private static final Logger LOGGER = LoggerFactory.getLogger(TtsSpeedSelector.class);
     public static final List<Double> PRESET_RATES = List.of(0.5, 0.75, 1.0, 1.25, 1.5, 2.0);
     private static final double EPSILON = 0.005;
 
@@ -83,7 +86,7 @@ public class TtsSpeedSelector extends ComboBox<Double> {
             this.backgroundTaskExecutor.runAsync(
                     () -> this.ttsManager.setSpeechRate(targetRate),
                     savedRate -> { },
-                    error -> { }
+                    error -> LOGGER.warn("Failed to save TTS speech rate {}", targetRate, error)
             );
         });
     }
@@ -95,7 +98,7 @@ public class TtsSpeedSelector extends ComboBox<Double> {
         backgroundTaskExecutor.runAsync(
                 ttsManager::getSpeechRate,
                 this::applySelectedRate,
-                error -> { }
+                error -> LOGGER.warn("Failed to sync TTS speech rate from settings", error)
         );
     }
 

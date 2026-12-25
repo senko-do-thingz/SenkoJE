@@ -58,7 +58,7 @@
 
     <VBox fx:id="radicalPickerHost" visible="false" managed="false"/>
 
-    <HBox fx:id="statusBar" spacing="10" alignment="CENTER_LEFT">
+    <HBox spacing="10" alignment="CENTER_LEFT">
         <ProgressIndicator fx:id="loadingIndicator" maxWidth="16" maxHeight="16"
                            visible="false" managed="false"/>
         <Label fx:id="resultStatusLabel" styleClass="dictionary-status-label"

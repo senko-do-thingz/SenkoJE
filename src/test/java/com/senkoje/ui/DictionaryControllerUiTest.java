@@ -1092,6 +1092,70 @@ class DictionaryControllerUiTest {
         }
     }
 
+    @Test
+    void shouldIsolateEnglishLearningModeFromJapaneseCopyAcrossDictionary(@TempDir Path tempDir) throws Exception {
+        Path dbPath = tempDir.resolve("dictionary-ui-en-isolation.db");
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                dbPath,
+                new AppDataPathResolver(),
+                Clock.system(ApplicationContainer.DEFAULT_TIMEZONE)
+        )) {
+            container.getAppSettingsService().setLearningLanguage(TargetLanguage.EN);
+            container.getLocalizationManager().setLanguage("en");
+
+            LoadedDictionaryView loaded = runOnFxThread(() -> {
+                LoadedDictionaryView view = loadDictionaryView(container);
+                view.controller().setAppSettingsService(container.getAppSettingsService());
+                view.controller().refresh();
+                return view;
+            });
+            DictionaryController controller = loaded.controller();
+            Parent root = loaded.root();
+
+            runOnFxThread(() -> {
+                Label subtitleLabel = (Label) root.lookup("#subtitleLabel");
+                Label detailEmptyDesc = (Label) root.lookup("#detailEmptyDescriptionLabel");
+                Node placeholder = controller.getResultsListView().getPlaceholder();
+                assertNotNull(subtitleLabel);
+                assertNotNull(detailEmptyDesc);
+                assertNotNull(placeholder);
+
+                String placeholderText = placeholder.lookupAll(".label").stream()
+                        .filter(Label.class::isInstance)
+                        .map(node -> ((Label) node).getText())
+                        .reduce("", (a, b) -> a + " " + b);
+
+                String combinedVisibleText = subtitleLabel.getText() + " " + detailEmptyDesc.getText()
+                        + " " + placeholderText;
+                String lower = combinedVisibleText.toLowerCase();
+
+                // Chế độ học tiếng Anh tuyệt đối không rò rỉ chuỗi Kanji, Kana, tokyo hoặc toshokan
+                assertFalse(lower.contains("kanji"), "Unexpected Kanji copy in EN mode: " + combinedVisibleText);
+                assertFalse(lower.contains("kana"), "Unexpected Kana copy in EN mode: " + combinedVisibleText);
+                assertFalse(lower.contains("tokyo"), "Unexpected tokyo example in EN mode: " + combinedVisibleText);
+                assertFalse(lower.contains("toshokan"), "Unexpected toshokan example in EN mode: " + combinedVisibleText);
+                assertFalse(lower.contains("japanese"), "Unexpected Japanese copy in EN mode: " + combinedVisibleText);
+                assertTrue(placeholderText.contains("hello") && placeholderText.contains("library"));
+
+                // Kiểm tra chuyển ngôn ngữ giao diện sang tiếng Việt vẫn giữ cách ly hoàn toàn cho chế độ EN
+                container.getLocalizationManager().setLanguage("vi");
+                String viPlaceholderText = controller.getResultsListView().getPlaceholder().lookupAll(".label")
+                        .stream()
+                        .filter(Label.class::isInstance)
+                        .map(node -> ((Label) node).getText())
+                        .reduce("", (a, b) -> a + " " + b);
+                String viCombined = subtitleLabel.getText() + " " + detailEmptyDesc.getText() + " " + viPlaceholderText;
+                String viLower = viCombined.toLowerCase();
+                assertFalse(viLower.contains("kanji"), "Unexpected Kanji copy in VI/EN mode: " + viCombined);
+                assertFalse(viLower.contains("kana"), "Unexpected Kana copy in VI/EN mode: " + viCombined);
+                assertFalse(viLower.contains("tokyo"), "Unexpected tokyo example in VI/EN mode: " + viCombined);
+                assertFalse(viLower.contains("toshokan"), "Unexpected toshokan example in VI/EN mode: " + viCombined);
+                assertFalse(viLower.contains("tiếng nhật"), "Unexpected Japanese copy in VI/EN mode: " + viCombined);
+                return null;
+            });
+        }
+    }
+
     private static LoadedDictionaryView loadDictionaryView(ApplicationContainer container) throws Exception {
         DictionaryController controller = new DictionaryController(
                 container.getDictionaryLookupService(),

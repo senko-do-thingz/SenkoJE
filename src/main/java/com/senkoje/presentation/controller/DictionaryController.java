@@ -444,6 +444,7 @@ public class DictionaryController implements RefreshableView {
         if (languageChanged) {
             selectedEntry = null;
             selectedKanjiInfo = null;
+            lastSearchResult = null;
             hasKanjiModeSearched = false;
             resultsListView.getItems().clear();
             kanjiResultsListView.getItems().clear();
@@ -1955,7 +1956,6 @@ public class DictionaryController implements RefreshableView {
 
     private void bindStaticLocalization() {
         localizationManager.bind(titleLabel, "dictionary.title");
-        localizationManager.bind(subtitleLabel, "dictionary.subtitle");
         localizationManager.bind(searchButton, "common.search");
         if (randomWordButton != null) {
             localizationManager.bind(randomWordButton, "dictionary.action.randomWord");
@@ -1964,7 +1964,6 @@ public class DictionaryController implements RefreshableView {
             localizationManager.bind(searchOnlineButton, "dictionary.action.searchOnline");
         }
         localizationManager.bind(detailEmptyTitleLabel, "dictionary.empty.detailTitle");
-        localizationManager.bind(detailEmptyDescriptionLabel, "dictionary.empty.detailDescription");
         localizationManager.bind(speakTermButton, "dictionary.action.listen");
         localizationManager.bind(addToDeckButton, "dictionary.action.addToDeck");
         localizationManager.bind(exampleHeadingLabel, "dictionary.detail.exampleHeading");
@@ -2034,20 +2033,43 @@ public class DictionaryController implements RefreshableView {
 
     private void updatePromptAndPlaceholder() {
         SearchMode mode = getSelectedSearchMode();
+        boolean isEnglishMode = mode == SearchMode.EN;
         String promptKey = switch (mode) {
             case JA -> "dictionary.search.promptJa";
             case KANJI -> "dictionary.search.promptKanji";
             case EN -> "dictionary.search.promptEn";
         };
         searchField.setPromptText(localizationManager.get(promptKey));
+        if (subtitleLabel != null) {
+            // Hiển thị phụ đề đúng theo ngôn ngữ đang học để tránh rò rỉ nội dung tiếng Nhật trong chế độ EN
+            String subtitleKey = isEnglishMode
+                    ? "dictionary.subtitle.en"
+                    : (appSettingsService != null ? "dictionary.subtitle.ja" : "dictionary.subtitle");
+            subtitleLabel.setText(localizationManager.get(subtitleKey));
+        }
+        if (detailEmptyDescriptionLabel != null) {
+            detailEmptyDescriptionLabel.setText(localizationManager.get(
+                    isEnglishMode ? "dictionary.detail.empty.en" : "dictionary.empty.detailDescription"));
+        }
         boolean hasSearched = mode == SearchMode.KANJI ? hasKanjiModeSearched : lastSearchResult != null;
         updateListPlaceholder(hasSearched);
     }
 
     private void updateListPlaceholder(boolean hasSearched) {
+        boolean isEnglishMode = getSelectedSearchMode() == SearchMode.EN;
+        String descriptionKey;
+        if (isEnglishMode) {
+            descriptionKey = hasSearched
+                    ? "dictionary.placeholder.noMatches.en"
+                    : "dictionary.placeholder.empty.en";
+        } else {
+            descriptionKey = hasSearched
+                    ? "dictionary.empty.noMatchesDescription"
+                    : "dictionary.empty.listDescription";
+        }
         resultsListView.setPlaceholder(createListPlaceholderNode(
                 hasSearched ? "dictionary.empty.noMatchesTitle" : "dictionary.empty.listTitle",
-                hasSearched ? "dictionary.empty.noMatchesDescription" : "dictionary.empty.listDescription"
+                descriptionKey
         ));
         if (kanjiResultsListView != null) {
             kanjiResultsListView.setPlaceholder(createListPlaceholderNode(

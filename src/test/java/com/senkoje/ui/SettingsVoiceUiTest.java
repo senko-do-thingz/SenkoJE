@@ -150,17 +150,55 @@ class SettingsVoiceUiTest {
                         )
                 );
 
-                // Kiểm tra bộ chọn Ngôn ngữ đang học ẩn đúng hàng giọng đọc không thuộc ngôn ngữ đang chọn
+                // Kiểm tra bộ chọn Ngôn ngữ đang học ẩn đúng hàng giọng đọc, nhãn Kanji và ghi chú gõ tiếng Nhật
                 ComboBox<TargetLanguage> learningBox =
                         (ComboBox<TargetLanguage>) root.lookup("#learningLanguageComboBox");
+                javafx.scene.control.ToggleButton dictionaryTab =
+                        (javafx.scene.control.ToggleButton) root.lookup("#dictionaryTabButton");
+                javafx.scene.control.CheckBox onlineDictCheck =
+                        (javafx.scene.control.CheckBox) root.lookup("#onlineDictionaryLookupCheckBox");
+                javafx.scene.control.Label typingNote =
+                        (javafx.scene.control.Label) root.lookup("#typingNoteLabel");
                 assertNotNull(learningBox);
+                assertNotNull(dictionaryTab);
+                assertNotNull(onlineDictCheck);
+                assertNotNull(typingNote);
+
+                // Trong chế độ học JA: hiển thị Từ điển & Kanji, khối Kanji và ghi chú gõ tiếng Nhật
+                localizationManager.setLanguage("en");
                 assertEquals(TargetLanguage.JA, learningBox.getValue());
+                assertEquals("Dictionary & Kanji", dictionaryTab.getText());
+                assertTrue(root.lookup("#kanjiHeaderRow").isVisible());
+                assertTrue(root.lookup("#kanjiToggleRow").isVisible());
+                assertTrue(typingNote.isVisible() && typingNote.isManaged());
                 assertTrue(root.lookup("#jaVoiceRow").isVisible());
                 assertFalse(root.lookup("#enVoiceRow").isVisible());
 
+                // Chuyển trực tiếp sang EN: tab đổi thành Dictionary, ẩn khối Kanji, bỏ Jisho và ẩn ghi chú gõ tiếng Nhật
                 learningBox.setValue(TargetLanguage.EN);
+                assertEquals("Dictionary", dictionaryTab.getText());
+                assertFalse(dictionaryTab.getText().contains("Kanji"));
+                assertFalse(root.lookup("#kanjiHeaderRow").isVisible());
+                assertFalse(root.lookup("#kanjiHeaderRow").isManaged());
+                assertFalse(root.lookup("#kanjiToggleRow").isVisible());
+                assertFalse(root.lookup("#kanjiToggleRow").isManaged());
+                assertFalse(onlineDictCheck.getText().contains("Jisho"));
+                assertFalse(typingNote.isVisible());
+                assertFalse(typingNote.isManaged());
                 assertFalse(root.lookup("#jaVoiceRow").isVisible());
                 assertTrue(root.lookup("#enVoiceRow").isVisible());
+
+                // Chuyển ngôn ngữ giao diện sang tiếng Việt vẫn giữ tiêu đề tab chỉ là "Từ điển" trong chế độ EN
+                localizationManager.setLanguage("vi");
+                assertEquals("Từ điển", dictionaryTab.getText());
+                assertFalse(dictionaryTab.getText().contains("Kanji"));
+                assertFalse(onlineDictCheck.getText().contains("Jisho"));
+
+                // Chuyển lại JA: khôi phục tiêu đề Từ điển & Kanji, khối Kanji và ghi chú gõ tiếng Nhật
+                learningBox.setValue(TargetLanguage.JA);
+                assertEquals("Từ điển & Kanji", dictionaryTab.getText());
+                assertTrue(root.lookup("#kanjiHeaderRow").isVisible());
+                assertTrue(typingNote.isVisible() && typingNote.isManaged());
                 return null;
             });
         }

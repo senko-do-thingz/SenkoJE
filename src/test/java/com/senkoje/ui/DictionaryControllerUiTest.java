@@ -951,6 +951,55 @@ class DictionaryControllerUiTest {
         }
     }
 
+    @Test
+    void shouldEmbedKanjiStrokeOrderViewInsideKanjiDetailPaneAndStopAnimationOnSwitch(@TempDir Path tempDir)
+            throws Exception {
+        Path dbPath = tempDir.resolve("dictionary-ui-embedded-stroke.db");
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                dbPath,
+                new AppDataPathResolver(),
+                Clock.system(ApplicationContainer.DEFAULT_TIMEZONE)
+        )) {
+            LoadedDictionaryView loaded = runOnFxThread(() -> {
+                container.getLocalizationManager().setLanguage("vi");
+                return loadDictionaryView(container);
+            });
+            DictionaryController controller = loaded.controller();
+            Parent root = loaded.root();
+
+            runOnFxThread(() -> {
+                controller.setSearchMode(DictionaryController.SearchMode.KANJI);
+                controller.search("水");
+                return null;
+            });
+            waitUntil(() -> controller.getSelectedKanjiInfo() != null
+                    && "水".equals(controller.getSelectedKanjiInfo().kanji()));
+
+            runOnFxThread(() -> {
+                var strokeView = controller.getKanjiDetailStrokeOrderView();
+                assertNotNull(strokeView, "KanjiStrokeOrderView must be embedded inside Dictionary Kanji mode");
+                assertNotNull(root.lookup("#dictionaryKanjiStrokeOrderView"));
+                assertEquals(4, strokeView.getTotalStrokes(), "Embedded stroke view must load 4 strokes for 水");
+                assertNotNull(strokeView.getPracticeCanvas(), "Practice canvas must be available inline");
+
+                // Bắt đầu phát hoạt ảnh nét viết rồi chuyển sang chữ khác -> phải dừng mượt và nạp nét mới
+                strokeView.play();
+                assertTrue(strokeView.isPlaying());
+                controller.search("愛");
+                return null;
+            });
+            waitUntil(() -> controller.getSelectedKanjiInfo() != null
+                    && "愛".equals(controller.getSelectedKanjiInfo().kanji()));
+
+            runOnFxThread(() -> {
+                var strokeView = controller.getKanjiDetailStrokeOrderView();
+                assertFalse(strokeView.isPlaying(), "Stroke animation must stop cleanly when switching Kanji");
+                assertEquals(13, strokeView.getTotalStrokes(), "Embedded stroke view must update to 13 strokes for 愛");
+                return null;
+            });
+        }
+    }
+
     private static LoadedDictionaryView loadDictionaryView(ApplicationContainer container) throws Exception {
         DictionaryController controller = new DictionaryController(
                 container.getDictionaryLookupService(),

@@ -738,6 +738,118 @@ class RadicalsViewUiTest {
         }
     }
 
+    @Test
+    void shouldRunRadicalQuickDrillUpdatingProgressAndSyncCommonRadicalsDeckWithoutDuplicates(@TempDir Path tempDir)
+            throws Exception {
+        Path dbPath = tempDir.resolve("radicals-ui-drill-and-deck.db");
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                dbPath,
+                new AppDataPathResolver(),
+                Clock.system(ApplicationContainer.DEFAULT_TIMEZONE)
+        )) {
+            // Chuẩn bị trạng thái khởi đầu: #1 UNLEARNED, #85 LEARNING, #75 MASTERED
+            container.getRadicalService().setStatus(85, RadicalMasteryStatus.LEARNING);
+            container.getRadicalService().setStatus(75, RadicalMasteryStatus.MASTERED);
+
+            var allRadicals = container.getRadicalService().listAllRadicals();
+            var r1 = container.getRadicalService().findByNumber(1).orElseThrow();
+            var r85 = container.getRadicalService().findByNumber(85).orElseThrow();
+            var r75 = container.getRadicalService().findByNumber(75).orElseThrow();
+
+            var presetQuestions = com.senkoje.presentation.view.RadicalQuickDrillDialog.generateQuestions(
+                    java.util.List.of(r1, r85, r75),
+                    allRadicals,
+                    3,
+                    new java.util.Random(42L)
+            );
+            assertEquals(3, presetQuestions.size());
+            assertEquals(com.senkoje.presentation.view.RadicalQuickDrillDialog.QuestionDirection.GLYPH_TO_MEANING,
+                    presetQuestions.get(0).direction());
+            assertEquals(com.senkoje.presentation.view.RadicalQuickDrillDialog.QuestionDirection.MEANING_TO_GLYPH,
+                    presetQuestions.get(1).direction());
+
+            AtomicReference<com.senkoje.presentation.view.RadicalQuickDrillDialog.DrillSessionContent> drillRef =
+                    new AtomicReference<>();
+
+            runOnFxThread(() -> {
+                container.getLocalizationManager().setLanguage("vi");
+                var content = com.senkoje.presentation.view.RadicalQuickDrillDialog.buildContent(
+                        java.util.List.of(r1, r85, r75),
+                        container.getRadicalService(),
+                        container.getKanjiLookupService(),
+                        container.getDictionaryLookupService(),
+                        container.getTtsManager(),
+                        container.getLocalizationManager(),
+                        container.getThemeManager(),
+                        container.getBackgroundTaskExecutor(),
+                        null,
+                        null
+                );
+                content.startWithQuestions(presetQuestions);
+                Scene scene = new Scene(content.root(), 620, 600);
+                container.getThemeManager().registerScene(scene);
+                drillRef.set(content);
+                return null;
+            });
+
+            // Trả lời từng câu: đúng câu có mục tiêu #1 và #85, sai câu có mục tiêu #75
+            for (int i = 0; i < presetQuestions.size(); i++) {
+                var q = presetQuestions.get(i);
+                int targetNum = q.target().radical().number();
+                int chosenIndex = (targetNum == 75)
+                        ? (q.correctIndex() + 1) % q.options().size()
+                        : q.correctIndex();
+                runOnFxThread(() -> {
+                    drillRef.get().selectOption(chosenIndex);
+                    drillRef.get().advanceQuestion();
+                    return null;
+                });
+            }
+
+            // Đợi màn hình tổng kết hiển thị và tiến độ SQLite được cập nhật đồng bộ
+            waitForFxCondition(() -> drillRef.get().isSessionFinished()
+                    && container.getRadicalService().findByNumber(1).orElseThrow().status()
+                            == RadicalMasteryStatus.LEARNING
+                    && container.getRadicalService().findByNumber(85).orElseThrow().status()
+                            == RadicalMasteryStatus.MASTERED
+                    && container.getRadicalService().findByNumber(75).orElseThrow().status()
+                            == RadicalMasteryStatus.LEARNING);
+
+            runOnFxThread(() -> {
+                assertEquals(2, drillRef.get().getCorrectCount());
+                Label summaryScore = (Label) drillRef.get().root().lookup("#drillSummaryScoreLabel");
+                assertEquals("2 / 3", summaryScore.getText());
+                FlowPane missedPane = (FlowPane) drillRef.get().root().lookup("#drillSummaryMissedPane");
+                assertEquals(1, missedPane.getChildren().size(), "Expected exactly 1 missed radical chip (#75)");
+                return null;
+            });
+
+            // Kiểm tra đồng bộ một chạm bộ thẻ FSRS-6 cho 59 bộ thủ phổ biến + chống trùng lặp thẻ
+            RadicalsController controller = new RadicalsController(
+                    container.getRadicalService(),
+                    container.getKanjiLookupService(),
+                    container.getDeckService(),
+                    container.getCardService(),
+                    container.getLocalizationManager(),
+                    container.getThemeManager(),
+                    container.getBackgroundTaskExecutor()
+            );
+
+            RadicalsController.CommonDeckSyncResult firstSync = controller.syncCommonRadicalsDeck();
+            assertEquals(59, firstSync.addedCount(), "First sync must add all 59 common radicals");
+            assertEquals(0, firstSync.skippedCount());
+            assertTrue(container.getCardService().existsByDeckIdAndTerm(firstSync.deck().id(), "水"),
+                    "existsByDeckIdAndTerm must detect newly created radical card");
+
+            RadicalsController.CommonDeckSyncResult secondSync = controller.syncCommonRadicalsDeck();
+            assertEquals(firstSync.deck().id(), secondSync.deck().id(),
+                    "Second sync must reuse existing Common Radicals FSRS deck");
+            assertEquals(0, secondSync.addedCount(), "Second sync must skip all duplicate radical cards");
+            assertEquals(59, secondSync.skippedCount());
+            assertEquals(59, container.getCardService().listCardsByDeck(firstSync.deck().id()).size());
+        }
+    }
+
     private static void assertCenterLinesAligned(double tolerancePx, Region... nodes) {
         double firstCenterY = Double.NaN;
         for (Region node : nodes) {

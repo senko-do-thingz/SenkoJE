@@ -27,6 +27,7 @@ import com.senkoje.infrastructure.tts.TtsManager;
 import com.senkoje.infrastructure.tts.TtsPlaybackResult;
 import com.senkoje.presentation.component.KanjiRadicalLinkChipHelper;
 import com.senkoje.presentation.component.KanjiRadicalPickerPane;
+import com.senkoje.presentation.component.KanjiStrokeOrderView;
 import com.senkoje.presentation.component.TtsSpeedSelector;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.RefreshableView;
@@ -339,6 +340,11 @@ public class DictionaryController implements RefreshableView {
     private Label kanjiDetailGradeBadge;
 
     @FXML
+    private VBox kanjiDetailStrokeHost;
+
+    private KanjiStrokeOrderView kanjiDetailStrokeOrderView;
+
+    @FXML
     private Label kanjiDetailOnyomiHeadingLabel;
 
     @FXML
@@ -427,6 +433,7 @@ public class DictionaryController implements RefreshableView {
     @FXML
     private void initialize() {
         configureActionIconsAndMotion();
+        configureEmbeddedKanjiStrokeView();
         SakuraHoverEffectHelper.installScrollPaneViewportRoundedClip(detailScrollPane, 13.0);
         SakuraHoverEffectHelper.installScrollPaneAutoMinWidth(detailScrollPane, detailHostPane, 380.0);
         bindStaticLocalization();
@@ -572,7 +579,7 @@ public class DictionaryController implements RefreshableView {
         clearButton.setManaged(initialHasText);
 
         speakTermButton.setGraphic(VectorIconHelper.createIcon(Icon.SPEAKER, 15.0));
-        openKanjiBoardButton.setGraphic(VectorIconHelper.createIcon(Icon.EDIT, 15.0));
+        openKanjiBoardButton.setGraphic(VectorIconHelper.createIcon(Icon.EXTERNAL_LINK, 14.0));
 
         // Nút phát âm câu ví dụ dạng tròn nổi bật theo phong cách Hanami Studio
         speakExampleButton.setText("");
@@ -614,6 +621,33 @@ public class DictionaryController implements RefreshableView {
             ttsSpeedSelector.setId("dictionaryTtsSpeedSelector");
             ttsSpeedHost.getChildren().setAll(ttsSpeedSelector);
         }
+    }
+
+    private void configureEmbeddedKanjiStrokeView() {
+        if (kanjiDetailStrokeHost == null) {
+            return;
+        }
+        kanjiDetailStrokeOrderView = new KanjiStrokeOrderView(localizationManager);
+        kanjiDetailStrokeOrderView.setId("dictionaryKanjiStrokeOrderView");
+        kanjiDetailStrokeHost.getChildren().setAll(kanjiDetailStrokeOrderView);
+
+        // Dừng hoạt ảnh thứ tự nét gọn gàng khi người dùng rời màn hình Từ điển
+        if (rootPane != null) {
+            rootPane.sceneProperty().addListener((obs, oldScene, newScene) -> {
+                if (newScene == null && kanjiDetailStrokeOrderView != null) {
+                    kanjiDetailStrokeOrderView.stopAnimation();
+                }
+            });
+        }
+    }
+
+    /**
+     * Trả về thành phần KanjiStrokeOrderView được nhúng trực tiếp trong khung chi tiết Kanji (phục vụ kiểm thử UI).
+     *
+     * @return thành phần hiển thị thứ tự nét và bảng luyện viết
+     */
+    public KanjiStrokeOrderView getKanjiDetailStrokeOrderView() {
+        return kanjiDetailStrokeOrderView;
     }
 
     /**
@@ -1095,22 +1129,8 @@ public class DictionaryController implements RefreshableView {
         if (selectedKanjiInfo == null) {
             return;
         }
-        String reading = joinNonBlank(selectedKanjiInfo.onyomi(), selectedKanjiInfo.kunyomi());
-        String meaning = isVietnameseLocale()
-                ? firstNonBlank(joinMeanings(selectedKanjiInfo.meaningsVi()), joinMeanings(selectedKanjiInfo.meanings()))
-                : joinMeanings(selectedKanjiInfo.meanings());
-        String level = selectedKanjiInfo.jlptLevel() != null ? "N" + selectedKanjiInfo.jlptLevel() : "";
-        CardEditorDialog.CardPrefillData prefill = new CardEditorDialog.CardPrefillData(
-                TargetLanguage.JA,
-                CardType.VOCABULARY,
-                selectedKanjiInfo.kanji(),
-                reading,
-                meaning,
-                "Kanji",
-                "",
-                level,
-                List.of()
-        );
+        CardEditorDialog.CardPrefillData prefill = KanjiDetailDialog.buildKanjiCardPrefill(
+                selectedKanjiInfo, localizationManager);
         backgroundTaskExecutor.runAsync(
                 deckService::listAllDecks,
                 decks -> openAddToDeckDialog(decks, prefill),
@@ -1645,6 +1665,9 @@ public class DictionaryController implements RefreshableView {
     }
 
     private void displayKanjiDetails(KanjiInfo info) {
+        if (kanjiDetailStrokeOrderView != null) {
+            kanjiDetailStrokeOrderView.stopAnimation();
+        }
         selectedKanjiInfo = info;
         if (info == null) {
             showEmptyDetailState();
@@ -1658,6 +1681,12 @@ public class DictionaryController implements RefreshableView {
         kanjiDetailContentBox.setManaged(true);
 
         kanjiDetailCharLabel.setText(info.kanji());
+        if (kanjiDetailStrokeOrderView != null) {
+            List<String> paths = !info.strokePaths().isEmpty()
+                    ? info.strokePaths()
+                    : (kanjiLookupService == null ? List.of() : kanjiLookupService.findStrokePaths(info.kanji()));
+            kanjiDetailStrokeOrderView.setStrokePaths(paths);
+        }
 
         boolean viLocale = isVietnameseLocale();
         syncEnglishToggleButtons();
@@ -1916,7 +1945,9 @@ public class DictionaryController implements RefreshableView {
                 backgroundTaskExecutor,
                 dictionaryLookupService,
                 radicalService,
-                ttsManager
+                ttsManager,
+                deckService,
+                cardService
         );
     }
 
@@ -1932,6 +1963,9 @@ public class DictionaryController implements RefreshableView {
     }
 
     private void displayEntryDetails(DictionaryEntry entry) {
+        if (kanjiDetailStrokeOrderView != null) {
+            kanjiDetailStrokeOrderView.stopAnimation();
+        }
         selectedEntry = entry;
         if (entry == null) {
             showEmptyDetailState();
@@ -2120,7 +2154,9 @@ public class DictionaryController implements RefreshableView {
                         backgroundTaskExecutor,
                         dictionaryLookupService,
                         radicalService,
-                        ttsManager
+                        ttsManager,
+                        deckService,
+                        cardService
                 );
             });
             kanjiChipsPane.getChildren().add(chip);
@@ -2131,6 +2167,9 @@ public class DictionaryController implements RefreshableView {
     }
 
     private void showEmptyDetailState() {
+        if (kanjiDetailStrokeOrderView != null) {
+            kanjiDetailStrokeOrderView.stopAnimation();
+        }
         detailContentBox.setVisible(false);
         detailContentBox.setManaged(false);
         if (kanjiDetailContentBox != null) {
@@ -2203,6 +2242,9 @@ public class DictionaryController implements RefreshableView {
             kanjiFilterBar.setManaged(isKanji);
         }
         if (!isKanji) {
+            if (kanjiDetailStrokeOrderView != null) {
+                kanjiDetailStrokeOrderView.stopAnimation();
+            }
             if (radicalPickerToggleButton != null) {
                 radicalPickerToggleButton.setSelected(false);
             }

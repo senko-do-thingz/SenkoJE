@@ -298,7 +298,12 @@
                         </HBox>
                         <ProgressBar fx:id="milestoneProgressBar" progress="0.0" maxWidth="Infinity"
                                      styleClass="radical-pink-progress"/>
-                        <Label fx:id="milestoneCaptionLabel" styleClass="screen-subtitle" wrapText="true"/>
+                        <HBox alignment="CENTER_LEFT" spacing="8">
+                            <Label fx:id="milestoneCaptionLabel" styleClass="screen-subtitle"
+                                   wrapText="true" HBox.hgrow="ALWAYS"/>
+                            <Button fx:id="syncCommonRadicalsDeckButton" styleClass="radical-inline-link-button"
+                                    minWidth="-Infinity" onAction="#handleSyncCommonRadicalsDeck"/>
+                        </HBox>
                     </VBox>
                 </HBox>
 

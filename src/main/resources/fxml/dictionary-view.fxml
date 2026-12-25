@@ -239,6 +239,8 @@
                                 </FlowPane>
                             </VBox>
 
+                            <VBox fx:id="kanjiDetailStrokeHost" spacing="0"/>
+
                             <VBox spacing="6" styleClass="dictionary-section-card">
                                 <padding>
                                     <Insets top="11" right="16" bottom="11" left="16"/>

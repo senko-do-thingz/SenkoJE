@@ -182,6 +182,26 @@ public class CardService {
     }
 
     /**
+     * Kiểm tra trong một bộ thẻ đã tồn tại thẻ có cùng thuật ngữ (term) hay chưa nhằm tránh tạo thẻ trùng lặp.
+     *
+     * @param deckId mã bộ thẻ cần kiểm tra
+     * @param term chuỗi thuật ngữ cần so khớp
+     * @return true nếu bộ thẻ đã có ít nhất một thẻ trùng thuật ngữ
+     */
+    public boolean existsByDeckIdAndTerm(long deckId, String term) {
+        if (term == null || term.isBlank()) {
+            return false;
+        }
+        String normalized = term.trim();
+        for (Card card : cardRepository.findByDeckId(deckId)) {
+            if (card.term() != null && card.term().trim().equalsIgnoreCase(normalized)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
      * Tìm kiếm và lọc thẻ theo bộ thẻ, từ khóa, loại thẻ và trạng thái tạm ngưng.
      *
      * @param deckId mã bộ thẻ cần lọc (có thể null)

@@ -1,14 +1,21 @@
 package com.senkoje.presentation.view;
 
+import com.senkoje.application.service.CardService;
+import com.senkoje.application.service.DeckService;
 import com.senkoje.application.service.DictionaryLookupService;
 import com.senkoje.application.service.KanjiLookupService;
 import com.senkoje.application.service.RadicalService;
+import com.senkoje.domain.model.CardType;
+import com.senkoje.domain.model.Deck;
 import com.senkoje.domain.model.DictionaryEntry;
 import com.senkoje.domain.model.KanjiDataSource;
 import com.senkoje.domain.model.KanjiInfo;
+import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.infrastructure.tts.TtsManager;
 import com.senkoje.presentation.component.KanjiRadicalLinkChipHelper;
 import com.senkoje.presentation.component.KanjiStrokeOrderView;
+import com.senkoje.presentation.controller.CardEditorDialog;
+import com.senkoje.presentation.controller.DeckEditorDialog;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.theme.AppIconHelper;
 import com.senkoje.presentation.theme.MotionHelper;
@@ -16,13 +23,17 @@ import com.senkoje.presentation.theme.SakuraHoverEffectHelper;
 import com.senkoje.presentation.theme.SelectableTextHelper;
 import com.senkoje.presentation.theme.SmoothScrollHelper;
 import com.senkoje.presentation.theme.ThemeManager;
+import com.senkoje.presentation.theme.VectorIconHelper;
+import com.senkoje.presentation.theme.VectorIconHelper.Icon;
 import com.senkoje.presentation.util.BackgroundTaskExecutor;
+import com.senkoje.presentation.util.DialogHelper;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Supplier;
 import javafx.beans.value.ChangeListener;
@@ -133,6 +144,27 @@ public final class KanjiDetailDialog {
             RadicalService radicalService,
             TtsManager ttsManager
     ) {
+        show(owner, kanjiChar, kanjiLookupService, localizationManager, themeManager,
+                backgroundTaskExecutor, dictionaryLookupService, radicalService, ttsManager, null, null);
+    }
+
+    /**
+     * Mở cửa sổ chi tiết chữ Hán đầy đủ tính năng: thứ tự nét, bảng luyện viết, chip bộ thủ hai chiều,
+     * nút Thêm vào bộ thẻ FSRS-6 và hàng từ vựng ví dụ tương tác có TTS.
+     */
+    public static void show(
+            Window owner,
+            String kanjiChar,
+            KanjiLookupService kanjiLookupService,
+            LocalizationManager localizationManager,
+            ThemeManager themeManager,
+            BackgroundTaskExecutor backgroundTaskExecutor,
+            DictionaryLookupService dictionaryLookupService,
+            RadicalService radicalService,
+            TtsManager ttsManager,
+            DeckService deckService,
+            CardService cardService
+    ) {
         if (kanjiChar == null || kanjiChar.isBlank()) {
             return;
         }
@@ -156,7 +188,9 @@ public final class KanjiDetailDialog {
                 backgroundTaskExecutor,
                 dictionaryLookupService,
                 radicalService,
-                ttsManager
+                ttsManager,
+                deckService,
+                cardService
         );
         if (handle == null) {
             return;
@@ -252,6 +286,27 @@ public final class KanjiDetailDialog {
             RadicalService radicalService,
             TtsManager ttsManager
     ) {
+        return createDialog(
+                owner, kanjiChar, kanjiLookupService, localizationManager, themeManager,
+                backgroundTaskExecutor, dictionaryLookupService, radicalService, ttsManager, null, null);
+    }
+
+    /**
+     * Khởi tạo hộp thoại chi tiết chữ Hán kèm dịch vụ từ điển, bộ thủ Khang Hi, TTS và Thêm vào bộ thẻ.
+     */
+    public static KanjiDialogHandle createDialog(
+            Window owner,
+            String kanjiChar,
+            KanjiLookupService kanjiLookupService,
+            LocalizationManager localizationManager,
+            ThemeManager themeManager,
+            BackgroundTaskExecutor backgroundTaskExecutor,
+            DictionaryLookupService dictionaryLookupService,
+            RadicalService radicalService,
+            TtsManager ttsManager,
+            DeckService deckService,
+            CardService cardService
+    ) {
         Objects.requireNonNull(kanjiLookupService, "kanjiLookupService must not be null");
         Objects.requireNonNull(localizationManager, "localizationManager must not be null");
         Objects.requireNonNull(themeManager, "themeManager must not be null");
@@ -309,7 +364,9 @@ public final class KanjiDetailDialog {
                 dictionaryLookupService,
                 radicalService,
                 themeManager,
-                ttsManager
+                ttsManager,
+                deckService,
+                cardService
         );
 
         // Bọc toàn bộ nội dung vào ScrollPane để không bao giờ bị cắt xén trên màn hình nhỏ hoặc sau khi tải bất đồng bộ
@@ -451,6 +508,27 @@ public final class KanjiDetailDialog {
             RadicalService radicalService,
             ThemeManager themeManager,
             TtsManager ttsManager
+    ) {
+        return buildContent(
+                kanjiChar, kanjiLookupService, localizationManager, backgroundTaskExecutor,
+                dictionaryLookupService, radicalService, themeManager, ttsManager, null, null);
+    }
+
+    /**
+     * Xây dựng khối nội dung chi tiết chữ Hán đầy đủ tính năng (từ vựng ví dụ tương tác có TTS,
+     * chip bộ thủ hai chiều và nút Thêm vào bộ thẻ dùng chung với DictionaryController).
+     */
+    public static KanjiInspectorContent buildContent(
+            String kanjiChar,
+            KanjiLookupService kanjiLookupService,
+            LocalizationManager localizationManager,
+            BackgroundTaskExecutor backgroundTaskExecutor,
+            DictionaryLookupService dictionaryLookupService,
+            RadicalService radicalService,
+            ThemeManager themeManager,
+            TtsManager ttsManager,
+            DeckService deckService,
+            CardService cardService
     ) {
         Objects.requireNonNull(kanjiLookupService, "kanjiLookupService must not be null");
         Objects.requireNonNull(localizationManager, "localizationManager must not be null");
@@ -673,6 +751,7 @@ public final class KanjiDetailDialog {
 
         if (dictionaryLookupService != null && !trimmedKanji.isEmpty()) {
             boolean viLocale = "vi".equalsIgnoreCase(localizationManager.getLocale().getLanguage());
+            AtomicLong ttsGeneration = new AtomicLong(0L);
             backgroundTaskExecutor.runAsync(
                     () -> dictionaryLookupService.findWordsContainingKanji(trimmedKanji, 6),
                     words -> {
@@ -683,19 +762,98 @@ public final class KanjiDetailDialog {
                             return;
                         }
                         for (DictionaryEntry word : words) {
+                            HBox row = new HBox(8);
+                            row.setAlignment(Pos.CENTER_LEFT);
+                            row.getStyleClass().add("dictionary-example-word-row");
+
+                            VBox textCol = new VBox(2);
+                            HBox.setHgrow(textCol, Priority.ALWAYS);
+
+                            HBox topLine = new HBox(6);
+                            topLine.setAlignment(Pos.CENTER_LEFT);
+                            Label termLbl = new Label(word.term());
+                            termLbl.getStyleClass().addAll("dictionary-cell-term", "japanese-text");
+                            termLbl.setMinWidth(Region.USE_PREF_SIZE);
+                            topLine.getChildren().add(termLbl);
+
+                            if (!word.reading().isBlank() && !word.reading().equals(word.term())) {
+                                Label readingLbl = new Label(word.reading());
+                                readingLbl.getStyleClass().addAll("dictionary-cell-reading", "japanese-text");
+                                topLine.getChildren().add(readingLbl);
+                            }
+                            if (!word.level().isBlank()) {
+                                Label levelLbl = new Label(word.level());
+                                levelLbl.getStyleClass().add("dictionary-level-badge");
+                                levelLbl.setMinWidth(Region.USE_PREF_SIZE);
+                                topLine.getChildren().add(levelLbl);
+                            }
+
                             String meaning = viLocale
-                                    ? (!word.meaningsVi().isEmpty() ? String.join("; ", word.meaningsVi()) : String.join("; ", word.meaningsEn()))
+                                    ? (!word.meaningsVi().isEmpty()
+                                            ? String.join("; ", word.meaningsVi())
+                                            : String.join("; ", word.meaningsEn()))
                                     : (!word.meaningsEn().isEmpty()
                                             ? String.join("; ", word.meaningsEn())
                                             : localizationManager.get("dictionary.detail.enUnavailableOffline"));
-                            String readingPart = word.reading().equals(word.term()) ? "" : " (" + word.reading() + ")";
-                            String levelPart = word.level().isBlank() ? "" : " [" + word.level() + "]";
-                            Label rowLbl = new Label(word.term() + readingPart + levelPart + " - " + meaning);
-                            rowLbl.getStyleClass().addAll("study-detail-body", "japanese-text");
-                            rowLbl.setWrapText(true);
-                            rowLbl.setMinHeight(Region.USE_PREF_SIZE);
-                            SelectableTextHelper.makeSelectable(rowLbl);
-                            exampleWordsRows.getChildren().add(rowLbl);
+                            Label meaningLbl = new Label(meaning);
+                            meaningLbl.getStyleClass().add("dictionary-cell-meaning");
+                            meaningLbl.setWrapText(true);
+                            meaningLbl.setMinHeight(Region.USE_PREF_SIZE);
+                            SelectableTextHelper.makeSelectable(termLbl, meaningLbl);
+                            textCol.getChildren().addAll(topLine, meaningLbl);
+
+                            HBox rowActions = new HBox(6);
+                            rowActions.setAlignment(Pos.CENTER_RIGHT);
+
+                            // Hiển thị chip tra cứu nhanh cho các chữ Kanji liên quan khác xuất hiện trong cùng từ ghép
+                            for (String otherKanji : KanjiLookupService.extractUniqueKanji(word.term())) {
+                                if (!trimmedKanji.equals(otherKanji) && kanjiLookupService.hasOfflineKanji(otherKanji)) {
+                                    Button miniKanjiBtn = new Button(otherKanji);
+                                    miniKanjiBtn.getStyleClass().addAll("kanji-chip", "japanese-text");
+                                    miniKanjiBtn.setMinWidth(Region.USE_PREF_SIZE);
+                                    miniKanjiBtn.setTooltip(new Tooltip(
+                                            localizationManager.get("kanji.chips.tooltip", otherKanji)));
+                                    miniKanjiBtn.setOnAction(ev -> {
+                                        Window ownerWin = root.getScene() == null ? null : root.getScene().getWindow();
+                                        show(ownerWin, otherKanji, kanjiLookupService, localizationManager,
+                                                themeManager, backgroundTaskExecutor, dictionaryLookupService,
+                                                radicalService, ttsManager, deckService, cardService);
+                                    });
+                                    rowActions.getChildren().add(miniKanjiBtn);
+                                }
+                            }
+
+                            if (ttsManager != null) {
+                                Button speakBtn = new Button();
+                                speakBtn.getStyleClass().add("radical-speak-button");
+                                speakBtn.setGraphic(VectorIconHelper.createIcon(Icon.SPEAKER, 13.0));
+                                speakBtn.setTooltip(new Tooltip(localizationManager.get("dictionary.action.listen")));
+                                speakBtn.setOnAction(ev -> {
+                                    ttsGeneration.incrementAndGet();
+                                    backgroundTaskExecutor.runAsync(
+                                            () -> ttsManager.speak(word.term(), TargetLanguage.JA),
+                                            ignored -> { },
+                                            err -> { }
+                                    );
+                                });
+                                MotionHelper.installTactileFeedback(speakBtn);
+                                rowActions.getChildren().add(speakBtn);
+                            }
+
+                            Button copyBtn = new Button();
+                            copyBtn.getStyleClass().add("radical-speak-button");
+                            copyBtn.setGraphic(VectorIconHelper.createIcon(Icon.COPY, 13.0));
+                            copyBtn.setTooltip(new Tooltip(localizationManager.get("common.copy")));
+                            copyBtn.setOnAction(ev -> {
+                                ClipboardContent clip = new ClipboardContent();
+                                clip.putString(word.term());
+                                Clipboard.getSystemClipboard().setContent(clip);
+                            });
+                            MotionHelper.installTactileFeedback(copyBtn);
+                            rowActions.getChildren().add(copyBtn);
+
+                            row.getChildren().addAll(textCol, rowActions);
+                            exampleWordsRows.getChildren().add(row);
                         }
                         exampleWordsBox.setVisible(true);
                         exampleWordsBox.setManaged(true);
@@ -704,7 +862,7 @@ public final class KanjiDetailDialog {
             );
         }
 
-        // Thanh hành động: nút tải chi tiết trực tuyến (chỉ bật khi người dùng đã bật opt-in trong Cài đặt)
+        // Thanh hành động: nút tải chi tiết trực tuyến + nút Thêm vào bộ thẻ FSRS-6 (tùy chọn)
         Button fetchOnlineButton = new Button(localizationManager.get("kanji.dialog.fetchOnline"));
         fetchOnlineButton.getStyleClass().add("secondary-button");
 
@@ -723,6 +881,44 @@ public final class KanjiDetailDialog {
 
         HBox actionRow = new HBox(10, fetchOnlineButton);
         actionRow.setAlignment(Pos.CENTER_LEFT);
+
+        AtomicReference<KanjiInfo> currentInfoRef = new AtomicReference<>();
+
+        if (deckService != null && cardService != null) {
+            Button addToDeckButton = new Button(localizationManager.get("dictionary.action.addToDeck"));
+            addToDeckButton.setId("kanjiDialogAddToDeckButton");
+            addToDeckButton.getStyleClass().add("primary-button");
+            addToDeckButton.setGraphic(VectorIconHelper.createIcon(Icon.PLUS, 13.0, "vector-icon-white"));
+            addToDeckButton.setMinWidth(Region.USE_PREF_SIZE);
+            MotionHelper.installTactileFeedback(addToDeckButton);
+            addToDeckButton.setOnAction(event -> {
+                KanjiInfo current = currentInfoRef.get();
+                if (current == null) {
+                    return;
+                }
+                CardEditorDialog.CardPrefillData prefill = buildKanjiCardPrefill(current, localizationManager);
+                backgroundTaskExecutor.runAsync(
+                        deckService::listAllDecks,
+                        decks -> openAddKanjiCardDialog(
+                                root.getScene() == null ? null : root.getScene().getWindow(),
+                                decks,
+                                prefill,
+                                deckService,
+                                cardService,
+                                localizationManager,
+                                themeManager,
+                                backgroundTaskExecutor,
+                                statusMessageLabel
+                        ),
+                        err -> {
+                            statusMessageLabel.setText(localizationManager.get("dictionary.status.saveFailed"));
+                            statusMessageLabel.setVisible(true);
+                            statusMessageLabel.setManaged(true);
+                        }
+                );
+            });
+            actionRow.getChildren().add(addToDeckButton);
+        }
 
         root.getChildren().addAll(
                 headerRow,
@@ -743,8 +939,6 @@ public final class KanjiDetailDialog {
                 fetchOnlineButton.setDisable(true);
             }
         };
-
-        AtomicReference<KanjiInfo> currentInfoRef = new AtomicReference<>();
 
         Runnable updateMeaningsDisplay = () -> {
             KanjiInfo info = currentInfoRef.get();
@@ -1027,6 +1221,109 @@ public final class KanjiDetailDialog {
 
         sectionBox.getChildren().addAll(heading, chipsPane);
         return sectionBox;
+    }
+
+    /**
+     * Xây dựng dữ liệu điền sẵn {@link CardEditorDialog.CardPrefillData} từ một bản ghi {@link KanjiInfo},
+     * dùng chung giữa {@link KanjiDetailDialog} và {@link com.senkoje.presentation.controller.DictionaryController}.
+     *
+     * @param info thông tin chữ Hán
+     * @param localizationManager trình quản lý đa ngôn ngữ
+     * @return dữ liệu điền sẵn cho hộp thoại Thêm vào bộ thẻ
+     */
+    public static CardEditorDialog.CardPrefillData buildKanjiCardPrefill(
+            KanjiInfo info,
+            LocalizationManager localizationManager
+    ) {
+        Objects.requireNonNull(info, "info must not be null");
+        boolean viLocale = localizationManager != null
+                && "vi".equalsIgnoreCase(localizationManager.getCurrentLanguage());
+        List<String> readings = new ArrayList<>();
+        readings.addAll(info.onyomi());
+        readings.addAll(info.kunyomi());
+        String reading = String.join(", ", readings);
+        String viMeaning = String.join("; ", info.meaningsVi());
+        String enMeaning = String.join("; ", info.meanings());
+        String meaning = viLocale
+                ? (!viMeaning.isBlank() ? viMeaning : enMeaning)
+                : enMeaning;
+        String level = info.jlptLevel() != null ? "N" + info.jlptLevel() : "";
+        return new CardEditorDialog.CardPrefillData(
+                TargetLanguage.JA,
+                CardType.VOCABULARY,
+                info.kanji(),
+                reading,
+                meaning,
+                "Kanji",
+                "",
+                level,
+                List.of()
+        );
+    }
+
+    private static void openAddKanjiCardDialog(
+            Window owner,
+            List<Deck> availableDecks,
+            CardEditorDialog.CardPrefillData prefill,
+            DeckService deckService,
+            CardService cardService,
+            LocalizationManager localizationManager,
+            ThemeManager themeManager,
+            BackgroundTaskExecutor backgroundTaskExecutor,
+            Label statusMessageLabel
+    ) {
+        Optional<CardEditorDialog.CardFormData> formOpt = CardEditorDialog.showForNewCard(
+                owner,
+                availableDecks,
+                prefill,
+                () -> {
+                    Optional<DeckEditorDialog.DeckFormData> deckForm = DeckEditorDialog.showAndWait(
+                            owner, null, localizationManager, themeManager);
+                    if (deckForm.isEmpty()) {
+                        return Optional.empty();
+                    }
+                    DeckEditorDialog.DeckFormData df = deckForm.get();
+                    try {
+                        return Optional.of(deckService.createDeck(
+                                df.title(), df.targetLanguage(), df.definitionLanguage(),
+                                df.level(), df.description()));
+                    } catch (RuntimeException exception) {
+                        DialogHelper.showError(owner, exception.getMessage(), localizationManager, themeManager);
+                        return Optional.empty();
+                    }
+                },
+                localizationManager,
+                themeManager
+        );
+        formOpt.ifPresent(form -> backgroundTaskExecutor.runAsync(
+                () -> {
+                    cardService.createCard(
+                            form.deckId(),
+                            form.cardType(),
+                            form.term(),
+                            form.reading(),
+                            form.meaning(),
+                            form.partOfSpeech(),
+                            form.level(),
+                            form.extraDataJson(),
+                            form.notes(),
+                            form.meanings(),
+                            form.examples()
+                    );
+                    return deckService.getDeck(form.deckId()).map(Deck::title).orElse("#" + form.deckId());
+                },
+                deckTitle -> {
+                    statusMessageLabel.setText(localizationManager.get(
+                            "dictionary.status.cardSaved", form.term(), deckTitle));
+                    statusMessageLabel.setVisible(true);
+                    statusMessageLabel.setManaged(true);
+                },
+                error -> {
+                    statusMessageLabel.setText(localizationManager.get("dictionary.status.saveFailed"));
+                    statusMessageLabel.setVisible(true);
+                    statusMessageLabel.setManaged(true);
+                }
+        ));
     }
 
     private static void applySourceBadge(

@@ -107,4 +107,38 @@ public record KangxiRadical(
         }
         return !readingJaKana.isBlank() ? readingJaKana : readingJa;
     }
+
+    /**
+     * Trích xuất cách đọc Kana chính đầu tiên (trước dấu "/") phục vụ phát âm TTS tiếng Nhật ngoại tuyến.
+     *
+     * @return chuỗi Kana chính hoặc ký tự bộ thủ nếu chưa có Kana
+     */
+    public String primaryJapaneseKanaReading() {
+        if (readingJaKana.isBlank()) {
+            return symbol;
+        }
+        int slashIndex = readingJaKana.indexOf('/');
+        String primary = slashIndex >= 0 ? readingJaKana.substring(0, slashIndex) : readingJaKana;
+        String trimmed = primary.trim();
+        return trimmed.isEmpty() ? symbol : trimmed;
+    }
+
+    /**
+     * Trả về danh sách bất biến gồm ký tự chính và toàn bộ các biến thể của bộ thủ.
+     *
+     * @return danh sách ký tự đại diện cho bộ thủ
+     */
+    public List<String> allGlyphs() {
+        if (variants.isEmpty()) {
+            return List.of(symbol);
+        }
+        List<String> all = new java.util.ArrayList<>(1 + variants.size());
+        all.add(symbol);
+        for (String variant : variants) {
+            if (variant != null && !variant.isBlank() && !all.contains(variant.trim())) {
+                all.add(variant.trim());
+            }
+        }
+        return List.copyOf(all);
+    }
 }

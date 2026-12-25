@@ -5,6 +5,7 @@ import com.senkoje.application.service.CardService;
 import com.senkoje.application.service.DeckService;
 import com.senkoje.application.service.DictionaryLookupService;
 import com.senkoje.application.service.KanjiLookupService;
+import com.senkoje.application.service.RadicalService;
 import com.senkoje.domain.model.CardExample;
 import com.senkoje.domain.model.CardType;
 import com.senkoje.domain.model.Deck;
@@ -68,6 +69,7 @@ public class ReadingSandboxController implements RefreshableView {
     private final TtsManager ttsManager;
     private final KanjiLookupService kanjiLookupService;
     private DictionaryLookupService dictionaryLookupService;
+    private RadicalService radicalService;
     private AppSettingsService appSettingsService;
     private final LocalizationManager localizationManager;
     private final ThemeManager themeManager;
@@ -843,6 +845,13 @@ public class ReadingSandboxController implements RefreshableView {
     }
 
     /**
+     * Gắn tùy chọn dịch vụ 214 Bộ thủ Khang Hi để hộp thoại KanjiDetailDialog mở từ Reading Sandbox có liên kết bộ thủ.
+     */
+    public void setRadicalService(RadicalService radicalService) {
+        this.radicalService = radicalService;
+    }
+
+    /**
      * Gắn dịch vụ cài đặt để khóa Không gian luyện đọc theo Ngôn ngữ đang học hiện hành (JA hoặc EN).
      *
      * @param appSettingsService dịch vụ cài đặt ứng dụng (có thể null)
@@ -885,6 +894,10 @@ public class ReadingSandboxController implements RefreshableView {
                 () -> rootPane == null || rootPane.getScene() == null ? null : rootPane.getScene().getWindow(),
                 kanjiLookupService,
                 dictionaryLookupService,
+                radicalService,
+                ttsManager,
+                deckService,
+                cardService,
                 localizationManager,
                 themeManager,
                 backgroundTaskExecutor

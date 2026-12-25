@@ -6,9 +6,11 @@ import com.senkoje.application.dto.StudySessionSnapshot;
 import com.senkoje.application.dto.StudySessionStatus;
 import com.senkoje.application.dto.TypingPreferences;
 import com.senkoje.application.service.AppSettingsService;
+import com.senkoje.application.service.CardService;
 import com.senkoje.application.service.DeckService;
 import com.senkoje.application.service.DictionaryLookupService;
 import com.senkoje.application.service.KanjiLookupService;
+import com.senkoje.application.service.RadicalService;
 import com.senkoje.application.service.StudySessionService;
 import com.senkoje.domain.fsrs.SchedulingResult;
 import com.senkoje.domain.model.Card;
@@ -78,6 +80,8 @@ public class StudyWorkspaceController implements RefreshableView {
     private final TtsManager ttsManager;
     private final KanjiLookupService kanjiLookupService;
     private DictionaryLookupService dictionaryLookupService;
+    private RadicalService radicalService;
+    private CardService cardService;
     private final LocalizationManager localizationManager;
     private final ThemeManager themeManager;
     private final BackgroundTaskExecutor backgroundTaskExecutor;
@@ -363,6 +367,20 @@ public class StudyWorkspaceController implements RefreshableView {
      */
     public void setDictionaryLookupService(DictionaryLookupService dictionaryLookupService) {
         this.dictionaryLookupService = dictionaryLookupService;
+    }
+
+    /**
+     * Gắn tùy chọn dịch vụ 214 Bộ thủ Khang Hi để hộp thoại KanjiDetailDialog hiển thị chip bộ thủ có thể nhấp.
+     */
+    public void setRadicalService(RadicalService radicalService) {
+        this.radicalService = radicalService;
+    }
+
+    /**
+     * Gắn tùy chọn dịch vụ thẻ học tập để hộp thoại KanjiDetailDialog hỗ trợ Thêm vào bộ thẻ FSRS-6.
+     */
+    public void setCardService(CardService cardService) {
+        this.cardService = cardService;
     }
 
     @FXML
@@ -1130,6 +1148,10 @@ public class StudyWorkspaceController implements RefreshableView {
                     () -> rootPane == null || rootPane.getScene() == null ? null : rootPane.getScene().getWindow(),
                     kanjiLookupService,
                     dictionaryLookupService,
+                    radicalService,
+                    ttsManager,
+                    deckService,
+                    cardService,
                     localizationManager,
                     themeManager,
                     backgroundTaskExecutor

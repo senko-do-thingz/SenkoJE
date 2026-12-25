@@ -176,13 +176,15 @@
                                            alignment="CENTER_LEFT" minHeight="24" prefHeight="24" maxHeight="24"/>
                                 </HBox>
 
-                                <!-- Cách đọc tiếng Nhật -->
+                                <!-- Cách đọc tiếng Nhật + nút phát âm TTS ngoại tuyến -->
                                 <HBox fx:id="studyReadingRow" alignment="CENTER_LEFT" spacing="8" minWidth="0">
                                     <Label fx:id="studyReadingPrefixLabel" styleClass="radical-meta-prefix"
                                            alignment="CENTER_LEFT" minWidth="-Infinity"
                                            minHeight="22" prefHeight="22" maxHeight="22"/>
                                     <Label fx:id="studyReadingValueLabel" styleClass="radical-study-reading"
                                            alignment="CENTER_LEFT" minHeight="22" prefHeight="22" maxHeight="22"/>
+                                    <Button fx:id="studySpeakReadingButton" styleClass="radical-speak-button"
+                                            minWidth="-Infinity" onAction="#handleSpeakSelectedRadical"/>
                                 </HBox>
                             </VBox>
 
@@ -220,10 +222,18 @@
                     <!-- Thứ tự nét viết & Bảng tập viết tay (tái sử dụng trực tiếp KanjiStrokeOrderView) -->
                     <VBox fx:id="studyStrokeOrderHost" spacing="0"/>
 
-                    <!-- Chữ Kanji tiêu biểu -->
+                    <!-- Chữ Kanji tiêu biểu + danh sách mở rộng tất cả chữ Jouyou Kanji chứa bộ thủ -->
                     <VBox styleClass="card-panel, radical-compact-info-card" spacing="8">
-                        <Label fx:id="studyExampleKanjiHeadingLabel" styleClass="study-detail-heading"/>
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Label fx:id="studyExampleKanjiHeadingLabel" styleClass="study-detail-heading"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button fx:id="studyShowAllKanjiButton" styleClass="radical-inline-link-button"
+                                    minWidth="-Infinity" visible="false" managed="false"
+                                    onAction="#handleToggleShowAllKanji"/>
+                        </HBox>
                         <FlowPane fx:id="studyExampleKanjiPane" hgap="8" vgap="8"/>
+                        <FlowPane fx:id="studyAllRadicalKanjiPane" hgap="7" vgap="7"
+                                  visible="false" managed="false"/>
                     </VBox>
                 </VBox>
             </ScrollPane>
@@ -288,7 +298,12 @@
                         </HBox>
                         <ProgressBar fx:id="milestoneProgressBar" progress="0.0" maxWidth="Infinity"
                                      styleClass="radical-pink-progress"/>
-                        <Label fx:id="milestoneCaptionLabel" styleClass="screen-subtitle" wrapText="true"/>
+                        <HBox alignment="CENTER_LEFT" spacing="8">
+                            <Label fx:id="milestoneCaptionLabel" styleClass="screen-subtitle"
+                                   wrapText="true" HBox.hgrow="ALWAYS"/>
+                            <Button fx:id="syncCommonRadicalsDeckButton" styleClass="radical-inline-link-button"
+                                    minWidth="-Infinity" onAction="#handleSyncCommonRadicalsDeck"/>
+                        </HBox>
                     </VBox>
                 </HBox>
 

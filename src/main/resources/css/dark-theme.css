@@ -1988,6 +1988,256 @@
 }
 
 /* Dải chữ Hán khớp trực tiếp truy vấn trong Từ điển */
+.dictionary-kanji-filter-bar {
+    -fx-background-color: -senko-bg-surface;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 8 14 8 14;
+}
+
+/* Bảng chọn đa bộ thủ thu hẹp chữ Hán theo số nét */
+.kanji-radical-picker-pane {
+    -fx-background-color: -senko-bg-surface;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 10 14 10 14;
+}
+
+.kanji-radical-picker-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+
+.kanji-radical-picker-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.kanji-radical-picker-grid {
+    -fx-padding: 2 4 4 2;
+}
+
+.kanji-radical-stroke-badge {
+    -fx-background-color: rgba(255, 107, 157, 0.18);
+    -fx-border-color: rgba(255, 107, 157, 0.42);
+    -fx-border-width: 1;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 3 8 3 8;
+    -fx-min-width: 28;
+    -fx-alignment: center;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FF8FB8;
+}
+
+.kanji-radical-pick-button {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 3 7 3 7;
+    -fx-min-width: 31;
+    -fx-min-height: 29;
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-size: 15px;
+    -fx-text-fill: -senko-text-primary;
+    -fx-cursor: hand;
+}
+
+.kanji-radical-pick-button:hover {
+    -fx-border-color: #FF6B9D;
+    -fx-background-color: -senko-bg-selected;
+}
+
+.kanji-radical-pick-button:selected {
+    -fx-background-color: #FF6B9D;
+    -fx-border-color: #FF6B9D;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+}
+
+.kanji-radical-pick-button:disabled {
+    -fx-opacity: 0.28;
+}
+
+.kanji-radical-selected-chip {
+    -fx-background-color: rgba(255, 107, 157, 0.22);
+    -fx-border-color: rgba(255, 107, 157, 0.55);
+    -fx-border-width: 1;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-padding: 3 10 3 10;
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFD1E1;
+    -fx-cursor: hand;
+}
+
+.kanji-radical-selected-chip:hover {
+    -fx-background-color: rgba(255, 107, 157, 0.36);
+    -fx-border-color: #FF6B9D;
+}
+
+/* Chip bộ thủ có thể nhấp bên trong chi tiết Kanji (liên kết hai chiều Kanji <-> Bộ thủ) */
+.kanji-radical-link-chip {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 4 10 4 10;
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-size: 13px;
+    -fx-text-fill: -senko-text-primary;
+    -fx-cursor: hand;
+}
+
+.kanji-radical-link-chip:hover {
+    -fx-border-color: #FF6B9D;
+    -fx-background-color: -senko-bg-selected;
+}
+
+.kanji-radical-link-chip-main {
+    -fx-background-color: rgba(255, 107, 157, 0.18);
+    -fx-border-color: rgba(255, 107, 157, 0.58);
+    -fx-text-fill: #FFD1E1;
+    -fx-font-weight: bold;
+}
+
+.kanji-radical-link-chip-main:hover {
+    -fx-background-color: rgba(255, 107, 157, 0.30);
+    -fx-border-color: #FF6B9D;
+}
+
+.kanji-radical-link-chip-muted {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 4 10 4 10;
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-size: 13px;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+/* Nút phát âm TTS gọn trong thẻ chi tiết bộ thủ */
+.radical-speak-button {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 3 7 3 7;
+    -fx-min-width: 28;
+    -fx-min-height: 24;
+    -fx-cursor: hand;
+}
+
+.radical-speak-button:hover {
+    -fx-border-color: #FF6B9D;
+    -fx-background-color: -senko-bg-selected;
+}
+
+/* Chip Kanji mở rộng kèm huy hiệu JLPT trên màn hình Bộ thủ */
+.radical-all-kanji-chip {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-background-radius: 9;
+    -fx-border-radius: 9;
+    -fx-padding: 4 9 4 9;
+    -fx-cursor: hand;
+}
+
+.radical-all-kanji-chip:hover {
+    -fx-border-color: #FF6B9D;
+    -fx-background-color: -senko-bg-selected;
+}
+
+.radical-all-kanji-glyph {
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.radical-all-kanji-jlpt {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FF8FB8;
+    -fx-background-color: rgba(255, 107, 157, 0.16);
+    -fx-background-radius: 5;
+    -fx-padding: 1 5 1 5;
+}
+
+/* Giao diện Ôn tập nhanh 214 Bộ thủ (Radical Quick Drill) */
+.radical-drill-prompt-glyph {
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-size: 56px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.radical-drill-prompt-meaning {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.radical-drill-option-btn {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1.5;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-padding: 10 14 10 14;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+    -fx-cursor: hand;
+}
+
+.radical-drill-option-btn:hover {
+    -fx-border-color: #FF6B9D;
+    -fx-background-color: -senko-bg-selected;
+}
+
+.radical-drill-option-glyph {
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-size: 26px;
+}
+
+.radical-drill-option-correct {
+    -fx-background-color: rgba(34, 197, 94, 0.22);
+    -fx-border-color: #22C55E;
+    -fx-text-fill: #BBF7D0;
+    -fx-opacity: 1.0;
+}
+
+.radical-drill-option-wrong {
+    -fx-background-color: rgba(244, 63, 94, 0.22);
+    -fx-border-color: #F43F5E;
+    -fx-text-fill: #FECDD3;
+    -fx-opacity: 1.0;
+}
+
+.radical-drill-feedback-box {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 10 14 10 14;
+}
+
 .dictionary-query-kanji-strip {
     -fx-background-color: -senko-bg-surface;
     -fx-border-color: -senko-border;

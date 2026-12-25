@@ -11,16 +11,22 @@ import com.senkoje.application.service.RadicalService.RadicalDashboardSummary;
 import com.senkoje.application.service.RadicalService.RadicalItem;
 import com.senkoje.application.service.RadicalService.RadicalQuery;
 import com.senkoje.application.service.RadicalService.StudyQuerySnapshot;
+import com.senkoje.domain.model.Card;
 import com.senkoje.domain.model.CardExample;
 import com.senkoje.domain.model.CardType;
 import com.senkoje.domain.model.Deck;
 import com.senkoje.domain.model.DefinitionLanguage;
 import com.senkoje.domain.model.KangxiRadical;
+import com.senkoje.domain.model.KanjiInfo;
+import com.senkoje.domain.model.ProficiencyLevel;
 import com.senkoje.domain.model.RadicalCategory;
 import com.senkoje.domain.model.RadicalFormula;
 import com.senkoje.domain.model.RadicalMasteryStatus;
 import com.senkoje.domain.model.RadicalPosition;
 import com.senkoje.domain.model.TargetLanguage;
+import com.senkoje.infrastructure.tts.TtsManager;
+import com.senkoje.infrastructure.tts.TtsPlaybackResult;
+import com.senkoje.presentation.component.KanjiRadicalLinkChipHelper;
 import com.senkoje.presentation.component.KanjiStrokeOrderView;
 import com.senkoje.presentation.component.RadicalPositionBadgeHelper;
 import com.senkoje.presentation.component.RadicalProgressRingView;
@@ -37,15 +43,19 @@ import com.senkoje.presentation.util.BackgroundTaskExecutor;
 import com.senkoje.presentation.util.DialogHelper;
 import com.senkoje.presentation.view.KanjiDetailDialog;
 import com.senkoje.presentation.view.RadicalDetailWindow;
+import com.senkoje.presentation.view.RadicalQuickDrillDialog;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicLong;
 import javafx.animation.PauseTransition;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Bounds;
 import javafx.geometry.Pos;
@@ -66,6 +76,7 @@ import javafx.scene.control.ToggleButton;
 import javafx.scene.control.Tooltip;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
@@ -130,6 +141,7 @@ public class RadicalsController implements RefreshableView {
     private final BackgroundTaskExecutor backgroundTaskExecutor;
 
     private DictionaryLookupService dictionaryLookupService;
+    private TtsManager ttsManager;
 
     private RadicalProgressRingView progressRingView;
     private KanjiStrokeOrderView strokeOrderView;
@@ -147,6 +159,12 @@ public class RadicalsController implements RefreshableView {
 
     private final Map<Integer, VBox> studyTileNodes = new LinkedHashMap<>();
     private final AtomicLong querySequence = new AtomicLong(0L);
+    private final AtomicLong allKanjiSequence = new AtomicLong(0L);
+    private final AtomicLong ttsPlaybackGeneration = new AtomicLong(0L);
+
+    private int currentAllKanjiRadicalNumber = -1;
+    private int currentRadicalTotalKanjiCount;
+    private boolean allRadicalKanjiExpanded;
 
     private PauseTransition searchDebounce;
     private PauseTransition statusAutoHide;
@@ -286,6 +304,9 @@ public class RadicalsController implements RefreshableView {
     private Label studyReadingValueLabel;
 
     @FXML
+    private Button studySpeakReadingButton;
+
+    @FXML
     private Button studyToggleLearnedButton;
 
     @FXML
@@ -319,7 +340,13 @@ public class RadicalsController implements RefreshableView {
     private Label studyExampleKanjiHeadingLabel;
 
     @FXML
+    private Button studyShowAllKanjiButton;
+
+    @FXML
     private FlowPane studyExampleKanjiPane;
+
+    @FXML
+    private FlowPane studyAllRadicalKanjiPane;
 
     // Tab 2: Tổng quan (Bento)
     @FXML
@@ -380,6 +407,9 @@ public class RadicalsController implements RefreshableView {
     private Label milestoneCaptionLabel;
 
     @FXML
+    private Button syncCommonRadicalsDeckButton;
+
+    @FXML
     private VBox collectionsSectionBox;
 
     @FXML
@@ -426,6 +456,18 @@ public class RadicalsController implements RefreshableView {
      */
     public void setDictionaryLookupService(DictionaryLookupService dictionaryLookupService) {
         this.dictionaryLookupService = dictionaryLookupService;
+    }
+
+    /**
+     * Tiêm tùy chọn trình phát âm TTS ngoại tuyến để phát âm cách đọc tiếng Nhật của từng bộ thủ.
+     *
+     * @param ttsManager trình quản lý phát âm TTS ngoại tuyến
+     */
+    public void setTtsManager(TtsManager ttsManager) {
+        this.ttsManager = ttsManager;
+        if (studySpeakReadingButton != null) {
+            studySpeakReadingButton.setDisable(ttsManager == null);
+        }
     }
 
     @FXML
@@ -510,10 +552,32 @@ public class RadicalsController implements RefreshableView {
     }
 
     /**
-     * Nhảy thẳng sang Tab 1 ưu tiên lọc các bộ thủ Đang học (chuyển về Chưa học nếu chưa có bộ Đang học nào).
+     * Mở hộp thoại Ôn tập nhanh (Radical Quick Drill - 10 câu hỏi gợi nhớ chủ động)
+     * và tự động làm mới tiến độ học sau khi hoàn thành.
      */
     @FXML
     public void handleStartReview() {
+        Window owner = rootPane == null || rootPane.getScene() == null ? null : rootPane.getScene().getWindow();
+        RadicalQuickDrillDialog.show(
+                owner,
+                latestStudyItems,
+                radicalService,
+                kanjiLookupService,
+                dictionaryLookupService,
+                ttsManager,
+                localizationManager,
+                themeManager,
+                backgroundTaskExecutor,
+                this::openAddToDeckForRadical,
+                () -> loadAllAsync(false)
+        );
+    }
+
+    /**
+     * Chuyển từ thẻ "Cần ôn / Đang học" trên tab Tổng quan sang tab Học bộ thủ ưu tiên các bộ đang học.
+     */
+    @FXML
+    public void handleContinueLearning() {
         boolean hasLearning = latestSummary != null && latestSummary.learningCount() > 0;
         activeStatusFilter = hasLearning ? StatusFilter.LEARNING : StatusFilter.UNLEARNED;
         setCommonOnlyState(false);
@@ -524,19 +588,129 @@ public class RadicalsController implements RefreshableView {
     }
 
     /**
-     * Chuyển từ thẻ "Cần ôn / Đang học" trên tab Tổng quan sang tab Học bộ thủ ưu tiên các bộ đang học.
+     * Nhấp vào thẻ mục tiêu bộ thủ phổ biến trên Tab 2 để nhảy thẳng sang Tab 1 với bộ lọc Phổ biến bật sẵn
+     * (bỏ qua nếu người dùng nhấp trực tiếp vào nút đồng bộ bộ thẻ FSRS nằm bên trong thẻ).
      */
     @FXML
-    public void handleContinueLearning() {
-        handleStartReview();
+    public void handleOpenCommonRadicals(MouseEvent event) {
+        if (event != null && isDescendantOf(event.getTarget(), syncCommonRadicalsDeckButton)) {
+            return;
+        }
+        openCommonRadicalsInStudy();
     }
 
     /**
-     * Nhấp vào thẻ mục tiêu bộ thủ phổ biến trên Tab 2 để nhảy thẳng sang Tab 1 với bộ lọc Phổ biến bật sẵn.
+     * Tạo hoặc đồng bộ một chạm bộ thẻ FSRS-6 cho toàn bộ bộ thủ phổ biến (bỏ qua thẻ trùng tự động).
      */
     @FXML
-    public void handleOpenCommonRadicals() {
-        openCommonRadicalsInStudy();
+    public void handleSyncCommonRadicalsDeck(ActionEvent event) {
+        if (event != null) {
+            event.consume();
+        }
+        if (syncCommonRadicalsDeckButton != null) {
+            syncCommonRadicalsDeckButton.setDisable(true);
+        }
+        backgroundTaskExecutor.runAsync(
+                this::syncCommonRadicalsDeck,
+                result -> {
+                    if (syncCommonRadicalsDeckButton != null) {
+                        syncCommonRadicalsDeckButton.setDisable(false);
+                    }
+                    if (result.addedCount() > 0) {
+                        showLocalizedStatus("radicals.status.commonDeckSynced", false,
+                                result.deck().title(), result.addedCount(), result.skippedCount());
+                    } else {
+                        showLocalizedStatus("radicals.status.commonDeckAlreadySynced", false,
+                                result.deck().title(), result.skippedCount());
+                    }
+                },
+                error -> {
+                    if (syncCommonRadicalsDeckButton != null) {
+                        syncCommonRadicalsDeckButton.setDisable(false);
+                    }
+                    showLocalizedStatus("radicals.status.saveFailed", true);
+                }
+        );
+    }
+
+    /**
+     * Tạo mới hoặc đồng bộ bộ thẻ FSRS-6 cho tất cả bộ thủ phổ biến với cơ chế chống trùng lặp thẻ.
+     *
+     * @return kết quả đồng bộ gồm bộ thẻ đích, số thẻ mới thêm và số thẻ trùng đã bỏ qua
+     */
+    public CommonDeckSyncResult syncCommonRadicalsDeck() {
+        String viTitle = "214 Bộ thủ - Bộ phổ biến";
+        String enTitle = "Common Kangxi Radicals";
+        String desiredTitle = localizationManager.get("radicals.commonDeck.title");
+        String description = localizationManager.get("radicals.commonDeck.description");
+
+        Deck targetDeck = deckService.listAllDecks().stream()
+                .filter(deck -> deck.title() != null
+                        && (deck.title().equalsIgnoreCase(desiredTitle)
+                                || deck.title().equalsIgnoreCase(viTitle)
+                                || deck.title().equalsIgnoreCase(enTitle)))
+                .findFirst()
+                .orElseGet(() -> deckService.createDeck(
+                        desiredTitle,
+                        TargetLanguage.JA,
+                        isVietnameseLocale() ? DefinitionLanguage.VI : DefinitionLanguage.EN,
+                        ProficiencyLevel.JLPT_N5,
+                        description
+                ));
+
+        Set<String> existingTerms = new LinkedHashSet<>();
+        for (Card existing : cardService.listCardsByDeck(targetDeck.id())) {
+            if (existing.term() != null && !existing.term().isBlank()) {
+                existingTerms.add(existing.term().trim());
+            }
+        }
+
+        List<RadicalItem> commonItems = radicalService.queryRadicals(
+                new RadicalQuery(null, null, null, null, true, ""));
+        int added = 0;
+        int skipped = 0;
+        for (RadicalItem item : commonItems) {
+            KangxiRadical radical = item.radical();
+            if (existingTerms.contains(radical.symbol())) {
+                skipped++;
+                continue;
+            }
+            CardEditorDialog.CardPrefillData prefill = buildRadicalCardPrefill(radical);
+            cardService.createCard(
+                    targetDeck.id(),
+                    prefill.cardType(),
+                    prefill.term(),
+                    prefill.reading(),
+                    prefill.meaning(),
+                    prefill.partOfSpeech(),
+                    ProficiencyLevel.JLPT_N5,
+                    null,
+                    "",
+                    List.of(),
+                    prefill.examples()
+            );
+            existingTerms.add(radical.symbol());
+            added++;
+        }
+        return new CommonDeckSyncResult(targetDeck, added, skipped);
+    }
+
+    /** Kết quả tạo/đồng bộ bộ thẻ FSRS-6 cho nhóm bộ thủ phổ biến. */
+    public record CommonDeckSyncResult(Deck deck, int addedCount, int skippedCount) {
+    }
+
+    private static boolean isDescendantOf(Object target, Node ancestor) {
+        if (ancestor == null || !(target instanceof Node node)) {
+            return false;
+        }
+        Node cursor = node;
+        while (cursor != null) {
+            if (cursor == ancestor) {
+                return true;
+            }
+            cursor = cursor.getParent();
+        }
+        return false;
     }
 
     /**
@@ -678,6 +852,82 @@ public class RadicalsController implements RefreshableView {
     }
 
     /**
+     * Phát âm cách đọc tiếng Nhật (Kana chính trước dấu "/") của bộ thủ đang chọn qua TtsManager trên luồng nền.
+     */
+    @FXML
+    public void handleSpeakSelectedRadical() {
+        if (selectedRadical == null || ttsManager == null) {
+            return;
+        }
+        String kana = selectedRadical.radical().primaryJapaneseKanaReading();
+        if (kana == null || kana.isBlank()) {
+            return;
+        }
+        long generation = ttsPlaybackGeneration.incrementAndGet();
+        backgroundTaskExecutor.runAsync(
+                () -> ttsManager.speak(kana, TargetLanguage.JA),
+                result -> handleRadicalTtsResult(generation, result),
+                error -> {
+                    if (generation == ttsPlaybackGeneration.get()) {
+                        showLocalizedStatus("tts.status.playbackFailed", true);
+                    }
+                }
+        );
+    }
+
+    private void handleRadicalTtsResult(long generation, TtsPlaybackResult result) {
+        if (generation != ttsPlaybackGeneration.get() || result == null) {
+            return;
+        }
+        if (!result.cancelled() && !result.succeeded()) {
+            showLocalizedStatus(result.statusCode(), true);
+        }
+    }
+
+    /**
+     * Mở rộng hoặc thu gọn danh sách toàn bộ chữ Jouyou Kanji có chứa bộ thủ đang chọn.
+     */
+    @FXML
+    public void handleToggleShowAllKanji() {
+        if (selectedRadical == null || studyShowAllKanjiButton == null || studyAllRadicalKanjiPane == null) {
+            return;
+        }
+        if (allRadicalKanjiExpanded) {
+            allRadicalKanjiExpanded = false;
+            studyAllRadicalKanjiPane.setVisible(false);
+            studyAllRadicalKanjiPane.setManaged(false);
+            updateShowAllKanjiButtonText();
+            return;
+        }
+
+        allRadicalKanjiExpanded = true;
+        updateShowAllKanjiButtonText();
+        KangxiRadical radical = selectedRadical.radical();
+        long reqId = allKanjiSequence.incrementAndGet();
+        List<String> glyphs = radical.allGlyphs();
+
+        backgroundTaskExecutor.runAsync(
+                () -> kanjiLookupService.findKanjiByRadical(radical.number(), glyphs, 500),
+                kanjiList -> {
+                    if (reqId != allKanjiSequence.get()
+                            || selectedRadical == null
+                            || selectedRadical.radical().number() != radical.number()) {
+                        return;
+                    }
+                    studyAllRadicalKanjiPane.getChildren().clear();
+                    for (KanjiInfo info : kanjiList) {
+                        studyAllRadicalKanjiPane.getChildren().add(
+                                KanjiRadicalLinkChipHelper.createKanjiWithJlptChip(info, this::openKanjiDialog));
+                    }
+                    boolean show = allRadicalKanjiExpanded && !kanjiList.isEmpty();
+                    studyAllRadicalKanjiPane.setVisible(show);
+                    studyAllRadicalKanjiPane.setManaged(show);
+                },
+                error -> { }
+        );
+    }
+
+    /**
      * Tách bộ thủ đang học ra cửa sổ nổi độc lập (hỗ trợ mở song song nhiều bộ thủ giống KanjiDetailDialog).
      */
     @FXML
@@ -692,6 +942,7 @@ public class RadicalsController implements RefreshableView {
                 radicalService,
                 kanjiLookupService,
                 dictionaryLookupService,
+                ttsManager,
                 localizationManager,
                 themeManager,
                 backgroundTaskExecutor,
@@ -951,6 +1202,23 @@ public class RadicalsController implements RefreshableView {
         studyPopOutButton.setGraphic(VectorIconHelper.createIcon(Icon.EXTERNAL_LINK, 13.0));
         studyPopOutButton.setContentDisplay(ContentDisplay.LEFT);
 
+        if (studySpeakReadingButton != null) {
+            studySpeakReadingButton.setGraphic(VectorIconHelper.createIcon(Icon.SPEAKER, 14.0));
+            studySpeakReadingButton.setTooltip(new Tooltip(localizationManager.get("radicals.action.listenTooltip")));
+            studySpeakReadingButton.setDisable(ttsManager == null);
+            MotionHelper.installTactileFeedback(studySpeakReadingButton);
+        }
+        if (studyShowAllKanjiButton != null) {
+            MotionHelper.installTactileFeedback(studyShowAllKanjiButton);
+        }
+        if (syncCommonRadicalsDeckButton != null) {
+            syncCommonRadicalsDeckButton.setGraphic(VectorIconHelper.createIcon(Icon.PLUS, 12.0, "vector-icon-accent"));
+            syncCommonRadicalsDeckButton.setContentDisplay(ContentDisplay.LEFT);
+            syncCommonRadicalsDeckButton.setTooltip(new Tooltip(
+                    localizationManager.get("radicals.action.syncCommonDeckTooltip")));
+            MotionHelper.installTactileFeedback(syncCommonRadicalsDeckButton);
+        }
+
         MotionHelper.installTactileFeedback(startReviewButton);
         MotionHelper.installTactileFeedback(studyTabButton);
         MotionHelper.installTactileFeedback(overviewTabButton);
@@ -1091,6 +1359,9 @@ public class RadicalsController implements RefreshableView {
         localizationManager.bind(learningCardCaptionLabel, "radicals.bento.learningCaption");
         localizationManager.bind(continueLearningLink, "radicals.bento.continueLearning");
         localizationManager.bind(milestoneCaptionLabel, "radicals.bento.milestoneCaption");
+        if (syncCommonRadicalsDeckButton != null) {
+            localizationManager.bind(syncCommonRadicalsDeckButton, "radicals.action.syncCommonDeck");
+        }
         localizationManager.bind(collectionsHeadingLabel, "radicals.bento.collectionsHeading");
         localizationManager.bind(recentHeadingLabel, "radicals.recent.heading");
     }
@@ -1109,6 +1380,14 @@ public class RadicalsController implements RefreshableView {
         if (commonOnlyToggleBtn != null && commonOnlyToggleBtn.getTooltip() != null) {
             commonOnlyToggleBtn.getTooltip().setText(localizationManager.get("radicals.study.filter.commonTooltip"));
         }
+        if (studySpeakReadingButton != null && studySpeakReadingButton.getTooltip() != null) {
+            studySpeakReadingButton.getTooltip().setText(localizationManager.get("radicals.action.listenTooltip"));
+        }
+        if (syncCommonRadicalsDeckButton != null && syncCommonRadicalsDeckButton.getTooltip() != null) {
+            syncCommonRadicalsDeckButton.getTooltip().setText(
+                    localizationManager.get("radicals.action.syncCommonDeckTooltip"));
+        }
+        updateShowAllKanjiButtonText();
         if (latestSummary != null) {
             renderDashboardSummary(latestSummary);
         }
@@ -1430,6 +1709,7 @@ public class RadicalsController implements RefreshableView {
 
         renderCompactFormulas(radical.compositionFormulas());
         renderExampleKanjiChips(radical.exampleKanji());
+        refreshDynamicRadicalKanjiCount(radical);
 
         // Nạp thứ tự nét viết vào KanjiStrokeOrderView (tự động dự phòng biến thể nếu ký tự chính chưa có dữ liệu KanjiVG)
         ResolvedStrokePaths resolved = resolveStrokePaths(radical);
@@ -1738,6 +2018,56 @@ public class RadicalsController implements RefreshableView {
         return option.key();
     }
 
+    private void refreshDynamicRadicalKanjiCount(KangxiRadical radical) {
+        if (studyShowAllKanjiButton == null || studyAllRadicalKanjiPane == null || radical == null) {
+            return;
+        }
+        if (currentAllKanjiRadicalNumber != radical.number()) {
+            currentAllKanjiRadicalNumber = radical.number();
+            allRadicalKanjiExpanded = false;
+            currentRadicalTotalKanjiCount = 0;
+            ttsPlaybackGeneration.incrementAndGet();
+            studyAllRadicalKanjiPane.getChildren().clear();
+            studyAllRadicalKanjiPane.setVisible(false);
+            studyAllRadicalKanjiPane.setManaged(false);
+            studyShowAllKanjiButton.setVisible(false);
+            studyShowAllKanjiButton.setManaged(false);
+
+            long reqId = allKanjiSequence.incrementAndGet();
+            List<String> glyphs = radical.allGlyphs();
+            backgroundTaskExecutor.runAsync(
+                    () -> kanjiLookupService.countKanjiByRadical(radical.number(), glyphs),
+                    count -> {
+                        if (reqId != allKanjiSequence.get()
+                                || selectedRadical == null
+                                || selectedRadical.radical().number() != radical.number()) {
+                            return;
+                        }
+                        currentRadicalTotalKanjiCount = count;
+                        updateShowAllKanjiButtonText();
+                    },
+                    error -> { }
+            );
+        } else {
+            updateShowAllKanjiButtonText();
+        }
+    }
+
+    private void updateShowAllKanjiButtonText() {
+        if (studyShowAllKanjiButton == null) {
+            return;
+        }
+        if (currentRadicalTotalKanjiCount <= 0) {
+            studyShowAllKanjiButton.setVisible(false);
+            studyShowAllKanjiButton.setManaged(false);
+            return;
+        }
+        String key = allRadicalKanjiExpanded ? "radicals.study.hideAllKanji" : "radicals.study.showAllKanji";
+        studyShowAllKanjiButton.setText(localizationManager.get(key, currentRadicalTotalKanjiCount));
+        studyShowAllKanjiButton.setVisible(true);
+        studyShowAllKanjiButton.setManaged(true);
+    }
+
     private void openKanjiDialog(String kanjiChar) {
         Window owner = rootPane.getScene() == null ? null : rootPane.getScene().getWindow();
         KanjiDetailDialog.show(
@@ -1747,7 +2077,11 @@ public class RadicalsController implements RefreshableView {
                 localizationManager,
                 themeManager,
                 backgroundTaskExecutor,
-                dictionaryLookupService
+                dictionaryLookupService,
+                radicalService,
+                ttsManager,
+                deckService,
+                cardService
         );
     }
 
@@ -1822,6 +2156,12 @@ public class RadicalsController implements RefreshableView {
     private void saveNewCard(CardEditorDialog.CardFormData form) {
         backgroundTaskExecutor.runAsync(
                 () -> {
+                    String deckTitle = deckService.getDeck(form.deckId())
+                            .map(Deck::title)
+                            .orElse("#" + form.deckId());
+                    if (cardService.existsByDeckIdAndTerm(form.deckId(), form.term())) {
+                        return new CardSaveOutcome(deckTitle, true);
+                    }
                     cardService.createCard(
                             form.deckId(),
                             form.cardType(),
@@ -1835,11 +2175,22 @@ public class RadicalsController implements RefreshableView {
                             form.meanings(),
                             form.examples()
                     );
-                    return deckService.getDeck(form.deckId()).map(Deck::title).orElse("#" + form.deckId());
+                    return new CardSaveOutcome(deckTitle, false);
                 },
-                deckTitle -> showLocalizedStatus("radicals.status.cardSaved", false, form.term(), deckTitle),
+                outcome -> {
+                    if (outcome.duplicate()) {
+                        showLocalizedStatus("radicals.status.duplicateCardSkipped", false,
+                                form.term(), outcome.deckTitle());
+                    } else {
+                        showLocalizedStatus("radicals.status.cardSaved", false,
+                                form.term(), outcome.deckTitle());
+                    }
+                },
                 error -> showLocalizedStatus("radicals.status.saveFailed", true)
         );
+    }
+
+    private record CardSaveOutcome(String deckTitle, boolean duplicate) {
     }
 
     private void showLocalizedStatus(String key, boolean error, Object... args) {

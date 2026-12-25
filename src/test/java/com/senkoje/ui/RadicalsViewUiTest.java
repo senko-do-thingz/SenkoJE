@@ -635,6 +635,334 @@ class RadicalsViewUiTest {
         }
     }
 
+    @Test
+    void shouldExpandAllJouyouKanjiForRadicalAndInvokeOfflineJapaneseTts(@TempDir Path tempDir) throws Exception {
+        Path dbPath = tempDir.resolve("radicals-ui-kanji-tts.db");
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                dbPath,
+                new AppDataPathResolver(),
+                Clock.system(ApplicationContainer.DEFAULT_TIMEZONE)
+        )) {
+            AtomicReference<String> spokenTextRef = new AtomicReference<>();
+            AtomicReference<TargetLanguage> spokenLangRef = new AtomicReference<>();
+            com.senkoje.infrastructure.tts.TtsManager stubTts = new com.senkoje.infrastructure.tts.TtsManager(
+                    container.getAppSettingsService(),
+                    new com.senkoje.infrastructure.tts.UnsupportedTtsProvider(),
+                    new com.senkoje.infrastructure.tts.UnsupportedTtsProvider(),
+                    new com.senkoje.infrastructure.tts.UnsupportedTtsProvider()
+            ) {
+                @Override
+                public com.senkoje.infrastructure.tts.TtsPlaybackResult speak(String text, TargetLanguage language) {
+                    spokenTextRef.set(text);
+                    spokenLangRef.set(language);
+                    return new com.senkoje.infrastructure.tts.TtsPlaybackResult(
+                            true, "stub", "tts.status.ok", "");
+                }
+            };
+
+            AtomicReference<RadicalsController> controllerRef = new AtomicReference<>();
+            AtomicReference<Parent> rootRef = new AtomicReference<>();
+
+            runOnFxThread(() -> {
+                container.getLocalizationManager().setLanguage("vi");
+                RadicalsController controller = new RadicalsController(
+                        container.getRadicalService(),
+                        container.getKanjiLookupService(),
+                        container.getDeckService(),
+                        container.getCardService(),
+                        container.getLocalizationManager(),
+                        container.getThemeManager(),
+                        container.getBackgroundTaskExecutor()
+                );
+                controller.setDictionaryLookupService(container.getDictionaryLookupService());
+                controller.setTtsManager(stubTts);
+
+                FXMLLoader loader = new FXMLLoader(RadicalsController.class.getResource("/fxml/radicals-view.fxml"));
+                loader.setControllerFactory(type -> controller);
+                Parent root = loader.load();
+                Scene scene = new Scene(root, 1280, 720);
+                container.getThemeManager().registerScene(scene);
+                root.applyCss();
+                root.layout();
+
+                controllerRef.set(controller);
+                rootRef.set(root);
+                return null;
+            });
+
+            waitForFxCondition(() -> controllerRef.get().getSelectedRadical() != null);
+
+            // Chọn bộ #85 (水 - Thủy) để kiểm tra nút mở rộng tất cả chữ Jouyou Kanji và nút nghe phát âm TTS
+            runOnFxThread(() -> {
+                var waterItem = container.getRadicalService().findByNumber(85).orElseThrow();
+                controllerRef.get().selectRadical(waterItem);
+                return null;
+            });
+
+            waitForFxCondition(() -> {
+                Button showAllBtn = (Button) rootRef.get().lookup("#studyShowAllKanjiButton");
+                return showAllBtn != null && showAllBtn.isVisible() && showAllBtn.getText().contains("Jouyou Kanji");
+            });
+
+            runOnFxThread(() -> {
+                Button showAllBtn = (Button) rootRef.get().lookup("#studyShowAllKanjiButton");
+                assertNotNull(showAllBtn);
+                assertTrue(showAllBtn.isVisible() && showAllBtn.isManaged());
+                showAllBtn.fire();
+
+                Button speakBtn = (Button) rootRef.get().lookup("#studySpeakReadingButton");
+                assertNotNull(speakBtn, "studySpeakReadingButton must exist next to reading row");
+                assertFalse(speakBtn.isDisabled(), "studySpeakReadingButton must be enabled when TtsManager is set");
+                speakBtn.fire();
+                return null;
+            });
+
+            waitForFxCondition(() -> {
+                FlowPane allKanjiPane = (FlowPane) rootRef.get().lookup("#studyAllRadicalKanjiPane");
+                return allKanjiPane != null && allKanjiPane.isVisible() && allKanjiPane.getChildren().size() >= 50
+                        && "みず".equals(spokenTextRef.get());
+            });
+
+            runOnFxThread(() -> {
+                FlowPane allKanjiPane = (FlowPane) rootRef.get().lookup("#studyAllRadicalKanjiPane");
+                assertTrue(allKanjiPane.getChildren().size() >= 50,
+                        "Expected dynamic Jouyou Kanji list for radical #85 水 to contain >= 50 Kanji");
+                assertTrue(allKanjiPane.getChildren().stream()
+                        .anyMatch(node -> "海".equals(node.getUserData())),
+                        "Expected 海 inside expanded Jouyou Kanji list for radical #85");
+                assertEquals("みず", spokenTextRef.get(),
+                        "Radical TTS must speak primary Kana reading before '/'");
+                assertEquals(TargetLanguage.JA, spokenLangRef.get());
+                return null;
+            });
+        }
+    }
+
+    @Test
+    void shouldRunRadicalQuickDrillUpdatingProgressAndSyncCommonRadicalsDeckWithoutDuplicates(@TempDir Path tempDir)
+            throws Exception {
+        Path dbPath = tempDir.resolve("radicals-ui-drill-and-deck.db");
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                dbPath,
+                new AppDataPathResolver(),
+                Clock.system(ApplicationContainer.DEFAULT_TIMEZONE)
+        )) {
+            // Chuẩn bị trạng thái khởi đầu: #1 UNLEARNED, #85 LEARNING, #75 MASTERED
+            container.getRadicalService().setStatus(85, RadicalMasteryStatus.LEARNING);
+            container.getRadicalService().setStatus(75, RadicalMasteryStatus.MASTERED);
+
+            var allRadicals = container.getRadicalService().listAllRadicals();
+            var r1 = container.getRadicalService().findByNumber(1).orElseThrow();
+            var r85 = container.getRadicalService().findByNumber(85).orElseThrow();
+            var r75 = container.getRadicalService().findByNumber(75).orElseThrow();
+
+            var presetQuestions = com.senkoje.presentation.view.RadicalQuickDrillDialog.generateQuestions(
+                    java.util.List.of(r1, r85, r75),
+                    allRadicals,
+                    3,
+                    new java.util.Random(42L)
+            );
+            assertEquals(3, presetQuestions.size());
+            assertEquals(com.senkoje.presentation.view.RadicalQuickDrillDialog.QuestionDirection.GLYPH_TO_MEANING,
+                    presetQuestions.get(0).direction());
+            assertEquals(com.senkoje.presentation.view.RadicalQuickDrillDialog.QuestionDirection.MEANING_TO_GLYPH,
+                    presetQuestions.get(1).direction());
+
+            AtomicReference<com.senkoje.presentation.view.RadicalQuickDrillDialog.DrillSessionContent> drillRef =
+                    new AtomicReference<>();
+
+            runOnFxThread(() -> {
+                container.getLocalizationManager().setLanguage("vi");
+                var content = com.senkoje.presentation.view.RadicalQuickDrillDialog.buildContent(
+                        java.util.List.of(r1, r85, r75),
+                        container.getRadicalService(),
+                        container.getKanjiLookupService(),
+                        container.getDictionaryLookupService(),
+                        container.getTtsManager(),
+                        container.getLocalizationManager(),
+                        container.getThemeManager(),
+                        container.getBackgroundTaskExecutor(),
+                        null,
+                        null
+                );
+                content.startWithQuestions(presetQuestions);
+                Scene scene = new Scene(content.root(), 620, 600);
+                container.getThemeManager().registerScene(scene);
+                drillRef.set(content);
+                return null;
+            });
+
+            // Trả lời từng câu: đúng câu có mục tiêu #1 và #85, sai câu có mục tiêu #75
+            for (int i = 0; i < presetQuestions.size(); i++) {
+                var q = presetQuestions.get(i);
+                int targetNum = q.target().radical().number();
+                int chosenIndex = (targetNum == 75)
+                        ? (q.correctIndex() + 1) % q.options().size()
+                        : q.correctIndex();
+                runOnFxThread(() -> {
+                    drillRef.get().selectOption(chosenIndex);
+                    drillRef.get().advanceQuestion();
+                    return null;
+                });
+            }
+
+            // Đợi màn hình tổng kết hiển thị và tiến độ SQLite được cập nhật đồng bộ
+            waitForFxCondition(() -> drillRef.get().isSessionFinished()
+                    && container.getRadicalService().findByNumber(1).orElseThrow().status()
+                            == RadicalMasteryStatus.LEARNING
+                    && container.getRadicalService().findByNumber(85).orElseThrow().status()
+                            == RadicalMasteryStatus.MASTERED
+                    && container.getRadicalService().findByNumber(75).orElseThrow().status()
+                            == RadicalMasteryStatus.LEARNING);
+
+            runOnFxThread(() -> {
+                assertEquals(2, drillRef.get().getCorrectCount());
+                Label summaryScore = (Label) drillRef.get().root().lookup("#drillSummaryScoreLabel");
+                assertEquals("2 / 3", summaryScore.getText());
+                FlowPane missedPane = (FlowPane) drillRef.get().root().lookup("#drillSummaryMissedPane");
+                assertEquals(1, missedPane.getChildren().size(), "Expected exactly 1 missed radical chip (#75)");
+                return null;
+            });
+
+            // Kiểm tra đồng bộ một chạm bộ thẻ FSRS-6 cho 59 bộ thủ phổ biến + chống trùng lặp thẻ
+            RadicalsController controller = new RadicalsController(
+                    container.getRadicalService(),
+                    container.getKanjiLookupService(),
+                    container.getDeckService(),
+                    container.getCardService(),
+                    container.getLocalizationManager(),
+                    container.getThemeManager(),
+                    container.getBackgroundTaskExecutor()
+            );
+
+            RadicalsController.CommonDeckSyncResult firstSync = controller.syncCommonRadicalsDeck();
+            assertEquals(59, firstSync.addedCount(), "First sync must add all 59 common radicals");
+            assertEquals(0, firstSync.skippedCount());
+            assertTrue(container.getCardService().existsByDeckIdAndTerm(firstSync.deck().id(), "水"),
+                    "existsByDeckIdAndTerm must detect newly created radical card");
+
+            RadicalsController.CommonDeckSyncResult secondSync = controller.syncCommonRadicalsDeck();
+            assertEquals(firstSync.deck().id(), secondSync.deck().id(),
+                    "Second sync must reuse existing Common Radicals FSRS deck");
+            assertEquals(0, secondSync.addedCount(), "Second sync must skip all duplicate radical cards");
+            assertEquals(59, secondSync.skippedCount());
+            assertEquals(59, container.getCardService().listCardsByDeck(firstSync.deck().id()).size());
+        }
+    }
+
+    @Test
+    void shouldPrioritizeLearningRadicalsUseSymmetricOptionGridHideDeadAddToDeckAndLocalizeMissedTooltip(
+            @TempDir Path tempDir) throws Exception {
+        Path dbPath = tempDir.resolve("radicals-ui-review-fixes.db");
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                dbPath,
+                new AppDataPathResolver(),
+                Clock.system(ApplicationContainer.DEFAULT_TIMEZONE)
+        )) {
+            // Đánh dấu 2 bộ thủ Đang học (#85 水, #75 木) giữa tập hàng chục bộ Chưa thuộc
+            container.getRadicalService().setStatus(85, RadicalMasteryStatus.LEARNING);
+            container.getRadicalService().setStatus(75, RadicalMasteryStatus.LEARNING);
+            var allRadicals = container.getRadicalService().listAllRadicals();
+            var unmasteredPool = allRadicals.stream()
+                    .filter(item -> item.status() != RadicalMasteryStatus.MASTERED)
+                    .toList();
+
+            // 1. Xác minh ưu tiên LEARNING lên đầu phiên ôn tập trước UNLEARNED
+            var generated = com.senkoje.presentation.view.RadicalQuickDrillDialog.generateQuestions(
+                    unmasteredPool, allRadicals, 10, new java.util.Random(7L));
+            assertEquals(10, generated.size());
+            java.util.Set<Integer> firstTwoNumbers = java.util.Set.of(
+                    generated.get(0).target().radical().number(),
+                    generated.get(1).target().radical().number()
+            );
+            assertEquals(java.util.Set.of(85, 75), firstTwoNumbers,
+                    "LEARNING radicals must always be prioritized ahead of UNLEARNED radicals");
+
+            // 2. Xác minh optionsGrid có đúng 2 cột đối xứng 50/50 và tooltip bộ trả lời sai ở chế độ EN dùng tiếng Anh
+            var waterItem = container.getRadicalService().findByNumber(85).orElseThrow();
+            var singleWaterQuestion = com.senkoje.presentation.view.RadicalQuickDrillDialog.generateQuestions(
+                    java.util.List.of(waterItem), allRadicals, 1, new java.util.Random(11L));
+
+            AtomicReference<com.senkoje.presentation.view.RadicalQuickDrillDialog.DrillSessionContent> enDrillRef =
+                    new AtomicReference<>();
+            runOnFxThread(() -> {
+                container.getLocalizationManager().setLanguage("en");
+                var content = com.senkoje.presentation.view.RadicalQuickDrillDialog.buildContent(
+                        java.util.List.of(waterItem),
+                        container.getRadicalService(),
+                        container.getKanjiLookupService(),
+                        container.getDictionaryLookupService(),
+                        container.getTtsManager(),
+                        container.getLocalizationManager(),
+                        container.getThemeManager(),
+                        container.getBackgroundTaskExecutor(),
+                        null,
+                        null
+                );
+                content.startWithQuestions(singleWaterQuestion);
+
+                GridPane optionsGrid = content.getOptionsGrid();
+                assertEquals(2, optionsGrid.getColumnConstraints().size(),
+                        "optionsGrid must define 2 symmetric ColumnConstraints");
+                assertEquals(50.0, optionsGrid.getColumnConstraints().get(0).getPercentWidth(), 0.01);
+                assertEquals(50.0, optionsGrid.getColumnConstraints().get(1).getPercentWidth(), 0.01);
+
+                // Trả lời sai để kiểm tra chip missed radical ở màn hình tổng kết dùng nghĩa tiếng Anh ("Water"), không lộ "Thủy"
+                var q = singleWaterQuestion.getFirst();
+                int wrongIdx = (q.correctIndex() + 1) % q.options().size();
+                content.selectOption(wrongIdx);
+                content.advanceQuestion();
+                enDrillRef.set(content);
+                return null;
+            });
+
+            waitForFxCondition(() -> enDrillRef.get().isSessionFinished());
+
+            runOnFxThread(() -> {
+                FlowPane missedPane = (FlowPane) enDrillRef.get().root().lookup("#drillSummaryMissedPane");
+                assertEquals(1, missedPane.getChildren().size());
+                Button missedChip = (Button) missedPane.getChildren().getFirst();
+                assertNotNull(missedChip.getTooltip());
+                String tooltipText = missedChip.getTooltip().getText();
+                assertTrue(tooltipText.contains("Water"),
+                        "Missed radical tooltip in EN locale must use English meaning: " + tooltipText);
+                assertFalse(tooltipText.contains("Thủy"),
+                        "Missed radical tooltip in EN locale must not leak Vietnamese Sino-Vietnamese: " + tooltipText);
+                return null;
+            });
+
+            // 3. Xác minh RadicalDetailWindow ẩn sạch nút Thêm vào bộ thẻ khi onAddToDeck == null
+            try {
+                runOnFxThread(() -> {
+                    RadicalDetailWindow.closeAllOpenWindows();
+                    var handle = RadicalDetailWindow.show(
+                            null,
+                            waterItem,
+                            container.getRadicalService(),
+                            container.getKanjiLookupService(),
+                            container.getDictionaryLookupService(),
+                            container.getTtsManager(),
+                            container.getLocalizationManager(),
+                            container.getThemeManager(),
+                            container.getBackgroundTaskExecutor(),
+                            null,
+                            null
+                    );
+                    Button detachedAddBtn = (Button) handle.stage().getScene().getRoot().lookup("#detachedAddToDeckButton");
+                    assertNotNull(detachedAddBtn);
+                    assertFalse(detachedAddBtn.isVisible() || detachedAddBtn.isManaged(),
+                            "Add-to-Deck button in RadicalDetailWindow must be hidden when onAddToDeck is null");
+                    return null;
+                });
+            } finally {
+                runOnFxThread(() -> {
+                    RadicalDetailWindow.closeAllOpenWindows();
+                    return null;
+                });
+            }
+        }
+    }
+
     private static void assertCenterLinesAligned(double tolerancePx, Region... nodes) {
         double firstCenterY = Double.NaN;
         for (Region node : nodes) {

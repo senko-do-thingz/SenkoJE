@@ -405,7 +405,8 @@ class DictionaryControllerUiTest {
                 return null;
             });
             waitUntil(() -> controller.getSelectedKanjiInfo() != null
-                    && "愛".equals(controller.getSelectedKanjiInfo().kanji()));
+                    && "愛".equals(controller.getSelectedKanjiInfo().kanji())
+                    && !((VBox) root.lookup("#kanjiExampleWordsListBox")).getChildren().isEmpty());
 
             runOnFxThread(() -> {
                 ToggleButton kanjiToggle = (ToggleButton) root.lookup("#toggleKanjiEnglishMeaningButton");
@@ -799,6 +800,293 @@ class DictionaryControllerUiTest {
             runOnFxThread(() -> {
                 assertEquals(DictionaryController.SearchMode.KANJI, controller.getSelectedSearchMode());
                 assertEquals("鞄", controller.getSelectedKanjiInfo().kanji());
+                return null;
+            });
+        }
+    }
+
+    @Test
+    void shouldBrowseKanjiWithEmptyQueryUsingJlptGradeAndStrokeFilters(@TempDir Path tempDir) throws Exception {
+        Path dbPath = tempDir.resolve("dictionary-ui-kanji-browse.db");
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                dbPath,
+                new AppDataPathResolver(),
+                Clock.system(ApplicationContainer.DEFAULT_TIMEZONE)
+        )) {
+            LoadedDictionaryView loaded = runOnFxThread(() -> {
+                container.getLocalizationManager().setLanguage("vi");
+                return loadDictionaryView(container);
+            });
+            DictionaryController controller = loaded.controller();
+            Parent root = loaded.root();
+
+            // 1. Ở chế độ JA, thanh lọc Kanji (Grade / Strokes) phải ẩn hoàn toàn
+            runOnFxThread(() -> {
+                Node kanjiFilterBar = root.lookup("#kanjiFilterBar");
+                assertNotNull(kanjiFilterBar, "kanjiFilterBar must exist in dictionary-view.fxml");
+                assertFalse(kanjiFilterBar.isVisible() || kanjiFilterBar.isManaged(),
+                        "kanjiFilterBar must be hidden in JA mode");
+
+                // 2. Chuyển sang SearchMode.KANJI -> thanh lọc Kanji hiện lên, chọn N5 với ô tìm kiếm rỗng
+                controller.setSearchMode(DictionaryController.SearchMode.KANJI);
+                assertTrue(kanjiFilterBar.isVisible() && kanjiFilterBar.isManaged(),
+                        "kanjiFilterBar must be visible in KANJI mode");
+                controller.getLevelFilterComboBox().setValue("N5");
+                return null;
+            });
+            waitUntil(() -> !controller.getKanjiResultsListView().getItems().isEmpty()
+                    && controller.getKanjiResultsListView().getItems().stream()
+                            .allMatch(info -> Integer.valueOf(5).equals(info.jlptLevel())));
+
+            // 3. Kết hợp thêm bộ lọc 4 nét -> tất cả kết quả phải là N5 và có đúng 4 nét
+            runOnFxThread(() -> {
+                controller.getKanjiStrokeFilterComboBox().setValue("4");
+                return null;
+            });
+            waitUntil(() -> !controller.getKanjiResultsListView().getItems().isEmpty()
+                    && controller.getKanjiResultsListView().getItems().stream()
+                            .allMatch(info -> Integer.valueOf(5).equals(info.jlptLevel()) && info.strokes() == 4));
+
+            // 4. Lọc theo khối lớp 1 (Grade 1) + đặt lại JLPT về ALL và Số nét về ALL
+            runOnFxThread(() -> {
+                controller.getLevelFilterComboBox().setValue(DictionaryController.LEVEL_ALL);
+                controller.getKanjiStrokeFilterComboBox().setValue(DictionaryController.STROKE_ALL);
+                controller.getKanjiGradeFilterComboBox().setValue("1");
+                return null;
+            });
+            waitUntil(() -> controller.getKanjiResultsListView().getItems().size() == 80
+                    && controller.getKanjiResultsListView().getItems().stream()
+                            .allMatch(info -> Integer.valueOf(1).equals(info.grade())));
+
+            // 5. Đổi ngôn ngữ VI -> EN phải cập nhật nhãn bộ lọc Kanji trực tiếp
+            runOnFxThread(() -> {
+                container.getLocalizationManager().setLanguage("en");
+                Label filterHeading = (Label) root.lookup("#kanjiFilterHeadingLabel");
+                assertEquals(
+                        container.getLocalizationManager().get("dictionary.kanji.filter.heading"),
+                        filterHeading.getText()
+                );
+                assertEquals(
+                        container.getLocalizationManager().get("dictionary.kanji.grade", "1"),
+                        controller.getKanjiGradeFilterComboBox().getConverter().toString("1")
+                );
+                assertEquals(
+                        container.getLocalizationManager().get("dictionary.kanji.filter.gradeSecondary"),
+                        controller.getKanjiGradeFilterComboBox().getConverter().toString("8")
+                );
+                assertEquals(
+                        container.getLocalizationManager().get("dictionary.kanji.filter.strokes20Plus"),
+                        controller.getKanjiStrokeFilterComboBox().getConverter().toString(DictionaryController.STROKE_20_PLUS)
+                );
+                return null;
+            });
+        }
+    }
+
+    @Test
+    void shouldFilterKanjiWithMultiRadicalPickerAutoDisableIncompatibleAndClear(@TempDir Path tempDir)
+            throws Exception {
+        Path dbPath = tempDir.resolve("dictionary-ui-radical-picker.db");
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                dbPath,
+                new AppDataPathResolver(),
+                Clock.system(ApplicationContainer.DEFAULT_TIMEZONE)
+        )) {
+            LoadedDictionaryView loaded = runOnFxThread(() -> {
+                container.getLocalizationManager().setLanguage("vi");
+                return loadDictionaryView(container);
+            });
+            DictionaryController controller = loaded.controller();
+            Parent root = loaded.root();
+
+            // 1. Chuyển sang chế độ Kanji và mở bảng chọn đa bộ thủ
+            runOnFxThread(() -> {
+                controller.setSearchMode(DictionaryController.SearchMode.KANJI);
+                ToggleButton pickerToggle = controller.getRadicalPickerToggleButton();
+                assertNotNull(pickerToggle, "radicalPickerToggleButton must exist");
+                assertTrue(pickerToggle.isVisible() && pickerToggle.isManaged());
+                pickerToggle.fire();
+                return null;
+            });
+            waitUntil(() -> controller.getKanjiRadicalPickerPane() != null
+                    && controller.getKanjiRadicalPickerPane().isLoaded());
+
+            // 2. Chọn 2 bộ thủ 氵 và 母 -> thu hẹp về chữ 海 và tự động khóa các thành phần không tương thích (như 木)
+            runOnFxThread(() -> {
+                Node pickerHost = root.lookup("#radicalPickerHost");
+                assertTrue(pickerHost.isVisible() && pickerHost.isManaged());
+                ToggleButton waterBtn = controller.getKanjiRadicalPickerPane().getComponentButton("氵");
+                ToggleButton motherBtn = controller.getKanjiRadicalPickerPane().getComponentButton("母");
+                assertNotNull(waterBtn, "Expected 氵 radical button");
+                assertNotNull(motherBtn, "Expected 母 radical button");
+                waterBtn.fire();
+                motherBtn.fire();
+                return null;
+            });
+            waitUntil(() -> !controller.getKanjiResultsListView().getItems().isEmpty()
+                    && controller.getKanjiResultsListView().getItems().stream()
+                            .anyMatch(k -> "海".equals(k.kanji()))
+                    && controller.getKanjiRadicalPickerPane().getComponentButton("木").isDisable());
+
+            runOnFxThread(() -> {
+                assertEquals(List.of("氵", "母"), controller.getKanjiRadicalPickerPane().getSelectedComponents());
+                assertTrue(controller.getRadicalPickerToggleButton().getText().contains("(2)"),
+                        "Toggle button should reflect 2 active radicals");
+                assertFalse(controller.getKanjiRadicalPickerPane().getComponentButton("氵").isDisable(),
+                        "Selected radicals must remain clickable to deselect");
+                assertTrue(controller.getKanjiRadicalPickerPane().getComponentButton("木").isDisable(),
+                        "Incompatible radical 木 must auto-disable");
+
+                // Kiểm tra gọi toggleComponent("木") bằng mã cũng bị từ chối khi nút đang bị khóa
+                controller.getKanjiRadicalPickerPane().toggleComponent("木");
+                assertEquals(List.of("氵", "母"), controller.getKanjiRadicalPickerPane().getSelectedComponents(),
+                        "toggleComponent must refuse to select a disabled incompatible component");
+
+                // 3. Nhấn Xóa bộ thủ -> xóa lựa chọn và bật lại toàn bộ nút bộ thủ
+                controller.getKanjiRadicalPickerPane().getClearButton().fire();
+                return null;
+            });
+            waitUntil(() -> controller.getKanjiRadicalPickerPane().getSelectedComponents().isEmpty()
+                    && !controller.getKanjiRadicalPickerPane().getComponentButton("木").isDisable());
+
+            runOnFxThread(() -> {
+                assertFalse(controller.getRadicalPickerToggleButton().getText().contains("(2)"));
+                assertFalse(controller.getKanjiRadicalPickerPane().getComponentButton("木").isDisable());
+                return null;
+            });
+        }
+    }
+
+    @Test
+    void shouldEmbedKanjiStrokeOrderViewInsideKanjiDetailPaneAndStopAnimationOnSwitch(@TempDir Path tempDir)
+            throws Exception {
+        Path dbPath = tempDir.resolve("dictionary-ui-embedded-stroke.db");
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                dbPath,
+                new AppDataPathResolver(),
+                Clock.system(ApplicationContainer.DEFAULT_TIMEZONE)
+        )) {
+            LoadedDictionaryView loaded = runOnFxThread(() -> {
+                container.getLocalizationManager().setLanguage("vi");
+                return loadDictionaryView(container);
+            });
+            DictionaryController controller = loaded.controller();
+            Parent root = loaded.root();
+
+            runOnFxThread(() -> {
+                controller.setSearchMode(DictionaryController.SearchMode.KANJI);
+                controller.search("水");
+                return null;
+            });
+            waitUntil(() -> controller.getSelectedKanjiInfo() != null
+                    && "水".equals(controller.getSelectedKanjiInfo().kanji()));
+
+            runOnFxThread(() -> {
+                var strokeView = controller.getKanjiDetailStrokeOrderView();
+                assertNotNull(strokeView, "KanjiStrokeOrderView must be embedded inside Dictionary Kanji mode");
+                assertNotNull(root.lookup("#dictionaryKanjiStrokeOrderView"));
+                assertEquals(4, strokeView.getTotalStrokes(), "Embedded stroke view must load 4 strokes for 水");
+                assertNotNull(strokeView.getPracticeCanvas(), "Practice canvas must be available inline");
+
+                // Bắt đầu phát hoạt ảnh nét viết rồi chuyển sang chữ khác -> phải dừng mượt và nạp nét mới
+                strokeView.play();
+                assertTrue(strokeView.isPlaying());
+                controller.search("愛");
+                return null;
+            });
+            waitUntil(() -> controller.getSelectedKanjiInfo() != null
+                    && "愛".equals(controller.getSelectedKanjiInfo().kanji())
+                    && !((VBox) root.lookup("#kanjiExampleWordsListBox")).getChildren().isEmpty());
+
+            runOnFxThread(() -> {
+                var strokeView = controller.getKanjiDetailStrokeOrderView();
+                assertFalse(strokeView.isPlaying(), "Stroke animation must stop cleanly when switching Kanji");
+                assertEquals(13, strokeView.getTotalStrokes(), "Embedded stroke view must update to 13 strokes for 愛");
+                return null;
+            });
+        }
+    }
+
+    @Test
+    void shouldNotClipEmbeddedKanjiPracticeCanvasAt1280x720EvenWhenDraggingDividerRight(@TempDir Path tempDir)
+            throws Exception {
+        Path dbPath = tempDir.resolve("dictionary-ui-stroke-no-clip.db");
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                dbPath,
+                new AppDataPathResolver(),
+                Clock.system(ApplicationContainer.DEFAULT_TIMEZONE)
+        )) {
+            AtomicReference<com.senkoje.presentation.controller.MainShellController> shellRef = new AtomicReference<>();
+            AtomicReference<Parent> shellRootRef = new AtomicReference<>();
+
+            runOnFxThread(() -> {
+                container.getLocalizationManager().setLanguage("vi");
+                var shell = new com.senkoje.presentation.controller.MainShellController(container);
+                FXMLLoader loader = new FXMLLoader(
+                        com.senkoje.presentation.controller.MainShellController.class
+                                .getResource("/fxml/main-shell.fxml"));
+                loader.setControllerFactory(type -> shell);
+                Parent root = loader.load();
+                Scene scene = new Scene(root, 1280, 720);
+                container.getThemeManager().registerScene(scene);
+                shell.navigateTo(com.senkoje.presentation.navigation.NavigationSection.DICTIONARY);
+                root.applyCss();
+                root.layout();
+                shellRef.set(shell);
+                shellRootRef.set(root);
+                return null;
+            });
+
+            runOnFxThread(() -> {
+                Parent root = shellRootRef.get();
+                @SuppressWarnings("unchecked")
+                javafx.scene.control.ComboBox<DictionaryController.SearchMode> modeBox =
+                        (javafx.scene.control.ComboBox<DictionaryController.SearchMode>) root.lookup("#languageComboBox");
+                javafx.scene.control.TextField searchField =
+                        (javafx.scene.control.TextField) root.lookup("#searchField");
+                Button searchBtn = (Button) root.lookup("#searchButton");
+                modeBox.setValue(DictionaryController.SearchMode.KANJI);
+                searchField.setText("愛");
+                searchBtn.fire();
+                return null;
+            });
+
+            waitUntil(() -> {
+                var strokeView = (com.senkoje.presentation.component.KanjiStrokeOrderView)
+                        shellRootRef.get().lookup("#dictionaryKanjiStrokeOrderView");
+                VBox exampleList = (VBox) shellRootRef.get().lookup("#kanjiExampleWordsListBox");
+                return strokeView != null && strokeView.getTotalStrokes() == 13
+                        && exampleList != null && !exampleList.getChildren().isEmpty();
+            });
+
+            runOnFxThread(() -> {
+                Parent root = shellRootRef.get();
+                javafx.scene.control.SplitPane splitPane =
+                        (javafx.scene.control.SplitPane) root.lookup("#mainSplitPane");
+                ScrollPane detailScroll = (ScrollPane) root.lookup("#detailScrollPane");
+                var strokeView = (com.senkoje.presentation.component.KanjiStrokeOrderView)
+                        root.lookup("#dictionaryKanjiStrokeOrderView");
+                assertNotNull(splitPane);
+                assertNotNull(detailScroll);
+                assertNotNull(strokeView);
+
+                // Kéo thử thanh chia SplitPane hết sang phải (0.85) -> detailScrollPane phải giữ minWidth chống cắt mép
+                splitPane.setDividerPositions(0.85);
+                root.applyCss();
+                root.layout();
+
+                Node viewport = detailScroll.lookup(".viewport");
+                assertNotNull(viewport);
+                javafx.geometry.Bounds viewportBounds = viewport.localToScene(viewport.getBoundsInLocal());
+                javafx.geometry.Bounds practiceBounds = strokeView.getPracticeCanvas()
+                        .localToScene(strokeView.getPracticeCanvas().getBoundsInLocal());
+
+                assertTrue(detailScroll.getMinWidth() >= 520.0,
+                        "detailScrollPane must expand minWidth to fit embedded KanjiStrokeOrderView, got "
+                                + detailScroll.getMinWidth());
+                assertTrue(practiceBounds.getMaxX() <= viewportBounds.getMaxX() + 1.5,
+                        "KanjiPracticeCanvas must not clip on the right edge at 1280x720: practiceMaxX="
+                                + practiceBounds.getMaxX() + ", viewportMaxX=" + viewportBounds.getMaxX());
                 return null;
             });
         }

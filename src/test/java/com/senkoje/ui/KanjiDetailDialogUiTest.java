@@ -440,6 +440,154 @@ class KanjiDetailDialogUiTest {
         }
     }
 
+    @Test
+    void shouldRenderClickableRadicalChipsAndOpenRadicalDetailWindow() throws Exception {
+        Path dbPath = tempDir.resolve("kanji-dialog-radical-links.db");
+        AppDataPathResolver resolver = new AppDataPathResolver("Windows 11", tempDir.toString(), tempDir.toString());
+
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(dbPath, resolver, FIXED_CLOCK)) {
+            LocalizationManager i18n = container.getLocalizationManager();
+            ThemeManager themeManager = container.getThemeManager();
+
+            try {
+                KanjiDetailDialog.KanjiInspectorContent content = runOnFxThread(() -> {
+                    com.senkoje.presentation.view.RadicalDetailWindow.closeAllOpenWindows();
+                    i18n.setLanguage("vi");
+                    themeManager.setTheme("dark");
+                    KanjiDetailDialog.KanjiInspectorContent built = KanjiDetailDialog.buildContent(
+                            "海",
+                            container.getKanjiLookupService(),
+                            i18n,
+                            container.getBackgroundTaskExecutor(),
+                            container.getDictionaryLookupService(),
+                            container.getRadicalService(),
+                            themeManager,
+                            container.getTtsManager()
+                    );
+                    Scene scene = new Scene(built.root(), 640, 620);
+                    themeManager.registerScene(scene);
+                    return built;
+                });
+
+                waitUntil(() -> runOnFxThread(() -> content.detailsBox().isVisible()), 5000);
+
+                runOnFxThread(() -> {
+                    javafx.scene.layout.FlowPane chipsPane =
+                            (javafx.scene.layout.FlowPane) content.root().lookup("#kanjiDialogRadicalsChipsPane");
+                    assertNotNull(chipsPane, "kanjiDialogRadicalsChipsPane must exist");
+                    assertTrue(chipsPane.isVisible() && chipsPane.isManaged());
+                    assertTrue(chipsPane.getChildren().size() >= 2,
+                            "Expected clickable main + secondary radical chips for 海");
+
+                    javafx.scene.control.Button mainChip = (javafx.scene.control.Button) chipsPane.getChildren().getFirst();
+                    assertTrue(mainChip.getStyleClass().contains("kanji-radical-link-chip-main"),
+                            "First chip must highlight main Kangxi radical #85");
+                    assertTrue(mainChip.getText().contains("氵") && mainChip.getText().contains("Thủy"),
+                            "Expected main radical chip text for 海: " + mainChip.getText());
+                    assertFalse(mainChip.isDisabled(), "Main radical chip must be clickable when RadicalService is wired");
+
+                    mainChip.fire();
+                    return null;
+                });
+
+                waitUntil(() -> runOnFxThread(() ->
+                        com.senkoje.presentation.view.RadicalDetailWindow.getOpenWindow(85).isPresent()), 5000);
+
+                runOnFxThread(() -> {
+                    var winHandle = com.senkoje.presentation.view.RadicalDetailWindow.getOpenWindow(85).orElseThrow();
+                    assertTrue(winHandle.stage().isShowing(), "Clicking radical chip must open RadicalDetailWindow #85");
+                    return null;
+                });
+            } finally {
+                runOnFxThread(() -> {
+                    com.senkoje.presentation.view.RadicalDetailWindow.closeAllOpenWindows();
+                    return null;
+                });
+            }
+        }
+    }
+
+    @Test
+    void shouldExposeAddToDeckButtonAndInteractiveExampleWordRowsWithTts() throws Exception {
+        Path dbPath = tempDir.resolve("kanji-dialog-parity.db");
+        AppDataPathResolver resolver = new AppDataPathResolver("Windows 11", tempDir.toString(), tempDir.toString());
+
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(dbPath, resolver, FIXED_CLOCK)) {
+            LocalizationManager i18n = container.getLocalizationManager();
+            ThemeManager themeManager = container.getThemeManager();
+            AtomicReference<String> spokenTermRef = new AtomicReference<>();
+
+            com.senkoje.infrastructure.tts.TtsManager stubTts = new com.senkoje.infrastructure.tts.TtsManager(
+                    container.getAppSettingsService(),
+                    new com.senkoje.infrastructure.tts.UnsupportedTtsProvider(),
+                    new com.senkoje.infrastructure.tts.UnsupportedTtsProvider(),
+                    new com.senkoje.infrastructure.tts.UnsupportedTtsProvider()
+            ) {
+                @Override
+                public com.senkoje.infrastructure.tts.TtsPlaybackResult speak(
+                        String text, com.senkoje.domain.model.TargetLanguage language) {
+                    spokenTermRef.set(text);
+                    return new com.senkoje.infrastructure.tts.TtsPlaybackResult(
+                            true, "stub", "tts.status.ok", "");
+                }
+            };
+
+            KanjiDetailDialog.KanjiInspectorContent content = runOnFxThread(() -> {
+                i18n.setLanguage("vi");
+                themeManager.setTheme("dark");
+                KanjiDetailDialog.KanjiInspectorContent built = KanjiDetailDialog.buildContent(
+                        "愛",
+                        container.getKanjiLookupService(),
+                        i18n,
+                        container.getBackgroundTaskExecutor(),
+                        container.getDictionaryLookupService(),
+                        container.getRadicalService(),
+                        themeManager,
+                        stubTts,
+                        container.getDeckService(),
+                        container.getCardService()
+                );
+                Scene scene = new Scene(built.root(), 640, 680);
+                themeManager.registerScene(scene);
+                return built;
+            });
+
+            waitUntil(() -> runOnFxThread(() -> {
+                VBox rows = (VBox) content.root().lookup("#kanjiDialogExampleWordsRows");
+                return content.detailsBox().isVisible() && rows != null && !rows.getChildren().isEmpty();
+            }), 10_000);
+
+            runOnFxThread(() -> {
+                javafx.scene.control.Button addBtn =
+                        (javafx.scene.control.Button) content.root().lookup("#kanjiDialogAddToDeckButton");
+                assertNotNull(addBtn, "Add-to-Deck button must be rendered when DeckService and CardService are provided");
+                assertTrue(addBtn.isVisible() && addBtn.isManaged());
+
+                VBox rows = (VBox) content.root().lookup("#kanjiDialogExampleWordsRows");
+                assertTrue(rows.getChildren().getFirst() instanceof javafx.scene.layout.HBox,
+                        "Example word rows must be upgraded to interactive HBox containers");
+                javafx.scene.layout.HBox firstRow = (javafx.scene.layout.HBox) rows.getChildren().getFirst();
+                var speakButtons = firstRow.lookupAll(".radical-speak-button").stream()
+                        .filter(javafx.scene.control.Button.class::isInstance)
+                        .map(javafx.scene.control.Button.class::cast)
+                        .toList();
+                assertTrue(speakButtons.size() >= 2,
+                        "Each interactive example word row should include TTS Speak and Copy buttons");
+                speakButtons.getFirst().fire();
+
+                // Kiểm tra bộ tạo dữ liệu điền sẵn dùng chung buildKanjiCardPrefill
+                var aiInfo = container.getKanjiLookupService().lookup("愛").orElseThrow();
+                var prefill = KanjiDetailDialog.buildKanjiCardPrefill(aiInfo, i18n);
+                assertEquals("愛", prefill.term());
+                assertEquals("Kanji", prefill.partOfSpeech());
+                assertFalse(prefill.meaning().isBlank());
+                return null;
+            });
+
+            waitUntil(() -> spokenTermRef.get() != null && spokenTermRef.get().contains("愛"), 5000);
+        }
+    }
+
     private static void waitUntil(Callable<Boolean> condition, long timeoutMs) throws Exception {
         long deadline = System.currentTimeMillis() + timeoutMs;
         while (System.currentTimeMillis() < deadline) {

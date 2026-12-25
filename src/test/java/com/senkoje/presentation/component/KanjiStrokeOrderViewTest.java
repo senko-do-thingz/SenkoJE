@@ -4,7 +4,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.senkoje.domain.kanji.StrokeMatchEvaluator;
+import com.senkoje.domain.kanji.StrokeMatchEvaluator.FeedbackReason;
 import com.senkoje.infrastructure.kanji.OfflineKanjiDatasetService;
+import com.senkoje.presentation.component.KanjiPracticeCanvas.PracticeMode;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import java.util.List;
 import java.util.concurrent.Callable;
@@ -243,6 +246,161 @@ class KanjiStrokeOrderViewTest {
             view.setUnavailableMessage("Custom radical stroke message");
             i18n.setLanguage("en");
             assertEquals("Custom radical stroke message", view.getUnavailableLabel().getText());
+            return null;
+        });
+    }
+
+    @Test
+    void shouldSupportSpeedLoopStrokeNumbersAndAdaptiveStrokeWidth() throws Exception {
+        OfflineKanjiDatasetService datasetService = new OfflineKanjiDatasetService();
+        List<String> sunStrokes = datasetService.findStrokePaths("日");
+        List<String> loveStrokes = datasetService.findStrokePaths("愛");
+        List<String> denseStrokes = datasetService.findStrokePaths("鬱");
+        assertEquals(4, sunStrokes.size());
+        assertEquals(13, loveStrokes.size());
+        assertEquals(29, denseStrokes.size());
+
+        // Thời lượng hoạt ảnh tỉ lệ thuận theo độ dài đường dẫn và nằm trong [260ms, 780ms] ở tốc độ 1x
+        double shortMs = KanjiStrokeOrderView.calculateStrokeDurationMillis("M48,18c2,2,4,5,6,7", 1.0);
+        double longMs = KanjiStrokeOrderView.calculateStrokeDurationMillis("M12,15 L96,15 L96,95", 1.0);
+        assertTrue(shortMs >= 260.0 && shortMs <= 780.0);
+        assertTrue(longMs >= 260.0 && longMs <= 780.0);
+        assertTrue(longMs > shortMs);
+        assertEquals(shortMs * 2.0, KanjiStrokeOrderView.calculateStrokeDurationMillis("M48,18c2,2,4,5,6,7", 0.5), 0.1);
+        assertEquals(shortMs / 1.5, KanjiStrokeOrderView.calculateStrokeDurationMillis("M48,18c2,2,4,5,6,7", 1.5), 0.1);
+
+        runOnFxThread(() -> {
+            LocalizationManager i18n = new LocalizationManager("vi");
+            KanjiStrokeOrderView view = new KanjiStrokeOrderView(i18n);
+
+            // Kiểm tra độ dày nét thích ứng cho chữ ít nét (日), trung bình (愛) và dày nét (鬱)
+            view.setStrokePaths(sunStrokes);
+            assertEquals(3.4, view.getCurrentStrokeWidth(), 0.01);
+            assertEquals(4.5, view.getPracticeCanvas().getCurrentPenStrokeWidth(), 0.01);
+
+            view.setStrokePaths(loveStrokes);
+            assertEquals(2.8, view.getCurrentStrokeWidth(), 0.01);
+            assertEquals(3.6, view.getPracticeCanvas().getCurrentPenStrokeWidth(), 0.01);
+
+            view.setStrokePaths(denseStrokes);
+            assertEquals(2.2, view.getCurrentStrokeWidth(), 0.01);
+            assertEquals(2.8, view.getPracticeCanvas().getCurrentPenStrokeWidth(), 0.01);
+
+            // Kiểm tra tốc độ phát 0.5x / 1x / 1.5x và nút lặp lại
+            assertEquals(1.0, view.getPlaybackSpeed(), 0.001);
+            view.getSpeed05Button().fire();
+            assertEquals(0.5, view.getPlaybackSpeed(), 0.001);
+            view.getSpeed15Button().fire();
+            assertEquals(1.5, view.getPlaybackSpeed(), 0.001);
+            view.setPlaybackSpeed(1.0);
+            assertEquals(1.0, view.getPlaybackSpeed(), 0.001);
+
+            assertFalse(view.isLoopEnabled());
+            view.getLoopToggle().fire();
+            assertTrue(view.isLoopEnabled());
+            view.setLoopEnabled(false);
+            assertFalse(view.isLoopEnabled());
+
+            // Kiểm tra bật/tắt nhãn số thứ tự nét 1..N (mặc định tắt, bật lên hiện đủ N nhãn)
+            view.setStrokePaths(sunStrokes);
+            assertFalse(view.isShowNumbersEnabled());
+            assertEquals(0, view.lookupAll(".kanji-stroke-number-badge").size());
+
+            view.setShowNumbersEnabled(true);
+            assertEquals(4, view.lookupAll(".kanji-stroke-number-badge").size());
+
+            view.jumpToStroke(2);
+            assertEquals(2, view.lookupAll(".kanji-stroke-number-badge").size());
+
+            view.setShowNumbersEnabled(false);
+            assertEquals(0, view.lookupAll(".kanji-stroke-number-badge").size());
+
+            // Đổi ngôn ngữ trực tiếp cập nhật các nút mới (Số thứ tự, Lặp lại, chế độ Tự do/Theo nét)
+            i18n.setLanguage("en");
+            assertEquals(i18n.get("kanji.stroke.showNumbers"), view.getShowNumbersToggle().getText());
+            assertEquals(i18n.get("kanji.stroke.loop"), view.getLoopToggle().getText());
+            assertEquals(i18n.get("kanji.practice.mode.freehand"),
+                    view.getPracticeCanvas().getFreehandModeButton().getText());
+            assertEquals(i18n.get("kanji.practice.mode.guided"),
+                    view.getPracticeCanvas().getGuidedModeButton().getText());
+            return null;
+        });
+    }
+
+    @Test
+    void shouldValidateGuidedTraceProgressionSkipAndCompletion() throws Exception {
+        List<String> twoStrokes = List.of("M15,50 L95,50", "M55,15 L55,95");
+
+        runOnFxThread(() -> {
+            LocalizationManager i18n = new LocalizationManager("en");
+            KanjiStrokeOrderView view = new KanjiStrokeOrderView(i18n);
+            view.setStrokePaths(twoStrokes);
+
+            KanjiPracticeCanvas practice = view.getPracticeCanvas();
+            // Mặc định phải ở chế độ Tự do (Freehand) và hiển thị bộ đếm 0 / 2 strokes
+            assertEquals(PracticeMode.FREEHAND, practice.getMode());
+            assertEquals(i18n.get("kanji.practice.strokeCount", 0, 2), practice.getStrokeCountLabel().getText());
+            assertFalse(practice.getGuidedStartDot().isVisible());
+
+            // Chuyển sang chế độ Theo nét (Guided Trace)
+            practice.setMode(PracticeMode.GUIDED);
+            assertEquals(PracticeMode.GUIDED, practice.getMode());
+            assertEquals(0, practice.getGuidedCompletedCount());
+            assertTrue(practice.getGuidedStartDot().isVisible());
+            assertFalse(practice.getSkipStrokeButton().isDisabled());
+
+            // Vẽ sai điểm bắt đầu -> từ chối và hiện gợi ý "Start from the red dot."
+            practice.addStroke(
+                    KanjiPracticeCanvas.fromKanjiVgCoordinate(80),
+                    KanjiPracticeCanvas.fromKanjiVgCoordinate(90),
+                    KanjiPracticeCanvas.fromKanjiVgCoordinate(95),
+                    KanjiPracticeCanvas.fromKanjiVgCoordinate(90)
+            );
+            assertEquals(0, practice.getGuidedCompletedCount());
+            assertEquals(FeedbackReason.WRONG_START, practice.getLastEvaluationResult().reason());
+            assertEquals(i18n.get("kanji.practice.guided.wrongStart"), practice.getFeedbackLabel().getText());
+
+            // Vẽ ngược chiều nét 1 -> từ chối và hiện gợi ý hướng nét
+            practice.addStroke(
+                    KanjiPracticeCanvas.fromKanjiVgCoordinate(93),
+                    KanjiPracticeCanvas.fromKanjiVgCoordinate(50),
+                    KanjiPracticeCanvas.fromKanjiVgCoordinate(17),
+                    KanjiPracticeCanvas.fromKanjiVgCoordinate(50)
+            );
+            assertEquals(0, practice.getGuidedCompletedCount());
+            assertEquals(FeedbackReason.WRONG_DIRECTION, practice.getLastEvaluationResult().reason());
+            assertEquals(i18n.get("kanji.practice.guided.wrongDirection"), practice.getFeedbackLabel().getText());
+
+            // Vẽ đúng nét 1 -> khóa nét 1 và tiến sang nét 2
+            practice.addStroke(
+                    KanjiPracticeCanvas.fromKanjiVgCoordinate(16),
+                    KanjiPracticeCanvas.fromKanjiVgCoordinate(51),
+                    KanjiPracticeCanvas.fromKanjiVgCoordinate(55),
+                    KanjiPracticeCanvas.fromKanjiVgCoordinate(49),
+                    KanjiPracticeCanvas.fromKanjiVgCoordinate(93),
+                    KanjiPracticeCanvas.fromKanjiVgCoordinate(50)
+            );
+            assertEquals(1, practice.getGuidedCompletedCount());
+            assertEquals(FeedbackReason.MATCHED, practice.getLastEvaluationResult().reason());
+            assertEquals(i18n.get("kanji.practice.strokeCount", 1, 2), practice.getStrokeCountLabel().getText());
+
+            // Kiểm tra nút Undo lùi lại nét 0 rồi Skip tiến tới hoàn thành
+            practice.undoLastStroke();
+            assertEquals(0, practice.getGuidedCompletedCount());
+
+            practice.getSkipStrokeButton().fire();
+            assertEquals(1, practice.getGuidedCompletedCount());
+
+            practice.getSkipStrokeButton().fire();
+            assertEquals(2, practice.getGuidedCompletedCount());
+            assertFalse(practice.getGuidedStartDot().isVisible());
+            assertTrue(practice.getSkipStrokeButton().isDisabled());
+            assertEquals(i18n.get("kanji.practice.guided.completed", 2), practice.getFeedbackLabel().getText());
+
+            // Đổi ngôn ngữ trực tiếp EN -> VI cập nhật thông báo hoàn thành và bộ đếm
+            i18n.setLanguage("vi");
+            assertEquals(i18n.get("kanji.practice.guided.completed", 2), practice.getFeedbackLabel().getText());
+            assertEquals(i18n.get("kanji.practice.strokeCount", 2, 2), practice.getStrokeCountLabel().getText());
             return null;
         });
     }

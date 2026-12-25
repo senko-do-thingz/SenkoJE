@@ -1677,6 +1677,58 @@
     -fx-text-fill: -senko-text-secondary;
 }
 
+.kanji-stroke-number-badge {
+    -fx-background-color: rgba(255, 255, 255, 0.94);
+    -fx-text-fill: #DB2777;
+    -fx-border-color: rgba(219, 39, 119, 0.45);
+    -fx-border-width: 1;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 3 0 3;
+}
+
+.kanji-compact-toggle {
+    -fx-font-size: 11.5px;
+    -fx-padding: 4 8 4 8;
+}
+
+.kanji-compact-toggle:selected {
+    -fx-background-color: #FFF1F6;
+    -fx-text-fill: #DB2777;
+    -fx-border-color: #EC4899;
+}
+
+.kanji-practice-stroke-counter {
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-muted;
+}
+
+.kanji-practice-guided-target {
+    -fx-stroke: rgba(219, 39, 119, 0.42);
+}
+
+.kanji-practice-guided-completed {
+    -fx-stroke: #1E1630;
+}
+
+.kanji-practice-feedback-label {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+.kanji-practice-feedback-hint {
+    -fx-text-fill: #B45309;
+    -fx-font-weight: bold;
+}
+
+.kanji-practice-feedback-success {
+    -fx-text-fill: #059669;
+    -fx-font-weight: bold;
+}
+
 /* Không gian Từ điển song ngữ (Hanami Studio Light) */
 .dictionary-search-field {
     -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;

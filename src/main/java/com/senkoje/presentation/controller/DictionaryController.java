@@ -15,6 +15,7 @@ import com.senkoje.domain.model.DictionaryEntry;
 import com.senkoje.domain.model.DictionaryLanguage;
 import com.senkoje.domain.model.DictionarySearchQuery;
 import com.senkoje.domain.model.DictionarySearchResult;
+import com.senkoje.domain.model.KanjiDataSource;
 import com.senkoje.domain.model.KanjiInfo;
 import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.infrastructure.dictionary.OfflineDictionaryDatasetLoader;
@@ -104,6 +105,7 @@ public class DictionaryController implements RefreshableView {
     private List<KanjiInfo> lastKanjiModeResults = List.of();
     private List<DictionaryEntry> lastKanjiExampleWords = List.of();
     private KanjiInfo selectedKanjiInfo;
+    private boolean hasKanjiModeSearched;
     private boolean updatingSelectors;
     private boolean showEnglishMeanings;
     private boolean updatingEnglishToggles;
@@ -476,6 +478,7 @@ public class DictionaryController implements RefreshableView {
         if (languageChanged) {
             selectedEntry = null;
             selectedKanjiInfo = null;
+            hasKanjiModeSearched = false;
             resultsListView.getItems().clear();
             kanjiResultsListView.getItems().clear();
             showEmptyDetailState();
@@ -582,6 +585,7 @@ public class DictionaryController implements RefreshableView {
             lastQueryKanjiMatches = List.of();
             lastKanjiModeResults = List.of();
             selectedKanjiInfo = null;
+            hasKanjiModeSearched = false;
             resultsListView.getItems().clear();
             kanjiResultsListView.getItems().clear();
             renderQueryKanjiStrip(List.of());
@@ -674,12 +678,14 @@ public class DictionaryController implements RefreshableView {
     }
 
     /**
-     * Thực thi tra cứu bổ sung trực tuyến (tùy chọn) qua Jisho / Free Dictionary API khi người dùng chủ động nhấn nút.
-     * Luôn ưu tiên đọc từ bảng dictionary_online_cache trước; không bao giờ gọi mạng khi tùy chọn đang tắt.
+     * Thực thi tra cứu bổ sung trực tuyến (tùy chọn) qua Jisho / Free Dictionary API hoặc KanjiAPI
+     * khi người dùng chủ động nhấn nút Tìm trực tuyến.
+     * Luôn ưu tiên đọc từ bộ nhớ đệm SQLite trước; không bao giờ gọi mạng khi tùy chọn đang tắt.
      */
     @FXML
     public void handleSearchOnline() {
         if (getSelectedSearchMode() == SearchMode.KANJI) {
+            handleSearchKanjiOnline();
             return;
         }
         String rawQuery = searchField.getText();
@@ -709,6 +715,83 @@ public class DictionaryController implements RefreshableView {
                     showLocalizedStatus("dictionary.online.unavailable", true);
                 }
         );
+    }
+
+    private void handleSearchKanjiOnline() {
+        String rawQuery = searchField.getText();
+        if (rawQuery == null || rawQuery.isBlank()) {
+            showLocalizedStatus("dictionary.status.emptyQuery", false);
+            return;
+        }
+        if (kanjiLookupService == null) {
+            showLocalizedStatus("dictionary.online.unavailable", true);
+            return;
+        }
+        List<String> kanjiChars = KanjiLookupService.extractUniqueKanji(rawQuery);
+        if (kanjiChars.isEmpty()) {
+            showLocalizedStatus("dictionary.kanji.onlineNeedKanji", false);
+            return;
+        }
+        if (!kanjiLookupService.isOnlineLookupEnabled()) {
+            showLocalizedStatus("kanji.dialog.onlineDisabledHint", false);
+            return;
+        }
+
+        long requestId = searchSequence.incrementAndGet();
+        setLoading(true);
+        showLocalizedStatus("dictionary.online.searching", false);
+
+        backgroundTaskExecutor.runAsync(
+                () -> {
+                    List<KanjiInfo> resolved = new ArrayList<>();
+                    for (String kanjiChar : kanjiChars) {
+                        Optional<KanjiInfo> infoOpt = kanjiLookupService.hasOfflineKanji(kanjiChar)
+                                ? kanjiLookupService.refreshOnline(kanjiChar)
+                                : kanjiLookupService.lookup(kanjiChar);
+                        infoOpt.ifPresent(resolved::add);
+                    }
+                    return List.copyOf(resolved);
+                },
+                resolved -> {
+                    if (requestId != searchSequence.get()) {
+                        return;
+                    }
+                    setLoading(false);
+                    applyOnlineKanjiResults(resolved);
+                },
+                error -> {
+                    if (requestId != searchSequence.get()) {
+                        return;
+                    }
+                    setLoading(false);
+                    showLocalizedStatus("dictionary.online.unavailable", true);
+                }
+        );
+    }
+
+    private void applyOnlineKanjiResults(List<KanjiInfo> resolved) {
+        hasKanjiModeSearched = true;
+        if (resolved == null || resolved.isEmpty()) {
+            lastKanjiModeResults = List.of();
+            selectedKanjiInfo = null;
+            kanjiResultsListView.getItems().clear();
+            showEmptyDetailState();
+            updateListPlaceholder(true);
+            showLocalizedStatus("dictionary.online.unavailable", true);
+            return;
+        }
+        lastKanjiModeResults = List.copyOf(resolved);
+        kanjiResultsListView.getItems().setAll(lastKanjiModeResults);
+        updateListPlaceholder(true);
+        kanjiResultsListView.getSelectionModel().selectFirst();
+        displayKanjiDetails(lastKanjiModeResults.getFirst());
+
+        boolean fetchedFreshOnline = lastKanjiModeResults.stream()
+                .anyMatch(item -> item.source() == KanjiDataSource.ONLINE_API);
+        String statusKey = fetchedFreshOnline
+                ? "dictionary.online.loadedOnline"
+                : "dictionary.online.loadedCached";
+        showLocalizedStatus(statusKey, false, lastKanjiModeResults.size());
     }
 
     private void applyOnlineSearchOutcome(OnlineSearchOutcome outcome) {
@@ -756,33 +839,46 @@ public class DictionaryController implements RefreshableView {
     }
 
     /**
-     * Chọn ngẫu nhiên một từ vựng ngoại tuyến theo ngôn ngữ và trình độ đang chọn trong thanh công cụ.
+     * Chọn ngẫu nhiên một mục từ (hoặc một chữ Hán khi đang ở chế độ Kanji) ngoại tuyến
+     * theo ngôn ngữ và trình độ đang chọn trong thanh công cụ.
      */
     @FXML
     public void handleRandomWord() {
         SearchMode currentMode = getSelectedSearchMode();
-        if (currentMode == SearchMode.KANJI) {
-            // Nếu đang ở chế độ chữ Hán, chuyển mượt về chế độ tiếng Nhật để hiển thị từ vựng ngẫu nhiên
-            String currentLevel = getSelectedLevelFilter();
-            updatingSelectors = true;
-            try {
-                languageComboBox.setValue(SearchMode.JA);
-                populateLevelOptionsForMode(SearchMode.JA, currentLevel);
-            } finally {
-                updatingSelectors = false;
-            }
-            resultsListView.setVisible(true);
-            resultsListView.setManaged(true);
-            kanjiResultsListView.setVisible(false);
-            kanjiResultsListView.setManaged(false);
-            updatePromptAndPlaceholder();
-        }
-
-        DictionaryLanguage language = getSelectedSearchMode() == SearchMode.EN
-                ? DictionaryLanguage.EN
-                : DictionaryLanguage.JA;
         String selectedLevel = getSelectedLevelFilter();
         String effectiveLevel = LEVEL_ALL.equals(selectedLevel) ? null : selectedLevel;
+
+        if (currentMode == SearchMode.KANJI) {
+            String excludeKanji = selectedKanjiInfo != null ? selectedKanjiInfo.kanji() : null;
+            long requestId = searchSequence.incrementAndGet();
+            setLoading(true);
+            showLocalizedStatus("dictionary.kanji.pickingRandom", false);
+
+            backgroundTaskExecutor.runAsync(
+                    () -> kanjiLookupService == null
+                            ? Optional.<KanjiInfo>empty()
+                            : kanjiLookupService.pickRandomKanji(effectiveLevel, excludeKanji),
+                    kanjiOpt -> {
+                        if (requestId != searchSequence.get()) {
+                            return;
+                        }
+                        setLoading(false);
+                        applyRandomKanjiResult(kanjiOpt, effectiveLevel);
+                    },
+                    error -> {
+                        if (requestId != searchSequence.get()) {
+                            return;
+                        }
+                        setLoading(false);
+                        showLocalizedStatus("dictionary.status.searchFailed", true);
+                    }
+            );
+            return;
+        }
+
+        DictionaryLanguage language = currentMode == SearchMode.EN
+                ? DictionaryLanguage.EN
+                : DictionaryLanguage.JA;
         String excludeEntryKey = selectedEntry != null ? selectedEntry.entryKey() : null;
 
         long requestId = searchSequence.incrementAndGet();
@@ -806,6 +902,39 @@ public class DictionaryController implements RefreshableView {
                     showLocalizedStatus("dictionary.status.searchFailed", true);
                 }
         );
+    }
+
+    private void applyRandomKanjiResult(Optional<KanjiInfo> kanjiOpt, String effectiveLevel) {
+        hasKanjiModeSearched = true;
+        updateRelaxedHintVisibility(false);
+        renderQueryKanjiStrip(List.of());
+
+        if (kanjiOpt == null || kanjiOpt.isEmpty()) {
+            lastKanjiModeResults = List.of();
+            selectedKanjiInfo = null;
+            kanjiResultsListView.getItems().clear();
+            showEmptyDetailState();
+            updateListPlaceholder(true);
+            showLocalizedStatus("dictionary.kanji.randomNoMatch", false);
+            return;
+        }
+
+        KanjiInfo picked = kanjiOpt.get();
+        lastKanjiModeResults = List.of(picked);
+        resultsListView.setVisible(false);
+        resultsListView.setManaged(false);
+        kanjiResultsListView.setVisible(true);
+        kanjiResultsListView.setManaged(true);
+        kanjiResultsListView.getItems().setAll(picked);
+        updateListPlaceholder(true);
+        kanjiResultsListView.getSelectionModel().selectFirst();
+        displayKanjiDetails(picked);
+
+        if (effectiveLevel != null && !effectiveLevel.isBlank()) {
+            showLocalizedStatus("dictionary.kanji.randomPickedWithLevel", false, picked.kanji(), effectiveLevel);
+        } else {
+            showLocalizedStatus("dictionary.kanji.randomPicked", false, picked.kanji());
+        }
     }
 
     private void applyRandomWordResult(Optional<DictionaryEntry> entryOpt, String effectiveLevel) {
@@ -854,6 +983,7 @@ public class DictionaryController implements RefreshableView {
         lastQueryKanjiMatches = List.of();
         lastKanjiModeResults = List.of();
         selectedKanjiInfo = null;
+        hasKanjiModeSearched = false;
         resultsListView.getItems().clear();
         kanjiResultsListView.getItems().clear();
         renderQueryKanjiStrip(List.of());
@@ -1204,6 +1334,7 @@ public class DictionaryController implements RefreshableView {
     }
 
     private void applyKanjiModeResults(String rawQuery, List<KanjiInfo> kanjiResults) {
+        hasKanjiModeSearched = true;
         lastKanjiModeResults = kanjiResults == null ? List.of() : List.copyOf(kanjiResults);
         kanjiResultsListView.getItems().setAll(lastKanjiModeResults);
         updateListPlaceholder(true);
@@ -1773,10 +1904,12 @@ public class DictionaryController implements RefreshableView {
                 selectedEntry = null;
                 lastKanjiModeResults = List.of();
                 selectedKanjiInfo = null;
+                hasKanjiModeSearched = false;
                 resultsListView.getItems().clear();
                 kanjiResultsListView.getItems().clear();
                 updateRelaxedHintVisibility(false);
                 showEmptyDetailState();
+                updateListPlaceholder(false);
                 showLocalizedStatus("dictionary.status.ready", false);
             }
         });
@@ -1789,8 +1922,8 @@ public class DictionaryController implements RefreshableView {
         kanjiResultsListView.setVisible(isKanji);
         kanjiResultsListView.setManaged(isKanji);
         if (searchOnlineButton != null) {
-            searchOnlineButton.setVisible(!isKanji);
-            searchOnlineButton.setManaged(!isKanji);
+            searchOnlineButton.setVisible(true);
+            searchOnlineButton.setManaged(true);
         }
     }
 
@@ -1969,28 +2102,40 @@ public class DictionaryController implements RefreshableView {
             case EN -> "dictionary.search.promptEn";
         };
         searchField.setPromptText(localizationManager.get(promptKey));
-        updateListPlaceholder(lastSearchResult != null || !lastKanjiModeResults.isEmpty());
+        boolean hasSearched = mode == SearchMode.KANJI ? hasKanjiModeSearched : lastSearchResult != null;
+        updateListPlaceholder(hasSearched);
     }
 
     private void updateListPlaceholder(boolean hasSearched) {
+        resultsListView.setPlaceholder(createListPlaceholderNode(
+                hasSearched ? "dictionary.empty.noMatchesTitle" : "dictionary.empty.listTitle",
+                hasSearched ? "dictionary.empty.noMatchesDescription" : "dictionary.empty.listDescription"
+        ));
+        if (kanjiResultsListView != null) {
+            kanjiResultsListView.setPlaceholder(createListPlaceholderNode(
+                    hasSearched ? "dictionary.kanji.empty.noMatchesTitle" : "dictionary.kanji.empty.listTitle",
+                    hasSearched ? "dictionary.kanji.empty.noMatchesDescription" : "dictionary.kanji.empty.listDescription"
+            ));
+        }
+    }
+
+    private VBox createListPlaceholderNode(String titleKey, String descriptionKey) {
         VBox placeholder = new VBox(6);
         placeholder.setAlignment(Pos.CENTER);
         placeholder.getStyleClass().add("dictionary-list-placeholder");
 
-        Label title = new Label(localizationManager.get(
-                hasSearched ? "dictionary.empty.noMatchesTitle" : "dictionary.empty.listTitle"));
+        Label title = new Label(localizationManager.get(titleKey));
         title.getStyleClass().add("empty-state-title");
         title.setWrapText(true);
         title.setMinHeight(Region.USE_PREF_SIZE);
 
-        Label desc = new Label(localizationManager.get(
-                hasSearched ? "dictionary.empty.noMatchesDescription" : "dictionary.empty.listDescription"));
+        Label desc = new Label(localizationManager.get(descriptionKey));
         desc.getStyleClass().add("empty-state-description");
         desc.setWrapText(true);
         desc.setMinHeight(Region.USE_PREF_SIZE);
 
         placeholder.getChildren().addAll(title, desc);
-        resultsListView.setPlaceholder(placeholder);
+        return placeholder;
     }
 
     private void openAddToDeckDialog(List<Deck> availableDecks, CardEditorDialog.CardPrefillData prefill) {
@@ -2215,7 +2360,8 @@ public class DictionaryController implements RefreshableView {
     }
 
     /**
-     * Ô hiển thị tùy chỉnh cho từng chữ Hán (KanjiInfo) khi tra cứu ở chế độ Chữ Hán (Kanji).
+     * Ô hiển thị tùy chỉnh cho từng chữ Hán (KanjiInfo) khi tra cứu ở chế độ Chữ Hán (Kanji),
+     * tách biệt rõ ràng âm On'yomi (Katakana) và Kun'yomi (Hiragana) bằng nhãn gọn.
      */
     private final class KanjiInfoListCell extends ListCell<KanjiInfo> {
 
@@ -2225,7 +2371,13 @@ public class DictionaryController implements RefreshableView {
         private final Label hanVietLabel = new Label();
         private final Region spacer = new Region();
         private final Label levelBadge = new Label();
-        private final Label readingsLabel = new Label();
+        private final VBox readingsBox = new VBox(3);
+        private final HBox onRow = new HBox(6);
+        private final Label onTagLabel = new Label("ON");
+        private final Label onValuesLabel = new Label();
+        private final HBox kunRow = new HBox(6);
+        private final Label kunTagLabel = new Label("KUN");
+        private final Label kunValuesLabel = new Label();
         private final Label meaningLabel = new Label();
 
         private KanjiInfoListCell(ListView<KanjiInfo> listView) {
@@ -2246,10 +2398,27 @@ public class DictionaryController implements RefreshableView {
             levelBadge.getStyleClass().add("dictionary-level-badge");
             levelBadge.setMinWidth(Region.USE_PREF_SIZE);
 
-            readingsLabel.getStyleClass().add("dictionary-cell-reading");
-            readingsLabel.setWrapText(true);
-            readingsLabel.setMinHeight(Region.USE_PREF_SIZE);
-            readingsLabel.setMaxWidth(Double.MAX_VALUE);
+            onRow.setAlignment(Pos.TOP_LEFT);
+            onTagLabel.getStyleClass().add("dictionary-reading-tag-on");
+            onTagLabel.setMinWidth(Region.USE_PREF_SIZE);
+            onValuesLabel.getStyleClass().add("dictionary-cell-reading");
+            onValuesLabel.setWrapText(true);
+            onValuesLabel.setMinHeight(Region.USE_PREF_SIZE);
+            onValuesLabel.setMaxWidth(Double.MAX_VALUE);
+            HBox.setHgrow(onValuesLabel, Priority.ALWAYS);
+            onRow.getChildren().addAll(onTagLabel, onValuesLabel);
+
+            kunRow.setAlignment(Pos.TOP_LEFT);
+            kunTagLabel.getStyleClass().add("dictionary-reading-tag-kun");
+            kunTagLabel.setMinWidth(Region.USE_PREF_SIZE);
+            kunValuesLabel.getStyleClass().add("dictionary-cell-reading");
+            kunValuesLabel.setWrapText(true);
+            kunValuesLabel.setMinHeight(Region.USE_PREF_SIZE);
+            kunValuesLabel.setMaxWidth(Double.MAX_VALUE);
+            HBox.setHgrow(kunValuesLabel, Priority.ALWAYS);
+            kunRow.getChildren().addAll(kunTagLabel, kunValuesLabel);
+
+            readingsBox.getChildren().addAll(onRow, kunRow);
 
             meaningLabel.getStyleClass().add("dictionary-cell-meaning");
             meaningLabel.setWrapText(true);
@@ -2257,7 +2426,7 @@ public class DictionaryController implements RefreshableView {
             meaningLabel.setMaxWidth(Double.MAX_VALUE);
 
             topRow.getChildren().addAll(kanjiLabel, hanVietLabel, spacer, levelBadge);
-            container.getChildren().addAll(topRow, readingsLabel, meaningLabel);
+            container.getChildren().addAll(topRow, readingsBox, meaningLabel);
         }
 
         @Override
@@ -2280,10 +2449,21 @@ public class DictionaryController implements RefreshableView {
             levelBadge.setVisible(hasLevel);
             levelBadge.setManaged(hasLevel);
 
-            String readings = joinNonBlank(info.onyomi(), info.kunyomi());
-            readingsLabel.setText(readings);
-            readingsLabel.setVisible(!readings.isBlank());
-            readingsLabel.setManaged(!readings.isBlank());
+            String onText = String.join(", ", info.onyomi());
+            boolean hasOn = !onText.isBlank();
+            onValuesLabel.setText(onText);
+            onRow.setVisible(hasOn);
+            onRow.setManaged(hasOn);
+
+            String kunText = String.join(", ", info.kunyomi());
+            boolean hasKun = !kunText.isBlank();
+            kunValuesLabel.setText(kunText);
+            kunRow.setVisible(hasKun);
+            kunRow.setManaged(hasKun);
+
+            boolean hasReadings = hasOn || hasKun;
+            readingsBox.setVisible(hasReadings);
+            readingsBox.setManaged(hasReadings);
 
             String meaning = viLocale
                     ? firstNonBlank(joinMeanings(info.meaningsVi()), joinMeanings(info.meanings()))

@@ -1785,6 +1785,28 @@
     -fx-text-fill: -senko-text-muted;
 }
 
+.dictionary-reading-tag-on {
+    -fx-background-color: #23274D;
+    -fx-text-fill: #93C5FD;
+    -fx-border-color: rgba(147, 197, 253, 0.28);
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 1 6 1 6;
+}
+
+.dictionary-reading-tag-kun {
+    -fx-background-color: rgba(255, 107, 157, 0.14);
+    -fx-text-fill: #F9A8D4;
+    -fx-border-color: rgba(255, 107, 157, 0.30);
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 1 6 1 6;
+}
+
 .dictionary-cell-meaning {
     -fx-font-size: 12.5px;
     -fx-text-fill: -senko-text-secondary;

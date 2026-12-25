@@ -39,6 +39,7 @@ public class KanjiPracticeCanvas extends VBox {
     private static final double DRAW_SCALE = (CANVAS_SIZE - 2.0 * CANVAS_PADDING) / KANJIVG_VIEWBOX;
     private static final double PEN_STROKE_WIDTH = 4.5;
 
+    private final Label titleLabel;
     private final Pane canvasPane;
     private final Group traceWatermarkGroup;
     private final Group inkLayer;
@@ -62,7 +63,8 @@ public class KanjiPracticeCanvas extends VBox {
         setAlignment(Pos.TOP_LEFT);
         getStyleClass().add("kanji-practice-panel");
 
-        Label titleLabel = new Label(localizationManager.get("kanji.practice.title"));
+        titleLabel = new Label();
+        localizationManager.bind(titleLabel, "kanji.practice.title");
         titleLabel.getStyleClass().add("kanji-stroke-step-label");
         titleLabel.setMinHeight(20.0);
         titleLabel.setPrefHeight(20.0);
@@ -101,7 +103,8 @@ public class KanjiPracticeCanvas extends VBox {
         canvasPane.getChildren().addAll(verticalGuide, horizontalGuide, traceWatermarkGroup, inkLayer);
         installMouseDrawingHandlers();
 
-        traceGuideCheckBox = new CheckBox(localizationManager.get("kanji.practice.traceGuide"));
+        traceGuideCheckBox = new CheckBox();
+        localizationManager.bind(traceGuideCheckBox, "kanji.practice.traceGuide");
         traceGuideCheckBox.setSelected(true);
         traceGuideCheckBox.getStyleClass().add("kanji-practice-trace-toggle");
         traceGuideCheckBox.selectedProperty().addListener((obs, oldVal, newVal) ->
@@ -113,11 +116,13 @@ public class KanjiPracticeCanvas extends VBox {
         traceGuideRow.setPrefHeight(36.0);
         traceGuideRow.setMaxHeight(36.0);
 
-        undoButton = new Button(localizationManager.get("kanji.practice.undo"));
+        undoButton = new Button();
+        localizationManager.bind(undoButton, "kanji.practice.undo");
         undoButton.getStyleClass().add("secondary-button");
         undoButton.setOnAction(event -> undoLastStroke());
 
-        clearButton = new Button(localizationManager.get("kanji.practice.clear"));
+        clearButton = new Button();
+        localizationManager.bind(clearButton, "kanji.practice.clear");
         clearButton.getStyleClass().add("secondary-button");
         clearButton.setOnAction(event -> clear());
 
@@ -232,6 +237,15 @@ public class KanjiPracticeCanvas extends VBox {
      */
     public List<Path> getUserStrokes() {
         return Collections.unmodifiableList(userStrokes);
+    }
+
+    /**
+     * Trả về nhãn tiêu đề của bảng luyện viết tay (phục vụ kiểm thử tự động).
+     *
+     * @return nhãn tiêu đề bảng luyện viết
+     */
+    public Label getTitleLabel() {
+        return titleLabel;
     }
 
     /**

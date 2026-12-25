@@ -113,4 +113,70 @@ class KanjiLookupServiceTest {
         List<String> extracted = KanjiLookupService.extractUniqueKanji("日本語を毎日勉強します。日本!");
         assertEquals(List.of("日", "本", "語", "毎", "勉", "強"), extracted);
     }
+
+    @Test
+    void shouldPickRandomKanjiRespectingJlptFilterAndExcludePrevious() throws SQLException {
+        SqliteConnectionManager manager = new SqliteConnectionManager(tempDir.resolve("kanji-random.db"));
+        new DatabaseMigrator(manager).migrate();
+
+        AppSettingsService settingsService = new AppSettingsService(new SqliteAppSettingRepository(manager), FIXED_CLOCK);
+        SqliteKanjiCacheRepository cacheRepo = new SqliteKanjiCacheRepository(manager);
+        OfflineKanjiDatasetService offlineDataset = new OfflineKanjiDatasetService();
+        KanjiLookupService service = new KanjiLookupService(
+                cacheRepo, offlineDataset, null, settingsService, FIXED_CLOCK);
+
+        KanjiInfo firstN5 = service.pickRandomKanji("N5", null).orElseThrow();
+        assertEquals(5, firstN5.jlptLevel());
+        assertFalse(firstN5.strokePaths().isEmpty());
+
+        KanjiInfo secondN5 = service.pickRandomKanji("N5", firstN5.kanji()).orElseThrow();
+        assertEquals(5, secondN5.jlptLevel());
+        assertFalse(firstN5.kanji().equals(secondN5.kanji()),
+                "Random Kanji pick must avoid repeating excluded Kanji when other candidates exist");
+
+        assertTrue(service.pickRandomKanji("ALL", null).isPresent());
+    }
+
+    @Test
+    void shouldIncludeCachedNonJouyouKanjiInSearchKanji() throws SQLException {
+        SqliteConnectionManager manager = new SqliteConnectionManager(tempDir.resolve("kanji-cache-search.db"));
+        new DatabaseMigrator(manager).migrate();
+
+        AppSettingsService settingsService = new AppSettingsService(new SqliteAppSettingRepository(manager), FIXED_CLOCK);
+        SqliteKanjiCacheRepository cacheRepo = new SqliteKanjiCacheRepository(manager);
+        OfflineKanjiDatasetService offlineDataset = new OfflineKanjiDatasetService();
+        KanjiLookupService service = new KanjiLookupService(
+                cacheRepo, offlineDataset, null, settingsService, FIXED_CLOCK);
+
+        // Chữ 鞄 nằm ngoài tập 2.136 Jouyou Kanji nhưng đã được lưu đệm trong kanji_cache
+        assertFalse(service.hasOfflineKanji("鞄"));
+        cacheRepo.save(new KanjiInfo(
+                "鞄",
+                14,
+                null,
+                null,
+                List.of("革", "包"),
+                List.of("ハク", "ホウ"),
+                List.of("かばん"),
+                List.of("suitcase", "briefcase"),
+                KanjiDataSource.ONLINE_API,
+                FIXED_NOW
+        ));
+
+        // Tìm theo chính ký tự Kanji phải trả về chữ 鞄 đầu tiên
+        List<KanjiInfo> exactMatches = service.searchKanji("鞄", null, 20);
+        assertFalse(exactMatches.isEmpty());
+        assertEquals("鞄", exactMatches.getFirst().kanji());
+
+        // Tìm theo cách đọc Kun'yomi hoặc nghĩa tiếng Anh phải tìm thấy chữ đã lưu đệm
+        List<KanjiInfo> readingMatches = service.searchKanji("かばん", null, 20);
+        assertTrue(readingMatches.stream().anyMatch(item -> "鞄".equals(item.kanji())));
+
+        List<KanjiInfo> meaningMatches = service.searchKanji("briefcase", null, 20);
+        assertTrue(meaningMatches.stream().anyMatch(item -> "鞄".equals(item.kanji())));
+
+        // Khi lọc JLPT N5, chữ ngoài Jouyou không có cấp độ N5 sẽ bị loại khỏi kết quả
+        List<KanjiInfo> n5Matches = service.searchKanji("鞄", "N5", 20);
+        assertTrue(n5Matches.isEmpty());
+    }
 }

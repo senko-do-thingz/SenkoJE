@@ -184,6 +184,69 @@ class KanjiStrokeOrderViewTest {
         });
     }
 
+    @Test
+    void shouldUpdateAllLabelsDynamicallyWhenSwitchingLocaleLive() throws Exception {
+        OfflineKanjiDatasetService datasetService = new OfflineKanjiDatasetService();
+        List<String> sunStrokes = datasetService.findStrokePaths("日");
+        assertEquals(4, sunStrokes.size());
+
+        runOnFxThread(() -> {
+            LocalizationManager i18n = new LocalizationManager("vi");
+            KanjiStrokeOrderView view = new KanjiStrokeOrderView(i18n);
+            KanjiPracticeCanvas practice = view.getPracticeCanvas();
+
+            // Kiểm tra ngôn ngữ tiếng Việt ban đầu khi chưa nạp nét viết
+            assertEquals(i18n.get("kanji.stroke.heading"), view.getHeadingLabel().getText());
+            assertEquals(i18n.get("kanji.stroke.unavailable"), view.getUnavailableLabel().getText());
+            assertEquals(i18n.get("kanji.stroke.play"), view.getPlayPauseButton().getText());
+            assertEquals(i18n.get("kanji.stroke.reset"), view.getResetButton().getText());
+            assertEquals(i18n.get("kanji.stroke.showSteps"), view.getShowStepsToggle().getText());
+            assertEquals(i18n.get("kanji.stroke.previous"), view.getPrevButton().getTooltip().getText());
+            assertEquals(i18n.get("kanji.stroke.next"), view.getNextButton().getTooltip().getText());
+            assertEquals(i18n.get("kanji.practice.title"), practice.getTitleLabel().getText());
+            assertEquals(i18n.get("kanji.practice.traceGuide"), practice.getTraceGuideCheckBox().getText());
+            assertEquals(i18n.get("kanji.practice.undo"), practice.getUndoButton().getText());
+            assertEquals(i18n.get("kanji.practice.clear"), practice.getClearButton().getText());
+
+            // Chuyển trực tiếp VI -> EN: mọi nhãn tĩnh, tooltip, nút và thông báo mặc định phải cập nhật ngay
+            i18n.setLanguage("en");
+            assertEquals(i18n.get("kanji.stroke.heading"), view.getHeadingLabel().getText());
+            assertEquals(i18n.get("kanji.stroke.unavailable"), view.getUnavailableLabel().getText());
+            assertEquals(i18n.get("kanji.stroke.play"), view.getPlayPauseButton().getText());
+            assertEquals(i18n.get("kanji.stroke.reset"), view.getResetButton().getText());
+            assertEquals(i18n.get("kanji.stroke.showSteps"), view.getShowStepsToggle().getText());
+            assertEquals(i18n.get("kanji.stroke.previous"), view.getPrevButton().getTooltip().getText());
+            assertEquals(i18n.get("kanji.stroke.next"), view.getNextButton().getTooltip().getText());
+            assertEquals(i18n.get("kanji.practice.title"), practice.getTitleLabel().getText());
+            assertEquals(i18n.get("kanji.practice.traceGuide"), practice.getTraceGuideCheckBox().getText());
+            assertEquals(i18n.get("kanji.practice.undo"), practice.getUndoButton().getText());
+            assertEquals(i18n.get("kanji.practice.clear"), practice.getClearButton().getText());
+
+            // Nạp dữ liệu 4 nét của chữ 日 và kiểm tra stepLabel + nút Pause cập nhật trực tiếp EN -> VI -> EN
+            view.setStrokePaths(sunStrokes);
+            assertEquals(i18n.get("kanji.stroke.step", 4, 4), view.getStepLabel().getText());
+
+            view.play();
+            assertEquals(i18n.get("kanji.stroke.pause"), view.getPlayPauseButton().getText());
+
+            i18n.setLanguage("vi");
+            assertEquals(i18n.get("kanji.stroke.heading"), view.getHeadingLabel().getText());
+            assertEquals(i18n.get("kanji.stroke.step", view.getVisibleStrokeCount(), 4), view.getStepLabel().getText());
+            assertEquals(i18n.get("kanji.stroke.pause"), view.getPlayPauseButton().getText());
+            assertEquals(i18n.get("kanji.practice.traceGuide"), practice.getTraceGuideCheckBox().getText());
+
+            view.pause();
+            assertEquals(i18n.get("kanji.stroke.play"), view.getPlayPauseButton().getText());
+
+            // Xác minh thông báo tùy chỉnh qua setUnavailableMessage không bị ghi đè khi đổi ngôn ngữ
+            view.setStrokePaths(List.of());
+            view.setUnavailableMessage("Custom radical stroke message");
+            i18n.setLanguage("en");
+            assertEquals("Custom radical stroke message", view.getUnavailableLabel().getText());
+            return null;
+        });
+    }
+
     private static <T> T runOnFxThread(Callable<T> action) throws Exception {
         AtomicReference<T> result = new AtomicReference<>();
         AtomicReference<Throwable> error = new AtomicReference<>();

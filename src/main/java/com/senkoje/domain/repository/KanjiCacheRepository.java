@@ -1,6 +1,7 @@
 package com.senkoje.domain.repository;
 
 import com.senkoje.domain.model.KanjiInfo;
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -30,6 +31,13 @@ public interface KanjiCacheRepository {
      * @return true nếu có bản ghi bị xóa
      */
     boolean deleteByKanji(String kanjiChar);
+
+    /**
+     * Trả về toàn bộ các bản ghi chữ Hán hiện đang lưu trong bộ nhớ đệm cục bộ.
+     *
+     * @return danh sách bất biến các bản ghi chữ Hán đã lưu đệm
+     */
+    List<KanjiInfo> findAll();
 
     /**
      * Đếm tổng số chữ Hán hiện có trong bộ nhớ đệm cục bộ.

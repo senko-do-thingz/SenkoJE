@@ -80,7 +80,7 @@
         </GridPane>
 
         <!-- Hàng Bento bất đối xứng: Biểu đồ nhiệt 24 tuần (64%) + Tiến độ hôm nay & Hành động nhanh (36%) -->
-        <GridPane fx:id="bentoMiddleGrid" hgap="16" vgap="16">
+        <GridPane hgap="16" vgap="16">
             <columnConstraints>
                 <ColumnConstraints percentWidth="64.0" hgrow="ALWAYS"/>
                 <ColumnConstraints percentWidth="36.0" hgrow="ALWAYS"/>
@@ -93,7 +93,7 @@
                         <Label fx:id="heatmapTitleLabel" styleClass="section-title"/>
                         <Label fx:id="heatmapSubtitleLabel" styleClass="muted-label"/>
                     </VBox>
-                    <HBox fx:id="streakBadgeBox" styleClass="streak-badge" alignment="CENTER" spacing="6">
+                    <HBox styleClass="streak-badge" alignment="CENTER" spacing="6">
                         <Label fx:id="currentStreakLabel" styleClass="streak-badge-label"/>
                         <Label fx:id="currentStreakValue" styleClass="streak-badge-value" text="0"/>
                     </HBox>
@@ -127,7 +127,7 @@
         </GridPane>
 
         <!-- Danh sách phiên học gần đây dạng thẻ tách biệt hiện đại -->
-        <VBox fx:id="recentSessionsCard" styleClass="card-panel" spacing="12">
+        <VBox styleClass="card-panel" spacing="12">
             <HBox alignment="CENTER_LEFT">
                 <Label fx:id="recentTitleLabel" styleClass="section-title"/>
                 <Region HBox.hgrow="ALWAYS"/>

@@ -39,7 +39,7 @@
     <!-- Trang cài đặt thống nhất kèm chân trang Lưu cố định -->
     <VBox styleClass="card-panel, settings-sheet" VBox.vgrow="ALWAYS" spacing="0">
         <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="settings-sheet-scroll">
-            <StackPane fx:id="settingsTabHost" alignment="TOP_LEFT">
+            <StackPane alignment="TOP_LEFT">
 
                 <!-- Tab 1: Giao diện & Ngôn ngữ + Thông tin ứng dụng -->
                 <VBox fx:id="appearanceTabPane" spacing="0" visible="false" managed="false">

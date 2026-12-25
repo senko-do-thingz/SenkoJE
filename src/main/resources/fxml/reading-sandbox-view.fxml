@@ -142,7 +142,7 @@
                                 <Label fx:id="inspectorPosBadge" styleClass="badge-accent"/>
                             </HBox>
 
-                            <GridPane fx:id="inspectorMetaGrid" hgap="10" vgap="8">
+                            <GridPane hgap="10" vgap="8">
                                 <columnConstraints>
                                     <ColumnConstraints minWidth="-Infinity" prefWidth="125" hgrow="NEVER"/>
                                     <ColumnConstraints hgrow="ALWAYS" fillWidth="true"/>

@@ -1142,6 +1142,13 @@ class DictionaryControllerUiTest {
                         "Duplicate English example translation line must stay hidden");
                 assertFalse(exampleMeaningLabel.isManaged(),
                         "Duplicate English example translation line must not take layout space");
+
+                Button addToDeckBtn = (Button) root.lookup("#addToDeckButton");
+                assertNotNull(addToDeckBtn);
+                assertNotNull(addToDeckBtn.getGraphic(), "Dictionary Add-to-Deck button should render vector PLUS icon");
+                assertEquals("Add to Deck", addToDeckBtn.getText());
+                assertFalse(addToDeckBtn.getText().trim().startsWith("+"),
+                        "Dictionary Add-to-Deck button text must not duplicate '+' prefix");
                 return null;
             });
         }

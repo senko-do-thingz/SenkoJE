@@ -487,6 +487,8 @@ public class DictionaryController implements RefreshableView {
         clearButton.setManaged(initialHasText);
 
         speakTermButton.setGraphic(VectorIconHelper.createIcon(Icon.SPEAKER, 15.0));
+        // Gắn biểu tượng dấu cộng vector đồng nhất với KanjiDetailPane, tránh lặp tiền tố '+' trong văn bản i18n
+        addToDeckButton.setGraphic(VectorIconHelper.createIcon(Icon.PLUS, 13.0, "vector-icon-white"));
 
         // Nút phát âm câu ví dụ dạng tròn nổi bật theo phong cách Hanami Studio
         speakExampleButton.setText("");

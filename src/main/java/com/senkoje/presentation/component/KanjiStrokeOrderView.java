@@ -4,12 +4,15 @@ import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.theme.MotionHelper;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.WeakChangeListener;
 import javafx.geometry.Bounds;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
@@ -81,6 +84,9 @@ public class KanjiStrokeOrderView extends VBox {
     private int visibleStrokeCount;
     private boolean playing;
     private Timeline activeTimeline;
+    private String customUnavailableMessage;
+    // Giữ tham chiếu mạnh tới bộ lắng nghe cục bộ để đăng ký WeakChangeListener tránh rò rỉ bộ nhớ ở cửa sổ phụ
+    private final ChangeListener<Locale> localeChangeListener = (obs, oldLocale, newLocale) -> refreshLocalizedDynamicText();
 
     /**
      * Khởi tạo thành phần xem thứ tự nét viết chữ Hán tương tác kèm bảng luyện viết và dải bước viết.
@@ -94,7 +100,8 @@ public class KanjiStrokeOrderView extends VBox {
         setSpacing(10);
         getStyleClass().addAll("study-detail-block", "kanji-stroke-section");
 
-        headingLabel = new Label(localizationManager.get("kanji.stroke.heading"));
+        headingLabel = new Label();
+        localizationManager.bind(headingLabel, "kanji.stroke.heading");
         headingLabel.getStyleClass().add("study-detail-heading");
 
         // Khung vuông 180x180 mô phỏng ô tập viết chữ Hán kèm lưới chữ thập 4 góc phần tư
@@ -164,17 +171,22 @@ public class KanjiStrokeOrderView extends VBox {
         prevButton.getStyleClass().add("secondary-button");
         prevButton.setMinWidth(34.0);
         prevButton.setPrefWidth(34.0);
-        prevButton.setTooltip(new Tooltip(localizationManager.get("kanji.stroke.previous")));
+        Tooltip prevTooltip = new Tooltip();
+        localizationManager.bindTooltip(prevTooltip, "kanji.stroke.previous");
+        prevButton.setTooltip(prevTooltip);
         prevButton.setOnAction(event -> stepPrevious());
 
         nextButton = new Button(">");
         nextButton.getStyleClass().add("secondary-button");
         nextButton.setMinWidth(34.0);
         nextButton.setPrefWidth(34.0);
-        nextButton.setTooltip(new Tooltip(localizationManager.get("kanji.stroke.next")));
+        Tooltip nextTooltip = new Tooltip();
+        localizationManager.bindTooltip(nextTooltip, "kanji.stroke.next");
+        nextButton.setTooltip(nextTooltip);
         nextButton.setOnAction(event -> stepNext());
 
-        resetButton = new Button(localizationManager.get("kanji.stroke.reset"));
+        resetButton = new Button();
+        localizationManager.bind(resetButton, "kanji.stroke.reset");
         resetButton.getStyleClass().add("secondary-button");
         resetButton.setMinWidth(javafx.scene.layout.Region.USE_PREF_SIZE);
         resetButton.setOnAction(event -> reset());
@@ -187,7 +199,8 @@ public class KanjiStrokeOrderView extends VBox {
         controlsRow.setMaxHeight(CONTROL_ROW_1_HEIGHT);
 
         // Hàng 2 cột trái: nút "Hiện bước viết" cố định chiều cao 34px để thẳng hàng tuyệt đối với "Quay lại nét" / "Tẩy hết"
-        showStepsToggle = new ToggleButton(localizationManager.get("kanji.stroke.showSteps"));
+        showStepsToggle = new ToggleButton();
+        localizationManager.bind(showStepsToggle, "kanji.stroke.showSteps");
         showStepsToggle.getStyleClass().addAll("secondary-button", "kanji-steps-toggle");
         showStepsToggle.selectedProperty().addListener((obs, oldVal, newVal) -> updateStepsStripVisibility());
 
@@ -216,6 +229,8 @@ public class KanjiStrokeOrderView extends VBox {
         stepsStrip.setManaged(false);
 
         getChildren().addAll(headingLabel, variantNoticeLabel, workspaceRow, stepsStrip);
+
+        localizationManager.localeProperty().addListener(new WeakChangeListener<>(localeChangeListener));
 
         setStrokePaths(List.of());
     }
@@ -416,6 +431,15 @@ public class KanjiStrokeOrderView extends VBox {
     }
 
     /**
+     * Trả về nhãn tiêu đề của khung thứ tự nét viết (phục vụ kiểm thử tự động).
+     *
+     * @return nhãn tiêu đề
+     */
+    public Label getHeadingLabel() {
+        return headingLabel;
+    }
+
+    /**
      * Trả về nhãn hiển thị chỉ số nét hiện tại (phục vụ kiểm thử tự động).
      *
      * @return nhãn chỉ số nét
@@ -431,6 +455,7 @@ public class KanjiStrokeOrderView extends VBox {
      */
     public void setUnavailableMessage(String message) {
         if (message != null && !message.isBlank()) {
+            customUnavailableMessage = message;
             unavailableLabel.setText(message);
         }
     }
@@ -544,6 +569,18 @@ public class KanjiStrokeOrderView extends VBox {
      */
     public Circle getActiveStrokeStartDot() {
         return activeStrokeStartDot;
+    }
+
+    private void refreshLocalizedDynamicText() {
+        int total = strokePaths.size();
+        if (total > 0 && visibleStrokeCount > 0) {
+            stepLabel.setText(localizationManager.get("kanji.stroke.step", visibleStrokeCount, total));
+        }
+        playPauseButton.setText(localizationManager.get(
+                playing ? "kanji.stroke.pause" : "kanji.stroke.play"));
+        if (customUnavailableMessage == null) {
+            unavailableLabel.setText(localizationManager.get("kanji.stroke.unavailable"));
+        }
     }
 
     private void updateStepsStripVisibility() {

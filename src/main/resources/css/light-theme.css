@@ -1792,6 +1792,28 @@
     -fx-text-fill: -senko-text-muted;
 }
 
+.dictionary-reading-tag-on {
+    -fx-background-color: #EEF2FF;
+    -fx-text-fill: #3730A3;
+    -fx-border-color: #C7D2FE;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 1 6 1 6;
+}
+
+.dictionary-reading-tag-kun {
+    -fx-background-color: #FDF2F8;
+    -fx-text-fill: #9D174D;
+    -fx-border-color: #FBCFE8;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 1 6 1 6;
+}
+
 .dictionary-cell-meaning {
     -fx-font-size: 12.5px;
     -fx-text-fill: -senko-text-secondary;

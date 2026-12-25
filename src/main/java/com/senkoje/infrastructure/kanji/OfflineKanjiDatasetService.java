@@ -309,7 +309,34 @@ public class OfflineKanjiDatasetService {
         return 0;
     }
 
-    private static Integer parseJlptLevel(String levelFilter) {
+    /**
+     * Tính điểm độ khớp của một bản ghi KanjiInfo bất kỳ (bao gồm cả mục đã lưu đệm ngoài Jouyou)
+     * so với chuỗi truy vấn tìm kiếm.
+     *
+     * @param info bản ghi thông tin chữ Hán cần chấm điểm
+     * @param rawQuery chuỗi truy vấn tìm kiếm
+     * @return điểm độ khớp (lớn hơn 0 nếu khớp, 0 nếu không khớp)
+     */
+    public int scoreMatch(KanjiInfo info, String rawQuery) {
+        if (info == null || rawQuery == null || rawQuery.isBlank()) {
+            return 0;
+        }
+        String trimmed = rawQuery.trim();
+        String queryLower = trimmed.toLowerCase(Locale.ROOT);
+        String queryFolded = foldDiacritics(trimmed);
+        String queryHiragana = KanaConverter.katakanaToHiragana(trimmed);
+        String queryCollapsedKana = RomajiSearchNormalizer.collapseLongVowelsKana(queryHiragana);
+        String queryRomaji = RomajiSearchNormalizer.toNormalizedCompactRomajiKey(trimmed);
+        return scoreKanjiMatch(info, trimmed, queryLower, queryFolded, queryHiragana, queryCollapsedKana, queryRomaji);
+    }
+
+    /**
+     * Phân tích bộ lọc trình độ JLPT (N5-N1 hoặc ALL/null) thành số nguyên tương ứng.
+     *
+     * @param levelFilter chuỗi bộ lọc trình độ
+     * @return cấp độ JLPT (1..5) hoặc null nếu không lọc
+     */
+    public static Integer parseJlptLevel(String levelFilter) {
         if (levelFilter == null || levelFilter.isBlank() || "ALL".equalsIgnoreCase(levelFilter.trim())) {
             return null;
         }

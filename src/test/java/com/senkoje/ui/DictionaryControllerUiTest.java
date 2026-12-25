@@ -8,6 +8,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.senkoje.app.ApplicationContainer;
 import com.senkoje.domain.model.DictionaryEntry;
 import com.senkoje.domain.model.DictionaryLanguage;
+import com.senkoje.domain.model.KanjiDataSource;
+import com.senkoje.domain.model.KanjiInfo;
 import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.infrastructure.config.AppDataPathResolver;
 import com.senkoje.presentation.controller.CardEditorDialog;
@@ -648,6 +650,155 @@ class DictionaryControllerUiTest {
                 Rectangle clipRect = (Rectangle) detailViewport.getClip();
                 assertEquals(26.0, clipRect.getArcWidth(), 0.01);
                 assertEquals(26.0, clipRect.getArcHeight(), 0.01);
+                return null;
+            });
+        }
+    }
+
+    @Test
+    void shouldSupportKanjiModePlaceholderRandomKanjiOnlineLookupAndSeparatedOnKunCells(@TempDir Path tempDir)
+            throws Exception {
+        Path dbPath = tempDir.resolve("dictionary-ui-kanji-ux.db");
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                dbPath,
+                new AppDataPathResolver(),
+                Clock.system(ApplicationContainer.DEFAULT_TIMEZONE)
+        )) {
+            LoadedDictionaryView loaded = runOnFxThread(() -> {
+                container.getLocalizationManager().setLanguage("vi");
+                return loadDictionaryView(container);
+            });
+            DictionaryController controller = loaded.controller();
+            Parent root = loaded.root();
+
+            // 1. Chuyển sang chế độ Chữ Hán: placeholder không null, hiển thị đúng lời nhắc trước khi tìm
+            // và nút Tìm trực tuyến vẫn hiển thị
+            runOnFxThread(() -> {
+                controller.setSearchMode(DictionaryController.SearchMode.KANJI);
+                Node placeholder = controller.getKanjiResultsListView().getPlaceholder();
+                assertNotNull(placeholder, "kanjiResultsListView must have a localized placeholder before search");
+                String placeholderText = placeholder.lookupAll(".label").stream()
+                        .filter(Label.class::isInstance)
+                        .map(node -> ((Label) node).getText())
+                        .reduce("", (a, b) -> a + " " + b);
+                assertTrue(placeholderText.contains(
+                        container.getLocalizationManager().get("dictionary.kanji.empty.listTitle")));
+
+                Button searchOnlineBtn = (Button) root.lookup("#searchOnlineButton");
+                assertNotNull(searchOnlineBtn);
+                assertTrue(searchOnlineBtn.isVisible() && searchOnlineBtn.isManaged(),
+                        "searchOnlineButton must remain visible in SearchMode.KANJI");
+
+                // Tìm từ khóa không khớp để kiểm tra placeholder trạng thái 0 kết quả
+                controller.search("zzzzznotakanji");
+                return null;
+            });
+            waitUntil(() -> controller.getKanjiResultsListView().getItems().isEmpty()
+                    && ((Label) root.lookup("#resultStatusLabel")).getText().contains("zzzzznotakanji"));
+
+            runOnFxThread(() -> {
+                Node placeholder = controller.getKanjiResultsListView().getPlaceholder();
+                assertNotNull(placeholder);
+                String placeholderText = placeholder.lookupAll(".label").stream()
+                        .filter(Label.class::isInstance)
+                        .map(node -> ((Label) node).getText())
+                        .reduce("", (a, b) -> a + " " + b);
+                assertTrue(placeholderText.contains(
+                        container.getLocalizationManager().get("dictionary.kanji.empty.noMatchesTitle")));
+
+                // Chuyển ngôn ngữ VI -> EN phải cập nhật placeholder Kanji trực tiếp
+                container.getLocalizationManager().setLanguage("en");
+                Node enPlaceholder = controller.getKanjiResultsListView().getPlaceholder();
+                String enPlaceholderText = enPlaceholder.lookupAll(".label").stream()
+                        .filter(Label.class::isInstance)
+                        .map(node -> ((Label) node).getText())
+                        .reduce("", (a, b) -> a + " " + b);
+                assertTrue(enPlaceholderText.contains(
+                        container.getLocalizationManager().get("dictionary.kanji.empty.noMatchesTitle")));
+                container.getLocalizationManager().setLanguage("vi");
+
+                // 2. Nhấn Ngẫu nhiên trong chế độ Kanji với bộ lọc N5: phải giữ nguyên SearchMode.KANJI và chọn 1 chữ N5
+                controller.getLevelFilterComboBox().setValue("N5");
+                Button randomBtn = (Button) root.lookup("#randomWordButton");
+                randomBtn.fire();
+                return null;
+            });
+            waitUntil(() -> controller.getSelectedKanjiInfo() != null
+                    && Integer.valueOf(5).equals(controller.getSelectedKanjiInfo().jlptLevel()));
+
+            String firstRandomKanji = runOnFxThread(() -> {
+                assertEquals(DictionaryController.SearchMode.KANJI, controller.getSelectedSearchMode(),
+                        "Random button in Kanji mode must keep SearchMode.KANJI");
+                assertTrue(controller.getKanjiResultsListView().isVisible());
+                assertEquals(1, controller.getKanjiResultsListView().getItems().size());
+                return controller.getSelectedKanjiInfo().kanji();
+            });
+
+            runOnFxThread(() -> {
+                Button randomBtn = (Button) root.lookup("#randomWordButton");
+                randomBtn.fire();
+                return null;
+            });
+            waitUntil(() -> controller.getSelectedKanjiInfo() != null
+                    && !firstRandomKanji.equals(controller.getSelectedKanjiInfo().kanji())
+                    && Integer.valueOf(5).equals(controller.getSelectedKanjiInfo().jlptLevel()));
+
+            // 3. Xác minh ô danh sách Kanji tách biệt rõ ràng nhãn ON và KUN cho chữ 日
+            runOnFxThread(() -> {
+                controller.getLevelFilterComboBox().setValue(DictionaryController.LEVEL_ALL);
+                controller.search("日");
+                return null;
+            });
+            waitUntil(() -> controller.getSelectedKanjiInfo() != null
+                    && "日".equals(controller.getSelectedKanjiInfo().kanji()));
+
+            runOnFxThread(() -> {
+                root.applyCss();
+                root.layout();
+                assertFalse(controller.getKanjiResultsListView().lookupAll(".dictionary-reading-tag-on").isEmpty(),
+                        "KanjiInfoListCell must render a distinct ON tag for On'yomi readings");
+                assertFalse(controller.getKanjiResultsListView().lookupAll(".dictionary-reading-tag-kun").isEmpty(),
+                        "KanjiInfoListCell must render a distinct KUN tag for Kun'yomi readings");
+
+                // 4. Lưu đệm chữ ngoài Jouyou (鞄) và kiểm tra nút Tìm trực tuyến trong chế độ Kanji
+                assertFalse(container.getKanjiLookupService().hasOfflineKanji("鞄"));
+                container.getKanjiCacheRepository().save(new KanjiInfo(
+                        "鞄",
+                        14,
+                        null,
+                        null,
+                        List.of("革", "包"),
+                        List.of("ハク", "ホウ"),
+                        List.of("かばん"),
+                        List.of("suitcase", "briefcase"),
+                        KanjiDataSource.ONLINE_API,
+                        Instant.now()
+                ));
+
+                // Khi tùy chọn trực tuyến đang tắt, nhấn Tìm trực tuyến hiển thị gợi ý bật cài đặt
+                container.getAppSettingsService().setOnlineKanjiLookupEnabled(false);
+                javafx.scene.control.TextField searchField =
+                        (javafx.scene.control.TextField) root.lookup("#searchField");
+                searchField.setText("鞄");
+                Button searchOnlineBtn = (Button) root.lookup("#searchOnlineButton");
+                searchOnlineBtn.fire();
+                Label statusLbl = (Label) root.lookup("#resultStatusLabel");
+                assertEquals(
+                        container.getLocalizationManager().get("kanji.dialog.onlineDisabledHint"),
+                        statusLbl.getText()
+                );
+
+                // Khi bật tùy chọn trực tuyến, nhấn Tìm trực tuyến trả về chữ 鞄 sạch sẽ ngay trong chế độ Kanji
+                container.getAppSettingsService().setOnlineKanjiLookupEnabled(true);
+                searchOnlineBtn.fire();
+                return null;
+            });
+            waitUntil(() -> controller.getSelectedKanjiInfo() != null
+                    && "鞄".equals(controller.getSelectedKanjiInfo().kanji()));
+
+            runOnFxThread(() -> {
+                assertEquals(DictionaryController.SearchMode.KANJI, controller.getSelectedSearchMode());
+                assertEquals("鞄", controller.getSelectedKanjiInfo().kanji());
                 return null;
             });
         }

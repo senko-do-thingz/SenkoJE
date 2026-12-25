@@ -14,6 +14,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Types;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -122,6 +123,28 @@ public class SqliteKanjiCacheRepository implements KanjiCacheRepository {
             return statement.executeUpdate() > 0;
         } catch (SQLException exception) {
             throw new PersistenceException("Failed to delete kanji cache entry for " + kanjiChar, exception);
+        }
+    }
+
+    @Override
+    public List<KanjiInfo> findAll() {
+        String sql = """
+                SELECT kanji_char, strokes, jlpt_level, grade,
+                       radicals_json, onyomi_json, kunyomi_json, meanings_json,
+                       source, fetched_at
+                FROM kanji_cache
+                ORDER BY fetched_at DESC
+                """;
+        List<KanjiInfo> results = new ArrayList<>();
+        try (Connection connection = connectionManager.openConnection();
+             PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet rs = statement.executeQuery()) {
+            while (rs.next()) {
+                results.add(mapRow(rs));
+            }
+            return List.copyOf(results);
+        } catch (SQLException exception) {
+            throw new PersistenceException("Failed to list cached kanji entries", exception);
         }
     }
 

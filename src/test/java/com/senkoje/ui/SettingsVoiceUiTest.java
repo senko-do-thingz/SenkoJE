@@ -33,9 +33,12 @@ import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.chart.Axis;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Slider;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -190,6 +193,36 @@ class SettingsVoiceUiTest {
                 learningBox.setValue(TargetLanguage.EN);
                 assertFalse(root.lookup("#jaVoiceRow").isVisible());
                 assertTrue(root.lookup("#enVoiceRow").isVisible());
+
+                // Xác minh nhãn mốc thanh trượt tốc độ đọc (0.5, 1, 1.5, 2) hiển thị rõ nét ở cả Light và Dark Mode
+                Slider speechRateSlider = (Slider) root.lookup("#speechRateSlider");
+                assertNotNull(speechRateSlider, "speechRateSlider must exist on TTS tab");
+
+                themeManager.setTheme("light");
+                root.applyCss();
+                root.layout();
+                Axis<?> lightAxis = (Axis<?>) speechRateSlider.lookup(".axis");
+                assertNotNull(lightAxis, "Slider axis must exist in Light Mode");
+                assertTrue(
+                        lightAxis.getTickLabelFill() instanceof Color,
+                        "Light Mode slider tick label fill must resolve to a Color"
+                );
+                assertEquals(
+                        Color.web("#5F5378"),
+                        lightAxis.getTickLabelFill(),
+                        "Light Mode slider tick labels must use high-contrast -senko-text-secondary (#5F5378)"
+                );
+
+                themeManager.setTheme("dark");
+                root.applyCss();
+                root.layout();
+                Axis<?> darkAxis = (Axis<?>) speechRateSlider.lookup(".axis");
+                assertNotNull(darkAxis, "Slider axis must exist in Dark Mode");
+                assertEquals(
+                        Color.web("#A9A0C2"),
+                        darkAxis.getTickLabelFill(),
+                        "Dark Mode slider tick labels must use high-contrast -senko-text-secondary (#A9A0C2)"
+                );
                 return null;
             });
         }

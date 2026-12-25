@@ -801,6 +801,17 @@
     -fx-effect: dropshadow(gaussian, rgba(236, 72, 153, 0.35), 8, 0, 0, 1);
 }
 
+/* Đảm bảo nhãn mốc số và vạch chia trên thanh trượt tốc độ đọc hiển thị rõ nét ở chế độ sáng */
+.slider .axis {
+    -fx-tick-label-fill: -senko-text-secondary;
+    -fx-tick-label-font-size: 11px;
+}
+
+.slider .axis-tick-mark,
+.slider .axis-minor-tick-mark {
+    -fx-stroke: -senko-border-strong;
+}
+
 /* Thanh cuộn mỏng hiện đại không mũi tên */
 .scroll-bar:vertical,
 .scroll-bar:horizontal {

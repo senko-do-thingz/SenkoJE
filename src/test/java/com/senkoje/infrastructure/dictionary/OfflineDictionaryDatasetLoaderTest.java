@@ -13,8 +13,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -22,6 +24,25 @@ import org.junit.jupiter.api.Test;
  * xác minh độ phủ trình độ JLPT N5-N1, CEFR A1-C2, tính duy nhất của khóa và các khóa Romaji/Kana chuẩn hóa.
  */
 class OfflineDictionaryDatasetLoaderTest {
+
+    // Biểu thức kiểm tra hậu tố trích dẫn tác giả WordNet bị cắt dở hoặc dấu câu hỏng
+    private static final Pattern DANGLING_WORDNET_ARTIFACT_PATTERN = Pattern.compile(
+            "-\\s*[A-Z]|--|\\bto-(?=\\s|$)|\\s-$|[-:;]$|\\(Santayana\\)|H\\.L\\.Mencken");
+
+    // Các danh từ riêng có dấu gạch nối hợp lệ được phép xuất hiện trong định nghĩa tiếng Anh
+    private static final Pattern VALID_HYPHENATED_PROPER_NOUN_PATTERN = Pattern.compile(
+            "Anglo-Saxons|Judeo-Christian|Indo-European");
+
+    // Danh sách cụm từ thô tục hoặc nhạy cảm không phù hợp cho từ điển học tập
+    private static final List<String> FORBIDDEN_VULGAR_BOILERPLATE = List.of(
+            "defecation",
+            "obscene terms",
+            "obscene words",
+            "especially sexually",
+            "coarse term",
+            "venereal disease",
+            "for penis",
+            "for feces");
 
     private final OfflineDictionaryDatasetLoader loader = new OfflineDictionaryDatasetLoader();
 
@@ -169,13 +190,16 @@ class OfflineDictionaryDatasetLoaderTest {
 
         assertEquals(DictionaryLanguage.EN, dataset.language());
         assertEquals("en_dictionary_core", dataset.datasetKey());
-        assertFalse(dataset.version().isBlank());
-        assertTrue(dataset.entries().size() >= 1500,
-                "Expected expanded English dictionary with at least 1,500 entries");
+        assertEquals("1.2.0-en-complete", dataset.version());
+        assertEquals(2400, dataset.entries().size(),
+                "Expected full 2,400 offline English dictionary entries");
 
         Set<String> seenKeys = new HashSet<>();
         Map<String, Integer> countsByLevel = new HashMap<>();
+        Map<String, DictionaryEntry> byTerm = new HashMap<>();
 
+        int missingEnCount = 0;
+        int duplicateExampleCount = 0;
         for (DictionaryEntry entry : dataset.entries()) {
             assertTrue(seenKeys.add(entry.entryKey()), "Duplicate EN entryKey: " + entry.entryKey());
             assertEquals(DictionaryLanguage.EN, entry.language());
@@ -183,6 +207,28 @@ class OfflineDictionaryDatasetLoaderTest {
             assertFalse(entry.ipa().isBlank(), "EN IPA must not be blank for " + entry.term());
             assertFalse(entry.partOfSpeech().isBlank(), "EN partOfSpeech must not be blank for " + entry.term());
             assertFalse(entry.meaningsVi().isEmpty(), "EN meaningsVi must not be empty for " + entry.term());
+            if (entry.meaningsEn().isEmpty()) {
+                missingEnCount++;
+            } else {
+                for (String enMeaning : entry.meaningsEn()) {
+                    assertFalse(enMeaning.isBlank(), "Blank English meaning on " + entry.term());
+                    assertNoForbiddenDashOrEmoji(enMeaning, entry.term() + " meanings_en");
+                    assertCleanEnglishDefinition(enMeaning, entry.term());
+                }
+            }
+            for (String viMeaning : entry.meaningsVi()) {
+                assertNoForbiddenDashOrEmoji(viMeaning, entry.term() + " meanings_vi");
+            }
+            assertNoForbiddenDashOrEmoji(entry.exampleSentence(), entry.term() + " example_sentence");
+            assertNoForbiddenDashOrEmoji(entry.exampleMeaningVi(), entry.term() + " example_meaning_vi");
+            assertNoForbiddenDashOrEmoji(entry.exampleMeaningEn(), entry.term() + " example_meaning_en");
+
+            String exSentence = entry.exampleSentence().trim();
+            String exMeaningEn = entry.exampleMeaningEn().trim();
+            if (!exSentence.isEmpty() && !exMeaningEn.isEmpty() && exSentence.equalsIgnoreCase(exMeaningEn)) {
+                duplicateExampleCount++;
+            }
+
             // Đảm bảo không còn chuỗi giữ chỗ giả dạng "word (pos)" trong meanings_en
             String fakePlaceholder = entry.term() + " (" + entry.partOfSpeech() + ")";
             assertFalse(entry.meaningsEn().contains(fakePlaceholder),
@@ -190,12 +236,91 @@ class OfflineDictionaryDatasetLoaderTest {
             assertTrue(entry.kanjiChars().isEmpty(), "EN entry must not contain kanjiChars");
 
             countsByLevel.merge(entry.level(), 1, Integer::sum);
+            byTerm.putIfAbsent(entry.term().toLowerCase(), entry);
         }
+
+        assertEquals(0, missingEnCount,
+                "Expected 100% of English dictionary entries to have non-empty meanings_en");
+        assertEquals(0, duplicateExampleCount,
+                "Expected 0 EN entries to repeat example_sentence verbatim in example_meaning_en");
+
+        // Xác minh các mục từ trọng điểm đều có định nghĩa tiếng Anh sạch, thân thiện với người học
+        DictionaryEntry aback = byTerm.get("aback");
+        assertNotNull(aback, "Missing expected EN entry: aback");
+        assertFalse(aback.meaningsEn().isEmpty(), "Expected offline meanings_en for aback");
+        assertTrue(aback.exampleMeaningEn().isBlank(), "Expected deduplicated blank example_meaning_en for aback");
+
+        DictionaryEntry ablaze = byTerm.get("ablaze");
+        assertNotNull(ablaze, "Missing expected EN entry: ablaze");
+        assertTrue(ablaze.meaningsEn().get(0).toLowerCase(Locale.ROOT).contains("fire"),
+                "Expected learner-friendly primary meaning for ablaze: " + ablaze.meaningsEn());
+
+        DictionaryEntry aflame = byTerm.get("aflame");
+        assertNotNull(aflame, "Missing expected EN entry: aflame");
+        assertTrue(aflame.meaningsEn().get(0).toLowerCase(Locale.ROOT).contains("burning"),
+                "Expected learner-friendly primary meaning for aflame: " + aflame.meaningsEn());
+
+        DictionaryEntry absorbed = byTerm.get("absorbed");
+        assertNotNull(absorbed, "Missing expected EN entry: absorbed");
+        assertTrue(absorbed.meaningsEn().get(0).toLowerCase(Locale.ROOT).contains("complete attention"),
+                "Expected clean primary meaning for absorbed: " + absorbed.meaningsEn());
+        assertFalse(absorbed.meaningsEn().get(0).endsWith("to"),
+                "Unexpected dangling preposition on absorbed: " + absorbed.meaningsEn());
+
+        DictionaryEntry abominable = byTerm.get("abominable");
+        assertNotNull(abominable, "Missing expected EN entry: abominable");
+        assertEquals("unequivocally detestable", abominable.meaningsEn().get(0));
+
+        DictionaryEntry dump = byTerm.get("dump");
+        assertNotNull(dump, "Missing expected EN entry: dump");
+        assertTrue(dump.meaningsEn().get(0).toLowerCase(Locale.ROOT).contains("waste materials"),
+                "Expected learner-friendly primary meaning for dump: " + dump.meaningsEn());
+
+        DictionaryEntry cock = byTerm.get("cock");
+        assertNotNull(cock, "Missing expected EN entry: cock");
+        assertTrue(cock.meaningsEn().get(0).toLowerCase(Locale.ROOT).contains("rooster"),
+                "Expected learner-friendly primary meaning for cock: " + cock.meaningsEn());
 
         // Xác minh đủ cả 6 trình độ CEFR A1-C2
         for (String level : List.of("A1", "A2", "B1", "B2", "C1", "C2")) {
             assertTrue(countsByLevel.getOrDefault(level, 0) >= 15,
                     "Expected at least 15 EN entries for level " + level);
         }
+    }
+
+    private static void assertCleanEnglishDefinition(String meaning, String term) {
+        // Kiểm tra không có khoảng trắng thừa hoặc dấu ngoặc đơn mất cân bằng
+        assertEquals(meaning.trim(), meaning, "Leading or trailing whitespace in meanings_en for " + term);
+        assertFalse(meaning.contains("  "), "Double space detected in meanings_en for " + term + ": " + meaning);
+
+        long openParens = meaning.chars().filter(ch -> ch == '(').count();
+        long closeParens = meaning.chars().filter(ch -> ch == ')').count();
+        assertEquals(openParens, closeParens,
+                "Unbalanced parentheses in meanings_en for " + term + ": " + meaning);
+
+        // Kiểm tra không còn hậu tố trích dẫn tác giả WordNet hoặc dấu câu cụt
+        String sanitized = VALID_HYPHENATED_PROPER_NOUN_PATTERN.matcher(meaning).replaceAll("");
+        assertFalse(DANGLING_WORDNET_ARTIFACT_PATTERN.matcher(sanitized).find(),
+                "Dangling WordNet artifact detected in meanings_en for " + term + ": " + meaning);
+
+        // Kiểm tra không chứa định nghĩa thô tục hoặc nhạy cảm không phù hợp cho người học
+        String lowered = meaning.toLowerCase(Locale.ROOT);
+        for (String forbidden : FORBIDDEN_VULGAR_BOILERPLATE) {
+            assertFalse(lowered.contains(forbidden),
+                    "Inappropriate boilerplate (" + forbidden + ") detected in meanings_en for "
+                            + term + ": " + meaning);
+        }
+    }
+
+    private static void assertNoForbiddenDashOrEmoji(String value, String context) {
+        if (value == null || value.isEmpty()) {
+            return;
+        }
+        assertFalse(value.contains("\u2014") || value.contains("\u2013"),
+                "Em/en-dash detected in " + context + ": " + value);
+        value.codePoints().forEach(cp -> assertFalse(
+                (cp >= 0x1F300 && cp <= 0x1FAFF) || (cp >= 0x2600 && cp <= 0x27BF),
+                "Emoji detected in " + context + ": " + value
+        ));
     }
 }

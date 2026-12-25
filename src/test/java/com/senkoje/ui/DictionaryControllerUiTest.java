@@ -437,7 +437,7 @@ class DictionaryControllerUiTest {
                 return null;
             });
 
-            // 4. Trong chế độ tiếng Anh (en), mục từ EN không có meanings_en tuyệt đối không lộ nghĩa tiếng Việt
+            // 4. Trong chế độ tiếng Anh (en), mục từ EN ngoại tuyến (abacus) phải hiện định nghĩa tiếng Anh và không lộ nghĩa tiếng Việt
             runOnFxThread(() -> {
                 controller.setSearchMode(DictionaryController.SearchMode.EN);
                 controller.search("abacus");
@@ -452,10 +452,14 @@ class DictionaryControllerUiTest {
                 Label secondaryLbl = (Label) root.lookup("#secondaryMeaningsLabel");
 
                 assertFalse(toggleBtn.isVisible() || toggleBtn.isManaged());
-                assertEquals(
-                        container.getLocalizationManager().get("dictionary.detail.enUnavailableOffline"),
-                        primaryLbl.getText()
+                assertFalse(primaryLbl.getText().isBlank());
+                assertFalse(
+                        container.getLocalizationManager().get("dictionary.detail.enUnavailableOffline")
+                                .equals(primaryLbl.getText()),
+                        "Bundled EN entry 'abacus' should now display an offline English definition"
                 );
+                assertFalse(primaryLbl.getText().toLowerCase().contains("bàn tính"),
+                        "EN UI mode must never leak Vietnamese definitions");
                 assertFalse(secondaryLbl.isVisible() || secondaryLbl.isManaged());
                 return null;
             });
@@ -954,6 +958,9 @@ class DictionaryControllerUiTest {
                 assertFalse(controller.getKanjiRadicalPickerPane().getComponentButton("木").isDisable());
                 return null;
             });
+
+            // Đợi tác vụ nạp từ điển nền hoàn tất trước khi đóng container để tránh khóa tệp SQLite trên Windows
+            container.getDictionaryLookupService().ensureInitialized();
         }
     }
 
@@ -1087,6 +1094,86 @@ class DictionaryControllerUiTest {
                 assertTrue(practiceBounds.getMaxX() <= viewportBounds.getMaxX() + 1.5,
                         "KanjiPracticeCanvas must not clip on the right edge at 1280x720: practiceMaxX="
                                 + practiceBounds.getMaxX() + ", viewportMaxX=" + viewportBounds.getMaxX());
+                return null;
+            });
+        }
+    }
+
+    @Test
+    void shouldDisplayOfflineEnglishDefinitionAndSuppressDuplicateExampleInEnLocale(@TempDir Path tempDir)
+            throws Exception {
+        Path dbPath = tempDir.resolve("dictionary-ui-en-aback.db");
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                dbPath,
+                new AppDataPathResolver(),
+                Clock.system(ApplicationContainer.DEFAULT_TIMEZONE)
+        )) {
+            LoadedDictionaryView loaded = runOnFxThread(() -> {
+                container.getLocalizationManager().setLanguage("en");
+                LoadedDictionaryView view = loadDictionaryView(container);
+                view.controller().setSearchMode(DictionaryController.SearchMode.EN);
+                view.controller().search("aback");
+                return view;
+            });
+
+            DictionaryController controller = loaded.controller();
+            Parent root = loaded.root();
+
+            waitUntil(() -> controller.getLastSearchResult() != null
+                    && !controller.getResultsListView().getItems().isEmpty()
+                    && controller.getSelectedEntry() != null);
+
+            runOnFxThread(() -> {
+                assertEquals("aback", controller.getSelectedEntry().term());
+
+                Label primaryMeaningsLabel = (Label) root.lookup("#primaryMeaningsLabel");
+                assertNotNull(primaryMeaningsLabel);
+                String meaningText = primaryMeaningsLabel.getText();
+                assertFalse(meaningText.isBlank(), "Expected real offline English definition for 'aback'");
+                assertFalse(meaningText.contains("not available offline"),
+                        "Must not show offline fallback placeholder for 'aback', got: " + meaningText);
+
+                Label exampleSentenceLabel = (Label) root.lookup("#exampleSentenceLabel");
+                Label exampleMeaningLabel = (Label) root.lookup("#exampleMeaningLabel");
+                assertNotNull(exampleSentenceLabel);
+                assertNotNull(exampleMeaningLabel);
+                assertFalse(exampleSentenceLabel.getText().isBlank());
+                assertFalse(exampleMeaningLabel.isVisible(),
+                        "Duplicate English example translation line must stay hidden");
+                assertFalse(exampleMeaningLabel.isManaged(),
+                        "Duplicate English example translation line must not take layout space");
+
+                Button addToDeckBtn = (Button) root.lookup("#addToDeckButton");
+                assertNotNull(addToDeckBtn);
+                assertNotNull(addToDeckBtn.getGraphic(), "Dictionary Add-to-Deck button should render vector PLUS icon");
+                assertEquals("Add to Deck", addToDeckBtn.getText());
+                assertFalse(addToDeckBtn.getText().trim().startsWith("+"),
+                        "Dictionary Add-to-Deck button text must not duplicate '+' prefix");
+
+                Label statusLabel = (Label) root.lookup("#resultStatusLabel");
+                assertNotNull(statusLabel);
+                assertEquals(1, controller.getResultsListView().getItems().size(),
+                        "Expected single match for 'aback'");
+                assertEquals("Found 1 result", statusLabel.getText());
+
+                // Chuyển nhanh sang tiếng Việt phải đổi tương ứng sang "Tìm thấy 1 kết quả"
+                container.getLocalizationManager().setLanguage("vi");
+                assertEquals("Tìm thấy 1 kết quả", statusLabel.getText());
+                container.getLocalizationManager().setLanguage("en");
+                assertEquals("Found 1 result", statusLabel.getText());
+
+                // Tra cứu nhiều kết quả phải dùng dạng số nhiều "Found N results"
+                controller.search("ab");
+                return null;
+            });
+
+            waitUntil(() -> controller.getResultsListView().getItems().size() > 1);
+
+            runOnFxThread(() -> {
+                Label statusLabel = (Label) root.lookup("#resultStatusLabel");
+                int count = controller.getResultsListView().getItems().size();
+                assertTrue(count > 1, "Expected multiple matches for 'ab'");
+                assertEquals("Found " + count + " results", statusLabel.getText());
                 return null;
             });
         }

@@ -487,6 +487,8 @@ public class DictionaryController implements RefreshableView {
         clearButton.setManaged(initialHasText);
 
         speakTermButton.setGraphic(VectorIconHelper.createIcon(Icon.SPEAKER, 15.0));
+        // Gắn biểu tượng dấu cộng vector đồng nhất với KanjiDetailPane, tránh lặp tiền tố '+' trong văn bản i18n
+        addToDeckButton.setGraphic(VectorIconHelper.createIcon(Icon.PLUS, 13.0, "vector-icon-white"));
 
         // Nút phát âm câu ví dụ dạng tròn nổi bật theo phong cách Hanami Studio
         speakExampleButton.setText("");
@@ -1381,7 +1383,7 @@ public class DictionaryController implements RefreshableView {
             return;
         }
 
-        showLocalizedStatus("dictionary.status.resultCount", false, entries.size());
+        showSearchResultCountStatus(entries.size());
         resultsListView.getSelectionModel().selectFirst();
         displayEntryDetails(entries.getFirst());
     }
@@ -1699,13 +1701,15 @@ public class DictionaryController implements RefreshableView {
             exampleReadingLabel.setVisible(hasExReading);
             exampleReadingLabel.setManaged(hasExReading);
 
+            String exSentence = entry.exampleSentence().trim();
             String exVi = entry.exampleMeaningVi() == null ? "" : entry.exampleMeaningVi().trim();
             String exEn = entry.exampleMeaningEn() == null ? "" : entry.exampleMeaningEn().trim();
             String exMeaning;
             if (viLocale) {
                 if (exVi.isBlank()) {
                     exMeaning = exEn;
-                } else if (showEnglishMeanings && !exEn.isBlank() && !exEn.equals(exVi)) {
+                } else if (showEnglishMeanings && !exEn.isBlank()
+                        && !exEn.equals(exVi) && !exEn.equalsIgnoreCase(exSentence)) {
                     exMeaning = exVi + "\n" + exEn;
                 } else {
                     exMeaning = exVi;
@@ -1713,9 +1717,11 @@ public class DictionaryController implements RefreshableView {
             } else {
                 exMeaning = exEn;
             }
-            exampleMeaningLabel.setText(exMeaning);
-            exampleMeaningLabel.setVisible(!exMeaning.isBlank());
-            exampleMeaningLabel.setManaged(!exMeaning.isBlank());
+            // Ẩn dòng dịch câu ví dụ nếu rỗng hoặc trùng y hệt câu ví dụ gốc (tránh lặp dòng ở chế độ EN)
+            boolean showExampleMeaning = !exMeaning.isBlank() && !exMeaning.equalsIgnoreCase(exSentence);
+            exampleMeaningLabel.setText(showExampleMeaning ? exMeaning : "");
+            exampleMeaningLabel.setVisible(showExampleMeaning);
+            exampleMeaningLabel.setManaged(showExampleMeaning);
         }
     }
 
@@ -2160,7 +2166,16 @@ public class DictionaryController implements RefreshableView {
         } else if (lastSearchResult.entries().isEmpty()) {
             showLocalizedStatus("dictionary.status.noResults", false, lastSearchResult.query().rawQuery());
         } else {
-            showLocalizedStatus("dictionary.status.resultCount", false, lastSearchResult.entries().size());
+            showSearchResultCountStatus(lastSearchResult.entries().size());
+        }
+    }
+
+    // Chọn khóa trạng thái số ít/số nhiều phù hợp để tránh câu "Found 1 results" ở tiếng Anh
+    private void showSearchResultCountStatus(int count) {
+        if (count == 1) {
+            showLocalizedStatus("dictionary.status.resultCountSingular", false);
+        } else {
+            showLocalizedStatus("dictionary.status.resultCount", false, count);
         }
     }
 

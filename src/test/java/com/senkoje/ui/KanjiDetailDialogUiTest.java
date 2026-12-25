@@ -562,6 +562,9 @@ class KanjiDetailDialogUiTest {
                         (javafx.scene.control.Button) content.root().lookup("#kanjiDialogAddToDeckButton");
                 assertNotNull(addBtn, "Add-to-Deck button must be rendered when DeckService and CardService are provided");
                 assertTrue(addBtn.isVisible() && addBtn.isManaged());
+                assertNotNull(addBtn.getGraphic(), "Kanji Add-to-Deck button should render vector PLUS icon");
+                assertFalse(addBtn.getText().trim().startsWith("+"),
+                        "Kanji Add-to-Deck button text must not duplicate '+' prefix: " + addBtn.getText());
 
                 VBox rows = (VBox) content.root().lookup("#kanjiDialogExampleWordsRows");
                 assertTrue(rows.getChildren().getFirst() instanceof javafx.scene.layout.HBox,

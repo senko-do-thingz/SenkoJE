@@ -25,6 +25,7 @@
             <Label fx:id="titleLabel" styleClass="screen-title"/>
             <Label fx:id="subtitleLabel" styleClass="screen-subtitle"/>
         </VBox>
+        <Button fx:id="bulkAddButton" styleClass="secondary-button" onAction="#handleBulkCreateCards"/>
         <Button fx:id="newCardButton" styleClass="primary-button" onAction="#handleCreateCard"/>
     </HBox>
 

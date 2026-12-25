@@ -1,8 +1,5 @@
 package com.senkoje.domain.service;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.senkoje.domain.model.Card;
 import com.senkoje.domain.model.CardExample;
 import com.senkoje.domain.model.CardMeaning;
@@ -21,10 +18,6 @@ public class CardValidator {
     public static final int MAX_LEVEL_LENGTH = 50;
     public static final int MAX_NOTES_LENGTH = 5000;
     public static final int MAX_SENTENCE_LENGTH = 2000;
-
-    // Bật kiểm tra token thừa ở cuối chuỗi để từ chối các chuỗi JSON bị hỏng một phần
-    private static final ObjectMapper STRICT_JSON_MAPPER = new ObjectMapper()
-            .enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS);
 
     /**
      * Kiểm tra toàn bộ trường bắt buộc, giới hạn độ dài và cú pháp JSON của trường extraData.
@@ -146,11 +139,6 @@ public class CardValidator {
      * @return true nếu chuỗi phân tích được thành cấu trúc JSON hợp lệ
      */
     private boolean isValidJson(String json) {
-        try {
-            STRICT_JSON_MAPPER.readTree(json);
-            return true;
-        } catch (JsonProcessingException exception) {
-            return false;
-        }
+        return JsonSyntaxChecker.isValid(json);
     }
 }

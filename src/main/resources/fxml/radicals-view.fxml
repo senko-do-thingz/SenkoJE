@@ -193,17 +193,16 @@
                           onMouseClicked="#handleOpenCommonRadicals">
                         <Label fx:id="milestoneCardTitleLabel" styleClass="card-title"/>
                         <Region VBox.vgrow="ALWAYS"/>
-                        <HBox alignment="CENTER_RIGHT">
-                            <Label fx:id="milestoneCountLabel" styleClass="radical-milestone-value"/>
-                        </HBox>
-                        <ProgressBar fx:id="milestoneProgressBar" progress="0.0" maxWidth="Infinity"
-                                     styleClass="radical-pink-progress"/>
                         <HBox alignment="CENTER_LEFT" spacing="8">
-                            <Label fx:id="milestoneCaptionLabel" styleClass="screen-subtitle"
-                                   wrapText="true" HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="milestoneCountLabel" styleClass="radical-milestone-value"/>
+                            <Region HBox.hgrow="ALWAYS"/>
                             <Button fx:id="syncCommonRadicalsDeckButton" styleClass="radical-inline-link-button"
                                     minWidth="-Infinity" onAction="#handleSyncCommonRadicalsDeck"/>
                         </HBox>
+                        <ProgressBar fx:id="milestoneProgressBar" progress="0.0" maxWidth="Infinity"
+                                     styleClass="radical-pink-progress"/>
+                        <Label fx:id="milestoneCaptionLabel" styleClass="screen-subtitle"
+                               wrapText="true" maxWidth="Infinity"/>
                     </VBox>
                 </HBox>
 

@@ -33,11 +33,12 @@ class DatabaseMigrationTest {
 
         MigrateResult result = migrator.migrate();
         assertTrue(result.success);
-        assertEquals(10, result.migrationsExecuted);
-        assertEquals("10", result.targetSchemaVersion);
+        assertEquals(11, result.migrationsExecuted);
+        assertEquals("11", result.targetSchemaVersion);
 
         Set<String> tables = new HashSet<>();
         Set<String> indexes = new HashSet<>();
+        Set<String> kanjiCacheColumns = new HashSet<>();
         try (Connection connection = manager.openConnection();
              Statement statement = connection.createStatement()) {
             try (ResultSet rs = statement.executeQuery(
@@ -52,7 +53,22 @@ class DatabaseMigrationTest {
                     indexes.add(rs.getString("name"));
                 }
             }
+            try (ResultSet rs = statement.executeQuery("PRAGMA table_info(kanji_cache)")) {
+                while (rs.next()) {
+                    kanjiCacheColumns.add(rs.getString("name"));
+                }
+            }
         }
+
+        // Xác minh 6 cột mở rộng của V11 đã có đầy đủ trong bảng kanji_cache
+        assertTrue(kanjiCacheColumns.containsAll(Set.of(
+                "main_radical_number",
+                "components_json",
+                "han_viet_json",
+                "radicals_vi_json",
+                "meanings_vi_json",
+                "stroke_paths_json"
+        )));
 
         // Xác minh đầy đủ các bảng dữ liệu theo đặc tả lược đồ (bao gồm kanji_cache từ V6 và từ điển ngoại tuyến từ V7)
         assertTrue(tables.containsAll(Set.of(

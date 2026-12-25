@@ -20,12 +20,21 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Triển khai SQLite cho kho lưu trữ bộ nhớ đệm siêu dữ liệu chữ Hán (bảng kanji_cache).
+ * Triển khai SQLite cho kho lưu trữ bộ nhớ đệm siêu dữ liệu chữ Hán (bảng kanji_cache),
+ * lưu trọn vẹn bộ thủ chính Khang Hi, danh sách thành phần KRADFILE, dữ liệu tiếng Việt và đường dẫn nét viết SVG.
  */
 public class SqliteKanjiCacheRepository implements KanjiCacheRepository {
 
     private static final TypeReference<List<String>> STRING_LIST_TYPE = new TypeReference<>() {
     };
+
+    private static final String SELECT_COLUMNS = """
+            kanji_char, strokes, jlpt_level, grade,
+            radicals_json, onyomi_json, kunyomi_json, meanings_json,
+            source, fetched_at,
+            main_radical_number, components_json, han_viet_json,
+            radicals_vi_json, meanings_vi_json, stroke_paths_json
+            """;
 
     private final SqliteConnectionManager connectionManager;
     private final ObjectMapper objectMapper;
@@ -45,13 +54,7 @@ public class SqliteKanjiCacheRepository implements KanjiCacheRepository {
         if (kanjiChar == null || kanjiChar.isBlank()) {
             return Optional.empty();
         }
-        String sql = """
-                SELECT kanji_char, strokes, jlpt_level, grade,
-                       radicals_json, onyomi_json, kunyomi_json, meanings_json,
-                       source, fetched_at
-                FROM kanji_cache
-                WHERE kanji_char = ?
-                """;
+        String sql = "SELECT " + SELECT_COLUMNS + " FROM kanji_cache WHERE kanji_char = ?";
         try (Connection connection = connectionManager.openConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, kanjiChar.trim());
@@ -73,9 +76,11 @@ public class SqliteKanjiCacheRepository implements KanjiCacheRepository {
                 INSERT INTO kanji_cache (
                     kanji_char, strokes, jlpt_level, grade,
                     radicals_json, onyomi_json, kunyomi_json, meanings_json,
-                    source, fetched_at
+                    source, fetched_at,
+                    main_radical_number, components_json, han_viet_json,
+                    radicals_vi_json, meanings_vi_json, stroke_paths_json
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(kanji_char) DO UPDATE SET
                     strokes = excluded.strokes,
                     jlpt_level = excluded.jlpt_level,
@@ -85,7 +90,13 @@ public class SqliteKanjiCacheRepository implements KanjiCacheRepository {
                     kunyomi_json = excluded.kunyomi_json,
                     meanings_json = excluded.meanings_json,
                     source = excluded.source,
-                    fetched_at = excluded.fetched_at
+                    fetched_at = excluded.fetched_at,
+                    main_radical_number = excluded.main_radical_number,
+                    components_json = excluded.components_json,
+                    han_viet_json = excluded.han_viet_json,
+                    radicals_vi_json = excluded.radicals_vi_json,
+                    meanings_vi_json = excluded.meanings_vi_json,
+                    stroke_paths_json = excluded.stroke_paths_json
                 """;
         Instant fetchedAt = kanjiInfo.fetchedAt() == null ? Instant.now() : kanjiInfo.fetchedAt();
         // Lưu nguồn là ONLINE_CACHE để lần đọc sau biết rõ bản ghi đến từ bộ nhớ đệm SQLite cục bộ
@@ -105,6 +116,12 @@ public class SqliteKanjiCacheRepository implements KanjiCacheRepository {
             statement.setString(8, writeStringList(kanjiInfo.meanings()));
             statement.setString(9, storedSource.name());
             statement.setString(10, fetchedAt.toString());
+            setNullableInteger(statement, 11, kanjiInfo.mainRadicalNumber());
+            statement.setString(12, writeStringList(kanjiInfo.components()));
+            statement.setString(13, writeStringList(kanjiInfo.hanViet()));
+            statement.setString(14, writeStringList(kanjiInfo.radicalsVi()));
+            statement.setString(15, writeStringList(kanjiInfo.meaningsVi()));
+            statement.setString(16, writeStringList(kanjiInfo.strokePaths()));
             statement.executeUpdate();
         } catch (SQLException exception) {
             throw new PersistenceException("Failed to save kanji cache entry for " + kanjiInfo.kanji(), exception);
@@ -128,13 +145,7 @@ public class SqliteKanjiCacheRepository implements KanjiCacheRepository {
 
     @Override
     public List<KanjiInfo> findAll() {
-        String sql = """
-                SELECT kanji_char, strokes, jlpt_level, grade,
-                       radicals_json, onyomi_json, kunyomi_json, meanings_json,
-                       source, fetched_at
-                FROM kanji_cache
-                ORDER BY fetched_at DESC
-                """;
+        String sql = "SELECT " + SELECT_COLUMNS + " FROM kanji_cache ORDER BY fetched_at DESC";
         List<KanjiInfo> results = new ArrayList<>();
         try (Connection connection = connectionManager.openConnection();
              PreparedStatement statement = connection.prepareStatement(sql);
@@ -175,6 +186,16 @@ public class SqliteKanjiCacheRepository implements KanjiCacheRepository {
                 ? null
                 : Instant.parse(fetchedAtRaw);
 
+        Integer rawMainRadical = getNullableInteger(rs, "main_radical_number");
+        Integer mainRadicalNumber = (rawMainRadical != null && rawMainRadical >= 1 && rawMainRadical <= 214)
+                ? rawMainRadical
+                : null;
+        List<String> components = readStringList(rs.getString("components_json"));
+        List<String> hanViet = readStringList(rs.getString("han_viet_json"));
+        List<String> radicalsVi = readStringList(rs.getString("radicals_vi_json"));
+        List<String> meaningsVi = readStringList(rs.getString("meanings_vi_json"));
+        List<String> strokePaths = readStringList(rs.getString("stroke_paths_json"));
+
         return new KanjiInfo(
                 kanji,
                 strokes,
@@ -185,7 +206,13 @@ public class SqliteKanjiCacheRepository implements KanjiCacheRepository {
                 kunyomi,
                 meanings,
                 source,
-                fetchedAt
+                fetchedAt,
+                strokePaths,
+                hanViet,
+                radicalsVi,
+                meaningsVi,
+                mainRadicalNumber,
+                components
         );
     }
 

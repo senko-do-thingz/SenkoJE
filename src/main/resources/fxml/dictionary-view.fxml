@@ -51,8 +51,12 @@
         <Label fx:id="kanjiFilterHeadingLabel" styleClass="dictionary-sub-heading" minWidth="-Infinity"/>
         <ComboBox fx:id="kanjiGradeFilterComboBox" minWidth="148" prefWidth="166"/>
         <ComboBox fx:id="kanjiStrokeFilterComboBox" minWidth="144" prefWidth="162"/>
+        <ToggleButton fx:id="radicalPickerToggleButton" styleClass="dictionary-toggle-button"
+                      minWidth="-Infinity" onAction="#handleToggleRadicalPicker"/>
         <Region HBox.hgrow="ALWAYS"/>
     </HBox>
+
+    <VBox fx:id="radicalPickerHost" visible="false" managed="false"/>
 
     <HBox fx:id="statusBar" spacing="10" alignment="CENTER_LEFT">
         <ProgressIndicator fx:id="loadingIndicator" maxWidth="16" maxHeight="16"

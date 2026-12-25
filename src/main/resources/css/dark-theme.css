@@ -1997,6 +1997,94 @@
     -fx-padding: 8 14 8 14;
 }
 
+/* Bảng chọn đa bộ thủ thu hẹp chữ Hán theo số nét */
+.kanji-radical-picker-pane {
+    -fx-background-color: -senko-bg-surface;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 10 14 10 14;
+}
+
+.kanji-radical-picker-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+
+.kanji-radical-picker-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.kanji-radical-picker-grid {
+    -fx-padding: 2 4 4 2;
+}
+
+.kanji-radical-stroke-badge {
+    -fx-background-color: rgba(255, 107, 157, 0.18);
+    -fx-border-color: rgba(255, 107, 157, 0.42);
+    -fx-border-width: 1;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 3 8 3 8;
+    -fx-min-width: 28;
+    -fx-alignment: center;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FF8FB8;
+}
+
+.kanji-radical-pick-button {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 3 7 3 7;
+    -fx-min-width: 31;
+    -fx-min-height: 29;
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-size: 15px;
+    -fx-text-fill: -senko-text-primary;
+    -fx-cursor: hand;
+}
+
+.kanji-radical-pick-button:hover {
+    -fx-border-color: #FF6B9D;
+    -fx-background-color: -senko-bg-selected;
+}
+
+.kanji-radical-pick-button:selected {
+    -fx-background-color: #FF6B9D;
+    -fx-border-color: #FF6B9D;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+}
+
+.kanji-radical-pick-button:disabled {
+    -fx-opacity: 0.28;
+}
+
+.kanji-radical-selected-chip {
+    -fx-background-color: rgba(255, 107, 157, 0.22);
+    -fx-border-color: rgba(255, 107, 157, 0.55);
+    -fx-border-width: 1;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-padding: 3 10 3 10;
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFD1E1;
+    -fx-cursor: hand;
+}
+
+.kanji-radical-selected-chip:hover {
+    -fx-background-color: rgba(255, 107, 157, 0.36);
+    -fx-border-color: #FF6B9D;
+}
+
 .dictionary-query-kanji-strip {
     -fx-background-color: -senko-bg-surface;
     -fx-border-color: -senko-border;

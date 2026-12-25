@@ -2,6 +2,7 @@ package com.senkoje.application.service;
 
 import com.senkoje.domain.model.KanjiDataSource;
 import com.senkoje.domain.model.KanjiInfo;
+import com.senkoje.domain.model.KanjiLookupComponent;
 import com.senkoje.domain.model.KanjiSearchFilter;
 import com.senkoje.domain.repository.KanjiCacheRepository;
 import com.senkoje.infrastructure.kanji.OfflineKanjiDatasetService;
@@ -286,6 +287,37 @@ public class KanjiLookupService {
             return List.of();
         }
         return offlineDatasetService.findStrokePaths(normalized);
+    }
+
+    /**
+     * Liệt kê toàn bộ thành phần bộ thủ tra cứu đã nhóm theo số nét (1..17) phục vụ bảng chọn đa bộ thủ.
+     *
+     * @return bản đồ bất biến số nét -> danh sách thành phần bộ thủ
+     */
+    public Map<Integer, List<KanjiLookupComponent>> listAvailableLookupComponents() {
+        return offlineDatasetService.listAvailableLookupComponents();
+    }
+
+    /**
+     * Tìm tập các thành phần bộ thủ còn khả năng kết hợp với bộ lọc hiện tại (JLPT, khối lớp, khoảng số nét
+     * và danh sách thành phần đang chọn).
+     *
+     * @param selectedComponents danh sách thành phần hiện đang chọn
+     * @param jlptLevel cấp độ JLPT (1..5 hoặc null)
+     * @param grade khối lớp học (1..8 hoặc null)
+     * @param minStrokes số nét tối thiểu (hoặc null)
+     * @param maxStrokes số nét tối đa (hoặc null)
+     * @return tập các ký tự thành phần vẫn còn ít nhất một chữ Hán thỏa mãn
+     */
+    public Set<String> findCompatibleComponents(
+            List<String> selectedComponents,
+            Integer jlptLevel,
+            Integer grade,
+            Integer minStrokes,
+            Integer maxStrokes
+    ) {
+        return offlineDatasetService.findCompatibleComponents(
+                selectedComponents, jlptLevel, grade, minStrokes, maxStrokes);
     }
 
     /**

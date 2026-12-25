@@ -1,0 +1,351 @@
+package com.senkoje.presentation.component;
+
+import com.senkoje.domain.model.KanjiLookupComponent;
+import com.senkoje.presentation.i18n.LocalizationManager;
+import com.senkoje.presentation.theme.MotionHelper;
+import com.senkoje.presentation.theme.SmoothScrollHelper;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+import java.util.function.Consumer;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.WeakChangeListener;
+import javafx.geometry.Pos;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.control.ToggleButton;
+import javafx.scene.control.Tooltip;
+import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
+
+/**
+ * Thành phần giao diện JavaFX thuần cho phép chọn nhiều bộ thủ / thành phần cấu tạo cùng lúc
+ * để thu hẹp nhanh danh sách chữ Hán theo hình dạng (nhóm theo số nét 1..17, tự động mờ/khóa
+ * những thành phần không còn khả năng kết hợp với lựa chọn hiện tại).
+ */
+public class KanjiRadicalPickerPane extends VBox {
+
+    private final LocalizationManager localizationManager;
+    private final Label selectedHeadingLabel;
+    private final FlowPane selectedChipsPane;
+    private final Button clearButton;
+    private final ScrollPane gridScrollPane;
+    private final FlowPane componentsFlowPane;
+
+    private final Map<String, ToggleButton> buttonsByGlyph = new LinkedHashMap<>();
+    private final Map<String, KanjiLookupComponent> metadataByGlyph = new LinkedHashMap<>();
+    private final Set<String> selectedGlyphs = new LinkedHashSet<>();
+
+    private Consumer<List<String>> onSelectionChanged;
+    private boolean updatingSelection;
+    private final ChangeListener<Locale> localeListener;
+
+    /**
+     * Khởi tạo bảng chọn đa bộ thủ với hỗ trợ chuyển đổi ngôn ngữ VI/EN trực tiếp và cuộn mượt.
+     *
+     * @param localizationManager trình quản lý đa ngôn ngữ của ứng dụng
+     */
+    public KanjiRadicalPickerPane(LocalizationManager localizationManager) {
+        this.localizationManager = Objects.requireNonNull(
+                localizationManager, "localizationManager must not be null");
+
+        setSpacing(8);
+        getStyleClass().add("kanji-radical-picker-pane");
+
+        // Thanh đầu: hiển thị các chip bộ thủ đang chọn và nút Xóa bộ thủ
+        HBox headerRow = new HBox(8);
+        headerRow.setAlignment(Pos.CENTER_LEFT);
+
+        selectedHeadingLabel = new Label();
+        selectedHeadingLabel.getStyleClass().add("dictionary-sub-heading");
+        selectedHeadingLabel.setMinWidth(Region.USE_PREF_SIZE);
+        localizationManager.bind(selectedHeadingLabel, "dictionary.kanji.radicalPicker.selectedHeading");
+
+        selectedChipsPane = new FlowPane(6, 6);
+        selectedChipsPane.setAlignment(Pos.CENTER_LEFT);
+        HBox.setHgrow(selectedChipsPane, Priority.ALWAYS);
+
+        clearButton = new Button();
+        clearButton.getStyleClass().add("secondary-button");
+        clearButton.setMinWidth(Region.USE_PREF_SIZE);
+        clearButton.setDisable(true);
+        localizationManager.bind(clearButton, "dictionary.kanji.radicalPicker.clear");
+        clearButton.setOnAction(event -> clearSelection());
+        MotionHelper.installTactileFeedback(clearButton);
+
+        headerRow.getChildren().addAll(selectedHeadingLabel, selectedChipsPane, clearButton);
+
+        // Lưới các bộ thủ nhóm liên tiếp theo số nét (1..17) nằm trong ScrollPane gọn để không tràn ở 1280x720
+        componentsFlowPane = new FlowPane(5, 5);
+        componentsFlowPane.setAlignment(Pos.CENTER_LEFT);
+        componentsFlowPane.getStyleClass().add("kanji-radical-picker-grid");
+
+        gridScrollPane = new ScrollPane(componentsFlowPane);
+        gridScrollPane.setFitToWidth(true);
+        gridScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        gridScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        gridScrollPane.setPrefViewportHeight(152);
+        gridScrollPane.setMaxHeight(170);
+        gridScrollPane.getStyleClass().add("kanji-radical-picker-scroll");
+        SmoothScrollHelper.install(gridScrollPane);
+
+        getChildren().addAll(headerRow, gridScrollPane);
+
+        this.localeListener = (obs, oldLocale, newLocale) -> refreshLocalizedText();
+        localizationManager.localeProperty().addListener(new WeakChangeListener<>(localeListener));
+
+        renderSelectedChips();
+    }
+
+    /**
+     * Đăng ký hàm lắng nghe mỗi khi danh sách bộ thủ đang chọn thay đổi.
+     *
+     * @param listener hàm nhận danh sách bất biến các ký tự bộ thủ đang chọn
+     */
+    public void setOnSelectionChanged(Consumer<List<String>> listener) {
+        this.onSelectionChanged = listener;
+    }
+
+    /**
+     * Nạp toàn bộ danh sách thành phần bộ thủ đã phân nhóm theo số nét (1..17) vào bảng chọn.
+     *
+     * @param groupedComponents bản đồ số nét -> danh sách thành phần tương ứng
+     */
+    public void setComponentsByStroke(Map<Integer, List<KanjiLookupComponent>> groupedComponents) {
+        componentsFlowPane.getChildren().clear();
+        buttonsByGlyph.clear();
+        metadataByGlyph.clear();
+
+        if (groupedComponents == null || groupedComponents.isEmpty()) {
+            renderSelectedChips();
+            return;
+        }
+
+        for (Map.Entry<Integer, List<KanjiLookupComponent>> entry : groupedComponents.entrySet()) {
+            int strokeCount = entry.getKey();
+            List<KanjiLookupComponent> group = entry.getValue();
+            if (group == null || group.isEmpty()) {
+                continue;
+            }
+
+            Label strokeBadge = new Label(String.valueOf(strokeCount));
+            strokeBadge.getStyleClass().add("kanji-radical-stroke-badge");
+            strokeBadge.setMinWidth(Region.USE_PREF_SIZE);
+            componentsFlowPane.getChildren().add(strokeBadge);
+
+            for (KanjiLookupComponent component : group) {
+                ToggleButton button = new ToggleButton(component.glyph());
+                button.getStyleClass().add("kanji-radical-pick-button");
+                button.setMinWidth(Region.USE_PREF_SIZE);
+                button.setUserData(component);
+                button.setSelected(selectedGlyphs.contains(component.glyph()));
+                button.setTooltip(new Tooltip(buildComponentTooltip(component)));
+                button.setOnAction(event -> handleButtonToggle(component.glyph(), button.isSelected()));
+
+                buttonsByGlyph.put(component.glyph(), button);
+                metadataByGlyph.put(component.glyph(), component);
+                componentsFlowPane.getChildren().add(button);
+            }
+        }
+
+        renderSelectedChips();
+    }
+
+    /**
+     * Cập nhật trạng thái bật/khóa cho từng nút bộ thủ dựa trên tập thành phần còn khả năng kết hợp.
+     * Các bộ thủ đang được chọn luôn giữ trạng thái bật để người dùng có thể nhấp bỏ chọn bất kỳ lúc nào.
+     *
+     * @param compatibleGlyphs tập ký tự thành phần còn ít nhất một chữ Hán khớp (null nghĩa là bật tất cả)
+     */
+    public void applyCompatibleComponents(Set<String> compatibleGlyphs) {
+        for (Map.Entry<String, ToggleButton> entry : buttonsByGlyph.entrySet()) {
+            String glyph = entry.getKey();
+            ToggleButton button = entry.getValue();
+            boolean isSelected = selectedGlyphs.contains(glyph);
+            boolean isCompatible = compatibleGlyphs == null || compatibleGlyphs.contains(glyph);
+            button.setDisable(!isSelected && !isCompatible);
+        }
+    }
+
+    /**
+     * Trả về danh sách bất biến các ký tự thành phần hiện đang được chọn theo đúng thứ tự chọn.
+     *
+     * @return danh sách ký tự bộ thủ đang chọn
+     */
+    public List<String> getSelectedComponents() {
+        return List.copyOf(new ArrayList<>(selectedGlyphs));
+    }
+
+    /**
+     * Kiểm tra bảng chọn đã được nạp danh sách thành phần hay chưa.
+     *
+     * @return true nếu đã nạp ít nhất một thành phần
+     */
+    public boolean isLoaded() {
+        return !buttonsByGlyph.isEmpty();
+    }
+
+    /**
+     * Bật hoặc tắt chọn một ký tự bộ thủ bằng mã (thuận tiện cho tương tác lập trình và kiểm thử giao diện).
+     *
+     * @param glyph ký tự bộ thủ cần chuyển đổi trạng thái chọn
+     */
+    public void toggleComponent(String glyph) {
+        if (glyph == null || glyph.isBlank()) {
+            return;
+        }
+        String trimmed = glyph.trim();
+        ToggleButton button = buttonsByGlyph.get(trimmed);
+        boolean nextSelected = !selectedGlyphs.contains(trimmed);
+        if (button != null && !button.isDisable()) {
+            button.setSelected(nextSelected);
+        }
+        handleButtonToggle(trimmed, nextSelected);
+    }
+
+    /**
+     * Xóa toàn bộ bộ thủ đang chọn và phát sự kiện cập nhật (nếu đang có mục chọn).
+     */
+    public void clearSelection() {
+        clearSelection(true);
+    }
+
+    /**
+     * Xóa toàn bộ bộ thủ đang chọn với tùy chọn có phát sự kiện ra bên ngoài hay không.
+     *
+     * @param notifyListener true nếu cần kích hoạt callback thông báo thay đổi
+     */
+    public void clearSelection(boolean notifyListener) {
+        boolean hadSelection = !selectedGlyphs.isEmpty();
+        updatingSelection = true;
+        try {
+            selectedGlyphs.clear();
+            for (ToggleButton button : buttonsByGlyph.values()) {
+                button.setSelected(false);
+                button.setDisable(false);
+            }
+            renderSelectedChips();
+        } finally {
+            updatingSelection = false;
+        }
+        if (notifyListener && hadSelection) {
+            notifySelectionChanged();
+        }
+    }
+
+    /**
+     * Lấy nút ToggleButton tương ứng với một ký tự bộ thủ cụ thể (phục vụ kiểm thử giao diện).
+     *
+     * @param glyph ký tự bộ thủ
+     * @return nút ToggleButton tương ứng hoặc null nếu không tồn tại
+     */
+    public ToggleButton getComponentButton(String glyph) {
+        return glyph == null ? null : buttonsByGlyph.get(glyph.trim());
+    }
+
+    /**
+     * Lấy nút Xóa bộ thủ (phục vụ kiểm thử giao diện).
+     *
+     * @return nút Xóa bộ thủ
+     */
+    public Button getClearButton() {
+        return clearButton;
+    }
+
+    private void handleButtonToggle(String glyph, boolean selected) {
+        if (updatingSelection) {
+            return;
+        }
+        if (selected) {
+            selectedGlyphs.add(glyph);
+        } else {
+            selectedGlyphs.remove(glyph);
+        }
+        ToggleButton btn = buttonsByGlyph.get(glyph);
+        if (btn != null && btn.isSelected() != selected) {
+            btn.setSelected(selected);
+        }
+        renderSelectedChips();
+        notifySelectionChanged();
+    }
+
+    private void renderSelectedChips() {
+        selectedChipsPane.getChildren().clear();
+        clearButton.setDisable(selectedGlyphs.isEmpty());
+        if (selectedGlyphs.isEmpty()) {
+            Label hint = new Label(localizationManager.get("dictionary.kanji.radicalPicker.emptyHint"));
+            hint.getStyleClass().add("dictionary-sub-heading");
+            hint.setWrapText(true);
+            selectedChipsPane.getChildren().add(hint);
+            return;
+        }
+        for (String glyph : selectedGlyphs) {
+            Button chip = new Button(glyph + "  x");
+            chip.getStyleClass().add("kanji-radical-selected-chip");
+            chip.setMinWidth(Region.USE_PREF_SIZE);
+            chip.setTooltip(new Tooltip(
+                    localizationManager.get("dictionary.kanji.radicalPicker.removeChipTooltip", glyph)));
+            chip.setOnAction(event -> handleButtonToggle(glyph, false));
+            selectedChipsPane.getChildren().add(chip);
+        }
+    }
+
+    private void refreshLocalizedText() {
+        for (Map.Entry<String, ToggleButton> entry : buttonsByGlyph.entrySet()) {
+            KanjiLookupComponent meta = metadataByGlyph.get(entry.getKey());
+            if (meta != null) {
+                Tooltip tip = entry.getValue().getTooltip();
+                String text = buildComponentTooltip(meta);
+                if (tip == null) {
+                    entry.getValue().setTooltip(new Tooltip(text));
+                } else {
+                    tip.setText(text);
+                }
+            }
+        }
+        renderSelectedChips();
+    }
+
+    private String buildComponentTooltip(KanjiLookupComponent component) {
+        boolean viLocale = "vi".equalsIgnoreCase(localizationManager.getCurrentLanguage());
+        if (component.isKangxiRadical()) {
+            if (viLocale) {
+                return localizationManager.get(
+                        "dictionary.kanji.radicalPicker.tooltipKangxi",
+                        component.glyph(),
+                        component.kangxiNumber(),
+                        component.sinoVietnamese(),
+                        component.meaningVi(),
+                        component.strokeCount()
+                );
+            }
+            return localizationManager.get(
+                    "dictionary.kanji.radicalPicker.tooltipKangxi",
+                    component.glyph(),
+                    component.kangxiNumber(),
+                    component.meaningEn(),
+                    component.strokeCount()
+            );
+        }
+        return localizationManager.get(
+                "dictionary.kanji.radicalPicker.tooltipComponent",
+                component.glyph(),
+                component.strokeCount()
+        );
+    }
+
+    private void notifySelectionChanged() {
+        if (onSelectionChanged != null) {
+            onSelectionChanged.accept(getSelectedComponents());
+        }
+    }
+}

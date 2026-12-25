@@ -882,6 +882,75 @@ class DictionaryControllerUiTest {
         }
     }
 
+    @Test
+    void shouldFilterKanjiWithMultiRadicalPickerAutoDisableIncompatibleAndClear(@TempDir Path tempDir)
+            throws Exception {
+        Path dbPath = tempDir.resolve("dictionary-ui-radical-picker.db");
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                dbPath,
+                new AppDataPathResolver(),
+                Clock.system(ApplicationContainer.DEFAULT_TIMEZONE)
+        )) {
+            LoadedDictionaryView loaded = runOnFxThread(() -> {
+                container.getLocalizationManager().setLanguage("vi");
+                return loadDictionaryView(container);
+            });
+            DictionaryController controller = loaded.controller();
+            Parent root = loaded.root();
+
+            // 1. Chuyển sang chế độ Kanji và mở bảng chọn đa bộ thủ
+            runOnFxThread(() -> {
+                controller.setSearchMode(DictionaryController.SearchMode.KANJI);
+                ToggleButton pickerToggle = controller.getRadicalPickerToggleButton();
+                assertNotNull(pickerToggle, "radicalPickerToggleButton must exist");
+                assertTrue(pickerToggle.isVisible() && pickerToggle.isManaged());
+                pickerToggle.fire();
+                return null;
+            });
+            waitUntil(() -> controller.getKanjiRadicalPickerPane() != null
+                    && controller.getKanjiRadicalPickerPane().isLoaded());
+
+            // 2. Chọn 2 bộ thủ 氵 và 母 -> thu hẹp về chữ 海 và tự động khóa các thành phần không tương thích (như 木)
+            runOnFxThread(() -> {
+                Node pickerHost = root.lookup("#radicalPickerHost");
+                assertTrue(pickerHost.isVisible() && pickerHost.isManaged());
+                ToggleButton waterBtn = controller.getKanjiRadicalPickerPane().getComponentButton("氵");
+                ToggleButton motherBtn = controller.getKanjiRadicalPickerPane().getComponentButton("母");
+                assertNotNull(waterBtn, "Expected 氵 radical button");
+                assertNotNull(motherBtn, "Expected 母 radical button");
+                waterBtn.fire();
+                motherBtn.fire();
+                return null;
+            });
+            waitUntil(() -> !controller.getKanjiResultsListView().getItems().isEmpty()
+                    && controller.getKanjiResultsListView().getItems().stream()
+                            .anyMatch(k -> "海".equals(k.kanji()))
+                    && controller.getKanjiRadicalPickerPane().getComponentButton("木").isDisable());
+
+            runOnFxThread(() -> {
+                assertEquals(List.of("氵", "母"), controller.getKanjiRadicalPickerPane().getSelectedComponents());
+                assertTrue(controller.getRadicalPickerToggleButton().getText().contains("(2)"),
+                        "Toggle button should reflect 2 active radicals");
+                assertFalse(controller.getKanjiRadicalPickerPane().getComponentButton("氵").isDisable(),
+                        "Selected radicals must remain clickable to deselect");
+                assertTrue(controller.getKanjiRadicalPickerPane().getComponentButton("木").isDisable(),
+                        "Incompatible radical 木 must auto-disable");
+
+                // 3. Nhấn Xóa bộ thủ -> xóa lựa chọn và bật lại toàn bộ nút bộ thủ
+                controller.getKanjiRadicalPickerPane().getClearButton().fire();
+                return null;
+            });
+            waitUntil(() -> controller.getKanjiRadicalPickerPane().getSelectedComponents().isEmpty()
+                    && !controller.getKanjiRadicalPickerPane().getComponentButton("木").isDisable());
+
+            runOnFxThread(() -> {
+                assertFalse(controller.getRadicalPickerToggleButton().getText().contains("(2)"));
+                assertFalse(controller.getKanjiRadicalPickerPane().getComponentButton("木").isDisable());
+                return null;
+            });
+        }
+    }
+
     private static LoadedDictionaryView loadDictionaryView(ApplicationContainer container) throws Exception {
         DictionaryController controller = new DictionaryController(
                 container.getDictionaryLookupService(),

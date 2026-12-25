@@ -4,8 +4,10 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.senkoje.domain.model.KangxiRadical;
 import com.senkoje.domain.model.KanjiDataSource;
 import com.senkoje.domain.model.KanjiInfo;
+import com.senkoje.domain.model.KanjiLookupComponent;
 import com.senkoje.domain.model.KanjiSearchFilter;
 import com.senkoje.infrastructure.nlp.KanaConverter;
 import com.senkoje.infrastructure.nlp.RomajiSearchNormalizer;
@@ -24,6 +26,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.regex.Pattern;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -45,6 +48,17 @@ public class OfflineKanjiDatasetService {
             .thenComparingInt(KanjiInfo::strokes)
             .thenComparing(KanjiInfo::kanji);
 
+    // Số nét trực quan dự phòng cho 7 thành phần KRADFILE không nằm trong 214 bộ Khang Hi và tập SVG nét viết
+    private static final Map<String, Integer> FALLBACK_COMPONENT_STROKES = Map.of(
+            "マ", 2,
+            "乃", 2,
+            "也", 3,
+            "勿", 4,
+            "巴", 4,
+            "并", 6,
+            "奄", 8
+    );
+
     public static final String DEFAULT_DATASET_RESOURCE = "/kanji/jouyou_kanji.json";
     public static final String DEFAULT_STROKES_RESOURCE = "/kanji/kanji_strokes.json";
     public static final String DEFAULT_RADICAL_STROKES_RESOURCE = "/kanji/radical_strokes.json";
@@ -63,6 +77,7 @@ public class OfflineKanjiDatasetService {
     private volatile Map<String, IndexedKanji> cachedIndexByKanji;
     private volatile Map<String, List<String>> cachedStrokePaths;
     private volatile Map<String, List<String>> cachedRadicalStrokePaths;
+    private volatile Map<Integer, List<KanjiLookupComponent>> cachedLookupComponents;
 
     /**
      * Khởi tạo dịch vụ với tệp dữ liệu Jouyou Kanji và tệp thứ tự nét viết mặc định trong classpath.
@@ -286,17 +301,169 @@ public class OfflineKanjiDatasetService {
             return false;
         }
         if (!filter.requiredComponents().isEmpty()) {
-            Set<String> componentSet = entry.componentSet();
-            if (componentSet.isEmpty()) {
+            Set<String> rawComponents = entry.rawComponentSet();
+            if (rawComponents.isEmpty()) {
                 return false;
             }
             for (String required : filter.requiredComponents()) {
-                if (!componentSet.contains(required)) {
+                if (!rawComponents.contains(required)) {
                     return false;
                 }
             }
         }
         return true;
+    }
+
+    /**
+     * Liệt kê toàn bộ các thành phần bộ thủ tra cứu có trong tập 2.136 Jouyou Kanji,
+     * phân nhóm theo số nét viết trực quan (tăng dần 1..17), bổ sung tên và nghĩa Khang Hi
+     * từ {@link OfflineRadicalDatasetLoader} nếu khớp bộ thủ Khang Hi.
+     *
+     * @return bản đồ bất biến số nét -> danh sách thành phần sắp xếp theo tần suất giảm dần
+     */
+    public Map<Integer, List<KanjiLookupComponent>> listAvailableLookupComponents() {
+        Map<Integer, List<KanjiLookupComponent>> existing = cachedLookupComponents;
+        if (existing != null) {
+            return existing;
+        }
+        synchronized (this) {
+            if (cachedLookupComponents != null) {
+                return cachedLookupComponents;
+            }
+            Map<String, KanjiInfo> entries = loadDatasetIfNeeded();
+            Map<String, Integer> frequencyByGlyph = new LinkedHashMap<>();
+            for (KanjiInfo info : entries.values()) {
+                for (String component : info.components()) {
+                    if (component != null && !component.isBlank()) {
+                        frequencyByGlyph.merge(component.trim(), 1, Integer::sum);
+                    }
+                }
+            }
+
+            Map<String, KangxiRadical> radicalByGlyph = buildRadicalLookupMap();
+            Map<Integer, List<KanjiLookupComponent>> grouped = new TreeMap<>();
+            for (Map.Entry<String, Integer> freqEntry : frequencyByGlyph.entrySet()) {
+                String glyph = freqEntry.getKey();
+                int frequency = freqEntry.getValue();
+                KangxiRadical radical = radicalByGlyph.get(glyph);
+                int strokes = resolveComponentStrokeCount(glyph, entries, radical);
+
+                KanjiLookupComponent component = new KanjiLookupComponent(
+                        glyph,
+                        strokes,
+                        frequency,
+                        radical == null ? null : radical.number(),
+                        radical == null ? "" : radical.sinoVietnamese(),
+                        radical == null ? "" : radical.meaningVi(),
+                        radical == null ? "" : radical.meaningEn()
+                );
+                grouped.computeIfAbsent(strokes, ignored -> new ArrayList<>()).add(component);
+            }
+
+            Comparator<KanjiLookupComponent> componentOrder = Comparator
+                    .comparingInt(KanjiLookupComponent::frequency).reversed()
+                    .thenComparing(KanjiLookupComponent::glyph);
+
+            Map<Integer, List<KanjiLookupComponent>> immutableGrouped = new LinkedHashMap<>(grouped.size());
+            for (Map.Entry<Integer, List<KanjiLookupComponent>> groupEntry : grouped.entrySet()) {
+                groupEntry.getValue().sort(componentOrder);
+                immutableGrouped.put(groupEntry.getKey(), List.copyOf(groupEntry.getValue()));
+            }
+
+            cachedLookupComponents = Collections.unmodifiableMap(immutableGrouped);
+            return cachedLookupComponents;
+        }
+    }
+
+    /**
+     * Tìm tập tất cả các thành phần bộ thủ còn khả năng kết hợp với danh sách thành phần đang chọn
+     * và các bộ lọc JLPT, khối lớp, số nét chính xác để tự động vô hiệu hóa các nút không thể cho ra kết quả.
+     *
+     * @param selectedComponents danh sách ký tự thành phần hiện đang chọn
+     * @param jlptLevel bộ lọc cấp độ JLPT (1..5 hoặc null)
+     * @param grade bộ lọc khối lớp học (1..8 hoặc null)
+     * @param strokeCount bộ lọc số nét chính xác (hoặc null)
+     * @return tập bất biến các ký tự thành phần vẫn còn ít nhất một chữ Hán phù hợp
+     */
+    public Set<String> findCompatibleComponents(
+            List<String> selectedComponents,
+            Integer jlptLevel,
+            Integer grade,
+            Integer strokeCount
+    ) {
+        return findCompatibleComponents(selectedComponents, jlptLevel, grade, strokeCount, strokeCount);
+    }
+
+    /**
+     * Tìm tập tất cả các thành phần bộ thủ còn khả năng kết hợp với danh sách thành phần đang chọn
+     * và các bộ lọc JLPT, khối lớp, khoảng số nét.
+     *
+     * @param selectedComponents danh sách ký tự thành phần hiện đang chọn
+     * @param jlptLevel bộ lọc cấp độ JLPT (1..5 hoặc null)
+     * @param grade bộ lọc khối lớp học (1..8 hoặc null)
+     * @param minStrokes số nét tối thiểu (hoặc null)
+     * @param maxStrokes số nét tối đa (hoặc null)
+     * @return tập bất biến các ký tự thành phần vẫn còn ít nhất một chữ Hán phù hợp
+     */
+    public Set<String> findCompatibleComponents(
+            List<String> selectedComponents,
+            Integer jlptLevel,
+            Integer grade,
+            Integer minStrokes,
+            Integer maxStrokes
+    ) {
+        KanjiSearchFilter filter = new KanjiSearchFilter(
+                "",
+                jlptLevel,
+                grade,
+                minStrokes,
+                maxStrokes,
+                selectedComponents == null ? List.of() : selectedComponents,
+                KanjiSearchFilter.MAX_LIMIT
+        );
+        Set<String> compatible = new LinkedHashSet<>();
+        for (IndexedKanji entry : loadIndexIfNeeded()) {
+            if (matchesIndexedMetadata(entry, filter)) {
+                compatible.addAll(entry.rawComponentSet());
+            }
+        }
+        return Collections.unmodifiableSet(compatible);
+    }
+
+    private Map<String, KangxiRadical> buildRadicalLookupMap() {
+        List<KangxiRadical> radicals = new OfflineRadicalDatasetLoader().loadAll();
+        Map<String, KangxiRadical> map = new LinkedHashMap<>();
+        // Ưu tiên ánh xạ ký tự chính trước để biến thể không ghi đè ký tự gốc của bộ khác
+        for (KangxiRadical radical : radicals) {
+            map.putIfAbsent(radical.symbol(), radical);
+        }
+        for (KangxiRadical radical : radicals) {
+            for (String variant : radical.variants()) {
+                if (variant != null && !variant.isBlank()) {
+                    map.putIfAbsent(variant.trim(), radical);
+                }
+            }
+        }
+        return map;
+    }
+
+    private int resolveComponentStrokeCount(
+            String glyph,
+            Map<String, KanjiInfo> entries,
+            KangxiRadical radical
+    ) {
+        List<String> svgStrokes = findStrokePaths(glyph);
+        if (!svgStrokes.isEmpty()) {
+            return svgStrokes.size();
+        }
+        KanjiInfo asKanji = entries.get(glyph);
+        if (asKanji != null && asKanji.strokes() > 0) {
+            return asKanji.strokes();
+        }
+        if (radical != null && radical.strokeCount() > 0) {
+            return radical.strokeCount();
+        }
+        return FALLBACK_COMPONENT_STROKES.getOrDefault(glyph, 1);
     }
 
     private static PreparedQuery prepareQuery(String rawQuery) {
@@ -592,7 +759,8 @@ public class OfflineKanjiDatasetService {
         List<IndexedMeaning> viMeanings = indexMeanings(info.meaningsVi());
         List<IndexedMeaning> enMeanings = indexMeanings(info.meanings());
 
-        Set<String> compSet = new LinkedHashSet<>(info.components());
+        Set<String> rawCompSet = new LinkedHashSet<>(info.components());
+        Set<String> compSet = new LinkedHashSet<>(rawCompSet);
         String primaryGlyph = extractPrimaryRadicalGlyph(info.radicals());
         if (primaryGlyph != null && !primaryGlyph.isBlank()) {
             compSet.add(primaryGlyph);
@@ -609,6 +777,7 @@ public class OfflineKanjiDatasetService {
                 kunReadings,
                 viMeanings,
                 enMeanings,
+                Collections.unmodifiableSet(rawCompSet),
                 Collections.unmodifiableSet(compSet),
                 primaryGlyph,
                 radVi,
@@ -724,6 +893,7 @@ public class OfflineKanjiDatasetService {
             List<IndexedReading> kunyomi,
             List<IndexedMeaning> meaningsVi,
             List<IndexedMeaning> meaningsEn,
+            Set<String> rawComponentSet,
             Set<String> componentSet,
             String primaryRadicalGlyph,
             List<IndexedRadicalName> radicalNamesVi,

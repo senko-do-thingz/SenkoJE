@@ -5,8 +5,11 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.senkoje.domain.model.KanjiInfo;
+import com.senkoje.domain.model.KanjiLookupComponent;
 import com.senkoje.domain.model.KanjiSearchFilter;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -115,6 +118,53 @@ class OfflineKanjiSearchTest {
         List<KanjiInfo> thuyRadicalMatches = service.searchKanji("bộ thủy", null, 50);
         assertContainsKanji(thuyRadicalMatches, "海");
         assertContainsKanji(thuyRadicalMatches, "水");
+    }
+
+    @Test
+    void shouldSupportMultiRadicalIntersectionAndCompatibleComponentNarrowing() {
+        OfflineKanjiDatasetService service = new OfflineKanjiDatasetService();
+
+        // 1. Liệt kê bảng thành phần bộ thủ nhóm theo số nét 1..17 kèm thông tin Khang Hi
+        Map<Integer, List<KanjiLookupComponent>> grouped = service.listAvailableLookupComponents();
+        assertFalse(grouped.isEmpty(), "Expected grouped lookup components");
+        assertTrue(grouped.containsKey(1), "Expected 1-stroke components");
+        assertTrue(grouped.containsKey(3), "Expected 3-stroke components including 氵");
+        assertTrue(grouped.containsKey(4), "Expected 4-stroke components including 木 and 日");
+
+        KanjiLookupComponent waterVariant = grouped.get(3).stream()
+                .filter(c -> "氵".equals(c.glyph()))
+                .findFirst()
+                .orElseThrow(() -> new AssertionError("Expected 氵 in 3-stroke group"));
+        assertEquals(Integer.valueOf(85), waterVariant.kangxiNumber());
+        assertEquals("Thủy", waterVariant.sinoVietnamese());
+        assertEquals("Water", waterVariant.meaningEn());
+
+        // 2. Chọn đa bộ thủ 氵 + 母 -> thu hẹp chính xác về 海
+        KanjiSearchFilter seaFilter = new KanjiSearchFilter("", null, null, null, null, List.of("氵", "母"), 50);
+        List<KanjiInfo> seaMatches = service.searchKanji(seaFilter);
+        assertContainsKanji(seaMatches, "海");
+        assertTrue(seaMatches.stream().allMatch(k -> k.components().contains("氵") && k.components().contains("母")));
+
+        // 3. Chọn đa bộ thủ 木 + 母 -> bao gồm 梅
+        KanjiSearchFilter plumFilter = new KanjiSearchFilter("", null, null, null, null, List.of("木", "母"), 50);
+        assertContainsKanji(service.searchKanji(plumFilter), "梅");
+
+        // 4. Chọn đa bộ thủ 木 + 日 -> bao gồm 東, 横, 薬
+        KanjiSearchFilter treeSunFilter = new KanjiSearchFilter("", null, null, null, null, List.of("木", "日"), 50);
+        List<KanjiInfo> treeSunMatches = service.searchKanji(treeSunFilter);
+        assertContainsKanji(treeSunMatches, "東");
+        assertContainsKanji(treeSunMatches, "横");
+        assertContainsKanji(treeSunMatches, "薬");
+
+        // 5. findCompatibleComponents phải loại trừ các thành phần không thể kết hợp với 氵 + 母
+        Set<String> compatibleAfterSea = service.findCompatibleComponents(List.of("氵", "母"), null, null, null);
+        assertTrue(compatibleAfterSea.contains("氵"));
+        assertTrue(compatibleAfterSea.contains("母"));
+        assertTrue(compatibleAfterSea.contains("毋"));
+        assertFalse(compatibleAfterSea.contains("木"),
+                "木 does not co-occur with both 氵 and 母 in Jouyou Kanji and must be disabled");
+        assertFalse(compatibleAfterSea.contains("龍"),
+                "Unrelated complex components must not be marked compatible");
     }
 
     private static int indexOfKanji(List<KanjiInfo> results, String kanji) {

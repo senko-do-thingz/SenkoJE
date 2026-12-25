@@ -34,6 +34,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.ToggleButton;
+import javafx.scene.layout.VBox;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -126,6 +128,33 @@ class SettingsVoiceUiTest {
 
             runOnFxThread(() -> {
                 Parent root = scene.getRoot();
+                ToggleButton appearanceTabButton = (ToggleButton) root.lookup("#appearanceTabButton");
+                ToggleButton ttsTabButton = (ToggleButton) root.lookup("#ttsTabButton");
+                VBox appearanceTabPane = (VBox) root.lookup("#appearanceTabPane");
+                VBox ttsTabPane = (VBox) root.lookup("#ttsTabPane");
+                assertNotNull(appearanceTabButton);
+                assertNotNull(ttsTabButton);
+                assertNotNull(appearanceTabPane);
+                assertNotNull(ttsTabPane);
+
+                // Màn hình Cài đặt phải mở mặc định ở Tab 1 (Giao diện & Ngôn ngữ)
+                assertTrue(appearanceTabButton.isSelected(),
+                        "Settings screen must open on Appearance and Language tab by default");
+                assertTrue(appearanceTabPane.isVisible(),
+                        "Appearance tab pane must be visible by default");
+                assertFalse(ttsTabButton.isSelected(),
+                        "TTS tab must not be selected by default");
+                assertFalse(ttsTabPane.isVisible(),
+                        "TTS tab pane must be hidden by default");
+
+                // Chuyển chủ động sang Tab 3 (Phát âm TTS & Gõ) trước khi kiểm tra các bộ chọn giọng đọc
+                ttsTabButton.fire();
+                root.applyCss();
+                root.layout();
+                assertTrue(ttsTabButton.isSelected(), "TTS tab must be selected after clicking ttsTabButton");
+                assertTrue(ttsTabPane.isVisible(), "TTS tab pane must be visible after selecting TTS tab");
+                assertFalse(appearanceTabPane.isVisible(), "Appearance tab pane must hide when TTS tab is active");
+
                 ComboBox<VoiceOption> jaBox = (ComboBox<VoiceOption>) root.lookup("#jaVoiceComboBox");
                 ComboBox<VoiceOption> enBox = (ComboBox<VoiceOption>) root.lookup("#enVoiceComboBox");
                 assertNotNull(jaBox);

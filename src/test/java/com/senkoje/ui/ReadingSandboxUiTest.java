@@ -247,6 +247,110 @@ class ReadingSandboxUiTest {
         }
     }
 
+    @Test
+    void shouldHideLanguageLabelAndClearStaleStateWhenLearningLanguageChanges(@TempDir Path tempDir) throws Exception {
+        Path dbPath = tempDir.resolve("reading-sandbox-isolation.db");
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                dbPath,
+                new AppDataPathResolver(),
+                Clock.system(ApplicationContainer.DEFAULT_TIMEZONE)
+        )) {
+            container.getAppSettingsService().setLearningLanguage(TargetLanguage.JA);
+
+            AtomicReference<ReadingSandboxController> controllerRef = new AtomicReference<>();
+            AtomicReference<Parent> rootRef = new AtomicReference<>();
+
+            runOnFxThread(() -> {
+                ReadingSandboxController controller = new ReadingSandboxController(
+                        container.getJapaneseTokenizerService(),
+                        container.getFuriganaSegmentBuilder(),
+                        container.getEnglishTextTokenizer(),
+                        container.getDeckService(),
+                        container.getCardService(),
+                        container.getTtsManager(),
+                        container.getLocalizationManager(),
+                        container.getThemeManager(),
+                        container.getBackgroundTaskExecutor()
+                );
+                controller.setAppSettingsService(container.getAppSettingsService());
+                FXMLLoader loader = new FXMLLoader(
+                        ReadingSandboxController.class.getResource("/fxml/reading-sandbox-view.fxml"));
+                loader.setControllerFactory(type -> controller);
+                Parent root = loader.load();
+                Scene scene = new Scene(root, 1240, 820);
+                container.getThemeManager().registerScene(scene);
+                root.applyCss();
+                root.layout();
+
+                controllerRef.set(controller);
+                rootRef.set(root);
+
+                // Xác minh nhãn và hộp chọn ngôn ngữ đều bị ẩn trong chế độ một ngôn ngữ học
+                Label languageLabel = (Label) root.lookup("#languageLabel");
+                @SuppressWarnings("unchecked")
+                ComboBox<TargetLanguage> languageComboBox = (ComboBox<TargetLanguage>) root.lookup("#languageComboBox");
+                assertFalse(languageComboBox.isVisible());
+                assertFalse(languageComboBox.isManaged());
+                assertFalse(languageLabel.isVisible());
+                assertFalse(languageLabel.isManaged());
+
+                // Xác minh phụ đề chế độ JA chỉ mô tả tiếng Nhật
+                container.getLocalizationManager().setLanguage("en");
+                Label subtitleLabel = (Label) root.lookup("#subtitleLabel");
+                assertTrue(subtitleLabel.getText().contains("Japanese"));
+                assertFalse(subtitleLabel.getText().contains("English"));
+
+                // Phân tích văn bản tiếng Nhật trước khi chuyển ngôn ngữ học
+                TextArea inputArea = (TextArea) root.lookup("#inputTextArea");
+                inputArea.setText("新しい市場で美味しい魚を食べました。");
+                controller.handleAnalyze();
+                return null;
+            });
+
+            waitUntil(() -> runOnFxThread(() -> !controllerRef.get().getFuriganaView().getSegments().isEmpty()), 15000);
+
+            runOnFxThread(() -> {
+                ReadingSandboxController controller = controllerRef.get();
+                Parent root = rootRef.get();
+
+                TextArea inputArea = (TextArea) root.lookup("#inputTextArea");
+                Label statusLabel = (Label) root.lookup("#statusLabel");
+                Label subtitleLabel = (Label) root.lookup("#subtitleLabel");
+                Label emptyDescLabel = (Label) root.lookup("#outputEmptyDescriptionLabel");
+
+                assertTrue(statusLabel.isVisible());
+                assertTrue(statusLabel.getText().contains("Japanese"));
+
+                // Chuyển ngôn ngữ đang học sang EN và gọi refresh()
+                container.getAppSettingsService().setLearningLanguage(TargetLanguage.EN);
+                controller.refresh();
+
+                // Văn bản tiếng Nhật cũ, kết quả phân tích và thanh trạng thái phải bị xóa sạch
+                assertEquals("", inputArea.getText());
+                assertTrue(controller.getFuriganaView().getSegments().isEmpty());
+                assertFalse(statusLabel.isVisible());
+                assertFalse(statusLabel.isManaged());
+                assertEquals("", statusLabel.getText());
+
+                // Phụ đề và mô tả trạng thái rỗng chuyển hoàn toàn sang nội dung tiếng Anh, không rò rỉ chữ tiếng Nhật
+                assertTrue(subtitleLabel.getText().contains("English"));
+                assertFalse(subtitleLabel.getText().contains("Japanese"));
+                assertFalse(subtitleLabel.getText().contains("Furigana"));
+                assertFalse(subtitleLabel.getText().contains("Kuromoji"));
+                assertTrue(emptyDescLabel.getText().contains("English"));
+                assertFalse(emptyDescLabel.getText().contains("Japanese"));
+
+                // Đổi ngôn ngữ giao diện sang tiếng Việt vẫn giữ cách ly hoàn toàn cho chế độ EN
+                container.getLocalizationManager().setLanguage("vi");
+                assertTrue(subtitleLabel.getText().contains("tiếng Anh"));
+                assertFalse(subtitleLabel.getText().contains("tiếng Nhật"));
+                assertFalse(subtitleLabel.getText().contains("Furigana"));
+                assertFalse(subtitleLabel.getText().contains("Kuromoji"));
+                return null;
+            });
+        }
+    }
+
     private static void waitUntil(Callable<Boolean> condition, long timeoutMs) throws Exception {
         long deadline = System.currentTimeMillis() + timeoutMs;
         while (System.currentTimeMillis() < deadline) {

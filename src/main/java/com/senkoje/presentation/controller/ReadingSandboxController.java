@@ -80,6 +80,7 @@ public class ReadingSandboxController implements RefreshableView {
     private final AtomicLong ttsPlaybackGeneration = new AtomicLong(0);
 
     private boolean updatingLanguageSelector = false;
+    private TargetLanguage lastAppliedLearningLanguage;
     private String lastAnalyzedText = "";
     private List<FuriganaSegment> currentJapaneseSegments = List.of();
     private int selectedJapaneseIndex = -1;
@@ -344,6 +345,7 @@ public class ReadingSandboxController implements RefreshableView {
         configureFuriganaComponent();
 
         localizationManager.localeProperty().addListener((obs, oldLocale, newLocale) -> refreshLocalizedState());
+        applyActiveLearningLanguage();
         updateLanguageDependentControls();
     }
 
@@ -370,12 +372,14 @@ public class ReadingSandboxController implements RefreshableView {
     @FXML
     public void handleAnalyze() {
         String text = inputTextArea.getText();
+        TargetLanguage language = getSelectedLanguage();
         if (text == null || text.isBlank()) {
-            showLocalizedStatus("reading.status.emptyInput", false);
+            showLocalizedStatus(
+                    language == TargetLanguage.JA ? "reading.status.emptyInput.ja" : "reading.status.emptyInput.en",
+                    false
+            );
             return;
         }
-
-        TargetLanguage language = getSelectedLanguage();
         long requestId = analysisSequence.incrementAndGet();
         boolean firstKuromojiLoad = language == TargetLanguage.JA && !japaneseTokenizerService.isLoaded();
 
@@ -870,8 +874,14 @@ public class ReadingSandboxController implements RefreshableView {
         TargetLanguage activeLang = appSettingsService.getLearningLanguage();
         languageComboBox.setVisible(false);
         languageComboBox.setManaged(false);
+        if (languageLabel != null) {
+            languageLabel.setVisible(false);
+            languageLabel.setManaged(false);
+        }
         TargetLanguage current = languageComboBox.getValue();
-        if (current != activeLang) {
+        boolean languageChanged = (lastAppliedLearningLanguage != null && lastAppliedLearningLanguage != activeLang)
+                || (current != null && current != activeLang);
+        if (current != activeLang || languageComboBox.getItems().size() != 1) {
             updatingLanguageSelector = true;
             try {
                 languageComboBox.getItems().setAll(activeLang);
@@ -879,9 +889,13 @@ public class ReadingSandboxController implements RefreshableView {
             } finally {
                 updatingLanguageSelector = false;
             }
-            clearAnalysisOutput();
-            updateLanguageDependentControls();
         }
+        lastAppliedLearningLanguage = activeLang;
+        if (languageChanged) {
+            // Xóa toàn bộ văn bản nhập, kết quả phân tích và thông báo cũ khi đổi ngôn ngữ đang học
+            handleClear();
+        }
+        updateLanguageDependentControls();
     }
 
     private void updateInspectorKanjiChips(String sourceText) {
@@ -994,7 +1008,6 @@ public class ReadingSandboxController implements RefreshableView {
 
     private void bindStaticLocalization() {
         localizationManager.bind(titleLabel, "reading.title");
-        localizationManager.bind(subtitleLabel, "reading.subtitle");
         localizationManager.bind(languageLabel, "reading.toolbar.language");
         localizationManager.bind(showFuriganaCheckBox, "reading.toolbar.showFurigana");
         localizationManager.bind(analyzeButton, "reading.toolbar.analyze");
@@ -1003,10 +1016,8 @@ public class ReadingSandboxController implements RefreshableView {
         localizationManager.bind(inputSectionLabel, "reading.input.title");
         localizationManager.bind(outputSectionLabel, "reading.output.title");
         localizationManager.bind(outputEmptyTitleLabel, "reading.output.emptyTitle");
-        localizationManager.bind(outputEmptyDescriptionLabel, "reading.output.emptyDescription");
         localizationManager.bind(inspectorTitleLabel, "reading.inspector.title");
         localizationManager.bind(inspectorEmptyTitleLabel, "reading.inspector.emptyTitle");
-        localizationManager.bind(inspectorEmptyDescriptionLabel, "reading.inspector.emptyDescription");
         localizationManager.bind(surfaceKeyLabel, "reading.inspector.surface");
         localizationManager.bind(hiraganaKeyLabel, "reading.inspector.readingHiragana");
         localizationManager.bind(katakanaKeyLabel, "reading.inspector.readingKatakana");
@@ -1064,6 +1075,12 @@ public class ReadingSandboxController implements RefreshableView {
         boolean isJa = getSelectedLanguage() == TargetLanguage.JA;
         showFuriganaCheckBox.setVisible(isJa);
         showFuriganaCheckBox.setManaged(isJa);
+        subtitleLabel.setText(localizationManager.get(
+                isJa ? "reading.subtitle.ja" : "reading.subtitle.en"));
+        outputEmptyDescriptionLabel.setText(localizationManager.get(
+                isJa ? "reading.output.emptyDescription.ja" : "reading.output.emptyDescription.en"));
+        inspectorEmptyDescriptionLabel.setText(localizationManager.get(
+                isJa ? "reading.inspector.emptyDescription.ja" : "reading.inspector.emptyDescription.en"));
         inputTextArea.setPromptText(localizationManager.get(
                 isJa ? "reading.input.promptJa" : "reading.input.promptEn"));
         customReadingField.setPromptText(localizationManager.get("reading.inspector.editReadingPrompt"));

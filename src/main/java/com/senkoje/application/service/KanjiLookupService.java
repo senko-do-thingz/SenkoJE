@@ -377,6 +377,23 @@ public class KanjiLookupService {
     }
 
     /**
+     * Chủ động nạp trước toàn bộ tập dữ liệu Jouyou Kanji và thứ tự nét KanjiVG vào bộ nhớ trên luồng nền
+     * để tránh giải mã JSON nặng trên luồng giao diện JavaFX.
+     */
+    public void warmUpOfflineDatasets() {
+        offlineDatasetService.warmUp();
+    }
+
+    /**
+     * Kiểm tra toàn bộ dữ liệu Kanji và nét viết ngoại tuyến đã sẵn sàng trong bộ nhớ đệm hay chưa.
+     *
+     * @return {@code true} nếu dữ liệu đã được nạp sẵn
+     */
+    public boolean isOfflineDatasetLoaded() {
+        return offlineDatasetService.isLoaded();
+    }
+
+    /**
      * Kiểm tra nhanh trong bộ nhớ xem ký tự chữ Hán có tồn tại trong tập Jouyou Kanji ngoại tuyến hay không.
      *
      * @param kanjiChar ký tự cần kiểm tra

@@ -71,6 +71,7 @@ public class OfflineKanjiDatasetService {
     private final String resourcePath;
     private final String strokesResourcePath;
     private final String radicalStrokesResourcePath;
+    private final OfflineRadicalDatasetLoader radicalDatasetLoader;
     private final ObjectMapper objectMapper;
     private volatile Map<String, KanjiInfo> cachedEntries;
     private volatile List<IndexedKanji> cachedIndex;
@@ -83,7 +84,26 @@ public class OfflineKanjiDatasetService {
      * Khởi tạo dịch vụ với tệp dữ liệu Jouyou Kanji và tệp thứ tự nét viết mặc định trong classpath.
      */
     public OfflineKanjiDatasetService() {
-        this(DEFAULT_DATASET_RESOURCE, DEFAULT_STROKES_RESOURCE, DEFAULT_RADICAL_STROKES_RESOURCE);
+        this(
+                DEFAULT_DATASET_RESOURCE,
+                DEFAULT_STROKES_RESOURCE,
+                DEFAULT_RADICAL_STROKES_RESOURCE,
+                new OfflineRadicalDatasetLoader()
+        );
+    }
+
+    /**
+     * Khởi tạo dịch vụ với bộ nạp 214 bộ thủ Khang Hy dùng chung nhằm tránh phân tích trùng tệp JSON.
+     *
+     * @param radicalDatasetLoader bộ nạp dữ liệu bộ thủ Khang Hy dùng chung
+     */
+    public OfflineKanjiDatasetService(OfflineRadicalDatasetLoader radicalDatasetLoader) {
+        this(
+                DEFAULT_DATASET_RESOURCE,
+                DEFAULT_STROKES_RESOURCE,
+                DEFAULT_RADICAL_STROKES_RESOURCE,
+                radicalDatasetLoader
+        );
     }
 
     /**
@@ -92,7 +112,12 @@ public class OfflineKanjiDatasetService {
      * @param resourcePath đường dẫn tài nguyên trong classpath
      */
     public OfflineKanjiDatasetService(String resourcePath) {
-        this(resourcePath, DEFAULT_STROKES_RESOURCE, DEFAULT_RADICAL_STROKES_RESOURCE);
+        this(
+                resourcePath,
+                DEFAULT_STROKES_RESOURCE,
+                DEFAULT_RADICAL_STROKES_RESOURCE,
+                new OfflineRadicalDatasetLoader()
+        );
     }
 
     /**
@@ -102,7 +127,12 @@ public class OfflineKanjiDatasetService {
      * @param strokesResourcePath đường dẫn tệp dữ liệu nét viết KanjiVG trong classpath
      */
     public OfflineKanjiDatasetService(String resourcePath, String strokesResourcePath) {
-        this(resourcePath, strokesResourcePath, DEFAULT_RADICAL_STROKES_RESOURCE);
+        this(
+                resourcePath,
+                strokesResourcePath,
+                DEFAULT_RADICAL_STROKES_RESOURCE,
+                new OfflineRadicalDatasetLoader()
+        );
     }
 
     /**
@@ -117,11 +147,65 @@ public class OfflineKanjiDatasetService {
             String strokesResourcePath,
             String radicalStrokesResourcePath
     ) {
+        this(
+                resourcePath,
+                strokesResourcePath,
+                radicalStrokesResourcePath,
+                new OfflineRadicalDatasetLoader()
+        );
+    }
+
+    /**
+     * Khởi tạo dịch vụ với đầy đủ đường dẫn tài nguyên và bộ nạp bộ thủ Khang Hy dùng chung.
+     *
+     * @param resourcePath đường dẫn tệp dữ liệu từ điển Kanji trong classpath
+     * @param strokesResourcePath đường dẫn tệp dữ liệu nét viết KanjiVG trong classpath
+     * @param radicalStrokesResourcePath đường dẫn tệp dữ liệu nét viết bổ sung cho bộ thủ và biến thể
+     * @param radicalDatasetLoader bộ nạp dữ liệu bộ thủ Khang Hy dùng chung
+     */
+    public OfflineKanjiDatasetService(
+            String resourcePath,
+            String strokesResourcePath,
+            String radicalStrokesResourcePath,
+            OfflineRadicalDatasetLoader radicalDatasetLoader
+    ) {
         this.resourcePath = Objects.requireNonNull(resourcePath, "resourcePath must not be null");
         this.strokesResourcePath = Objects.requireNonNull(strokesResourcePath, "strokesResourcePath must not be null");
         this.radicalStrokesResourcePath = Objects.requireNonNull(
                 radicalStrokesResourcePath, "radicalStrokesResourcePath must not be null");
+        this.radicalDatasetLoader = Objects.requireNonNull(
+                radicalDatasetLoader, "radicalDatasetLoader must not be null");
         this.objectMapper = new ObjectMapper();
+    }
+
+    /**
+     * Chủ động nạp trước toàn bộ tập dữ liệu Jouyou Kanji và thứ tự nét viết KanjiVG vào bộ nhớ đệm.
+     * Phương thức lũy đẳng và an toàn đa luồng, dùng để gọi trên luồng nền trước khi giao diện JavaFX truy vấn.
+     */
+    public void warmUp() {
+        loadDatasetIfNeeded();
+        loadStrokesIfNeeded();
+        loadRadicalStrokesIfNeeded();
+    }
+
+    /**
+     * Kiểm tra toàn bộ 3 tệp dữ liệu Kanji và nét viết ngoại tuyến đã nằm sẵn trong bộ nhớ đệm hay chưa.
+     *
+     * @return {@code true} nếu dữ liệu đã được nạp xong và sẵn sàng truy vấn tức thì không chặn I/O
+     */
+    public boolean isLoaded() {
+        return cachedEntries != null
+                && cachedStrokePaths != null
+                && cachedRadicalStrokePaths != null;
+    }
+
+    /**
+     * Trả về bộ nạp bộ thủ Khang Hy đang được dịch vụ sử dụng (phục vụ kiểm thử chia sẻ phụ thuộc).
+     *
+     * @return thể hiện {@link OfflineRadicalDatasetLoader} được tiêm vào
+     */
+    public OfflineRadicalDatasetLoader getRadicalDatasetLoader() {
+        return radicalDatasetLoader;
     }
 
     /**
@@ -512,7 +596,7 @@ public class OfflineKanjiDatasetService {
     }
 
     private Map<String, KangxiRadical> buildRadicalLookupMap() {
-        List<KangxiRadical> radicals = new OfflineRadicalDatasetLoader().loadAll();
+        List<KangxiRadical> radicals = radicalDatasetLoader.loadAll();
         Map<String, KangxiRadical> map = new LinkedHashMap<>();
         // Ưu tiên ánh xạ ký tự chính trước để biến thể không ghi đè ký tự gốc của bộ khác
         for (KangxiRadical radical : radicals) {

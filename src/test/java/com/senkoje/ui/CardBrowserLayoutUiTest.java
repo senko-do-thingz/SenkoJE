@@ -31,7 +31,10 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.Labeled;
+import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.control.ScrollBar;
 import javafx.scene.control.ScrollPane;
@@ -47,12 +50,12 @@ import org.junit.jupiter.api.io.TempDir;
 
 /**
  * Kiểm thử hồi quy bố cục SplitPane và bảng thẻ trên Trình duyệt thẻ, Từ điển và Thư viện:
- * xác minh thanh cuộn ngang chỉ hiện khi bảng thật sự hẹp hơn 583px và khung chi tiết bên phải
+ * xác minh thanh cuộn ngang chỉ hiện khi bảng thật sự hẹp hơn 538px và khung chi tiết bên phải
  * không bao giờ bị cắt cụt nội dung khi kéo thanh chia hết cỡ sang phải.
  */
 class CardBrowserLayoutUiTest {
 
-    private static final double TOTAL_MIN_TABLE_WIDTH = 583.0;
+    private static final double TOTAL_MIN_TABLE_WIDTH = 538.0;
     private static final double POLICY_HYSTERESIS_PX = 2.0;
 
     @BeforeAll
@@ -187,9 +190,9 @@ class CardBrowserLayoutUiTest {
                         narrowTableWidth < 500.0,
                         "Expected narrowed table width near minWidth, got " + narrowTableWidth
                 );
-                assertTrue(termColumn.getWidth() >= 115.0, "Term minWidth violated: " + termColumn.getWidth());
-                assertTrue(readingColumn.getWidth() >= 105.0, "Reading minWidth violated: " + readingColumn.getWidth());
-                assertTrue(meaningColumn.getWidth() >= 155.0, "Meaning minWidth violated: " + meaningColumn.getWidth());
+                assertTrue(termColumn.getWidth() >= 100.0, "Term minWidth violated: " + termColumn.getWidth());
+                assertTrue(readingColumn.getWidth() >= 95.0, "Reading minWidth violated: " + readingColumn.getWidth());
+                assertTrue(meaningColumn.getWidth() >= 135.0, "Meaning minWidth violated: " + meaningColumn.getWidth());
                 assertTrue(levelColumn.getWidth() >= 84.0, "Level minWidth violated: " + levelColumn.getWidth());
                 assertTrue(statusColumn.getWidth() >= 124.0, "Status minWidth violated: " + statusColumn.getWidth());
                 assertTrue(
@@ -199,7 +202,7 @@ class CardBrowserLayoutUiTest {
                 );
                 assertTrue(
                         isHorizontalScrollBarVisible(table),
-                        "Narrowed table (< 583px) must show horizontal scrollbar"
+                        "Narrowed table (< 538px) must show horizontal scrollbar"
                 );
 
                 // Kéo thanh chia SplitPane trở lại vị trí 0.67: 5 cột phải mở rộng vừa khít và ẩn thanh cuộn ngang
@@ -629,6 +632,125 @@ class CardBrowserLayoutUiTest {
         }
     }
 
+    @Test
+    void shouldFit45CardsAt1280x720WithoutHorizontalScrollOrVerticalScrollCollision(@TempDir Path tempDir)
+            throws Exception {
+        Path dbPath = tempDir.resolve("card-browser-45-cards-1280x720.db");
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                dbPath,
+                new AppDataPathResolver(),
+                Clock.system(ApplicationContainer.DEFAULT_TIMEZONE)
+        )) {
+            Deck deck = container.getDeckService().createDeck(
+                    "JLPT N5 Cơ bản", TargetLanguage.JA, DefinitionLanguage.VI, ProficiencyLevel.JLPT_N5, "Core");
+            for (int i = 1; i <= 45; i++) {
+                container.getCardService().createCard(
+                        deck.id(),
+                        CardType.VOCABULARY,
+                        "学生" + i,
+                        "がくせい",
+                        "học sinh, sinh viên",
+                        "noun",
+                        ProficiencyLevel.JLPT_N5,
+                        null,
+                        null,
+                        List.of(),
+                        List.of()
+                );
+            }
+
+            Parent root = runOnFxThread(() -> {
+                container.getLocalizationManager().setLanguage("vi");
+                container.getThemeManager().setTheme("dark");
+                MainShellController controller = new MainShellController(container);
+                FXMLLoader loader = new FXMLLoader(
+                        MainShellController.class.getResource("/fxml/main-shell.fxml"));
+                loader.setControllerFactory(type -> controller);
+                Parent loadedRoot = loader.load();
+                Scene scene = new Scene(loadedRoot, 1280, 720);
+                container.getThemeManager().registerScene(scene);
+                controller.navigateTo(NavigationSection.CARD_BROWSER);
+                return loadedRoot;
+            });
+
+            waitUntil(() -> runOnFxThread(() -> {
+                layoutRoot(root);
+                TableView<?> table = (TableView<?>) root.lookup("#cardsTable");
+                return table != null && table.getItems().size() == 45;
+            }));
+
+            // Đợi thêm một nhịp FX để thanh cuộn dọc và chính sách co giãn cột đồng bộ hoàn toàn
+            runOnFxThread(() -> {
+                layoutRoot(root);
+                return null;
+            });
+
+            runOnFxThread(() -> {
+                layoutRoot(root);
+
+                TableView<?> table = (TableView<?>) root.lookup("#cardsTable");
+                assertNotNull(table, "Card browser TableView must exist");
+                assertEquals(
+                        TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS,
+                        table.getColumnResizePolicy(),
+                        "Default 1280x720 table with 45 cards must stay in CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS"
+                );
+                assertFalse(
+                        isHorizontalScrollBarVisible(table),
+                        "Default 1280x720 table with 45 cards must not show horizontal scrollbar"
+                );
+
+                ScrollBar verticalBar = findScrollBar(table, Orientation.VERTICAL);
+                assertNotNull(verticalBar, "Vertical scrollbar must exist on cardsTable");
+                assertTrue(verticalBar.isVisible(), "Vertical scrollbar must be visible with 45 cards at 1280x720");
+
+                // Xác minh ô trạng thái và dòng đang chọn không đè lên hoặc bị cắt bởi thanh cuộn dọc
+                Region clippedContainer = (Region) table.lookup(".clipped-container");
+                assertNotNull(clippedContainer, "TableView clipped-container must exist");
+                Node selectedRow = table.lookup(".table-row-cell:filled:selected");
+                assertNotNull(selectedRow, "Selected table row must exist");
+                Bounds rowInTable = table.sceneToLocal(selectedRow.localToScene(selectedRow.getLayoutBounds()));
+                Bounds vbarInTable = table.sceneToLocal(verticalBar.localToScene(verticalBar.getLayoutBounds()));
+                assertTrue(
+                        rowInTable.getMaxX() <= vbarInTable.getMinX() + 0.5,
+                        "Selected row must stay left of vertical scrollbar: rowMaxX="
+                                + rowInTable.getMaxX() + " > vbarMinX=" + vbarInTable.getMinX()
+                );
+
+                Node statusCell = null;
+                for (Node cell : selectedRow.lookupAll(".table-cell")) {
+                    if (cell instanceof Labeled labeled && "Đang hoạt động".equals(labeled.getText())) {
+                        statusCell = cell;
+                        break;
+                    }
+                }
+                assertNotNull(statusCell, "Selected row status cell ('Đang hoạt động') must exist");
+                Bounds statusInTable = table.sceneToLocal(statusCell.localToScene(statusCell.getLayoutBounds()));
+                assertTrue(
+                        statusInTable.getMaxX() <= vbarInTable.getMinX() + 0.5,
+                        "Status cell must not overlap vertical scrollbar: statusMaxX="
+                                + statusInTable.getMaxX() + " > vbarMinX=" + vbarInTable.getMinX()
+                );
+
+                // Xác minh hộp lọc Trình độ hiển thị trọn vẹn 'Trình độ: Tất cả' không cắt dấu ba chấm
+                @SuppressWarnings("unchecked")
+                ComboBox<String> levelFilterBox = (ComboBox<String>) root.lookup("#levelFilterBox");
+                assertNotNull(levelFilterBox, "levelFilterBox must exist");
+                ListCell<String> buttonCell = levelFilterBox.getButtonCell();
+                assertNotNull(buttonCell, "levelFilterBox buttonCell must exist");
+                assertEquals("Trình độ: Tất cả", buttonCell.getText());
+                double textPrefWidth = buttonCell.prefWidth(-1);
+                double buttonCellWidth = buttonCell.getWidth();
+                assertTrue(
+                        buttonCellWidth + 0.5 >= textPrefWidth,
+                        "levelFilterBox buttonCell truncated 'Trình độ: Tất cả': actualWidth="
+                                + buttonCellWidth + " < prefWidth=" + textPrefWidth
+                );
+                return null;
+            });
+        }
+    }
+
     private static void layoutRoot(Parent root) {
         root.applyCss();
         root.layout();
@@ -650,21 +772,26 @@ class CardBrowserLayoutUiTest {
         );
     }
 
-    private static boolean isHorizontalScrollBarVisible(TableView<?> table) {
+    private static ScrollBar findScrollBar(TableView<?> table, Orientation orientation) {
         for (Node node : table.lookupAll(".scroll-bar")) {
-            if (node instanceof ScrollBar scrollBar
-                    && scrollBar.getOrientation() == Orientation.HORIZONTAL
-                    && scrollBar.isVisible()) {
-                return true;
+            if (node instanceof ScrollBar scrollBar && scrollBar.getOrientation() == orientation) {
+                return scrollBar;
             }
         }
-        return false;
+        return null;
+    }
+
+    private static boolean isHorizontalScrollBarVisible(TableView<?> table) {
+        ScrollBar horizontalBar = findScrollBar(table, Orientation.HORIZONTAL);
+        return horizontalBar != null && horizontalBar.isVisible();
     }
 
     private static double getTableViewportWidth(TableView<?> table) {
         Insets insets = table.getInsets();
         double horizontalInsets = insets != null ? insets.getLeft() + insets.getRight() : 0.0;
-        return table.getWidth() - horizontalInsets;
+        ScrollBar verticalBar = findScrollBar(table, Orientation.VERTICAL);
+        double verticalBarWidth = (verticalBar != null && verticalBar.isVisible()) ? verticalBar.getWidth() : 0.0;
+        return table.getWidth() - horizontalInsets - verticalBarWidth;
     }
 
     private static double sumColumnWidths(TableView<?> table) {

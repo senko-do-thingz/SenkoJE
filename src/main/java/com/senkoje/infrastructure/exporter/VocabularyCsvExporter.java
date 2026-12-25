@@ -59,7 +59,7 @@ public class VocabularyCsvExporter {
 
         CSVFormat csvFormat = CSVFormat.DEFAULT.builder()
                 .setHeader(CSV_HEADERS)
-                .build();
+                .get();
 
         try (CSVPrinter printer = csvFormat.print(writer)) {
             for (ExportCardBundle bundle : cards) {

@@ -75,7 +75,7 @@ public class VocabularyCsvImporter {
                 .setSkipHeaderRecord(true)
                 .setIgnoreHeaderCase(true)
                 .setTrim(true)
-                .build();
+                .get();
 
         Set<String> normalizedExisting = new HashSet<>();
         if (existingTerms != null) {

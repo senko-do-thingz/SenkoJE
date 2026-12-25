@@ -14,6 +14,7 @@ import com.senkoje.domain.model.ReviewRating;
 import com.senkoje.domain.model.StudySession;
 import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.infrastructure.config.AppDataPathResolver;
+import com.senkoje.presentation.controller.DashboardController;
 import com.senkoje.presentation.controller.MainShellController;
 import java.nio.file.Path;
 import java.time.Clock;
@@ -32,6 +33,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.scene.control.ProgressBar;
 import javafx.scene.layout.VBox;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -168,6 +170,56 @@ class DashboardLayoutUiTest {
                     return null;
                 });
             }
+        }
+    }
+
+    @Test
+    void shouldCalculateTodayFocusProgressCorrectlyAndRenderZeroProgressOnEmptyDatabase(@TempDir Path tempDir)
+            throws Exception {
+        // Xác minh 4 trạng thái tiến độ ôn tập trong ngày: 0/0, 0/5, 5/5 và 10/0
+        assertEquals(0.0, DashboardController.calculateTodayFocusProgress(0, 0), 0.0001);
+        assertEquals(0.0, DashboardController.calculateTodayFocusProgress(0, 5), 0.0001);
+        assertEquals(0.5, DashboardController.calculateTodayFocusProgress(5, 5), 0.0001);
+        assertEquals(1.0, DashboardController.calculateTodayFocusProgress(10, 0), 0.0001);
+
+        // Xác minh giao diện Dashboard với cơ sở dữ liệu trống (0 bộ thẻ, 0 thẻ) hiển thị thanh tiến độ 0%
+        Path dbPath = tempDir.resolve("dashboard-empty-progress.db");
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                dbPath,
+                new AppDataPathResolver(),
+                Clock.system(ApplicationContainer.DEFAULT_TIMEZONE)
+        )) {
+            Parent root = runOnFxThread(() -> {
+                container.getThemeManager().setTheme("dark");
+                container.getLocalizationManager().setLanguage("vi");
+                MainShellController controller = new MainShellController(container);
+                FXMLLoader loader = new FXMLLoader(
+                        MainShellController.class.getResource("/fxml/main-shell.fxml"));
+                loader.setControllerFactory(type -> controller);
+                Parent loadedRoot = loader.load();
+                Scene scene = new Scene(loadedRoot, 1280, 720);
+                container.getThemeManager().registerScene(scene);
+                return loadedRoot;
+            });
+
+            waitUntil(() -> runOnFxThread(() -> {
+                root.applyCss();
+                root.layout();
+                Label progressText = (Label) root.lookup("#focusProgressTextLabel");
+                return progressText != null && progressText.getText().contains("0 / 0");
+            }));
+
+            runOnFxThread(() -> {
+                ProgressBar focusProgressBar = (ProgressBar) root.lookup("#focusProgressBar");
+                assertNotNull(focusProgressBar, "focusProgressBar must exist on Dashboard");
+                assertEquals(
+                        0.0,
+                        focusProgressBar.getProgress(),
+                        0.0001,
+                        "Empty 0 / 0 Dashboard state must render 0 percent progress bar"
+                );
+                return null;
+            });
         }
     }
 

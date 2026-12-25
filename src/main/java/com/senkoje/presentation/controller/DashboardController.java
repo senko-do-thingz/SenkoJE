@@ -347,15 +347,32 @@ public class DashboardController implements RefreshableView {
                 && titleLabel.getScene().getWindow().isShowing();
     }
 
+    /**
+     * Tính tỷ lệ tiến độ ôn tập trong ngày (0.0 đến 1.0):
+     * luôn trả về 0.0 khi chưa ôn thẻ nào hôm nay để tránh thanh tiến độ đầy 100% ở trạng thái trống 0 / 0.
+     *
+     * @param reviewedToday số thẻ đã ôn hôm nay
+     * @param dueToday số thẻ còn đến hạn hôm nay
+     * @return giá trị tiến độ nằm trong đoạn [0.0, 1.0]
+     */
+    public static double calculateTodayFocusProgress(int reviewedToday, int dueToday) {
+        int safeReviewed = Math.max(0, reviewedToday);
+        int safeDue = Math.max(0, dueToday);
+        if (safeReviewed == 0) {
+            return 0.0;
+        }
+        if (safeDue == 0) {
+            return 1.0;
+        }
+        return Math.min(1.0, (double) safeReviewed / (safeReviewed + safeDue));
+    }
+
     private void renderTodayFocus(DashboardSummary summary, boolean animate) {
         int reviewedToday = Math.max(0, summary.reviewsCompletedToday());
         int dueToday = Math.max(0, summary.cardsDueToday());
         int newAvailable = Math.max(0, summary.newCardsAvailable());
-        int dailyGoal = Math.max(1, reviewedToday + dueToday);
 
-        double progress = (reviewedToday == 0 && dueToday == 0)
-                ? (newAvailable > 0 ? 0.0 : 1.0)
-                : Math.min(1.0, (double) reviewedToday / dailyGoal);
+        double progress = calculateTodayFocusProgress(reviewedToday, dueToday);
 
         focusProgressTextLabel.setText(localizationManager.get(
                 "dashboard.focus.progress", reviewedToday, reviewedToday + dueToday));

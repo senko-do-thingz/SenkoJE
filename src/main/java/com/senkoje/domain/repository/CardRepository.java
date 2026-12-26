@@ -7,6 +7,7 @@ import com.senkoje.domain.model.CardType;
 import com.senkoje.domain.model.ReviewState;
 import java.time.Instant;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 /**
@@ -58,6 +59,18 @@ public interface CardRepository {
     List<Card> search(Long deckId, String query, CardType cardType, Boolean suspended);
 
     /**
+     * Tìm kiếm và lọc thẻ theo bộ thẻ, từ khóa, loại thẻ, trạng thái tạm ngưng và trạng thái đánh dấu sao.
+     *
+     * @param deckId mã bộ thẻ cần lọc (có thể null)
+     * @param query từ khóa tìm kiếm trên nội dung chính, cách đọc, nghĩa và ghi chú (có thể null)
+     * @param cardType loại thẻ cần lọc (có thể null)
+     * @param suspended trạng thái tạm ngưng cần lọc (có thể null)
+     * @param starred trạng thái đánh dấu sao cần lọc (có thể null)
+     * @return danh sách thẻ phù hợp
+     */
+    List<Card> search(Long deckId, String query, CardType cardType, Boolean suspended, Boolean starred);
+
+    /**
      * Cập nhật thông tin cốt lõi của một thẻ đã tồn tại.
      *
      * @param card thẻ cần cập nhật
@@ -76,6 +89,26 @@ public interface CardRepository {
     boolean setSuspended(long cardId, boolean suspended, Instant updatedAt);
 
     /**
+     * Thay đổi trạng thái đánh dấu sao của một thẻ học tập.
+     *
+     * @param cardId mã thẻ
+     * @param starred true để đánh dấu sao, false để bỏ đánh dấu sao
+     * @param updatedAt thời điểm cập nhật
+     * @return true nếu thẻ tồn tại và đã được cập nhật
+     */
+    boolean setStarred(long cardId, boolean starred, Instant updatedAt);
+
+    /**
+     * Thay đổi trạng thái đánh dấu sao hàng loạt cho nhiều thẻ trong một giao dịch nguyên tử.
+     *
+     * @param cardIds danh sách mã thẻ cần cập nhật
+     * @param starred true để đánh dấu sao, false để bỏ đánh dấu sao
+     * @param updatedAt thời điểm cập nhật
+     * @return số lượng thẻ đã được cập nhật thành công
+     */
+    int setStarredBatch(List<Long> cardIds, boolean starred, Instant updatedAt);
+
+    /**
      * Xóa thẻ theo mã định danh.
      *
      * @param cardId mã thẻ cần xóa
@@ -90,6 +123,15 @@ public interface CardRepository {
      * @return danh sách nghĩa bổ sung
      */
     List<CardMeaning> findMeaningsByCardId(long cardId);
+
+    /**
+     * Nạp hàng loạt toàn bộ nghĩa bổ sung của các thẻ thuộc một bộ thẻ theo dạng bản đồ theo mã thẻ.
+     * Chỉ chứa các mã thẻ có ít nhất một nghĩa bổ sung.
+     *
+     * @param deckId mã bộ thẻ
+     * @return bản đồ ánh xạ từ mã thẻ sang danh sách nghĩa bổ sung theo thứ tự hiển thị tăng dần
+     */
+    Map<Long, List<CardMeaning>> findMeaningsByDeckId(long deckId);
 
     /**
      * Thay thế toàn bộ danh sách nghĩa bổ sung của một thẻ trong một giao dịch nguyên tử.
@@ -107,6 +149,15 @@ public interface CardRepository {
      * @return danh sách câu ví dụ
      */
     List<CardExample> findExamplesByCardId(long cardId);
+
+    /**
+     * Nạp hàng loạt toàn bộ câu ví dụ của các thẻ thuộc một bộ thẻ theo dạng bản đồ theo mã thẻ.
+     * Chỉ chứa các mã thẻ có ít nhất một câu ví dụ.
+     *
+     * @param deckId mã bộ thẻ
+     * @return bản đồ ánh xạ từ mã thẻ sang danh sách câu ví dụ theo thứ tự hiển thị tăng dần
+     */
+    Map<Long, List<CardExample>> findExamplesByDeckId(long deckId);
 
     /**
      * Thay thế toàn bộ danh sách câu ví dụ của một thẻ trong một giao dịch nguyên tử.

@@ -12,7 +12,9 @@ import java.sql.SQLException;
 import java.sql.Types;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -132,6 +134,31 @@ public class SqliteReviewStateRepository implements ReviewStateRepository {
                 try (ResultSet rs = ps.executeQuery()) {
                     while (rs.next()) {
                         results.add(mapReviewState(rs));
+                    }
+                }
+            }
+            return results;
+        });
+    }
+
+    @Override
+    public Map<Long, ReviewState> findByDeckId(long deckId) {
+        String sql = """
+                SELECT rs.card_id, rs.state, rs.stability, rs.difficulty, rs.step, rs.due_at, rs.last_reviewed_at,
+                       rs.scheduled_days, rs.elapsed_days, rs.repetitions, rs.lapses, rs.updated_at
+                FROM review_states rs
+                INNER JOIN cards c ON c.id = rs.card_id
+                WHERE c.deck_id = ?
+                ORDER BY rs.card_id ASC
+                """;
+        return transactionExecutor.executeRead("find review states by deck id", connection -> {
+            Map<Long, ReviewState> results = new LinkedHashMap<>();
+            try (PreparedStatement ps = connection.prepareStatement(sql)) {
+                ps.setLong(1, deckId);
+                try (ResultSet rs = ps.executeQuery()) {
+                    while (rs.next()) {
+                        ReviewState state = mapReviewState(rs);
+                        results.put(state.cardId(), state);
                     }
                 }
             }

@@ -227,8 +227,8 @@ public class AtomicDeckImporter {
         String insertCardSql = """
                 INSERT INTO cards (
                     deck_id, card_type, term, reading, meaning, part_of_speech,
-                    level, extra_data, notes, suspended, created_at, updated_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?)
+                    level, extra_data, notes, suspended, starred, created_at, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?)
                 """;
         long cardId;
         try (PreparedStatement ps = connection.prepareStatement(insertCardSql, Statement.RETURN_GENERATED_KEYS)) {
@@ -241,8 +241,9 @@ public class AtomicDeckImporter {
             ps.setString(7, card.level() != null ? card.level().code() : null);
             ps.setString(8, CardExtraDataCodec.toJson(card.extraData()));
             ps.setString(9, card.notes());
-            ps.setString(10, now.toString());
+            ps.setInt(10, card.starred() ? 1 : 0);
             ps.setString(11, now.toString());
+            ps.setString(12, now.toString());
             ps.executeUpdate();
             try (ResultSet rs = ps.getGeneratedKeys()) {
                 if (!rs.next()) {
@@ -318,10 +319,13 @@ public class AtomicDeckImporter {
             ImportCandidateCard card,
             Instant now
     ) throws SQLException {
+        // Giữ nguyên cờ starred = 1 của thẻ hiện có nếu dữ liệu ghi đè không đánh dấu sao tường minh
         String updateCardSql = """
                 UPDATE cards
                 SET reading = ?, meaning = ?, part_of_speech = ?, level = ?,
-                    extra_data = ?, notes = ?, updated_at = ?
+                    extra_data = ?, notes = ?,
+                    starred = CASE WHEN ? = 1 THEN 1 ELSE starred END,
+                    updated_at = ?
                 WHERE deck_id = ? AND LOWER(term) = LOWER(?)
                 """;
         try (PreparedStatement ps = connection.prepareStatement(updateCardSql)) {
@@ -331,9 +335,10 @@ public class AtomicDeckImporter {
             ps.setString(4, card.level() != null ? card.level().code() : null);
             ps.setString(5, CardExtraDataCodec.toJson(card.extraData()));
             ps.setString(6, card.notes());
-            ps.setString(7, now.toString());
-            ps.setLong(8, deckId);
-            ps.setString(9, card.term());
+            ps.setInt(7, card.starred() ? 1 : 0);
+            ps.setString(8, now.toString());
+            ps.setLong(9, deckId);
+            ps.setString(10, card.term());
             ps.executeUpdate();
         }
     }

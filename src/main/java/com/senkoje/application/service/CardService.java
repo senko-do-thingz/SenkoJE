@@ -88,6 +88,7 @@ public class CardService {
                 extraData,
                 notes,
                 false,
+                false,
                 now,
                 now
         );
@@ -132,6 +133,7 @@ public class CardService {
             String notes
     ) {
         Card existing = requireCard(cardId);
+        // Giữ nguyên tường minh cả trạng thái suspended lẫn starred khi chỉnh sửa nội dung thẻ
         Card updated = new Card(
                 existing.id(),
                 existing.deckId(),
@@ -144,6 +146,7 @@ public class CardService {
                 extraData,
                 notes,
                 existing.suspended(),
+                existing.starred(),
                 existing.createdAt(),
                 clock.instant()
         );
@@ -215,6 +218,20 @@ public class CardService {
     }
 
     /**
+     * Tìm kiếm và lọc thẻ theo bộ thẻ, từ khóa, loại thẻ, trạng thái tạm ngưng và đánh dấu sao.
+     *
+     * @param deckId mã bộ thẻ cần lọc (có thể null)
+     * @param query từ khóa tìm kiếm (có thể null)
+     * @param cardType loại thẻ cần lọc (có thể null)
+     * @param suspended cờ tạm ngưng cần lọc (có thể null)
+     * @param starred cờ đánh dấu sao cần lọc (có thể null)
+     * @return danh sách thẻ phù hợp
+     */
+    public List<Card> searchCards(Long deckId, String query, CardType cardType, Boolean suspended, Boolean starred) {
+        return cardRepository.search(deckId, query, cardType, suspended, starred);
+    }
+
+    /**
      * Tạm ngưng thẻ để không xuất hiện trong các phiên ôn tập tiếp theo.
      *
      * @param cardId mã thẻ
@@ -232,6 +249,28 @@ public class CardService {
      */
     public boolean unsuspendCard(long cardId) {
         return cardRepository.setSuspended(cardId, false, clock.instant());
+    }
+
+    /**
+     * Cập nhật trạng thái đánh dấu sao cho một thẻ học tập.
+     *
+     * @param cardId mã thẻ
+     * @param starred true để đánh dấu sao, false để bỏ đánh dấu sao
+     * @return true nếu thẻ tồn tại và đã được cập nhật
+     */
+    public boolean setStarred(long cardId, boolean starred) {
+        return cardRepository.setStarred(cardId, starred, clock.instant());
+    }
+
+    /**
+     * Cập nhật hàng loạt trạng thái đánh dấu sao cho danh sách thẻ trong một giao dịch nguyên tử.
+     *
+     * @param cardIds danh sách mã thẻ
+     * @param starred true để đánh dấu sao, false để bỏ đánh dấu sao
+     * @return số lượng thẻ đã được cập nhật
+     */
+    public int setStarredBatch(List<Long> cardIds, boolean starred) {
+        return cardRepository.setStarredBatch(cardIds, starred, clock.instant());
     }
 
     /**

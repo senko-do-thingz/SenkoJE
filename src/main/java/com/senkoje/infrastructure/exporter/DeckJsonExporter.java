@@ -185,7 +185,8 @@ public class DeckJsonExporter {
                     card.notes(),
                     effectiveExtraData,
                     meaningItems.isEmpty() ? null : meaningItems,
-                    exampleItems.isEmpty() ? null : exampleItems
+                    exampleItems.isEmpty() ? null : exampleItems,
+                    card.starred()
             ));
         }
 

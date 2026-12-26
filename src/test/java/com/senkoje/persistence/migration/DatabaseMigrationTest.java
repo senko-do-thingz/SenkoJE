@@ -19,7 +19,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * Kiểm thử việc áp dụng đầy đủ 8 kịch bản di trú Flyway, chỉ mục, bảng ảo FTS5 và ràng buộc khóa ngoại trên SQLite.
+ * Kiểm thử việc áp dụng đầy đủ các kịch bản di trú Flyway, chỉ mục, bảng ảo FTS5 và ràng buộc khóa ngoại trên SQLite.
  */
 class DatabaseMigrationTest {
 
@@ -33,12 +33,13 @@ class DatabaseMigrationTest {
 
         MigrateResult result = migrator.migrate();
         assertTrue(result.success);
-        assertEquals(11, result.migrationsExecuted);
-        assertEquals("11", result.targetSchemaVersion);
+        assertEquals(12, result.migrationsExecuted);
+        assertEquals("12", result.targetSchemaVersion);
 
         Set<String> tables = new HashSet<>();
         Set<String> indexes = new HashSet<>();
         Set<String> kanjiCacheColumns = new HashSet<>();
+        Set<String> cardsColumns = new HashSet<>();
         try (Connection connection = manager.openConnection();
              Statement statement = connection.createStatement()) {
             try (ResultSet rs = statement.executeQuery(
@@ -58,7 +59,15 @@ class DatabaseMigrationTest {
                     kanjiCacheColumns.add(rs.getString("name"));
                 }
             }
+            try (ResultSet rs = statement.executeQuery("PRAGMA table_info(cards)")) {
+                while (rs.next()) {
+                    cardsColumns.add(rs.getString("name"));
+                }
+            }
         }
+
+        // Xác minh cột starred từ V12 đã có trong bảng cards
+        assertTrue(cardsColumns.contains("starred"));
 
         // Xác minh 6 cột mở rộng của V11 đã có đầy đủ trong bảng kanji_cache
         assertTrue(kanjiCacheColumns.containsAll(Set.of(
@@ -87,13 +96,16 @@ class DatabaseMigrationTest {
                 "radical_progress",
                 "dictionary_entries_fts",
                 "installed_curriculum_packs",
-                "dictionary_online_cache"
+                "dictionary_online_cache",
+                "practice_sessions",
+                "card_learn_progress"
         )));
 
-        // Xác minh các chỉ mục cốt lõi cho thẻ, lịch ôn tập FSRS-6 và từ điển ngoại tuyến
+        // Xác minh các chỉ mục cốt lõi cho thẻ, lịch ôn tập FSRS-6, từ điển ngoại tuyến và bảng luyện tập V12
         assertTrue(indexes.containsAll(Set.of(
                 "idx_cards_deck_id",
                 "idx_cards_type",
+                "idx_cards_deck_starred",
                 "idx_review_due",
                 "idx_review_state",
                 "idx_review_logs_card_date",
@@ -107,7 +119,10 @@ class DatabaseMigrationTest {
                 "idx_dictionary_entries_language_collapsed_kana",
                 "idx_dictionary_entries_language_compact_romaji",
                 "idx_installed_curriculum_packs_deck_id",
-                "idx_dictionary_online_cache_lang_query"
+                "idx_dictionary_online_cache_lang_query",
+                "idx_practice_sessions_lang_completed",
+                "idx_practice_sessions_deck_mode",
+                "idx_practice_sessions_match_best"
         )));
     }
 

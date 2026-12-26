@@ -1,5 +1,6 @@
 package com.senkoje.infrastructure.exporter;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.senkoje.application.dto.CardExtraData;
@@ -79,8 +80,34 @@ public final class DeckExportPackage {
             @JsonProperty("notes") String notes,
             @JsonProperty("extra_data") CardExtraData extraData,
             @JsonProperty("meanings") List<MeaningItem> meanings,
-            @JsonProperty("examples") List<ExampleItem> examples
+            @JsonProperty("examples") List<ExampleItem> examples,
+            @JsonProperty("starred") Boolean starred
     ) {
+
+        /**
+         * Hàm khởi tạo chuẩn được đánh dấu JsonCreator để Jackson giải tuần tự hóa an toàn khi trường starred vắng mặt.
+         */
+        @JsonCreator
+        public CardItem {
+        }
+
+        /**
+         * Hàm khởi tạo tương thích ngược cho mã nguồn cũ chưa truyền trường starred (mặc định null).
+         */
+        public CardItem(
+                String term,
+                String reading,
+                String meaning,
+                String cardType,
+                String level,
+                String partOfSpeech,
+                String notes,
+                CardExtraData extraData,
+                List<MeaningItem> meanings,
+                List<ExampleItem> examples
+        ) {
+            this(term, reading, meaning, cardType, level, partOfSpeech, notes, extraData, meanings, examples, null);
+        }
     }
 
     /**

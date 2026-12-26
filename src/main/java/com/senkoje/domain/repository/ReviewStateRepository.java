@@ -4,6 +4,7 @@ import com.senkoje.domain.model.CardState;
 import com.senkoje.domain.model.ReviewState;
 import java.time.Instant;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 /**
@@ -44,6 +45,14 @@ public interface ReviewStateRepository {
      * @return danh sách trạng thái tương ứng
      */
     List<ReviewState> findByState(CardState state);
+
+    /**
+     * Nạp hàng loạt toàn bộ trạng thái lập lịch FSRS-6 của các thẻ thuộc một bộ thẻ theo dạng bản đồ theo mã thẻ.
+     *
+     * @param deckId mã bộ thẻ
+     * @return bản đồ ánh xạ từ mã thẻ sang trạng thái ôn tập tương ứng
+     */
+    Map<Long, ReviewState> findByDeckId(long deckId);
 
     /**
      * Lưu mới hoặc cập nhật trạng thái lập lịch hiện tại của thẻ mà không xóa review_logs.

@@ -335,7 +335,7 @@ public class SqliteDeckRepository implements DeckRepository {
             Instant now
     ) throws SQLException {
         String selectCardsSql = """
-                SELECT id, card_type, term, reading, meaning, part_of_speech, level, extra_data, notes, suspended
+                SELECT id, card_type, term, reading, meaning, part_of_speech, level, extra_data, notes, suspended, starred
                 FROM cards
                 WHERE deck_id = ?
                 ORDER BY id ASC
@@ -343,9 +343,9 @@ public class SqliteDeckRepository implements DeckRepository {
         String insertCardSql = """
                 INSERT INTO cards (
                     deck_id, card_type, term, reading, meaning, part_of_speech, level,
-                    extra_data, notes, suspended, created_at, updated_at
+                    extra_data, notes, suspended, starred, created_at, updated_at
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """;
         String copyMeaningsSql = """
                 INSERT INTO card_meanings (card_id, language_code, meaning, display_order)
@@ -389,8 +389,10 @@ public class SqliteDeckRepository implements DeckRepository {
                     setNullableString(insertCard, 8, rs.getString("extra_data"));
                     setNullableString(insertCard, 9, rs.getString("notes"));
                     insertCard.setInt(10, rs.getInt("suspended"));
-                    insertCard.setString(11, now.toString());
+                    // Bảo toàn cờ đánh dấu sao khi nhân bản bộ thẻ trong khi vẫn đặt lại trạng thái học FSRS-6 mới
+                    insertCard.setInt(11, rs.getInt("starred"));
                     insertCard.setString(12, now.toString());
+                    insertCard.setString(13, now.toString());
                     insertCard.executeUpdate();
 
                     long newCardId;

@@ -274,6 +274,9 @@ public class DeckJsonImporter {
             }
         }
 
+        // Đọc cờ đánh dấu sao tùy chọn để tương thích ngược với tệp JSON phiên bản 1.0 cũ không có trường starred
+        boolean starred = node.path("starred").asBoolean(false);
+
         ImportCandidateCard candidateCard = new ImportCandidateCard(
                 term,
                 reading,
@@ -284,7 +287,8 @@ public class DeckJsonImporter {
                 notes,
                 extraData,
                 meanings,
-                examples
+                examples,
+                starred
         );
 
         String normalizedTerm = term.toLowerCase(Locale.ROOT);

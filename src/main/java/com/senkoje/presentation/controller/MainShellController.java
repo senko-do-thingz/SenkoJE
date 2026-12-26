@@ -3,6 +3,7 @@ package com.senkoje.presentation.controller;
 import com.senkoje.app.ApplicationContainer;
 import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.domain.practice.PracticeMode;
+import com.senkoje.presentation.controller.study.FreeFlashcardController;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.NavigationSection;
 import com.senkoje.presentation.navigation.RefreshableView;
@@ -332,6 +333,31 @@ public class MainShellController {
         }
     }
 
+    private void registerFreeFlashcardsMode(StudyWorkspaceController studyController) {
+        studyController.registerPracticeMode(PracticeMode.FREE_FLASHCARD, (request, onReturnToLauncher) -> {
+            FreeFlashcardController freeFlashcardController = new FreeFlashcardController(
+                    container.getPracticeSessionService(),
+                    container.getDeckService(),
+                    container.getCardService(),
+                    container.getTtsManager(),
+                    container.getKanjiLookupService(),
+                    container.getDictionaryLookupService(),
+                    container.getRadicalService(),
+                    container.getFuriganaSegmentBuilder(),
+                    localizationManager,
+                    container.getThemeManager(),
+                    container.getBackgroundTaskExecutor(),
+                    container.getClock(),
+                    onReturnToLauncher,
+                    () -> studyController.isPracticeModeRegistered(PracticeMode.LEARN),
+                    deckId -> studyController.openStudyForDeck(deckId, PracticeMode.LEARN)
+            );
+            loadFxml("/fxml/study-free-flashcard-pane.fxml", freeFlashcardController);
+            freeFlashcardController.startSession(request);
+            return freeFlashcardController;
+        });
+    }
+
     /**
      * Thuộc tính chỉ đọc cho biết thanh bên đang thu gọn hay mở rộng.
      *
@@ -521,6 +547,7 @@ public class MainShellController {
                 studyController.setDictionaryLookupService(container.getDictionaryLookupService());
                 studyController.setRadicalService(container.getRadicalService());
                 studyController.setCardService(container.getCardService());
+                registerFreeFlashcardsMode(studyController);
                 yield loadFxml("/fxml/study-workspace-view.fxml", studyController);
             }
             case READING_SANDBOX -> {

@@ -74,6 +74,11 @@ public class SenkoJeApplication extends Application {
             primaryStage.setMaximized(windowPrefs.maximized());
 
             primaryStage.setOnCloseRequest(event -> {
+                // Kiểm tra xác nhận và lưu phiên học đang chạy trước khi đóng cửa sổ ứng dụng (Hợp đồng 5)
+                if (!shellController.requestCloseActiveSession()) {
+                    event.consume();
+                    return;
+                }
                 saveWindowPreferencesAsync(primaryStage);
                 KanjiDetailDialog.closeAllOpenDialogs();
                 RadicalDetailWindow.closeAllOpenWindows();

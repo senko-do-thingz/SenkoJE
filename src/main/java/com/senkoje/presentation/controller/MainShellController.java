@@ -2,6 +2,7 @@ package com.senkoje.presentation.controller;
 
 import com.senkoje.app.ApplicationContainer;
 import com.senkoje.domain.model.TargetLanguage;
+import com.senkoje.domain.practice.PracticeMode;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.NavigationSection;
 import com.senkoje.presentation.navigation.RefreshableView;
@@ -235,6 +236,7 @@ public class MainShellController {
 
     /**
      * Điều hướng đến một khu vực chức năng trong khung chính, áp dụng hiệu ứng chuyển cảnh và làm mới dữ liệu.
+     * Khi rời khỏi Không gian ôn tập, sẽ kiểm tra xác nhận thoát phiên học an toàn (Hợp đồng 5).
      *
      * @param section mục điều hướng cần mở
      */
@@ -242,9 +244,8 @@ public class MainShellController {
         Objects.requireNonNull(section, "section must not be null");
         NavigationSection previous = activeSection.get();
         if (previous == NavigationSection.STUDY && section != NavigationSection.STUDY) {
-            LoadedView studyView = loadedViews.get(NavigationSection.STUDY);
-            if (studyView != null && studyView.controller() instanceof StudyWorkspaceController studyController) {
-                studyController.finishActiveSessionIfNeeded();
+            if (!requestCloseActiveSession()) {
+                return;
             }
         }
         LoadedView view = loadedViews.computeIfAbsent(section, this::loadSectionView);
@@ -269,16 +270,53 @@ public class MainShellController {
     }
 
     /**
-     * Chuyển đến Không gian ôn tập và bắt đầu ngay phiên học cho bộ thẻ được chọn.
+     * Yêu cầu đóng phiên học đang hoạt động trong Không gian ôn tập (nếu có) trước khi điều hướng
+     * hoặc đóng cửa sổ ứng dụng.
+     *
+     * @return true nếu được phép đóng hoặc không có phiên đang chạy; false nếu người dùng hủy bỏ
+     */
+    public boolean requestCloseActiveSession() {
+        LoadedView studyView = loadedViews.get(NavigationSection.STUDY);
+        if (studyView != null && studyView.controller() instanceof StudyWorkspaceController studyController) {
+            return studyController.requestCloseActiveSession();
+        }
+        return true;
+    }
+
+    /**
+     * Chuyển đến Không gian ôn tập và bắt đầu ngay phiên học FSRS-6 cho bộ thẻ được chọn.
      *
      * @param deckId mã bộ thẻ cần ôn tập
      */
     public void openStudyForDeck(long deckId) {
+        openStudyForDeck(Long.valueOf(deckId), null);
+    }
+
+    /**
+     * Chuyển đến Không gian ôn tập và liên kết sâu vào một bộ thẻ theo chế độ FSRS-6 hoặc chế độ luyện tập chỉ định.
+     *
+     * @param deckId mã bộ thẻ cần học (có thể null với các chế độ hỗ trợ toàn bộ bộ thẻ)
+     * @param mode chế độ luyện tập mong muốn (null để mở chế độ ôn tập FSRS-6)
+     */
+    public void openStudyForDeck(Long deckId, PracticeMode mode) {
         navigateTo(NavigationSection.STUDY);
         LoadedView studyView = loadedViews.get(NavigationSection.STUDY);
         if (studyView != null && studyView.controller() instanceof StudyWorkspaceController studyController) {
-            studyController.startStudyForDeck(deckId);
+            studyController.openStudyForDeck(deckId, mode);
         }
+    }
+
+    /**
+     * Trả về bộ điều khiển Không gian ôn tập nếu màn hình này đã được nạp.
+     *
+     * @return bộ điều khiển StudyWorkspaceController hoặc null nếu chưa nạp
+     */
+    public StudyWorkspaceController getStudyWorkspaceController() {
+        LoadedView studyView = loadedViews.get(NavigationSection.STUDY);
+        if (studyView != null && studyView.controller() instanceof StudyWorkspaceController studyController) {
+            return studyController;
+        }
+        return null;
     }
 
     /**

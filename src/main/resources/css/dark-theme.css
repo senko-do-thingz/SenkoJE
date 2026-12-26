@@ -3995,3 +3995,213 @@
 .bulk-editor-saving-indicator {
     -fx-progress-color: -senko-accent;
 }
+
+
+/* Bộ định tuyến chế độ học, cấu hình phạm vi/chiều gợi ý, nút gắn sao và Dictation nâng cao (Chế độ tối) */
+.study-launcher-scroll,
+.study-launcher-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+
+.study-submode-bar {
+    -fx-background-color: rgba(255, 255, 255, 0.03);
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-padding: 3;
+}
+
+.study-submode-pill {
+    -fx-background-color: transparent;
+    -fx-text-fill: -senko-text-secondary;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-padding: 6 12 6 12;
+    -fx-background-radius: 7;
+    -fx-border-radius: 7;
+    -fx-border-color: transparent;
+    -fx-cursor: hand;
+}
+
+.study-submode-pill:hover {
+    -fx-text-fill: -senko-text-primary;
+}
+
+.study-submode-pill:selected {
+    -fx-background-color: rgba(255, 107, 157, 0.22);
+    -fx-border-color: rgba(255, 107, 157, 0.48);
+    -fx-text-fill: #FFD1E1;
+    -fx-font-weight: bold;
+}
+
+.study-submode-pill:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.study-mode-pill-coming-soon {
+    -fx-opacity: 0.72;
+}
+
+.study-mode-pill-coming-soon:selected {
+    -fx-opacity: 1.0;
+}
+
+.study-launcher-config-box {
+    -fx-background-color: rgba(20, 17, 32, 0.65);
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 11;
+    -fx-background-radius: 11;
+    -fx-padding: 10 12 10 12;
+}
+
+.study-config-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+.study-config-pill {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-text-fill: -senko-text-secondary;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 4 11 4 11;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.study-config-pill:hover {
+    -fx-border-color: rgba(255, 107, 157, 0.45);
+    -fx-text-fill: -senko-text-primary;
+}
+
+.study-config-pill:selected {
+    -fx-background-color: rgba(255, 107, 157, 0.22);
+    -fx-border-color: #FF6B9D;
+    -fx-text-fill: #FFD6E5;
+    -fx-font-weight: bold;
+}
+
+.study-config-pill:disabled {
+    -fx-opacity: 0.42;
+    -fx-cursor: default;
+}
+
+.study-config-pill:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.launcher-deck-row-disabled {
+    -fx-opacity: 0.46;
+    -fx-cursor: default;
+}
+
+.study-deck-stat-badge {
+    -fx-background-color: rgba(255, 255, 255, 0.06);
+    -fx-border-color: -senko-border;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+.study-deck-star-badge {
+    -fx-background-color: rgba(245, 158, 11, 0.18);
+    -fx-border-color: rgba(245, 158, 11, 0.48);
+    -fx-text-fill: #FCD34D;
+}
+
+.study-star-button {
+    -fx-padding: 6 12 6 12;
+}
+
+.study-star-icon-outline {
+    -fx-fill: transparent;
+    -fx-stroke: -senko-text-secondary;
+    -fx-stroke-width: 2.0;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.study-star-icon-filled {
+    -fx-fill: #FBBF24;
+    -fx-stroke: #F59E0B;
+    -fx-stroke-width: 1.6;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.study-star-button-active {
+    -fx-background-color: rgba(245, 158, 11, 0.18);
+    -fx-border-color: rgba(251, 191, 36, 0.58);
+    -fx-text-fill: #FDE68A;
+    -fx-font-weight: bold;
+}
+
+.study-star-button-active:hover {
+    -fx-background-color: rgba(245, 158, 11, 0.28);
+    -fx-border-color: #FBBF24;
+}
+
+.study-audio-first-toggle {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-text-fill: -senko-text-secondary;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-padding: 6 12 6 12;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.study-audio-first-toggle:hover {
+    -fx-border-color: rgba(255, 107, 157, 0.48);
+    -fx-text-fill: -senko-text-primary;
+}
+
+.study-audio-first-toggle:selected {
+    -fx-background-color: rgba(255, 107, 157, 0.24);
+    -fx-border-color: #FF6B9D;
+    -fx-text-fill: #FFD6E5;
+    -fx-font-weight: bold;
+}
+
+.study-audio-first-toggle:disabled {
+    -fx-opacity: 0.45;
+    -fx-cursor: default;
+}
+
+.study-audio-first-toggle:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.study-hint-button {
+    -fx-padding: 8 12 8 12;
+}
+
+.study-dictation-hint-label {
+    -fx-background-color: rgba(245, 158, 11, 0.14);
+    -fx-border-color: rgba(245, 158, 11, 0.42);
+    -fx-border-width: 1;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-padding: 7 12 7 12;
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-size: 13.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FDE68A;
+}
+
+.study-override-button {
+    -fx-font-size: 12px;
+    -fx-padding: 5 11 5 11;
+}

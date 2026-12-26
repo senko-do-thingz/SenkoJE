@@ -1,10 +1,6 @@
 package com.senkoje.presentation.controller;
 
-import com.senkoje.application.dto.CardExtraData;
-import com.senkoje.application.dto.StudyCardItem;
 import com.senkoje.application.dto.StudySessionSnapshot;
-import com.senkoje.application.dto.StudySessionStatus;
-import com.senkoje.application.dto.TypingPreferences;
 import com.senkoje.application.service.AppSettingsService;
 import com.senkoje.application.service.CardService;
 import com.senkoje.application.service.DeckService;
@@ -12,54 +8,54 @@ import com.senkoje.application.service.DictionaryLookupService;
 import com.senkoje.application.service.KanjiLookupService;
 import com.senkoje.application.service.RadicalService;
 import com.senkoje.application.service.StudySessionService;
-import com.senkoje.domain.fsrs.SchedulingResult;
 import com.senkoje.domain.model.Card;
-import com.senkoje.domain.model.CardExample;
-import com.senkoje.domain.model.CardMeaning;
-import com.senkoje.domain.model.CardType;
 import com.senkoje.domain.model.Deck;
-import com.senkoje.domain.model.ReviewRating;
 import com.senkoje.domain.model.TargetLanguage;
-import com.senkoje.domain.service.TypingEvaluationOptions;
+import com.senkoje.domain.practice.CardScope;
+import com.senkoje.domain.practice.PracticeMode;
+import com.senkoje.domain.practice.PromptDirection;
 import com.senkoje.domain.service.TypingEvaluationResult;
-import com.senkoje.domain.service.TypingEvaluator;
 import com.senkoje.infrastructure.tts.TtsManager;
-import com.senkoje.infrastructure.tts.TtsPlaybackResult;
-import com.senkoje.presentation.component.TtsSpeedSelector;
+import com.senkoje.infrastructure.tts.TtsVoice;
+import com.senkoje.presentation.controller.study.FsrsStudyPaneController;
+import com.senkoje.presentation.controller.study.PracticeLaunchRequest;
+import com.senkoje.presentation.controller.study.PracticeModeLauncher;
+import com.senkoje.presentation.controller.study.StudyModePane;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.RefreshableView;
 import com.senkoje.presentation.theme.MotionHelper;
 import com.senkoje.presentation.theme.SakuraHoverEffectHelper;
-import com.senkoje.presentation.theme.SelectableTextHelper;
+import com.senkoje.presentation.theme.SmoothScrollHelper;
 import com.senkoje.presentation.theme.ThemeManager;
 import com.senkoje.presentation.theme.VectorIconHelper;
 import com.senkoje.presentation.theme.VectorIconHelper.Icon;
 import com.senkoje.presentation.util.BackgroundTaskExecutor;
 import com.senkoje.presentation.util.DialogHelper;
-import com.senkoje.presentation.util.StudyIntervalFormatter;
-import com.senkoje.presentation.view.KanjiDetailDialog;
-import java.time.Duration;
+import java.io.IOException;
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import javafx.animation.Animation;
-import javafx.animation.KeyFrame;
-import javafx.animation.Timeline;
+import javafx.application.Platform;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
-import javafx.scene.control.TextField;
 import javafx.scene.control.TextInputControl;
+import javafx.scene.control.Toggle;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.control.Tooltip;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
@@ -68,9 +64,11 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Window;
 
 /**
- * Bộ điều khiển Không gian ôn tập thẻ ghi nhớ tối giản:
- * hiển thị từng thẻ một theo mẫu Vocabulary/Phrase/Grammar, xem trước khoảng cách FSRS-6,
- * hỗ trợ phím tắt Space, 1-4, R, Esc, tạm dừng/tiếp tục và bảo toàn tiến độ phiên học.
+ * Bộ điều phối Không gian ôn tập dạng bộ định tuyến mỏng (Mode Router):
+ * hiển thị màn hình chọn chế độ, phạm vi thẻ, chiều gợi ý và bộ thẻ,
+ * nạp động khung chế độ tương ứng (FSRS-6 hoặc các chế độ luyện tập đã đăng ký),
+ * áp đặt giới hạn một bộ thẻ cho Learn/Test/Match (Hợp đồng 5),
+ * bảo vệ phím tắt khi tiêu điểm nằm trong ô nhập văn bản và điều phối thoát phiên an toàn.
  */
 public class StudyWorkspaceController implements RefreshableView {
 
@@ -86,28 +84,32 @@ public class StudyWorkspaceController implements RefreshableView {
     private final ThemeManager themeManager;
     private final BackgroundTaskExecutor backgroundTaskExecutor;
     private final Runnable onNavigateDashboard;
-    private final TypingEvaluator typingEvaluator = new TypingEvaluator();
 
+    private final Map<PracticeMode, PracticeModeLauncher> practiceLaunchers = new EnumMap<>(PracticeMode.class);
+    private final ToggleGroup primaryModeGroup = new ToggleGroup();
+    private final ToggleGroup launcherModeGroup = new ToggleGroup();
+    private final ToggleGroup cardScopeGroup = new ToggleGroup();
+    private final ToggleGroup promptDirectionGroup = new ToggleGroup();
+
+    private FsrsStudyPaneController fsrsStudyPaneController;
+    private StudyModePane activePane;
     private List<DeckOption> availableDecks = List.of();
     private DeckOption selectedLauncherDeck;
-    private final ToggleGroup launcherModeGroup = new ToggleGroup();
-    private StudySessionSnapshot currentSnapshot;
-    private boolean answerRevealed = false;
-    private boolean submittingReview = false;
-    private boolean exitPendingAfterSubmit = false;
-    private long ttsPlaybackGeneration = 0L;
+    private PracticeMode selectedPracticeMode = null;
+    private CardScope selectedScope = CardScope.FSRS_DUE;
+    private PromptDirection selectedDirection = PromptDirection.TERM_TO_MEANING;
+    private TargetLanguage currentLearningLanguage = TargetLanguage.JA;
+    private boolean audioFirstVoiceAvailable = false;
     private boolean dictationMode = false;
-    private TypingEvaluationResult lastDictationResult;
-    private TypingEvaluationOptions cachedTypingOptions = TypingEvaluationOptions.defaults();
-    private int displayedSeconds = 0;
-    private Timeline sessionTimer;
+    private long launcherLoadGeneration = 0L;
     private Scene attachedScene;
 
     private final EventHandler<KeyEvent> shortcutHandler = this::handleKeyPressed;
 
     @FXML
     private StackPane rootPane;
-
+    @FXML
+    private ScrollPane launcherScrollPane;
     @FXML
     private VBox launcherPane;
     @FXML
@@ -117,9 +119,53 @@ public class StudyWorkspaceController implements RefreshableView {
     @FXML
     private VBox launcherFocusCard;
     @FXML
+    private HBox studyModeBar;
+    @FXML
+    private ToggleButton fsrsReviewModeButton;
+    @FXML
+    private ToggleButton freeFlashcardModeButton;
+    @FXML
+    private ToggleButton learnModeButton;
+    @FXML
+    private ToggleButton testModeButton;
+    @FXML
+    private ToggleButton matchModeButton;
+    @FXML
+    private HBox fsrsSubModeBar;
+    @FXML
     private ToggleButton flashcardModeButton;
     @FXML
     private ToggleButton dictationModeButton;
+    @FXML
+    private VBox launcherConfigBox;
+    @FXML
+    private HBox cardScopeRow;
+    @FXML
+    private Label cardScopeLabel;
+    @FXML
+    private FlowPane cardScopePillsPane;
+    @FXML
+    private ToggleButton scopeFsrsDueButton;
+    @FXML
+    private ToggleButton scopeAllActiveButton;
+    @FXML
+    private ToggleButton scopeStarredOnlyButton;
+    @FXML
+    private ToggleButton scopeUnmasteredOnlyButton;
+    @FXML
+    private HBox promptDirectionRow;
+    @FXML
+    private Label promptDirectionLabel;
+    @FXML
+    private FlowPane promptDirectionPillsPane;
+    @FXML
+    private ToggleButton directionTermToMeaningButton;
+    @FXML
+    private ToggleButton directionMeaningToTermButton;
+    @FXML
+    private ToggleButton directionTermToReadingButton;
+    @FXML
+    private ToggleButton directionAudioToTermButton;
     @FXML
     private ScrollPane launcherDeckScrollPane;
     @FXML
@@ -136,110 +182,15 @@ public class StudyWorkspaceController implements RefreshableView {
     private Label launcherEmptyTitleLabel;
     @FXML
     private Label launcherEmptyDescriptionLabel;
+    @FXML
+    private StackPane activeModeHost;
 
-    @FXML
-    private VBox activeSessionPane;
-    @FXML
-    private Label sessionDeckTitleLabel;
-    @FXML
-    private Label cardTypeBadgeLabel;
-    @FXML
-    private Label cardLevelBadgeLabel;
-    @FXML
-    private Label progressSummaryLabel;
-    @FXML
-    private Label timerLabel;
-    @FXML
-    private Button toggleDictationButton;
-    @FXML
-    private Button replayAudioButton;
-
-    @FXML
-    private HBox ttsSpeedHost;
-
-    private TtsSpeedSelector ttsSpeedSelector;
-    @FXML
-    private Button pauseResumeButton;
-    @FXML
-    private Button exitSessionButton;
-    @FXML
-    private Label audioStatusLabel;
-    @FXML
-    private HBox pausedBannerBox;
-    @FXML
-    private Label pausedBannerLabel;
-    @FXML
-    private Button resumeFromBannerButton;
-
-    @FXML
-    private VBox flashcardContainer;
-    @FXML
-    private VBox frontSectionBox;
-    @FXML
-    private Label frontTemplateCueLabel;
-    @FXML
-    private Label frontPrimaryLabel;
-    @FXML
-    private Label frontSecondaryLabel;
-    @FXML
-    private VBox dictationSectionBox;
-    @FXML
-    private TextField dictationInputField;
-    @FXML
-    private Button checkDictationButton;
-    @FXML
-    private VBox dictationFeedbackBox;
-    @FXML
-    private Label dictationFeedbackTitleLabel;
-    @FXML
-    private Label dictationFeedbackDetailLabel;
-    @FXML
-    private VBox backSectionBox;
-    @FXML
-    private VBox answerContentBox;
-
-    @FXML
-    private HBox revealButtonBox;
-    @FXML
-    private Button revealAnswerButton;
-    @FXML
-    private HBox ratingButtonsBox;
-    @FXML
-    private Button againButton;
-    @FXML
-    private Button hardButton;
-    @FXML
-    private Button goodButton;
-    @FXML
-    private Button easyButton;
-    @FXML
-    private Label activeShortcutFooterLabel;
-
-    @FXML
-    private VBox completePane;
-    @FXML
-    private Label completeTitleLabel;
-    @FXML
-    private Label completeSubtitleLabel;
-    @FXML
-    private Label summaryReviewedValueLabel;
-    @FXML
-    private Label summaryReviewedCaptionLabel;
-    @FXML
-    private Label summaryDurationValueLabel;
-    @FXML
-    private Label summaryDurationCaptionLabel;
-    @FXML
-    private HBox summaryBreakdownBox;
-    @FXML
-    private Button studyAnotherDeckButton;
-    @FXML
-    private Button backToDashboardButton;
+    private Tooltip audioDirectionTooltip;
 
     /**
-     * Khởi tạo bộ điều khiển Không gian ôn tập với các dịch vụ ứng dụng qua constructor injection.
+     * Khởi tạo bộ điều phối Không gian ôn tập với các dịch vụ ứng dụng cốt lõi.
      *
-     * @param studySessionService dịch vụ quản lý phiên học tập
+     * @param studySessionService dịch vụ quản lý phiên học tập FSRS-6
      * @param deckService dịch vụ bộ thẻ để liệt kê danh sách bộ thẻ có thể học
      * @param localizationManager trình quản lý đa ngôn ngữ
      * @param themeManager trình quản lý chủ đề
@@ -266,10 +217,10 @@ public class StudyWorkspaceController implements RefreshableView {
     }
 
     /**
-     * Khởi tạo bộ điều khiển Không gian ôn tập kèm dịch vụ cài đặt để đọc quy tắc chấm bài Dictation.
+     * Khởi tạo bộ điều phối Không gian ôn tập kèm dịch vụ cài đặt ứng dụng.
      *
-     * @param studySessionService dịch vụ quản lý phiên học tập
-     * @param deckService dịch vụ bộ thẻ để liệt kê danh sách bộ thẻ có thể học
+     * @param studySessionService dịch vụ quản lý phiên học tập FSRS-6
+     * @param deckService dịch vụ bộ thẻ
      * @param appSettingsService dịch vụ cài đặt ứng dụng (có thể null khi kiểm thử độc lập)
      * @param localizationManager trình quản lý đa ngôn ngữ
      * @param themeManager trình quản lý chủ đề
@@ -298,12 +249,12 @@ public class StudyWorkspaceController implements RefreshableView {
     }
 
     /**
-     * Khởi tạo bộ điều khiển Không gian ôn tập đầy đủ kèm dịch vụ cài đặt và trình điều phối TTS ngoại tuyến.
+     * Khởi tạo bộ điều phối Không gian ôn tập kèm dịch vụ cài đặt và trình điều phối TTS ngoại tuyến.
      *
-     * @param studySessionService dịch vụ quản lý phiên học tập
-     * @param deckService dịch vụ bộ thẻ để liệt kê danh sách bộ thẻ có thể học
-     * @param appSettingsService dịch vụ cài đặt ứng dụng (có thể null khi kiểm thử độc lập)
-     * @param ttsManager trình điều phối phát âm TTS ngoại tuyến (có thể null khi kiểm thử độc lập)
+     * @param studySessionService dịch vụ quản lý phiên học tập FSRS-6
+     * @param deckService dịch vụ bộ thẻ
+     * @param appSettingsService dịch vụ cài đặt ứng dụng (có thể null)
+     * @param ttsManager trình điều phối phát âm TTS ngoại tuyến (có thể null)
      * @param localizationManager trình quản lý đa ngôn ngữ
      * @param themeManager trình quản lý chủ đề
      * @param backgroundTaskExecutor bộ thực thi tác vụ nền
@@ -333,7 +284,7 @@ public class StudyWorkspaceController implements RefreshableView {
     }
 
     /**
-     * Khởi tạo bộ điều khiển Không gian ôn tập đầy đủ kèm dịch vụ tra cứu chữ Hán Kanji.
+     * Khởi tạo bộ điều phối Không gian ôn tập đầy đủ kèm dịch vụ tra cứu chữ Hán Kanji.
      */
     public StudyWorkspaceController(
             StudySessionService studySessionService,
@@ -361,36 +312,88 @@ public class StudyWorkspaceController implements RefreshableView {
     }
 
     /**
-     * Gắn dịch vụ tra cứu từ điển tùy chọn để hiển thị từ vựng ví dụ trong hộp thoại chi tiết Kanji.
+     * Gắn dịch vụ tra cứu từ điển tùy chọn cho hộp thoại chi tiết Kanji trong khung FSRS-6.
      *
      * @param dictionaryLookupService dịch vụ tra cứu từ điển (có thể null)
      */
     public void setDictionaryLookupService(DictionaryLookupService dictionaryLookupService) {
         this.dictionaryLookupService = dictionaryLookupService;
+        if (fsrsStudyPaneController != null) {
+            fsrsStudyPaneController.setDictionaryLookupService(dictionaryLookupService);
+        }
     }
 
     /**
-     * Gắn tùy chọn dịch vụ 214 Bộ thủ Khang Hi để hộp thoại KanjiDetailDialog hiển thị chip bộ thủ có thể nhấp.
+     * Gắn tùy chọn dịch vụ 214 Bộ thủ Khang Hy cho hộp thoại chi tiết Kanji.
+     *
+     * @param radicalService dịch vụ bộ thủ (có thể null)
      */
     public void setRadicalService(RadicalService radicalService) {
         this.radicalService = radicalService;
+        if (fsrsStudyPaneController != null) {
+            fsrsStudyPaneController.setRadicalService(radicalService);
+        }
     }
 
     /**
-     * Gắn tùy chọn dịch vụ thẻ học tập để hộp thoại KanjiDetailDialog hỗ trợ Thêm vào bộ thẻ FSRS-6.
+     * Gắn tùy chọn dịch vụ thẻ học tập để thống kê số thẻ hoạt động/gắn sao và bật nút gắn sao trực tiếp.
+     *
+     * @param cardService dịch vụ thẻ học tập (có thể null)
      */
     public void setCardService(CardService cardService) {
         this.cardService = cardService;
+        if (fsrsStudyPaneController != null) {
+            fsrsStudyPaneController.setCardService(cardService);
+        }
+    }
+
+    /**
+     * Đăng ký bộ khởi chạy cho một chế độ luyện tập (Flashcards, Learn, Test hoặc Match).
+     * Ngay khi được đăng ký, nút chế độ tương ứng trên màn hình chọn sẽ tự động kích hoạt.
+     *
+     * @param mode chế độ luyện tập cần đăng ký
+     * @param launcher bộ khởi tạo màn hình con StudyModePane tương ứng
+     */
+    public void registerPracticeMode(PracticeMode mode, PracticeModeLauncher launcher) {
+        Objects.requireNonNull(mode, "mode must not be null");
+        Objects.requireNonNull(launcher, "launcher must not be null");
+        practiceLaunchers.put(mode, launcher);
+        Runnable uiRefresh = () -> {
+            if (mode == PracticeMode.MATCH && matchModeButton != null) {
+                matchModeButton.setVisible(true);
+                matchModeButton.setManaged(true);
+            }
+            updateModePillStates();
+            updateLauncherQueueSummary();
+        };
+        if (rootPane != null) {
+            if (Platform.isFxApplicationThread()) {
+                uiRefresh.run();
+            } else {
+                Platform.runLater(uiRefresh);
+            }
+        }
+    }
+
+    /**
+     * Kiểm tra một chế độ luyện tập đã được đăng ký bộ khởi chạy hay chưa.
+     *
+     * @param mode chế độ luyện tập cần kiểm tra
+     * @return true nếu chế độ đã sẵn sàng khởi chạy
+     */
+    public boolean isPracticeModeRegistered(PracticeMode mode) {
+        return mode != null && practiceLaunchers.containsKey(mode);
     }
 
     @FXML
     private void initialize() {
+        loadFsrsStudyPane();
         configureIconsAndMotion();
-        SelectableTextHelper.makeSelectable(frontPrimaryLabel, frontSecondaryLabel);
         bindLocalizedLabels();
-        configureTtsSpeedSelector();
-        configureLauncherModeToggle();
-        configureSessionTimer();
+        configurePrimaryModeSelector();
+        configureFsrsSubModeToggle();
+        configureCardScopeSelector();
+        configurePromptDirectionSelector();
 
         rootPane.sceneProperty().addListener((obs, oldScene, newScene) -> {
             if (oldScene != null) {
@@ -403,567 +406,583 @@ public class StudyWorkspaceController implements RefreshableView {
         });
 
         localizationManager.localeProperty().addListener((obs, oldVal, newVal) -> {
+            updateModePillStates();
+            updateScopeControlsForSelectedMode();
+            updateDirectionControlsForLanguage();
             renderLauncherDeckList();
             renderShortcutKeycaps();
             updateLauncherQueueSummary();
-            if (currentSnapshot != null) {
-                if (currentSnapshot.isCompleted()) {
-                    renderCompletedSummary(currentSnapshot);
-                } else {
-                    renderActiveSnapshot(currentSnapshot);
-                }
+            if (activePane != null) {
+                activePane.refreshLocalization();
             }
         });
 
+        if (appSettingsService != null) {
+            appSettingsService.addLearningLanguageListener(lang -> {
+                Runnable applyLanguage = () -> {
+                    currentLearningLanguage = lang == null ? TargetLanguage.JA : lang;
+                    updateDirectionControlsForLanguage();
+                    if (activePane == null || !activePane.hasActiveSession()) {
+                        loadLauncherDecks(null);
+                    }
+                };
+                if (Platform.isFxApplicationThread()) {
+                    applyLanguage.run();
+                } else {
+                    Platform.runLater(applyLanguage);
+                }
+            });
+        }
+
+        updateModePillStates();
+        updateScopeControlsForSelectedMode();
+        updateDirectionControlsForLanguage();
         showLauncherPane();
     }
 
     @Override
     public void refresh() {
-        if (ttsSpeedSelector != null) {
-            ttsSpeedSelector.syncFromSettings();
+        if (fsrsStudyPaneController != null) {
+            fsrsStudyPaneController.syncTtsSpeedFromSettings();
         }
         // Nếu đang có phiên học hoạt động thì giữ nguyên phiên hiện tại thay vì hủy ngang
-        if (currentSnapshot != null && !currentSnapshot.isCompleted()) {
+        if (activePane != null && activePane.hasActiveSession()) {
             return;
+        }
+        if (activePane != null) {
+            clearActivePaneAndShowLauncher();
         }
         loadLauncherDecks(null);
     }
 
-    private void configureIconsAndMotion() {
-        startSessionButton.setGraphic(VectorIconHelper.createIcon(Icon.PLAY_SOLID, 13.0, "vector-icon-solid-white"));
-        replayAudioButton.setGraphic(VectorIconHelper.createIcon(Icon.SPEAKER, 15.0));
-        pauseResumeButton.setGraphic(VectorIconHelper.createIcon(Icon.PAUSE, 15.0));
-        exitSessionButton.setGraphic(VectorIconHelper.createIcon(Icon.EXIT, 15.0));
-        studyAnotherDeckButton.setGraphic(VectorIconHelper.createIcon(Icon.STUDY, 15.0, "vector-icon-white"));
-        backToDashboardButton.setGraphic(VectorIconHelper.createIcon(Icon.DASHBOARD, 15.0));
-
-        MotionHelper.installTactileFeedback(startSessionButton);
-        MotionHelper.installTactileFeedback(revealAnswerButton);
-        MotionHelper.installTactileFeedback(againButton);
-        MotionHelper.installTactileFeedback(hardButton);
-        MotionHelper.installTactileFeedback(goodButton);
-        MotionHelper.installTactileFeedback(easyButton);
-    }
-
-    private void configureTtsSpeedSelector() {
-        if (ttsSpeedHost != null && ttsManager != null) {
-            ttsSpeedSelector = new TtsSpeedSelector(ttsManager, localizationManager, backgroundTaskExecutor);
-            ttsSpeedSelector.setId("studyTtsSpeedSelector");
-            ttsSpeedHost.getChildren().setAll(ttsSpeedSelector);
-        }
-    }
-
     /**
-     * Bắt đầu trực tiếp một phiên học mới cho một bộ thẻ chỉ định (ví dụ gọi từ Thư viện bộ thẻ).
+     * Bắt đầu trực tiếp phiên ôn tập FSRS-6 cho một bộ thẻ chỉ định (giữ tương thích ngược).
      *
      * @param deckId mã bộ thẻ cần học (null để học toàn bộ bộ thẻ)
      */
     public void startStudyForDeck(Long deckId) {
-        if (ttsSpeedSelector != null) {
-            ttsSpeedSelector.syncFromSettings();
-        }
-        if (currentSnapshot != null && !currentSnapshot.isCompleted()) {
-            long previousId = currentSnapshot.session().id();
-            stopSessionTimer();
-            backgroundTaskExecutor.runAsync(
-                    () -> {
-                        studySessionService.finishSession(previousId);
-                        // Chỉ truyền bộ lọc ngôn ngữ đang học khi bắt đầu phiên tổng hợp Toàn bộ bộ thẻ
-                        TargetLanguage languageFilter = deckId == null && appSettingsService != null
-                                ? appSettingsService.getLearningLanguage()
-                                : null;
-                        return studySessionService.startSession(deckId, languageFilter);
-                    },
-                    this::applyStartedSession,
-                    this::showError
-            );
-            return;
-        }
-        startNewSessionAsync(deckId);
+        openStudyForDeck(deckId, null);
     }
 
     /**
-     * Đóng phiên học hiện tại một cách an toàn khi người dùng chuyển sang mục điều hướng khác hoặc thoát ứng dụng.
+     * Mở chế độ ôn tập FSRS-6 cho một bộ thẻ chỉ định.
+     *
+     * @param deckId mã bộ thẻ cần học (null để học toàn bộ bộ thẻ)
      */
-    public void finishActiveSessionIfNeeded() {
-        if (currentSnapshot == null || currentSnapshot.isCompleted()) {
+    public void openStudyForDeck(Long deckId) {
+        openStudyForDeck(deckId, null);
+    }
+
+    /**
+     * Liên kết sâu vào một bộ thẻ cụ thể theo chế độ FSRS-6 (mode == null) hoặc một chế độ luyện tập bất kỳ.
+     *
+     * @param deckId mã bộ thẻ cần học (null chỉ hợp lệ với FSRS Review và Free Flashcards)
+     * @param mode chế độ luyện tập cần mở (null để mở FSRS-6 Review)
+     */
+    public void openStudyForDeck(Long deckId, PracticeMode mode) {
+        if (mode == null) {
+            if (activePane != null && activePane != fsrsStudyPaneController && !requestCloseActiveSession()) {
+                return;
+            }
+            selectPrimaryMode(null);
+            boolean requestAudioFirst = dictationMode
+                    && selectedDirection == PromptDirection.AUDIO_TO_TERM
+                    && audioFirstVoiceAvailable;
+            mountModePane(fsrsStudyPaneController);
+            fsrsStudyPaneController.setDictationMode(dictationMode);
+            fsrsStudyPaneController.startStudyForDeck(deckId, requestAudioFirst, null);
             return;
         }
-        long sessionId = currentSnapshot.session().id();
-        stopSessionTimer();
-        stopTtsPlayback();
-        currentSnapshot = null;
-        answerRevealed = false;
-        submittingReview = false;
-        backgroundTaskExecutor.submitFireAndForget(() -> studySessionService.finishSession(sessionId));
+
+        if (activePane != null && activePane.hasActiveSession() && !requestCloseActiveSession()) {
+            return;
+        }
+        selectPrimaryMode(mode);
+
+        // Thực thi Hợp đồng 5: Learn, Test và Match bắt buộc chọn một bộ thẻ cụ thể
+        if (deckId == null && !mode.supportsAllDecks()) {
+            clearActivePaneAndShowLauncher();
+            loadLauncherDecks(null);
+            showSingleDeckRequiredMessage();
+            return;
+        }
+
+        PracticeModeLauncher launcher = practiceLaunchers.get(mode);
+        if (launcher == null) {
+            clearActivePaneAndShowLauncher();
+            loadLauncherDecks(deckId);
+            return;
+        }
+
+        PromptDirection effectiveDirection = resolveEffectiveDirection();
+        PracticeLaunchRequest request = new PracticeLaunchRequest(
+                deckId,
+                currentLearningLanguage,
+                mode,
+                selectedScope,
+                effectiveDirection
+        );
+        StudyModePane pane = launcher.launch(request, this::handleReturnToLauncherFromActiveMode);
+        if (pane != null) {
+            mountModePane(pane);
+        } else {
+            clearActivePaneAndShowLauncher();
+            loadLauncherDecks(deckId);
+        }
+    }
+
+    /**
+     * Yêu cầu đóng phiên học hiện tại trước khi chuyển màn hình hoặc đóng cửa sổ ứng dụng (Hợp đồng 5).
+     * Nếu chế độ hiện hành yêu cầu xác nhận và người dùng chọn hủy thì giữ nguyên phiên học và trả về false.
+     *
+     * @return true nếu được phép đóng hoặc không có phiên học hoạt động; false nếu người dùng hủy bỏ
+     */
+    public boolean requestCloseActiveSession() {
+        if (activePane == null) {
+            return true;
+        }
+        if (!activePane.hasActiveSession()) {
+            activePane.finishAndCleanup();
+            clearActivePaneAndShowLauncher();
+            return true;
+        }
+        if (!activePane.confirmExitIfNeeded()) {
+            return false;
+        }
+        activePane.finishAndCleanup();
+        clearActivePaneAndShowLauncher();
+        return true;
+    }
+
+    /**
+     * Đóng phiên học hiện tại một cách an toàn (ủy quyền sạch sang requestCloseActiveSession).
+     */
+    public void finishActiveSessionIfNeeded() {
+        requestCloseActiveSession();
+    }
+
+    /**
+     * Bật hoặc tắt chế độ luyện nghe chép / gõ đáp án (Dictation) cho khung FSRS-6.
+     *
+     * @param enabled true để bật Dictation, false để quay về thẻ ghi nhớ thường
+     */
+    public void setDictationMode(boolean enabled) {
+        this.dictationMode = enabled;
+        syncFsrsSubModeToggle(enabled);
+        if (fsrsStudyPaneController != null) {
+            fsrsStudyPaneController.setDictationMode(enabled);
+        }
+    }
+
+    /**
+     * Kiểm tra chế độ Dictation của FSRS-6 có đang bật hay không.
+     *
+     * @return true nếu đang bật chế độ Dictation
+     */
+    public boolean isDictationMode() {
+        return fsrsStudyPaneController != null ? fsrsStudyPaneController.isDictationMode() : dictationMode;
+    }
+
+    /**
+     * Ủy quyền chấm bài Dictation cho khung FSRS-6 (giữ tương thích ngược cho kiểm thử UI).
+     */
+    public void handleSubmitDictation() {
+        if (fsrsStudyPaneController != null) {
+            fsrsStudyPaneController.handleSubmitDictation();
+        }
+    }
+
+    /**
+     * Ủy quyền lật đáp án cho khung FSRS-6 (giữ tương thích ngược).
+     */
+    public void handleRevealAnswer() {
+        if (fsrsStudyPaneController != null) {
+            fsrsStudyPaneController.handleRevealAnswer();
+        }
+    }
+
+    /**
+     * Ủy quyền phát lại âm thanh cho khung FSRS-6 (giữ tương thích ngược).
+     */
+    public void handleReplayAudio() {
+        if (fsrsStudyPaneController != null) {
+            fsrsStudyPaneController.handleReplayAudio();
+        }
+    }
+
+    /**
+     * Thoát phiên học đang hiển thị trên khung hiện hành.
+     */
+    public void handleExitSession() {
+        if (activePane == fsrsStudyPaneController && fsrsStudyPaneController != null) {
+            fsrsStudyPaneController.handleExitSession();
+        } else {
+            requestCloseActiveSession();
+        }
+    }
+
+    /**
+     * Truy xuất kết quả chấm bài Dictation gần nhất từ khung FSRS-6 (phục vụ kiểm thử tích hợp UI).
+     *
+     * @return kết quả chấm bài gần nhất hoặc null
+     */
+    public TypingEvaluationResult getLastDictationResult() {
+        return fsrsStudyPaneController == null ? null : fsrsStudyPaneController.getLastDictationResult();
+    }
+
+    /**
+     * Truy xuất ảnh chụp phiên học FSRS-6 hiện tại (phục vụ kiểm thử tích hợp UI).
+     *
+     * @return ảnh chụp phiên học hiện tại hoặc null nếu chưa bắt đầu
+     */
+    public StudySessionSnapshot getCurrentSnapshot() {
+        return fsrsStudyPaneController == null ? null : fsrsStudyPaneController.getCurrentSnapshot();
+    }
+
+    /**
+     * Kiểm tra mặt sau của thẻ FSRS-6 hiện tại đã được lật hay chưa.
+     *
+     * @return true nếu đáp án đã được hiển thị
+     */
+    public boolean isAnswerRevealed() {
+        return fsrsStudyPaneController != null && fsrsStudyPaneController.isAnswerRevealed();
+    }
+
+    /**
+     * Truy xuất khung chế độ đang gắn vào vùng hiển thị chính (null nếu đang ở màn hình chọn).
+     *
+     * @return khung chế độ đang hoạt động hoặc null
+     */
+    public StudyModePane getActiveModePane() {
+        return activePane;
+    }
+
+    /**
+     * Truy xuất bộ điều khiển khung FSRS-6 đã được nạp sẵn.
+     *
+     * @return bộ điều khiển FSRS-6
+     */
+    public FsrsStudyPaneController getFsrsStudyPaneController() {
+        return fsrsStudyPaneController;
+    }
+
+    /**
+     * Truy xuất chế độ luyện tập đang chọn trên màn hình khởi động (null là Ôn tập FSRS-6).
+     *
+     * @return chế độ luyện tập đang chọn hoặc null
+     */
+    public PracticeMode getSelectedPracticeMode() {
+        return selectedPracticeMode;
+    }
+
+    /**
+     * Truy xuất phạm vi thẻ đang chọn trên màn hình khởi động.
+     *
+     * @return phạm vi thẻ đang chọn
+     */
+    public CardScope getSelectedCardScope() {
+        return selectedScope;
+    }
+
+    /**
+     * Truy xuất chiều gợi ý đang chọn trên màn hình khởi động.
+     *
+     * @return chiều gợi ý đang chọn
+     */
+    public PromptDirection getSelectedPromptDirection() {
+        return selectedDirection;
     }
 
     @FXML
     private void handleStartSelectedDeck() {
-        dictationMode = dictationModeButton != null && dictationModeButton.isSelected();
-        Long deckId = selectedLauncherDeck == null ? null : selectedLauncherDeck.deckId();
-        startNewSessionAsync(deckId);
+        if (selectedLauncherDeck == null) {
+            return;
+        }
+        Long deckId = selectedLauncherDeck.deckId();
+        if (selectedPracticeMode == null) {
+            dictationMode = dictationModeButton != null && dictationModeButton.isSelected();
+            boolean requestAudioFirst = dictationMode
+                    && selectedDirection == PromptDirection.AUDIO_TO_TERM
+                    && audioFirstVoiceAvailable;
+            startSessionButton.setDisable(true);
+            mountModePane(fsrsStudyPaneController);
+            fsrsStudyPaneController.setDictationMode(dictationMode);
+            fsrsStudyPaneController.startStudyForDeck(deckId, requestAudioFirst, () -> startSessionButton.setDisable(false));
+            return;
+        }
+        openStudyForDeck(deckId, selectedPracticeMode);
     }
 
     /**
-     * Bật hoặc tắt chế độ luyện nghe chép / gõ đáp án (Dictation) trong Không gian ôn tập.
+     * Bộ lọc phím tắt tập trung của Không gian ôn tập kèm lớp bảo vệ tiêu điểm TextInputControl (Hợp đồng 5).
+     * Mọi phím không kèm phím bổ trợ (Space, 1-4, R, S, Left, Right) sẽ bị bỏ qua khi người dùng đang gõ
+     * trong ô nhập văn bản chỉnh sửa được, chỉ giữ riêng phím Esc đi qua an toàn.
      *
-     * @param enabled true để bật chế độ Dictation, false để quay về thẻ ghi nhớ thường
+     * @param event sự kiện nhấn phím JavaFX
      */
-    public void setDictationMode(boolean enabled) {
-        this.dictationMode = enabled;
-        syncLauncherModeToggle(enabled);
-        resetDictationInputState();
-        if (currentSnapshot != null && !currentSnapshot.isCompleted()) {
-            renderActiveSnapshot(currentSnapshot);
-        }
-    }
-
-    /**
-     * Kiểm tra chế độ Dictation có đang được kích hoạt hay không.
-     *
-     * @return true nếu đang ở chế độ Dictation
-     */
-    public boolean isDictationMode() {
-        return dictationMode;
-    }
-
-    @FXML
-    private void handleToggleDictationMode() {
-        setDictationMode(!dictationMode);
-    }
-
-    @FXML
-    public void handleSubmitDictation() {
-        if (!dictationMode
-                || currentSnapshot == null
-                || currentSnapshot.isCompleted()
-                || currentSnapshot.status() == StudySessionStatus.PAUSED
-                || currentSnapshot.currentCard() == null) {
+    private void handleKeyPressed(KeyEvent event) {
+        if (activePane == null
+                || activeModeHost == null
+                || !activeModeHost.isVisible()
+                || rootPane == null
+                || !rootPane.isVisible()
+                || rootPane.getScene() == null) {
             return;
         }
-        StudyCardItem item = currentSnapshot.currentCard();
-        List<String> acceptedAnswers = buildExplicitAcceptedAnswers(item);
-        lastDictationResult = typingEvaluator.evaluate(
-                item.deck().targetLanguage(),
-                dictationInputField.getText(),
-                acceptedAnswers,
-                cachedTypingOptions
+
+        boolean isEscape = event.getCode() == KeyCode.ESCAPE;
+        if (!isEscape) {
+            if (isTypingInTextInput(event)
+                    || event.isControlDown()
+                    || event.isMetaDown()
+                    || event.isShortcutDown()
+                    || event.isAltDown()) {
+                return;
+            }
+        }
+
+        boolean handled = activePane.handleKeyEvent(event);
+        if (!handled && isEscape && activePane.hasActiveSession()) {
+            event.consume();
+            requestCloseActiveSession();
+        }
+    }
+
+    private boolean isTypingInTextInput(KeyEvent event) {
+        Node focusOwner = attachedScene == null ? null : attachedScene.getFocusOwner();
+        boolean focusInEditableInput = focusOwner instanceof TextInputControl input && input.isEditable();
+        boolean targetInEditableInput = event.getTarget() instanceof TextInputControl targetInput
+                && targetInput.isEditable();
+        return focusInEditableInput || targetInEditableInput;
+    }
+
+    private void loadFsrsStudyPane() {
+        fsrsStudyPaneController = new FsrsStudyPaneController(
+                studySessionService,
+                deckService,
+                appSettingsService,
+                ttsManager,
+                kanjiLookupService,
+                localizationManager,
+                themeManager,
+                backgroundTaskExecutor,
+                this::handleReturnToLauncherFromActiveMode,
+                this::handleNavigateDashboardFromActiveMode
         );
-        renderDictationFeedback(lastDictationResult);
-        answerRevealed = true;
-        updateRevealStateUi();
-        // Chuyển tiêu điểm về vùng thẻ trung tính (không phải nút đánh giá) để Space không vô tình bấm đánh giá
-        flashcardContainer.requestFocus();
+        fsrsStudyPaneController.setDictionaryLookupService(dictionaryLookupService);
+        fsrsStudyPaneController.setRadicalService(radicalService);
+        fsrsStudyPaneController.setCardService(cardService);
+        fsrsStudyPaneController.setDictationMode(dictationMode);
+
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/study-fsrs-pane.fxml"));
+        loader.setControllerFactory(type -> fsrsStudyPaneController);
+        try {
+            Node paneRoot = loader.load();
+            if (paneRoot instanceof Parent parentRoot) {
+                SakuraHoverEffectHelper.installCursorGlowInSubtree(
+                        parentRoot,
+                        "metric-card",
+                        "card-panel",
+                        "kanji-chip",
+                        "secondary-button",
+                        "study-rate-button"
+                );
+                SmoothScrollHelper.installInSubtree(parentRoot);
+            }
+        } catch (IOException exception) {
+            throw new IllegalStateException("Failed to load FSRS study pane FXML", exception);
+        }
     }
 
-    @FXML
-    public void handleRevealAnswer() {
-        if (currentSnapshot == null
-                || currentSnapshot.isCompleted()
-                || currentSnapshot.status() == StudySessionStatus.PAUSED
-                || answerRevealed) {
+    private void mountModePane(StudyModePane pane) {
+        if (pane == null || pane.getRootNode() == null) {
             return;
         }
-        answerRevealed = true;
-        if (flashcardContainer.getScene() != null) {
-            MotionHelper.animateFlashcardFlip(flashcardContainer, this::updateRevealStateUi);
-        } else {
-            updateRevealStateUi();
-        }
+        activePane = pane;
+        activeModeHost.getChildren().setAll(pane.getRootNode());
+        showActiveModeHost();
     }
 
-    @FXML
-    private void handleRateAgain() {
-        submitRating(ReviewRating.AGAIN);
-    }
-
-    @FXML
-    private void handleRateHard() {
-        submitRating(ReviewRating.HARD);
-    }
-
-    @FXML
-    private void handleRateGood() {
-        submitRating(ReviewRating.GOOD);
-    }
-
-    @FXML
-    private void handleRateEasy() {
-        submitRating(ReviewRating.EASY);
-    }
-
-    @FXML
-    public void handleReplayAudio() {
-        if (currentSnapshot == null || currentSnapshot.currentCard() == null) {
-            return;
-        }
-        if (ttsManager == null) {
-            showAudioStatus(localizationManager.get("tts.status.disabled"), true);
-            return;
-        }
-        StudyCardItem item = currentSnapshot.currentCard();
-        String textToSpeak = item.card().term();
-        TargetLanguage language = item.deck().targetLanguage();
-
-        long generation = ++ttsPlaybackGeneration;
-        replayAudioButton.setDisable(true);
-        showAudioStatus(localizationManager.get("study.audio.playing"), false);
-        backgroundTaskExecutor.runAsync(
-                () -> ttsManager.speak(textToSpeak, language),
-                result -> handleTtsPlaybackResult(generation, result),
-                error -> {
-                    if (generation != ttsPlaybackGeneration) {
-                        return;
-                    }
-                    replayAudioButton.setDisable(false);
-                    showAudioStatus(localizationManager.get("tts.status.failed"), true);
-                }
-        );
-    }
-
-    private void handleTtsPlaybackResult(long generation, TtsPlaybackResult result) {
-        // Bỏ qua kết quả cũ từ thẻ trước đó hoặc kết quả đã bị hủy chủ động khi chuyển thẻ
-        if (generation != ttsPlaybackGeneration) {
-            return;
-        }
-        replayAudioButton.setDisable(false);
-        if (result == null) {
-            showAudioStatus(localizationManager.get("tts.status.failed"), true);
-            return;
-        }
-        if (result.cancelled() || result.succeeded()) {
-            hideAudioStatus();
-        } else {
-            // Hiển thị rõ trạng thái bản địa hóa khi TTS ngoại tuyến không khả dụng thay vì im lặng
-            showAudioStatus(localizationManager.get(result.statusCode()), true);
-        }
-    }
-
-    @FXML
-    private void handleTogglePause() {
-        if (currentSnapshot == null || currentSnapshot.isCompleted() || submittingReview) {
-            return;
-        }
-        long sessionId = currentSnapshot.session().id();
-        boolean currentlyPaused = currentSnapshot.status() == StudySessionStatus.PAUSED;
-        setSessionControlsDisabled(true);
-        backgroundTaskExecutor.runAsync(
-                () -> currentlyPaused
-                        ? studySessionService.resumeSession(sessionId)
-                        : studySessionService.pauseSession(sessionId),
-                snapshot -> {
-                    currentSnapshot = snapshot;
-                    displayedSeconds = snapshot.activeDurationSeconds();
-                    renderActiveSnapshot(snapshot);
-                    if (snapshot.status() == StudySessionStatus.PAUSED) {
-                        stopSessionTimer();
-                    } else {
-                        startSessionTimer();
-                    }
-                    setSessionControlsDisabled(false);
-                },
-                error -> {
-                    setSessionControlsDisabled(false);
-                    showError(error);
-                }
-        );
-    }
-
-    @FXML
-    public void handleExitSession() {
-        if (currentSnapshot == null || currentSnapshot.isCompleted()) {
-            showLauncherPane();
-            loadLauncherDecks(null);
-            return;
-        }
-        long sessionId = currentSnapshot.session().id();
-        stopSessionTimer();
-        stopTtsPlayback();
-        setSessionControlsDisabled(true);
-        backgroundTaskExecutor.runAsync(
-                () -> studySessionService.finishSession(sessionId),
-                finished -> {
-                    currentSnapshot = finished;
-                    setSessionControlsDisabled(false);
-                    renderCompletedSummary(finished);
-                    showCompletePane();
-                },
-                error -> {
-                    setSessionControlsDisabled(false);
-                    showError(error);
-                }
-        );
-    }
-
-    @FXML
-    private void handleReturnToLauncher() {
-        currentSnapshot = null;
-        answerRevealed = false;
-        submittingReview = false;
-        showLauncherPane();
+    private void handleReturnToLauncherFromActiveMode() {
+        clearActivePaneAndShowLauncher();
         loadLauncherDecks(null);
     }
 
-    @FXML
-    private void handleBackToDashboard() {
-        currentSnapshot = null;
-        answerRevealed = false;
-        submittingReview = false;
+    private void handleNavigateDashboardFromActiveMode() {
+        clearActivePaneAndShowLauncher();
         if (onNavigateDashboard != null) {
             onNavigateDashboard.run();
         }
     }
 
-    /**
-     * Xử lý phím tắt toàn cục trong Không gian ôn tập: Space, 1-4, R và Esc.
-     *
-     * @param event sự kiện nhấn phím JavaFX
-     */
-    private void handleKeyPressed(KeyEvent event) {
-        if (!activeSessionPane.isVisible() || rootPane.getScene() == null || !rootPane.isVisible()) {
-            return;
+    private void clearActivePaneAndShowLauncher() {
+        activePane = null;
+        if (activeModeHost != null) {
+            activeModeHost.getChildren().clear();
         }
-        // Không kích hoạt phím tắt học tập khi con trỏ đang nhập liệu trong ô văn bản chỉnh sửa được (trừ phím Esc)
-        // hoặc khi người dùng nhấn tổ hợp phím hệ thống như Ctrl+C / Cmd+C để sao chép văn bản bôi đen
-        Node focusOwner = attachedScene == null ? null : attachedScene.getFocusOwner();
-        boolean typingInInput = focusOwner instanceof TextInputControl input && input.isEditable();
-
-        if (event.getCode() == KeyCode.ESCAPE) {
-            event.consume();
-            if (submittingReview) {
-                // Hoãn thoát phiên cho đến khi lượt đánh giá đang gửi hoàn tất để không làm mất đánh giá
-                exitPendingAfterSubmit = true;
-            } else {
-                handleExitSession();
-            }
-            return;
-        }
-        if (typingInInput || event.isControlDown() || event.isMetaDown() || event.isShortcutDown()
-                || currentSnapshot == null || currentSnapshot.isCompleted()) {
-            return;
-        }
-        if (currentSnapshot.status() == StudySessionStatus.PAUSED || submittingReview) {
-            return;
-        }
-
-        switch (event.getCode()) {
-            case SPACE -> {
-                // Luôn chặn Space lan xuống nút đang giữ tiêu điểm; chỉ lật thẻ khi đáp án chưa mở
-                event.consume();
-                if (!answerRevealed) {
-                    handleRevealAnswer();
-                }
-            }
-            case DIGIT1, NUMPAD1 -> {
-                if (answerRevealed) {
-                    event.consume();
-                    submitRating(ReviewRating.AGAIN);
-                }
-            }
-            case DIGIT2, NUMPAD2 -> {
-                if (answerRevealed) {
-                    event.consume();
-                    submitRating(ReviewRating.HARD);
-                }
-            }
-            case DIGIT3, NUMPAD3 -> {
-                if (answerRevealed) {
-                    event.consume();
-                    submitRating(ReviewRating.GOOD);
-                }
-            }
-            case DIGIT4, NUMPAD4 -> {
-                if (answerRevealed) {
-                    event.consume();
-                    submitRating(ReviewRating.EASY);
-                }
-            }
-            case R -> {
-                event.consume();
-                handleReplayAudio();
-            }
-            default -> {
-                // Không xử lý các phím khác
-            }
-        }
-    }
-
-    private void submitRating(ReviewRating rating) {
-        if (currentSnapshot == null
-                || currentSnapshot.isCompleted()
-                || currentSnapshot.status() == StudySessionStatus.PAUSED
-                || currentSnapshot.currentCard() == null
-                || !answerRevealed
-                || submittingReview) {
-            return;
-        }
-
-        long sessionId = currentSnapshot.session().id();
-        long expectedCardId = currentSnapshot.currentCard().card().id();
-        long expectedPresentationSeq = currentSnapshot.presentationSeq();
-
-        // Khóa nút đánh giá và phím tắt ngay khi bắt đầu gửi để chặn gửi trùng lặp
-        submittingReview = true;
-        exitPendingAfterSubmit = false;
-        stopTtsPlayback();
-        setRatingButtonsDisabled(true);
-
-        backgroundTaskExecutor.runAsync(
-                () -> studySessionService.submitCurrentCardReview(
-                        sessionId, expectedCardId, expectedPresentationSeq, rating),
-                outcome -> {
-                    submittingReview = false;
-                    boolean shouldExitNow = exitPendingAfterSubmit;
-                    exitPendingAfterSubmit = false;
-
-                    StudySessionSnapshot nextSnapshot = outcome.sessionSnapshot();
-                    currentSnapshot = nextSnapshot;
-                    displayedSeconds = nextSnapshot.activeDurationSeconds();
-                    answerRevealed = false;
-                    resetDictationInputState();
-                    hideAudioStatus();
-
-                    if (nextSnapshot.isCompleted()) {
-                        stopSessionTimer();
-                        renderCompletedSummary(nextSnapshot);
-                        showCompletePane();
-                    } else if (shouldExitNow) {
-                        handleExitSession();
-                    } else {
-                        renderActiveSnapshot(nextSnapshot);
-                        MotionHelper.animateCardAdvance(flashcardContainer);
-                    }
-                },
-                error -> {
-                    submittingReview = false;
-                    exitPendingAfterSubmit = false;
-                    setRatingButtonsDisabled(false);
-                    showError(error);
-                }
-        );
-    }
-
-    private void startNewSessionAsync(Long deckId) {
-        startSessionButton.setDisable(true);
-        backgroundTaskExecutor.runAsync(
-                () -> {
-                    refreshTypingOptionsOffFxThread();
-                    // Khi chọn Toàn bộ bộ thẻ, cô lập hàng đợi theo ngôn ngữ đang học hiện hành
-                    TargetLanguage languageFilter = deckId == null && appSettingsService != null
-                            ? appSettingsService.getLearningLanguage()
-                            : null;
-                    return studySessionService.startSession(deckId, languageFilter);
-                },
-                snapshot -> {
-                    startSessionButton.setDisable(false);
-                    applyStartedSession(snapshot);
-                },
-                error -> {
-                    startSessionButton.setDisable(false);
-                    showError(error);
-                }
-        );
-    }
-
-    private void applyStartedSession(StudySessionSnapshot snapshot) {
-        currentSnapshot = snapshot;
-        displayedSeconds = snapshot.activeDurationSeconds();
-        answerRevealed = false;
-        submittingReview = false;
-        resetDictationInputState();
-        hideAudioStatus();
-
-        if (snapshot.isCompleted()) {
-            stopSessionTimer();
-            renderCompletedSummary(snapshot);
-            showCompletePane();
-        } else {
-            showActiveSessionPane();
-            renderActiveSnapshot(snapshot);
-            startSessionTimer();
-        }
+        showLauncherPane();
     }
 
     private void loadLauncherDecks(Long preferredDeckId) {
+        long generation = ++launcherLoadGeneration;
         backgroundTaskExecutor.runAsync(() -> {
             TargetLanguage activeLang = appSettingsService != null
                     ? appSettingsService.getLearningLanguage()
-                    : null;
+                    : TargetLanguage.JA;
+            boolean hasTtsVoice = false;
+            if (ttsManager != null) {
+                List<TtsVoice> voices = ttsManager.listActiveVoices(activeLang);
+                hasTtsVoice = voices != null && !voices.isEmpty();
+            }
+
             List<Deck> decks = deckService.searchDecks(null, activeLang, null);
             List<DeckOption> options = new ArrayList<>();
             int allDueCount = 0;
+            int allActiveCount = 0;
+            int allStarredCount = 0;
             for (Deck deck : decks) {
-                int available = studySessionService.countAvailableStudyCards(deck.id());
-                allDueCount += available;
-                options.add(new DeckOption(deck.id(), deck, available));
+                int dueCount = studySessionService.countAvailableStudyCards(deck.id());
+                int activeCount = dueCount;
+                int starredCount = 0;
+                if (cardService != null) {
+                    List<Card> deckCards = cardService.listCardsByDeck(deck.id());
+                    int activeCounter = 0;
+                    int starredCounter = 0;
+                    for (Card card : deckCards) {
+                        if (!card.suspended()) {
+                            activeCounter++;
+                            if (card.starred()) {
+                                starredCounter++;
+                            }
+                        }
+                    }
+                    activeCount = activeCounter;
+                    starredCount = starredCounter;
+                }
+                allDueCount += dueCount;
+                allActiveCount += activeCount;
+                allStarredCount += starredCount;
+                options.add(new DeckOption(deck.id(), deck, dueCount, activeCount, starredCount));
             }
-            options.add(new DeckOption(null, null, allDueCount));
-            return List.copyOf(options);
-        }, options -> {
-            availableDecks = options;
-            DeckOption toSelect = options.isEmpty() ? null : options.getFirst();
-            if (preferredDeckId != null) {
-                for (DeckOption option : options) {
-                    if (Objects.equals(option.deckId(), preferredDeckId)) {
-                        toSelect = option;
-                        break;
-                    }
-                }
-            } else if (selectedLauncherDeck != null) {
-                for (DeckOption option : options) {
-                    if (Objects.equals(option.deckId(), selectedLauncherDeck.deckId())) {
-                        toSelect = option;
-                        break;
-                    }
-                }
-            } else {
-                // Ưu tiên chọn sẵn bộ thẻ đầu tiên đang có thẻ sẵn sàng ôn tập
-                for (DeckOption option : options) {
-                    if (option.availableCards() > 0) {
-                        toSelect = option;
-                        break;
-                    }
-                }
+            options.add(new DeckOption(null, null, allDueCount, allActiveCount, allStarredCount));
+            return new LauncherLoadData(activeLang, hasTtsVoice, List.copyOf(options));
+        }, loadData -> {
+            if (generation != launcherLoadGeneration) {
+                return;
             }
-            selectedLauncherDeck = toSelect;
+            currentLearningLanguage = loadData.learningLanguage();
+            audioFirstVoiceAvailable = loadData.hasTtsVoice();
+            availableDecks = loadData.options();
+            selectBestLauncherDeck(preferredDeckId);
+            updateDirectionControlsForLanguage();
             renderLauncherDeckList();
             updateLauncherQueueSummary();
         }, this::showError);
     }
 
-    private void updateLauncherQueueSummary() {
-        boolean hasDecks = availableDecks.size() > 1;
-        launcherEmptyBox.setVisible(!hasDecks);
-        launcherEmptyBox.setManaged(!hasDecks);
-        if (launcherFocusCard != null) {
-            launcherFocusCard.setVisible(hasDecks);
-            launcherFocusCard.setManaged(hasDecks);
+    private void selectBestLauncherDeck(Long preferredDeckId) {
+        boolean allDecksAllowed = isAllDecksAllowedForSelectedMode();
+        DeckOption candidate = null;
+        if (preferredDeckId != null) {
+            candidate = findDeckOptionById(preferredDeckId);
+        } else if (selectedLauncherDeck != null) {
+            DeckOption preserved = findDeckOptionById(selectedLauncherDeck.deckId());
+            if (preserved != null && (allDecksAllowed || preserved.deckId() != null)) {
+                candidate = preserved;
+            }
         }
+        if (candidate == null) {
+            // Ưu tiên chọn sẵn bộ thẻ cụ thể đầu tiên đang có thẻ sẵn sàng
+            for (DeckOption option : availableDecks) {
+                if (!allDecksAllowed && option.deckId() == null) {
+                    continue;
+                }
+                if (resolveEffectiveCardCount(option) > 0) {
+                    candidate = option;
+                    break;
+                }
+            }
+        }
+        if (candidate == null) {
+            for (DeckOption option : availableDecks) {
+                if (allDecksAllowed || option.deckId() != null) {
+                    candidate = option;
+                    break;
+                }
+            }
+        }
+        selectedLauncherDeck = candidate;
+    }
 
-        if (selectedLauncherDeck == null) {
-            queueSummaryLabel.setText("");
-            queueSummaryLabel.setVisible(false);
-            queueSummaryLabel.setManaged(false);
+    private DeckOption findDeckOptionById(Long deckId) {
+        for (DeckOption option : availableDecks) {
+            if (Objects.equals(option.deckId(), deckId)) {
+                return option;
+            }
+        }
+        return null;
+    }
+
+    private void updateLauncherQueueSummary() {
+        boolean hasConcreteDecks = availableDecks.stream().anyMatch(option -> option.deckId() != null);
+        launcherEmptyBox.setVisible(!hasConcreteDecks);
+        launcherEmptyBox.setManaged(!hasConcreteDecks);
+        if (launcherFocusCard != null) {
+            launcherFocusCard.setVisible(hasConcreteDecks);
+            launcherFocusCard.setManaged(hasConcreteDecks);
+        }
+        if (!hasConcreteDecks) {
             startSessionButton.setText(localizationManager.get("study.launcher.start"));
             startSessionButton.setDisable(true);
             return;
         }
-        if (selectedLauncherDeck.availableCards() <= 0) {
-            queueSummaryLabel.setText(localizationManager.get("study.launcher.noCardsReady"));
-            queueSummaryLabel.setVisible(true);
-            queueSummaryLabel.setManaged(true);
+
+        if (selectedPracticeMode != null && !isPracticeModeRegistered(selectedPracticeMode)) {
+            showQueueMessage(localizationManager.get("study.mode.comingSoon"));
+            startSessionButton.setText(localizationManager.get("study.launcher.start"));
+            startSessionButton.setDisable(true);
+            return;
+        }
+
+        boolean allDecksAllowed = isAllDecksAllowedForSelectedMode();
+        if (selectedLauncherDeck == null || (!allDecksAllowed && selectedLauncherDeck.deckId() == null)) {
+            showSingleDeckRequiredMessage();
+            startSessionButton.setText(localizationManager.get("study.launcher.start"));
+            startSessionButton.setDisable(true);
+            return;
+        }
+
+        int readyCount = resolveEffectiveCardCount(selectedLauncherDeck);
+        if (readyCount <= 0) {
+            String emptyKey = selectedPracticeMode != null && selectedScope == CardScope.STARRED_ONLY
+                    ? "study.scope.noStarredCards"
+                    : "study.launcher.noCardsReady";
+            showQueueMessage(localizationManager.get(emptyKey));
             startSessionButton.setText(localizationManager.get("study.launcher.start"));
             startSessionButton.setDisable(true);
         } else {
-            queueSummaryLabel.setText("");
-            queueSummaryLabel.setVisible(false);
-            queueSummaryLabel.setManaged(false);
-            startSessionButton.setText(localizationManager.get(
-                    "study.launcher.startWithCount", selectedLauncherDeck.availableCards()));
+            hideQueueMessage();
+            startSessionButton.setText(localizationManager.get("study.launcher.startWithCount", readyCount));
             startSessionButton.setDisable(false);
         }
+    }
+
+    private int resolveEffectiveCardCount(DeckOption option) {
+        if (option == null) {
+            return 0;
+        }
+        if (selectedPracticeMode == null) {
+            return option.fsrsDueCount();
+        }
+        return switch (selectedScope) {
+            case FSRS_DUE -> option.fsrsDueCount();
+            case STARRED_ONLY -> option.starredCount();
+            case ALL_ACTIVE, UNMASTERED_ONLY -> option.totalActiveCount();
+        };
+    }
+
+    private boolean isAllDecksAllowedForSelectedMode() {
+        return selectedPracticeMode == null || selectedPracticeMode.supportsAllDecks();
     }
 
     private void renderLauncherDeckList() {
@@ -971,15 +990,19 @@ public class StudyWorkspaceController implements RefreshableView {
             return;
         }
         launcherDeckListBox.getChildren().clear();
+        boolean allDecksAllowed = isAllDecksAllowedForSelectedMode();
         for (DeckOption option : availableDecks) {
-            boolean isSelected = selectedLauncherDeck != null
+            boolean isAllDecksRow = option.deckId() == null;
+            boolean rowDisabled = isAllDecksRow && !allDecksAllowed;
+            boolean isSelected = !rowDisabled
+                    && selectedLauncherDeck != null
                     && Objects.equals(option.deckId(), selectedLauncherDeck.deckId());
-            HBox row = createLauncherDeckRow(option, isSelected);
+            HBox row = createLauncherDeckRow(option, isSelected, rowDisabled);
             launcherDeckListBox.getChildren().add(row);
         }
     }
 
-    private HBox createLauncherDeckRow(DeckOption option, boolean isSelected) {
+    private HBox createLauncherDeckRow(DeckOption option, boolean isSelected, boolean disabled) {
         String title = option.deck() == null
                 ? localizationManager.get("study.launcher.allDecks")
                 : option.deck().title();
@@ -987,10 +1010,17 @@ public class StudyWorkspaceController implements RefreshableView {
         titleLbl.getStyleClass().add("launcher-deck-title");
 
         HBox row = new HBox(8);
+        row.setId(option.deckId() == null ? "launcherAllDecksRow" : "launcherDeckRow_" + option.deckId());
         row.setAlignment(Pos.CENTER_LEFT);
         row.getStyleClass().add("launcher-deck-row");
         if (isSelected) {
             row.getStyleClass().add("launcher-deck-row-selected");
+        }
+        if (disabled) {
+            row.getStyleClass().add("launcher-deck-row-disabled");
+            row.setDisable(true);
+            Tooltip disabledTip = new Tooltip(localizationManager.get("study.mode.allDecksDisabledTooltip"));
+            Tooltip.install(row, disabledTip);
         }
         row.getChildren().add(titleLbl);
 
@@ -1008,21 +1038,285 @@ public class StudyWorkspaceController implements RefreshableView {
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
 
-        Label countBadge = new Label(localizationManager.get("study.launcher.optionCount", option.availableCards()));
-        countBadge.getStyleClass().add("badge");
-        if (option.availableCards() > 0) {
-            countBadge.getStyleClass().add(isSelected ? "badge-sakura" : "badge-warning");
+        Label dueBadge = new Label(localizationManager.get("study.mode.deckDueBadge", option.fsrsDueCount()));
+        dueBadge.getStyleClass().add("badge");
+        if (option.fsrsDueCount() > 0) {
+            dueBadge.getStyleClass().add(isSelected ? "badge-sakura" : "badge-warning");
         }
-        countBadge.setMinWidth(Region.USE_PREF_SIZE);
+        dueBadge.setMinWidth(Region.USE_PREF_SIZE);
 
-        row.getChildren().addAll(spacer, countBadge);
-        row.setOnMouseClicked(event -> {
-            selectedLauncherDeck = option;
-            renderLauncherDeckList();
+        Label activeBadge = new Label(localizationManager.get("study.mode.deckActiveBadge", option.totalActiveCount()));
+        activeBadge.getStyleClass().addAll("badge", "study-deck-stat-badge");
+        activeBadge.setMinWidth(Region.USE_PREF_SIZE);
+
+        Label starredBadge = new Label(localizationManager.get("study.mode.deckStarredBadge", option.starredCount()));
+        starredBadge.getStyleClass().addAll(
+                "badge",
+                option.starredCount() > 0 ? "study-deck-star-badge" : "study-deck-stat-badge"
+        );
+        starredBadge.setMinWidth(Region.USE_PREF_SIZE);
+
+        row.getChildren().addAll(spacer, dueBadge, activeBadge, starredBadge);
+        if (!disabled) {
+            row.setOnMouseClicked(event -> {
+                selectedLauncherDeck = option;
+                renderLauncherDeckList();
+                updateLauncherQueueSummary();
+            });
+            SakuraHoverEffectHelper.installCursorGlow(row);
+        }
+        return row;
+    }
+
+    private void configurePrimaryModeSelector() {
+        fsrsReviewModeButton.setToggleGroup(primaryModeGroup);
+        freeFlashcardModeButton.setToggleGroup(primaryModeGroup);
+        learnModeButton.setToggleGroup(primaryModeGroup);
+        testModeButton.setToggleGroup(primaryModeGroup);
+        matchModeButton.setToggleGroup(primaryModeGroup);
+
+        fsrsReviewModeButton.setUserData(null);
+        freeFlashcardModeButton.setUserData(PracticeMode.FREE_FLASHCARD);
+        learnModeButton.setUserData(PracticeMode.LEARN);
+        testModeButton.setUserData(PracticeMode.TEST);
+        matchModeButton.setUserData(PracticeMode.MATCH);
+
+        fsrsReviewModeButton.setSelected(true);
+        primaryModeGroup.selectedToggleProperty().addListener((obs, oldToggle, newToggle) -> {
+            if (newToggle == null) {
+                if (oldToggle != null) {
+                    oldToggle.setSelected(true);
+                } else {
+                    fsrsReviewModeButton.setSelected(true);
+                }
+                return;
+            }
+            PracticeMode nextMode = (PracticeMode) newToggle.getUserData();
+            handlePrimaryModeSelected(nextMode);
+        });
+    }
+
+    private void handlePrimaryModeSelected(PracticeMode nextMode) {
+        PracticeMode previousMode = selectedPracticeMode;
+        selectedPracticeMode = nextMode;
+
+        boolean isFsrs = nextMode == null;
+        if (fsrsSubModeBar != null) {
+            fsrsSubModeBar.setVisible(isFsrs);
+            fsrsSubModeBar.setManaged(isFsrs);
+        }
+        if (isFsrs) {
+            selectCardScope(CardScope.FSRS_DUE);
+        } else if (previousMode == null && selectedScope == CardScope.FSRS_DUE) {
+            selectCardScope(CardScope.ALL_ACTIVE);
+        }
+        updateScopeControlsForSelectedMode();
+
+        // Khi chuyển sang Learn/Test/Match mà đang chọn "Tất cả bộ thẻ", tự chuyển sang bộ thẻ cụ thể đầu tiên
+        if (!isAllDecksAllowedForSelectedMode()
+                && selectedLauncherDeck != null
+                && selectedLauncherDeck.deckId() == null) {
+            selectBestLauncherDeck(null);
+        }
+
+        renderLauncherDeckList();
+        updateLauncherQueueSummary();
+    }
+
+    private void selectPrimaryMode(PracticeMode mode) {
+        Toggle target = switch (mode) {
+            case null -> fsrsReviewModeButton;
+            case FREE_FLASHCARD -> freeFlashcardModeButton;
+            case LEARN -> learnModeButton;
+            case TEST -> testModeButton;
+            case MATCH -> matchModeButton;
+        };
+        if (target != null && target != primaryModeGroup.getSelectedToggle()) {
+            target.setSelected(true);
+        } else {
+            handlePrimaryModeSelected(mode);
+        }
+    }
+
+    private void updateModePillStates() {
+        if (fsrsReviewModeButton == null) {
+            return;
+        }
+        fsrsReviewModeButton.setText(localizationManager.get("study.mode.fsrsReview"));
+        applyPracticeModePillState(freeFlashcardModeButton, PracticeMode.FREE_FLASHCARD, "study.mode.freeFlashcard");
+        applyPracticeModePillState(learnModeButton, PracticeMode.LEARN, "study.mode.learn");
+        applyPracticeModePillState(testModeButton, PracticeMode.TEST, "study.mode.test");
+        applyPracticeModePillState(matchModeButton, PracticeMode.MATCH, "study.mode.match");
+    }
+
+    private void applyPracticeModePillState(ToggleButton button, PracticeMode mode, String labelKey) {
+        if (button == null) {
+            return;
+        }
+        boolean registered = isPracticeModeRegistered(mode);
+        String baseLabel = localizationManager.get(labelKey);
+        button.getStyleClass().remove("study-mode-pill-coming-soon");
+        if (registered) {
+            button.setText(baseLabel);
+            button.setTooltip(null);
+        } else {
+            button.setText(baseLabel);
+            button.getStyleClass().add("study-mode-pill-coming-soon");
+            button.setTooltip(new Tooltip(localizationManager.get("study.mode.comingSoon")));
+        }
+    }
+
+    private void configureFsrsSubModeToggle() {
+        flashcardModeButton.setToggleGroup(launcherModeGroup);
+        dictationModeButton.setToggleGroup(launcherModeGroup);
+        flashcardModeButton.setSelected(!dictationMode);
+        dictationModeButton.setSelected(dictationMode);
+
+        launcherModeGroup.selectedToggleProperty().addListener((obs, oldToggle, newToggle) -> {
+            if (newToggle == null) {
+                if (oldToggle != null) {
+                    oldToggle.setSelected(true);
+                } else {
+                    flashcardModeButton.setSelected(true);
+                }
+                return;
+            }
+            dictationMode = newToggle == dictationModeButton;
+            if (fsrsStudyPaneController != null) {
+                fsrsStudyPaneController.setDictationMode(dictationMode);
+            }
+        });
+    }
+
+    private void syncFsrsSubModeToggle(boolean dictation) {
+        if (flashcardModeButton == null || dictationModeButton == null) {
+            return;
+        }
+        if (dictation) {
+            dictationModeButton.setSelected(true);
+        } else {
+            flashcardModeButton.setSelected(true);
+        }
+    }
+
+    private void configureCardScopeSelector() {
+        scopeFsrsDueButton.setToggleGroup(cardScopeGroup);
+        scopeAllActiveButton.setToggleGroup(cardScopeGroup);
+        scopeStarredOnlyButton.setToggleGroup(cardScopeGroup);
+        scopeUnmasteredOnlyButton.setToggleGroup(cardScopeGroup);
+
+        scopeFsrsDueButton.setUserData(CardScope.FSRS_DUE);
+        scopeAllActiveButton.setUserData(CardScope.ALL_ACTIVE);
+        scopeStarredOnlyButton.setUserData(CardScope.STARRED_ONLY);
+        scopeUnmasteredOnlyButton.setUserData(CardScope.UNMASTERED_ONLY);
+
+        scopeFsrsDueButton.setSelected(true);
+        cardScopeGroup.selectedToggleProperty().addListener((obs, oldToggle, newToggle) -> {
+            if (newToggle == null) {
+                if (oldToggle != null) {
+                    oldToggle.setSelected(true);
+                } else {
+                    scopeFsrsDueButton.setSelected(true);
+                }
+                return;
+            }
+            selectedScope = (CardScope) newToggle.getUserData();
             updateLauncherQueueSummary();
         });
-        SakuraHoverEffectHelper.installCursorGlow(row);
-        return row;
+    }
+
+    private void selectCardScope(CardScope scope) {
+        selectedScope = scope == null ? CardScope.FSRS_DUE : scope;
+        Toggle target = switch (selectedScope) {
+            case FSRS_DUE -> scopeFsrsDueButton;
+            case ALL_ACTIVE -> scopeAllActiveButton;
+            case STARRED_ONLY -> scopeStarredOnlyButton;
+            case UNMASTERED_ONLY -> scopeUnmasteredOnlyButton;
+        };
+        if (target != null) {
+            target.setSelected(true);
+        }
+    }
+
+    private void updateScopeControlsForSelectedMode() {
+        if (scopeAllActiveButton == null) {
+            return;
+        }
+        boolean lockToFsrsDue = selectedPracticeMode == null;
+        Tooltip lockedTip = lockToFsrsDue
+                ? new Tooltip(localizationManager.get("study.scope.fsrsLockedTooltip"))
+                : null;
+        scopeAllActiveButton.setDisable(lockToFsrsDue);
+        scopeStarredOnlyButton.setDisable(lockToFsrsDue);
+        scopeUnmasteredOnlyButton.setDisable(lockToFsrsDue);
+        scopeAllActiveButton.setTooltip(lockedTip);
+        scopeStarredOnlyButton.setTooltip(lockedTip);
+        scopeUnmasteredOnlyButton.setTooltip(lockedTip);
+    }
+
+    private void configurePromptDirectionSelector() {
+        directionTermToMeaningButton.setToggleGroup(promptDirectionGroup);
+        directionMeaningToTermButton.setToggleGroup(promptDirectionGroup);
+        directionTermToReadingButton.setToggleGroup(promptDirectionGroup);
+        directionAudioToTermButton.setToggleGroup(promptDirectionGroup);
+
+        directionTermToMeaningButton.setUserData(PromptDirection.TERM_TO_MEANING);
+        directionMeaningToTermButton.setUserData(PromptDirection.MEANING_TO_TERM);
+        directionTermToReadingButton.setUserData(PromptDirection.TERM_TO_READING);
+        directionAudioToTermButton.setUserData(PromptDirection.AUDIO_TO_TERM);
+
+        directionTermToMeaningButton.setSelected(true);
+        promptDirectionGroup.selectedToggleProperty().addListener((obs, oldToggle, newToggle) -> {
+            if (newToggle == null) {
+                if (oldToggle != null) {
+                    oldToggle.setSelected(true);
+                } else {
+                    directionTermToMeaningButton.setSelected(true);
+                }
+                return;
+            }
+            selectedDirection = (PromptDirection) newToggle.getUserData();
+        });
+    }
+
+    private void updateDirectionControlsForLanguage() {
+        if (directionTermToReadingButton == null || directionAudioToTermButton == null) {
+            return;
+        }
+        // Cách ly ngôn ngữ JA/EN: chỉ hiển thị chiều Thuật ngữ -> Cách đọc khi đang học tiếng Nhật
+        boolean isJapanese = currentLearningLanguage == TargetLanguage.JA;
+        directionTermToReadingButton.setVisible(isJapanese);
+        directionTermToReadingButton.setManaged(isJapanese);
+        if (!isJapanese && selectedDirection == PromptDirection.TERM_TO_READING) {
+            selectedDirection = PromptDirection.TERM_TO_MEANING;
+            directionTermToMeaningButton.setSelected(true);
+        }
+
+        // Gating Audio-First theo danh sách giọng đọc TTS khả dụng cho ngôn ngữ đang học
+        directionAudioToTermButton.setDisable(!audioFirstVoiceAvailable);
+        if (audioDirectionTooltip == null) {
+            audioDirectionTooltip = new Tooltip();
+            directionAudioToTermButton.setTooltip(audioDirectionTooltip);
+        }
+        if (!audioFirstVoiceAvailable) {
+            audioDirectionTooltip.setText(localizationManager.get("study.direction.audioUnavailableTooltip"));
+            if (selectedDirection == PromptDirection.AUDIO_TO_TERM) {
+                selectedDirection = PromptDirection.TERM_TO_MEANING;
+                directionTermToMeaningButton.setSelected(true);
+            }
+        } else {
+            audioDirectionTooltip.setText(localizationManager.get("study.direction.audioFirstTooltip"));
+        }
+    }
+
+    private PromptDirection resolveEffectiveDirection() {
+        if (selectedDirection == PromptDirection.TERM_TO_READING && currentLearningLanguage != TargetLanguage.JA) {
+            return PromptDirection.TERM_TO_MEANING;
+        }
+        if (selectedDirection == PromptDirection.AUDIO_TO_TERM && !audioFirstVoiceAvailable) {
+            return PromptDirection.TERM_TO_MEANING;
+        }
+        return selectedDirection;
     }
 
     private void renderShortcutKeycaps() {
@@ -1033,6 +1327,7 @@ public class StudyWorkspaceController implements RefreshableView {
                 createKeycapHint("Space", localizationManager.get("study.launcher.shortcutFlip")),
                 createKeycapHint("1-4", localizationManager.get("study.launcher.shortcutRate")),
                 createKeycapHint("R", localizationManager.get("study.launcher.shortcutReplay")),
+                createKeycapHint("S", localizationManager.get("study.star.shortcutHint")),
                 createKeycapHint("Esc", localizationManager.get("study.launcher.shortcutExit"))
         );
     }
@@ -1047,433 +1342,9 @@ public class StudyWorkspaceController implements RefreshableView {
         return item;
     }
 
-    private void syncLauncherModeToggle(boolean dictation) {
-        if (flashcardModeButton == null || dictationModeButton == null) {
-            return;
-        }
-        if (dictation) {
-            dictationModeButton.setSelected(true);
-        } else {
-            flashcardModeButton.setSelected(true);
-        }
-    }
-
-    private void renderActiveSnapshot(StudySessionSnapshot snapshot) {
-        StudyCardItem item = snapshot.currentCard();
-        if (item == null) {
-            return;
-        }
-
-        Card card = item.card();
-        Deck deck = item.deck();
-        sessionDeckTitleLabel.setText(deck.title());
-        cardTypeBadgeLabel.setText(localizationManager.get("cardType." + card.cardType().name()));
-        cardLevelBadgeLabel.setText(card.level() != null ? card.level().code() : deck.level().code());
-        progressSummaryLabel.setText(localizationManager.get(
-                "study.progress", snapshot.completedReviews(), snapshot.remainingCards()));
-        timerLabel.setText(StudyIntervalFormatter.formatTimer(displayedSeconds));
-
-        boolean paused = snapshot.status() == StudySessionStatus.PAUSED;
-        pausedBannerBox.setVisible(paused);
-        pausedBannerBox.setManaged(paused);
-        pauseResumeButton.setText(localizationManager.get(paused ? "study.action.resume" : "study.action.pause"));
-        toggleDictationButton.setText(localizationManager.get(
-                dictationMode ? "study.mode.switchToFlashcard" : "study.mode.switchToDictation"));
-
-        renderCardFront(item);
-        renderCardBack(item);
-        renderDictationSection(paused);
-        updateRatingButtonLabels(item.ratingPreviews());
-        updateRevealStateUi();
-    }
-
-    private void renderCardFront(StudyCardItem item) {
-        Card card = item.card();
-        CardExtraData extra = item.extraData();
-
-        if (dictationMode) {
-            frontTemplateCueLabel.setText(localizationManager.get("study.dictation.promptCue"));
-            frontPrimaryLabel.setText(card.meaning());
-            String langHint = localizationManager.get("targetLang." + item.deck().targetLanguage().name());
-            setOptionalLabel(frontSecondaryLabel, langHint);
-            return;
-        }
-
-        switch (card.cardType()) {
-            case VOCABULARY -> {
-                frontTemplateCueLabel.setText(localizationManager.get("study.template.vocabulary"));
-                frontPrimaryLabel.setText(card.term());
-                String secondary = card.partOfSpeech() != null && !card.partOfSpeech().isBlank()
-                        ? card.partOfSpeech()
-                        : null;
-                setOptionalLabel(frontSecondaryLabel, secondary);
-            }
-            case PHRASE -> {
-                frontTemplateCueLabel.setText(localizationManager.get("study.template.phrase"));
-                frontPrimaryLabel.setText(card.term());
-                String register = extra.register();
-                setOptionalLabel(frontSecondaryLabel, register);
-            }
-            case GRAMMAR -> {
-                frontTemplateCueLabel.setText(localizationManager.get("study.template.grammar"));
-                String pattern = extra.grammarPattern() != null && !extra.grammarPattern().isBlank()
-                        ? extra.grammarPattern()
-                        : card.term();
-                frontPrimaryLabel.setText(pattern);
-                String levelHint = card.level() != null ? card.level().code() : item.deck().level().code();
-                setOptionalLabel(frontSecondaryLabel, levelHint);
-            }
-        }
-    }
-
-    private void renderCardBack(StudyCardItem item) {
-        answerContentBox.getChildren().clear();
-        Card card = item.card();
-        Deck deck = item.deck();
-        CardExtraData extra = item.extraData();
-
-        if (dictationMode) {
-            Label expectedTermLabel = new Label(card.term());
-            expectedTermLabel.getStyleClass().add("study-back-meaning");
-            expectedTermLabel.setWrapText(true);
-            SelectableTextHelper.makeSelectable(expectedTermLabel);
-            answerContentBox.getChildren().add(expectedTermLabel);
-        }
-
-        // Hiển thị cách đọc / Furigana / IPA tùy theo ngôn ngữ và loại thẻ
-        if (card.cardType() == CardType.GRAMMAR) {
-            renderGrammarBackTemplate(card, extra);
-        } else if (card.cardType() == CardType.PHRASE) {
-            renderPhraseBackTemplate(card, deck, extra);
-        } else {
-            renderVocabularyBackTemplate(card, deck, extra);
-        }
-
-        // Hiển thị dải chip chữ Hán có thể nhấp ở mặt sau của thẻ tiếng Nhật
-        if (deck.targetLanguage() == TargetLanguage.JA) {
-            VBox kanjiChipSection = KanjiDetailDialog.createKanjiChipSection(
-                    card.term(),
-                    () -> rootPane == null || rootPane.getScene() == null ? null : rootPane.getScene().getWindow(),
-                    kanjiLookupService,
-                    dictionaryLookupService,
-                    radicalService,
-                    ttsManager,
-                    deckService,
-                    cardService,
-                    localizationManager,
-                    themeManager,
-                    backgroundTaskExecutor
-            );
-            if (kanjiChipSection != null) {
-                answerContentBox.getChildren().add(kanjiChipSection);
-            }
-        }
-
-        // Nghĩa bổ sung
-        if (!item.additionalMeanings().isEmpty()) {
-            StringBuilder meaningsText = new StringBuilder();
-            for (CardMeaning meaning : item.additionalMeanings()) {
-                if (!meaningsText.isEmpty()) {
-                    meaningsText.append("\n");
-                }
-                meaningsText.append("- ").append(meaning.meaning());
-            }
-            addDetailSection(localizationManager.get("cards.preview.meanings"), meaningsText.toString());
-        }
-
-        // Câu ví dụ và bản dịch
-        if (!item.examples().isEmpty()) {
-            VBox examplesBox = new VBox(8);
-            Label heading = new Label(localizationManager.get("cards.preview.examples"));
-            heading.getStyleClass().add("study-detail-heading");
-            examplesBox.getChildren().add(heading);
-
-            for (CardExample example : item.examples()) {
-                VBox exRow = new VBox(2);
-                exRow.getStyleClass().add("study-example-row");
-                Label sentenceLabel = new Label(example.sentence());
-                sentenceLabel.getStyleClass().add("study-example-sentence");
-                sentenceLabel.setWrapText(true);
-                SelectableTextHelper.makeSelectable(sentenceLabel);
-                exRow.getChildren().add(sentenceLabel);
-
-                if (example.translation() != null && !example.translation().isBlank()) {
-                    Label transLabel = new Label(example.translation());
-                    transLabel.getStyleClass().add("muted-label");
-                    transLabel.setWrapText(true);
-                    SelectableTextHelper.makeSelectable(transLabel);
-                    exRow.getChildren().add(transLabel);
-                }
-                examplesBox.getChildren().add(exRow);
-            }
-            answerContentBox.getChildren().add(examplesBox);
-        }
-
-        // Ghi chú cá nhân
-        if (card.notes() != null && !card.notes().isBlank()) {
-            addDetailSection(localizationManager.get("cards.preview.notes"), card.notes());
-        }
-    }
-
-    private void renderVocabularyBackTemplate(Card card, Deck deck, CardExtraData extra) {
-        addReadingAndPrimaryMeaning(card, deck, extra);
-
-        List<String> languageDetails = new ArrayList<>();
-        if (deck.targetLanguage() == TargetLanguage.JA) {
-            appendIfPresent(languageDetails, "cardEditor.field.ja.furigana", extra.furigana());
-            appendIfPresent(languageDetails, "cardEditor.field.ja.kanjiComponents", extra.kanjiComponents());
-            appendIfPresent(languageDetails, "cardEditor.field.ja.onyomi", extra.onyomi());
-            appendIfPresent(languageDetails, "cardEditor.field.ja.kunyomi", extra.kunyomi());
-            appendIfPresent(languageDetails, "cardEditor.field.ja.pitchAccent", extra.pitchAccent());
-        } else {
-            appendIfPresent(languageDetails, "cardEditor.field.en.collocations", extra.collocations());
-            appendIfPresent(languageDetails, "cardEditor.field.en.register", extra.register());
-        }
-        if (!languageDetails.isEmpty()) {
-            addDetailSection(localizationManager.get("cards.preview.extraFields"), String.join("\n", languageDetails));
-        }
-    }
-
-    private void renderPhraseBackTemplate(Card card, Deck deck, CardExtraData extra) {
-        addReadingAndPrimaryMeaning(card, deck, extra);
-
-        List<String> phraseDetails = new ArrayList<>();
-        appendIfPresent(phraseDetails, "cardEditor.field.en.register", extra.register());
-        appendIfPresent(phraseDetails, "cardEditor.field.en.collocations", extra.collocations());
-        if (deck != null && deck.targetLanguage() == TargetLanguage.JA) {
-            appendIfPresent(phraseDetails, "cardEditor.field.ja.furigana", extra.furigana());
-        }
-        if (!phraseDetails.isEmpty()) {
-            addDetailSection(localizationManager.get("study.template.phraseDetails"), String.join("\n", phraseDetails));
-        }
-    }
-
-    private void renderGrammarBackTemplate(Card card, CardExtraData extra) {
-        Label meaningLabel = new Label(card.meaning());
-        meaningLabel.getStyleClass().add("study-back-meaning");
-        meaningLabel.setWrapText(true);
-        SelectableTextHelper.makeSelectable(meaningLabel);
-        answerContentBox.getChildren().add(meaningLabel);
-
-        if (extra.formationRules() != null && !extra.formationRules().isBlank()) {
-            addDetailSection(localizationManager.get("cardEditor.field.grammar.formation"), extra.formationRules());
-        }
-        if (extra.usageNotes() != null && !extra.usageNotes().isBlank()) {
-            addDetailSection(localizationManager.get("cardEditor.field.grammar.usage"), extra.usageNotes());
-        }
-        if (extra.relatedVocabulary() != null && !extra.relatedVocabulary().isBlank()) {
-            addDetailSection(
-                    localizationManager.get("cardEditor.field.grammar.relatedVocabulary"), extra.relatedVocabulary());
-        }
-    }
-
-    private void addReadingAndPrimaryMeaning(Card card, Deck deck, CardExtraData extra) {
-        String readingText = card.reading();
-        if (deck.targetLanguage() == TargetLanguage.EN && extra.ipa() != null && !extra.ipa().isBlank()) {
-            String trimmedIpa = extra.ipa().trim();
-            if (readingText == null || readingText.isBlank()) {
-                readingText = trimmedIpa;
-            } else if (!readingText.contains(trimmedIpa)) {
-                readingText = readingText + "  " + trimmedIpa;
-            }
-        }
-        if (readingText != null && !readingText.isBlank()) {
-            Label readingLabel = new Label(readingText);
-            readingLabel.getStyleClass().add("study-back-reading");
-            readingLabel.setWrapText(true);
-            SelectableTextHelper.makeSelectable(readingLabel);
-            answerContentBox.getChildren().add(readingLabel);
-        }
-
-        Label meaningLabel = new Label(card.meaning());
-        meaningLabel.getStyleClass().add("study-back-meaning");
-        meaningLabel.setWrapText(true);
-        SelectableTextHelper.makeSelectable(meaningLabel);
-        answerContentBox.getChildren().add(meaningLabel);
-    }
-
-    private void addDetailSection(String headingText, String bodyText) {
-        VBox section = new VBox(4);
-        section.getStyleClass().add("study-detail-block");
-        Label heading = new Label(headingText);
-        heading.getStyleClass().add("study-detail-heading");
-        Label body = new Label(bodyText);
-        body.getStyleClass().add("study-detail-body");
-        body.setWrapText(true);
-        SelectableTextHelper.makeSelectable(body);
-        section.getChildren().addAll(heading, body);
-        answerContentBox.getChildren().add(section);
-    }
-
-    private void appendIfPresent(List<String> lines, String labelKey, String value) {
-        if (value != null && !value.isBlank()) {
-            lines.add(localizationManager.get(labelKey) + ": " + value.trim());
-        }
-    }
-
-    private void updateRatingButtonLabels(Map<ReviewRating, SchedulingResult> previews) {
-        setRatingButtonText(againButton, "1", "study.rating.again", previews.get(ReviewRating.AGAIN));
-        setRatingButtonText(hardButton, "2", "study.rating.hard", previews.get(ReviewRating.HARD));
-        setRatingButtonText(goodButton, "3", "study.rating.good", previews.get(ReviewRating.GOOD));
-        setRatingButtonText(easyButton, "4", "study.rating.easy", previews.get(ReviewRating.EASY));
-    }
-
-    private void setRatingButtonText(Button button, String keyHint, String labelKey, SchedulingResult preview) {
-        Duration interval = preview == null ? null : preview.scheduledInterval();
-        String formattedInterval = StudyIntervalFormatter.format(interval, localizationManager);
-        button.setWrapText(false);
-        button.setText("[" + keyHint + "] " + localizationManager.get(labelKey) + " (" + formattedInterval + ")");
-    }
-
-    private void updateRevealStateUi() {
-        boolean paused = currentSnapshot != null && currentSnapshot.status() == StudySessionStatus.PAUSED;
-        backSectionBox.setVisible(answerRevealed);
-        backSectionBox.setManaged(answerRevealed);
-
-        revealButtonBox.setVisible(!answerRevealed);
-        revealButtonBox.setManaged(!answerRevealed);
-        revealAnswerButton.setDisable(paused);
-
-        ratingButtonsBox.setVisible(answerRevealed);
-        ratingButtonsBox.setManaged(answerRevealed);
-        setRatingButtonsDisabled(paused || submittingReview);
-    }
-
-    private void renderCompletedSummary(StudySessionSnapshot snapshot) {
-        completeTitleLabel.setText(localizationManager.get("study.complete.title"));
-        completeSubtitleLabel.setText(snapshot.completedReviews() == 0
-                ? localizationManager.get("study.complete.emptySubtitle")
-                : localizationManager.get("study.complete.subtitle"));
-        summaryReviewedValueLabel.setText(Integer.toString(snapshot.completedReviews()));
-        summaryDurationValueLabel.setText(StudyIntervalFormatter.formatTimer(snapshot.activeDurationSeconds()));
-
-        summaryBreakdownBox.getChildren().clear();
-        Map<ReviewRating, Integer> breakdown = snapshot.ratingBreakdown();
-        for (ReviewRating rating : ReviewRating.values()) {
-            int count = breakdown.getOrDefault(rating, 0);
-            String ratingName = switch (rating) {
-                case AGAIN -> localizationManager.get("study.rating.again");
-                case HARD -> localizationManager.get("study.rating.hard");
-                case GOOD -> localizationManager.get("study.rating.good");
-                case EASY -> localizationManager.get("study.rating.easy");
-            };
-            Label badge = new Label(ratingName + ": " + count);
-            badge.getStyleClass().add("badge");
-            summaryBreakdownBox.getChildren().add(badge);
-        }
-    }
-
-    private void configureLauncherModeToggle() {
-        flashcardModeButton.setToggleGroup(launcherModeGroup);
-        dictationModeButton.setToggleGroup(launcherModeGroup);
-        flashcardModeButton.setSelected(true);
-        // Luôn đảm bảo có đúng một chế độ được chọn trên thanh chuyển dạng viên thuốc
-        launcherModeGroup.selectedToggleProperty().addListener((obs, oldToggle, newToggle) -> {
-            if (newToggle == null) {
-                if (oldToggle != null) {
-                    oldToggle.setSelected(true);
-                } else {
-                    flashcardModeButton.setSelected(true);
-                }
-                return;
-            }
-            dictationMode = newToggle == dictationModeButton;
-        });
-    }
-
-    private void configureSessionTimer() {
-        sessionTimer = new Timeline(new KeyFrame(javafx.util.Duration.seconds(1), event -> {
-            if (currentSnapshot != null && currentSnapshot.status() == StudySessionStatus.ACTIVE) {
-                displayedSeconds++;
-                timerLabel.setText(StudyIntervalFormatter.formatTimer(displayedSeconds));
-            }
-        }));
-        sessionTimer.setCycleCount(Animation.INDEFINITE);
-    }
-
-    private void startSessionTimer() {
-        if (sessionTimer != null) {
-            sessionTimer.play();
-        }
-    }
-
-    private void stopSessionTimer() {
-        if (sessionTimer != null) {
-            sessionTimer.stop();
-        }
-    }
-
-    private void stopTtsPlayback() {
-        // Tăng thế hệ phát âm để mọi callback muộn từ lượt phát trước bị loại bỏ hoàn toàn
-        ttsPlaybackGeneration++;
-        if (replayAudioButton != null) {
-            replayAudioButton.setDisable(false);
-        }
-        if (ttsManager != null) {
-            backgroundTaskExecutor.submitFireAndForget(ttsManager::stop);
-        }
-    }
-
-    private void showLauncherPane() {
-        launcherPane.setVisible(true);
-        launcherPane.setManaged(true);
-        activeSessionPane.setVisible(false);
-        activeSessionPane.setManaged(false);
-        completePane.setVisible(false);
-        completePane.setManaged(false);
-    }
-
-    private void showActiveSessionPane() {
-        launcherPane.setVisible(false);
-        launcherPane.setManaged(false);
-        activeSessionPane.setVisible(true);
-        activeSessionPane.setManaged(true);
-        completePane.setVisible(false);
-        completePane.setManaged(false);
-    }
-
-    private void showCompletePane() {
-        launcherPane.setVisible(false);
-        launcherPane.setManaged(false);
-        activeSessionPane.setVisible(false);
-        activeSessionPane.setManaged(false);
-        completePane.setVisible(true);
-        completePane.setManaged(true);
-        MotionHelper.animateCelebration(completePane);
-    }
-
-    private void setRatingButtonsDisabled(boolean disabled) {
-        againButton.setDisable(disabled);
-        hardButton.setDisable(disabled);
-        goodButton.setDisable(disabled);
-        easyButton.setDisable(disabled);
-    }
-
-    private void setSessionControlsDisabled(boolean disabled) {
-        pauseResumeButton.setDisable(disabled);
-        exitSessionButton.setDisable(disabled);
-        revealAnswerButton.setDisable(disabled);
-        setRatingButtonsDisabled(disabled);
-    }
-
-    private void showAudioStatus(String message, boolean error) {
-        audioStatusLabel.setText(message);
-        audioStatusLabel.getStyleClass().removeAll("status-success", "status-error");
-        audioStatusLabel.getStyleClass().add(error ? "status-error" : "muted-label");
-        audioStatusLabel.setVisible(true);
-        audioStatusLabel.setManaged(true);
-    }
-
-    private void hideAudioStatus() {
-        audioStatusLabel.setVisible(false);
-        audioStatusLabel.setManaged(false);
-    }
-
-    private void setOptionalLabel(Label label, String text) {
-        boolean present = text != null && !text.isBlank();
-        label.setText(present ? text : "");
-        label.setVisible(present);
-        label.setManaged(present);
+    private void configureIconsAndMotion() {
+        startSessionButton.setGraphic(VectorIconHelper.createIcon(Icon.PLAY_SOLID, 13.0, "vector-icon-solid-white"));
+        MotionHelper.installTactileFeedback(startSessionButton);
     }
 
     private void bindLocalizedLabels() {
@@ -1481,98 +1352,57 @@ public class StudyWorkspaceController implements RefreshableView {
         localizationManager.bind(launcherSubtitleLabel, "study.launcher.subtitle");
         localizationManager.bind(flashcardModeButton, "study.launcher.modeFlashcard");
         localizationManager.bind(dictationModeButton, "study.launcher.modeDictation");
+        localizationManager.bind(cardScopeLabel, "study.scope.label");
+        localizationManager.bind(scopeFsrsDueButton, "study.scope.fsrsDue");
+        localizationManager.bind(scopeAllActiveButton, "study.scope.allActive");
+        localizationManager.bind(scopeStarredOnlyButton, "study.scope.starredOnly");
+        localizationManager.bind(scopeUnmasteredOnlyButton, "study.scope.unmasteredOnly");
+        localizationManager.bind(promptDirectionLabel, "study.direction.label");
+        localizationManager.bind(directionTermToMeaningButton, "study.direction.termToMeaning");
+        localizationManager.bind(directionMeaningToTermButton, "study.direction.meaningToTerm");
+        localizationManager.bind(directionTermToReadingButton, "study.direction.termToReading");
+        localizationManager.bind(directionAudioToTermButton, "study.direction.audioToTerm");
         localizationManager.bind(launcherEmptyTitleLabel, "study.launcher.emptyTitle");
         localizationManager.bind(launcherEmptyDescriptionLabel, "study.launcher.emptyDescription");
         renderShortcutKeycaps();
-
-        localizationManager.bind(replayAudioButton, "study.action.replayAudio");
-        localizationManager.bind(exitSessionButton, "study.action.exit");
-        localizationManager.bind(pausedBannerLabel, "study.paused.banner");
-        localizationManager.bind(resumeFromBannerButton, "study.action.resume");
-        localizationManager.bindPrompt(dictationInputField, "study.dictation.inputPrompt");
-        localizationManager.bind(checkDictationButton, "study.dictation.check");
-        localizationManager.bind(revealAnswerButton, "study.action.reveal");
-        localizationManager.bind(activeShortcutFooterLabel, "study.shortcuts.footer");
-
-        localizationManager.bind(summaryReviewedCaptionLabel, "study.complete.reviewed");
-        localizationManager.bind(summaryDurationCaptionLabel, "study.complete.duration");
-        localizationManager.bind(studyAnotherDeckButton, "study.complete.studyAnother");
-        localizationManager.bind(backToDashboardButton, "study.complete.backDashboard");
     }
 
-    private void refreshTypingOptionsOffFxThread() {
-        if (appSettingsService != null) {
-            TypingPreferences prefs = appSettingsService.getTypingPreferences();
-            cachedTypingOptions = prefs.toEvaluationOptions();
-        }
+    private void showSingleDeckRequiredMessage() {
+        showQueueMessage(localizationManager.get("study.mode.singleDeckOnly"));
     }
 
-    private List<String> buildExplicitAcceptedAnswers(StudyCardItem item) {
-        List<String> accepted = new ArrayList<>();
-        Card card = item.card();
-        if (card.cardType() == CardType.GRAMMAR
-                && item.extraData().grammarPattern() != null
-                && !item.extraData().grammarPattern().isBlank()) {
-            accepted.add(item.extraData().grammarPattern().trim());
-        }
-        if (card.term() != null && !card.term().isBlank() && !accepted.contains(card.term().trim())) {
-            accepted.add(card.term().trim());
-        }
-        return accepted;
+    private void showQueueMessage(String message) {
+        queueSummaryLabel.setText(message);
+        queueSummaryLabel.setVisible(true);
+        queueSummaryLabel.setManaged(true);
     }
 
-    private void renderDictationSection(boolean paused) {
-        dictationSectionBox.setVisible(dictationMode);
-        dictationSectionBox.setManaged(dictationMode);
-        dictationInputField.setDisable(paused || answerRevealed);
-        checkDictationButton.setDisable(paused || answerRevealed);
-        if (dictationMode && lastDictationResult != null) {
-            renderDictationFeedback(lastDictationResult);
-        } else {
-            dictationFeedbackBox.setVisible(false);
-            dictationFeedbackBox.setManaged(false);
-        }
+    private void hideQueueMessage() {
+        queueSummaryLabel.setText("");
+        queueSummaryLabel.setVisible(false);
+        queueSummaryLabel.setManaged(false);
     }
 
-    private void renderDictationFeedback(TypingEvaluationResult result) {
-        dictationFeedbackBox.getStyleClass().removeAll("dictation-feedback-correct", "dictation-feedback-incorrect");
-        dictationFeedbackBox.getStyleClass().add(
-                result.correct() ? "dictation-feedback-correct" : "dictation-feedback-incorrect");
-        dictationFeedbackTitleLabel.setText(localizationManager.get(
-                result.correct() ? "study.dictation.correct" : "study.dictation.incorrect"));
-        String expectedJoined = String.join(" / ", result.acceptedAnswers());
-        String detail = result.correct()
-                ? localizationManager.get("study.dictation.detailCorrect", result.matchedExpected())
-                : localizationManager.get("study.dictation.detailIncorrect",
-                        result.normalizedInput().isEmpty() ? "-" : result.normalizedInput(),
-                        expectedJoined);
-        dictationFeedbackDetailLabel.setText(detail);
-        dictationFeedbackBox.setVisible(true);
-        dictationFeedbackBox.setManaged(true);
+    private void showLauncherPane() {
+        if (launcherScrollPane != null) {
+            launcherScrollPane.setVisible(true);
+            launcherScrollPane.setManaged(true);
+        }
+        launcherPane.setVisible(true);
+        launcherPane.setManaged(true);
+        activeModeHost.setVisible(false);
+        activeModeHost.setManaged(false);
     }
 
-    private void resetDictationInputState() {
-        lastDictationResult = null;
-        if (dictationInputField != null) {
-            dictationInputField.clear();
-            dictationInputField.setDisable(false);
+    private void showActiveModeHost() {
+        if (launcherScrollPane != null) {
+            launcherScrollPane.setVisible(false);
+            launcherScrollPane.setManaged(false);
         }
-        if (checkDictationButton != null) {
-            checkDictationButton.setDisable(false);
-        }
-        if (dictationFeedbackBox != null) {
-            dictationFeedbackBox.setVisible(false);
-            dictationFeedbackBox.setManaged(false);
-        }
-    }
-
-    /**
-     * Truy xuất kết quả chấm bài Dictation gần nhất (phục vụ kiểm thử tích hợp UI).
-     *
-     * @return kết quả chấm bài gần nhất hoặc null
-     */
-    public TypingEvaluationResult getLastDictationResult() {
-        return lastDictationResult;
+        launcherPane.setVisible(false);
+        launcherPane.setManaged(false);
+        activeModeHost.setVisible(true);
+        activeModeHost.setManaged(true);
     }
 
     private Window getWindow() {
@@ -1586,24 +1416,19 @@ public class StudyWorkspaceController implements RefreshableView {
         DialogHelper.showError(getWindow(), message, localizationManager, themeManager);
     }
 
-    /**
-     * Truy xuất ảnh chụp phiên học hiện tại (phục vụ kiểm thử tích hợp UI).
-     *
-     * @return ảnh chụp phiên học hiện tại hoặc null nếu chưa bắt đầu
-     */
-    public StudySessionSnapshot getCurrentSnapshot() {
-        return currentSnapshot;
+    private record DeckOption(
+            Long deckId,
+            Deck deck,
+            int fsrsDueCount,
+            int totalActiveCount,
+            int starredCount
+    ) {
     }
 
-    /**
-     * Kiểm tra mặt sau của thẻ hiện tại đã được lật hay chưa.
-     *
-     * @return true nếu đáp án đã được hiển thị
-     */
-    public boolean isAnswerRevealed() {
-        return answerRevealed;
-    }
-
-    private record DeckOption(Long deckId, Deck deck, int availableCards) {
+    private record LauncherLoadData(
+            TargetLanguage learningLanguage,
+            boolean hasTtsVoice,
+            List<DeckOption> options
+    ) {
     }
 }

@@ -605,6 +605,7 @@ public class MainShellController {
                         this::openStudyForDeck
                 );
                 deckLibraryController.setAppSettingsService(container.getAppSettingsService());
+                deckLibraryController.setFolderService(container.getFolderService());
                 deckLibraryController.setOpenDeckDetailHandler(this::openDeckDetail);
                 yield loadFxml("/fxml/deck-library-view.fxml", deckLibraryController);
             }

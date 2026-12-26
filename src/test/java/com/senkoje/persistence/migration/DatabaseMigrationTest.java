@@ -33,8 +33,8 @@ class DatabaseMigrationTest {
 
         MigrateResult result = migrator.migrate();
         assertTrue(result.success);
-        assertEquals(12, result.migrationsExecuted);
-        assertEquals("12", result.targetSchemaVersion);
+        assertEquals(13, result.migrationsExecuted);
+        assertEquals("13", result.targetSchemaVersion);
 
         Set<String> tables = new HashSet<>();
         Set<String> indexes = new HashSet<>();
@@ -98,10 +98,12 @@ class DatabaseMigrationTest {
                 "installed_curriculum_packs",
                 "dictionary_online_cache",
                 "practice_sessions",
-                "card_learn_progress"
+                "card_learn_progress",
+                "folders",
+                "deck_folders"
         )));
 
-        // Xác minh các chỉ mục cốt lõi cho thẻ, lịch ôn tập FSRS-6, từ điển ngoại tuyến và bảng luyện tập V12
+        // Xác minh các chỉ mục cốt lõi cho thẻ, lịch ôn tập FSRS-6, từ điển ngoại tuyến, luyện tập V12 và thư mục V13
         assertTrue(indexes.containsAll(Set.of(
                 "idx_cards_deck_id",
                 "idx_cards_type",
@@ -122,7 +124,9 @@ class DatabaseMigrationTest {
                 "idx_dictionary_online_cache_lang_query",
                 "idx_practice_sessions_lang_completed",
                 "idx_practice_sessions_deck_mode",
-                "idx_practice_sessions_match_best"
+                "idx_practice_sessions_match_best",
+                "idx_folders_lang_sort",
+                "idx_deck_folders_deck"
         )));
     }
 
@@ -229,6 +233,63 @@ class DatabaseMigrationTest {
                 assertTrue(rs.next());
                 assertNull(rs.getObject("deck_id"));
             }
+        }
+    }
+
+    @Test
+    void shouldEnforceFolderCheckConstraintsPrimaryKeysAndManyToManyCascades() throws SQLException {
+        SqliteConnectionManager manager = new SqliteConnectionManager(tempDir.resolve("folders-v13.db"));
+        new DatabaseMigrator(manager).migrate();
+
+        try (Connection connection = manager.openConnection();
+             Statement statement = connection.createStatement()) {
+            statement.execute("""
+                    INSERT INTO decks (id, title, target_language, definition_language, level, created_at, updated_at)
+                    VALUES (1, 'N5 Vocab', 'JA', 'vi', 'N5', '2026-01-01T00:00:00Z', '2026-01-01T00:00:00Z')
+                    """);
+            statement.execute("""
+                    INSERT INTO decks (id, title, target_language, definition_language, level, created_at, updated_at)
+                    VALUES (2, 'IELTS Core', 'EN', 'vi', 'B2', '2026-01-01T00:00:00Z', '2026-01-01T00:00:00Z')
+                    """);
+            statement.execute("""
+                    INSERT INTO folders (id, name, description, target_language, sort_order, created_at, updated_at)
+                    VALUES (10, 'Exam Prep', 'Shared exam folder', 'ALL', 0, '2026-01-01T00:00:00Z', '2026-01-01T00:00:00Z')
+                    """);
+            statement.execute("""
+                    INSERT INTO folders (id, name, description, target_language, sort_order, created_at, updated_at)
+                    VALUES (11, 'JLPT Track', 'JA only', 'JA', 1, '2026-01-01T00:00:00Z', '2026-01-01T00:00:00Z')
+                    """);
+
+            // Xác minh ràng buộc CHECK từ chối phạm vi ngôn ngữ ngoài tập JA, EN, ALL
+            assertThrows(SQLException.class, () -> statement.execute("""
+                    INSERT INTO folders (name, target_language, created_at, updated_at)
+                    VALUES ('Invalid Scope', 'FR', '2026-01-01T00:00:00Z', '2026-01-01T00:00:00Z')
+                    """));
+
+            // Xác minh quan hệ nhiều-nhiều: bộ thẻ 1 nằm đồng thời trong thư mục 10 và 11; thư mục 10 chứa cả bộ thẻ 1 và 2
+            statement.execute("""
+                    INSERT INTO deck_folders (folder_id, deck_id, sort_order, added_at)
+                    VALUES (10, 1, 0, '2026-01-01T00:00:00Z'),
+                           (11, 1, 0, '2026-01-01T00:00:00Z'),
+                           (10, 2, 1, '2026-01-01T00:00:00Z')
+                    """);
+            assertEquals(3, countRows(connection, "deck_folders"));
+
+            // Xác minh khóa chính tổ hợp (folder_id, deck_id) ngăn bản ghi trùng lặp
+            assertThrows(SQLException.class, () -> statement.execute("""
+                    INSERT INTO deck_folders (folder_id, deck_id, sort_order, added_at)
+                    VALUES (10, 1, 0, '2026-01-02T00:00:00Z')
+                    """));
+
+            // Xóa thư mục 10 tự động dọn liên kết deck_folders nhưng KHÔNG xóa các bộ thẻ
+            statement.execute("DELETE FROM folders WHERE id = 10");
+            assertEquals(1, countRows(connection, "deck_folders"));
+            assertEquals(2, countRows(connection, "decks"));
+
+            // Xóa bộ thẻ 1 tự động dọn liên kết còn lại nhưng KHÔNG xóa thư mục 11
+            statement.execute("DELETE FROM decks WHERE id = 1");
+            assertEquals(0, countRows(connection, "deck_folders"));
+            assertEquals(1, countRows(connection, "folders"));
         }
     }
 

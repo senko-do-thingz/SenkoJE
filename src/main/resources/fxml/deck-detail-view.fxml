@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/25"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.senkoje.presentation.controller.DeckDetailController"
+      fx:id="rootPane"
+      id="deckDetailRoot"
+      styleClass="deck-detail-root"
+      spacing="14">
+
+    <HBox styleClass="deck-detail-header" alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="6">
+                <Button fx:id="deckDetailBackButton"
+                        styleClass="deck-detail-breadcrumb-button"
+                        minWidth="-Infinity"
+                        onAction="#handleBackToDecks"/>
+                <Label text="/" styleClass="deck-detail-breadcrumb-sep"/>
+                <Label fx:id="deckDetailBreadcrumbCurrentLabel" styleClass="deck-detail-breadcrumb-current"/>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <Label fx:id="deckDetailTitleLabel" styleClass="screen-title" wrapText="true"/>
+                <Label fx:id="deckDetailLevelPill" styleClass="badge,badge-pos" minWidth="-Infinity"/>
+                <Label fx:id="deckDetailLanguagePill" styleClass="badge,badge-accent" minWidth="-Infinity"/>
+                <Label fx:id="deckDetailCardCountLabel" styleClass="muted-label" minWidth="-Infinity"/>
+            </HBox>
+            <Label fx:id="deckDetailDescriptionLabel"
+                   styleClass="muted-label"
+                   wrapText="true"
+                   visible="false"
+                   managed="false"/>
+        </VBox>
+
+        <HBox alignment="CENTER_RIGHT" spacing="8" minWidth="-Infinity">
+            <Button fx:id="deckDetailBulkEditButton"
+                    styleClass="secondary-button,deck-detail-action-button"
+                    minWidth="-Infinity"
+                    onAction="#handleBulkEdit"/>
+            <Button fx:id="deckDetailAddCardButton"
+                    styleClass="primary-button,deck-detail-action-button"
+                    minWidth="-Infinity"
+                    onAction="#handleAddCard"/>
+            <Button fx:id="deckDetailSettingsButton"
+                    styleClass="secondary-button,deck-detail-action-button"
+                    minWidth="-Infinity"
+                    onAction="#handleDeckSettings"/>
+        </HBox>
+    </HBox>
+
+    <ScrollPane fx:id="deckDetailScrollPane"
+                styleClass="deck-detail-scroll"
+                fitToWidth="true"
+                hbarPolicy="NEVER"
+                vbarPolicy="AS_NEEDED"
+                VBox.vgrow="ALWAYS">
+        <VBox fx:id="deckDetailContentBox" styleClass="deck-detail-content" spacing="16">
+
+            <GridPane fx:id="modeLaunchStrip"
+                      styleClass="deck-detail-mode-strip"
+                      hgap="12"
+                      vgap="10"/>
+
+            <VBox styleClass="deck-detail-preview-section" spacing="12">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label fx:id="previewSectionTitleLabel" styleClass="section-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="previewStatusLabel"
+                           styleClass="deck-detail-transient-status"
+                           visible="false"
+                           managed="false"/>
+                </HBox>
+
+                <VBox fx:id="previewFlashcardPane"
+                      styleClass="deck-detail-preview-card"
+                      spacing="10"
+                      alignment="CENTER"
+                      onMouseClicked="#handlePreviewCardClicked">
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Label fx:id="previewSideBadge" styleClass="badge,badge-accent" minWidth="-Infinity"/>
+                        <Label fx:id="previewMasteryBadge" styleClass="deck-detail-mastery-badge" minWidth="-Infinity"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="previewTtsButton"
+                                styleClass="deck-detail-icon-btn"
+                                onAction="#handlePreviewSpeak"/>
+                        <Button fx:id="previewStarButton"
+                                styleClass="deck-detail-icon-btn"
+                                onAction="#handlePreviewToggleStar"/>
+                    </HBox>
+
+                    <VBox fx:id="previewBodyBox" alignment="CENTER" spacing="8" VBox.vgrow="ALWAYS">
+                        <Label fx:id="previewPrimaryLabel"
+                               styleClass="deck-detail-preview-term"
+                               wrapText="true"
+                               textAlignment="CENTER"/>
+                        <Label fx:id="previewReadingLabel"
+                               styleClass="deck-detail-preview-reading"
+                               wrapText="true"
+                               textAlignment="CENTER"
+                               visible="false"
+                               managed="false"/>
+                        <Label fx:id="previewSecondaryLabel"
+                               styleClass="deck-detail-preview-secondary"
+                               wrapText="true"
+                               textAlignment="CENTER"
+                               visible="false"
+                               managed="false"/>
+                    </VBox>
+
+                    <VBox fx:id="previewEmptyBox"
+                          alignment="CENTER"
+                          spacing="6"
+                          VBox.vgrow="ALWAYS"
+                          visible="false"
+                          managed="false">
+                        <Label fx:id="previewEmptyTitleLabel" styleClass="section-title" textAlignment="CENTER"/>
+                        <Label fx:id="previewEmptyDescriptionLabel"
+                               styleClass="muted-label"
+                               wrapText="true"
+                               textAlignment="CENTER"/>
+                    </VBox>
+
+                    <Label fx:id="previewFlipHintLabel" styleClass="deck-detail-preview-hint"/>
+                </VBox>
+
+                <HBox alignment="CENTER" spacing="10">
+                    <Button fx:id="previewFlipButton"
+                            styleClass="secondary-button,deck-detail-action-button"
+                            minWidth="-Infinity"
+                            onAction="#handlePreviewFlip"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="previewPrevButton"
+                            styleClass="deck-detail-icon-btn"
+                            onAction="#handlePreviewPrev"/>
+                    <Label fx:id="previewCounterLabel" styleClass="deck-detail-preview-counter" text="0 / 0"/>
+                    <Button fx:id="previewNextButton"
+                            styleClass="deck-detail-icon-btn"
+                            onAction="#handlePreviewNext"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <ToggleButton fx:id="previewShuffleButton"
+                                  styleClass="deck-detail-preview-toggle"
+                                  minWidth="-Infinity"
+                                  onAction="#handlePreviewShuffleToggle"/>
+                    <ToggleButton fx:id="previewFlipSideButton"
+                                  styleClass="deck-detail-preview-toggle"
+                                  minWidth="-Infinity"
+                                  onAction="#handlePreviewFlipSideToggle"/>
+                </HBox>
+            </VBox>
+
+            <VBox styleClass="deck-detail-terms-panel" spacing="12">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label fx:id="termsSectionTitleLabel" styleClass="section-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="deckDetailMatchCountLabel" styleClass="muted-label"/>
+                </HBox>
+
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <TextField fx:id="deckDetailSearchField" HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="deckDetailClearSearchButton"
+                            styleClass="deck-detail-icon-btn"
+                            visible="false"
+                            managed="false"
+                            onAction="#handleClearSearch"/>
+                </HBox>
+
+                <FlowPane fx:id="masteryFilterBar" hgap="8" vgap="8">
+                    <ToggleButton fx:id="filterAllPill" styleClass="deck-detail-filter-pill"/>
+                    <ToggleButton fx:id="filterStarredPill" styleClass="deck-detail-filter-pill"/>
+                    <ToggleButton fx:id="filterUnstudiedPill" styleClass="deck-detail-filter-pill"/>
+                    <ToggleButton fx:id="filterStillLearningPill" styleClass="deck-detail-filter-pill"/>
+                    <ToggleButton fx:id="filterLearnCompletedPill" styleClass="deck-detail-filter-pill"/>
+                    <ToggleButton fx:id="filterMasteredPill" styleClass="deck-detail-filter-pill"/>
+                </FlowPane>
+
+                <VBox fx:id="termListEmptyBox"
+                      styleClass="empty-state"
+                      alignment="CENTER"
+                      spacing="6"
+                      visible="false"
+                      managed="false">
+                    <Label fx:id="termListEmptyTitleLabel" styleClass="section-title"/>
+                    <Label fx:id="termListEmptyDescriptionLabel"
+                           styleClass="muted-label"
+                           wrapText="true"
+                           textAlignment="CENTER"/>
+                </VBox>
+
+                <VBox fx:id="termListContainer" spacing="12"/>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</VBox>

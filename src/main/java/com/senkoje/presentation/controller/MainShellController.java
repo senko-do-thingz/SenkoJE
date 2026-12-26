@@ -340,6 +340,49 @@ public class MainShellController {
     }
 
     /**
+     * Mở màn hình Chi tiết bộ thẻ (Deck Detail Hub) cho một bộ thẻ cụ thể,
+     * giữ nổi bật mục Thư viện bộ thẻ trên thanh điều hướng và hỗ trợ quay lại danh sách bộ thẻ.
+     *
+     * @param deckId mã bộ thẻ cần mở màn hình chi tiết
+     */
+    public void openDeckDetail(long deckId) {
+        NavigationSection previous = activeSection.get();
+        if (previous == NavigationSection.STUDY && !requestCloseActiveSession()) {
+            return;
+        }
+        LoadedView detailView = (LoadedView) contentHost.getProperties().computeIfAbsent(
+                "senko.deckDetailView",
+                key -> {
+                    DeckDetailController detailController = new DeckDetailController(
+                            container.getDeckService(),
+                            container.getCardService(),
+                            container.getPracticeSessionService(),
+                            container.getAppSettingsService(),
+                            container.getTtsManager(),
+                            localizationManager,
+                            container.getThemeManager(),
+                            container.getBackgroundTaskExecutor(),
+                            () -> navigateTo(NavigationSection.DECKS),
+                            this::openStudyForDeck
+                    );
+                    return loadFxml("/fxml/deck-detail-view.fxml", detailController);
+                }
+        );
+        if (cursorAmbientAura != null) {
+            contentHost.getChildren().setAll(cursorAmbientAura, detailView.node());
+        } else {
+            contentHost.getChildren().setAll(detailView.node());
+        }
+        activeSection.set(NavigationSection.DECKS);
+        updateActiveButtonStyles(NavigationSection.DECKS);
+        SakuraHoverEffectHelper.fadeOutSidebarPill(sidebarHoverPill, false);
+        MotionHelper.animateScreenEnter(detailView.node());
+        if (detailView.controller() instanceof DeckDetailController detailController) {
+            detailController.openDeck(deckId);
+        }
+    }
+
+    /**
      * Trả về bộ điều khiển Không gian ôn tập nếu màn hình này đã được nạp.
      *
      * @return bộ điều khiển StudyWorkspaceController hoặc null nếu chưa nạp
@@ -562,6 +605,7 @@ public class MainShellController {
                         this::openStudyForDeck
                 );
                 deckLibraryController.setAppSettingsService(container.getAppSettingsService());
+                deckLibraryController.setOpenDeckDetailHandler(this::openDeckDetail);
                 yield loadFxml("/fxml/deck-library-view.fxml", deckLibraryController);
             }
             case STUDY -> {

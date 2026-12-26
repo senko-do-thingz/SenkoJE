@@ -12,8 +12,13 @@ import com.senkoje.domain.model.Deck;
 import com.senkoje.domain.model.DeckSettings;
 import com.senkoje.domain.model.ProficiencyLevel;
 import com.senkoje.domain.model.TargetLanguage;
+import com.senkoje.domain.practice.CardScope;
 import com.senkoje.domain.practice.MasteryStatus;
+import com.senkoje.domain.practice.PracticeCard;
 import com.senkoje.domain.practice.PracticeMode;
+import com.senkoje.domain.practice.PromptDirection;
+import com.senkoje.domain.practice.TestConfig;
+import com.senkoje.infrastructure.exporter.StudySheetExporter;
 import com.senkoje.infrastructure.tts.TtsManager;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.RefreshableView;
@@ -26,6 +31,8 @@ import com.senkoje.presentation.theme.VectorIconHelper.Icon;
 import com.senkoje.presentation.util.BackgroundTaskExecutor;
 import com.senkoje.presentation.util.DialogHelper;
 import com.senkoje.presentation.view.MultiRowCardEditorDialog;
+import java.io.File;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.EnumMap;
@@ -41,13 +48,21 @@ import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import javafx.application.Platform;
 import javafx.beans.value.ChangeListener;
+import javafx.collections.FXCollections;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonBase;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.ContentDisplay;
+import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListCell;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleButton;
@@ -63,7 +78,9 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.stage.FileChooser;
 import javafx.stage.Window;
+import javafx.util.StringConverter;
 
 /**
  * Bộ điều khiển màn hình Chi tiết bộ thẻ (Deck Detail Hub) chuyên cho từng bộ thẻ đơn lẻ:
@@ -107,6 +124,7 @@ public class DeckDetailController implements RefreshableView {
     private final ToggleGroup filterToggleGroup = new ToggleGroup();
     private final List<ModeTileHandle> modeTiles = new ArrayList<>();
     private final Set<Long> pendingStarCardIds = new HashSet<>();
+    private final StudySheetExporter studySheetExporter = new StudySheetExporter();
 
     private final ChangeListener<Locale> localeListener = (obs, oldLocale, newLocale) -> updateAllLocalizedTexts();
     private final Consumer<TargetLanguage> learningLanguageListener = this::handleLearningLanguageChanged;
@@ -143,6 +161,8 @@ public class DeckDetailController implements RefreshableView {
     private Label deckDetailCardCountLabel;
     @FXML
     private Label deckDetailDescriptionLabel;
+    @FXML
+    private Button deckDetailExportSheetButton;
     @FXML
     private Button deckDetailBulkEditButton;
     @FXML
@@ -471,6 +491,283 @@ public class DeckDetailController implements RefreshableView {
     }
 
     @FXML
+    public void handleExportStudySheet() {
+        if (currentDeck == null || activeEntries.isEmpty()) {
+            showTransientStatus(localizationManager.get("studySheet.error.noActiveCards"), false);
+            return;
+        }
+        createExportStudySheetDialog().showAndWait().ifPresent(options -> {
+            FileChooser chooser = new FileChooser();
+            chooser.setTitle(localizationManager.get("studySheet.fileChooser.title"));
+            if (options.format() == StudySheetExporter.Format.HTML) {
+                chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter(
+                        localizationManager.get("studySheet.fileChooser.htmlFilter"), "*.html"));
+            } else {
+                chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter(
+                        localizationManager.get("studySheet.fileChooser.markdownFilter"), "*.md"));
+            }
+            String layoutSuffix = options.layout() == StudySheetExporter.Layout.PRACTICE_TEST
+                    ? "test"
+                    : "study_sheet";
+            chooser.setInitialFileName(
+                    sanitizeFileName(currentDeck.title()) + "_" + layoutSuffix + "." + options.format().fileExtension());
+
+            File targetFile = chooser.showSaveDialog(getWindow());
+            if (targetFile != null) {
+                exportStudySheetToPath(options, targetFile.toPath(), null);
+            }
+        });
+    }
+
+    /**
+     * Khởi tạo hộp thoại cấu hình xuất bảng ôn tập in ấn (bố cục, định dạng, phạm vi thẻ và số câu hỏi)
+     * với chủ đề Sáng/Tối và nhãn bản địa hóa hiện hành, đồng thời hỗ trợ kiểm thử giao diện trực tiếp.
+     *
+     * @return đối tượng {@link Dialog} trả về {@link StudySheetExporter.Options} khi xác nhận
+     */
+    public Dialog<StudySheetExporter.Options> createExportStudySheetDialog() {
+        Deck snapshotDeck = currentDeck;
+        int activeCount = currentSummary != null ? currentSummary.totalActiveCount() : activeEntries.size();
+        int starredCount = currentSummary != null ? currentSummary.starredCount() : countStarredEntries();
+
+        Dialog<StudySheetExporter.Options> dialog = new Dialog<>();
+        Window owner = getWindow();
+        if (owner != null) {
+            dialog.initOwner(owner);
+        }
+        dialog.setTitle(localizationManager.get("studySheet.dialog.title"));
+        themeManager.applyTheme(dialog.getDialogPane());
+        dialog.setOnShown(event -> MotionHelper.animateDialogOpen(dialog.getDialogPane()));
+        dialog.getDialogPane().setMinWidth(500);
+        dialog.getDialogPane().setPrefWidth(520);
+
+        ButtonType confirmButtonType = new ButtonType(
+                localizationManager.get("studySheet.dialog.confirmButton"), ButtonBar.ButtonData.OK_DONE);
+        ButtonType cancelButtonType = new ButtonType(
+                localizationManager.get("common.cancel"), ButtonBar.ButtonData.CANCEL_CLOSE);
+        dialog.getDialogPane().getButtonTypes().setAll(confirmButtonType, cancelButtonType);
+
+        Label subtitleLabel = new Label();
+        subtitleLabel.setId("studySheetDialogSubtitleLabel");
+        subtitleLabel.getStyleClass().add("study-sheet-dialog-subtitle");
+        if (snapshotDeck != null) {
+            subtitleLabel.setText(localizationManager.get(
+                    "studySheet.dialog.subtitle", snapshotDeck.title(), snapshotDeck.targetLanguage().name()));
+        }
+
+        ComboBox<StudySheetExporter.Layout> layoutCombo = new ComboBox<>(FXCollections.observableArrayList(
+                StudySheetExporter.Layout.GLOSSARY,
+                StudySheetExporter.Layout.PRACTICE_TEST
+        ));
+        layoutCombo.setId("studySheetLayoutComboBox");
+        layoutCombo.setMaxWidth(Double.MAX_VALUE);
+        configureOptionComboBox(layoutCombo, layout -> localizationManager.get(
+                layout == StudySheetExporter.Layout.PRACTICE_TEST
+                        ? "studySheet.layout.practiceTest"
+                        : "studySheet.layout.glossary"));
+        layoutCombo.getSelectionModel().selectFirst();
+
+        ComboBox<StudySheetExporter.Format> formatCombo = new ComboBox<>(FXCollections.observableArrayList(
+                StudySheetExporter.Format.HTML,
+                StudySheetExporter.Format.MARKDOWN
+        ));
+        formatCombo.setId("studySheetFormatComboBox");
+        formatCombo.setMaxWidth(Double.MAX_VALUE);
+        configureOptionComboBox(formatCombo, format -> localizationManager.get(
+                format == StudySheetExporter.Format.MARKDOWN
+                        ? "studySheet.format.markdown"
+                        : "studySheet.format.html"));
+        formatCombo.getSelectionModel().selectFirst();
+
+        ComboBox<StudySheetExporter.Scope> scopeCombo = new ComboBox<>(FXCollections.observableArrayList(
+                StudySheetExporter.Scope.ALL_ACTIVE,
+                StudySheetExporter.Scope.STARRED_ONLY
+        ));
+        scopeCombo.setId("studySheetScopeComboBox");
+        scopeCombo.setMaxWidth(Double.MAX_VALUE);
+        configureOptionComboBox(scopeCombo, scope -> scope == StudySheetExporter.Scope.STARRED_ONLY
+                ? localizationManager.get("studySheet.scope.starredWithCount", starredCount)
+                : localizationManager.get("studySheet.scope.allWithCount", activeCount));
+        scopeCombo.getSelectionModel().selectFirst();
+
+        Label questionCountLabel = new Label(localizationManager.get("studySheet.field.questionCount"));
+        questionCountLabel.setId("studySheetQuestionCountLabel");
+        ComboBox<Integer> questionCountCombo = new ComboBox<>(FXCollections.observableArrayList(
+                10, 20, TestConfig.ALL_QUESTIONS
+        ));
+        questionCountCombo.setId("studySheetQuestionCountComboBox");
+        questionCountCombo.setMaxWidth(Double.MAX_VALUE);
+        configureOptionComboBox(questionCountCombo, count -> count == TestConfig.ALL_QUESTIONS
+                ? localizationManager.get("studySheet.questionCount.all", activeCount)
+                : localizationManager.get("studySheet.questionCount.option", count));
+        questionCountCombo.getSelectionModel().select(Integer.valueOf(TestConfig.ALL_QUESTIONS));
+
+        Label hintLabel = new Label();
+        hintLabel.setId("studySheetHintLabel");
+        hintLabel.getStyleClass().add("study-sheet-dialog-hint");
+        hintLabel.setWrapText(true);
+        hintLabel.setMaxWidth(Double.MAX_VALUE);
+
+        Label errorLabel = new Label();
+        errorLabel.setId("studySheetDialogErrorLabel");
+        errorLabel.getStyleClass().add("study-sheet-status-error");
+        errorLabel.setWrapText(true);
+        errorLabel.setVisible(false);
+        errorLabel.setManaged(false);
+
+        Runnable syncDynamicFields = () -> {
+            StudySheetExporter.Layout selectedLayout = layoutCombo.getValue();
+            boolean isTest = selectedLayout == StudySheetExporter.Layout.PRACTICE_TEST;
+            questionCountLabel.setVisible(isTest);
+            questionCountLabel.setManaged(isTest);
+            questionCountCombo.setVisible(isTest);
+            questionCountCombo.setManaged(isTest);
+
+            if (isTest) {
+                hintLabel.setText(localizationManager.get("studySheet.hint.practiceTest"));
+            } else {
+                boolean isEn = snapshotDeck != null && snapshotDeck.targetLanguage() == TargetLanguage.EN;
+                hintLabel.setText(localizationManager.get(
+                        isEn ? "studySheet.hint.glossaryEn" : "studySheet.hint.glossaryJa"));
+            }
+
+            boolean emptyStarred = scopeCombo.getValue() == StudySheetExporter.Scope.STARRED_ONLY && starredCount == 0;
+            errorLabel.setText(emptyStarred ? localizationManager.get("studySheet.error.emptyScope") : "");
+            errorLabel.setVisible(emptyStarred);
+            errorLabel.setManaged(emptyStarred);
+        };
+        layoutCombo.valueProperty().addListener((obs, oldVal, newVal) -> syncDynamicFields.run());
+        scopeCombo.valueProperty().addListener((obs, oldVal, newVal) -> syncDynamicFields.run());
+        syncDynamicFields.run();
+
+        GridPane grid = new GridPane();
+        grid.setHgap(12);
+        grid.setVgap(10);
+        grid.setPadding(new Insets(6, 0, 4, 0));
+        // Cố định cột nhãn đủ chiều rộng ưu tiên để nhãn VI/EN không bị cắt dấu ba chấm
+        ColumnConstraints labelColumn = new ColumnConstraints();
+        labelColumn.setMinWidth(Region.USE_PREF_SIZE);
+        labelColumn.setHgrow(Priority.NEVER);
+        ColumnConstraints inputColumn = new ColumnConstraints();
+        inputColumn.setHgrow(Priority.ALWAYS);
+        inputColumn.setFillWidth(true);
+        grid.getColumnConstraints().addAll(labelColumn, inputColumn);
+
+        grid.add(new Label(localizationManager.get("studySheet.field.layout")), 0, 0);
+        grid.add(layoutCombo, 1, 0);
+        grid.add(new Label(localizationManager.get("studySheet.field.format")), 0, 1);
+        grid.add(formatCombo, 1, 1);
+        grid.add(new Label(localizationManager.get("studySheet.field.scope")), 0, 2);
+        grid.add(scopeCombo, 1, 2);
+        grid.add(questionCountLabel, 0, 3);
+        grid.add(questionCountCombo, 1, 3);
+
+        VBox content = new VBox(10, subtitleLabel, grid, hintLabel, errorLabel);
+        content.getStyleClass().add("study-sheet-dialog-root");
+        dialog.getDialogPane().setContent(content);
+        MotionHelper.installSmoothDropdownsInSubtree(dialog.getDialogPane());
+
+        Button confirmButton = (Button) dialog.getDialogPane().lookupButton(confirmButtonType);
+        confirmButton.getStyleClass().add("primary-button");
+        Button cancelButton = (Button) dialog.getDialogPane().lookupButton(cancelButtonType);
+        cancelButton.getStyleClass().add("secondary-button");
+
+        confirmButton.addEventFilter(ActionEvent.ACTION, event -> {
+            if (scopeCombo.getValue() == StudySheetExporter.Scope.STARRED_ONLY && starredCount == 0) {
+                errorLabel.setText(localizationManager.get("studySheet.error.emptyScope"));
+                errorLabel.setVisible(true);
+                errorLabel.setManaged(true);
+                event.consume();
+            }
+        });
+
+        dialog.setResultConverter(buttonType -> {
+            if (buttonType != confirmButtonType) {
+                return null;
+            }
+            int maxQuestions = questionCountCombo.getValue() != null
+                    ? questionCountCombo.getValue()
+                    : TestConfig.ALL_QUESTIONS;
+            return new StudySheetExporter.Options(
+                    formatCombo.getValue(),
+                    layoutCombo.getValue(),
+                    scopeCombo.getValue(),
+                    localizationManager.getLocale(),
+                    maxQuestions,
+                    PromptDirection.TERM_TO_MEANING,
+                    null,
+                    null
+            );
+        });
+        return dialog;
+    }
+
+    /**
+     * Thực thi đọc dữ liệu thẻ từ SQLite và xuất bảng ôn tập ra tệp cục bộ hoàn toàn ngoài luồng JavaFX.
+     *
+     * @param options tùy chọn định dạng, bố cục và phạm vi thẻ
+     * @param targetPath đường dẫn tệp đích
+     * @param onCompleted hàm gọi lại tùy chọn trên luồng JavaFX sau khi xuất thành công (có thể null)
+     */
+    public void exportStudySheetToPath(
+            StudySheetExporter.Options options,
+            Path targetPath,
+            Runnable onCompleted
+    ) {
+        if (currentDeck == null || currentDeck.id() == null) {
+            return;
+        }
+        Objects.requireNonNull(options, "options must not be null");
+        Objects.requireNonNull(targetPath, "targetPath must not be null");
+
+        Deck snapshotDeck = currentDeck;
+        String noActiveCardsMessage = localizationManager.get("studySheet.error.noActiveCards");
+        String emptyScopeMessage = localizationManager.get("studySheet.error.emptyScope");
+        if (deckDetailExportSheetButton != null) {
+            deckDetailExportSheetButton.setDisable(true);
+        }
+        showTransientStatus(localizationManager.get("studySheet.status.exporting"), false);
+
+        backgroundTaskExecutor.runAsync(
+                () -> {
+                    List<PracticeCard> activeCards = practiceSessionService.loadPracticeCards(
+                            snapshotDeck.id(),
+                            null,
+                            CardScope.ALL_ACTIVE,
+                            PracticeMode.FREE_FLASHCARD
+                    );
+                    List<PracticeCard> scoped = StudySheetExporter.filterByScope(activeCards, options.scope());
+                    if (scoped.isEmpty()) {
+                        throw new IllegalStateException(activeCards.isEmpty() ? noActiveCardsMessage : emptyScopeMessage);
+                    }
+                    return studySheetExporter.exportPracticeCards(snapshotDeck, activeCards, options, targetPath);
+                },
+                summary -> {
+                    updateExportButtonState();
+                    String fileName = summary.outputPath().getFileName() != null
+                            ? summary.outputPath().getFileName().toString()
+                            : summary.outputPath().toString();
+                    showTransientStatus(
+                            localizationManager.get(
+                                    "studySheet.status.exportSuccess",
+                                    summary.exportedCardCount(),
+                                    fileName
+                            ),
+                            true
+                    );
+                    if (onCompleted != null) {
+                        onCompleted.run();
+                    }
+                },
+                error -> {
+                    updateExportButtonState();
+                    clearTransientStatus();
+                    showError(error);
+                }
+        );
+    }
+
+    @FXML
     private void handleBulkEdit() {
         if (currentDeck == null) {
             return;
@@ -653,6 +950,10 @@ public class DeckDetailController implements RefreshableView {
 
     private void configureHeaderIcons() {
         deckDetailBackButton.setGraphic(VectorIconHelper.createIcon(Icon.CHEVRON_LEFT, 14.0));
+        if (deckDetailExportSheetButton != null) {
+            deckDetailExportSheetButton.setGraphic(VectorIconHelper.createIcon(Icon.DOWNLOAD, 14.0));
+            MotionHelper.installTactileFeedback(deckDetailExportSheetButton);
+        }
         deckDetailBulkEditButton.setGraphic(VectorIconHelper.createIcon(Icon.CARD_BROWSER, 14.0));
         deckDetailAddCardButton.setGraphic(VectorIconHelper.createIcon(Icon.PLUS, 14.0, "vector-icon-white"));
         deckDetailSettingsButton.setGraphic(VectorIconHelper.createIcon(Icon.SETTINGS, 14.0));
@@ -963,6 +1264,7 @@ public class DeckDetailController implements RefreshableView {
             deckDetailCardCountLabel.setText("");
             deckDetailDescriptionLabel.setVisible(false);
             deckDetailDescriptionLabel.setManaged(false);
+            updateExportButtonState();
             return;
         }
         deckDetailBreadcrumbCurrentLabel.setText(currentDeck.title());
@@ -986,6 +1288,14 @@ public class DeckDetailController implements RefreshableView {
         deckDetailDescriptionLabel.setText(hasDescription ? description.trim() : "");
         deckDetailDescriptionLabel.setVisible(hasDescription);
         deckDetailDescriptionLabel.setManaged(hasDescription);
+        updateExportButtonState();
+    }
+
+    private void updateExportButtonState() {
+        if (deckDetailExportSheetButton != null) {
+            boolean hasActiveCards = currentDeck != null && !activeEntries.isEmpty();
+            deckDetailExportSheetButton.setDisable(!hasActiveCards);
+        }
     }
 
     private String formatDeckLevelPill(Deck deck) {
@@ -1466,6 +1776,11 @@ public class DeckDetailController implements RefreshableView {
 
     private void updateAllLocalizedTexts() {
         deckDetailBackButton.setText(localizationManager.get("deckDetail.breadcrumb.decks"));
+        if (deckDetailExportSheetButton != null) {
+            deckDetailExportSheetButton.setText(localizationManager.get("studySheet.button.exportCompact"));
+            deckDetailExportSheetButton.setTooltip(new Tooltip(
+                    localizationManager.get("studySheet.button.exportTooltip")));
+        }
         deckDetailBulkEditButton.setText(localizationManager.get("deckDetail.action.bulkEdit"));
         deckDetailAddCardButton.setText(localizationManager.get("deckDetail.action.addCard"));
         deckDetailSettingsButton.setText(localizationManager.get("deckDetail.action.settings"));
@@ -1601,17 +1916,69 @@ public class DeckDetailController implements RefreshableView {
     }
 
     private void showTransientStatus(String message) {
+        showTransientStatus(message, false);
+    }
+
+    private void showTransientStatus(String message, boolean successHighlight) {
         if (previewStatusLabel == null) {
             return;
         }
         boolean visible = message != null && !message.isBlank();
+        previewStatusLabel.getStyleClass().remove("study-sheet-status-success");
+        if (visible && successHighlight) {
+            previewStatusLabel.getStyleClass().add("study-sheet-status-success");
+        }
         previewStatusLabel.setText(visible ? message : "");
         previewStatusLabel.setVisible(visible);
         previewStatusLabel.setManaged(visible);
     }
 
     private void clearTransientStatus() {
-        showTransientStatus(null);
+        showTransientStatus(null, false);
+    }
+
+    private int countStarredEntries() {
+        int count = 0;
+        for (DeckCardEntry entry : activeEntries) {
+            if (entry.card().starred()) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    private <T> void configureOptionComboBox(ComboBox<T> comboBox, java.util.function.Function<T, String> labeler) {
+        StringConverter<T> converter = new StringConverter<>() {
+            @Override
+            public String toString(T value) {
+                return value == null ? "" : labeler.apply(value);
+            }
+
+            @Override
+            public T fromString(String text) {
+                return null;
+            }
+        };
+        comboBox.setConverter(converter);
+        comboBox.setButtonCell(createComboCell(converter));
+        comboBox.setCellFactory(listView -> createComboCell(converter));
+    }
+
+    private <T> ListCell<T> createComboCell(StringConverter<T> converter) {
+        return new ListCell<>() {
+            @Override
+            protected void updateItem(T item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null : converter.toString(item));
+            }
+        };
+    }
+
+    private static String sanitizeFileName(String name) {
+        if (name == null || name.isBlank()) {
+            return "deck";
+        }
+        return name.replaceAll("[^a-zA-Z0-9._-]", "_");
     }
 
     private Window getWindow() {

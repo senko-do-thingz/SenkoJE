@@ -19,6 +19,7 @@ import com.senkoje.infrastructure.backup.RestoreResult;
 import com.senkoje.infrastructure.backup.SqliteBackupService;
 import com.senkoje.infrastructure.exporter.DeckJsonExporter;
 import com.senkoje.infrastructure.exporter.ExportCardBundle;
+import com.senkoje.infrastructure.exporter.StudySheetExporter;
 import com.senkoje.infrastructure.exporter.VocabularyCsvExporter;
 import com.senkoje.infrastructure.importer.AnkiApkgImporter;
 import com.senkoje.infrastructure.importer.AtomicDeckImporter;
@@ -50,6 +51,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.function.Consumer;
@@ -69,6 +71,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Tooltip;
 import javafx.stage.FileChooser;
 import javafx.stage.Window;
 import javafx.util.StringConverter;
@@ -90,6 +93,7 @@ public class ImportExportController implements RefreshableView {
     private final AtomicDeckImporter atomicDeckImporter;
     private final AnkiApkgImporter ankiApkgImporter;
     private final QuizletTextImporter quizletTextImporter;
+    private final StudySheetExporter studySheetExporter;
     private final SqliteBackupService sqliteBackupService;
     private final LocalizationManager localizationManager;
     private final ThemeManager themeManager;
@@ -105,6 +109,7 @@ public class ImportExportController implements RefreshableView {
     private ImportPreviewReport activePreviewReport;
     private ImportPreviewReport activeQuizletPreviewReport;
     private QuizletStatusMessage activeQuizletStatus;
+    private StudySheetStatusMessage activeStudySheetStatus;
     private boolean updatingQuizletSelectors = false;
 
     @FXML
@@ -237,6 +242,30 @@ public class ImportExportController implements RefreshableView {
     @FXML
     private Label exportProgressLabel;
 
+    // Các điều khiển khu vực xuất bảng ôn tập in ấn (HTML / Markdown)
+    @FXML
+    private Label studySheetSectionTitleLabel;
+    @FXML
+    private Label studySheetSectionDescLabel;
+    @FXML
+    private Label studySheetLayoutFieldLabel;
+    @FXML
+    private ComboBox<StudySheetLayoutChoice> studySheetLayoutComboBox;
+    @FXML
+    private Label studySheetFormatFieldLabel;
+    @FXML
+    private ComboBox<StudySheetFormatChoice> studySheetFormatComboBox;
+    @FXML
+    private Label studySheetScopeFieldLabel;
+    @FXML
+    private ComboBox<StudySheetScopeChoice> studySheetScopeComboBox;
+    @FXML
+    private Button exportStudySheetButton;
+    @FXML
+    private Label studySheetProgressLabel;
+    @FXML
+    private Label studySheetStatusLabel;
+
     // Các điều khiển khu vực sao lưu và phục hồi
     @FXML
     private Label backupSectionTitleLabel;
@@ -279,6 +308,7 @@ public class ImportExportController implements RefreshableView {
         this.atomicDeckImporter = Objects.requireNonNull(atomicDeckImporter, "atomicDeckImporter must not be null");
         this.ankiApkgImporter = Objects.requireNonNull(ankiApkgImporter, "ankiApkgImporter must not be null");
         this.quizletTextImporter = new QuizletTextImporter();
+        this.studySheetExporter = new StudySheetExporter();
         this.sqliteBackupService = Objects.requireNonNull(sqliteBackupService, "sqliteBackupService must not be null");
         this.localizationManager = Objects.requireNonNull(localizationManager, "localizationManager must not be null");
         this.themeManager = Objects.requireNonNull(themeManager, "themeManager must not be null");
@@ -321,6 +351,10 @@ public class ImportExportController implements RefreshableView {
             quizletClearButton.setGraphic(VectorIconHelper.createIcon(Icon.CLEAR, 14.0));
         }
         exportButton.setGraphic(VectorIconHelper.createIcon(Icon.DOWNLOAD, 15.0, "vector-icon-white"));
+        if (exportStudySheetButton != null) {
+            exportStudySheetButton.setGraphic(VectorIconHelper.createIcon(Icon.DOWNLOAD, 15.0));
+            MotionHelper.installTactileFeedback(exportStudySheetButton);
+        }
         createBackupButton.setGraphic(VectorIconHelper.createIcon(Icon.FOLDER, 15.0, "vector-icon-white"));
         restoreBackupButton.setGraphic(VectorIconHelper.createIcon(Icon.REFRESH, 15.0));
         MotionHelper.installTactileFeedback(confirmImportButton);
@@ -338,6 +372,7 @@ public class ImportExportController implements RefreshableView {
         configureDuplicateStrategies();
         configureQuizletControls();
         configureExportFormats();
+        configureStudySheetControls();
         configureDeckSelectors();
         localizationManager.localeProperty().addListener((obs, oldLocale, newLocale) -> refreshLocalizedState());
         refresh();
@@ -428,6 +463,18 @@ public class ImportExportController implements RefreshableView {
         localizationManager.bind(exportDeckFieldLabel, "importExport.exportDeckLabel");
         localizationManager.bind(exportFormatFieldLabel, "importExport.exportFormatLabel");
         localizationManager.bind(exportButton, "importExport.exportButton");
+
+        if (studySheetSectionTitleLabel != null) {
+            localizationManager.bind(studySheetSectionTitleLabel, "studySheet.section.title");
+            localizationManager.bind(studySheetSectionDescLabel, "studySheet.section.desc");
+            localizationManager.bind(studySheetLayoutFieldLabel, "studySheet.field.layout");
+            localizationManager.bind(studySheetFormatFieldLabel, "studySheet.field.format");
+            localizationManager.bind(studySheetScopeFieldLabel, "studySheet.field.scope");
+            localizationManager.bind(exportStudySheetButton, "studySheet.button.exportFull");
+            Tooltip studySheetTooltip = new Tooltip();
+            localizationManager.bindTooltip(studySheetTooltip, "studySheet.button.exportTooltip");
+            exportStudySheetButton.setTooltip(studySheetTooltip);
+        }
 
         localizationManager.bind(backupSectionTitleLabel, "importExport.backupSection");
         localizationManager.bind(backupSectionDescLabel, "importExport.backupSectionDesc");
@@ -679,6 +726,71 @@ public class ImportExportController implements RefreshableView {
         exportFormatComboBox.getSelectionModel().selectFirst();
     }
 
+    private void configureStudySheetControls() {
+        if (studySheetLayoutComboBox == null) {
+            return;
+        }
+        studySheetLayoutComboBox.setItems(FXCollections.observableArrayList(
+                new StudySheetLayoutChoice(StudySheetExporter.Layout.GLOSSARY, "studySheet.layout.glossary"),
+                new StudySheetLayoutChoice(StudySheetExporter.Layout.PRACTICE_TEST, "studySheet.layout.practiceTest")
+        ));
+        StringConverter<StudySheetLayoutChoice> layoutConverter = new StringConverter<>() {
+            @Override
+            public String toString(StudySheetLayoutChoice object) {
+                return object != null ? localizationManager.get(object.labelKey()) : "";
+            }
+
+            @Override
+            public StudySheetLayoutChoice fromString(String string) {
+                return null;
+            }
+        };
+        studySheetLayoutComboBox.setConverter(layoutConverter);
+        studySheetLayoutComboBox.setButtonCell(createComboBoxCell(layoutConverter));
+        studySheetLayoutComboBox.setCellFactory(listView -> createComboBoxCell(layoutConverter));
+        studySheetLayoutComboBox.getSelectionModel().selectFirst();
+
+        studySheetFormatComboBox.setItems(FXCollections.observableArrayList(
+                new StudySheetFormatChoice(StudySheetExporter.Format.HTML, "studySheet.format.html"),
+                new StudySheetFormatChoice(StudySheetExporter.Format.MARKDOWN, "studySheet.format.markdown")
+        ));
+        StringConverter<StudySheetFormatChoice> formatConverter = new StringConverter<>() {
+            @Override
+            public String toString(StudySheetFormatChoice object) {
+                return object != null ? localizationManager.get(object.labelKey()) : "";
+            }
+
+            @Override
+            public StudySheetFormatChoice fromString(String string) {
+                return null;
+            }
+        };
+        studySheetFormatComboBox.setConverter(formatConverter);
+        studySheetFormatComboBox.setButtonCell(createComboBoxCell(formatConverter));
+        studySheetFormatComboBox.setCellFactory(listView -> createComboBoxCell(formatConverter));
+        studySheetFormatComboBox.getSelectionModel().selectFirst();
+
+        studySheetScopeComboBox.setItems(FXCollections.observableArrayList(
+                new StudySheetScopeChoice(StudySheetExporter.Scope.ALL_ACTIVE, "studySheet.scope.all"),
+                new StudySheetScopeChoice(StudySheetExporter.Scope.STARRED_ONLY, "studySheet.scope.starred")
+        ));
+        StringConverter<StudySheetScopeChoice> scopeConverter = new StringConverter<>() {
+            @Override
+            public String toString(StudySheetScopeChoice object) {
+                return object != null ? localizationManager.get(object.labelKey()) : "";
+            }
+
+            @Override
+            public StudySheetScopeChoice fromString(String string) {
+                return null;
+            }
+        };
+        studySheetScopeComboBox.setConverter(scopeConverter);
+        studySheetScopeComboBox.setButtonCell(createComboBoxCell(scopeConverter));
+        studySheetScopeComboBox.setCellFactory(listView -> createComboBoxCell(scopeConverter));
+        studySheetScopeComboBox.getSelectionModel().selectFirst();
+    }
+
     private void configureDeckSelectors() {
         StringConverter<DeckChoice> targetConverter = new StringConverter<>() {
             @Override
@@ -824,6 +936,11 @@ public class ImportExportController implements RefreshableView {
         refreshComboBoxDisplay(targetDeckComboBox);
         refreshComboBoxDisplay(duplicateStrategyComboBox);
         refreshComboBoxDisplay(exportFormatComboBox);
+        if (studySheetLayoutComboBox != null) {
+            refreshComboBoxDisplay(studySheetLayoutComboBox);
+            refreshComboBoxDisplay(studySheetFormatComboBox);
+            refreshComboBoxDisplay(studySheetScopeComboBox);
+        }
 
         if (quizletTargetDeckComboBox != null) {
             updatingQuizletSelectors = true;
@@ -846,6 +963,9 @@ public class ImportExportController implements RefreshableView {
         }
         if (activeQuizletStatus != null && quizletStatusLabel != null && quizletStatusLabel.isVisible()) {
             renderQuizletStatus(activeQuizletStatus);
+        }
+        if (activeStudySheetStatus != null && studySheetStatusLabel != null && studySheetStatusLabel.isVisible()) {
+            renderStudySheetStatus(activeStudySheetStatus);
         }
 
         previewTable.refresh();
@@ -1374,6 +1494,182 @@ public class ImportExportController implements RefreshableView {
         );
     }
 
+    /**
+     * Mở hộp thoại chọn tệp và xuất bảng ôn tập in ấn (HTML hoặc Markdown) cho bộ thẻ đang chọn.
+     */
+    @FXML
+    public void handleExportStudySheet() {
+        DeckChoice selectedChoice = exportDeckComboBox.getSelectionModel().getSelectedItem();
+        if (selectedChoice == null || selectedChoice.deck() == null) {
+            showStudySheetStatus(new StudySheetStatusMessage("importExport.noDeckSelected", null, true));
+            return;
+        }
+
+        Deck deck = selectedChoice.deck();
+        StudySheetExporter.Layout layout = studySheetLayoutComboBox != null && studySheetLayoutComboBox.getValue() != null
+                ? studySheetLayoutComboBox.getValue().layout()
+                : StudySheetExporter.Layout.GLOSSARY;
+        StudySheetExporter.Format format = studySheetFormatComboBox != null && studySheetFormatComboBox.getValue() != null
+                ? studySheetFormatComboBox.getValue().format()
+                : StudySheetExporter.Format.HTML;
+        StudySheetExporter.Scope scope = studySheetScopeComboBox != null && studySheetScopeComboBox.getValue() != null
+                ? studySheetScopeComboBox.getValue().scope()
+                : StudySheetExporter.Scope.ALL_ACTIVE;
+
+        StudySheetExporter.Options options = StudySheetExporter.Options.of(
+                format,
+                layout,
+                scope,
+                localizationManager.getLocale()
+        );
+
+        FileChooser chooser = new FileChooser();
+        chooser.setTitle(localizationManager.get("studySheet.fileChooser.title"));
+        if (format == StudySheetExporter.Format.HTML) {
+            chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter(
+                    localizationManager.get("studySheet.fileChooser.htmlFilter"), "*.html"));
+        } else {
+            chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter(
+                    localizationManager.get("studySheet.fileChooser.markdownFilter"), "*.md"));
+        }
+        String layoutSuffix = layout == StudySheetExporter.Layout.PRACTICE_TEST ? "test" : "study_sheet";
+        chooser.setInitialFileName(sanitizeFileName(deck.title()) + "_" + layoutSuffix + "." + format.fileExtension());
+
+        File targetFile = chooser.showSaveDialog(getWindow());
+        if (targetFile == null) {
+            return;
+        }
+        exportStudySheetToPath(deck, options, targetFile.toPath(), null);
+    }
+
+    /**
+     * Thực thi nạp hàng loạt dữ liệu thẻ từ SQLite và xuất bảng ôn tập ra tệp cục bộ ngoài luồng JavaFX.
+     *
+     * @param deck bộ thẻ cần xuất
+     * @param options tùy chọn định dạng, bố cục và phạm vi thẻ
+     * @param targetPath đường dẫn tệp đích
+     * @param onCompleted hàm gọi lại tùy chọn trên luồng JavaFX sau khi xuất xong (có thể null)
+     */
+    public void exportStudySheetToPath(
+            Deck deck,
+            StudySheetExporter.Options options,
+            Path targetPath,
+            Runnable onCompleted
+    ) {
+        Objects.requireNonNull(deck, "deck must not be null");
+        Objects.requireNonNull(options, "options must not be null");
+        Objects.requireNonNull(targetPath, "targetPath must not be null");
+
+        clearStudySheetStatus();
+        String noActiveCardsMessage = localizationManager.get("studySheet.error.noActiveCards");
+        String emptyScopeMessage = localizationManager.get("studySheet.error.emptyScope");
+        if (studySheetProgressLabel != null) {
+            studySheetProgressLabel.setText(localizationManager.get("studySheet.status.exporting"));
+        }
+        if (exportStudySheetButton != null) {
+            exportStudySheetButton.setDisable(true);
+        }
+
+        backgroundTaskExecutor.runAsync(
+                () -> {
+                    // Nạp hàng loạt bằng đúng 3 truy vấn SQLite ngoài luồng giao diện (không N+1)
+                    List<Card> cards = cardRepository.findByDeckId(deck.id());
+                    Map<Long, List<CardMeaning>> meaningsByCard = cardRepository.findMeaningsByDeckId(deck.id());
+                    Map<Long, List<CardExample>> examplesByCard = cardRepository.findExamplesByDeckId(deck.id());
+
+                    List<ExportCardBundle> bundles = new ArrayList<>(cards.size());
+                    for (Card card : cards) {
+                        List<CardMeaning> meanings = meaningsByCard.getOrDefault(card.id(), List.of());
+                        List<CardExample> examples = examplesByCard.getOrDefault(card.id(), List.of());
+                        bundles.add(new ExportCardBundle(card, meanings, examples));
+                    }
+
+                    var activeCards = StudySheetExporter.filterByScope(
+                            StudySheetExporter.toPracticeCards(deck, bundles),
+                            StudySheetExporter.Scope.ALL_ACTIVE
+                    );
+                    var scopedCards = StudySheetExporter.filterByScope(activeCards, options.scope());
+                    if (scopedCards.isEmpty()) {
+                        throw new IllegalStateException(activeCards.isEmpty() ? noActiveCardsMessage : emptyScopeMessage);
+                    }
+                    return studySheetExporter.exportPracticeCards(deck, activeCards, options, targetPath);
+                },
+                summary -> {
+                    if (exportStudySheetButton != null) {
+                        exportStudySheetButton.setDisable(false);
+                    }
+                    if (studySheetProgressLabel != null) {
+                        studySheetProgressLabel.setText("");
+                    }
+                    String fileName = summary.outputPath().getFileName() != null
+                            ? summary.outputPath().getFileName().toString()
+                            : summary.outputPath().toString();
+                    showStudySheetStatus(new StudySheetStatusMessage(
+                            "studySheet.status.exportSuccess",
+                            new Object[] { summary.exportedCardCount(), fileName },
+                            false
+                    ));
+                    if (onCompleted != null) {
+                        onCompleted.run();
+                    }
+                },
+                throwable -> {
+                    if (exportStudySheetButton != null) {
+                        exportStudySheetButton.setDisable(false);
+                    }
+                    if (studySheetProgressLabel != null) {
+                        studySheetProgressLabel.setText("");
+                    }
+                    String errorText = throwable != null && throwable.getMessage() != null
+                            ? throwable.getMessage()
+                            : localizationManager.get("common.error");
+                    showStudySheetRawError(errorText);
+                }
+        );
+    }
+
+    private void showStudySheetStatus(StudySheetStatusMessage status) {
+        activeStudySheetStatus = status;
+        renderStudySheetStatus(status);
+    }
+
+    private void showStudySheetRawError(String message) {
+        activeStudySheetStatus = null;
+        if (studySheetStatusLabel == null) {
+            return;
+        }
+        studySheetStatusLabel.getStyleClass().removeAll("study-sheet-status-success", "study-sheet-status-error");
+        studySheetStatusLabel.getStyleClass().add("study-sheet-status-error");
+        studySheetStatusLabel.setText(message);
+        studySheetStatusLabel.setVisible(true);
+        studySheetStatusLabel.setManaged(true);
+    }
+
+    private void renderStudySheetStatus(StudySheetStatusMessage status) {
+        if (studySheetStatusLabel == null || status == null) {
+            return;
+        }
+        studySheetStatusLabel.getStyleClass().removeAll("study-sheet-status-success", "study-sheet-status-error");
+        studySheetStatusLabel.getStyleClass().add(
+                status.isError() ? "study-sheet-status-error" : "study-sheet-status-success");
+        String text = (status.args() == null || status.args().length == 0)
+                ? localizationManager.get(status.messageKey())
+                : localizationManager.get(status.messageKey(), status.args());
+        studySheetStatusLabel.setText(text);
+        studySheetStatusLabel.setVisible(true);
+        studySheetStatusLabel.setManaged(true);
+    }
+
+    private void clearStudySheetStatus() {
+        activeStudySheetStatus = null;
+        if (studySheetStatusLabel == null) {
+            return;
+        }
+        studySheetStatusLabel.setText("");
+        studySheetStatusLabel.setVisible(false);
+        studySheetStatusLabel.setManaged(false);
+    }
+
     @FXML
     public void handleCreateBackup() {
         FileChooser chooser = new FileChooser();
@@ -1521,5 +1817,17 @@ public class ImportExportController implements RefreshableView {
     }
 
     public record ExportFormatChoice(ExportFormat format, String labelKey) {
+    }
+
+    public record StudySheetLayoutChoice(StudySheetExporter.Layout layout, String labelKey) {
+    }
+
+    public record StudySheetFormatChoice(StudySheetExporter.Format format, String labelKey) {
+    }
+
+    public record StudySheetScopeChoice(StudySheetExporter.Scope scope, String labelKey) {
+    }
+
+    private record StudySheetStatusMessage(String messageKey, Object[] args, boolean isError) {
     }
 }

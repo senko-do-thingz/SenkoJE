@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane fx:id="testRootPane"
+           xmlns="http://javafx.com/javafx/25"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.senkoje.presentation.controller.study.TestModeController"
+           styleClass="study-workspace-root, test-mode-root">
+
+    <!-- Giai đoạn 1: Thẻ cấu hình bài kiểm tra (chỉ áp dụng cho một bộ thẻ cụ thể) -->
+    <VBox fx:id="testSetupPane" styleClass="study-active-container, test-mode-stage" spacing="14">
+        <HBox styleClass="study-topbar, test-mode-topbar" spacing="10" alignment="CENTER_LEFT">
+            <Label fx:id="testSetupDeckTitleLabel" styleClass="section-title" minWidth="-Infinity"/>
+            <Label fx:id="testSetupModeBadge" styleClass="badge, badge-sakura" minWidth="-Infinity"/>
+            <Label fx:id="testSetupLangBadge" styleClass="badge, badge-accent" minWidth="-Infinity"/>
+            <Label fx:id="testSetupLevelBadge" styleClass="badge, badge-pos" minWidth="-Infinity"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="testBackFromSetupButton" styleClass="secondary-button"
+                    focusTraversable="false" minWidth="-Infinity" onAction="#handleBackToStudyHub"/>
+        </HBox>
+
+        <ScrollPane fx:id="testSetupScrollPane" fitToWidth="true" VBox.vgrow="ALWAYS"
+                    styleClass="study-card-scroll, test-mode-scroll">
+            <VBox alignment="TOP_CENTER" spacing="16" fillWidth="true" styleClass="test-mode-scroll-body">
+                <VBox fx:id="testSetupCard" styleClass="card-panel, test-mode-setup-card"
+                      spacing="16" maxWidth="760">
+                    <VBox spacing="4">
+                        <Label fx:id="testSetupTitleLabel" styleClass="screen-title"/>
+                        <Label fx:id="testSetupSubtitleLabel" styleClass="screen-subtitle" wrapText="true"/>
+                        <Label fx:id="testSetupAvailabilityLabel" styleClass="test-mode-availability-pill"
+                               wrapText="true"/>
+                    </VBox>
+
+                    <Separator/>
+
+                    <!-- Hàng chọn số lượng câu hỏi -->
+                    <VBox spacing="8">
+                        <Label fx:id="testQuestionCountLabel" styleClass="test-mode-section-label"/>
+                        <FlowPane hgap="8" vgap="8">
+                            <ToggleButton fx:id="count5Button" styleClass="study-config-pill, test-mode-choice-pill"
+                                          text="5"/>
+                            <ToggleButton fx:id="count10Button" styleClass="study-config-pill, test-mode-choice-pill"
+                                          text="10" selected="true"/>
+                            <ToggleButton fx:id="count20Button" styleClass="study-config-pill, test-mode-choice-pill"
+                                          text="20"/>
+                            <ToggleButton fx:id="countAllButton" styleClass="study-config-pill, test-mode-choice-pill"/>
+                        </FlowPane>
+                    </VBox>
+
+                    <!-- Hàng chọn phạm vi thẻ -->
+                    <VBox spacing="8">
+                        <Label fx:id="testScopeLabel" styleClass="test-mode-section-label"/>
+                        <FlowPane hgap="8" vgap="8">
+                            <ToggleButton fx:id="testScopeAllButton"
+                                          styleClass="study-config-pill, test-mode-choice-pill" selected="true"/>
+                            <ToggleButton fx:id="testScopeStarredButton"
+                                          styleClass="study-config-pill, test-mode-choice-pill"/>
+                            <ToggleButton fx:id="testScopeUnmasteredButton"
+                                          styleClass="study-config-pill, test-mode-choice-pill"/>
+                        </FlowPane>
+                    </VBox>
+
+                    <!-- Hàng chọn chiều gợi ý (ẩn TERM_TO_READING khi ngôn ngữ học là EN) -->
+                    <VBox spacing="8">
+                        <Label fx:id="testDirectionLabel" styleClass="test-mode-section-label"/>
+                        <FlowPane hgap="8" vgap="8">
+                            <ToggleButton fx:id="testDirTermToMeaningButton"
+                                          styleClass="study-config-pill, test-mode-choice-pill" selected="true"/>
+                            <ToggleButton fx:id="testDirMeaningToTermButton"
+                                          styleClass="study-config-pill, test-mode-choice-pill"/>
+                            <ToggleButton fx:id="testDirTermToReadingButton"
+                                          styleClass="study-config-pill, test-mode-choice-pill"/>
+                        </FlowPane>
+                    </VBox>
+
+                    <!-- Nhóm chọn 4 dạng câu hỏi và tùy chọn điền khuyết Cloze -->
+                    <VBox spacing="10">
+                        <Label fx:id="testQuestionTypesLabel" styleClass="test-mode-section-label"/>
+                        <FlowPane hgap="16" vgap="10" styleClass="test-mode-types-grid">
+                            <CheckBox fx:id="typeMultipleChoiceCheckBox" styleClass="test-mode-checkbox"
+                                      selected="true"/>
+                            <CheckBox fx:id="typeWrittenCheckBox" styleClass="test-mode-checkbox"
+                                      selected="true"/>
+                            <CheckBox fx:id="typeTrueFalseCheckBox" styleClass="test-mode-checkbox"
+                                      selected="true"/>
+                            <CheckBox fx:id="typeMatchingCheckBox" styleClass="test-mode-checkbox"
+                                      selected="true"/>
+                        </FlowPane>
+
+                        <VBox styleClass="test-mode-cloze-box" spacing="4">
+                            <CheckBox fx:id="enableClozeCheckBox" styleClass="test-mode-checkbox"/>
+                            <Label fx:id="testGrammarNoteLabel" styleClass="muted-label" wrapText="true"/>
+                        </VBox>
+                    </VBox>
+
+                    <!-- Thông báo kiểm tra điều kiện hợp lệ -->
+                    <Label fx:id="testSetupValidationLabel" styleClass="test-mode-validation-banner"
+                           wrapText="true" visible="false" managed="false"/>
+
+                    <!-- Nút bắt đầu kiểm tra -->
+                    <Button fx:id="startTestButton" styleClass="primary-button, test-mode-primary-cta"
+                            maxWidth="Infinity" onAction="#handleStartTest"/>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </VBox>
+
+    <!-- Giai đoạn 2: Phiếu làm bài kiểm tra đang hoạt động -->
+    <VBox fx:id="testActivePane" styleClass="study-active-container, test-mode-stage"
+          spacing="12" visible="false" managed="false">
+        <VBox styleClass="study-topbar, test-mode-topbar" spacing="10">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label fx:id="testActiveDeckTitleLabel" styleClass="section-title" minWidth="-Infinity"/>
+                <Label fx:id="testActiveModeBadge" styleClass="badge, badge-sakura" minWidth="-Infinity"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="testAnsweredCounterLabel" styleClass="test-mode-counter-badge" minWidth="-Infinity"/>
+                <Button fx:id="testExitActiveButton" styleClass="secondary-button"
+                        focusTraversable="false" minWidth="-Infinity" onAction="#handleExitActiveTest"/>
+            </HBox>
+
+            <!-- Dải số thứ tự câu hỏi cho phép nhảy nhanh đến từng câu -->
+            <FlowPane fx:id="testJumpStripPane" styleClass="test-mode-jump-strip" hgap="6" vgap="6"/>
+        </VBox>
+
+        <ScrollPane fx:id="testActiveScrollPane" fitToWidth="true" VBox.vgrow="ALWAYS"
+                    styleClass="study-card-scroll, test-mode-scroll">
+            <VBox alignment="TOP_CENTER" fillWidth="true" styleClass="test-mode-scroll-body">
+                <VBox fx:id="testQuestionsContainer" spacing="14" maxWidth="840" fillWidth="true"/>
+            </VBox>
+        </ScrollPane>
+
+        <!-- Thanh nộp bài cố định ở đáy màn hình -->
+        <HBox fx:id="testActiveBottomBar" styleClass="test-mode-bottom-bar" spacing="14" alignment="CENTER_LEFT">
+            <Label fx:id="testActiveBottomHintLabel" styleClass="muted-label" wrapText="true" HBox.hgrow="ALWAYS"/>
+            <Button fx:id="submitTestButton" styleClass="primary-button, test-mode-submit-cta"
+                    focusTraversable="false" minWidth="-Infinity" onAction="#handleSubmitTest"/>
+        </HBox>
+    </VBox>
+
+    <!-- Giai đoạn 3: Màn hình kết quả chấm điểm chi tiết -->
+    <VBox fx:id="testResultsPane" styleClass="study-active-container, test-mode-stage"
+          spacing="12" visible="false" managed="false">
+        <HBox styleClass="study-topbar, test-mode-topbar" spacing="10" alignment="CENTER_LEFT">
+            <Label fx:id="testResultsDeckTitleLabel" styleClass="section-title" minWidth="-Infinity"/>
+            <Label fx:id="testResultsModeBadge" styleClass="badge, badge-sakura" minWidth="-Infinity"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="testAudioStatusLabel" styleClass="study-status-banner"
+                   visible="false" managed="false" wrapText="true"/>
+        </HBox>
+
+        <ScrollPane fx:id="testResultsScrollPane" fitToWidth="true" VBox.vgrow="ALWAYS"
+                    styleClass="study-card-scroll, test-mode-scroll">
+            <VBox alignment="TOP_CENTER" spacing="16" fillWidth="true" styleClass="test-mode-scroll-body">
+                <!-- Thẻ tổng hợp điểm số với vòng tròn tiến độ và thống kê theo từng dạng câu hỏi -->
+                <VBox styleClass="card-panel, test-mode-results-summary" spacing="16" maxWidth="840">
+                    <HBox spacing="20" alignment="CENTER_LEFT">
+                        <StackPane fx:id="testScoreRingHost" styleClass="test-mode-score-ring-host"/>
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label fx:id="testResultsTitleLabel" styleClass="screen-title"/>
+                            <Label fx:id="testResultsSubtitleLabel" styleClass="screen-subtitle" wrapText="true"/>
+                            <Label fx:id="testBreakdownHeadingLabel" styleClass="test-mode-section-label"/>
+                            <FlowPane fx:id="testTypeBreakdownBox" hgap="8" vgap="8"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- Thanh nút hành động sau kiểm tra -->
+                    <FlowPane hgap="10" vgap="10" alignment="CENTER_LEFT">
+                        <Button fx:id="retakeMissedButton" styleClass="primary-button"
+                                onAction="#handleRetakeMissed" visible="false" managed="false"/>
+                        <Button fx:id="practiceMissedInLearnButton" styleClass="secondary-button"
+                                onAction="#handlePracticeMissedInLearn" visible="false" managed="false"/>
+                        <Button fx:id="newTestButton" styleClass="secondary-button"
+                                onAction="#handleNewTest"/>
+                        <Button fx:id="backToStudyHubButton" styleClass="secondary-button"
+                                onAction="#handleBackToStudyHub"/>
+                    </FlowPane>
+                </VBox>
+
+                <!-- Hợp đồng 2: Biểu ngữ bàn giao tùy chọn các thẻ NEW/DUE đủ điều kiện sang FSRS-6 -->
+                <VBox fx:id="testFsrsHandoffBox" styleClass="card-panel, test-mode-fsrs-handoff-box"
+                      spacing="10" maxWidth="840" visible="false" managed="false">
+                    <HBox spacing="14" alignment="CENTER_LEFT">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label fx:id="testFsrsHandoffTitleLabel" styleClass="section-title"/>
+                            <Label fx:id="testFsrsHandoffDescLabel" styleClass="muted-label" wrapText="true"/>
+                        </VBox>
+                        <Button fx:id="graduateToFsrsButton" styleClass="primary-button"
+                                minWidth="-Infinity" onAction="#handleGraduateToFsrs"/>
+                    </HBox>
+                    <Label fx:id="testFsrsHandoffStatusLabel" styleClass="test-mode-fsrs-status"
+                           wrapText="true" visible="false" managed="false"/>
+                </VBox>
+
+                <!-- Danh sách thẻ đối chiếu chi tiết từng câu hỏi -->
+                <VBox spacing="10" maxWidth="840" fillWidth="true">
+                    <Label fx:id="testReviewHeadingLabel" styleClass="section-title"/>
+                    <VBox fx:id="testResultsItemsContainer" spacing="12" fillWidth="true"/>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </VBox>
+</StackPane>

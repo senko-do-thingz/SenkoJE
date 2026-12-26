@@ -264,6 +264,7 @@ public class MainShellController {
             MotionHelper.cancelAndReset(view.node());
         }
 
+        ensureTestModeRegistered(view);
         if (view.controller() instanceof RefreshableView refreshable) {
             refreshable.refresh();
         }
@@ -676,5 +677,37 @@ public class MainShellController {
     }
 
     protected record LoadedView(Node node, Object controller) {
+    }
+
+    private void ensureTestModeRegistered(LoadedView view) {
+        if (view == null
+                || !(view.controller() instanceof StudyWorkspaceController studyController)
+                || studyController.isPracticeModeRegistered(PracticeMode.TEST)) {
+            return;
+        }
+        // Đăng ký bộ khởi chạy Chế độ Kiểm tra tùy chỉnh vào bộ định tuyến Không gian ôn tập
+        studyController.registerPracticeMode(PracticeMode.TEST, (request, onReturnToLauncher) -> {
+            com.senkoje.presentation.controller.study.TestModeController controller =
+                    new com.senkoje.presentation.controller.study.TestModeController(
+                            container.getPracticeSessionService(),
+                            container.getDeckService(),
+                            container.getCardService(),
+                            container.getAppSettingsService(),
+                            container.getTtsManager(),
+                            container.getKanjiLookupService(),
+                            container.getDictionaryLookupService(),
+                            container.getRadicalService(),
+                            localizationManager,
+                            container.getThemeManager(),
+                            container.getBackgroundTaskExecutor(),
+                            container.getClock(),
+                            onReturnToLauncher,
+                            deckId -> openStudyForDeck(deckId, PracticeMode.LEARN),
+                            () -> studyController.isPracticeModeRegistered(PracticeMode.LEARN)
+                    );
+            loadFxml("/fxml/study-test-pane.fxml", controller);
+            controller.initializeForLaunch(request);
+            return controller;
+        });
     }
 }

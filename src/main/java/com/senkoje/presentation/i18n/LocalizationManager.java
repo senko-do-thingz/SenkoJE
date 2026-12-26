@@ -53,6 +53,15 @@ public class LocalizationManager {
     }
 
     /**
+     * Trả về dịch vụ cài đặt ứng dụng gắn với trình quản lý đa ngôn ngữ nếu có.
+     *
+     * @return dịch vụ cài đặt ứng dụng hoặc null khi khởi tạo độc lập
+     */
+    public AppSettingsService getAppSettingsService() {
+        return appSettingsService;
+    }
+
+    /**
      * Trả về thuộc tính chỉ đọc của Locale hiện tại để các thành phần UI lắng nghe thay đổi trực tiếp.
      *
      * @return thuộc tính Locale chỉ đọc

@@ -57,6 +57,8 @@ public final class VectorIconHelper {
         COPY("M8 8h12v12H8zM4 16V4h12", false),
         EXTERNAL_LINK("M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3", false),
         SHUFFLE("M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5", false),
+        STAR("M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z", false),
+        STAR_SOLID("M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z", true),
         MORE_HORIZONTAL("M5 12m-1.6 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M12 12m-1.6 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M19 12m-1.6 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0", true),
 
         // Biểu tượng chủ đề 214 Bộ thủ Khang Hy và mũi tên điều hướng

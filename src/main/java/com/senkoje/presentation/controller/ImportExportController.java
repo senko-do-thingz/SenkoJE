@@ -1,12 +1,17 @@
 package com.senkoje.presentation.controller;
 
+import com.senkoje.application.service.AppSettingsService;
 import com.senkoje.application.service.CardService;
 import com.senkoje.application.service.DeckService;
 import com.senkoje.domain.model.Card;
 import com.senkoje.domain.model.CardExample;
 import com.senkoje.domain.model.CardMeaning;
+import com.senkoje.domain.model.CardType;
 import com.senkoje.domain.model.Deck;
 import com.senkoje.domain.model.DeckSettings;
+import com.senkoje.domain.model.DefinitionLanguage;
+import com.senkoje.domain.model.ProficiencyLevel;
+import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.domain.repository.CardRepository;
 import com.senkoje.domain.repository.DeckRepository;
 import com.senkoje.infrastructure.backup.BackupMetadata;
@@ -23,6 +28,10 @@ import com.senkoje.infrastructure.importer.ImportItemStatus;
 import com.senkoje.infrastructure.importer.ImportPreviewItem;
 import com.senkoje.infrastructure.importer.ImportPreviewReport;
 import com.senkoje.infrastructure.importer.ImportResult;
+import com.senkoje.infrastructure.importer.QuizletTextImporter;
+import com.senkoje.infrastructure.importer.QuizletTextImporter.CardSeparator;
+import com.senkoje.infrastructure.importer.QuizletTextImporter.ParseOptions;
+import com.senkoje.infrastructure.importer.QuizletTextImporter.TermDelimiter;
 import com.senkoje.infrastructure.importer.VocabularyCsvImporter;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.RefreshableView;
@@ -43,6 +52,11 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.Set;
+import java.util.function.Consumer;
+import javafx.application.Platform;
+import javafx.beans.binding.Bindings;
+import javafx.beans.property.ObjectProperty;
+import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -53,6 +67,7 @@ import javafx.scene.control.ListCell;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.FileChooser;
 import javafx.stage.Window;
@@ -74,13 +89,23 @@ public class ImportExportController implements RefreshableView {
     private final VocabularyCsvImporter vocabularyCsvImporter;
     private final AtomicDeckImporter atomicDeckImporter;
     private final AnkiApkgImporter ankiApkgImporter;
+    private final QuizletTextImporter quizletTextImporter;
     private final SqliteBackupService sqliteBackupService;
     private final LocalizationManager localizationManager;
     private final ThemeManager themeManager;
     private final BackgroundTaskExecutor backgroundTaskExecutor;
 
+    private AppSettingsService appSettingsService;
+    private final ObjectProperty<TargetLanguage> activeLearningLanguageProperty =
+            new SimpleObjectProperty<>(TargetLanguage.JA);
+    private final Consumer<TargetLanguage> learningLanguageListener =
+            lang -> Platform.runLater(() -> applyActiveLearningLanguage(lang));
+
     private Path selectedSourcePath;
     private ImportPreviewReport activePreviewReport;
+    private ImportPreviewReport activeQuizletPreviewReport;
+    private QuizletStatusMessage activeQuizletStatus;
+    private boolean updatingQuizletSelectors = false;
 
     @FXML
     private Label titleLabel;
@@ -137,6 +162,62 @@ public class ImportExportController implements RefreshableView {
     private TableColumn<ImportPreviewItem, String> colLevel;
     @FXML
     private TableColumn<ImportPreviewItem, String> colMessage;
+
+    // Các điều khiển khu vực dán nhanh Quizlet / TSV
+    @FXML
+    private Label quizletSectionTitleLabel;
+    @FXML
+    private Label quizletSectionDescLabel;
+    @FXML
+    private Label quizletTargetDeckLabel;
+    @FXML
+    private ComboBox<DeckChoice> quizletTargetDeckComboBox;
+    @FXML
+    private TextField quizletNewDeckTitleField;
+    @FXML
+    private Label quizletDelimiterLabel;
+    @FXML
+    private ComboBox<DelimiterChoice> quizletDelimiterComboBox;
+    @FXML
+    private TextField quizletCustomDelimiterField;
+    @FXML
+    private Label quizletCardSeparatorLabel;
+    @FXML
+    private ComboBox<CardSeparatorChoice> quizletCardSeparatorComboBox;
+    @FXML
+    private Label quizletDuplicateStrategyLabel;
+    @FXML
+    private ComboBox<DuplicateStrategyChoice> quizletDuplicateStrategyComboBox;
+    @FXML
+    private Label quizletInputLabel;
+    @FXML
+    private TextArea quizletInputArea;
+    @FXML
+    private Button quizletPreviewButton;
+    @FXML
+    private Button quizletConfirmImportButton;
+    @FXML
+    private Button quizletClearButton;
+    @FXML
+    private Label quizletProgressLabel;
+    @FXML
+    private Label quizletStatusLabel;
+    @FXML
+    private Label quizletPreviewSummaryLabel;
+    @FXML
+    private TableView<ImportPreviewItem> quizletPreviewTable;
+    @FXML
+    private TableColumn<ImportPreviewItem, String> quizletColIndex;
+    @FXML
+    private TableColumn<ImportPreviewItem, ImportItemStatus> quizletColStatus;
+    @FXML
+    private TableColumn<ImportPreviewItem, String> quizletColTerm;
+    @FXML
+    private TableColumn<ImportPreviewItem, String> quizletColReading;
+    @FXML
+    private TableColumn<ImportPreviewItem, String> quizletColMeaning;
+    @FXML
+    private TableColumn<ImportPreviewItem, String> quizletColMessage;
 
     // Các điều khiển khu vực xuất dữ liệu
     @FXML
@@ -197,10 +278,31 @@ public class ImportExportController implements RefreshableView {
         this.vocabularyCsvImporter = Objects.requireNonNull(vocabularyCsvImporter, "vocabularyCsvImporter must not be null");
         this.atomicDeckImporter = Objects.requireNonNull(atomicDeckImporter, "atomicDeckImporter must not be null");
         this.ankiApkgImporter = Objects.requireNonNull(ankiApkgImporter, "ankiApkgImporter must not be null");
+        this.quizletTextImporter = new QuizletTextImporter();
         this.sqliteBackupService = Objects.requireNonNull(sqliteBackupService, "sqliteBackupService must not be null");
         this.localizationManager = Objects.requireNonNull(localizationManager, "localizationManager must not be null");
         this.themeManager = Objects.requireNonNull(themeManager, "themeManager must not be null");
         this.backgroundTaskExecutor = Objects.requireNonNull(backgroundTaskExecutor, "backgroundTaskExecutor must not be null");
+        this.appSettingsService = localizationManager.getAppSettingsService();
+    }
+
+    /**
+     * Gắn dịch vụ cài đặt ứng dụng để đồng bộ ngôn ngữ đang học hiện hành (JA hoặc EN)
+     * cho khu vực Dán nhanh Quizlet / TSV (tiêu đề cột đọc/IPA và phạm vi bộ thẻ đích).
+     *
+     * @param appSettingsService dịch vụ cài đặt ứng dụng (có thể null)
+     */
+    public void setAppSettingsService(AppSettingsService appSettingsService) {
+        if (this.appSettingsService != null) {
+            this.appSettingsService.removeLearningLanguageListener(learningLanguageListener);
+        }
+        this.appSettingsService = appSettingsService;
+        if (this.appSettingsService != null) {
+            this.appSettingsService.addLearningLanguageListener(learningLanguageListener);
+            applyActiveLearningLanguage(this.appSettingsService.getLearningLanguage());
+        } else {
+            applyActiveLearningLanguage(TargetLanguage.JA);
+        }
     }
 
     @FXML
@@ -208,15 +310,33 @@ public class ImportExportController implements RefreshableView {
         chooseFileButton.setGraphic(VectorIconHelper.createIcon(Icon.FOLDER, 15.0));
         previewButton.setGraphic(VectorIconHelper.createIcon(Icon.SEARCH, 15.0));
         confirmImportButton.setGraphic(VectorIconHelper.createIcon(Icon.UPLOAD, 15.0, "vector-icon-white"));
+        if (quizletPreviewButton != null) {
+            quizletPreviewButton.setGraphic(VectorIconHelper.createIcon(Icon.SEARCH, 15.0));
+        }
+        if (quizletConfirmImportButton != null) {
+            quizletConfirmImportButton.setGraphic(VectorIconHelper.createIcon(Icon.UPLOAD, 15.0, "vector-icon-white"));
+            MotionHelper.installTactileFeedback(quizletConfirmImportButton);
+        }
+        if (quizletClearButton != null) {
+            quizletClearButton.setGraphic(VectorIconHelper.createIcon(Icon.CLEAR, 14.0));
+        }
         exportButton.setGraphic(VectorIconHelper.createIcon(Icon.DOWNLOAD, 15.0, "vector-icon-white"));
         createBackupButton.setGraphic(VectorIconHelper.createIcon(Icon.FOLDER, 15.0, "vector-icon-white"));
         restoreBackupButton.setGraphic(VectorIconHelper.createIcon(Icon.REFRESH, 15.0));
         MotionHelper.installTactileFeedback(confirmImportButton);
         MotionHelper.installTactileFeedback(exportButton);
         MotionHelper.installTactileFeedback(createBackupButton);
+
+        activeLearningLanguageProperty.set(resolveActiveLearningLanguage());
+        if (appSettingsService != null) {
+            appSettingsService.addLearningLanguageListener(learningLanguageListener);
+        }
+
         bindLocalization();
         configureTableColumns();
+        configureQuizletTableColumns();
         configureDuplicateStrategies();
+        configureQuizletControls();
         configureExportFormats();
         configureDeckSelectors();
         localizationManager.localeProperty().addListener((obs, oldLocale, newLocale) -> refreshLocalizedState());
@@ -225,6 +345,7 @@ public class ImportExportController implements RefreshableView {
 
     @Override
     public void refresh() {
+        activeLearningLanguageProperty.set(resolveActiveLearningLanguage());
         populateDeckChoices();
     }
 
@@ -259,6 +380,48 @@ public class ImportExportController implements RefreshableView {
             localizationManager.bind(previewEmptyPlaceholderLabel, "importExport.previewTableEmpty");
         }
         updatePreviewTableVisibility(false);
+
+        if (quizletSectionTitleLabel != null) {
+            localizationManager.bind(quizletSectionTitleLabel, "importExport.quizlet.sectionTitle");
+            localizationManager.bind(quizletSectionDescLabel, "importExport.quizlet.sectionDesc");
+            localizationManager.bind(quizletTargetDeckLabel, "importExport.quizlet.targetDeckLabel");
+            localizationManager.bindPrompt(quizletNewDeckTitleField, "importExport.quizlet.newDeckTitlePrompt");
+            localizationManager.bind(quizletDelimiterLabel, "importExport.quizlet.delimiterLabel");
+            localizationManager.bindPrompt(quizletCustomDelimiterField, "importExport.quizlet.customDelimiterPrompt");
+            localizationManager.bind(quizletCardSeparatorLabel, "importExport.quizlet.separatorLabel");
+            localizationManager.bind(quizletDuplicateStrategyLabel, "importExport.duplicateStrategyLabel");
+            localizationManager.bind(quizletInputLabel, "importExport.quizlet.inputLabel");
+            localizationManager.bind(quizletPreviewButton, "importExport.quizlet.previewButton");
+            localizationManager.bind(quizletConfirmImportButton, "importExport.quizlet.importButton");
+            localizationManager.bind(quizletClearButton, "importExport.quizlet.clearButton");
+
+            // Văn bản gợi ý và tiêu đề cột 2 thích ứng động theo ngôn ngữ đang học (JA: Kana / EN: IPA)
+            quizletInputArea.promptTextProperty().bind(Bindings.createStringBinding(
+                    () -> activeLearningLanguageProperty.get() == TargetLanguage.EN
+                            ? localizationManager.get("importExport.quizlet.inputPromptEn")
+                            : localizationManager.get("importExport.quizlet.inputPromptJa"),
+                    activeLearningLanguageProperty,
+                    localizationManager.localeProperty()
+            ));
+
+            localizationManager.bindColumn(quizletColIndex, "importExport.col.index");
+            localizationManager.bindColumn(quizletColStatus, "importExport.col.status");
+            localizationManager.bindColumn(quizletColTerm, "importExport.col.term");
+            quizletColReading.textProperty().bind(Bindings.createStringBinding(
+                    () -> activeLearningLanguageProperty.get() == TargetLanguage.EN
+                            ? localizationManager.get("importExport.quizlet.col.readingEn")
+                            : localizationManager.get("importExport.quizlet.col.readingJa"),
+                    activeLearningLanguageProperty,
+                    localizationManager.localeProperty()
+            ));
+            localizationManager.bindColumn(quizletColMeaning, "importExport.col.meaning");
+            localizationManager.bindColumn(quizletColMessage, "importExport.col.message");
+
+            Label emptyQuizletTableLabel = new Label();
+            emptyQuizletTableLabel.getStyleClass().add("muted-label");
+            localizationManager.bind(emptyQuizletTableLabel, "importExport.previewTableEmpty");
+            quizletPreviewTable.setPlaceholder(emptyQuizletTableLabel);
+        }
 
         localizationManager.bind(exportSectionTitleLabel, "importExport.exportSection");
         localizationManager.bind(exportSectionDescLabel, "importExport.exportSectionDesc");
@@ -314,6 +477,161 @@ public class ImportExportController implements RefreshableView {
                         ? cell.getValue().card().level().code() : ""));
         colMessage.setCellValueFactory(cell -> new SimpleStringProperty(
                 cell.getValue().message() != null ? cell.getValue().message() : ""));
+    }
+
+    private void configureQuizletTableColumns() {
+        if (quizletPreviewTable == null) {
+            return;
+        }
+        quizletPreviewTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS);
+        quizletColIndex.setCellValueFactory(cell -> new SimpleStringProperty(String.valueOf(cell.getValue().index())));
+        quizletColStatus.setCellValueFactory(cell -> cell.getValue().status() != null
+                ? new SimpleObjectProperty<>(cell.getValue().status())
+                : null);
+        quizletColStatus.setCellFactory(col -> createStatusBadgeCell());
+        quizletColTerm.setCellValueFactory(cell -> new SimpleStringProperty(
+                cell.getValue().card() != null ? cell.getValue().card().term() : ""));
+        quizletColReading.setCellValueFactory(cell -> new SimpleStringProperty(
+                cell.getValue().card() != null && cell.getValue().card().reading() != null
+                        ? cell.getValue().card().reading() : ""));
+        quizletColMeaning.setCellValueFactory(cell -> new SimpleStringProperty(
+                cell.getValue().card() != null ? cell.getValue().card().meaning() : ""));
+        quizletColMessage.setCellValueFactory(cell -> new SimpleStringProperty(
+                cell.getValue().message() != null ? cell.getValue().message() : ""));
+    }
+
+    private TableCell<ImportPreviewItem, ImportItemStatus> createStatusBadgeCell() {
+        return new TableCell<>() {
+            @Override
+            protected void updateItem(ImportItemStatus item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                    setGraphic(null);
+                    setStyle(null);
+                } else {
+                    String labelText = localizationManager.get("importExport.status." + item.name());
+                    Label badge = new Label(labelText);
+                    badge.getStyleClass().add(switch (item) {
+                        case VALID -> "status-badge-valid";
+                        case DUPLICATE -> "status-badge-duplicate";
+                        case INVALID -> "status-badge-invalid";
+                    });
+                    setGraphic(badge);
+                    setText(null);
+                }
+            }
+        };
+    }
+
+    private void configureQuizletControls() {
+        if (quizletDelimiterComboBox == null) {
+            return;
+        }
+
+        quizletDelimiterComboBox.setItems(FXCollections.observableArrayList(
+                new DelimiterChoice(TermDelimiter.TAB, "importExport.quizlet.delimiter.tab"),
+                new DelimiterChoice(TermDelimiter.COMMA, "importExport.quizlet.delimiter.comma"),
+                new DelimiterChoice(TermDelimiter.SEMICOLON, "importExport.quizlet.delimiter.semicolon"),
+                new DelimiterChoice(TermDelimiter.HYPHEN, "importExport.quizlet.delimiter.hyphen"),
+                new DelimiterChoice(TermDelimiter.CUSTOM, "importExport.quizlet.delimiter.custom")
+        ));
+        StringConverter<DelimiterChoice> delimiterConverter = new StringConverter<>() {
+            @Override
+            public String toString(DelimiterChoice object) {
+                return object != null ? localizationManager.get(object.labelKey()) : "";
+            }
+
+            @Override
+            public DelimiterChoice fromString(String string) {
+                return null;
+            }
+        };
+        quizletDelimiterComboBox.setConverter(delimiterConverter);
+        quizletDelimiterComboBox.setButtonCell(createComboBoxCell(delimiterConverter));
+        quizletDelimiterComboBox.setCellFactory(listView -> createComboBoxCell(delimiterConverter));
+        quizletDelimiterComboBox.getSelectionModel().selectFirst();
+        quizletDelimiterComboBox.valueProperty().addListener((obs, oldVal, newVal) -> {
+            boolean custom = newVal != null && newVal.delimiter() == TermDelimiter.CUSTOM;
+            quizletCustomDelimiterField.setVisible(custom);
+            quizletCustomDelimiterField.setManaged(custom);
+            invalidateQuizletPreview();
+        });
+
+        quizletCardSeparatorComboBox.setItems(FXCollections.observableArrayList(
+                new CardSeparatorChoice(CardSeparator.NEWLINE, "importExport.quizlet.separator.newline"),
+                new CardSeparatorChoice(CardSeparator.BLANK_LINE, "importExport.quizlet.separator.blankLine")
+        ));
+        StringConverter<CardSeparatorChoice> separatorConverter = new StringConverter<>() {
+            @Override
+            public String toString(CardSeparatorChoice object) {
+                return object != null ? localizationManager.get(object.labelKey()) : "";
+            }
+
+            @Override
+            public CardSeparatorChoice fromString(String string) {
+                return null;
+            }
+        };
+        quizletCardSeparatorComboBox.setConverter(separatorConverter);
+        quizletCardSeparatorComboBox.setButtonCell(createComboBoxCell(separatorConverter));
+        quizletCardSeparatorComboBox.setCellFactory(listView -> createComboBoxCell(separatorConverter));
+        quizletCardSeparatorComboBox.getSelectionModel().selectFirst();
+        quizletCardSeparatorComboBox.valueProperty().addListener((obs, oldVal, newVal) -> invalidateQuizletPreview());
+
+        quizletDuplicateStrategyComboBox.setItems(FXCollections.observableArrayList(
+                new DuplicateStrategyChoice(DuplicateStrategy.SKIP, "importExport.duplicate.skip"),
+                new DuplicateStrategyChoice(DuplicateStrategy.OVERWRITE, "importExport.duplicate.overwrite"),
+                new DuplicateStrategyChoice(DuplicateStrategy.IMPORT_AS_DUPLICATE, "importExport.duplicate.importAsDuplicate")
+        ));
+        StringConverter<DuplicateStrategyChoice> dupConverter = new StringConverter<>() {
+            @Override
+            public String toString(DuplicateStrategyChoice object) {
+                return object != null ? localizationManager.get(object.labelKey()) : "";
+            }
+
+            @Override
+            public DuplicateStrategyChoice fromString(String string) {
+                return null;
+            }
+        };
+        quizletDuplicateStrategyComboBox.setConverter(dupConverter);
+        quizletDuplicateStrategyComboBox.setButtonCell(createComboBoxCell(dupConverter));
+        quizletDuplicateStrategyComboBox.setCellFactory(listView -> createComboBoxCell(dupConverter));
+        quizletDuplicateStrategyComboBox.getSelectionModel().selectFirst();
+
+        StringConverter<DeckChoice> quizletDeckConverter = new StringConverter<>() {
+            @Override
+            public String toString(DeckChoice object) {
+                if (object == null) {
+                    return "";
+                }
+                if (object.isNewDeck()) {
+                    return localizationManager.get(
+                            "importExport.quizlet.newDeckOption",
+                            activeLearningLanguageProperty.get().name()
+                    );
+                }
+                return object.displayText();
+            }
+
+            @Override
+            public DeckChoice fromString(String string) {
+                return null;
+            }
+        };
+        quizletTargetDeckComboBox.setConverter(quizletDeckConverter);
+        quizletTargetDeckComboBox.setButtonCell(createComboBoxCell(quizletDeckConverter));
+        quizletTargetDeckComboBox.setCellFactory(listView -> createComboBoxCell(quizletDeckConverter));
+        quizletTargetDeckComboBox.valueProperty().addListener((obs, oldVal, newVal) -> {
+            updateQuizletNewDeckTitleVisibility(newVal);
+            if (!updatingQuizletSelectors) {
+                invalidateQuizletPreview();
+            }
+        });
+
+        quizletCustomDelimiterField.textProperty().addListener((obs, oldVal, newVal) -> invalidateQuizletPreview());
+        quizletInputArea.textProperty().addListener((obs, oldVal, newVal) -> invalidateQuizletPreview());
     }
 
     private void configureDuplicateStrategies() {
@@ -399,10 +717,13 @@ public class ImportExportController implements RefreshableView {
     }
 
     private void populateDeckChoices() {
+        applyDeckChoices(deckRepository.findAll());
+    }
+
+    private void applyDeckChoices(List<Deck> decks) {
         DeckChoice previousTarget = targetDeckComboBox.getValue();
         DeckChoice previousExport = exportDeckComboBox.getValue();
 
-        List<Deck> decks = deckRepository.findAll();
         List<DeckChoice> choices = new ArrayList<>();
         choices.add(DeckChoice.newDeckOption());
         for (Deck deck : decks) {
@@ -428,6 +749,72 @@ public class ImportExportController implements RefreshableView {
         } else if (!exportChoices.isEmpty()) {
             exportDeckComboBox.getSelectionModel().selectFirst();
         }
+
+        populateQuizletDeckChoices(decks);
+    }
+
+    private void populateQuizletDeckChoices(List<Deck> allDecks) {
+        if (quizletTargetDeckComboBox == null) {
+            return;
+        }
+        updatingQuizletSelectors = true;
+        try {
+            DeckChoice previousQuizletTarget = quizletTargetDeckComboBox.getValue();
+            TargetLanguage activeLang = activeLearningLanguageProperty.get();
+
+            List<DeckChoice> scopedChoices = new ArrayList<>();
+            scopedChoices.add(DeckChoice.newDeckOption());
+            for (Deck deck : allDecks) {
+                if (deck.targetLanguage() == activeLang) {
+                    scopedChoices.add(DeckChoice.existingDeck(deck));
+                }
+            }
+
+            quizletTargetDeckComboBox.setItems(FXCollections.observableArrayList(scopedChoices));
+            DeckChoice restored = findMatchingDeckChoice(scopedChoices, previousQuizletTarget);
+            if (restored != null) {
+                quizletTargetDeckComboBox.setValue(restored);
+            } else {
+                quizletTargetDeckComboBox.getSelectionModel().selectFirst();
+            }
+            updateQuizletNewDeckTitleVisibility(quizletTargetDeckComboBox.getValue());
+        } finally {
+            updatingQuizletSelectors = false;
+        }
+    }
+
+    private void applyActiveLearningLanguage(TargetLanguage language) {
+        TargetLanguage effective = language == null ? TargetLanguage.JA : language;
+        activeLearningLanguageProperty.set(effective);
+        if (quizletTargetDeckComboBox != null) {
+            // Đọc danh sách bộ thẻ trên luồng nền để không chạy SQLite trên luồng giao diện JavaFX
+            backgroundTaskExecutor.runAsync(
+                    deckRepository::findAll,
+                    decks -> {
+                        populateQuizletDeckChoices(decks);
+                        refreshComboBoxDisplay(quizletTargetDeckComboBox);
+                    },
+                    throwable -> {
+                        // Bỏ qua nếu màn hình chưa gắn vào cửa sổ hoặc bị đóng trong lúc làm mới
+                    }
+            );
+        }
+    }
+
+    private TargetLanguage resolveActiveLearningLanguage() {
+        if (appSettingsService != null) {
+            return appSettingsService.getLearningLanguage();
+        }
+        return TargetLanguage.JA;
+    }
+
+    private void updateQuizletNewDeckTitleVisibility(DeckChoice selectedChoice) {
+        if (quizletNewDeckTitleField == null) {
+            return;
+        }
+        boolean creatingNew = selectedChoice == null || selectedChoice.isNewDeck();
+        quizletNewDeckTitleField.setVisible(creatingNew);
+        quizletNewDeckTitleField.setManaged(creatingNew);
     }
 
     /**
@@ -438,11 +825,33 @@ public class ImportExportController implements RefreshableView {
         refreshComboBoxDisplay(duplicateStrategyComboBox);
         refreshComboBoxDisplay(exportFormatComboBox);
 
+        if (quizletTargetDeckComboBox != null) {
+            updatingQuizletSelectors = true;
+            try {
+                refreshComboBoxDisplay(quizletTargetDeckComboBox);
+                refreshComboBoxDisplay(quizletDelimiterComboBox);
+                refreshComboBoxDisplay(quizletCardSeparatorComboBox);
+                refreshComboBoxDisplay(quizletDuplicateStrategyComboBox);
+            } finally {
+                updatingQuizletSelectors = false;
+            }
+        }
+
         if (activePreviewReport != null && previewSummaryLabel.isVisible()) {
             updatePreviewSummary();
         }
+        if (activeQuizletPreviewReport != null && quizletPreviewSummaryLabel != null
+                && quizletPreviewSummaryLabel.isVisible()) {
+            updateQuizletPreviewSummary();
+        }
+        if (activeQuizletStatus != null && quizletStatusLabel != null && quizletStatusLabel.isVisible()) {
+            renderQuizletStatus(activeQuizletStatus);
+        }
 
         previewTable.refresh();
+        if (quizletPreviewTable != null) {
+            quizletPreviewTable.refresh();
+        }
     }
 
     private <T> void refreshComboBoxDisplay(ComboBox<T> comboBox) {
@@ -513,10 +922,14 @@ public class ImportExportController implements RefreshableView {
         FileChooser chooser = new FileChooser();
         chooser.setTitle(localizationManager.get("importExport.chooseFile"));
         chooser.getExtensionFilters().addAll(
-                new FileChooser.ExtensionFilter("Supported Files (*.json, *.csv, *.apkg)", "*.json", "*.csv", "*.apkg"),
+                new FileChooser.ExtensionFilter(
+                        "Supported Files (*.json, *.csv, *.apkg, *.tsv, *.txt)",
+                        "*.json", "*.csv", "*.apkg", "*.tsv", "*.txt"
+                ),
                 new FileChooser.ExtensionFilter("SenkoJE JSON (*.json)", "*.json"),
                 new FileChooser.ExtensionFilter("Vocabulary CSV (*.csv)", "*.csv"),
-                new FileChooser.ExtensionFilter("Anki Deck Package (*.apkg)", "*.apkg")
+                new FileChooser.ExtensionFilter("Anki Deck Package (*.apkg)", "*.apkg"),
+                new FileChooser.ExtensionFilter("Quizlet Text / TSV (*.tsv, *.txt)", "*.tsv", "*.txt")
         );
 
         Window window = chooseFileButton.getScene() != null ? chooseFileButton.getScene().getWindow() : null;
@@ -564,6 +977,8 @@ public class ImportExportController implements RefreshableView {
                         return vocabularyCsvImporter.generatePreview(selectedSourcePath, existingTerms);
                     } else if (fileName.endsWith(".apkg")) {
                         return ankiApkgImporter.generatePreview(selectedSourcePath, existingTerms);
+                    } else if (fileName.endsWith(".tsv") || fileName.endsWith(".txt")) {
+                        return quizletTextImporter.generatePreview(selectedSourcePath, existingTerms);
                     } else {
                         throw new IllegalArgumentException(localizationManager.get("importExport.unsupportedFormat"));
                     }
@@ -628,6 +1043,267 @@ public class ImportExportController implements RefreshableView {
                     DialogHelper.showError(getWindow(), throwable.getMessage(), localizationManager, themeManager);
                 }
         );
+    }
+
+    /**
+     * Phân tích văn bản dán nhanh kiểu Quizlet/TSV trên luồng nền và hiển thị bảng xem trước.
+     */
+    @FXML
+    public void handleQuizletPreview() {
+        if (quizletInputArea == null) {
+            return;
+        }
+        String rawText = quizletInputArea.getText();
+        if (rawText == null || rawText.isBlank()) {
+            clearQuizletPreviewDisplay();
+            showQuizletStatus(new QuizletStatusMessage("importExport.quizlet.emptyInput", null, true));
+            return;
+        }
+
+        DelimiterChoice delimiterChoice = quizletDelimiterComboBox.getValue();
+        TermDelimiter termDelimiter = delimiterChoice != null ? delimiterChoice.delimiter() : TermDelimiter.TAB;
+        String customDelimiter = quizletCustomDelimiterField.getText();
+        if (termDelimiter == TermDelimiter.CUSTOM && (customDelimiter == null || customDelimiter.isEmpty())) {
+            clearQuizletPreviewDisplay();
+            showQuizletStatus(new QuizletStatusMessage("importExport.quizlet.emptyCustomDelimiter", null, true));
+            return;
+        }
+
+        CardSeparatorChoice separatorChoice = quizletCardSeparatorComboBox.getValue();
+        CardSeparator cardSeparator = separatorChoice != null ? separatorChoice.separator() : CardSeparator.NEWLINE;
+
+        DeckChoice targetDeckChoice = quizletTargetDeckComboBox.getValue();
+        Long targetDeckId = (targetDeckChoice != null && !targetDeckChoice.isNewDeck() && targetDeckChoice.deck() != null)
+                ? targetDeckChoice.deck().id()
+                : null;
+        TargetLanguage activeLang = activeLearningLanguageProperty.get();
+        Deck candidateDeck = targetDeckId == null ? buildQuizletCandidateDeck(activeLang) : null;
+        ProficiencyLevel defaultLevel = targetDeckChoice != null && targetDeckChoice.deck() != null
+                ? targetDeckChoice.deck().level()
+                : (activeLang == TargetLanguage.EN ? ProficiencyLevel.CEFR_A1 : ProficiencyLevel.JLPT_N5);
+
+        ParseOptions options = new ParseOptions(
+                termDelimiter,
+                customDelimiter,
+                cardSeparator,
+                CardType.VOCABULARY,
+                defaultLevel,
+                candidateDeck
+        );
+
+        clearQuizletStatus();
+        quizletProgressLabel.setText(localizationManager.get("importExport.status.processing"));
+        quizletPreviewButton.setDisable(true);
+        quizletConfirmImportButton.setDisable(true);
+
+        backgroundTaskExecutor.runAsync(
+                () -> {
+                    Set<String> existingTerms = loadExistingTermsOffFx(targetDeckId);
+                    return quizletTextImporter.generatePreviewFromString(rawText, options, existingTerms);
+                },
+                report -> {
+                    quizletPreviewButton.setDisable(false);
+                    quizletProgressLabel.setText("");
+                    activeQuizletPreviewReport = report;
+                    quizletPreviewTable.setItems(FXCollections.observableArrayList(report.items()));
+                    boolean hasRows = !report.items().isEmpty();
+                    quizletPreviewTable.setVisible(hasRows);
+                    quizletPreviewTable.setManaged(hasRows);
+
+                    updateQuizletPreviewSummary();
+                    quizletPreviewSummaryLabel.setVisible(true);
+                    quizletPreviewSummaryLabel.setManaged(true);
+
+                    quizletConfirmImportButton.setDisable(!report.canImport());
+                    if (!report.canImport()) {
+                        showQuizletStatus(new QuizletStatusMessage("importExport.quizlet.noValidCards", null, true));
+                    }
+                },
+                throwable -> {
+                    quizletPreviewButton.setDisable(false);
+                    quizletProgressLabel.setText("");
+                    String errorText = throwable.getMessage() != null
+                            ? throwable.getMessage()
+                            : localizationManager.get("common.error");
+                    showQuizletRawError(errorText);
+                }
+        );
+    }
+
+    /**
+     * Thực thi nhập nguyên tử danh sách thẻ đã xem trước từ khung Dán nhanh Quizlet/TSV trên luồng nền.
+     */
+    @FXML
+    public void handleQuizletConfirmImport() {
+        if (activeQuizletPreviewReport == null || !activeQuizletPreviewReport.canImport()) {
+            showQuizletStatus(new QuizletStatusMessage("importExport.quizlet.noValidCards", null, true));
+            return;
+        }
+
+        DeckChoice choice = quizletTargetDeckComboBox.getValue();
+        Long targetDeckId = (choice != null && !choice.isNewDeck() && choice.deck() != null)
+                ? choice.deck().id()
+                : null;
+        DuplicateStrategyChoice strategyChoice = quizletDuplicateStrategyComboBox.getValue();
+        DuplicateStrategy strategy = strategyChoice != null ? strategyChoice.strategy() : DuplicateStrategy.SKIP;
+        ImportPreviewReport reportToImport = activeQuizletPreviewReport;
+
+        quizletConfirmImportButton.setDisable(true);
+        quizletPreviewButton.setDisable(true);
+        quizletProgressLabel.setText(localizationManager.get("importExport.status.processing"));
+        clearQuizletStatus();
+
+        backgroundTaskExecutor.runAsync(
+                () -> {
+                    ImportResult result = atomicDeckImporter.executeImport(reportToImport, targetDeckId, strategy);
+                    List<Deck> updatedDecks = deckRepository.findAll();
+                    return new QuizletImportOutcome(result, updatedDecks);
+                },
+                outcome -> {
+                    quizletPreviewButton.setDisable(false);
+                    quizletProgressLabel.setText("");
+                    activeQuizletPreviewReport = null;
+                    applyDeckChoices(outcome.updatedDecks());
+                    showQuizletStatus(new QuizletStatusMessage(
+                            "importExport.quizlet.importSuccess",
+                            new Object[] {
+                                    outcome.result().importedCount(),
+                                    outcome.result().skippedCount(),
+                                    outcome.result().rejectedCount()
+                            },
+                            false
+                    ));
+                },
+                throwable -> {
+                    quizletPreviewButton.setDisable(false);
+                    quizletConfirmImportButton.setDisable(activeQuizletPreviewReport == null
+                            || !activeQuizletPreviewReport.canImport());
+                    quizletProgressLabel.setText("");
+                    String errorText = throwable.getMessage() != null
+                            ? throwable.getMessage()
+                            : localizationManager.get("common.error");
+                    showQuizletRawError(errorText);
+                }
+        );
+    }
+
+    /**
+     * Xóa nội dung văn bản đã dán và đặt lại khung xem trước Dán nhanh Quizlet/TSV.
+     */
+    @FXML
+    public void handleQuizletClear() {
+        if (quizletInputArea != null) {
+            quizletInputArea.clear();
+        }
+        clearQuizletPreviewDisplay();
+        clearQuizletStatus();
+    }
+
+    private Deck buildQuizletCandidateDeck(TargetLanguage activeLang) {
+        String customTitle = quizletNewDeckTitleField != null ? quizletNewDeckTitleField.getText() : null;
+        String effectiveTitle = (customTitle != null && !customTitle.isBlank())
+                ? customTitle.trim()
+                : localizationManager.get("importExport.quizlet.defaultDeckTitle", activeLang.name());
+        DefinitionLanguage defLang = "en".equalsIgnoreCase(localizationManager.getCurrentLanguage())
+                ? DefinitionLanguage.EN
+                : DefinitionLanguage.VI;
+        ProficiencyLevel defaultLevel = activeLang == TargetLanguage.EN
+                ? ProficiencyLevel.CEFR_A1
+                : ProficiencyLevel.JLPT_N5;
+        Instant now = Instant.now();
+        return new Deck(null, effectiveTitle, activeLang, defLang, defaultLevel, null, now, now);
+    }
+
+    private Set<String> loadExistingTermsOffFx(Long deckId) {
+        if (deckId == null) {
+            return Set.of();
+        }
+        List<Card> cards = cardRepository.findByDeckId(deckId);
+        Set<String> terms = new HashSet<>();
+        for (Card card : cards) {
+            if (card.term() != null) {
+                terms.add(card.term().trim().toLowerCase(Locale.ROOT));
+            }
+        }
+        return terms;
+    }
+
+    private void invalidateQuizletPreview() {
+        activeQuizletPreviewReport = null;
+        if (quizletConfirmImportButton != null) {
+            quizletConfirmImportButton.setDisable(true);
+        }
+    }
+
+    private void clearQuizletPreviewDisplay() {
+        activeQuizletPreviewReport = null;
+        if (quizletConfirmImportButton != null) {
+            quizletConfirmImportButton.setDisable(true);
+        }
+        if (quizletPreviewTable != null) {
+            quizletPreviewTable.getItems().clear();
+            quizletPreviewTable.setVisible(false);
+            quizletPreviewTable.setManaged(false);
+        }
+        if (quizletPreviewSummaryLabel != null) {
+            quizletPreviewSummaryLabel.setVisible(false);
+            quizletPreviewSummaryLabel.setManaged(false);
+        }
+    }
+
+    private void updateQuizletPreviewSummary() {
+        if (activeQuizletPreviewReport == null || quizletPreviewSummaryLabel == null) {
+            return;
+        }
+        String summary = MessageFormat.format(
+                localizationManager.get("importExport.previewSummary"),
+                activeQuizletPreviewReport.totalCount(),
+                activeQuizletPreviewReport.validCount(),
+                activeQuizletPreviewReport.duplicateCount(),
+                activeQuizletPreviewReport.malformedCount()
+        );
+        quizletPreviewSummaryLabel.setText(summary);
+    }
+
+    private void showQuizletStatus(QuizletStatusMessage status) {
+        activeQuizletStatus = status;
+        renderQuizletStatus(status);
+    }
+
+    private void showQuizletRawError(String message) {
+        activeQuizletStatus = null;
+        if (quizletStatusLabel == null) {
+            return;
+        }
+        quizletStatusLabel.getStyleClass().removeAll("quizlet-status-success", "quizlet-status-error");
+        quizletStatusLabel.getStyleClass().add("quizlet-status-error");
+        quizletStatusLabel.setText(message);
+        quizletStatusLabel.setVisible(true);
+        quizletStatusLabel.setManaged(true);
+    }
+
+    private void renderQuizletStatus(QuizletStatusMessage status) {
+        if (quizletStatusLabel == null || status == null) {
+            return;
+        }
+        quizletStatusLabel.getStyleClass().removeAll("quizlet-status-success", "quizlet-status-error");
+        quizletStatusLabel.getStyleClass().add(status.isError() ? "quizlet-status-error" : "quizlet-status-success");
+        String text = (status.args() == null || status.args().length == 0)
+                ? localizationManager.get(status.messageKey())
+                : localizationManager.get(status.messageKey(), status.args());
+        quizletStatusLabel.setText(text);
+        quizletStatusLabel.setVisible(true);
+        quizletStatusLabel.setManaged(true);
+    }
+
+    private void clearQuizletStatus() {
+        activeQuizletStatus = null;
+        if (quizletStatusLabel == null) {
+            return;
+        }
+        quizletStatusLabel.setText("");
+        quizletStatusLabel.setVisible(false);
+        quizletStatusLabel.setManaged(false);
     }
 
     @FXML
@@ -825,6 +1501,18 @@ public class ImportExportController implements RefreshableView {
     }
 
     public record DuplicateStrategyChoice(DuplicateStrategy strategy, String labelKey) {
+    }
+
+    public record DelimiterChoice(TermDelimiter delimiter, String labelKey) {
+    }
+
+    public record CardSeparatorChoice(CardSeparator separator, String labelKey) {
+    }
+
+    private record QuizletImportOutcome(ImportResult result, List<Deck> updatedDecks) {
+    }
+
+    private record QuizletStatusMessage(String messageKey, Object[] args, boolean isError) {
     }
 
     public enum ExportFormat {

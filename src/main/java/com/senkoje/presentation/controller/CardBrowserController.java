@@ -29,9 +29,11 @@ import com.senkoje.presentation.view.KanjiDetailDialog;
 import com.senkoje.presentation.view.MultiRowCardEditorDialog;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -42,6 +44,7 @@ import javafx.geometry.Orientation;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ScrollBar;
@@ -49,10 +52,13 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.control.SelectionMode;
 import javafx.scene.control.Separator;
 import javafx.scene.control.SplitPane;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.ToggleButton;
+import javafx.scene.control.Tooltip;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
@@ -124,6 +130,8 @@ public class CardBrowserController implements RefreshableView {
     private ComboBox<String> levelFilterBox;
     @FXML
     private ComboBox<String> statusFilterBox;
+    @FXML
+    private ToggleButton starredOnlyToggleButton;
 
     @FXML
     private Label selectionCountLabel;
@@ -133,6 +141,12 @@ public class CardBrowserController implements RefreshableView {
     private Button toggleSuspendButton;
     @FXML
     private Button deleteButton;
+    @FXML
+    private HBox starActionBar;
+    @FXML
+    private Button starCardButton;
+    @FXML
+    private Button bulkUnstarButton;
 
     @FXML
     private SplitPane browserSplitPane;
@@ -252,6 +266,18 @@ public class CardBrowserController implements RefreshableView {
         editButton.setGraphic(VectorIconHelper.createIcon(Icon.EDIT, 14.0));
         toggleSuspendButton.setGraphic(VectorIconHelper.createIcon(Icon.PAUSE, 14.0));
         deleteButton.setGraphic(VectorIconHelper.createIcon(Icon.TRASH, 14.0));
+        if (starCardButton != null) {
+            starCardButton.setGraphic(VectorIconHelper.createIcon(Icon.STAR, 14.0));
+            MotionHelper.installTactileFeedback(starCardButton);
+        }
+        if (bulkUnstarButton != null) {
+            bulkUnstarButton.setGraphic(VectorIconHelper.createIcon(Icon.STAR_SOLID, 14.0, "vector-icon-star-filled"));
+            MotionHelper.installTactileFeedback(bulkUnstarButton);
+        }
+        if (starredOnlyToggleButton != null) {
+            updateStarredFilterGraphic(false);
+            MotionHelper.installTactileFeedback(starredOnlyToggleButton);
+        }
         MotionHelper.installTactileFeedback(newCardButton);
         bindLocalizedLabels();
         configureFilters();
@@ -392,6 +418,47 @@ public class CardBrowserController implements RefreshableView {
     }
 
     @FXML
+    private void handleToggleStarSelected() {
+        List<Card> selectedCards = List.copyOf(cardsTable.getSelectionModel().getSelectedItems());
+        if (selectedCards.isEmpty()) {
+            return;
+        }
+        boolean allStarred = selectedCards.stream().allMatch(Card::starred);
+        boolean nextStarred = !allStarred;
+        applyStarredStateToSelection(selectedCards, nextStarred);
+    }
+
+    @FXML
+    private void handleBulkUnstarSelected() {
+        List<Card> selectedCards = List.copyOf(cardsTable.getSelectionModel().getSelectedItems());
+        if (selectedCards.isEmpty()) {
+            return;
+        }
+        applyStarredStateToSelection(selectedCards, false);
+    }
+
+    private void applyStarredStateToSelection(List<Card> selectedCards, boolean targetStarred) {
+        if (selectedCards.size() == 1) {
+            long cardId = selectedCards.getFirst().id();
+            backgroundTaskExecutor.runAsyncVoid(
+                    () -> cardService.setStarred(cardId, targetStarred),
+                    this::loadCards,
+                    this::showError
+            );
+            return;
+        }
+        List<Long> cardIds = selectedCards.stream()
+                .map(Card::id)
+                .filter(Objects::nonNull)
+                .toList();
+        backgroundTaskExecutor.runAsyncVoid(
+                () -> cardService.setStarredBatch(cardIds, targetStarred),
+                this::loadCards,
+                this::showError
+        );
+    }
+
+    @FXML
     private void handleDeleteSelected() {
         List<Card> selectedCards = List.copyOf(cardsTable.getSelectionModel().getSelectedItems());
         if (selectedCards.isEmpty()) {
@@ -448,13 +515,26 @@ public class CardBrowserController implements RefreshableView {
         Boolean suspendedFilter = FILTER_ACTIVE.equals(statusValue)
                 ? Boolean.FALSE
                 : (FILTER_SUSPENDED.equals(statusValue) ? Boolean.TRUE : null);
+        Boolean starredFilter = (starredOnlyToggleButton != null && starredOnlyToggleButton.isSelected())
+                ? Boolean.TRUE
+                : null;
         String levelValue = levelFilterBox.getValue();
 
-        java.util.Set<Long> allowedDeckIds = new java.util.HashSet<>(deckTitlesById.keySet());
+        // Ghi nhớ các thẻ đang chọn để giữ nguyên vùng chọn sau khi nạp lại bảng (ví dụ sau khi gắn sao)
+        Set<Long> previousSelectedIds = new HashSet<>();
+        for (Card selectedCard : cardsTable.getSelectionModel().getSelectedItems()) {
+            if (selectedCard != null && selectedCard.id() != null) {
+                previousSelectedIds.add(selectedCard.id());
+            }
+        }
+        Card primarySelected = cardsTable.getSelectionModel().getSelectedItem();
+        Long previousPrimaryId = primarySelected != null ? primarySelected.id() : null;
+
+        Set<Long> allowedDeckIds = new HashSet<>(deckTitlesById.keySet());
         boolean filterByLanguage = appSettingsService != null;
 
         backgroundTaskExecutor.runAsync(() -> {
-            List<Card> rawCards = cardService.searchCards(deckId, query, cardType, suspendedFilter);
+            List<Card> rawCards = cardService.searchCards(deckId, query, cardType, suspendedFilter, starredFilter);
             if (filterByLanguage) {
                 rawCards = rawCards.stream()
                         .filter(c -> c.deckId() != null && allowedDeckIds.contains(c.deckId()))
@@ -479,20 +559,47 @@ public class CardBrowserController implements RefreshableView {
             return List.copyOf(filtered);
         }, cards -> {
             cardsTable.setItems(FXCollections.observableArrayList(cards));
+            restoreCardSelection(cards, previousSelectedIds, previousPrimaryId);
             syncTableResizePolicy();
             Platform.runLater(this::syncTableResizePolicy);
             updateSelectionState();
             if (cards.isEmpty()) {
                 clearPreview();
             } else {
-                // Luôn đảm bảo chọn thẻ đầu tiên nếu chưa có thẻ nào được chọn và nạp khung xem trước
-                if (cardsTable.getSelectionModel().getSelectedItem() == null) {
-                    cardsTable.getSelectionModel().selectFirst();
-                }
                 Card selected = cardsTable.getSelectionModel().getSelectedItem();
                 loadCardPreview(selected != null ? selected : cards.getFirst());
             }
         }, this::showError);
+    }
+
+    private void restoreCardSelection(List<Card> cards, Set<Long> previousSelectedIds, Long previousPrimaryId) {
+        cardsTable.getSelectionModel().clearSelection();
+        if (cards.isEmpty()) {
+            return;
+        }
+        List<Integer> matchedIndices = new ArrayList<>();
+        int primaryIndex = -1;
+        for (int i = 0; i < cards.size(); i++) {
+            Long id = cards.get(i).id();
+            if (id != null && previousSelectedIds.contains(id)) {
+                matchedIndices.add(i);
+                if (id.equals(previousPrimaryId)) {
+                    primaryIndex = i;
+                }
+            }
+        }
+        if (matchedIndices.isEmpty()) {
+            cardsTable.getSelectionModel().selectFirst();
+            return;
+        }
+        for (int index : matchedIndices) {
+            if (index != primaryIndex) {
+                cardsTable.getSelectionModel().select(index);
+            }
+        }
+        if (primaryIndex >= 0) {
+            cardsTable.getSelectionModel().select(primaryIndex);
+        }
     }
 
     private void bindLocalizedLabels() {
@@ -507,6 +614,12 @@ public class CardBrowserController implements RefreshableView {
 
         localizationManager.bind(editButton, "common.edit");
         localizationManager.bind(deleteButton, "common.delete");
+        if (starredOnlyToggleButton != null) {
+            localizationManager.bind(starredOnlyToggleButton, "cards.starred.filterOnly");
+            Tooltip starredTooltip = new Tooltip();
+            localizationManager.bindTooltip(starredTooltip, "cards.starred.filterTooltip");
+            starredOnlyToggleButton.setTooltip(starredTooltip);
+        }
 
         localizationManager.bindColumn(termColumn, "cards.col.term");
         localizationManager.bindColumn(readingColumn, "cards.col.reading");
@@ -623,6 +736,23 @@ public class CardBrowserController implements RefreshableView {
                 loadCards();
             }
         });
+        if (starredOnlyToggleButton != null) {
+            starredOnlyToggleButton.selectedProperty().addListener((obs, oldVal, newVal) -> {
+                updateStarredFilterGraphic(Boolean.TRUE.equals(newVal));
+                if (!updatingDeckFilter) {
+                    loadCards();
+                }
+            });
+        }
+    }
+
+    private void updateStarredFilterGraphic(boolean selected) {
+        if (starredOnlyToggleButton == null) {
+            return;
+        }
+        starredOnlyToggleButton.setGraphic(selected
+                ? VectorIconHelper.createIcon(Icon.STAR_SOLID, 13.0, "vector-icon-star-filled")
+                : VectorIconHelper.createIcon(Icon.STAR, 13.0));
     }
 
     private void refreshFilterDisplays() {
@@ -748,6 +878,32 @@ public class CardBrowserController implements RefreshableView {
         });
 
         termColumn.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().term()));
+        // Hiển thị biểu tượng ngôi sao vàng sắc nét ngay trước thuật ngữ đối với các thẻ đã gắn sao
+        termColumn.setCellFactory(col -> new TableCell<>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                    setGraphic(null);
+                    return;
+                }
+                setText(item);
+                int rowIndex = getIndex();
+                Card rowCard = (getTableView() != null
+                        && rowIndex >= 0
+                        && rowIndex < getTableView().getItems().size())
+                        ? getTableView().getItems().get(rowIndex)
+                        : null;
+                if (rowCard != null && rowCard.starred()) {
+                    setGraphic(VectorIconHelper.createIcon(Icon.STAR_SOLID, 13.0, "vector-icon-star-filled"));
+                    setContentDisplay(ContentDisplay.LEFT);
+                    setGraphicTextGap(6.0);
+                } else {
+                    setGraphic(null);
+                }
+            }
+        });
         readingColumn.setCellValueFactory(cell -> new SimpleStringProperty(
                 cell.getValue().reading() == null ? "" : cell.getValue().reading()));
         meaningColumn.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().meaning()));
@@ -864,8 +1020,67 @@ public class CardBrowserController implements RefreshableView {
                 allSuspended ? "cards.action.activate" : "cards.action.suspend"));
         toggleSuspendButton.setGraphic(VectorIconHelper.createIcon(
                 allSuspended ? Icon.CHECK : Icon.PAUSE, 14.0));
+
+        updateStarActionControls(selectedItems);
+
         SakuraHoverEffectHelper.scheduleScrollPaneMinWidthSync(
                 previewScrollPane, previewPane, PREVIEW_MIN_WIDTH_FLOOR);
+    }
+
+    private void updateStarActionControls(List<Card> selectedItems) {
+        if (starCardButton == null) {
+            return;
+        }
+        int count = selectedItems.size();
+        starCardButton.setDisable(count == 0);
+        starCardButton.getStyleClass().remove("card-star-action-active");
+
+        if (count == 0) {
+            starCardButton.setText(localizationManager.get("cards.starred.action.star"));
+            starCardButton.setGraphic(VectorIconHelper.createIcon(Icon.STAR, 14.0));
+            setBulkUnstarVisible(false, 0);
+            return;
+        }
+
+        boolean allStarred = selectedItems.stream().allMatch(Card::starred);
+        boolean anyStarred = selectedItems.stream().anyMatch(Card::starred);
+
+        if (count == 1) {
+            if (allStarred) {
+                starCardButton.setText(localizationManager.get("cards.starred.action.unstar"));
+                starCardButton.setGraphic(VectorIconHelper.createIcon(Icon.STAR_SOLID, 14.0, "vector-icon-star-filled"));
+                starCardButton.getStyleClass().add("card-star-action-active");
+            } else {
+                starCardButton.setText(localizationManager.get("cards.starred.action.star"));
+                starCardButton.setGraphic(VectorIconHelper.createIcon(Icon.STAR, 14.0));
+            }
+            setBulkUnstarVisible(false, 0);
+            return;
+        }
+
+        if (allStarred) {
+            starCardButton.setText(localizationManager.get("cards.starred.action.unstarSelected", count));
+            starCardButton.setGraphic(VectorIconHelper.createIcon(Icon.STAR_SOLID, 14.0, "vector-icon-star-filled"));
+            starCardButton.getStyleClass().add("card-star-action-active");
+            setBulkUnstarVisible(false, 0);
+        } else {
+            starCardButton.setText(localizationManager.get("cards.starred.action.starSelected", count));
+            starCardButton.setGraphic(VectorIconHelper.createIcon(Icon.STAR, 14.0));
+            // Hiển thị thêm nút Bỏ gắn sao hàng loạt khi tập chọn có cả thẻ đã gắn sao và chưa gắn sao
+            setBulkUnstarVisible(anyStarred, count);
+        }
+    }
+
+    private void setBulkUnstarVisible(boolean visible, int selectedCount) {
+        if (bulkUnstarButton == null) {
+            return;
+        }
+        bulkUnstarButton.setVisible(visible);
+        bulkUnstarButton.setManaged(visible);
+        bulkUnstarButton.setDisable(!visible);
+        if (visible) {
+            bulkUnstarButton.setText(localizationManager.get("cards.starred.action.unstarSelected", selectedCount));
+        }
     }
 
     private void loadCardPreview(Card card) {
@@ -902,6 +1117,13 @@ public class CardBrowserController implements RefreshableView {
                 card.suspended() ? "common.suspended" : "common.active"));
         statusBadge.getStyleClass().add(card.suspended() ? "badge-warning" : "badge");
         badges.getChildren().add(statusBadge);
+        if (card.starred()) {
+            Label starredBadge = new Label(localizationManager.get("cards.starred.badge"));
+            starredBadge.setId("previewStarredBadge");
+            starredBadge.getStyleClass().addAll("badge", "badge-starred");
+            starredBadge.setGraphic(VectorIconHelper.createIcon(Icon.STAR_SOLID, 11.0, "vector-icon-star-filled"));
+            badges.getChildren().add(starredBadge);
+        }
 
         previewContentBox.getChildren().addAll(termLabel, badges);
 

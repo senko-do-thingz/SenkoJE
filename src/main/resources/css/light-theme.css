@@ -2901,6 +2901,73 @@
     -fx-padding: 20 24 20 24;
 }
 
+/* Khu vực dán nhanh Quizlet/TSV và điều khiển thẻ gắn sao (Chế độ sáng) */
+.quizlet-paste-area {
+    -fx-font-family: "Noto Sans JP";
+    -fx-font-size: 13px;
+}
+
+.quizlet-status-success {
+    -fx-text-fill: -senko-success;
+    -fx-font-weight: bold;
+    -fx-font-size: 12.5px;
+}
+
+.quizlet-status-error {
+    -fx-text-fill: -senko-danger;
+    -fx-font-weight: bold;
+    -fx-font-size: 12.5px;
+}
+
+.vector-icon-star-filled {
+    -fx-fill: #D97706;
+    -fx-stroke: transparent;
+}
+
+.badge-starred {
+    -fx-background-color: #FEF3C7;
+    -fx-text-fill: #92400E;
+    -fx-border-color: #F59E0B;
+    -fx-graphic-text-gap: 5;
+}
+
+.card-starred-filter-toggle {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: -senko-border-strong;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-text-fill: -senko-text-secondary;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+    -fx-padding: 6 12 6 12;
+    -fx-graphic-text-gap: 6;
+    -fx-cursor: hand;
+}
+
+.card-starred-filter-toggle:hover {
+    -fx-border-color: #D97706;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.card-starred-filter-toggle:selected,
+.card-starred-filter-toggle:selected:hover {
+    -fx-background-color: #FEF3C7;
+    -fx-border-color: #D97706;
+    -fx-text-fill: #92400E;
+}
+
+.card-star-action-active {
+    -fx-background-color: #FEF3C7;
+    -fx-border-color: #D97706;
+    -fx-text-fill: #92400E;
+}
+
+.card-star-action-active:hover {
+    -fx-background-color: #FDE68A;
+    -fx-border-color: #B45309;
+}
+
 
 /* ============================================================================
  * Màn hình 214 Bộ thủ Khang Hy - Sakura Twilight Light Mode

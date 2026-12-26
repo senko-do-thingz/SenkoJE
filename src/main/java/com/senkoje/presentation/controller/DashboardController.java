@@ -456,23 +456,62 @@ public class DashboardController implements RefreshableView {
             deckBadge.getStyleClass().add("deck-card-title");
             deckBadge.setStyle("-fx-font-size: 13.5px;");
 
+            Label modeBadge = createSessionModeBadge(session.studyMode());
+
+            HBox titleRow = new HBox(8, deckBadge, modeBadge);
+            titleRow.setAlignment(Pos.CENTER_LEFT);
+
             Label dateLabel = new Label(SESSION_TIME_FORMATTER.format(session.startedAt().atZone(displayZone)));
             dateLabel.getStyleClass().add("muted-label");
 
-            VBox leftInfo = new VBox(2, deckBadge, dateLabel);
+            VBox leftInfo = new VBox(3, titleRow, dateLabel);
             HBox.setHgrow(leftInfo, Priority.ALWAYS);
 
             Label reviewedBadge = new Label(localizationManager.get(
                     "dashboard.recent.cardsSuffix", session.cardsReviewed()));
             reviewedBadge.getStyleClass().addAll("badge", "badge-sakura");
+            reviewedBadge.setMinWidth(Region.USE_PREF_SIZE);
 
             Label durationBadge = new Label(formatDuration(session.durationSeconds()));
             durationBadge.getStyleClass().addAll("badge", "badge-accent");
+            durationBadge.setMinWidth(Region.USE_PREF_SIZE);
 
             row.getChildren().addAll(leftInfo, reviewedBadge, durationBadge);
             SakuraHoverEffectHelper.installCursorGlow(row);
             recentSessionsContainer.getChildren().add(row);
         }
+    }
+
+    private Label createSessionModeBadge(String studyMode) {
+        String normalizedMode = studyMode == null ? RecentSessionSummary.MODE_FSRS : studyMode.trim();
+        String labelText;
+        String modeStyleClass;
+        switch (normalizedMode) {
+            case "FREE_FLASHCARD" -> {
+                labelText = localizationManager.get("dashboard.sessionMode.freeFlashcard");
+                modeStyleClass = "recent-session-mode-badge-flashcard";
+            }
+            case "LEARN" -> {
+                labelText = localizationManager.get("dashboard.sessionMode.learn");
+                modeStyleClass = "recent-session-mode-badge-learn";
+            }
+            case "TEST" -> {
+                labelText = localizationManager.get("dashboard.sessionMode.test");
+                modeStyleClass = "recent-session-mode-badge-test";
+            }
+            case "MATCH" -> {
+                labelText = localizationManager.get("dashboard.sessionMode.match");
+                modeStyleClass = "recent-session-mode-badge-match";
+            }
+            default -> {
+                labelText = localizationManager.get("dashboard.sessionMode.fsrs");
+                modeStyleClass = "recent-session-mode-badge-fsrs";
+            }
+        }
+        Label modeBadge = new Label(labelText);
+        modeBadge.getStyleClass().addAll("recent-session-mode-badge", modeStyleClass);
+        modeBadge.setMinWidth(Region.USE_PREF_SIZE);
+        return modeBadge;
     }
 
     private void renderHeatmapLegend() {

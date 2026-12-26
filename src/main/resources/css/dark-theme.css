@@ -2100,6 +2100,183 @@
     -fx-padding: 8 14 8 14;
 }
 
+/* Chế độ thẻ ghi nhớ tự do kiểu Quizlet (Chế độ tối) */
+.free-flashcard-topbar {
+    -fx-padding: 12 16 12 16;
+}
+
+.free-flashcard-progress-bar {
+    -fx-pref-height: 6;
+    -fx-min-height: 6;
+    -fx-max-height: 6;
+}
+
+.free-flashcard-progress-bar > .track {
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+    -fx-background-radius: 999;
+    -fx-background-insets: 0;
+}
+
+.free-flashcard-progress-bar > .bar {
+    -fx-background-color: -senko-cta-gradient;
+    -fx-background-radius: 999;
+    -fx-background-insets: 0;
+}
+
+.free-flashcard-counter-badge {
+    -fx-background-color: rgba(255, 107, 157, 0.16);
+    -fx-border-color: rgba(255, 107, 157, 0.42);
+    -fx-border-width: 1;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 4 11 4 11;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFD6E5;
+}
+
+.free-flashcard-tally-know {
+    -fx-background-color: rgba(16, 185, 129, 0.16);
+    -fx-border-color: rgba(52, 211, 153, 0.45);
+    -fx-text-fill: #6EE7B7;
+}
+
+.free-flashcard-tally-learning {
+    -fx-background-color: rgba(245, 158, 11, 0.16);
+    -fx-border-color: rgba(251, 191, 36, 0.45);
+    -fx-text-fill: #FDE68A;
+}
+
+.free-flashcard-toggle {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-text-fill: -senko-text-secondary;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-padding: 6 11 6 11;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.free-flashcard-toggle:hover {
+    -fx-border-color: rgba(255, 107, 157, 0.48);
+    -fx-text-fill: -senko-text-primary;
+}
+
+.free-flashcard-toggle:selected {
+    -fx-background-color: rgba(255, 107, 157, 0.22);
+    -fx-border-color: #FF6B9D;
+    -fx-text-fill: #FFD6E5;
+    -fx-font-weight: bold;
+}
+
+.free-flashcard-toggle:disabled {
+    -fx-opacity: 0.45;
+    -fx-cursor: default;
+}
+
+.free-flashcard-toggle:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.free-flashcard-panel {
+    -fx-cursor: hand;
+}
+
+.free-flashcard-panel:hover {
+    -fx-border-color: rgba(255, 107, 157, 0.50);
+}
+
+.free-flashcard-front-reading {
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-smoothing-type: gray;
+    -fx-font-size: 20px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #FF8FB8;
+    -fx-text-alignment: CENTER;
+}
+
+.free-flashcard-flip-hint {
+    -fx-font-size: 12px;
+    -fx-text-fill: -senko-text-muted;
+    -fx-padding: 10 0 0 0;
+}
+
+.free-flashcard-furigana {
+    -fx-padding: 4 0 4 0;
+}
+
+.free-flashcard-furigana .furigana-base {
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-size: 40px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.free-flashcard-furigana .furigana-ruby {
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #FF8FB8;
+}
+
+.free-flashcard-sort-button {
+    -fx-padding: 10 22 10 22;
+    -fx-font-size: 13.5px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 11;
+    -fx-border-radius: 11;
+    -fx-border-width: 1.2;
+    -fx-cursor: hand;
+}
+
+.free-flashcard-sort-button:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.free-flashcard-still-learning-button {
+    -fx-background-color: rgba(245, 158, 11, 0.16);
+    -fx-border-color: rgba(251, 191, 36, 0.55);
+    -fx-text-fill: #FDE68A;
+}
+
+.free-flashcard-still-learning-button:hover {
+    -fx-background-color: rgba(245, 158, 11, 0.28);
+    -fx-border-color: #FBBF24;
+}
+
+.free-flashcard-know-button {
+    -fx-background-color: rgba(16, 185, 129, 0.18);
+    -fx-border-color: rgba(52, 211, 153, 0.55);
+    -fx-text-fill: #6EE7B7;
+}
+
+.free-flashcard-know-button:hover {
+    -fx-background-color: rgba(16, 185, 129, 0.30);
+    -fx-border-color: #34D399;
+}
+
+.free-flashcard-flip-button {
+    -fx-padding: 10 18 10 18;
+    -fx-font-weight: 600;
+}
+
+.free-flashcard-complete-card {
+    -fx-padding: 28 32 28 32;
+}
+
+.free-flashcard-metric-know {
+    -fx-border-color: rgba(52, 211, 153, 0.45);
+}
+
+.free-flashcard-metric-learning {
+    -fx-border-color: rgba(251, 191, 36, 0.45);
+}
+
 /* Bảng chọn đa bộ thủ thu hẹp chữ Hán theo số nét */
 .kanji-radical-picker-pane {
     -fx-background-color: -senko-bg-surface;

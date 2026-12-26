@@ -2109,6 +2109,183 @@
     -fx-effect: dropshadow(gaussian, rgba(36, 20, 62, 0.04), 8, 0, 0, 1);
 }
 
+/* Chế độ thẻ ghi nhớ tự do kiểu Quizlet (Chế độ sáng) */
+.free-flashcard-topbar {
+    -fx-padding: 12 16 12 16;
+}
+
+.free-flashcard-progress-bar {
+    -fx-pref-height: 6;
+    -fx-min-height: 6;
+    -fx-max-height: 6;
+}
+
+.free-flashcard-progress-bar > .track {
+    -fx-background-color: #EDE6F2;
+    -fx-background-radius: 999;
+    -fx-background-insets: 0;
+}
+
+.free-flashcard-progress-bar > .bar {
+    -fx-background-color: -senko-cta-gradient;
+    -fx-background-radius: 999;
+    -fx-background-insets: 0;
+}
+
+.free-flashcard-counter-badge {
+    -fx-background-color: #FCE7F3;
+    -fx-border-color: #F472B6;
+    -fx-border-width: 1;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 4 11 4 11;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #9D174D;
+}
+
+.free-flashcard-tally-know {
+    -fx-background-color: #D1FAE5;
+    -fx-border-color: #34D399;
+    -fx-text-fill: #065F46;
+}
+
+.free-flashcard-tally-learning {
+    -fx-background-color: #FEF3C7;
+    -fx-border-color: #F59E0B;
+    -fx-text-fill: #92400E;
+}
+
+.free-flashcard-toggle {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: -senko-text-secondary;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-padding: 6 11 6 11;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.free-flashcard-toggle:hover {
+    -fx-border-color: #EC4899;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.free-flashcard-toggle:selected {
+    -fx-background-color: #FCE7F3;
+    -fx-border-color: #EC4899;
+    -fx-text-fill: #9D174D;
+    -fx-font-weight: bold;
+}
+
+.free-flashcard-toggle:disabled {
+    -fx-opacity: 0.45;
+    -fx-cursor: default;
+}
+
+.free-flashcard-toggle:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.free-flashcard-panel {
+    -fx-cursor: hand;
+}
+
+.free-flashcard-panel:hover {
+    -fx-border-color: #EC4899;
+}
+
+.free-flashcard-front-reading {
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-smoothing-type: gray;
+    -fx-font-size: 20px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #BE185D;
+    -fx-text-alignment: CENTER;
+}
+
+.free-flashcard-flip-hint {
+    -fx-font-size: 12px;
+    -fx-text-fill: -senko-text-muted;
+    -fx-padding: 10 0 0 0;
+}
+
+.free-flashcard-furigana {
+    -fx-padding: 4 0 4 0;
+}
+
+.free-flashcard-furigana .furigana-base {
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-size: 40px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.free-flashcard-furigana .furigana-ruby {
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #BE185D;
+}
+
+.free-flashcard-sort-button {
+    -fx-padding: 10 22 10 22;
+    -fx-font-size: 13.5px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 11;
+    -fx-border-radius: 11;
+    -fx-border-width: 1.2;
+    -fx-cursor: hand;
+}
+
+.free-flashcard-sort-button:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.free-flashcard-still-learning-button {
+    -fx-background-color: #FEF3C7;
+    -fx-border-color: #F59E0B;
+    -fx-text-fill: #92400E;
+}
+
+.free-flashcard-still-learning-button:hover {
+    -fx-background-color: #FDE68A;
+    -fx-border-color: #D97706;
+}
+
+.free-flashcard-know-button {
+    -fx-background-color: #D1FAE5;
+    -fx-border-color: #10B981;
+    -fx-text-fill: #065F46;
+}
+
+.free-flashcard-know-button:hover {
+    -fx-background-color: #A7F3D0;
+    -fx-border-color: #059669;
+}
+
+.free-flashcard-flip-button {
+    -fx-padding: 10 18 10 18;
+    -fx-font-weight: 600;
+}
+
+.free-flashcard-complete-card {
+    -fx-padding: 28 32 28 32;
+}
+
+.free-flashcard-metric-know {
+    -fx-border-color: #10B981;
+}
+
+.free-flashcard-metric-learning {
+    -fx-border-color: #F59E0B;
+}
+
 /* Bảng chọn đa bộ thủ thu hẹp chữ Hán theo số nét */
 .kanji-radical-picker-pane {
     -fx-background-color: #FFFFFF;

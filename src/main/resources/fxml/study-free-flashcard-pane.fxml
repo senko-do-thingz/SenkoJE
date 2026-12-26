@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane fx:id="freeFlashRootPane"
+           xmlns="http://javafx.com/javafx/25"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.senkoje.presentation.controller.study.FreeFlashcardController"
+           styleClass="study-workspace-root, free-flashcard-root">
+
+    <!-- Không gian học thẻ ghi nhớ tự do kiểu Quizlet không bị giới hạn hạn mức ngày FSRS -->
+    <VBox fx:id="freeFlashActivePane" styleClass="study-active-container" spacing="14" visible="false" managed="false">
+        <!-- Thanh điều khiển trên cùng hai tầng gọn gàng ở kích thước 1280x720 cho cả tiếng Việt và tiếng Anh -->
+        <VBox styleClass="study-topbar, free-flashcard-topbar" spacing="10">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label fx:id="freeFlashDeckTitleLabel" styleClass="section-title" minWidth="-Infinity"/>
+                <Label fx:id="freeFlashCardTypeBadge" styleClass="badge, badge-pos" minWidth="-Infinity"/>
+                <Label fx:id="freeFlashCardLevelBadge" styleClass="badge, badge-accent" minWidth="-Infinity"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="freeFlashLearningTallyLabel"
+                       styleClass="badge, free-flashcard-tally-learning" minWidth="-Infinity"/>
+                <Label fx:id="freeFlashKnowTallyLabel"
+                       styleClass="badge, free-flashcard-tally-know" minWidth="-Infinity"/>
+                <Label fx:id="freeFlashProgressCounterLabel"
+                       styleClass="free-flashcard-counter-badge" minWidth="-Infinity"/>
+                <Button fx:id="freeFlashExitButton" styleClass="secondary-button" focusTraversable="false"
+                        minWidth="-Infinity" onAction="#handleExitSession"/>
+            </HBox>
+
+            <ProgressBar fx:id="freeFlashProgressBar" styleClass="free-flashcard-progress-bar"
+                         maxWidth="1.7976931348623157E308" progress="0.0"/>
+
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <ToggleButton fx:id="freeFlashShuffleButton" styleClass="free-flashcard-toggle"
+                              focusTraversable="false" minWidth="-Infinity" onAction="#handleToggleShuffle"/>
+                <ToggleButton fx:id="freeFlashFlipSideButton" styleClass="free-flashcard-toggle"
+                              focusTraversable="false" minWidth="-Infinity" onAction="#handleToggleFlipSide"/>
+                <ToggleButton fx:id="freeFlashShowReadingButton" styleClass="free-flashcard-toggle"
+                              focusTraversable="false" minWidth="-Infinity" onAction="#handleToggleShowReading"/>
+                <ToggleButton fx:id="freeFlashAutoPlayButton" styleClass="free-flashcard-toggle"
+                              focusTraversable="false" minWidth="-Infinity" onAction="#handleToggleAutoPlay"/>
+                <ToggleButton fx:id="freeFlashFuriganaButton" styleClass="free-flashcard-toggle"
+                              focusTraversable="false" minWidth="-Infinity" onAction="#handleToggleFurigana"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="freeFlashStarButton" styleClass="secondary-button, study-star-button"
+                        focusTraversable="false" minWidth="-Infinity" onAction="#handleToggleStar"/>
+            </HBox>
+        </VBox>
+
+        <!-- Biểu ngữ thông báo trạng thái phát âm TTS ngoại tuyến -->
+        <Label fx:id="freeFlashAudioStatusLabel" styleClass="study-status-banner"
+               visible="false" managed="false" wrapText="true"/>
+
+        <!-- Vùng thẻ tương tác ở trung tâm màn hình -->
+        <ScrollPane fitToWidth="true" fitToHeight="true" VBox.vgrow="ALWAYS" styleClass="study-card-scroll">
+            <VBox alignment="CENTER" spacing="14" fillWidth="true">
+                <VBox fx:id="freeFlashcardPanel" styleClass="study-card-panel, free-flashcard-panel"
+                      spacing="16" maxWidth="720" minHeight="290" alignment="CENTER">
+
+                    <!-- Mặt trước thẻ: mặc định ẩn cách đọc cho đến khi bật Hiện cách đọc hoặc lật thẻ -->
+                    <VBox fx:id="freeFlashFrontPane" spacing="12" alignment="CENTER">
+                        <Label fx:id="freeFlashFrontCueLabel" styleClass="study-template-cue"/>
+                        <Label fx:id="freeFlashFrontTermLabel" styleClass="study-front-term" wrapText="true"/>
+                        <StackPane fx:id="freeFlashFuriganaHost" alignment="CENTER" visible="false" managed="false"/>
+                        <Label fx:id="freeFlashFrontReadingLabel" styleClass="free-flashcard-front-reading"
+                               wrapText="true" visible="false" managed="false"/>
+                        <Label fx:id="freeFlashFrontPosLabel" styleClass="study-front-secondary"
+                               wrapText="true" visible="false" managed="false"/>
+                        <Label fx:id="freeFlashFrontHintLabel" styleClass="free-flashcard-flip-hint"/>
+                    </VBox>
+
+                    <!-- Mặt sau thẻ: hiển thị nghĩa, nghĩa phụ, cách đọc/IPA, ví dụ, chip Kanji và phát âm TTS -->
+                    <VBox fx:id="freeFlashBackPane" spacing="14" alignment="CENTER_LEFT"
+                          visible="false" managed="false">
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label fx:id="freeFlashBackCueLabel" styleClass="study-template-cue"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <HBox fx:id="freeFlashBackAudioBar" styleClass="free-flashcard-no-flip"
+                                  spacing="8" alignment="CENTER_RIGHT">
+                                <Button fx:id="freeFlashReplayAudioButton"
+                                        styleClass="secondary-button, free-flashcard-no-flip"
+                                        focusTraversable="false" minWidth="-Infinity"
+                                        onAction="#handleReplayAudio"/>
+                                <HBox fx:id="freeFlashTtsSpeedHost" styleClass="free-flashcard-no-flip"
+                                      alignment="CENTER_LEFT"/>
+                            </HBox>
+                        </HBox>
+                        <Separator/>
+                        <VBox fx:id="freeFlashBackContentBox" spacing="12"/>
+                    </VBox>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+
+        <!-- Thanh phân loại thẻ phía dưới: Đang học, Lật thẻ và Đã biết -->
+        <VBox styleClass="study-controls-bar" spacing="10" alignment="CENTER">
+            <HBox spacing="14" alignment="CENTER">
+                <Button fx:id="freeFlashStillLearningButton"
+                        styleClass="free-flashcard-sort-button, free-flashcard-still-learning-button"
+                        focusTraversable="false" minWidth="-Infinity" onAction="#handleMarkStillLearning"/>
+                <Button fx:id="freeFlashFlipButton"
+                        styleClass="secondary-button, free-flashcard-flip-button"
+                        focusTraversable="false" minWidth="-Infinity" onAction="#handleFlipCard"/>
+                <Button fx:id="freeFlashKnowButton"
+                        styleClass="free-flashcard-sort-button, free-flashcard-know-button"
+                        focusTraversable="false" minWidth="-Infinity" onAction="#handleMarkKnow"/>
+            </HBox>
+            <Label fx:id="freeFlashShortcutFooterLabel" styleClass="muted-label"/>
+        </VBox>
+    </VBox>
+
+    <!-- Màn hình tổng kết sau khi phân loại hết toàn bộ thẻ trong lượt -->
+    <VBox fx:id="freeFlashCompletePane" styleClass="screen-container" spacing="20" alignment="CENTER"
+          visible="false" managed="false">
+        <VBox fx:id="freeFlashCompleteCard" styleClass="card-panel, free-flashcard-complete-card"
+              spacing="18" maxWidth="660" alignment="CENTER">
+            <Label fx:id="freeFlashCompleteTitleLabel" styleClass="screen-title"/>
+            <Label fx:id="freeFlashCompleteSubtitleLabel" styleClass="screen-subtitle" wrapText="true"/>
+
+            <HBox spacing="16" alignment="CENTER">
+                <VBox styleClass="metric-card, free-flashcard-metric-know" alignment="CENTER" spacing="4">
+                    <Label fx:id="freeFlashSummaryKnowValueLabel" styleClass="metric-value"/>
+                    <Label fx:id="freeFlashSummaryKnowCaptionLabel" styleClass="metric-label"/>
+                </VBox>
+                <VBox styleClass="metric-card, free-flashcard-metric-learning" alignment="CENTER" spacing="4">
+                    <Label fx:id="freeFlashSummaryLearningValueLabel" styleClass="metric-value"/>
+                    <Label fx:id="freeFlashSummaryLearningCaptionLabel" styleClass="metric-label"/>
+                </VBox>
+                <VBox styleClass="metric-card" alignment="CENTER" spacing="4">
+                    <Label fx:id="freeFlashSummaryDurationValueLabel" styleClass="metric-value"/>
+                    <Label fx:id="freeFlashSummaryDurationCaptionLabel" styleClass="metric-label"/>
+                </VBox>
+            </HBox>
+
+            <FlowPane hgap="12" vgap="10" alignment="CENTER">
+                <Button fx:id="freeFlashReviewLearningButton" styleClass="primary-button"
+                        minWidth="-Infinity" onAction="#handleReviewStillLearning"/>
+                <Button fx:id="freeFlashRestartAllButton" styleClass="secondary-button"
+                        minWidth="-Infinity" onAction="#handleRestartAll"/>
+                <Button fx:id="freeFlashLaunchLearnButton" styleClass="secondary-button"
+                        minWidth="-Infinity" visible="false" managed="false"
+                        onAction="#handleLaunchLearnMode"/>
+                <Button fx:id="freeFlashBackToHubButton" styleClass="secondary-button"
+                        minWidth="-Infinity" onAction="#handleBackToHub"/>
+            </FlowPane>
+        </VBox>
+    </VBox>
+
+    <!-- Màn hình rỗng khi không có thẻ hoạt động nào khớp bộ thẻ và phạm vi đã chọn -->
+    <VBox fx:id="freeFlashEmptyPane" styleClass="screen-container" spacing="16" alignment="CENTER"
+          visible="false" managed="false">
+        <VBox styleClass="card-panel" spacing="14" maxWidth="540" alignment="CENTER">
+            <Label fx:id="freeFlashEmptyTitleLabel" styleClass="screen-title"/>
+            <Label fx:id="freeFlashEmptyDescriptionLabel" styleClass="screen-subtitle" wrapText="true"/>
+            <Button fx:id="freeFlashEmptyBackButton" styleClass="primary-button"
+                    minWidth="-Infinity" onAction="#handleBackToHub"/>
+        </VBox>
+    </VBox>
+</StackPane>

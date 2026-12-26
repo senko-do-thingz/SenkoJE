@@ -1081,6 +1081,433 @@
     -fx-font-weight: bold;
 }
 
+/* Màn hình Chi tiết bộ thẻ (Deck Detail Hub - Hanami Dark) */
+.deck-bento-card-clickable {
+    -fx-cursor: hand;
+}
+
+.deck-detail-root {
+    -fx-background-color: transparent;
+    -fx-padding: 20 24 18 24;
+}
+
+.deck-detail-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+
+.deck-detail-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.deck-detail-content {
+    -fx-padding: 2 6 20 0;
+}
+
+.deck-detail-header {
+    -fx-padding: 0 0 4 0;
+}
+
+.deck-detail-breadcrumb-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: -senko-text-secondary;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+    -fx-padding: 3 8 3 4;
+    -fx-background-radius: 7;
+    -fx-cursor: hand;
+}
+
+.deck-detail-breadcrumb-button:hover {
+    -fx-background-color: -senko-bg-hover;
+    -fx-text-fill: -senko-accent;
+}
+
+.deck-detail-breadcrumb-sep {
+    -fx-text-fill: -senko-text-muted;
+    -fx-font-size: 12.5px;
+}
+
+.deck-detail-breadcrumb-current {
+    -fx-text-fill: -senko-text-primary;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+}
+
+.deck-detail-action-button {
+    -fx-padding: 7 13 7 13;
+    -fx-font-size: 12.5px;
+}
+
+.deck-detail-mode-strip {
+    -fx-padding: 2 0 2 0;
+}
+
+.deck-detail-mode-tile {
+    -fx-background-color: -senko-bg-surface;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 13 14 13 14;
+    -fx-alignment: TOP_LEFT;
+    -fx-content-display: GRAPHIC_ONLY;
+    -fx-cursor: hand;
+}
+
+.deck-detail-mode-tile:hover {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: rgba(255, 107, 157, 0.48);
+}
+
+.deck-detail-mode-tile:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-border-color: rgba(255, 107, 157, 0.65);
+}
+
+.deck-detail-mode-tile:disabled {
+    -fx-opacity: 0.48;
+    -fx-cursor: default;
+}
+
+.deck-detail-mode-tile-fsrs {
+    -fx-background-color:
+        -senko-bg-surface,
+        linear-gradient(to bottom right, rgba(255, 107, 157, 0.20), rgba(192, 132, 252, 0.08));
+    -fx-border-color: rgba(255, 107, 157, 0.52);
+}
+
+.deck-detail-mode-tile-fsrs:hover {
+    -fx-background-color:
+        -senko-bg-elevated,
+        linear-gradient(to bottom right, rgba(255, 107, 157, 0.28), rgba(192, 132, 252, 0.14));
+    -fx-border-color: #FF6B9D;
+}
+
+.deck-detail-mode-tile-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.deck-detail-mode-tile-subtitle {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+.deck-detail-due-badge {
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-border-width: 1;
+    -fx-padding: 2 9 2 9;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.deck-detail-due-badge-active {
+    -fx-background-color: rgba(255, 107, 157, 0.24);
+    -fx-border-color: rgba(255, 107, 157, 0.62);
+    -fx-text-fill: #FFD6E5;
+}
+
+.deck-detail-due-badge-zero {
+    -fx-background-color: rgba(255, 255, 255, 0.06);
+    -fx-border-color: -senko-border;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+.deck-detail-preview-section {
+    -fx-background-color: -senko-bg-surface;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-padding: 16 18 16 18;
+}
+
+.deck-detail-preview-card {
+    -fx-background-color:
+        -senko-bg-elevated,
+        linear-gradient(from 0% 0% to 100% 100%, rgba(255, 107, 157, 0.08), rgba(192, 132, 252, 0.04) 55%, transparent 100%);
+    -fx-border-color: -senko-border-strong;
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 16 20 14 20;
+    -fx-min-height: 205;
+    -fx-cursor: hand;
+}
+
+.deck-detail-preview-card:hover {
+    -fx-border-color: rgba(255, 107, 157, 0.52);
+}
+
+.deck-detail-preview-card-flipped {
+    -fx-background-color:
+        -senko-bg-elevated,
+        linear-gradient(from 0% 0% to 100% 100%, rgba(192, 132, 252, 0.11), rgba(52, 211, 153, 0.06) 60%, transparent 100%);
+    -fx-border-color: rgba(192, 132, 252, 0.55);
+}
+
+.deck-detail-preview-term {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.deck-detail-preview-meaning {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.deck-detail-preview-reading {
+    -fx-font-size: 16px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -senko-accent;
+}
+
+.deck-detail-preview-secondary {
+    -fx-font-size: 13px;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+.deck-detail-preview-hint {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: -senko-text-muted;
+}
+
+.deck-detail-preview-counter {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-secondary;
+    -fx-min-width: 58;
+    -fx-alignment: CENTER;
+}
+
+.deck-detail-preview-toggle {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-text-fill: -senko-text-secondary;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-padding: 6 11 6 11;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.deck-detail-preview-toggle:hover {
+    -fx-border-color: rgba(255, 107, 157, 0.45);
+    -fx-text-fill: -senko-text-primary;
+}
+
+.deck-detail-preview-toggle:selected {
+    -fx-background-color: rgba(255, 107, 157, 0.22);
+    -fx-border-color: #FF6B9D;
+    -fx-text-fill: #FFD6E5;
+    -fx-font-weight: bold;
+}
+
+.deck-detail-preview-toggle:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.deck-detail-icon-btn {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-min-width: 34;
+    -fx-pref-width: 34;
+    -fx-min-height: 34;
+    -fx-pref-height: 34;
+    -fx-padding: 0;
+    -fx-alignment: CENTER;
+    -fx-cursor: hand;
+}
+
+.deck-detail-icon-btn:hover {
+    -fx-background-color: -senko-bg-hover;
+    -fx-border-color: rgba(255, 107, 157, 0.48);
+}
+
+.deck-detail-icon-btn:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.deck-detail-icon-btn-starred {
+    -fx-background-color: rgba(245, 158, 11, 0.18);
+    -fx-border-color: rgba(251, 191, 36, 0.56);
+}
+
+.deck-detail-icon-btn-starred:hover {
+    -fx-background-color: rgba(245, 158, 11, 0.28);
+    -fx-border-color: #FBBF24;
+}
+
+.deck-detail-transient-status {
+    -fx-font-size: 12px;
+    -fx-text-fill: -senko-warning;
+    -fx-font-weight: 600;
+}
+
+.deck-detail-terms-panel {
+    -fx-background-color: -senko-bg-surface;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-padding: 16 18 18 18;
+}
+
+.deck-detail-filter-pill {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-text-fill: -senko-text-secondary;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 5 12 5 12;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.deck-detail-filter-pill:hover {
+    -fx-border-color: rgba(255, 107, 157, 0.46);
+    -fx-text-fill: -senko-text-primary;
+}
+
+.deck-detail-filter-pill:selected {
+    -fx-background-color: rgba(255, 107, 157, 0.22);
+    -fx-border-color: #FF6B9D;
+    -fx-text-fill: #FFD6E5;
+    -fx-font-weight: bold;
+}
+
+.deck-detail-filter-pill:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.deck-detail-group-header {
+    -fx-background-color: rgba(255, 255, 255, 0.03);
+    -fx-border-color: -senko-border;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 8 10 8 10;
+}
+
+.deck-detail-group-title {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.deck-detail-group-dot {
+    -fx-min-width: 9;
+    -fx-pref-width: 9;
+    -fx-max-width: 9;
+    -fx-min-height: 9;
+    -fx-pref-height: 9;
+    -fx-max-height: 9;
+    -fx-background-radius: 999;
+}
+
+.deck-detail-dot-mastered {
+    -fx-background-color: #34D399;
+}
+
+.deck-detail-dot-learned {
+    -fx-background-color: #38BDF8;
+}
+
+.deck-detail-dot-learning {
+    -fx-background-color: #FBBF24;
+}
+
+.deck-detail-dot-unstudied {
+    -fx-background-color: #94A3B8;
+}
+
+.deck-detail-term-row {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 11 14 11 14;
+}
+
+.deck-detail-term-row:hover {
+    -fx-background-color: -senko-bg-hover;
+    -fx-border-color: rgba(255, 107, 157, 0.36);
+}
+
+.deck-detail-row-term {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.deck-detail-row-reading {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+.deck-detail-row-meaning {
+    -fx-font-size: 13.5px;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.deck-detail-row-divider {
+    -fx-background-color: -senko-border-strong;
+    -fx-min-width: 1;
+    -fx-pref-width: 1;
+    -fx-max-width: 1;
+    -fx-min-height: 28;
+}
+
+.deck-detail-mastery-badge {
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-border-width: 1;
+    -fx-padding: 3 10 3 10;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+}
+
+.deck-detail-mastery-mastered {
+    -fx-background-color: rgba(52, 211, 153, 0.16);
+    -fx-border-color: rgba(52, 211, 153, 0.48);
+    -fx-text-fill: #6EE7B7;
+}
+
+.deck-detail-mastery-learned {
+    -fx-background-color: rgba(56, 189, 248, 0.16);
+    -fx-border-color: rgba(56, 189, 248, 0.48);
+    -fx-text-fill: #7DD3FC;
+}
+
+.deck-detail-mastery-learning {
+    -fx-background-color: rgba(251, 191, 36, 0.16);
+    -fx-border-color: rgba(251, 191, 36, 0.48);
+    -fx-text-fill: #FDE68A;
+}
+
+.deck-detail-mastery-unstudied {
+    -fx-background-color: rgba(169, 160, 194, 0.14);
+    -fx-border-color: rgba(169, 160, 194, 0.34);
+    -fx-text-fill: -senko-text-secondary;
+}
+
 /* Lưới thẻ Bộ thẻ (Deck Bento Cards) */
 .deck-bento-card {
     -fx-background-color: -senko-bg-surface;

@@ -23,11 +23,14 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.function.Consumer;
 import java.util.function.LongConsumer;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.geometry.Side;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonBase;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Label;
@@ -38,6 +41,7 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.control.SeparatorMenuItem;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Tooltip;
+import javafx.scene.input.MouseButton;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
@@ -65,6 +69,7 @@ public class DeckLibraryController implements RefreshableView {
     private final BackgroundTaskExecutor backgroundTaskExecutor;
     private final Clock clock;
     private final LongConsumer onStudyDeck;
+    private Consumer<Long> openDeckDetailHandler;
     private AppSettingsService appSettingsService;
 
     private List<DeckRowItem> latestRows = List.of();
@@ -191,6 +196,15 @@ public class DeckLibraryController implements RefreshableView {
     public void setAppSettingsService(AppSettingsService appSettingsService) {
         this.appSettingsService = appSettingsService;
         applyActiveLearningLanguageControl();
+    }
+
+    /**
+     * Gắn hàm xử lý khi người dùng nhấp vào thân thẻ bộ thẻ để mở màn hình Chi tiết bộ thẻ (Deck Detail Hub).
+     *
+     * @param handler hàm nhận mã bộ thẻ cần mở chi tiết (có thể null)
+     */
+    public void setOpenDeckDetailHandler(Consumer<Long> handler) {
+        this.openDeckDetailHandler = handler;
     }
 
     private void applyActiveLearningLanguageControl() {
@@ -482,11 +496,38 @@ public class DeckLibraryController implements RefreshableView {
         VBox.setVgrow(verticalSpacer, Priority.ALWAYS);
 
         VBox cardBox = new VBox(12, headerRow, descriptionLabel, statsRow, masteryBar, verticalSpacer, studyButton);
+        cardBox.setId("deckCard-" + deck.id());
         cardBox.getStyleClass().add("deck-bento-card");
+        if (openDeckDetailHandler != null) {
+            cardBox.getStyleClass().add("deck-bento-card-clickable");
+        }
         cardBox.setMaxWidth(Double.MAX_VALUE);
+        // Nhấp vào thân thẻ bộ thẻ sẽ mở màn hình Chi tiết bộ thẻ mà vẫn giữ nguyên nút Ôn tập ngay FSRS
+        cardBox.setOnMouseClicked(event -> {
+            if (event.getButton() != MouseButton.PRIMARY
+                    || openDeckDetailHandler == null
+                    || isInsideButtonChild(event.getTarget(), cardBox)) {
+                return;
+            }
+            openDeckDetailHandler.accept(deck.id());
+        });
         SakuraHoverEffectHelper.installCursorGlow(cardBox);
         SakuraHoverEffectHelper.installCursorGlow(overflowButton);
         return cardBox;
+    }
+
+    private boolean isInsideButtonChild(Object target, Node boundary) {
+        if (!(target instanceof Node node)) {
+            return false;
+        }
+        Node cursor = node;
+        while (cursor != null && cursor != boundary) {
+            if (cursor instanceof ButtonBase) {
+                return true;
+            }
+            cursor = cursor.getParent();
+        }
+        return false;
     }
 
     private ContextMenu createDeckOverflowMenu(Deck deck) {

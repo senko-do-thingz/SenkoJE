@@ -6,6 +6,7 @@ import com.senkoje.application.service.CardService;
 import com.senkoje.application.service.CurriculumLibraryService;
 import com.senkoje.application.service.DeckService;
 import com.senkoje.application.service.DictionaryLookupService;
+import com.senkoje.application.service.FolderService;
 import com.senkoje.application.service.KanjiLookupService;
 import com.senkoje.application.service.PracticeSessionService;
 import com.senkoje.application.service.RadicalService;
@@ -21,6 +22,7 @@ import com.senkoje.domain.repository.CurriculumPackRepository;
 import com.senkoje.domain.repository.DeckRepository;
 import com.senkoje.domain.repository.DictionaryOnlineCacheRepository;
 import com.senkoje.domain.repository.DictionaryRepository;
+import com.senkoje.domain.repository.FolderRepository;
 import com.senkoje.domain.repository.KanjiCacheRepository;
 import com.senkoje.domain.repository.PracticeSessionRepository;
 import com.senkoje.domain.repository.RadicalProgressRepository;
@@ -31,6 +33,7 @@ import com.senkoje.domain.repository.StudySessionRepository;
 import com.senkoje.domain.service.CardValidator;
 import com.senkoje.domain.service.DeckSettingsValidator;
 import com.senkoje.domain.service.DeckValidator;
+import com.senkoje.domain.service.FolderValidator;
 import com.senkoje.infrastructure.backup.SqliteBackupService;
 import com.senkoje.infrastructure.exporter.DeckJsonExporter;
 import com.senkoje.infrastructure.exporter.VocabularyCsvExporter;
@@ -60,6 +63,7 @@ import com.senkoje.persistence.repository.SqliteCurriculumPackRepository;
 import com.senkoje.persistence.repository.SqliteDeckRepository;
 import com.senkoje.persistence.repository.SqliteDictionaryOnlineCacheRepository;
 import com.senkoje.persistence.repository.SqliteDictionaryRepository;
+import com.senkoje.persistence.repository.SqliteFolderRepository;
 import com.senkoje.persistence.repository.SqliteKanjiCacheRepository;
 import com.senkoje.persistence.repository.SqlitePracticeSessionRepository;
 import com.senkoje.persistence.repository.SqliteRadicalProgressRepository;
@@ -105,8 +109,10 @@ public class ApplicationContainer implements AutoCloseable {
     private final RadicalProgressRepository radicalProgressRepository;
     private final PracticeSessionRepository practiceSessionRepository;
     private final CardLearnProgressRepository cardLearnProgressRepository;
+    private final FolderRepository folderRepository;
 
     private final DeckService deckService;
+    private final FolderService folderService;
     private final CardService cardService;
     private final AppSettingsService appSettingsService;
     private final ReviewService reviewService;
@@ -304,6 +310,14 @@ public class ApplicationContainer implements AutoCloseable {
                 this.radicalProgressRepository,
                 this.clock
         );
+        // Kho lưu trữ và dịch vụ thư mục bộ thẻ nhiều-nhiều (V13) tách biệt ngôn ngữ JA/EN
+        this.folderRepository = new SqliteFolderRepository(connectionManager);
+        this.folderService = new FolderService(
+                this.folderRepository,
+                this.deckRepository,
+                new FolderValidator(),
+                this.clock
+        );
     }
 
     public Clock getClock() {
@@ -320,6 +334,10 @@ public class ApplicationContainer implements AutoCloseable {
 
     public DeckService getDeckService() {
         return deckService;
+    }
+
+    public FolderService getFolderService() {
+        return folderService;
     }
 
     public CardService getCardService() {
@@ -352,6 +370,10 @@ public class ApplicationContainer implements AutoCloseable {
 
     public DeckRepository getDeckRepository() {
         return deckRepository;
+    }
+
+    public FolderRepository getFolderRepository() {
+        return folderRepository;
     }
 
     public CardRepository getCardRepository() {

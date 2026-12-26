@@ -5,6 +5,8 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
@@ -29,6 +31,23 @@
         <Label fx:id="levelFilterLabel" styleClass="muted-label"/>
         <ComboBox fx:id="levelFilterBox" prefWidth="150"/>
     </HBox>
+
+    <FlowPane fx:id="folderFilterBar"
+              styleClass="folder-filter-bar"
+              hgap="8"
+              vgap="8"
+              visible="false"
+              managed="false">
+        <ToggleButton fx:id="folderFilterAllButton"
+                      styleClass="folder-chip"
+                      onAction="#handleSelectAllFolders"/>
+        <ToggleButton fx:id="folderFilterUncategorizedButton"
+                      styleClass="folder-chip"
+                      onAction="#handleSelectUncategorizedFolders"/>
+        <Button fx:id="newFolderButton"
+                styleClass="folder-new-button"
+                onAction="#handleCreateFolder"/>
+    </FlowPane>
 
     <VBox fx:id="emptyStateBox" styleClass="empty-state" visible="false" managed="false">
         <Label fx:id="emptyTitleLabel" styleClass="section-title"/>

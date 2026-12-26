@@ -8,6 +8,7 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
@@ -29,12 +30,13 @@
         <Button fx:id="newCardButton" styleClass="primary-button" onAction="#handleCreateCard"/>
     </HBox>
 
-    <HBox styleClass="toolbar-panel" spacing="10" alignment="CENTER_LEFT">
+    <HBox styleClass="toolbar-panel" spacing="8" alignment="CENTER_LEFT">
         <TextField fx:id="searchField" HBox.hgrow="ALWAYS"/>
-        <ComboBox fx:id="deckFilterBox" prefWidth="175"/>
-        <ComboBox fx:id="typeFilterBox" prefWidth="150"/>
-        <ComboBox fx:id="levelFilterBox" minWidth="156" prefWidth="162"/>
-        <ComboBox fx:id="statusFilterBox" prefWidth="160"/>
+        <ComboBox fx:id="deckFilterBox" prefWidth="162"/>
+        <ComboBox fx:id="typeFilterBox" prefWidth="142"/>
+        <ComboBox fx:id="levelFilterBox" minWidth="156" prefWidth="160"/>
+        <ComboBox fx:id="statusFilterBox" prefWidth="150"/>
+        <ToggleButton fx:id="starredOnlyToggleButton" styleClass="card-starred-filter-toggle" minWidth="-Infinity"/>
     </HBox>
 
     <SplitPane fx:id="browserSplitPane" dividerPositions="0.67" styleClass="dictionary-split-pane" VBox.vgrow="ALWAYS">
@@ -67,6 +69,15 @@
                             GridPane.columnIndex="2" minWidth="-Infinity" maxWidth="Infinity" snapToPixel="true"
                             onAction="#handleDeleteSelected" disable="true"/>
                 </GridPane>
+                <!-- Thanh thao tác gắn sao và bỏ gắn sao (hỗ trợ cả thẻ đơn lẫn chọn hàng loạt) -->
+                <HBox fx:id="starActionBar" spacing="8" snapToPixel="true">
+                    <Button fx:id="starCardButton" styleClass="secondary-button, compact-action-button"
+                            HBox.hgrow="ALWAYS" minWidth="-Infinity" maxWidth="Infinity" snapToPixel="true"
+                            onAction="#handleToggleStarSelected" disable="true"/>
+                    <Button fx:id="bulkUnstarButton" styleClass="secondary-button, compact-action-button"
+                            HBox.hgrow="ALWAYS" minWidth="-Infinity" maxWidth="Infinity" snapToPixel="true"
+                            onAction="#handleBulkUnstarSelected" visible="false" managed="false"/>
+                </HBox>
                 <Label fx:id="selectionCountLabel" styleClass="muted-label" wrapText="true"
                        maxWidth="Infinity" minHeight="-Infinity" visible="false" managed="false"/>
                 <Label fx:id="previewEmptyLabel" styleClass="muted-label" wrapText="true"

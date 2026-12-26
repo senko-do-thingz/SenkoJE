@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane fx:id="matchRootPane"
+           xmlns="http://javafx.com/javafx/25"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.senkoje.presentation.controller.study.MatchModeController"
+           styleClass="study-workspace-root, match-mode-root">
+
+    <!-- Trạng thái đang nạp danh sách thẻ và kỷ lục cá nhân trên luồng nền -->
+    <VBox fx:id="matchLoadingBox" styleClass="screen-container" spacing="12" alignment="CENTER"
+          visible="false" managed="false">
+        <ProgressIndicator maxWidth="38" maxHeight="38"/>
+        <Label fx:id="matchLoadingLabel" styleClass="section-title"/>
+    </VBox>
+
+    <!-- Trạng thái chưa đủ thẻ hợp lệ để sinh bảng ghép cặp -->
+    <VBox fx:id="matchEmptyPane" styleClass="screen-container" spacing="16" alignment="CENTER"
+          visible="false" managed="false">
+        <VBox styleClass="card-panel" spacing="14" maxWidth="560" alignment="CENTER">
+            <Label fx:id="matchEmptyTitleLabel" styleClass="screen-title"
+                   textAlignment="CENTER" wrapText="true"/>
+            <Label fx:id="matchEmptyDescriptionLabel" styleClass="screen-subtitle"
+                   textAlignment="CENTER" wrapText="true"/>
+            <HBox spacing="10" alignment="CENTER">
+                <Button fx:id="matchEmptySwitchModeButton" styleClass="primary-button"
+                        minWidth="-Infinity" visible="false" managed="false"
+                        onAction="#handleSwitchEmptyToMeaning"/>
+                <Button fx:id="matchEmptyBackButton" styleClass="secondary-button"
+                        minWidth="-Infinity" onAction="#handleExitSession"/>
+            </HBox>
+        </VBox>
+    </VBox>
+
+    <!-- Không gian trò chơi ghép cặp tính giờ chính -->
+    <VBox fx:id="matchActivePane" styleClass="study-active-container, match-mode-active-container"
+          spacing="12" visible="false" managed="false">
+
+        <!-- Thanh điều khiển trên cùng hai tầng gọn gàng ở kích thước 1280x720 cho cả VI và EN -->
+        <VBox styleClass="study-topbar, match-mode-topbar" spacing="9">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label fx:id="matchDeckTitleLabel" styleClass="section-title" minWidth="120"/>
+                <Label fx:id="matchModeBadgeLabel" styleClass="match-mode-badge" minWidth="-Infinity"/>
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- Đồng hồ bấm giờ trực tiếp kèm chỉ báo phạt +1.0s nổi không làm lệch bố cục -->
+                <StackPane fx:id="matchTimerOverlayHost" alignment="CENTER_RIGHT">
+                    <HBox fx:id="matchTimerBox" styleClass="match-mode-timer-pill"
+                          spacing="7" alignment="CENTER">
+                        <StackPane fx:id="matchTimerIconHost" alignment="CENTER"/>
+                        <Label fx:id="matchTimerLabel" styleClass="match-mode-timer-value"
+                               text="00.0s" minWidth="-Infinity"/>
+                    </HBox>
+                    <Label fx:id="matchPenaltyBadgeLabel" styleClass="match-mode-penalty-badge"
+                           mouseTransparent="true" visible="false" managed="false"
+                           StackPane.alignment="TOP_RIGHT"/>
+                </StackPane>
+
+                <Button fx:id="matchExitButton" styleClass="secondary-button" focusTraversable="false"
+                        minWidth="-Infinity" onAction="#handleExitSession"/>
+            </HBox>
+
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label fx:id="matchPairsCounterLabel" styleClass="match-mode-pairs-badge"
+                       minWidth="-Infinity"/>
+                <Label fx:id="matchBestTimeLabel" styleClass="match-mode-best-badge"
+                       minWidth="-Infinity"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <ToggleButton fx:id="matchPairModeToggle" styleClass="match-mode-toggle-button"
+                              focusTraversable="false" minWidth="-Infinity"
+                              visible="false" managed="false"
+                              onAction="#handleTogglePairMode"/>
+                <Button fx:id="matchRestartButton" styleClass="secondary-button, match-mode-restart-button"
+                        focusTraversable="false" minWidth="-Infinity" onAction="#handleRestartBoard"/>
+            </HBox>
+        </VBox>
+
+        <!-- Biểu ngữ khuyến nghị Hợp đồng 6 khi bộ thẻ chủ yếu gồm các thẻ ngữ pháp dài -->
+        <Label fx:id="matchGrammarNoticeLabel" styleClass="match-mode-grammar-notice"
+               wrapText="true" maxWidth="Infinity" visible="false" managed="false"/>
+
+        <!-- Vùng lưới các ô thẻ đã xáo trộn ở trung tâm màn hình -->
+        <ScrollPane fx:id="matchBoardScrollPane" fitToWidth="true" fitToHeight="true"
+                    VBox.vgrow="ALWAYS" styleClass="study-card-scroll, match-mode-board-scroll">
+            <VBox alignment="CENTER" fillWidth="true" styleClass="match-mode-board-wrapper">
+                <GridPane fx:id="matchBoardGrid" styleClass="match-mode-board-grid"
+                          hgap="12" vgap="12" maxWidth="920" alignment="CENTER"/>
+            </VBox>
+        </ScrollPane>
+
+        <!-- Dòng hướng dẫn tương tác gọn phía dưới -->
+        <HBox alignment="CENTER">
+            <Label fx:id="matchShortcutFooterLabel" styleClass="muted-label"/>
+        </HBox>
+    </VBox>
+
+    <!-- Màn hình tổng kết sau khi hoàn thành toàn bộ cặp thẻ kèm bảng xếp hạng Top 5 cục bộ -->
+    <VBox fx:id="matchSummaryPane" styleClass="match-mode-summary-overlay"
+          alignment="CENTER" visible="false" managed="false">
+        <ScrollPane fx:id="matchSummaryScrollPane" fitToWidth="true" fitToHeight="true"
+                    VBox.vgrow="ALWAYS" styleClass="study-card-scroll">
+            <VBox styleClass="screen-container, match-mode-summary-root"
+                  spacing="16" alignment="CENTER">
+                <VBox fx:id="matchSummaryCard" styleClass="card-panel, match-mode-summary-card"
+                      spacing="16" maxWidth="660" alignment="CENTER">
+                    <VBox spacing="6" alignment="CENTER">
+                        <Label fx:id="matchNewBestBanner" styleClass="match-mode-new-best-banner"
+                               visible="false" managed="false"/>
+                        <Label fx:id="matchSummaryTitleLabel" styleClass="screen-title"
+                               textAlignment="CENTER" wrapText="true"/>
+                        <Label fx:id="matchSummarySubtitleLabel" styleClass="screen-subtitle"
+                               textAlignment="CENTER" wrapText="true"/>
+                    </VBox>
+
+                    <!-- Thẻ chỉ số thành tích lượt chơi -->
+                    <HBox spacing="14" alignment="CENTER">
+                        <VBox styleClass="metric-card, match-mode-metric-time" alignment="CENTER"
+                              spacing="4" minWidth="165">
+                            <Label fx:id="matchSummaryFinalTimeLabel" styleClass="metric-value"/>
+                            <Label fx:id="matchSummaryFinalTimeCaptionLabel" styleClass="metric-label"/>
+                        </VBox>
+                        <VBox styleClass="metric-card" alignment="CENTER" spacing="4" minWidth="165">
+                            <Label fx:id="matchSummaryPairsLabel" styleClass="metric-value"/>
+                            <Label fx:id="matchSummaryPairsCaptionLabel" styleClass="metric-label"/>
+                        </VBox>
+                        <VBox styleClass="metric-card" alignment="CENTER" spacing="4" minWidth="165">
+                            <Label fx:id="matchSummaryPenaltyLabel" styleClass="metric-value"/>
+                            <Label fx:id="matchSummaryPenaltyCaptionLabel" styleClass="metric-label"/>
+                        </VBox>
+                    </HBox>
+
+                    <Separator/>
+
+                    <!-- Bảng xếp hạng Top 5 thời gian nhanh nhất của bộ thẻ -->
+                    <VBox spacing="8" maxWidth="540" fillWidth="true" styleClass="match-mode-leaderboard">
+                        <Label fx:id="matchLeaderboardTitleLabel" styleClass="study-detail-heading"/>
+                        <VBox fx:id="matchLeaderboardBox" spacing="6" fillWidth="true"/>
+                    </VBox>
+
+                    <!-- Các nút hành động tức thì sau khi hoàn thành -->
+                    <HBox spacing="12" alignment="CENTER">
+                        <Button fx:id="matchPlayAgainButton" styleClass="primary-button"
+                                minWidth="-Infinity" onAction="#handlePlayAgain"/>
+                        <Button fx:id="matchBackToHubButton" styleClass="secondary-button"
+                                minWidth="-Infinity" onAction="#handleExitSession"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </VBox>
+</StackPane>

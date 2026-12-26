@@ -2801,6 +2801,260 @@
     -fx-border-color: rgba(251, 191, 36, 0.45);
 }
 
+/* Chế độ Ghép cặp tính giờ (Timed Match Mode) - Chế độ tối */
+.match-mode-root {
+    -fx-background-color: transparent;
+}
+
+.match-mode-active-container {
+    -fx-padding: 18 26 18 26;
+}
+
+.match-mode-topbar {
+    -fx-padding: 12 16 12 16;
+}
+
+.match-mode-badge {
+    -fx-background-color: rgba(251, 191, 36, 0.18);
+    -fx-border-color: rgba(251, 191, 36, 0.48);
+    -fx-border-width: 1;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 3 11 3 11;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FDE68A;
+}
+
+.match-mode-timer-pill {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: rgba(255, 107, 157, 0.45);
+    -fx-border-width: 1.2;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 5 14 5 12;
+}
+
+.match-mode-timer-pill-penalty {
+    -fx-background-color: rgba(251, 113, 133, 0.24);
+    -fx-border-color: #FB7185;
+}
+
+.match-mode-timer-value {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.match-mode-penalty-badge {
+    -fx-background-color: #E11D48;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 999;
+    -fx-padding: 2 8 2 8;
+    -fx-effect: dropshadow(gaussian, rgba(225, 29, 72, 0.45), 8, 0, 0, 2);
+}
+
+.match-mode-pairs-badge {
+    -fx-background-color: rgba(192, 132, 252, 0.16);
+    -fx-border-color: rgba(192, 132, 252, 0.42);
+    -fx-border-width: 1;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 3 11 3 11;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #E9D5FF;
+}
+
+.match-mode-best-badge {
+    -fx-background-color: rgba(251, 191, 36, 0.14);
+    -fx-border-color: rgba(251, 191, 36, 0.38);
+    -fx-border-width: 1;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 3 11 3 11;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FDE68A;
+}
+
+.match-mode-toggle-button {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-text-fill: -senko-text-secondary;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-padding: 6 12 6 12;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.match-mode-toggle-button:hover {
+    -fx-background-color: -senko-bg-hover;
+    -fx-text-fill: -senko-text-primary;
+    -fx-border-color: -senko-border-strong;
+}
+
+.match-mode-toggle-button:selected {
+    -fx-background-color: rgba(255, 107, 157, 0.22);
+    -fx-text-fill: #FFD6E5;
+    -fx-border-color: rgba(255, 107, 157, 0.62);
+}
+
+.match-mode-toggle-button:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.match-mode-restart-button {
+    -fx-padding: 6 12 6 12;
+    -fx-font-size: 12px;
+}
+
+.match-mode-grammar-notice {
+    -fx-background-color: rgba(251, 191, 36, 0.12);
+    -fx-border-color: rgba(251, 191, 36, 0.42);
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 8 14 8 14;
+    -fx-font-size: 12px;
+    -fx-text-fill: #FDE68A;
+}
+
+.match-mode-board-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+
+.match-mode-board-wrapper {
+    -fx-padding: 6 4 6 4;
+}
+
+.match-mode-board-grid {
+    -fx-padding: 4;
+}
+
+.match-mode-tile {
+    -fx-background-color: -senko-bg-surface;
+    -fx-border-color: -senko-border-strong;
+    -fx-border-width: 1.4;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 12 14 12 14;
+    -fx-font-size: 14.5px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -senko-text-primary;
+    -fx-cursor: hand;
+}
+
+.match-mode-tile-prompt {
+    -fx-background-color: -senko-bg-surface;
+}
+
+.match-mode-tile-answer {
+    -fx-background-color: #211C33;
+}
+
+.match-mode-tile-grammar {
+    -fx-font-size: 12.5px;
+    -fx-padding: 10 12 10 12;
+}
+
+.match-mode-tile:hover {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: rgba(255, 107, 157, 0.52);
+}
+
+.match-mode-tile:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.match-mode-tile.match-tile-selected,
+.match-mode-tile.match-tile-selected:hover {
+    -fx-background-color: rgba(255, 107, 157, 0.24);
+    -fx-border-color: #FF6B9D;
+    -fx-border-width: 2;
+    -fx-text-fill: #FFFFFF;
+    -fx-effect: dropshadow(gaussian, rgba(255, 107, 157, 0.38), 14, 0, 0, 2);
+}
+
+.match-mode-tile.match-tile-matched,
+.match-mode-tile.match-tile-matched:disabled {
+    -fx-background-color: rgba(52, 211, 153, 0.24);
+    -fx-border-color: #34D399;
+    -fx-border-width: 2;
+    -fx-text-fill: #A7F3D0;
+}
+
+.match-mode-tile.match-tile-mismatch,
+.match-mode-tile.match-tile-mismatch:hover {
+    -fx-background-color: rgba(251, 113, 133, 0.28);
+    -fx-border-color: #FB7185;
+    -fx-border-width: 2;
+    -fx-text-fill: #FFE4E6;
+}
+
+.match-mode-summary-card {
+    -fx-padding: 26 30 26 30;
+}
+
+.match-mode-metric-time {
+    -fx-border-color: rgba(255, 107, 157, 0.50);
+}
+
+.match-mode-new-best-banner {
+    -fx-background-color: rgba(251, 191, 36, 0.22);
+    -fx-border-color: rgba(251, 191, 36, 0.62);
+    -fx-border-width: 1.2;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 5 16 5 16;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FDE68A;
+}
+
+.match-mode-leaderboard {
+    -fx-padding: 4 0 4 0;
+}
+
+.match-mode-leaderboard-row {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 8 14 8 14;
+}
+
+.match-mode-leaderboard-row-current {
+    -fx-background-color: rgba(255, 107, 157, 0.16);
+    -fx-border-color: rgba(255, 107, 157, 0.55);
+}
+
+.match-mode-leaderboard-rank {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-secondary;
+    -fx-min-width: 30;
+}
+
+.match-mode-leaderboard-rank-gold {
+    -fx-text-fill: #FBBF24;
+}
+
+.match-mode-leaderboard-time {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
 /* Bảng chọn đa bộ thủ thu hẹp chữ Hán theo số nét */
 .kanji-radical-picker-pane {
     -fx-background-color: -senko-bg-surface;

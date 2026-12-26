@@ -11,7 +11,7 @@ import java.util.Objects;
  * Trình điều phối TTS ngoại tuyến chọn đúng nhà cung cấp (System, Bundled hoặc Unsupported)
  * theo cấu hình người dùng lưu trong AppSettingsService.
  */
-public class TtsManager {
+public class TtsManager implements AutoCloseable {
 
     private final AppSettingsService appSettingsService;
     private final TtsService systemProvider;
@@ -205,5 +205,23 @@ public class TtsManager {
         systemProvider.stop();
         bundledProvider.stop();
         unsupportedProvider.stop();
+    }
+
+    /**
+     * Dừng phát âm và đóng toàn bộ tài nguyên nền của các nhà cung cấp TTS một cách an toàn.
+     */
+    @Override
+    public void close() {
+        closeProviderQuietly(systemProvider);
+        closeProviderQuietly(bundledProvider);
+        closeProviderQuietly(unsupportedProvider);
+    }
+
+    private static void closeProviderQuietly(TtsService provider) {
+        try {
+            provider.close();
+        } catch (RuntimeException ignored) {
+            // Tiếp tục đóng các nhà cung cấp còn lại để tránh rò rỉ tiến trình nền khi thoát ứng dụng
+        }
     }
 }

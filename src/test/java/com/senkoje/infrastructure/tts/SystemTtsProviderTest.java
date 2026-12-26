@@ -4,12 +4,20 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.senkoje.application.service.AppSettingsService;
 import com.senkoje.domain.model.TargetLanguage;
+import com.senkoje.persistence.migration.DatabaseMigrator;
+import com.senkoje.persistence.repository.SqliteAppSettingRepository;
+import com.senkoje.persistence.sqlite.SqliteConnectionManager;
+import java.io.IOException;
+import java.nio.file.Path;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 /**
  * Kiểm thử độc lập cho SystemTtsProvider sử dụng ProcessRunner giả lập
@@ -121,6 +129,175 @@ class SystemTtsProviderTest {
         assertFalse(cancelledResult.succeeded());
         assertTrue(cancelledResult.cancelled());
         assertEquals("tts.status.cancelled", cancelledResult.statusCode());
+    }
+
+    @Test
+    void shouldRouteWindowsSpeakThroughPersistentWorkerAndCloseCleanly() {
+        AtomicInteger workerStarts = new AtomicInteger(0);
+        WindowsPersistentTtsWorker worker = new WindowsPersistentTtsWorker(
+                command -> {
+                    workerStarts.incrementAndGet();
+                    return WindowsPersistentTtsWorkerTest.FakeWorkerTransport.standardAutoOk();
+                },
+                Duration.ofSeconds(2),
+                Duration.ofSeconds(2),
+                Duration.ofMillis(120)
+        );
+        RecordingProcessRunner runner = new RecordingProcessRunner(
+                (cmd, env) -> new ProcessExecutionResult(0, "", "", false, false));
+
+        try (SystemTtsProvider provider = new SystemTtsProvider("Windows 11", runner, worker)) {
+            TtsPlaybackResult first = provider.speak(new TtsPlaybackRequest("図書館", TargetLanguage.JA, 1.0, ""));
+            TtsPlaybackResult second = provider.speak(new TtsPlaybackRequest("学校", TargetLanguage.JA, 1.25, ""));
+
+            assertTrue(first.succeeded());
+            assertTrue(second.succeeded());
+            assertEquals("tts.status.played", first.statusCode());
+            assertEquals("tts.status.played", second.statusCode());
+            assertEquals(1, workerStarts.get(), "Persistent worker must be reused across Windows speaks");
+            assertTrue(runner.calls.isEmpty(), "One-shot ProcessRunner must not run when persistent worker succeeds");
+
+            // Làm mới bộ nhớ đệm giọng đọc phải làm mới phiên worker nền mà không đóng vĩnh viễn
+            provider.invalidateVoiceCache();
+            assertFalse(worker.hasLiveSession());
+            assertFalse(worker.isClosed());
+
+            TtsPlaybackResult third = provider.speak(new TtsPlaybackRequest("先生", TargetLanguage.JA, 1.0, ""));
+            assertTrue(third.succeeded());
+            assertEquals(2, workerStarts.get());
+        }
+
+        assertTrue(worker.isClosed(), "SystemTtsProvider.close() must shut down Windows persistent worker");
+        assertFalse(worker.hasLiveSession());
+    }
+
+    @Test
+    void shouldFallbackToOneShotPowerShellWhenPersistentWorkerFailsToStart() {
+        WindowsPersistentTtsWorker failingWorker = new WindowsPersistentTtsWorker(
+                command -> {
+                    throw new IOException("PowerShell worker launch failed");
+                },
+                Duration.ofSeconds(1),
+                Duration.ofSeconds(1),
+                Duration.ofMillis(100)
+        );
+        RecordingProcessRunner runner = new RecordingProcessRunner(
+                (cmd, env) -> new ProcessExecutionResult(0, "", "", false, false));
+
+        try (SystemTtsProvider provider = new SystemTtsProvider("Windows 11", runner, failingWorker)) {
+            TtsPlaybackResult result = provider.speak(
+                    new TtsPlaybackRequest("図書館", TargetLanguage.JA, 1.0, "Microsoft Haruka Desktop"));
+
+            assertTrue(result.succeeded());
+            assertEquals("tts.status.played", result.statusCode());
+            assertEquals(1, runner.calls.size(), "Must fall back to one-shot PowerShell when worker fails to start");
+            RecordedCall fallbackCall = runner.calls.getFirst();
+            assertEquals("powershell", fallbackCall.command().getFirst());
+            assertEquals("図書館", fallbackCall.environment().get("SENKOJE_TTS_TEXT"));
+        }
+    }
+
+    @Test
+    void shouldNeverInvokeWindowsPersistentWorkerOnMacOrLinux() {
+        WindowsPersistentTtsWorker forbiddenWorker = new WindowsPersistentTtsWorker(
+                command -> {
+                    throw new AssertionError("Windows persistent worker must never start on non-Windows OS");
+                },
+                Duration.ofSeconds(1),
+                Duration.ofSeconds(1),
+                Duration.ofMillis(100)
+        );
+        RecordingProcessRunner runner = new RecordingProcessRunner(
+                (cmd, env) -> new ProcessExecutionResult(0, "", "", false, false));
+
+        try (SystemTtsProvider macProvider = new SystemTtsProvider("Mac OS X", runner, forbiddenWorker);
+             SystemTtsProvider linuxProvider = new SystemTtsProvider("Linux", runner, forbiddenWorker)) {
+            assertTrue(macProvider.speak(new TtsPlaybackRequest("こんにちは", TargetLanguage.JA, 1.0, "")).succeeded());
+            assertTrue(linuxProvider.speak(new TtsPlaybackRequest("hello", TargetLanguage.EN, 1.0, "")).succeeded());
+            macProvider.stop();
+            linuxProvider.stop();
+        }
+        assertFalse(forbiddenWorker.isClosed(), "Non-Windows providers must ignore Windows worker completely");
+    }
+
+    @Test
+    void shouldCloseAllProvidersSafelyThroughTtsManagerEvenWhenOneThrows(@TempDir Path tempDir) throws Exception {
+        SqliteConnectionManager connectionManager = new SqliteConnectionManager(tempDir.resolve("tts-close.db"));
+        new DatabaseMigrator(connectionManager).migrate();
+        AppSettingsService settingsService = new AppSettingsService(new SqliteAppSettingRepository(connectionManager));
+
+        AtomicInteger closedCount = new AtomicInteger(0);
+        TtsService throwingProvider = new TtsService() {
+            @Override
+            public String getProviderId() {
+                return SystemTtsProvider.PROVIDER_ID;
+            }
+
+            @Override
+            public TtsAvailability checkAvailability() {
+                return new TtsAvailability(true, SystemTtsProvider.PROVIDER_ID, "tts.status.ready", "");
+            }
+
+            @Override
+            public List<TtsVoice> listVoices(TargetLanguage language) {
+                return List.of();
+            }
+
+            @Override
+            public TtsPlaybackResult speak(TtsPlaybackRequest request) {
+                return new TtsPlaybackResult(true, SystemTtsProvider.PROVIDER_ID, "tts.status.played", "");
+            }
+
+            @Override
+            public void stop() {
+            }
+
+            @Override
+            public void close() {
+                closedCount.incrementAndGet();
+                throw new IllegalStateException("Simulated close failure");
+            }
+        };
+        TtsService recordingBundled = new TtsService() {
+            @Override
+            public String getProviderId() {
+                return BundledOfflineTtsProvider.PROVIDER_ID;
+            }
+
+            @Override
+            public TtsAvailability checkAvailability() {
+                return new TtsAvailability(false, BundledOfflineTtsProvider.PROVIDER_ID, "tts.status.bundledMissing", "");
+            }
+
+            @Override
+            public List<TtsVoice> listVoices(TargetLanguage language) {
+                return List.of();
+            }
+
+            @Override
+            public TtsPlaybackResult speak(TtsPlaybackRequest request) {
+                return new TtsPlaybackResult(false, BundledOfflineTtsProvider.PROVIDER_ID, "tts.status.bundledMissing", "");
+            }
+
+            @Override
+            public void stop() {
+            }
+
+            @Override
+            public void close() {
+                closedCount.incrementAndGet();
+            }
+        };
+
+        TtsManager manager = new TtsManager(
+                settingsService,
+                throwingProvider,
+                recordingBundled,
+                new UnsupportedTtsProvider()
+        );
+        // Dù nhà cung cấp đầu tiên ném ngoại lệ khi đóng, các nhà cung cấp còn lại vẫn phải được đóng sạch sẽ
+        manager.close();
+        assertEquals(2, closedCount.get());
     }
 
     private record RecordedCall(List<String> command, Map<String, String> environment, Duration timeout) {

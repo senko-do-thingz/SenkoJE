@@ -492,7 +492,11 @@ public class ApplicationContainer implements AutoCloseable {
 
     @Override
     public void close() {
-        ttsManager.stop();
+        try {
+            ttsManager.close();
+        } catch (RuntimeException ignored) {
+            // Đảm bảo trình thực thi nền luôn được đóng ngay cả khi giải phóng TTS gặp lỗi
+        }
         backgroundTaskExecutor.close();
     }
 }

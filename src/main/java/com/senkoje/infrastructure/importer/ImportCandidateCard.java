@@ -20,6 +20,7 @@ import java.util.List;
  * @param extraData dữ liệu mở rộng JSON
  * @param meanings danh sách nghĩa bổ sung
  * @param examples danh sách câu ví dụ
+ * @param starred cờ đánh dấu sao tùy chọn từ tệp JSON (mặc định false với nguồn CSV và APKG)
  */
 public record ImportCandidateCard(
         String term,
@@ -31,11 +32,30 @@ public record ImportCandidateCard(
         String notes,
         CardExtraData extraData,
         List<CardMeaning> meanings,
-        List<CardExample> examples
+        List<CardExample> examples,
+        boolean starred
 ) {
 
     public ImportCandidateCard {
         meanings = meanings == null ? List.of() : List.copyOf(meanings);
         examples = examples == null ? List.of() : List.copyOf(examples);
+    }
+
+    /**
+     * Hàm khởi tạo tương thích ngược mặc định starred = false cho các nguồn nhập không có cờ đánh dấu sao.
+     */
+    public ImportCandidateCard(
+            String term,
+            String reading,
+            String meaning,
+            CardType cardType,
+            ProficiencyLevel level,
+            String partOfSpeech,
+            String notes,
+            CardExtraData extraData,
+            List<CardMeaning> meanings,
+            List<CardExample> examples
+    ) {
+        this(term, reading, meaning, cardType, level, partOfSpeech, notes, extraData, meanings, examples, false);
     }
 }

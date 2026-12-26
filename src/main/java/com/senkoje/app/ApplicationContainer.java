@@ -13,12 +13,14 @@ import com.senkoje.application.service.StudySessionService;
 import com.senkoje.domain.fsrs.FsrsParameters;
 import com.senkoje.domain.fsrs.FsrsScheduler;
 import com.senkoje.domain.repository.AppSettingRepository;
+import com.senkoje.domain.repository.CardLearnProgressRepository;
 import com.senkoje.domain.repository.CardRepository;
 import com.senkoje.domain.repository.CurriculumPackRepository;
 import com.senkoje.domain.repository.DeckRepository;
 import com.senkoje.domain.repository.DictionaryOnlineCacheRepository;
 import com.senkoje.domain.repository.DictionaryRepository;
 import com.senkoje.domain.repository.KanjiCacheRepository;
+import com.senkoje.domain.repository.PracticeSessionRepository;
 import com.senkoje.domain.repository.RadicalProgressRepository;
 import com.senkoje.domain.repository.ReviewLogRepository;
 import com.senkoje.domain.repository.ReviewStateRepository;
@@ -50,12 +52,14 @@ import com.senkoje.infrastructure.tts.TtsManager;
 import com.senkoje.infrastructure.tts.UnsupportedTtsProvider;
 import com.senkoje.persistence.migration.DatabaseMigrator;
 import com.senkoje.persistence.repository.SqliteAppSettingRepository;
+import com.senkoje.persistence.repository.SqliteCardLearnProgressRepository;
 import com.senkoje.persistence.repository.SqliteCardRepository;
 import com.senkoje.persistence.repository.SqliteCurriculumPackRepository;
 import com.senkoje.persistence.repository.SqliteDeckRepository;
 import com.senkoje.persistence.repository.SqliteDictionaryOnlineCacheRepository;
 import com.senkoje.persistence.repository.SqliteDictionaryRepository;
 import com.senkoje.persistence.repository.SqliteKanjiCacheRepository;
+import com.senkoje.persistence.repository.SqlitePracticeSessionRepository;
 import com.senkoje.persistence.repository.SqliteRadicalProgressRepository;
 import com.senkoje.persistence.repository.SqliteReviewLogRepository;
 import com.senkoje.persistence.repository.SqliteReviewStateRepository;
@@ -97,6 +101,8 @@ public class ApplicationContainer implements AutoCloseable {
     private final DictionaryOnlineCacheRepository dictionaryOnlineCacheRepository;
     private final CurriculumPackRepository curriculumPackRepository;
     private final RadicalProgressRepository radicalProgressRepository;
+    private final PracticeSessionRepository practiceSessionRepository;
+    private final CardLearnProgressRepository cardLearnProgressRepository;
 
     private final DeckService deckService;
     private final CardService cardService;
@@ -183,6 +189,8 @@ public class ApplicationContainer implements AutoCloseable {
         this.dictionaryOnlineCacheRepository = new SqliteDictionaryOnlineCacheRepository(connectionManager);
         this.curriculumPackRepository = new SqliteCurriculumPackRepository(connectionManager);
         this.radicalProgressRepository = new SqliteRadicalProgressRepository(connectionManager);
+        this.practiceSessionRepository = new SqlitePracticeSessionRepository(connectionManager);
+        this.cardLearnProgressRepository = new SqliteCardLearnProgressRepository(connectionManager);
 
         DeckValidator deckValidator = new DeckValidator();
         DeckSettingsValidator deckSettingsValidator = new DeckSettingsValidator();
@@ -439,6 +447,14 @@ public class ApplicationContainer implements AutoCloseable {
 
     public RadicalProgressRepository getRadicalProgressRepository() {
         return radicalProgressRepository;
+    }
+
+    public PracticeSessionRepository getPracticeSessionRepository() {
+        return practiceSessionRepository;
+    }
+
+    public CardLearnProgressRepository getCardLearnProgressRepository() {
+        return cardLearnProgressRepository;
     }
 
     public OfflineRadicalDatasetLoader getOfflineRadicalDatasetLoader() {

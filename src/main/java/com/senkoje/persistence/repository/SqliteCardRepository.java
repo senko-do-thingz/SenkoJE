@@ -19,10 +19,14 @@ import java.sql.Statement;
 import java.sql.Types;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 
 /**
  * Triển khai SQLite cho kho lưu trữ thẻ học tập, nghĩa bổ sung và câu ví dụ.
@@ -70,6 +74,7 @@ public class SqliteCardRepository implements CardRepository {
                     card.extraData(),
                     card.notes(),
                     card.suspended(),
+                    card.starred(),
                     card.createdAt(),
                     card.updatedAt()
             );
@@ -80,7 +85,7 @@ public class SqliteCardRepository implements CardRepository {
     public Optional<Card> findById(long cardId) {
         String sql = """
                 SELECT id, deck_id, card_type, term, reading, meaning, part_of_speech,
-                       level, extra_data, notes, suspended, created_at, updated_at
+                       level, extra_data, notes, suspended, starred, created_at, updated_at
                 FROM cards
                 WHERE id = ?
                 """;
@@ -101,7 +106,7 @@ public class SqliteCardRepository implements CardRepository {
     public List<Card> findByDeckId(long deckId) {
         String sql = """
                 SELECT id, deck_id, card_type, term, reading, meaning, part_of_speech,
-                       level, extra_data, notes, suspended, created_at, updated_at
+                       level, extra_data, notes, suspended, starred, created_at, updated_at
                 FROM cards
                 WHERE deck_id = ?
                 ORDER BY id ASC
@@ -122,9 +127,14 @@ public class SqliteCardRepository implements CardRepository {
 
     @Override
     public List<Card> search(Long deckId, String query, CardType cardType, Boolean suspended) {
+        return search(deckId, query, cardType, suspended, null);
+    }
+
+    @Override
+    public List<Card> search(Long deckId, String query, CardType cardType, Boolean suspended, Boolean starred) {
         StringBuilder sql = new StringBuilder("""
                 SELECT id, deck_id, card_type, term, reading, meaning, part_of_speech,
-                       level, extra_data, notes, suspended, created_at, updated_at
+                       level, extra_data, notes, suspended, starred, created_at, updated_at
                 FROM cards
                 WHERE 1 = 1
                 """);
@@ -152,6 +162,10 @@ public class SqliteCardRepository implements CardRepository {
         if (suspended != null) {
             sql.append(" AND suspended = ?");
             params.add(suspended ? 1 : 0);
+        }
+        if (starred != null) {
+            sql.append(" AND starred = ?");
+            params.add(starred ? 1 : 0);
         }
         sql.append(" ORDER BY id ASC");
 
@@ -181,7 +195,7 @@ public class SqliteCardRepository implements CardRepository {
         String sql = """
                 UPDATE cards
                 SET deck_id = ?, card_type = ?, term = ?, reading = ?, meaning = ?, part_of_speech = ?,
-                    level = ?, extra_data = ?, notes = ?, suspended = ?, updated_at = ?
+                    level = ?, extra_data = ?, notes = ?, suspended = ?, starred = ?, updated_at = ?
                 WHERE id = ?
                 """;
         return transactionExecutor.executeInTransaction("update card", connection -> {
@@ -196,8 +210,9 @@ public class SqliteCardRepository implements CardRepository {
                 setNullableString(ps, 8, card.extraData());
                 setNullableString(ps, 9, card.notes());
                 ps.setInt(10, card.suspended() ? 1 : 0);
-                ps.setString(11, card.updatedAt().toString());
-                ps.setLong(12, card.id());
+                ps.setInt(11, card.starred() ? 1 : 0);
+                ps.setString(12, card.updatedAt().toString());
+                ps.setLong(13, card.id());
                 int updated = ps.executeUpdate();
                 if (updated == 0) {
                     throw new PersistenceException("Card not found for update: " + card.id());
@@ -218,6 +233,53 @@ public class SqliteCardRepository implements CardRepository {
                 ps.setLong(3, cardId);
                 return ps.executeUpdate() > 0;
             }
+        });
+    }
+
+    @Override
+    public boolean setStarred(long cardId, boolean starred, Instant updatedAt) {
+        Objects.requireNonNull(updatedAt, "updatedAt must not be null");
+        String sql = "UPDATE cards SET starred = ?, updated_at = ? WHERE id = ?";
+        return transactionExecutor.executeInTransaction("update card starred flag", connection -> {
+            try (PreparedStatement ps = connection.prepareStatement(sql)) {
+                ps.setInt(1, starred ? 1 : 0);
+                ps.setString(2, updatedAt.toString());
+                ps.setLong(3, cardId);
+                return ps.executeUpdate() > 0;
+            }
+        });
+    }
+
+    @Override
+    public int setStarredBatch(List<Long> cardIds, boolean starred, Instant updatedAt) {
+        Objects.requireNonNull(updatedAt, "updatedAt must not be null");
+        if (cardIds == null || cardIds.isEmpty()) {
+            return 0;
+        }
+        // Loại bỏ mã trùng hoặc null trước khi thực thi trong một giao dịch nguyên tử duy nhất
+        Set<Long> uniqueIds = new LinkedHashSet<>();
+        for (Long cardId : cardIds) {
+            if (cardId != null) {
+                uniqueIds.add(cardId);
+            }
+        }
+        if (uniqueIds.isEmpty()) {
+            return 0;
+        }
+        String sql = "UPDATE cards SET starred = ?, updated_at = ? WHERE id = ?";
+        return transactionExecutor.executeInTransaction("batch update card starred flag", connection -> {
+            int updatedTotal = 0;
+            int starredFlag = starred ? 1 : 0;
+            String timestamp = updatedAt.toString();
+            try (PreparedStatement ps = connection.prepareStatement(sql)) {
+                for (Long cardId : uniqueIds) {
+                    ps.setInt(1, starredFlag);
+                    ps.setString(2, timestamp);
+                    ps.setLong(3, cardId);
+                    updatedTotal += ps.executeUpdate();
+                }
+            }
+            return updatedTotal;
         });
     }
 
@@ -257,6 +319,37 @@ public class SqliteCardRepository implements CardRepository {
                 }
             }
             return meanings;
+        });
+    }
+
+    @Override
+    public Map<Long, List<CardMeaning>> findMeaningsByDeckId(long deckId) {
+        String sql = """
+                SELECT cm.id, cm.card_id, cm.language_code, cm.meaning, cm.display_order
+                FROM card_meanings cm
+                INNER JOIN cards c ON c.id = cm.card_id
+                WHERE c.deck_id = ?
+                ORDER BY cm.card_id ASC, cm.display_order ASC, cm.id ASC
+                """;
+        return transactionExecutor.executeRead("find card meanings by deck id", connection -> {
+            Map<Long, List<CardMeaning>> meaningsByCardId = new LinkedHashMap<>();
+            try (PreparedStatement ps = connection.prepareStatement(sql)) {
+                ps.setLong(1, deckId);
+                try (ResultSet rs = ps.executeQuery()) {
+                    while (rs.next()) {
+                        long cardId = rs.getLong("card_id");
+                        CardMeaning item = new CardMeaning(
+                                rs.getLong("id"),
+                                cardId,
+                                DefinitionLanguage.fromCode(rs.getString("language_code")),
+                                rs.getString("meaning"),
+                                rs.getInt("display_order")
+                        );
+                        meaningsByCardId.computeIfAbsent(cardId, ignored -> new ArrayList<>()).add(item);
+                    }
+                }
+            }
+            return meaningsByCardId;
         });
     }
 
@@ -304,6 +397,39 @@ public class SqliteCardRepository implements CardRepository {
     }
 
     @Override
+    public Map<Long, List<CardExample>> findExamplesByDeckId(long deckId) {
+        String sql = """
+                SELECT ce.id, ce.card_id, ce.sentence, ce.translation, ce.translation_language, ce.display_order
+                FROM card_examples ce
+                INNER JOIN cards c ON c.id = ce.card_id
+                WHERE c.deck_id = ?
+                ORDER BY ce.card_id ASC, ce.display_order ASC, ce.id ASC
+                """;
+        return transactionExecutor.executeRead("find card examples by deck id", connection -> {
+            Map<Long, List<CardExample>> examplesByCardId = new LinkedHashMap<>();
+            try (PreparedStatement ps = connection.prepareStatement(sql)) {
+                ps.setLong(1, deckId);
+                try (ResultSet rs = ps.executeQuery()) {
+                    while (rs.next()) {
+                        long cardId = rs.getLong("card_id");
+                        String translationLang = rs.getString("translation_language");
+                        CardExample item = new CardExample(
+                                rs.getLong("id"),
+                                cardId,
+                                rs.getString("sentence"),
+                                rs.getString("translation"),
+                                translationLang == null ? null : DefinitionLanguage.fromCode(translationLang),
+                                rs.getInt("display_order")
+                        );
+                        examplesByCardId.computeIfAbsent(cardId, ignored -> new ArrayList<>()).add(item);
+                    }
+                }
+            }
+            return examplesByCardId;
+        });
+    }
+
+    @Override
     public List<CardExample> replaceExamples(long cardId, List<CardExample> examples) {
         List<CardExample> safeExamples = examples == null ? List.of() : examples;
         return transactionExecutor.executeInTransaction("replace card examples", connection -> {
@@ -320,9 +446,9 @@ public class SqliteCardRepository implements CardRepository {
         String sql = """
                 INSERT INTO cards (
                     deck_id, card_type, term, reading, meaning, part_of_speech, level,
-                    extra_data, notes, suspended, created_at, updated_at
+                    extra_data, notes, suspended, starred, created_at, updated_at
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """;
         try (PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setLong(1, card.deckId());
@@ -335,8 +461,9 @@ public class SqliteCardRepository implements CardRepository {
             setNullableString(ps, 8, card.extraData());
             setNullableString(ps, 9, card.notes());
             ps.setInt(10, card.suspended() ? 1 : 0);
-            ps.setString(11, card.createdAt().toString());
-            ps.setString(12, card.updatedAt().toString());
+            ps.setInt(11, card.starred() ? 1 : 0);
+            ps.setString(12, card.createdAt().toString());
+            ps.setString(13, card.updatedAt().toString());
             ps.executeUpdate();
             try (ResultSet keys = ps.getGeneratedKeys()) {
                 if (!keys.next()) {
@@ -467,6 +594,7 @@ public class SqliteCardRepository implements CardRepository {
                 rs.getString("extra_data"),
                 rs.getString("notes"),
                 rs.getInt("suspended") == 1,
+                rs.getInt("starred") == 1,
                 Instant.parse(rs.getString("created_at")),
                 Instant.parse(rs.getString("updated_at"))
         );

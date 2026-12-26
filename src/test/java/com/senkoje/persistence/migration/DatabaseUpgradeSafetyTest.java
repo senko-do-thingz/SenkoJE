@@ -51,8 +51,8 @@ class DatabaseUpgradeSafetyTest {
 
         assertFalse(result.existingDatabaseDetected());
         assertNull(result.safetyBackupPath());
-        assertEquals(11, result.migrationsExecuted());
-        assertEquals("11", result.targetSchemaVersion());
+        assertEquals(12, result.migrationsExecuted());
+        assertEquals("12", result.targetSchemaVersion());
         assertTrue(result.integrityVerified());
         assertTrue(Files.exists(dbPath));
     }
@@ -102,17 +102,20 @@ class DatabaseUpgradeSafetyTest {
         assertNotNull(result.safetyBackupPath());
         assertTrue(Files.exists(result.safetyBackupPath()));
         assertTrue(result.safetyBackupPath().getFileName().toString().startsWith("senkoje-pre-upgrade-20261212-053000-000"));
-        assertEquals(10, result.migrationsExecuted());
-        assertEquals("11", result.targetSchemaVersion());
+        assertEquals(11, result.migrationsExecuted());
+        assertEquals("12", result.targetSchemaVersion());
         assertTrue(result.integrityVerified());
 
-        // Dữ liệu V1 vẫn nguyên vẹn sau khi nâng cấp lên V10 và các bảng V7, V8, V9, V10 đã tồn tại
+        // Dữ liệu V1 vẫn nguyên vẹn sau khi nâng cấp lên V12 và các bảng mới từ V7 đến V12 đã tồn tại
         assertEquals(1, countRows(connectionManager, "decks"));
         assertEquals(1, countRows(connectionManager, "cards"));
         assertEquals(0, countRows(connectionManager, "dictionary_entries"));
         assertEquals(0, countRows(connectionManager, "installed_curriculum_packs"));
         assertEquals(0, countRows(connectionManager, "dictionary_online_cache"));
         assertEquals(0, countRows(connectionManager, "radical_progress"));
+        assertEquals(0, countRows(connectionManager, "practice_sessions"));
+        assertEquals(0, countRows(connectionManager, "card_learn_progress"));
+        assertEquals("0", querySingleString(connectionManager, "SELECT starred FROM cards LIMIT 1"));
         assertEquals("Legacy N5 Deck", querySingleString(connectionManager, "SELECT title FROM decks LIMIT 1"));
         assertEquals("日本", querySingleString(connectionManager, "SELECT term FROM cards LIMIT 1"));
 
@@ -139,9 +142,9 @@ class DatabaseUpgradeSafetyTest {
         initialMigrator.migrateSafely();
         insertSampleV1DeckAndCard(connectionManager, "Protected Deck", "猫", "Cat");
 
-        // Thêm bản di trú V12 hỏng cú pháp để mô phỏng lỗi nâng cấp
+        // Thêm bản di trú V13 hỏng cú pháp để mô phỏng lỗi nâng cấp
         Files.writeString(
-                migrationDir.resolve("V12__broken_upgrade.sql"),
+                migrationDir.resolve("V13__broken_upgrade.sql"),
                 "ALTER TABLE decks ADD COLUMN temp_col TEXT;\nTHIS IS INVALID SQL SYNTAX FOR TESTING;\n",
                 StandardCharsets.UTF_8
         );
@@ -167,8 +170,8 @@ class DatabaseUpgradeSafetyTest {
         assertEquals(1, countRows(connectionManager, "decks"));
         assertEquals("Protected Deck", querySingleString(connectionManager, "SELECT title FROM decks LIMIT 1"));
         assertEquals("猫", querySingleString(connectionManager, "SELECT term FROM cards LIMIT 1"));
-        // Cột lỗi từ V12 không tồn tại sau khi hoàn tác
-        assertEquals("11", querySingleString(
+        // Cột lỗi từ V13 không tồn tại sau khi hoàn tác
+        assertEquals("12", querySingleString(
                 connectionManager,
                 "SELECT version FROM flyway_schema_history WHERE success = 1 ORDER BY installed_rank DESC LIMIT 1"
         ));
@@ -211,8 +214,8 @@ class DatabaseUpgradeSafetyTest {
 
         assertTrue(result.existingDatabaseDetected());
         assertNotNull(result.safetyBackupPath());
-        assertEquals(1, result.migrationsExecuted());
-        assertEquals("11", result.targetSchemaVersion());
+        assertEquals(2, result.migrationsExecuted());
+        assertEquals("12", result.targetSchemaVersion());
         assertTrue(result.integrityVerified());
 
         // Xác minh bản ghi kanji_cache cũ còn nguyên vẹn và các cột mới có giá trị mặc định hợp lệ
@@ -287,7 +290,8 @@ class DatabaseUpgradeSafetyTest {
                 "V8__add_installed_curriculum_packs.sql",
                 "V9__add_dictionary_online_cache.sql",
                 "V10__add_radical_progress.sql",
-                "V11__expand_kanji_cache_metadata.sql"
+                "V11__expand_kanji_cache_metadata.sql",
+                "V12__add_starred_and_practice_tables.sql"
         );
         for (String fileName : files) {
             try (InputStream stream = getClass().getResourceAsStream("/db/migration/" + fileName)) {

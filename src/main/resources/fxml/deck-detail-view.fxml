@@ -43,6 +43,10 @@
         </VBox>
 
         <HBox alignment="CENTER_RIGHT" spacing="8" minWidth="-Infinity">
+            <Button fx:id="deckDetailExportSheetButton"
+                    styleClass="secondary-button,deck-detail-action-button"
+                    minWidth="-Infinity"
+                    onAction="#handleExportStudySheet"/>
             <Button fx:id="deckDetailBulkEditButton"
                     styleClass="secondary-button,deck-detail-action-button"
                     minWidth="-Infinity"

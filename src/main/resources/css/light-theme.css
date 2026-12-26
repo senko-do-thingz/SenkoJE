@@ -5535,3 +5535,59 @@
     -fx-padding: 5 11 5 11;
     -fx-font-size: 12px;
 }
+
+/* ==========================================================================
+ * Xuất bảng ôn tập in ấn và đề kiểm tra ngoại tuyến (Study Sheet Export)
+ * ========================================================================== */
+
+.study-sheet-export-card {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 14 16 14 16;
+}
+
+.study-sheet-card-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.study-sheet-action-button {
+    -fx-padding: 8 14 8 14;
+}
+
+.study-sheet-dialog-root {
+    -fx-padding: 10 12 6 12;
+}
+
+.study-sheet-dialog-subtitle {
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+.study-sheet-dialog-hint {
+    -fx-background-color: #FFF1F6;
+    -fx-border-color: #F9A8D4;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 9 12 9 12;
+    -fx-font-size: 12.5px;
+    -fx-text-fill: #831843;
+}
+
+.study-sheet-status-success {
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #047857;
+}
+
+.study-sheet-status-error {
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #BE123C;
+}

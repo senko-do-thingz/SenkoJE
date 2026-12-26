@@ -171,6 +171,40 @@
                 <Button fx:id="exportButton" styleClass="primary-button" onAction="#handleExport"/>
                 <Label fx:id="exportProgressLabel" styleClass="muted-label"/>
             </HBox>
+
+            <!-- Xuất bảng ôn tập in ấn (HTML / Markdown) -->
+            <VBox fx:id="studySheetExportCard" styleClass="study-sheet-export-card" spacing="10">
+                <VBox spacing="2">
+                    <Label fx:id="studySheetSectionTitleLabel" styleClass="study-sheet-card-title"/>
+                    <Label fx:id="studySheetSectionDescLabel" styleClass="muted-label" wrapText="true"/>
+                </VBox>
+
+                <GridPane hgap="14" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="160" prefWidth="180" hgrow="NEVER"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label fx:id="studySheetLayoutFieldLabel" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <ComboBox fx:id="studySheetLayoutComboBox" prefWidth="360" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                    <Label fx:id="studySheetFormatFieldLabel" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <ComboBox fx:id="studySheetFormatComboBox" prefWidth="360" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                    <Label fx:id="studySheetScopeFieldLabel" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <ComboBox fx:id="studySheetScopeComboBox" prefWidth="360" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                </GridPane>
+
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Button fx:id="exportStudySheetButton"
+                            styleClass="secondary-button,study-sheet-action-button"
+                            minWidth="-Infinity"
+                            onAction="#handleExportStudySheet"/>
+                    <Label fx:id="studySheetProgressLabel" styleClass="muted-label"/>
+                </HBox>
+
+                <Label fx:id="studySheetStatusLabel" wrapText="true" visible="false" managed="false"/>
+            </VBox>
         </VBox>
 
         <!-- Phần 3: Sao lưu và phục hồi cơ sở dữ liệu SQLite -->

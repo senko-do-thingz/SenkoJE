@@ -443,6 +443,46 @@
     -fx-border-color: rgba(255, 107, 157, 0.26);
 }
 
+/* Huy hiệu chế độ học trong danh sách phiên học gần đây trên Tổng quan */
+.recent-session-mode-badge {
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-border-width: 1;
+    -fx-padding: 2 9 2 9;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+}
+
+.recent-session-mode-badge-fsrs {
+    -fx-background-color: rgba(255, 107, 157, 0.16);
+    -fx-text-fill: #FF88B1;
+    -fx-border-color: rgba(255, 107, 157, 0.36);
+}
+
+.recent-session-mode-badge-flashcard {
+    -fx-background-color: #23274D;
+    -fx-text-fill: #93C5FD;
+    -fx-border-color: rgba(147, 197, 253, 0.30);
+}
+
+.recent-session-mode-badge-learn {
+    -fx-background-color: rgba(52, 211, 153, 0.14);
+    -fx-text-fill: #34D399;
+    -fx-border-color: rgba(52, 211, 153, 0.32);
+}
+
+.recent-session-mode-badge-test {
+    -fx-background-color: rgba(245, 158, 11, 0.14);
+    -fx-text-fill: #FBBF24;
+    -fx-border-color: rgba(245, 158, 11, 0.32);
+}
+
+.recent-session-mode-badge-match {
+    -fx-background-color: #2A2146;
+    -fx-text-fill: #C4B5FD;
+    -fx-border-color: rgba(196, 181, 253, 0.30);
+}
+
 /* Nhãn phân loại dạng viên thuốc (Semantic Pill Badges) */
 .badge {
     -fx-background-color: -senko-bg-elevated;

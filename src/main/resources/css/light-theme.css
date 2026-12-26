@@ -447,6 +447,46 @@
     -fx-border-color: #F472B6;
 }
 
+/* Huy hiệu chế độ học trong danh sách phiên học gần đây trên Tổng quan (Light Mode) */
+.recent-session-mode-badge {
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-border-width: 1;
+    -fx-padding: 2 9 2 9;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+}
+
+.recent-session-mode-badge-fsrs {
+    -fx-background-color: #FCE7F3;
+    -fx-text-fill: #BE185D;
+    -fx-border-color: #FBCFE8;
+}
+
+.recent-session-mode-badge-flashcard {
+    -fx-background-color: #EEF2FF;
+    -fx-text-fill: #3730A3;
+    -fx-border-color: #C7D2FE;
+}
+
+.recent-session-mode-badge-learn {
+    -fx-background-color: #ECFDF5;
+    -fx-text-fill: #047857;
+    -fx-border-color: #6EE7B7;
+}
+
+.recent-session-mode-badge-test {
+    -fx-background-color: #FEF3C7;
+    -fx-text-fill: #92400E;
+    -fx-border-color: #FCD34D;
+}
+
+.recent-session-mode-badge-match {
+    -fx-background-color: #F3E8FF;
+    -fx-text-fill: #6B21A8;
+    -fx-border-color: #E9D5FF;
+}
+
 /* Nhãn phân loại dạng viên thuốc tương phản cao */
 .badge {
     -fx-background-color: -senko-bg-elevated;

@@ -7,11 +7,13 @@ import com.senkoje.application.service.CurriculumLibraryService;
 import com.senkoje.application.service.DeckService;
 import com.senkoje.application.service.DictionaryLookupService;
 import com.senkoje.application.service.KanjiLookupService;
+import com.senkoje.application.service.PracticeSessionService;
 import com.senkoje.application.service.RadicalService;
 import com.senkoje.application.service.ReviewService;
 import com.senkoje.application.service.StudySessionService;
 import com.senkoje.domain.fsrs.FsrsParameters;
 import com.senkoje.domain.fsrs.FsrsScheduler;
+import com.senkoje.domain.practice.ReadingNormalizer;
 import com.senkoje.domain.repository.AppSettingRepository;
 import com.senkoje.domain.repository.CardLearnProgressRepository;
 import com.senkoje.domain.repository.CardRepository;
@@ -109,6 +111,8 @@ public class ApplicationContainer implements AutoCloseable {
     private final AppSettingsService appSettingsService;
     private final ReviewService reviewService;
     private final StudySessionService studySessionService;
+    private final ReadingNormalizer readingNormalizer;
+    private final PracticeSessionService practiceSessionService;
     private final AnalyticsService analyticsService;
     private final OfflineKanjiDatasetService offlineKanjiDatasetService;
     private final OnlineKanjiApiClient onlineKanjiApiClient;
@@ -216,12 +220,25 @@ public class ApplicationContainer implements AutoCloseable {
                 studySessionRepository,
                 this.clock
         );
+        this.readingNormalizer = PracticeSessionService.createDefaultReadingNormalizer();
+        this.practiceSessionService = new PracticeSessionService(
+                deckRepository,
+                cardRepository,
+                reviewStateRepository,
+                cardLearnProgressRepository,
+                practiceSessionRepository,
+                dictionaryRepository,
+                reviewService,
+                this.readingNormalizer,
+                this.clock
+        );
         this.analyticsService = new AnalyticsService(
                 deckRepository,
                 cardRepository,
                 reviewStateRepository,
                 reviewLogRepository,
                 studySessionRepository,
+                practiceSessionRepository,
                 this.clock
         );
         // Dùng chung một thể hiện OfflineRadicalDatasetLoader cho cả OfflineKanjiDatasetService và RadicalService
@@ -319,6 +336,14 @@ public class ApplicationContainer implements AutoCloseable {
 
     public StudySessionService getStudySessionService() {
         return studySessionService;
+    }
+
+    public ReadingNormalizer getReadingNormalizer() {
+        return readingNormalizer;
+    }
+
+    public PracticeSessionService getPracticeSessionService() {
+        return practiceSessionService;
     }
 
     public AnalyticsService getAnalyticsService() {

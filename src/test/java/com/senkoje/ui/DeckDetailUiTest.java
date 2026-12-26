@@ -480,11 +480,11 @@ class DeckDetailUiTest {
 
             // Thiết lập chính xác 4 trạng thái theo Hợp đồng 1 (MasteryStatusResolver):
             // 1. unstudiedCard: NEW + chưa có CardLearnProgress -> UNSTUDIED
-            // 2. stillLearningCard: CardLearnProgress stage 1 -> STILL_LEARNING
+            // 2. Thẻ stillLearningCard: CardLearnProgress ở bước 1 -> STILL_LEARNING
             container.getCardLearnProgressRepository().upsert(new CardLearnProgress(
                     stillLearningCard.id(), 1, 1, 1, 1, now, now
             ));
-            // 3. learnCompletedCard: FSRS repetitions == 0 + CardLearnProgress stage 2 -> LEARN_COMPLETED
+            // 3. Thẻ learnCompletedCard: FSRS chưa ôn (repetitions == 0) + CardLearnProgress bước 2 -> LEARN_COMPLETED
             container.getCardLearnProgressRepository().upsert(new CardLearnProgress(
                     learnCompletedCard.id(), 2, 2, 2, 2, now, now
             ));

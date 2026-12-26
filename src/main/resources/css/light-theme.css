@@ -2754,6 +2754,312 @@
     -fx-stroke: #BE123C;
 }
 
+/* Chế độ Học thích ứng (Learn Mode) - Chế độ sáng */
+.learn-mode-badge {
+    -fx-background-color: #F3E8FF;
+    -fx-border-color: #C084FC;
+    -fx-border-width: 1;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 3 11 3 11;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #6B21A8;
+}
+
+.learn-mode-progress-track {
+    -fx-background-color: #EDE9F5;
+    -fx-background-radius: 999;
+    -fx-min-height: 8;
+    -fx-pref-height: 8;
+    -fx-max-height: 8;
+}
+
+.learn-mode-progress-mastered {
+    -fx-background-color: #10B981;
+    -fx-background-radius: 999 0 0 999;
+}
+
+.learn-mode-progress-mastered-full {
+    -fx-background-color: #10B981;
+    -fx-background-radius: 999;
+}
+
+.learn-mode-progress-familiar {
+    -fx-background-color: #8B5CF6;
+    -fx-background-radius: 0 999 999 0;
+}
+
+.learn-mode-progress-familiar-only {
+    -fx-background-color: #8B5CF6;
+    -fx-background-radius: 999;
+}
+
+.learn-mode-progress-unseen {
+    -fx-background-color: transparent;
+}
+
+.learn-mode-toggle-button {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: -senko-text-secondary;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-padding: 6 12 6 12;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.learn-mode-toggle-button:hover {
+    -fx-border-color: #9333EA;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.learn-mode-toggle-button:selected {
+    -fx-background-color: #F3E8FF;
+    -fx-border-color: #9333EA;
+    -fx-text-fill: #6B21A8;
+    -fx-font-weight: bold;
+}
+
+.learn-mode-toggle-button:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.learn-mode-options-bar {
+    -fx-background-color: #FAF7FC;
+    -fx-border-color: #DDD6FE;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 10 14 10 14;
+}
+
+.learn-mode-audio-fallback {
+    -fx-background-color: #FEF3C7;
+    -fx-border-color: #F59E0B;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 9 14 9 14;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #92400E;
+}
+
+.learn-mode-stage-card {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 18;
+    -fx-background-radius: 18;
+    -fx-padding: 24 28 24 28;
+    -fx-effect: dropshadow(gaussian, rgba(36, 20, 62, 0.08), 18, 0, 0, 6);
+}
+
+.learn-mode-step-badge {
+    -fx-background-color: #F3E8FF;
+    -fx-border-color: #D8B4FE;
+    -fx-border-width: 1;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 3 12 3 12;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #6B21A8;
+}
+
+.learn-mode-prompt-term {
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-smoothing-type: gray;
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.learn-mode-prompt-long {
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-smoothing-type: gray;
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.learn-mode-prompt-reading {
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-smoothing-type: gray;
+    -fx-font-size: 16px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #7E22CE;
+}
+
+.learn-mode-prompt-secondary {
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-smoothing-type: gray;
+    -fx-font-size: 14px;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+.learn-mode-audio-hero {
+    -fx-background-color: #FAF5FF;
+    -fx-border-color: #D8B4FE;
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 14 20 14 20;
+}
+
+.learn-mode-speaking-pill {
+    -fx-background-color: #ECFDF5;
+    -fx-border-color: #6EE7B7;
+    -fx-border-width: 1;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 3 11 3 11;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #047857;
+}
+
+.learn-mode-option-btn {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: -senko-border-strong;
+    -fx-border-width: 1.2;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 12 16 12 16;
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-smoothing-type: gray;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -senko-text-primary;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+}
+
+.learn-mode-option-btn:hover {
+    -fx-border-color: #9333EA;
+    -fx-background-color: #FAF5FF;
+}
+
+.learn-mode-option-btn:disabled {
+    -fx-opacity: 0.90;
+}
+
+.learn-mode-option-correct {
+    -fx-background-color: #ECFDF5;
+    -fx-border-color: #10B981;
+    -fx-border-width: 1.6;
+    -fx-text-fill: #065F46;
+    -fx-opacity: 1.0;
+}
+
+.learn-mode-option-wrong {
+    -fx-background-color: #FFF1F2;
+    -fx-border-color: #F43F5E;
+    -fx-border-width: 1.6;
+    -fx-text-fill: #9F1239;
+    -fx-opacity: 1.0;
+}
+
+.learn-mode-feedback-box {
+    -fx-border-width: 1.2;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 13 16 13 16;
+}
+
+.learn-mode-feedback-correct {
+    -fx-background-color: #ECFDF5;
+    -fx-border-color: #34D399;
+}
+
+.learn-mode-feedback-correct .learn-mode-feedback-title {
+    -fx-text-fill: #047857;
+    -fx-font-weight: bold;
+    -fx-font-size: 14.5px;
+}
+
+.learn-mode-feedback-incorrect {
+    -fx-background-color: #FFF1F2;
+    -fx-border-color: #FB7185;
+}
+
+.learn-mode-feedback-incorrect .learn-mode-feedback-title {
+    -fx-text-fill: #BE123C;
+    -fx-font-weight: bold;
+    -fx-font-size: 14.5px;
+}
+
+.learn-mode-feedback-diff {
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-size: 13px;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.learn-mode-retry-box {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #FDA4AF;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 10 12 10 12;
+}
+
+.learn-mode-retry-error {
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #BE123C;
+}
+
+.learn-mode-selfcheck-answer {
+    -fx-background-color: #FAF5FF;
+    -fx-border-color: #DDD6FE;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 14 16 14 16;
+}
+
+.learn-mode-handoff-box {
+    -fx-background-color: #FAF5FF;
+    -fx-border-color: #C084FC;
+    -fx-border-width: 1.2;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 14 18 14 18;
+}
+
+.learn-mode-handoff-result {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #047857;
+}
+
+.learn-mode-summary-row {
+    -fx-background-color: #FAF7FC;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 9 13 9 13;
+}
+
+.learn-mode-stage-pill-mastered {
+    -fx-background-color: #ECFDF5;
+    -fx-border-color: #6EE7B7;
+    -fx-text-fill: #047857;
+}
+
+.learn-mode-stage-pill-familiar {
+    -fx-background-color: #F3E8FF;
+    -fx-border-color: #D8B4FE;
+    -fx-text-fill: #6B21A8;
+}
+
 /* Layout 1: Nút 3 chấm và menu nổi thao tác phụ cho Thư viện bộ thẻ */
 .deck-overflow-button {
     -fx-background-color: -senko-bg-elevated;

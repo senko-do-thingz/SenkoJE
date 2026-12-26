@@ -250,6 +250,7 @@ public class MainShellController {
             }
         }
         LoadedView view = loadedViews.computeIfAbsent(section, this::loadSectionView);
+        ensureLearnModeRegistered(view);
         if (cursorAmbientAura != null) {
             contentHost.getChildren().setAll(cursorAmbientAura, view.node());
         } else {
@@ -282,6 +283,36 @@ public class MainShellController {
             return studyController.requestCloseActiveSession();
         }
         return true;
+    }
+
+    private void ensureLearnModeRegistered(LoadedView view) {
+        if (view == null || !(view.controller() instanceof StudyWorkspaceController studyController)) {
+            return;
+        }
+        if (studyController.isPracticeModeRegistered(PracticeMode.LEARN)) {
+            return;
+        }
+        studyController.registerPracticeMode(PracticeMode.LEARN, (request, onReturnToLauncher) -> {
+            com.senkoje.presentation.controller.study.LearnModeController learnController =
+                    new com.senkoje.presentation.controller.study.LearnModeController(
+                            container.getPracticeSessionService(),
+                            container.getDeckService(),
+                            container.getCardService(),
+                            container.getAppSettingsService(),
+                            container.getTtsManager(),
+                            container.getKanjiLookupService(),
+                            container.getDictionaryLookupService(),
+                            container.getRadicalService(),
+                            localizationManager,
+                            container.getThemeManager(),
+                            container.getBackgroundTaskExecutor(),
+                            container.getClock(),
+                            onReturnToLauncher
+                    );
+            loadFxml("/fxml/study-learn-pane.fxml", learnController);
+            learnController.startSession(request);
+            return learnController;
+        });
     }
 
     /**

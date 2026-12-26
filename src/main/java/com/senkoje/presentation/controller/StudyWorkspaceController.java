@@ -469,7 +469,11 @@ public class StudyWorkspaceController implements RefreshableView {
             backgroundTaskExecutor.runAsync(
                     () -> {
                         studySessionService.finishSession(previousId);
-                        return studySessionService.startSession(deckId);
+                        // Chỉ truyền bộ lọc ngôn ngữ đang học khi bắt đầu phiên tổng hợp Toàn bộ bộ thẻ
+                        TargetLanguage languageFilter = deckId == null && appSettingsService != null
+                                ? appSettingsService.getLearningLanguage()
+                                : null;
+                        return studySessionService.startSession(deckId, languageFilter);
                     },
                     this::applyStartedSession,
                     this::showError
@@ -846,7 +850,11 @@ public class StudyWorkspaceController implements RefreshableView {
         backgroundTaskExecutor.runAsync(
                 () -> {
                     refreshTypingOptionsOffFxThread();
-                    return studySessionService.startSession(deckId);
+                    // Khi chọn Toàn bộ bộ thẻ, cô lập hàng đợi theo ngôn ngữ đang học hiện hành
+                    TargetLanguage languageFilter = deckId == null && appSettingsService != null
+                            ? appSettingsService.getLearningLanguage()
+                            : null;
+                    return studySessionService.startSession(deckId, languageFilter);
                 },
                 snapshot -> {
                     startSessionButton.setDisable(false);

@@ -20,6 +20,7 @@ public class SqliteConnectionManager {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(SqliteConnectionManager.class);
     private static final String JDBC_SQLITE_PREFIX = "jdbc:sqlite:";
+    public static final int DEFAULT_BUSY_TIMEOUT_MS = 5000;
 
     private final Path databasePath;
     private final String jdbcUrl;
@@ -37,10 +38,11 @@ public class SqliteConnectionManager {
     }
 
     /**
-     * Mở một kết nối SQLite mới, đồng thời bật và xác minh PRAGMA foreign_keys = ON.
+     * Mở một kết nối SQLite mới, đồng thời bật và xác minh PRAGMA foreign_keys = ON cùng PRAGMA busy_timeout = 5000.
+     * Giữ nguyên chế độ nhật ký mặc định DELETE để đảm bảo sao lưu và khôi phục an toàn trên Windows.
      *
      * @return kết nối SQLite đã sẵn sàng thực thi truy vấn
-     * @throws SQLException nếu không thể mở kết nối hoặc không xác minh được ràng buộc khóa ngoại
+     * @throws SQLException nếu không thể mở kết nối hoặc không cấu hình được PRAGMA bắt buộc
      */
     public Connection openConnection() throws SQLException {
         ensureParentDirectoryExists();
@@ -49,7 +51,7 @@ public class SqliteConnectionManager {
             enableAndVerifyForeignKeys(connection);
             return connection;
         } catch (SQLException exception) {
-            // Đóng kết nối ngay lập tức nếu bước xác minh khóa ngoại thất bại và giữ nguyên ngoại lệ gốc
+            // Đóng kết nối ngay lập tức nếu bước cấu hình PRAGMA thất bại và giữ nguyên ngoại lệ gốc
             try {
                 connection.close();
             } catch (SQLException suppressed) {
@@ -95,7 +97,7 @@ public class SqliteConnectionManager {
     }
 
     /**
-     * Bật chế độ kiểm tra khóa ngoại của SQLite và đọc lại giá trị để xác nhận thành công.
+     * Bật chế độ kiểm tra khóa ngoại và đặt busy_timeout = 5000ms của SQLite mà vẫn giữ journal_mode mặc định DELETE.
      *
      * @param connection kết nối SQLite vừa được mở
      * @throws SQLException nếu câu lệnh PRAGMA thất bại hoặc khóa ngoại chưa được kích hoạt
@@ -108,7 +110,13 @@ public class SqliteConnectionManager {
                     throw new SQLException("Failed to verify SQLite PRAGMA foreign_keys = ON");
                 }
             }
+            // Đặt thời gian chờ khóa 5000ms cho các thao tác đồng thời, giữ nguyên chế độ nhật ký mặc định DELETE
+            statement.execute("PRAGMA busy_timeout = " + DEFAULT_BUSY_TIMEOUT_MS);
         }
-        LOGGER.debug("Opened SQLite connection with foreign_keys enabled at {}", databasePath);
+        LOGGER.debug(
+                "Opened SQLite connection with foreign_keys enabled and busy_timeout={}ms at {}",
+                DEFAULT_BUSY_TIMEOUT_MS,
+                databasePath
+        );
     }
 }

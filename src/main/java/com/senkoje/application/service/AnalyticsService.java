@@ -141,10 +141,13 @@ public class AnalyticsService {
             }
         }
 
-        // Đọc toàn bộ nhật ký ôn tập trong 365 ngày gần nhất một lần duy nhất để tính lượt hôm nay, chuỗi ngày và biểu đồ nhiệt
+        // Đọc toàn bộ nhật ký ôn tập trong 365 ngày gần nhất một lần duy nhất (lọc theo ngôn ngữ nếu có)
         LocalDate lookbackStartDate = today.minusDays(STREAK_LOOKBACK_DAYS - 1L);
         Instant lookbackStart = lookbackStartDate.atStartOfDay(zone).toInstant();
-        List<ReviewLog> recentLogs = reviewLogRepository.findByReviewedAtBetween(lookbackStart, todayEndInclusive);
+        List<ReviewLog> recentLogs = languageFilter == null
+                ? reviewLogRepository.findByReviewedAtBetween(lookbackStart, todayEndInclusive)
+                : reviewLogRepository.findByReviewedAtBetweenAndLanguage(
+                        lookbackStart, todayEndInclusive, languageFilter);
 
         Map<LocalDate, Integer> dailyReviewCounts = new HashMap<>();
         long todayResponseTimeMs = 0L;
@@ -160,9 +163,11 @@ public class AnalyticsService {
         int currentStreakDays = calculateStreakDays(today, dailyReviewCounts);
         List<HeatmapDay> heatmapDays = buildHeatmap(today, dailyReviewCounts);
 
-        List<StudySession> rawRecentSessions = studySessionRepository.findRecent(DEFAULT_RECENT_SESSIONS_LIMIT);
+        // Lấy danh sách phiên học gần nhất khớp ngôn ngữ và cộng tổng thời lượng cả ngày từ toàn bộ phiên hôm nay
+        List<StudySession> rawRecentSessions = languageFilter == null
+                ? studySessionRepository.findRecent(DEFAULT_RECENT_SESSIONS_LIMIT)
+                : studySessionRepository.findRecentByLanguage(DEFAULT_RECENT_SESSIONS_LIMIT, languageFilter);
         List<RecentSessionSummary> recentSessions = new ArrayList<>(rawRecentSessions.size());
-        int dailyStudyTimeSeconds = 0;
 
         for (StudySession session : rawRecentSessions) {
             String deckTitle = session.deckId() == null ? null : deckTitlesById.get(session.deckId());
@@ -175,11 +180,10 @@ public class AnalyticsService {
                     session.cardsReviewed(),
                     session.durationSeconds()
             ));
-            LocalDate sessionDate = session.startedAt().atZone(zone).toLocalDate();
-            if (sessionDate.equals(today) && session.durationSeconds() > 0) {
-                dailyStudyTimeSeconds += session.durationSeconds();
-            }
         }
+
+        int dailyStudyTimeSeconds = studySessionRepository.sumDurationSecondsBetween(
+                todayStart, todayEndExclusive, languageFilter);
 
         // Nếu chưa có bản ghi study_sessions trong ngày nhưng đã có lượt ôn tập, ước lượng thời lượng từ response_time_ms
         if (dailyStudyTimeSeconds == 0 && todayResponseTimeMs > 0) {

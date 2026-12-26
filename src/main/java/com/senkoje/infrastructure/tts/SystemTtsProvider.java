@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Nhà cung cấp TTS sử dụng bộ tổng hợp giọng nói sẵn có của hệ điều hành thông qua ProcessBuilder:
@@ -50,6 +51,8 @@ public class SystemTtsProvider implements TtsService {
 
     private final OsFamily osFamily;
     private final ProcessRunner processRunner;
+    // Bộ nhớ đệm an toàn đa luồng lưu danh sách giọng đọc theo từng ngôn ngữ để tránh gọi PowerShell lặp lại
+    private final Map<TargetLanguage, List<TtsVoice>> voiceCache = new ConcurrentHashMap<>();
 
     /**
      * Khởi tạo nhà cung cấp SystemTtsProvider với hệ điều hành hiện tại và DefaultProcessRunner.
@@ -88,6 +91,15 @@ public class SystemTtsProvider implements TtsService {
     @Override
     public List<TtsVoice> listVoices(TargetLanguage language) {
         Objects.requireNonNull(language, "language must not be null");
+        return voiceCache.computeIfAbsent(language, this::probeVoices);
+    }
+
+    @Override
+    public void invalidateVoiceCache() {
+        voiceCache.clear();
+    }
+
+    private List<TtsVoice> probeVoices(TargetLanguage language) {
         return switch (osFamily) {
             case WINDOWS -> listWindowsVoices(language);
             case MACOS -> listMacVoices(language);

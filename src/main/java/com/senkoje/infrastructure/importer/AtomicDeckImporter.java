@@ -300,7 +300,8 @@ public class AtomicDeckImporter {
             ps.setDouble(3, 0.0);
             ps.setDouble(4, 0.0);
             ps.setNull(5, Types.INTEGER);
-            ps.setString(6, now.toString());
+            // Giữ due_at là NULL cho thẻ NEW để đồng nhất với ReviewState.initialNew(...)
+            ps.setNull(6, Types.VARCHAR);
             ps.setNull(7, Types.VARCHAR);
             ps.setDouble(8, 0.0);
             ps.setDouble(9, 0.0);

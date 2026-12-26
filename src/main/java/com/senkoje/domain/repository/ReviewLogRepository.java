@@ -1,6 +1,7 @@
 package com.senkoje.domain.repository;
 
 import com.senkoje.domain.model.ReviewLog;
+import com.senkoje.domain.model.TargetLanguage;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
@@ -50,6 +51,20 @@ public interface ReviewLogRepository {
      * @return danh sách nhật ký ôn tập trong khoảng thời gian
      */
     List<ReviewLog> findByReviewedAtBetween(Instant startInclusive, Instant endInclusive);
+
+    /**
+     * Lấy toàn bộ nhật ký ôn tập trong một khoảng thời gian xác định, lọc theo ngôn ngữ mục tiêu của bộ thẻ.
+     *
+     * @param startInclusive thời điểm bắt đầu (bao gồm)
+     * @param endInclusive thời điểm kết thúc (bao gồm)
+     * @param language ngôn ngữ mục tiêu cần lọc (JA hoặc EN)
+     * @return danh sách nhật ký ôn tập khớp ngôn ngữ trong khoảng thời gian
+     */
+    List<ReviewLog> findByReviewedAtBetweenAndLanguage(
+            Instant startInclusive,
+            Instant endInclusive,
+            TargetLanguage language
+    );
 
     /**
      * Đếm số lượt giới thiệu thẻ mới (trạng thái trước ôn tập là NEW) của một bộ thẻ trong khoảng thời gian.

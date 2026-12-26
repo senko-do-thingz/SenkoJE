@@ -189,6 +189,16 @@ public class TtsManager {
     }
 
     /**
+     * Xóa bộ nhớ đệm danh sách giọng đọc trên toàn bộ các nhà cung cấp TTS
+     * để phát hiện các giọng đọc hệ điều hành vừa cài thêm mà không cần khởi động lại ứng dụng.
+     */
+    public void invalidateVoiceCache() {
+        systemProvider.invalidateVoiceCache();
+        bundledProvider.invalidateVoiceCache();
+        unsupportedProvider.invalidateVoiceCache();
+    }
+
+    /**
      * Dừng mọi tiến trình phát âm đang chạy trên tất cả nhà cung cấp.
      */
     public void stop() {

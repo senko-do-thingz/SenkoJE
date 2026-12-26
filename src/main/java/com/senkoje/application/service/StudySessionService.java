@@ -15,6 +15,7 @@ import com.senkoje.domain.model.Deck;
 import com.senkoje.domain.model.ReviewRating;
 import com.senkoje.domain.model.ReviewState;
 import com.senkoje.domain.model.StudySession;
+import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.domain.repository.StudySessionRepository;
 import java.time.Clock;
 import java.time.Duration;
@@ -78,8 +79,19 @@ public class StudySessionService {
      * @return ảnh chụp trạng thái ban đầu của phiên học vừa tạo
      */
     public StudySessionSnapshot startSession(Long deckId) {
+        return startSession(deckId, null);
+    }
+
+    /**
+     * Bắt đầu một phiên học mới cho một bộ thẻ cụ thể hoặc toàn bộ các bộ thẻ thuộc một ngôn ngữ mục tiêu.
+     *
+     * @param deckId mã bộ thẻ cần học (null để gom thẻ từ tất cả bộ thẻ khớp languageFilter)
+     * @param languageFilter ngôn ngữ mục tiêu dùng để cô lập phiên học toàn bộ bộ thẻ (null để lấy mọi ngôn ngữ)
+     * @return ảnh chụp trạng thái ban đầu của phiên học vừa tạo
+     */
+    public StudySessionSnapshot startSession(Long deckId, TargetLanguage languageFilter) {
         Instant now = clock.instant();
-        List<ReviewState> dueQueue = buildInitialQueue(deckId, now);
+        List<ReviewState> dueQueue = buildInitialQueue(deckId, languageFilter, now);
 
         boolean emptyQueue = dueQueue.isEmpty();
         StudySession created = studySessionRepository.create(new StudySession(
@@ -267,18 +279,29 @@ public class StudySessionService {
      * @return số lượng thẻ sẵn sàng đưa vào phiên học
      */
     public int countAvailableStudyCards(Long deckId) {
-        return buildInitialQueue(deckId, clock.instant()).size();
+        return countAvailableStudyCards(deckId, null);
     }
 
-    private List<ReviewState> buildInitialQueue(Long deckId, Instant now) {
+    /**
+     * Đếm số thẻ đến hạn và thẻ mới sẵn sàng học trong ngày hiện tại theo bộ thẻ hoặc ngôn ngữ mục tiêu.
+     *
+     * @param deckId mã bộ thẻ (null để tính tổng trên các bộ thẻ khớp languageFilter)
+     * @param languageFilter ngôn ngữ mục tiêu khi deckId là null (null để tính tất cả ngôn ngữ)
+     * @return số lượng thẻ sẵn sàng đưa vào phiên học
+     */
+    public int countAvailableStudyCards(Long deckId, TargetLanguage languageFilter) {
+        return buildInitialQueue(deckId, languageFilter, clock.instant()).size();
+    }
+
+    private List<ReviewState> buildInitialQueue(Long deckId, TargetLanguage languageFilter, Instant now) {
         if (deckId != null) {
             deckService.getDeck(deckId)
                     .orElseThrow(() -> new IllegalArgumentException("Deck not found: " + deckId));
             return reviewService.getDueStudyQueue(deckId, now);
         }
 
-        // Khi học toàn bộ bộ thẻ, gom hàng đợi theo từng bộ thẻ và giữ nguyên thứ tự ưu tiên của ReviewService
-        List<Deck> decks = deckService.searchDecks(null, null, null);
+        // Khi học toàn bộ bộ thẻ, lọc theo ngôn ngữ đang học (nếu có) và giữ nguyên thứ tự ưu tiên của ReviewService
+        List<Deck> decks = deckService.searchDecks(null, languageFilter, null);
         Map<Long, ReviewState> uniqueQueue = new LinkedHashMap<>();
         for (Deck deck : decks) {
             for (ReviewState item : reviewService.getDueStudyQueue(deck.id(), now)) {

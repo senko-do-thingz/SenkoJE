@@ -31,6 +31,13 @@ public interface TtsService {
     List<TtsVoice> listVoices(TargetLanguage language);
 
     /**
+     * Xóa bộ nhớ đệm danh sách giọng đọc (nếu có) để dò tìm lại giọng đọc hệ điều hành mới cài đặt.
+     */
+    default void invalidateVoiceCache() {
+        // Mặc định không làm gì đối với các nhà cung cấp không sử dụng bộ nhớ đệm giọng đọc
+    }
+
+    /**
      * Thực hiện phát âm văn bản ngoại tuyến theo yêu cầu.
      *
      * @param request yêu cầu phát âm gồm nội dung, ngôn ngữ, tốc độ và giọng ưu tiên

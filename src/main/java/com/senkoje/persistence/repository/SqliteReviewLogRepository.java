@@ -3,6 +3,7 @@ package com.senkoje.persistence.repository;
 import com.senkoje.domain.model.CardState;
 import com.senkoje.domain.model.ReviewLog;
 import com.senkoje.domain.model.ReviewRating;
+import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.domain.repository.ReviewLogRepository;
 import com.senkoje.persistence.sqlite.SqliteConnectionManager;
 import com.senkoje.persistence.sqlite.SqliteTransactionExecutor;
@@ -205,6 +206,45 @@ public class SqliteReviewLogRepository implements ReviewLogRepository {
             try (PreparedStatement ps = connection.prepareStatement(sql)) {
                 ps.setString(1, startInclusive.toString());
                 ps.setString(2, endInclusive.toString());
+                try (ResultSet rs = ps.executeQuery()) {
+                    while (rs.next()) {
+                        logs.add(mapReviewLog(rs));
+                    }
+                }
+            }
+            return logs;
+        });
+    }
+
+    @Override
+    public List<ReviewLog> findByReviewedAtBetweenAndLanguage(
+            Instant startInclusive,
+            Instant endInclusive,
+            TargetLanguage language
+    ) {
+        Objects.requireNonNull(startInclusive, "startInclusive must not be null");
+        Objects.requireNonNull(endInclusive, "endInclusive must not be null");
+        Objects.requireNonNull(language, "language must not be null");
+        // Liên kết cards và decks để chỉ lấy nhật ký ôn tập thuộc ngôn ngữ mục tiêu đang chọn
+        String sql = """
+                SELECT rl.id, rl.card_id, rl.session_id, rl.rating, rl.reviewed_at, rl.response_time_ms,
+                       rl.previous_state, rl.next_state, rl.previous_stability, rl.next_stability,
+                       rl.previous_difficulty, rl.next_difficulty, rl.elapsed_days, rl.scheduled_days,
+                       rl.algorithm_version, rl.parameter_version
+                FROM review_logs rl
+                INNER JOIN cards c ON c.id = rl.card_id
+                INNER JOIN decks d ON d.id = c.deck_id
+                WHERE d.target_language = ?
+                  AND rl.reviewed_at >= ?
+                  AND rl.reviewed_at <= ?
+                ORDER BY rl.reviewed_at ASC, rl.id ASC
+                """;
+        return transactionExecutor.executeRead("find review logs by date range and language", connection -> {
+            List<ReviewLog> logs = new ArrayList<>();
+            try (PreparedStatement ps = connection.prepareStatement(sql)) {
+                ps.setString(1, language.name());
+                ps.setString(2, startInclusive.toString());
+                ps.setString(3, endInclusive.toString());
                 try (ResultSet rs = ps.executeQuery()) {
                     while (rs.next()) {
                         logs.add(mapReviewLog(rs));

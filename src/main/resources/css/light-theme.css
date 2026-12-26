@@ -3762,3 +3762,140 @@
     -fx-border-color: #EC4899;
     -fx-text-fill: #9D174D;
 }
+
+/* Hộp thoại thêm nhanh nhiều thẻ (Multi-Row Quick Card Editor - Chế độ sáng) */
+.bulk-editor-root {
+    -fx-background-color: -senko-bg-app;
+}
+
+.bulk-editor-controls-panel {
+    -fx-background-color: -senko-bg-surface;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 12 14 12 14;
+}
+
+.bulk-editor-field-label {
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+.bulk-editor-grid-card {
+    -fx-background-color: -senko-bg-surface;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+}
+
+.bulk-editor-header-row {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: transparent transparent -senko-border-strong transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-background-radius: 12 12 0 0;
+    -fx-padding: 9 18 9 18;
+}
+
+.bulk-editor-header-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.bulk-editor-scroll,
+.bulk-editor-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+
+.bulk-editor-scroll .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 10;
+    -fx-padding: 4 2 4 0;
+}
+
+.bulk-editor-row {
+    -fx-background-color: #FCFAFE;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-padding: 6 8 6 8;
+}
+
+.bulk-editor-row:hover {
+    -fx-background-color: #FFF7FA;
+    -fx-border-color: #F4B4CE;
+}
+
+.bulk-editor-row-error,
+.bulk-editor-row-error:hover {
+    -fx-background-color: #FFF1F2;
+    -fx-border-color: #E11D48;
+}
+
+.bulk-editor-index-badge {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: -senko-border-strong;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-text-fill: -senko-text-secondary;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER;
+}
+
+.bulk-editor-input {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: -senko-text-primary;
+    -fx-prompt-text-fill: -senko-text-muted;
+    -fx-border-color: -senko-border-strong;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 6 9 6 9;
+    -fx-font-size: 13px;
+}
+
+.bulk-editor-input:focused {
+    -fx-border-color: #EC4899;
+    -fx-background-color: #FFFFFF;
+}
+
+.bulk-editor-field-error,
+.bulk-editor-field-error:focused {
+    -fx-border-color: #E11D48;
+    -fx-border-width: 1.5;
+    -fx-background-color: #FFF5F6;
+}
+
+.bulk-editor-delete-btn {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 5;
+    -fx-cursor: hand;
+}
+
+.bulk-editor-delete-btn:hover {
+    -fx-background-color: #FFE4E6;
+    -fx-border-color: #FDA4AF;
+}
+
+.bulk-editor-delete-btn:hover .vector-icon {
+    -fx-stroke: #BE123C;
+}
+
+.bulk-editor-footer {
+    -fx-padding: 4 0 0 0;
+}
+
+.bulk-editor-saving-indicator {
+    -fx-progress-color: -senko-accent;
+}

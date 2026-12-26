@@ -17,6 +17,7 @@ import com.senkoje.presentation.theme.VectorIconHelper;
 import com.senkoje.presentation.theme.VectorIconHelper.Icon;
 import com.senkoje.presentation.util.BackgroundTaskExecutor;
 import com.senkoje.presentation.util.DialogHelper;
+import com.senkoje.presentation.view.MultiRowCardEditorDialog;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -489,6 +490,12 @@ public class DeckLibraryController implements RefreshableView {
     }
 
     private ContextMenu createDeckOverflowMenu(Deck deck) {
+        MenuItem bulkAddItem = new MenuItem(
+                localizationManager.get("decks.action.bulkAddCards"),
+                VectorIconHelper.createIcon(Icon.PLUS, 14.0)
+        );
+        bulkAddItem.setOnAction(event -> handleBulkAddCards(deck));
+
         MenuItem settingsItem = new MenuItem(
                 localizationManager.get("decks.action.settings"),
                 VectorIconHelper.createIcon(Icon.SETTINGS, 14.0)
@@ -515,6 +522,8 @@ public class DeckLibraryController implements RefreshableView {
         deleteItem.setOnAction(event -> handleDeleteDeck(deck));
 
         ContextMenu menu = new ContextMenu(
+                bulkAddItem,
+                new SeparatorMenuItem(),
                 settingsItem,
                 editItem,
                 duplicateItem,
@@ -524,6 +533,34 @@ public class DeckLibraryController implements RefreshableView {
         menu.getStyleClass().add("senko-context-menu");
         MotionHelper.installSmoothContextMenu(menu);
         return menu;
+    }
+
+    // Mở hộp thoại thêm nhanh nhiều thẻ với bộ thẻ hiện tại được chọn sẵn
+    private void handleBulkAddCards(Deck deck) {
+        TargetLanguage activeLang = appSettingsService == null ? null : appSettingsService.getLearningLanguage();
+        backgroundTaskExecutor.runAsync(() -> {
+            List<Deck> allDecks = deckService.listAllDecks();
+            if (activeLang == null) {
+                return allDecks;
+            }
+            List<Deck> filtered = allDecks.stream()
+                    .filter(item -> item.targetLanguage() == activeLang)
+                    .toList();
+            return filtered.isEmpty() ? List.of(deck) : filtered;
+        }, decks -> MultiRowCardEditorDialog.showAndWait(
+                getWindow(),
+                decks,
+                deck.id(),
+                activeLang,
+                cardService,
+                localizationManager,
+                themeManager,
+                backgroundTaskExecutor
+        ).ifPresent(createdCount -> {
+            if (createdCount > 0) {
+                refresh();
+            }
+        }), this::showError);
     }
 
     private void handleRenameDeck(Deck deck) {

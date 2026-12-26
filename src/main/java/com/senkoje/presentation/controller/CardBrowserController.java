@@ -26,6 +26,7 @@ import com.senkoje.presentation.theme.VectorIconHelper.Icon;
 import com.senkoje.presentation.util.BackgroundTaskExecutor;
 import com.senkoje.presentation.util.DialogHelper;
 import com.senkoje.presentation.view.KanjiDetailDialog;
+import com.senkoje.presentation.view.MultiRowCardEditorDialog;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -108,6 +109,8 @@ public class CardBrowserController implements RefreshableView {
     private Label titleLabel;
     @FXML
     private Label subtitleLabel;
+    @FXML
+    private Button bulkAddButton;
     @FXML
     private Button newCardButton;
 
@@ -241,6 +244,10 @@ public class CardBrowserController implements RefreshableView {
 
     @FXML
     private void initialize() {
+        if (bulkAddButton != null) {
+            bulkAddButton.setGraphic(VectorIconHelper.createIcon(Icon.CARD_BROWSER, 15.0));
+            MotionHelper.installTactileFeedback(bulkAddButton);
+        }
         newCardButton.setGraphic(VectorIconHelper.createIcon(Icon.PLUS, 15.0, "vector-icon-white"));
         editButton.setGraphic(VectorIconHelper.createIcon(Icon.EDIT, 14.0));
         toggleSuspendButton.setGraphic(VectorIconHelper.createIcon(Icon.PAUSE, 14.0));
@@ -264,6 +271,36 @@ public class CardBrowserController implements RefreshableView {
             Card selected = cardsTable.getSelectionModel().getSelectedItem();
             if (selected != null) {
                 loadCardPreview(selected);
+            }
+        });
+    }
+
+    @FXML
+    private void handleBulkCreateCards() {
+        if (cachedDecks.isEmpty()) {
+            DialogHelper.showInfo(
+                    getWindow(),
+                    localizationManager.get("common.info"),
+                    localizationManager.get("cards.noDecksWarning"),
+                    themeManager
+            );
+            return;
+        }
+        DeckFilterOption selectedFilter = deckFilterBox == null ? null : deckFilterBox.getValue();
+        Long preselectedDeckId = selectedFilter == null ? null : selectedFilter.deckId();
+        TargetLanguage activeLang = appSettingsService == null ? null : appSettingsService.getLearningLanguage();
+        MultiRowCardEditorDialog.showAndWait(
+                getWindow(),
+                cachedDecks,
+                preselectedDeckId,
+                activeLang,
+                cardService,
+                localizationManager,
+                themeManager,
+                backgroundTaskExecutor
+        ).ifPresent(createdCount -> {
+            if (createdCount > 0) {
+                loadCards();
             }
         });
     }
@@ -461,6 +498,9 @@ public class CardBrowserController implements RefreshableView {
     private void bindLocalizedLabels() {
         localizationManager.bind(titleLabel, "cards.title");
         localizationManager.bind(subtitleLabel, "cards.subtitle");
+        if (bulkAddButton != null) {
+            localizationManager.bind(bulkAddButton, "cards.action.bulkAdd");
+        }
         localizationManager.bind(newCardButton, "cards.action.new");
 
         localizationManager.bindPrompt(searchField, "cards.search.prompt");

@@ -28,7 +28,7 @@
 
             <VBox fx:id="launcherFocusCard" styleClass="card-panel, study-launcher-card"
                   spacing="12" maxWidth="760">
-                <!-- Thanh chọn chế độ học chính (Ôn tập FSRS-6 | Thẻ tự do | Học thích ứng | Kiểm tra) -->
+                <!-- Thanh chọn chế độ học chính (Ôn tập FSRS-6 | Thẻ tự do | Học thích ứng | Kiểm tra | Ghép cặp) -->
                 <HBox fx:id="studyModeBar" styleClass="segmented-mode-bar" spacing="4" alignment="CENTER">
                     <ToggleButton fx:id="fsrsReviewModeButton" styleClass="segmented-mode-pill"
                                   HBox.hgrow="ALWAYS" maxWidth="Infinity" selected="true"/>
@@ -39,8 +39,7 @@
                     <ToggleButton fx:id="testModeButton" styleClass="segmented-mode-pill"
                                   HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
                     <ToggleButton fx:id="matchModeButton" styleClass="segmented-mode-pill"
-                                  HBox.hgrow="ALWAYS" maxWidth="Infinity"
-                                  visible="false" managed="false"/>
+                                  HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
                 </HBox>
 
                 <!-- Thanh chuyển phụ cho FSRS-6 (Thẻ ghi nhớ | Luyện gõ / Nghe chép) giữ tương thích ngược -->

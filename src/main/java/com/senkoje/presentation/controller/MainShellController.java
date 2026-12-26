@@ -251,6 +251,7 @@ public class MainShellController {
         }
         LoadedView view = loadedViews.computeIfAbsent(section, this::loadSectionView);
         ensureLearnModeRegistered(view);
+        ensureMatchModeRegistered(view);
         if (cursorAmbientAura != null) {
             contentHost.getChildren().setAll(cursorAmbientAura, view.node());
         } else {
@@ -316,6 +317,31 @@ public class MainShellController {
         });
     }
 
+    private void ensureMatchModeRegistered(LoadedView view) {
+        if (view == null || !(view.controller() instanceof StudyWorkspaceController studyController)) {
+            return;
+        }
+        if (studyController.isPracticeModeRegistered(PracticeMode.MATCH)) {
+            return;
+        }
+        // Đăng ký bộ khởi chạy Chế độ Ghép cặp tính giờ vào bộ định tuyến Không gian ôn tập
+        studyController.registerPracticeMode(PracticeMode.MATCH, (request, onReturnToLauncher) -> {
+            com.senkoje.presentation.controller.study.MatchModeController matchController =
+                    new com.senkoje.presentation.controller.study.MatchModeController(
+                            container.getPracticeSessionService(),
+                            container.getDeckService(),
+                            localizationManager,
+                            container.getThemeManager(),
+                            container.getBackgroundTaskExecutor(),
+                            container.getClock(),
+                            onReturnToLauncher
+                    );
+            loadFxml("/fxml/study-match-pane.fxml", matchController);
+            matchController.startSession(request);
+            return matchController;
+        });
+    }
+
     /**
      * Chuyển đến Không gian ôn tập và bắt đầu ngay phiên học FSRS-6 cho bộ thẻ được chọn.
      *
@@ -365,7 +391,17 @@ public class MainShellController {
                             () -> navigateTo(NavigationSection.DECKS),
                             this::openStudyForDeck
                     );
-                    return loadFxml("/fxml/deck-detail-view.fxml", detailController);
+                    LoadedView loaded = loadFxml("/fxml/deck-detail-view.fxml", detailController);
+                    // Gắn ô khởi chạy thứ 5 (Ghép cặp tính giờ) vào màn hình Chi tiết bộ thẻ
+                    detailController.registerExtraModeTile(
+                            PracticeMode.MATCH,
+                            "practice.match.deckTile.title",
+                            "practice.match.deckTile.subtitle",
+                            Icon.SHUFFLE,
+                            "vector-icon-amber",
+                            "kpi-icon-amber"
+                    );
+                    return loaded;
                 }
         );
         if (cursorAmbientAura != null) {

@@ -960,6 +960,10 @@ public class StudyWorkspaceController implements RefreshableView {
             showQueueMessage(localizationManager.get(emptyKey));
             startSessionButton.setText(localizationManager.get("study.launcher.start"));
             startSessionButton.setDisable(true);
+        } else if (selectedPracticeMode == PracticeMode.MATCH && readyCount < 2) {
+            showQueueMessage(localizationManager.get("practice.match.minCardsRequired"));
+            startSessionButton.setText(localizationManager.get("study.launcher.start"));
+            startSessionButton.setDisable(true);
         } else {
             hideQueueMessage();
             startSessionButton.setText(localizationManager.get("study.launcher.startWithCount", readyCount));
@@ -1146,6 +1150,10 @@ public class StudyWorkspaceController implements RefreshableView {
         applyPracticeModePillState(freeFlashcardModeButton, PracticeMode.FREE_FLASHCARD, "study.mode.freeFlashcard");
         applyPracticeModePillState(learnModeButton, PracticeMode.LEARN, "study.mode.learn");
         applyPracticeModePillState(testModeButton, PracticeMode.TEST, "study.mode.test");
+        if (matchModeButton != null) {
+            matchModeButton.setVisible(true);
+            matchModeButton.setManaged(true);
+        }
         applyPracticeModePillState(matchModeButton, PracticeMode.MATCH, "study.mode.match");
     }
 

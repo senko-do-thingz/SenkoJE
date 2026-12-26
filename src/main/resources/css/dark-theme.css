@@ -2566,6 +2566,312 @@
     -fx-stroke: #FB7185;
 }
 
+/* Chế độ Học thích ứng (Learn Mode) - Chế độ tối */
+.learn-mode-badge {
+    -fx-background-color: rgba(192, 132, 252, 0.20);
+    -fx-border-color: rgba(192, 132, 252, 0.50);
+    -fx-border-width: 1;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 3 11 3 11;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #E9D5FF;
+}
+
+.learn-mode-progress-track {
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+    -fx-background-radius: 999;
+    -fx-min-height: 8;
+    -fx-pref-height: 8;
+    -fx-max-height: 8;
+}
+
+.learn-mode-progress-mastered {
+    -fx-background-color: #34D399;
+    -fx-background-radius: 999 0 0 999;
+}
+
+.learn-mode-progress-mastered-full {
+    -fx-background-color: #34D399;
+    -fx-background-radius: 999;
+}
+
+.learn-mode-progress-familiar {
+    -fx-background-color: #A78BFA;
+    -fx-background-radius: 0 999 999 0;
+}
+
+.learn-mode-progress-familiar-only {
+    -fx-background-color: #A78BFA;
+    -fx-background-radius: 999;
+}
+
+.learn-mode-progress-unseen {
+    -fx-background-color: transparent;
+}
+
+.learn-mode-toggle-button {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-text-fill: -senko-text-secondary;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-padding: 6 12 6 12;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.learn-mode-toggle-button:hover {
+    -fx-border-color: rgba(192, 132, 252, 0.55);
+    -fx-text-fill: -senko-text-primary;
+}
+
+.learn-mode-toggle-button:selected {
+    -fx-background-color: rgba(192, 132, 252, 0.22);
+    -fx-border-color: #C084FC;
+    -fx-text-fill: #F3E8FF;
+    -fx-font-weight: bold;
+}
+
+.learn-mode-toggle-button:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.learn-mode-options-bar {
+    -fx-background-color: rgba(24, 20, 38, 0.86);
+    -fx-border-color: rgba(192, 132, 252, 0.26);
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 10 14 10 14;
+}
+
+.learn-mode-audio-fallback {
+    -fx-background-color: rgba(245, 158, 11, 0.16);
+    -fx-border-color: rgba(251, 191, 36, 0.48);
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 9 14 9 14;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #FDE68A;
+}
+
+.learn-mode-stage-card {
+    -fx-background-color: -senko-bg-surface;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 18;
+    -fx-background-radius: 18;
+    -fx-padding: 24 28 24 28;
+    -fx-effect: dropshadow(gaussian, rgba(8, 5, 18, 0.40), 20, 0, 0, 8);
+}
+
+.learn-mode-step-badge {
+    -fx-background-color: rgba(192, 132, 252, 0.16);
+    -fx-border-color: rgba(192, 132, 252, 0.36);
+    -fx-border-width: 1;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 3 12 3 12;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #DDD6FE;
+}
+
+.learn-mode-prompt-term {
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-smoothing-type: gray;
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.learn-mode-prompt-long {
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-smoothing-type: gray;
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.learn-mode-prompt-reading {
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-smoothing-type: gray;
+    -fx-font-size: 16px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #C084FC;
+}
+
+.learn-mode-prompt-secondary {
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-smoothing-type: gray;
+    -fx-font-size: 14px;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+.learn-mode-audio-hero {
+    -fx-background-color: rgba(192, 132, 252, 0.12);
+    -fx-border-color: rgba(192, 132, 252, 0.35);
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 14 20 14 20;
+}
+
+.learn-mode-speaking-pill {
+    -fx-background-color: rgba(52, 211, 153, 0.18);
+    -fx-border-color: rgba(52, 211, 153, 0.45);
+    -fx-border-width: 1;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 3 11 3 11;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #6EE7B7;
+}
+
+.learn-mode-option-btn {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: -senko-border-strong;
+    -fx-border-width: 1.2;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 12 16 12 16;
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-smoothing-type: gray;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -senko-text-primary;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+}
+
+.learn-mode-option-btn:hover {
+    -fx-border-color: #C084FC;
+    -fx-background-color: rgba(192, 132, 252, 0.12);
+}
+
+.learn-mode-option-btn:disabled {
+    -fx-opacity: 0.88;
+}
+
+.learn-mode-option-correct {
+    -fx-background-color: rgba(16, 185, 129, 0.22);
+    -fx-border-color: #34D399;
+    -fx-border-width: 1.6;
+    -fx-text-fill: #D1FAE5;
+    -fx-opacity: 1.0;
+}
+
+.learn-mode-option-wrong {
+    -fx-background-color: rgba(244, 63, 94, 0.22);
+    -fx-border-color: #FB7185;
+    -fx-border-width: 1.6;
+    -fx-text-fill: #FFE4E6;
+    -fx-opacity: 1.0;
+}
+
+.learn-mode-feedback-box {
+    -fx-border-width: 1.2;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 13 16 13 16;
+}
+
+.learn-mode-feedback-correct {
+    -fx-background-color: rgba(16, 185, 129, 0.14);
+    -fx-border-color: rgba(52, 211, 153, 0.48);
+}
+
+.learn-mode-feedback-correct .learn-mode-feedback-title {
+    -fx-text-fill: #6EE7B7;
+    -fx-font-weight: bold;
+    -fx-font-size: 14.5px;
+}
+
+.learn-mode-feedback-incorrect {
+    -fx-background-color: rgba(244, 63, 94, 0.14);
+    -fx-border-color: rgba(251, 113, 133, 0.50);
+}
+
+.learn-mode-feedback-incorrect .learn-mode-feedback-title {
+    -fx-text-fill: #FDA4AF;
+    -fx-font-weight: bold;
+    -fx-font-size: 14.5px;
+}
+
+.learn-mode-feedback-diff {
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-size: 13px;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.learn-mode-retry-box {
+    -fx-background-color: rgba(255, 255, 255, 0.04);
+    -fx-border-color: rgba(251, 113, 133, 0.36);
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 10 12 10 12;
+}
+
+.learn-mode-retry-error {
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #FDA4AF;
+}
+
+.learn-mode-selfcheck-answer {
+    -fx-background-color: rgba(192, 132, 252, 0.09);
+    -fx-border-color: rgba(192, 132, 252, 0.30);
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 14 16 14 16;
+}
+
+.learn-mode-handoff-box {
+    -fx-background-color: rgba(192, 132, 252, 0.12);
+    -fx-border-color: rgba(192, 132, 252, 0.42);
+    -fx-border-width: 1.2;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 14 18 14 18;
+}
+
+.learn-mode-handoff-result {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #6EE7B7;
+}
+
+.learn-mode-summary-row {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 9 13 9 13;
+}
+
+.learn-mode-stage-pill-mastered {
+    -fx-background-color: rgba(52, 211, 153, 0.18);
+    -fx-border-color: rgba(52, 211, 153, 0.45);
+    -fx-text-fill: #6EE7B7;
+}
+
+.learn-mode-stage-pill-familiar {
+    -fx-background-color: rgba(192, 132, 252, 0.18);
+    -fx-border-color: rgba(192, 132, 252, 0.45);
+    -fx-text-fill: #E9D5FF;
+}
+
 /* Layout 1: Nút 3 chấm và menu nổi thao tác phụ cho Thư viện bộ thẻ */
 .deck-overflow-button {
     -fx-background-color: rgba(255, 255, 255, 0.04);

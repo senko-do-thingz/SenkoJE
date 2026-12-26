@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane fx:id="learnRootPane"
+           xmlns="http://javafx.com/javafx/25"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.senkoje.presentation.controller.study.LearnModeController"
+           styleClass="study-workspace-root">
+
+    <!-- Trạng thái đang tải dữ liệu bộ thẻ và tiến độ vòng Học trên luồng nền -->
+    <VBox fx:id="learnLoadingBox" styleClass="screen-container" spacing="12" alignment="CENTER"
+          visible="false" managed="false">
+        <ProgressIndicator maxWidth="38" maxHeight="38"/>
+        <Label fx:id="learnLoadingLabel" styleClass="section-title"/>
+    </VBox>
+
+    <!-- Trạng thái rỗng khi phạm vi lọc hiện tại không có thẻ phù hợp -->
+    <VBox fx:id="learnEmptyBox" styleClass="screen-container" spacing="16" alignment="CENTER"
+          visible="false" managed="false">
+        <VBox styleClass="card-panel" spacing="12" maxWidth="560" alignment="CENTER">
+            <Label fx:id="learnEmptyTitleLabel" styleClass="screen-title" textAlignment="CENTER" wrapText="true"/>
+            <Label fx:id="learnEmptyDescriptionLabel" styleClass="screen-subtitle" textAlignment="CENTER" wrapText="true"/>
+            <HBox spacing="10" alignment="CENTER">
+                <Button fx:id="learnEmptyResetButton" styleClass="secondary-button"
+                        visible="false" managed="false" onAction="#handleResetLearnProgress"/>
+                <Button fx:id="learnEmptyBackButton" styleClass="primary-button"
+                        onAction="#handleCloseSession"/>
+            </HBox>
+        </VBox>
+    </VBox>
+
+    <!-- Không gian Học thích ứng chính theo từng vòng -->
+    <VBox fx:id="learnActivePane" styleClass="study-active-container" spacing="12"
+          visible="false" managed="false">
+
+        <!-- Thanh tiêu đề phiên hai tầng + thanh tiến độ phân đoạn (Đã nắm / Đã quen) -->
+        <VBox styleClass="study-topbar" spacing="9">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label fx:id="learnDeckTitleLabel" styleClass="section-title" minWidth="-Infinity"/>
+                <Label fx:id="learnModeBadgeLabel" styleClass="learn-mode-badge" minWidth="-Infinity"/>
+                <Label fx:id="learnCardTypeBadgeLabel" styleClass="badge, badge-pos" minWidth="-Infinity"/>
+                <Label fx:id="learnCardLevelBadgeLabel" styleClass="badge, badge-accent" minWidth="-Infinity"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="learnRoundProgressLabel" styleClass="muted-label" minWidth="-Infinity"/>
+                <Button fx:id="learnCloseButton" styleClass="secondary-button" focusTraversable="false"
+                        minWidth="-Infinity" onAction="#handleCloseSession"/>
+            </HBox>
+
+            <!-- Thanh tiến độ phân đoạn: Đã nắm (xanh ngọc) + Đã quen (tím) + Chưa học -->
+            <VBox spacing="4">
+                <GridPane fx:id="learnSegmentedProgressBar" styleClass="learn-mode-progress-track">
+                    <columnConstraints>
+                        <ColumnConstraints fx:id="learnMasteredCol" percentWidth="0.0"/>
+                        <ColumnConstraints fx:id="learnFamiliarCol" percentWidth="0.0"/>
+                        <ColumnConstraints fx:id="learnUnseenCol" percentWidth="100.0"/>
+                    </columnConstraints>
+                    <Region fx:id="learnProgressMasteredSegment" styleClass="learn-mode-progress-mastered"
+                            GridPane.columnIndex="0" maxWidth="Infinity" maxHeight="Infinity"/>
+                    <Region fx:id="learnProgressFamiliarSegment" styleClass="learn-mode-progress-familiar"
+                            GridPane.columnIndex="1" maxWidth="Infinity" maxHeight="Infinity"/>
+                    <Region fx:id="learnProgressUnseenSegment" styleClass="learn-mode-progress-unseen"
+                            GridPane.columnIndex="2" maxWidth="Infinity" maxHeight="Infinity"/>
+                </GridPane>
+                <Label fx:id="learnProgressLegendLabel" styleClass="muted-label"/>
+            </VBox>
+
+            <!-- Hàng nút thao tác nhanh: Hiện cách đọc (TẮT mặc định), Gắn sao, Nghe lại + Tốc độ, Tùy chọn -->
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <ToggleButton fx:id="learnShowReadingButton" styleClass="learn-mode-toggle-button"
+                              focusTraversable="false" minWidth="-Infinity" selected="false"
+                              onAction="#handleToggleShowReading"/>
+                <Button fx:id="learnStarButton" styleClass="secondary-button, study-star-button"
+                        focusTraversable="false" minWidth="-Infinity" onAction="#handleToggleStarCard"/>
+                <Button fx:id="learnReplayAudioButton" styleClass="secondary-button"
+                        focusTraversable="false" minWidth="-Infinity" onAction="#handleReplayAudio"/>
+                <HBox fx:id="learnTtsSpeedHost" alignment="CENTER_LEFT"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <ToggleButton fx:id="learnOptionsButton" styleClass="learn-mode-toggle-button"
+                              focusTraversable="false" minWidth="-Infinity" selected="false"
+                              onAction="#handleToggleOptionsBar"/>
+            </HBox>
+        </VBox>
+
+        <!-- Thanh Tùy chọn mở rộng: Chiều gợi ý (cô lập JA/EN) và Tùy chọn chấm bài linh hoạt / Cloze -->
+        <VBox fx:id="learnOptionsBar" styleClass="learn-mode-options-bar" spacing="8"
+              visible="false" managed="false">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label fx:id="learnOptionsDirectionLabel" styleClass="study-config-label" minWidth="90"/>
+                <FlowPane hgap="6" vgap="6" HBox.hgrow="ALWAYS">
+                    <ToggleButton fx:id="learnDirTermToMeaningButton" styleClass="study-config-pill"
+                                  focusTraversable="false"/>
+                    <ToggleButton fx:id="learnDirMeaningToTermButton" styleClass="study-config-pill"
+                                  focusTraversable="false"/>
+                    <ToggleButton fx:id="learnDirTermToReadingButton" styleClass="study-config-pill"
+                                  focusTraversable="false"/>
+                    <ToggleButton fx:id="learnDirAudioToTermButton" styleClass="study-config-pill"
+                                  focusTraversable="false"/>
+                </FlowPane>
+            </HBox>
+            <HBox spacing="14" alignment="CENTER_LEFT">
+                <Label fx:id="learnOptionsMatchingLabel" styleClass="study-config-label" minWidth="90"/>
+                <FlowPane hgap="14" vgap="6" HBox.hgrow="ALWAYS">
+                    <CheckBox fx:id="learnAllowKanaRomajiCheckBox" selected="true" focusTraversable="false"
+                              onAction="#handleMatchingOptionsChanged"/>
+                    <CheckBox fx:id="learnIgnoreViDiacriticsCheckBox" selected="true" focusTraversable="false"
+                              onAction="#handleMatchingOptionsChanged"/>
+                    <CheckBox fx:id="learnEnableClozeCheckBox" selected="false" focusTraversable="false"
+                              onAction="#handleMatchingOptionsChanged"/>
+                </FlowPane>
+            </HBox>
+        </VBox>
+
+        <!-- Biểu ngữ dự phòng khi không tìm thấy giọng đọc TTS ngoại tuyến cho chế độ AUDIO_TO_TERM -->
+        <Label fx:id="learnAudioFallbackBanner" styleClass="learn-mode-audio-fallback"
+               wrapText="true" visible="false" managed="false"/>
+
+        <!-- Thông báo trạng thái phát âm hoặc thao tác tạm thời -->
+        <Label fx:id="learnStatusBannerLabel" styleClass="study-status-banner"
+               wrapText="true" visible="false" managed="false"/>
+
+        <!-- Vùng nội dung câu hỏi chính có thể cuộn mượt ở 1280x720 -->
+        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="study-card-scroll">
+            <VBox alignment="TOP_CENTER" spacing="14" fillWidth="true">
+                <VBox fx:id="learnStageCard" styleClass="learn-mode-stage-card" spacing="16"
+                      maxWidth="740" alignment="CENTER">
+
+                    <!-- Phần đầu câu hỏi: huy hiệu giai đoạn, hướng dẫn, thuật ngữ, cách đọc ẩn mặc định -->
+                    <VBox spacing="8" alignment="CENTER" fillWidth="true">
+                        <Label fx:id="learnStepBadgeLabel" styleClass="learn-mode-step-badge"/>
+                        <Label fx:id="learnPromptCueLabel" styleClass="study-template-cue"
+                               wrapText="true" textAlignment="CENTER"/>
+                        <Label fx:id="learnPromptMainLabel" styleClass="learn-mode-prompt-term"
+                               wrapText="true" textAlignment="CENTER" minHeight="-Infinity"/>
+                        <Label fx:id="learnPromptReadingLabel" styleClass="learn-mode-prompt-reading"
+                               wrapText="true" textAlignment="CENTER" visible="false" managed="false"/>
+                        <Label fx:id="learnPromptSecondaryLabel" styleClass="learn-mode-prompt-secondary"
+                               wrapText="true" textAlignment="CENTER" visible="false" managed="false"
+                               minHeight="-Infinity"/>
+                    </VBox>
+
+                    <!-- Khối nghe phát âm nổi bật cho bước Nghe trước (AUDIO_TO_TERM) khi có giọng đọc TTS -->
+                    <HBox fx:id="learnAudioHeroBox" styleClass="learn-mode-audio-hero"
+                          spacing="12" alignment="CENTER" visible="false" managed="false">
+                        <Button fx:id="learnAudioHeroButton" styleClass="primary-button"
+                                focusTraversable="false" onAction="#handleReplayAudio"/>
+                        <Label fx:id="learnAudioSpeakingLabel" styleClass="learn-mode-speaking-pill"
+                               visible="false" managed="false"/>
+                        <Label fx:id="learnAudioReadyHintLabel" styleClass="muted-label" wrapText="true"/>
+                    </HBox>
+
+                    <!-- GIAI ĐOẠN 1: Lưới trắc nghiệm 2x2 kèm nút Gợi ý cách đọc và Bỏ qua -->
+                    <VBox fx:id="learnMcqSectionBox" spacing="12" fillWidth="true"
+                          visible="false" managed="false">
+                        <GridPane fx:id="learnMcqGrid" hgap="12" vgap="12">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="50.0" hgrow="ALWAYS"/>
+                                <ColumnConstraints percentWidth="50.0" hgrow="ALWAYS"/>
+                            </columnConstraints>
+                            <Button fx:id="learnMcqOption0" styleClass="learn-mode-option-btn"
+                                    maxWidth="Infinity" minHeight="62" wrapText="true" focusTraversable="false"
+                                    GridPane.columnIndex="0" GridPane.rowIndex="0"
+                                    onAction="#handleMcqOption0"/>
+                            <Button fx:id="learnMcqOption1" styleClass="learn-mode-option-btn"
+                                    maxWidth="Infinity" minHeight="62" wrapText="true" focusTraversable="false"
+                                    GridPane.columnIndex="1" GridPane.rowIndex="0"
+                                    onAction="#handleMcqOption1"/>
+                            <Button fx:id="learnMcqOption2" styleClass="learn-mode-option-btn"
+                                    maxWidth="Infinity" minHeight="62" wrapText="true" focusTraversable="false"
+                                    GridPane.columnIndex="0" GridPane.rowIndex="1"
+                                    onAction="#handleMcqOption2"/>
+                            <Button fx:id="learnMcqOption3" styleClass="learn-mode-option-btn"
+                                    maxWidth="Infinity" minHeight="62" wrapText="true" focusTraversable="false"
+                                    GridPane.columnIndex="1" GridPane.rowIndex="1"
+                                    onAction="#handleMcqOption3"/>
+                        </GridPane>
+
+                        <HBox fx:id="learnMcqActionRow" spacing="10" alignment="CENTER_RIGHT">
+                            <Button fx:id="learnMcqHintButton" styleClass="secondary-button, study-hint-button"
+                                    focusTraversable="false" onAction="#handleMcqHint"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button fx:id="learnSkipButton" styleClass="secondary-button"
+                                    focusTraversable="false" onAction="#handleSkipCurrent"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- GIAI ĐOẠN 2A: Hồi tưởng gõ đáp án (WRITTEN / READING_INPUT / AUDIO_INPUT / CLOZE) -->
+                    <VBox fx:id="learnWrittenSectionBox" spacing="10" fillWidth="true"
+                          visible="false" managed="false">
+                        <HBox spacing="8" alignment="CENTER">
+                            <TextField fx:id="learnWrittenInputField" HBox.hgrow="ALWAYS"
+                                       styleClass="study-dictation-input"
+                                       onAction="#handleSubmitWritten"/>
+                            <Button fx:id="learnWrittenHintButton" styleClass="secondary-button, study-hint-button"
+                                    focusTraversable="false" minWidth="-Infinity"
+                                    onAction="#handleWrittenHint"/>
+                            <Button fx:id="learnSubmitWrittenButton" styleClass="primary-button"
+                                    minWidth="-Infinity" onAction="#handleSubmitWritten"/>
+                        </HBox>
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label fx:id="learnWrittenHintLabel" styleClass="study-dictation-hint-label"
+                                   wrapText="true" HBox.hgrow="ALWAYS" visible="false" managed="false"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button fx:id="learnWrittenSkipButton" styleClass="secondary-button"
+                                    focusTraversable="false" onAction="#handleSkipCurrent"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- GIAI ĐOẠN 2B: Tự kiểm tra ngữ pháp (SELF_CHECK - Hợp đồng 6, không ép gõ công thức) -->
+                    <VBox fx:id="learnSelfCheckSectionBox" spacing="12" fillWidth="true" alignment="CENTER"
+                          visible="false" managed="false">
+                        <Button fx:id="learnSelfCheckRevealButton" styleClass="primary-button, study-reveal-button"
+                                focusTraversable="false" onAction="#handleRevealSelfCheck"/>
+
+                        <VBox fx:id="learnSelfCheckAnswerBox" styleClass="learn-mode-selfcheck-answer"
+                              spacing="10" fillWidth="true" visible="false" managed="false">
+                            <Label fx:id="learnSelfCheckReadingLabel" styleClass="study-back-reading"
+                                   wrapText="true" visible="false" managed="false"/>
+                            <Label fx:id="learnSelfCheckMeaningLabel" styleClass="study-back-meaning"
+                                   wrapText="true"/>
+                            <VBox fx:id="learnSelfCheckExamplesBox" spacing="6" visible="false" managed="false"/>
+                            <VBox fx:id="learnSelfCheckKanjiHost" spacing="6" visible="false" managed="false"/>
+                            <Label fx:id="learnSelfCheckHardCapLabel" styleClass="muted-label" wrapText="true"/>
+                            <HBox spacing="12" alignment="CENTER">
+                                <Button fx:id="learnSelfCheckStillLearningButton"
+                                        styleClass="study-rate-button, study-rate-again"
+                                        focusTraversable="false" onAction="#handleSelfCheckStillLearning"/>
+                                <Button fx:id="learnSelfCheckKnewItButton"
+                                        styleClass="study-rate-button, study-rate-good"
+                                        focusTraversable="false" onAction="#handleSelfCheckKnewIt"/>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+
+                    <!-- Khối phản hồi tức thì: đúng/gần đúng/sai, đối chiếu, gõ lại bắt buộc, Ghi đè và Tiếp tục -->
+                    <VBox fx:id="learnFeedbackBox" styleClass="learn-mode-feedback-box" spacing="10"
+                          fillWidth="true" visible="false" managed="false">
+                        <Label fx:id="learnFeedbackTitleLabel" styleClass="learn-mode-feedback-title" wrapText="true"/>
+                        <Label fx:id="learnFeedbackDetailLabel" styleClass="learn-mode-feedback-diff" wrapText="true"/>
+                        <Label fx:id="learnFeedbackDiffLabel" styleClass="muted-label" wrapText="true"
+                               visible="false" managed="false"/>
+                        <VBox fx:id="learnFeedbackKanjiHost" spacing="6" visible="false" managed="false"/>
+
+                        <!-- Ô gõ lại bắt buộc khi trả lời sai ở Giai đoạn 2 (có thể bỏ qua bằng Ghi đè) -->
+                        <VBox fx:id="learnRetryBox" styleClass="learn-mode-retry-box" spacing="8"
+                              visible="false" managed="false">
+                            <Label fx:id="learnRetryPromptLabel" styleClass="study-config-label" wrapText="true"/>
+                            <HBox spacing="8" alignment="CENTER_LEFT">
+                                <TextField fx:id="learnRetryInputField" HBox.hgrow="ALWAYS"
+                                           styleClass="study-dictation-input"
+                                           onAction="#handleSubmitTypoRetry"/>
+                                <Button fx:id="learnRetryCheckButton" styleClass="primary-button"
+                                        minWidth="-Infinity" onAction="#handleSubmitTypoRetry"/>
+                            </HBox>
+                            <Label fx:id="learnRetryErrorLabel" styleClass="learn-mode-retry-error"
+                                   wrapText="true" visible="false" managed="false"/>
+                        </VBox>
+
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Button fx:id="learnOverrideButton"
+                                    styleClass="secondary-button, study-override-button"
+                                    focusTraversable="false" visible="false" managed="false"
+                                    onAction="#handleOverrideCorrect"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button fx:id="learnContinueButton" styleClass="primary-button"
+                                    focusTraversable="false" onAction="#handleContinueAfterFeedback"/>
+                        </HBox>
+                    </VBox>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+
+        <!-- Dòng hướng dẫn phím tắt gọn dưới cùng -->
+        <HBox alignment="CENTER">
+            <Label fx:id="learnShortcutFooterLabel" styleClass="muted-label"/>
+        </HBox>
+    </VBox>
+
+    <!-- Màn hình tổng kết điểm dừng cuối vòng kèm bàn giao FSRS-6 an toàn (Hợp đồng 2) -->
+    <ScrollPane fx:id="learnSummaryScrollPane" fitToWidth="true" styleClass="study-card-scroll"
+                visible="false" managed="false">
+        <VBox fx:id="learnSummaryPane" styleClass="screen-container" spacing="16" alignment="TOP_CENTER">
+            <VBox styleClass="card-panel" spacing="16" maxWidth="720" alignment="CENTER">
+                <VBox spacing="6" alignment="CENTER">
+                    <Label fx:id="learnSummaryBadgeLabel" styleClass="learn-mode-badge"/>
+                    <Label fx:id="learnSummaryTitleLabel" styleClass="screen-title"
+                           textAlignment="CENTER" wrapText="true"/>
+                    <Label fx:id="learnSummarySubtitleLabel" styleClass="screen-subtitle"
+                           textAlignment="CENTER" wrapText="true"/>
+                </VBox>
+
+                <!-- Thẻ chỉ số thống kê vòng học -->
+                <HBox spacing="14" alignment="CENTER">
+                    <VBox styleClass="metric-card" alignment="CENTER" spacing="4" minWidth="165">
+                        <Label fx:id="learnSummaryMasteredValueLabel" styleClass="metric-value"/>
+                        <Label fx:id="learnSummaryMasteredCaptionLabel" styleClass="metric-label"/>
+                    </VBox>
+                    <VBox styleClass="metric-card" alignment="CENTER" spacing="4" minWidth="165">
+                        <Label fx:id="learnSummaryFirstTryValueLabel" styleClass="metric-value"/>
+                        <Label fx:id="learnSummaryFirstTryCaptionLabel" styleClass="metric-label"/>
+                    </VBox>
+                    <VBox styleClass="metric-card" alignment="CENTER" spacing="4" minWidth="165">
+                        <Label fx:id="learnSummaryAttemptsValueLabel" styleClass="metric-value"/>
+                        <Label fx:id="learnSummaryAttemptsCaptionLabel" styleClass="metric-label"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Khối tùy chọn bàn giao an toàn sang FSRS-6 (chỉ hiện CTA khi có thẻ NEW/DUE đủ chuẩn) -->
+                <VBox fx:id="learnFsrsHandoffBox" styleClass="learn-mode-handoff-box" spacing="10"
+                      maxWidth="660" fillWidth="true" visible="false" managed="false">
+                    <Label fx:id="learnFsrsHandoffHeadingLabel" styleClass="section-title" wrapText="true"/>
+                    <Label fx:id="learnFsrsHandoffDescriptionLabel" styleClass="muted-label" wrapText="true"/>
+                    <Button fx:id="learnHandoffFsrsButton" styleClass="primary-button"
+                            maxWidth="Infinity" wrapText="true" visible="false" managed="false"
+                            onAction="#handleHandoffToFsrs"/>
+                    <Label fx:id="learnFsrsHandoffResultLabel" styleClass="learn-mode-handoff-result"
+                           wrapText="true" visible="false" managed="false"/>
+                </VBox>
+
+                <Label fx:id="learnFsrsNoEligibleLabel" styleClass="muted-label" wrapText="true"
+                       textAlignment="CENTER" visible="false" managed="false"/>
+
+                <Separator/>
+
+                <!-- Danh sách thẻ vừa luyện trong vòng -->
+                <VBox spacing="8" maxWidth="660" fillWidth="true">
+                    <Label fx:id="learnSummaryCardsHeadingLabel" styleClass="study-detail-heading"/>
+                    <VBox fx:id="learnSummaryCardListBox" spacing="6" fillWidth="true"/>
+                </VBox>
+
+                <!-- Các nút hành động cuối vòng -->
+                <HBox spacing="10" alignment="CENTER">
+                    <Button fx:id="learnContinueNextRoundButton" styleClass="primary-button"
+                            onAction="#handleContinueNextRound"/>
+                    <Button fx:id="learnResetProgressButton" styleClass="secondary-button"
+                            onAction="#handleResetLearnProgress"/>
+                    <Button fx:id="learnFinishButton" styleClass="secondary-button"
+                            onAction="#handleFinishSession"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</StackPane>

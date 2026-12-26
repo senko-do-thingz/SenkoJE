@@ -51,14 +51,23 @@ public class SystemTtsProvider implements TtsService {
 
     private final OsFamily osFamily;
     private final ProcessRunner processRunner;
+    // Worker PowerShell tái sử dụng riêng cho Windows (luôn là null trên macOS, Linux hoặc chế độ test ProcessRunner)
+    private final WindowsPersistentTtsWorker windowsWorker;
     // Bộ nhớ đệm an toàn đa luồng lưu danh sách giọng đọc theo từng ngôn ngữ để tránh gọi PowerShell lặp lại
     private final Map<TargetLanguage, List<TtsVoice>> voiceCache = new ConcurrentHashMap<>();
 
     /**
-     * Khởi tạo nhà cung cấp SystemTtsProvider với hệ điều hành hiện tại và DefaultProcessRunner.
+     * Khởi tạo nhà cung cấp SystemTtsProvider với hệ điều hành hiện tại, DefaultProcessRunner
+     * và worker nền Windows khởi tạo lười khi chạy trên Windows.
      */
     public SystemTtsProvider() {
-        this(System.getProperty("os.name", ""), new DefaultProcessRunner());
+        this(
+                System.getProperty("os.name", ""),
+                new DefaultProcessRunner(),
+                detectOsFamily(System.getProperty("os.name", "")) == OsFamily.WINDOWS
+                        ? new WindowsPersistentTtsWorker()
+                        : null
+        );
     }
 
     /**
@@ -68,8 +77,21 @@ public class SystemTtsProvider implements TtsService {
      * @param processRunner bộ thực thi tiến trình
      */
     public SystemTtsProvider(String osName, ProcessRunner processRunner) {
+        this(osName, processRunner, null);
+    }
+
+    /**
+     * Khởi tạo nhà cung cấp SystemTtsProvider với ProcessRunner và worker nền Windows tùy chọn phục vụ kiểm thử.
+     * Worker nền chỉ được kích hoạt trên Windows và luôn bị bỏ qua trên macOS hoặc Linux.
+     *
+     * @param osName tên hệ điều hành
+     * @param processRunner bộ thực thi tiến trình cho lệnh thăm dò và dự phòng chạy một lần
+     * @param windowsWorker worker PowerShell nền cho Windows (có thể null)
+     */
+    SystemTtsProvider(String osName, ProcessRunner processRunner, WindowsPersistentTtsWorker windowsWorker) {
         this.osFamily = detectOsFamily(osName);
         this.processRunner = Objects.requireNonNull(processRunner, "processRunner must not be null");
+        this.windowsWorker = this.osFamily == OsFamily.WINDOWS ? windowsWorker : null;
     }
 
     @Override
@@ -97,6 +119,10 @@ public class SystemTtsProvider implements TtsService {
     @Override
     public void invalidateVoiceCache() {
         voiceCache.clear();
+        if (windowsWorker != null) {
+            // Làm mới worker nền để nhận các giọng đọc Windows vừa được người dùng cài đặt thêm
+            windowsWorker.reset();
+        }
     }
 
     private List<TtsVoice> probeVoices(TargetLanguage language) {
@@ -117,6 +143,9 @@ public class SystemTtsProvider implements TtsService {
 
         // Hủy âm thanh đang phát dở trước khi phát đoạn mới
         processRunner.cancelActive();
+        if (windowsWorker != null) {
+            windowsWorker.stop();
+        }
 
         return switch (osFamily) {
             case WINDOWS -> speakWindows(request);
@@ -130,6 +159,17 @@ public class SystemTtsProvider implements TtsService {
     @Override
     public void stop() {
         processRunner.cancelActive();
+        if (windowsWorker != null) {
+            windowsWorker.stop();
+        }
+    }
+
+    @Override
+    public void close() {
+        processRunner.cancelActive();
+        if (windowsWorker != null) {
+            windowsWorker.close();
+        }
     }
 
     private TtsAvailability checkWindowsAvailability() {
@@ -247,7 +287,18 @@ public class SystemTtsProvider implements TtsService {
     }
 
     private TtsPlaybackResult speakWindows(TtsPlaybackRequest request) {
-        int sapiRate = (int) Math.max(-10, Math.min(10, Math.round((request.speechRate() - 1.0) * 6.0)));
+        if (windowsWorker != null) {
+            WindowsPersistentTtsWorker.WorkerSpeakResult workerResult = windowsWorker.speak(request, SPEAK_TIMEOUT);
+            if (!workerResult.shouldFallbackToOneShot()) {
+                return toPlaybackResult(workerResult);
+            }
+            // Dự phòng trong suốt sang lệnh PowerShell chạy một lần nếu worker nền không thể khởi động hoặc phục hồi
+        }
+        return speakWindowsOneShot(request);
+    }
+
+    private TtsPlaybackResult speakWindowsOneShot(TtsPlaybackRequest request) {
+        int sapiRate = WindowsPersistentTtsWorker.toSapiRate(request.speechRate());
         Map<String, String> env = new HashMap<>();
         env.put("SENKOJE_TTS_TEXT", request.text());
         env.put("SENKOJE_TTS_VOICE", request.preferredVoice());
@@ -314,6 +365,17 @@ public class SystemTtsProvider implements TtsService {
 
         ProcessExecutionResult spdResult = processRunner.run(spdCmd, Map.of(), SPEAK_TIMEOUT);
         return toPlaybackResult(spdResult);
+    }
+
+    private TtsPlaybackResult toPlaybackResult(WindowsPersistentTtsWorker.WorkerSpeakResult result) {
+        return switch (result.status()) {
+            case SUCCEEDED -> new TtsPlaybackResult(true, PROVIDER_ID, "tts.status.played", "", false);
+            case CANCELLED, CLOSED -> new TtsPlaybackResult(false, PROVIDER_ID, "tts.status.cancelled", "", true);
+            case TIMED_OUT -> new TtsPlaybackResult(false, PROVIDER_ID, "tts.status.timeout", result.detailMessage(), false);
+            case SYNTHESIS_ERROR -> new TtsPlaybackResult(false, PROVIDER_ID, "tts.status.failed", result.detailMessage(), false);
+            case WORKER_UNAVAILABLE -> new TtsPlaybackResult(
+                    false, PROVIDER_ID, "tts.status.systemUnavailable", result.detailMessage(), false);
+        };
     }
 
     private TtsPlaybackResult toPlaybackResult(ProcessExecutionResult result) {

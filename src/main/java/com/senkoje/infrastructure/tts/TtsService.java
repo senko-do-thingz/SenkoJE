@@ -6,7 +6,7 @@ import java.util.List;
 /**
  * Giao diện trừu tượng cho các nhà cung cấp đọc văn bản thành giọng nói ngoại tuyến (TTS) của SenkoJE.
  */
-public interface TtsService {
+public interface TtsService extends AutoCloseable {
 
     /**
      * Trả về mã định danh ổn định của nhà cung cấp TTS ("system", "bundled", "unsupported").
@@ -49,4 +49,12 @@ public interface TtsService {
      * Hủy bỏ ngay tiến trình phát âm đang chạy nếu có.
      */
     void stop();
+
+    /**
+     * Dừng phát âm và giải phóng mọi tài nguyên nền của nhà cung cấp TTS khi đóng ứng dụng.
+     */
+    @Override
+    default void close() {
+        stop();
+    }
 }

@@ -23,6 +23,7 @@ import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.infrastructure.dictionary.OfflineDictionaryDatasetLoader;
 import com.senkoje.infrastructure.tts.TtsManager;
 import com.senkoje.infrastructure.tts.TtsPlaybackResult;
+import com.senkoje.presentation.component.HandwritingInputPane;
 import com.senkoje.presentation.component.KanjiDetailPane;
 import com.senkoje.presentation.component.KanjiDetailPane.PresentationMode;
 import com.senkoje.presentation.component.KanjiRadicalPickerPane;
@@ -58,6 +59,7 @@ import javafx.scene.control.ProgressIndicator;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.SplitPane;
 import javafx.scene.control.TextField;
+import javafx.scene.control.TextInputControl;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.Tooltip;
 import javafx.scene.input.KeyCode;
@@ -124,6 +126,7 @@ public class DictionaryController implements RefreshableView {
 
     private KanjiSearchCoordinator kanjiSearchCoordinator;
     private KanjiDetailPane kanjiDetailPane;
+    private HandwritingInputPane handwritingInputPane;
 
     @FXML
     private VBox rootPane;
@@ -157,6 +160,12 @@ public class DictionaryController implements RefreshableView {
 
     @FXML
     private VBox radicalPickerHost;
+
+    @FXML
+    private ToggleButton handwritingToggleButton;
+
+    @FXML
+    private VBox handwritingHost;
 
     @FXML
     private TextField searchField;
@@ -472,6 +481,13 @@ public class DictionaryController implements RefreshableView {
         if (searchOnlineButton != null) {
             searchOnlineButton.setGraphic(VectorIconHelper.createIcon(Icon.GLOBE, 14.0));
         }
+        if (handwritingToggleButton != null) {
+            handwritingToggleButton.setGraphic(VectorIconHelper.createIcon(Icon.EDIT, 14.0));
+            Tooltip drawTip = new Tooltip();
+            localizationManager.bindTooltip(drawTip, "handwriting.action.drawTooltip");
+            handwritingToggleButton.setTooltip(drawTip);
+            MotionHelper.installTactileFeedback(handwritingToggleButton);
+        }
         // Nút xóa tích hợp bên trong ô tìm kiếm, chỉ hiển thị khi ô có văn bản
         clearButton.setText("");
         clearButton.setGraphic(VectorIconHelper.createIcon(Icon.CLEAR, 13.0));
@@ -557,11 +573,19 @@ public class DictionaryController implements RefreshableView {
         );
         kanjiDetailContentBox.getChildren().setAll(kanjiDetailPane);
 
-        // Dừng hoạt ảnh thứ tự nét gọn gàng khi người dùng rời màn hình Từ điển
+        // Dừng hoạt ảnh thứ tự nét và hủy tác vụ nhận diện vẽ tay khi rời màn hình Từ điển
         if (rootPane != null) {
             rootPane.sceneProperty().addListener((obs, oldScene, newScene) -> {
-                if (newScene == null && kanjiDetailPane != null) {
-                    kanjiDetailPane.getStrokeOrderView().stopAnimation();
+                if (newScene == null) {
+                    if (kanjiDetailPane != null) {
+                        kanjiDetailPane.getStrokeOrderView().stopAnimation();
+                    }
+                    if (handwritingInputPane != null) {
+                        handwritingInputPane.cancelPendingRecognition();
+                    }
+                    if (kanjiSearchCoordinator != null && kanjiSearchCoordinator.getRadicalPickerPane() != null) {
+                        kanjiSearchCoordinator.getRadicalPickerPane().cancelPendingHandwritingRecognition();
+                    }
                 }
             });
         }
@@ -863,8 +887,36 @@ public class DictionaryController implements RefreshableView {
         if (rootPane == null) {
             return;
         }
-        // Phím tắt Ctrl+Shift+R (hoặc Cmd+Shift+R trên macOS) để chọn nhanh từ ngẫu nhiên không ảnh hưởng nhập liệu
+        // Phím tắt Ctrl+Shift+R chọn từ ngẫu nhiên, Ctrl+Z hoàn tác nét vẽ và Esc đóng bảng vẽ tay
         rootPane.addEventHandler(KeyEvent.KEY_PRESSED, event -> {
+            if (event.getCode() == KeyCode.ESCAPE) {
+                if (isHandwritingPaneOpen()) {
+                    closeHandwritingPane();
+                    event.consume();
+                    return;
+                }
+                if (kanjiSearchCoordinator != null && kanjiSearchCoordinator.isRadicalPickerDrawTabActive()) {
+                    kanjiSearchCoordinator.collapseRadicalPicker();
+                    event.consume();
+                    return;
+                }
+            }
+            if ((event.isControlDown() || event.isMetaDown())
+                    && !event.isShiftDown()
+                    && event.getCode() == KeyCode.Z) {
+                if (!(event.getTarget() instanceof TextInputControl)) {
+                    if (isHandwritingPaneOpen() && handwritingInputPane != null) {
+                        handwritingInputPane.undoLastStroke();
+                        event.consume();
+                        return;
+                    }
+                    if (kanjiSearchCoordinator != null && kanjiSearchCoordinator.isRadicalPickerDrawTabActive()) {
+                        kanjiSearchCoordinator.undoRadicalPickerHandwritingStroke();
+                        event.consume();
+                        return;
+                    }
+                }
+            }
             if ((event.isControlDown() || event.isMetaDown())
                     && event.isShiftDown()
                     && event.getCode() == KeyCode.R) {
@@ -1016,6 +1068,9 @@ public class DictionaryController implements RefreshableView {
         ttsPlaybackGeneration.incrementAndGet();
         searchField.clear();
         resetKanjiBrowseFiltersSilently();
+        if (handwritingInputPane != null) {
+            handwritingInputPane.clear();
+        }
         lastSearchResult = null;
         selectedEntry = null;
         lastQueryKanjiMatches = List.of();
@@ -1241,6 +1296,18 @@ public class DictionaryController implements RefreshableView {
         return radicalPickerToggleButton;
     }
 
+    public ToggleButton getHandwritingToggleButton() {
+        return handwritingToggleButton;
+    }
+
+    public HandwritingInputPane getHandwritingInputPane() {
+        return handwritingInputPane;
+    }
+
+    public boolean isHandwritingPaneOpen() {
+        return handwritingHost != null && handwritingHost.isVisible();
+    }
+
     public KanjiRadicalPickerPane getKanjiRadicalPickerPane() {
         return kanjiSearchCoordinator == null ? null : kanjiSearchCoordinator.getRadicalPickerPane();
     }
@@ -1250,9 +1317,72 @@ public class DictionaryController implements RefreshableView {
      */
     @FXML
     public void handleToggleRadicalPicker() {
+        if (radicalPickerToggleButton != null && radicalPickerToggleButton.isSelected()) {
+            closeHandwritingPane();
+        }
         if (kanjiSearchCoordinator != null) {
             kanjiSearchCoordinator.toggleRadicalPicker();
         }
+    }
+
+    /**
+     * Mở rộng hoặc thu gọn bảng vẽ tay nhận diện chữ Hán trong chế độ tra cứu Kanji (chỉ ngôn ngữ JA).
+     */
+    @FXML
+    public void handleToggleHandwriting() {
+        if (handwritingToggleButton == null || handwritingHost == null) {
+            return;
+        }
+        boolean allowed = getSelectedSearchMode() == SearchMode.KANJI
+                && kanjiLookupService != null
+                && isJapaneseLearningActive();
+        boolean show = allowed && handwritingToggleButton.isSelected();
+        if (!show) {
+            closeHandwritingPane();
+            return;
+        }
+        if (kanjiSearchCoordinator != null) {
+            kanjiSearchCoordinator.collapseRadicalPicker();
+        }
+        if (handwritingInputPane == null) {
+            handwritingInputPane = new HandwritingInputPane(
+                    kanjiLookupService::getHandwritingRecognizer,
+                    localizationManager,
+                    backgroundTaskExecutor,
+                    this::handleHandwritingCandidateSelected,
+                    this::closeHandwritingPane,
+                    HandwritingInputPane.DEFAULT_CANVAS_SIZE
+            );
+            handwritingInputPane.setId("dictionaryHandwritingInputPane");
+            handwritingHost.getChildren().setAll(handwritingInputPane);
+        }
+        handwritingHost.setVisible(true);
+        handwritingHost.setManaged(true);
+    }
+
+    private void closeHandwritingPane() {
+        if (handwritingToggleButton != null) {
+            handwritingToggleButton.setSelected(false);
+        }
+        if (handwritingHost != null) {
+            handwritingHost.setVisible(false);
+            handwritingHost.setManaged(false);
+        }
+        if (handwritingInputPane != null) {
+            handwritingInputPane.cancelPendingRecognition();
+        }
+    }
+
+    private void handleHandwritingCandidateSelected(String kanji) {
+        if (kanji == null || kanji.isBlank()) {
+            return;
+        }
+        searchField.setText(kanji.trim());
+        handleSearch();
+    }
+
+    private boolean isJapaneseLearningActive() {
+        return appSettingsService == null || appSettingsService.getLearningLanguage() != TargetLanguage.EN;
     }
 
     /**
@@ -1831,6 +1961,7 @@ public class DictionaryController implements RefreshableView {
 
     private void updateResultsListVisibility(SearchMode mode) {
         boolean isKanji = mode == SearchMode.KANJI;
+        boolean showHandwritingTrigger = isKanji && kanjiLookupService != null && isJapaneseLearningActive();
         resultsListView.setVisible(!isKanji);
         resultsListView.setManaged(!isKanji);
         kanjiResultsListView.setVisible(isKanji);
@@ -1838,6 +1969,13 @@ public class DictionaryController implements RefreshableView {
         if (kanjiFilterBar != null) {
             kanjiFilterBar.setVisible(isKanji);
             kanjiFilterBar.setManaged(isKanji);
+        }
+        if (handwritingToggleButton != null) {
+            handwritingToggleButton.setVisible(showHandwritingTrigger);
+            handwritingToggleButton.setManaged(showHandwritingTrigger);
+        }
+        if (!showHandwritingTrigger) {
+            closeHandwritingPane();
         }
         if (!isKanji) {
             if (kanjiDetailPane != null) {
@@ -1917,7 +2055,8 @@ public class DictionaryController implements RefreshableView {
                 radicalPickerHost,
                 this::getSelectedLevelFilter,
                 () -> getSelectedSearchMode() == SearchMode.KANJI,
-                this::handleSearch
+                this::handleSearch,
+                this::openKanjiInspector
         );
         kanjiSearchCoordinator.initializeFilters();
     }
@@ -1963,6 +2102,9 @@ public class DictionaryController implements RefreshableView {
     private void bindStaticLocalization() {
         localizationManager.bind(titleLabel, "dictionary.title");
         localizationManager.bind(searchButton, "common.search");
+        if (handwritingToggleButton != null) {
+            localizationManager.bind(handwritingToggleButton, "handwriting.action.draw");
+        }
         if (randomWordButton != null) {
             localizationManager.bind(randomWordButton, "dictionary.action.randomWord");
         }

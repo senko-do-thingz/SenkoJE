@@ -5940,3 +5940,143 @@
     -fx-font-weight: 600;
     -fx-text-fill: #FB7185;
 }
+
+/* ==========================================================================
+ * Bảng nhập chữ Hán viết tay ngoại tuyến (Handwriting Kanji Search)
+ * ========================================================================== */
+
+.handwriting-input-pane {
+    -fx-background-color: -senko-bg-surface;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 12 14 12 14;
+}
+
+.handwriting-input-pane-embedded {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 4 0 0 0;
+}
+
+.handwriting-header-title {
+    -fx-font-size: 13.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.handwriting-stroke-count {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-padding: 2 9 2 9;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+.handwriting-hint-label {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+.handwriting-hint-error {
+    -fx-text-fill: #FB7185;
+    -fx-font-weight: bold;
+}
+
+.handwriting-shortcut-hint {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: -senko-text-muted;
+}
+
+.handwriting-candidate-strip {
+    -fx-padding: 2 0 2 0;
+}
+
+.handwriting-candidate-chip {
+    -fx-min-width: 44;
+    -fx-min-height: 40;
+    -fx-padding: 4 10 4 10;
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: -senko-border-strong;
+    -fx-border-width: 1;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+    -fx-cursor: hand;
+}
+
+.handwriting-candidate-chip:hover {
+    -fx-background-color: rgba(255, 107, 157, 0.18);
+    -fx-border-color: #FF6B9D;
+    -fx-text-fill: #FFFFFF;
+}
+
+.handwriting-candidate-chip:pressed {
+    -fx-background-color: #FF6B9D;
+    -fx-border-color: #FF6B9D;
+    -fx-text-fill: #FFFFFF;
+}
+
+.handwriting-close-button {
+    -fx-background-color: transparent;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 5 7 5 7;
+    -fx-cursor: hand;
+}
+
+.handwriting-close-button:hover {
+    -fx-background-color: rgba(255, 107, 157, 0.14);
+    -fx-border-color: rgba(255, 107, 157, 0.55);
+}
+
+.kanji-picker-tab-bar {
+    -fx-padding: 0 0 4 0;
+    -fx-border-color: transparent transparent -senko-border transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.kanji-picker-tab-button {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 5 12 5 12;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-secondary;
+    -fx-cursor: hand;
+}
+
+.kanji-picker-tab-button:hover {
+    -fx-border-color: rgba(255, 107, 157, 0.55);
+    -fx-text-fill: -senko-text-primary;
+}
+
+.kanji-picker-tab-button-active,
+.kanji-picker-tab-button-active:hover {
+    -fx-background-color: -senko-cta-gradient;
+    -fx-border-color: transparent;
+    -fx-text-fill: #FFFFFF;
+}
+
+.kanji-picker-tab-button-active .vector-icon,
+.radical-mode-tab-active .vector-icon,
+.dictionary-toggle-button:selected .vector-icon {
+    -fx-stroke: #FFFFFF;
+}
+
+.radicals-draw-container {
+    -fx-padding: 2 0 4 0;
+}

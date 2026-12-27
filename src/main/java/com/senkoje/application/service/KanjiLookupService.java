@@ -1,5 +1,6 @@
 package com.senkoje.application.service;
 
+import com.senkoje.domain.kanji.HandwritingRecognizer;
 import com.senkoje.domain.model.KanjiDataSource;
 import com.senkoje.domain.model.KanjiInfo;
 import com.senkoje.domain.model.KanjiLookupComponent;
@@ -374,6 +375,16 @@ public class KanjiLookupService {
      */
     public int countKanjiByRadical(int radicalNumber, List<String> glyphs) {
         return offlineDatasetService.countKanjiByRadical(radicalNumber, glyphs);
+    }
+
+    /**
+     * Trả về bộ nhận diện chữ Hán viết tay ngoại tuyến dùng chung (khởi tạo lười một lần trên tập KanjiVG).
+     * Cần gọi trên luồng nền qua {@code BackgroundTaskExecutor} để tránh phân tích dữ liệu trên luồng JavaFX.
+     *
+     * @return thể hiện {@link HandwritingRecognizer} bất biến và an toàn đa luồng
+     */
+    public HandwritingRecognizer getHandwritingRecognizer() {
+        return offlineDatasetService.getHandwritingRecognizer();
     }
 
     /**

@@ -5,15 +5,12 @@ import com.senkoje.domain.kanji.StrokeMatchEvaluator.FeedbackReason;
 import com.senkoje.domain.kanji.StrokeMatchEvaluator.StrokeEvaluationResult;
 import com.senkoje.domain.kanji.StrokeMatchEvaluator.StrokePoint;
 import com.senkoje.presentation.i18n.LocalizationManager;
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.WeakChangeListener;
 import javafx.geometry.Pos;
-import javafx.scene.Cursor;
 import javafx.scene.Group;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
@@ -26,11 +23,7 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
-import javafx.scene.shape.Line;
-import javafx.scene.shape.LineTo;
-import javafx.scene.shape.MoveTo;
 import javafx.scene.shape.Path;
-import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.SVGPath;
 import javafx.scene.shape.StrokeLineCap;
 import javafx.scene.shape.StrokeLineJoin;
@@ -61,11 +54,10 @@ public class KanjiPracticeCanvas extends VBox {
 
     private final LocalizationManager localizationManager;
     private final Label titleLabel;
-    private final Pane canvasPane;
+    private final StrokeDrawingSurface drawingSurface;
     private final Group traceWatermarkGroup;
     private final Group guidedCompletedLayer;
     private final Group guidedTargetLayer;
-    private final Group inkLayer;
     private final Circle guidedStartDot;
     private final CheckBox traceGuideCheckBox;
     private final Label strokeCountLabel;
@@ -78,10 +70,6 @@ public class KanjiPracticeCanvas extends VBox {
     private final VBox guidedAuxBox;
 
     private List<String> guideStrokePaths = List.of();
-    private final List<Path> userStrokes = new ArrayList<>();
-    private final List<StrokePoint> currentStrokeNormalizedPoints = new ArrayList<>();
-    private Path currentStroke;
-    private boolean currentStrokeDragged;
 
     private PracticeMode mode = PracticeMode.FREEHAND;
     private int guidedCompletedCount;
@@ -113,28 +101,23 @@ public class KanjiPracticeCanvas extends VBox {
         titleLabel.setMaxHeight(20.0);
         titleLabel.setAlignment(Pos.CENTER_LEFT);
 
-        // Bề mặt bảng trắng 180x180 cắt gọn nghiêm ngặt trong khung viền
-        canvasPane = new Pane();
-        canvasPane.setMinSize(CANVAS_SIZE, CANVAS_SIZE);
-        canvasPane.setPrefSize(CANVAS_SIZE, CANVAS_SIZE);
-        canvasPane.setMaxSize(CANVAS_SIZE, CANVAS_SIZE);
-        canvasPane.getStyleClass().add("kanji-practice-canvas");
-        canvasPane.setCursor(Cursor.CROSSHAIR);
-
-        Rectangle clipRect = new Rectangle(CANVAS_SIZE, CANVAS_SIZE);
-        clipRect.setArcWidth(18.0);
-        clipRect.setArcHeight(18.0);
-        canvasPane.setClip(clipRect);
-
-        Line verticalGuide = new Line(CANVAS_SIZE / 2.0, 0, CANVAS_SIZE / 2.0, CANVAS_SIZE);
-        verticalGuide.getStyleClass().add("kanji-practice-guide");
-        verticalGuide.getStrokeDashArray().setAll(4.0, 4.0);
-        verticalGuide.setMouseTransparent(true);
-
-        Line horizontalGuide = new Line(0, CANVAS_SIZE / 2.0, CANVAS_SIZE, CANVAS_SIZE / 2.0);
-        horizontalGuide.getStyleClass().add("kanji-practice-guide");
-        horizontalGuide.getStrokeDashArray().setAll(4.0, 4.0);
-        horizontalGuide.setMouseTransparent(true);
+        // Bề mặt bảng trắng 180x180 dùng chung StrokeDrawingSurface để không trùng lặp xử lý chuột vẽ tay
+        drawingSurface = new StrokeDrawingSurface(CANVAS_SIZE, CANVAS_PADDING, currentPenStrokeWidth);
+        drawingSurface.setStrokeStartAllowed(
+                () -> mode != PracticeMode.GUIDED || guidedCompletedCount < guideStrokePaths.size());
+        drawingSurface.setOnStrokeStarted(() -> {
+            refreshButtonStates();
+            refreshLocalizedDynamicText();
+        });
+        drawingSurface.setOnStrokeCompleted(completedPoints -> {
+            if (mode == PracticeMode.GUIDED) {
+                evaluateGuidedStroke(completedPoints);
+            }
+        });
+        drawingSurface.setOnStrokesChanged(() -> {
+            refreshButtonStates();
+            refreshLocalizedDynamicText();
+        });
 
         traceWatermarkGroup = new Group();
         traceWatermarkGroup.setMouseTransparent(true);
@@ -145,24 +128,17 @@ public class KanjiPracticeCanvas extends VBox {
         guidedTargetLayer = new Group();
         guidedTargetLayer.setMouseTransparent(true);
 
-        inkLayer = new Group();
-        inkLayer.setMouseTransparent(true);
-
         guidedStartDot = new Circle(GUIDED_START_DOT_RADIUS);
         guidedStartDot.getStyleClass().add("kanji-stroke-start-dot");
         guidedStartDot.setMouseTransparent(true);
         guidedStartDot.setVisible(false);
 
-        canvasPane.getChildren().addAll(
-                verticalGuide,
-                horizontalGuide,
+        drawingSurface.getUnderlayGroup().getChildren().addAll(
                 traceWatermarkGroup,
                 guidedCompletedLayer,
-                guidedTargetLayer,
-                inkLayer,
-                guidedStartDot
+                guidedTargetLayer
         );
-        installMouseDrawingHandlers();
+        drawingSurface.getOverlayGroup().getChildren().add(guidedStartDot);
 
         traceGuideCheckBox = new CheckBox();
         localizationManager.bind(traceGuideCheckBox, "kanji.practice.traceGuide");
@@ -252,7 +228,7 @@ public class KanjiPracticeCanvas extends VBox {
         guidedAuxBox.setVisible(false);
         guidedAuxBox.setManaged(false);
 
-        getChildren().addAll(titleLabel, canvasPane, traceGuideRow, actionButtons, modeRow, guidedAuxBox);
+        getChildren().addAll(titleLabel, drawingSurface, traceGuideRow, actionButtons, modeRow, guidedAuxBox);
 
         localizationManager.localeProperty().addListener(new WeakChangeListener<>(localeChangeListener));
 
@@ -268,6 +244,7 @@ public class KanjiPracticeCanvas extends VBox {
     public void setGuideStrokePaths(List<String> strokePaths) {
         this.guideStrokePaths = strokePaths == null ? List.of() : List.copyOf(strokePaths);
         this.currentPenStrokeWidth = computeAdaptivePenWidth(this.guideStrokePaths.size());
+        this.drawingSurface.setPenStrokeWidth(this.currentPenStrokeWidth);
         clear();
         traceWatermarkGroup.getChildren().clear();
 
@@ -312,6 +289,7 @@ public class KanjiPracticeCanvas extends VBox {
         guidedModeButton.setSelected(resolved == PracticeMode.GUIDED);
 
         boolean isGuided = resolved == PracticeMode.GUIDED;
+        drawingSurface.setRetainStrokeOnRelease(!isGuided);
         guidedAuxBox.setVisible(isGuided);
         guidedAuxBox.setManaged(isGuided);
 
@@ -356,26 +334,16 @@ public class KanjiPracticeCanvas extends VBox {
             refreshLocalizedDynamicText();
             return;
         }
-        if (userStrokes.isEmpty()) {
-            return;
-        }
-        Path removed = userStrokes.remove(userStrokes.size() - 1);
-        inkLayer.getChildren().remove(removed);
-        currentStroke = null;
-        refreshButtonStates();
-        refreshLocalizedDynamicText();
+        drawingSurface.undoLastStroke();
     }
 
     /**
      * Tẩy sạch toàn bộ các nét viết tay của người dùng và đặt lại tiến độ chế độ Theo nét về nét 1.
      */
     public void clear() {
-        userStrokes.clear();
-        inkLayer.getChildren().clear();
-        currentStroke = null;
-        currentStrokeNormalizedPoints.clear();
         guidedCompletedCount = 0;
         lastEvaluationResult = null;
+        drawingSurface.clearStrokes();
         refreshGuidedVisuals();
         refreshButtonStates();
         refreshLocalizedDynamicText();
@@ -388,30 +356,7 @@ public class KanjiPracticeCanvas extends VBox {
      * @param xyPairs mảng cặp tọa độ chẵn [x0, y0, x1, y1, ...] trong hệ tọa độ 180x180
      */
     public void addStroke(double... xyPairs) {
-        if (xyPairs == null || xyPairs.length < 2) {
-            return;
-        }
-        if (mode == PracticeMode.GUIDED) {
-            List<StrokePoint> normalized = new ArrayList<>();
-            for (int i = 0; i + 1 < xyPairs.length; i += 2) {
-                normalized.add(toKanjiVgPoint(clamp(xyPairs[i]), clamp(xyPairs[i + 1])));
-            }
-            evaluateGuidedStroke(normalized);
-            return;
-        }
-
-        Path stroke = createInkPath(clamp(xyPairs[0]), clamp(xyPairs[1]));
-        if (xyPairs.length == 2) {
-            stroke.getElements().add(new LineTo(clamp(xyPairs[0] + 0.1), clamp(xyPairs[1] + 0.1)));
-        } else {
-            for (int i = 2; i + 1 < xyPairs.length; i += 2) {
-                stroke.getElements().add(new LineTo(clamp(xyPairs[i]), clamp(xyPairs[i + 1])));
-            }
-        }
-        userStrokes.add(stroke);
-        inkLayer.getChildren().add(stroke);
-        refreshButtonStates();
-        refreshLocalizedDynamicText();
+        drawingSurface.addStroke(xyPairs);
     }
 
     /**
@@ -438,7 +383,7 @@ public class KanjiPracticeCanvas extends VBox {
      * @return danh sách nét đã vẽ
      */
     public List<Path> getUserStrokes() {
-        return Collections.unmodifiableList(userStrokes);
+        return drawingSurface.getInkPaths();
     }
 
     /**
@@ -501,7 +446,7 @@ public class KanjiPracticeCanvas extends VBox {
      * @return Pane bảng vẽ
      */
     public Pane getCanvasPane() {
-        return canvasPane;
+        return drawingSurface;
     }
 
     /**
@@ -593,61 +538,6 @@ public class KanjiPracticeCanvas extends VBox {
         return CANVAS_PADDING + kanjiCoordinate * DRAW_SCALE;
     }
 
-    private void installMouseDrawingHandlers() {
-        canvasPane.setOnMousePressed(event -> {
-            if (!event.isPrimaryButtonDown()) {
-                return;
-            }
-            if (mode == PracticeMode.GUIDED && guidedCompletedCount >= guideStrokePaths.size()) {
-                return;
-            }
-            double x = clamp(event.getX());
-            double y = clamp(event.getY());
-            currentStroke = createInkPath(x, y);
-            currentStrokeDragged = false;
-            currentStrokeNormalizedPoints.clear();
-            currentStrokeNormalizedPoints.add(toKanjiVgPoint(x, y));
-            if (mode == PracticeMode.FREEHAND) {
-                userStrokes.add(currentStroke);
-            }
-            inkLayer.getChildren().add(currentStroke);
-            refreshButtonStates();
-            refreshLocalizedDynamicText();
-        });
-
-        canvasPane.setOnMouseDragged(event -> {
-            if (currentStroke == null) {
-                return;
-            }
-            double x = clamp(event.getX());
-            double y = clamp(event.getY());
-            currentStrokeDragged = true;
-            currentStroke.getElements().add(new LineTo(x, y));
-            currentStrokeNormalizedPoints.add(toKanjiVgPoint(x, y));
-        });
-
-        canvasPane.setOnMouseReleased(event -> {
-            if (currentStroke == null) {
-                return;
-            }
-            if (!currentStrokeDragged) {
-                double x = clamp(event.getX());
-                double y = clamp(event.getY());
-                currentStroke.getElements().add(new LineTo(clamp(x + 0.1), clamp(y + 0.1)));
-            }
-            if (mode == PracticeMode.GUIDED) {
-                inkLayer.getChildren().remove(currentStroke);
-                List<StrokePoint> snapshot = List.copyOf(currentStrokeNormalizedPoints);
-                currentStroke = null;
-                currentStrokeNormalizedPoints.clear();
-                evaluateGuidedStroke(snapshot);
-            } else {
-                currentStroke = null;
-                currentStrokeNormalizedPoints.clear();
-            }
-        });
-    }
-
     private void evaluateGuidedStroke(List<StrokePoint> normalizedPoints) {
         if (guidedCompletedCount >= guideStrokePaths.size()) {
             return;
@@ -696,7 +586,7 @@ public class KanjiPracticeCanvas extends VBox {
 
     private void refreshLocalizedDynamicText() {
         int total = guideStrokePaths.size();
-        int currentCount = (mode == PracticeMode.GUIDED) ? guidedCompletedCount : userStrokes.size();
+        int currentCount = (mode == PracticeMode.GUIDED) ? guidedCompletedCount : drawingSurface.getStrokeCount();
         if (total > 0) {
             strokeCountLabel.setText(localizationManager.get("kanji.practice.strokeCount", currentCount, total));
         } else {
@@ -729,16 +619,6 @@ public class KanjiPracticeCanvas extends VBox {
         }
     }
 
-    private Path createInkPath(double startX, double startY) {
-        Path path = new Path(new MoveTo(startX, startY));
-        path.setFill(Color.TRANSPARENT);
-        path.setStrokeWidth(currentPenStrokeWidth);
-        path.setStrokeLineCap(StrokeLineCap.ROUND);
-        path.setStrokeLineJoin(StrokeLineJoin.ROUND);
-        path.getStyleClass().add("kanji-practice-ink");
-        return path;
-    }
-
     private static SVGPath createScaledSvgPath(String pathData, double strokeWidth) {
         SVGPath path = new SVGPath();
         path.setContent(pathData);
@@ -756,21 +636,10 @@ public class KanjiPracticeCanvas extends VBox {
     private void refreshButtonStates() {
         boolean empty = (mode == PracticeMode.GUIDED)
                 ? guidedCompletedCount == 0
-                : userStrokes.isEmpty();
+                : drawingSurface.isEmpty();
         undoButton.setDisable(empty);
         clearButton.setDisable(empty);
         skipStrokeButton.setDisable(mode != PracticeMode.GUIDED || guidedCompletedCount >= guideStrokePaths.size());
-    }
-
-    private static StrokePoint toKanjiVgPoint(double canvasX, double canvasY) {
-        return new StrokePoint(
-                (canvasX - CANVAS_PADDING) / DRAW_SCALE,
-                (canvasY - CANVAS_PADDING) / DRAW_SCALE
-        );
-    }
-
-    private static double clamp(double coordinate) {
-        return clampRange(coordinate, 0.0, CANVAS_SIZE);
     }
 
     private static double clampRange(double value, double min, double max) {

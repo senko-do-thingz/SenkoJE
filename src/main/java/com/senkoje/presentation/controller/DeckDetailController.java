@@ -76,6 +76,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
+import javafx.scene.layout.RowConstraints;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
@@ -376,6 +377,30 @@ public class DeckDetailController implements RefreshableView {
             String iconTintClass,
             String badgeTintClass
     ) {
+        return registerExtraModeTile(mode, titleKey, subtitleKey, icon, iconTintClass, badgeTintClass, false);
+    }
+
+    /**
+     * Đăng ký thêm một ô chế độ học mở rộng với tùy chọn cách ly riêng cho bộ thẻ tiếng Nhật (JA).
+     *
+     * @param mode chế độ luyện tập cần liên kết sâu
+     * @param titleKey khóa bản địa hóa cho tiêu đề ô
+     * @param subtitleKey khóa bản địa hóa cho mô tả ngắn của ô
+     * @param icon biểu tượng vector đại diện
+     * @param iconTintClass lớp CSS màu nét biểu tượng (có thể null)
+     * @param badgeTintClass lớp CSS màu nền huy hiệu biểu tượng (có thể null)
+     * @param japaneseOnly true nếu ô chế độ chỉ hiển thị cho bộ thẻ tiếng Nhật (ẩn hoàn toàn với bộ thẻ EN)
+     * @return nút ô chế độ vừa được gắn vào dải khởi chạy
+     */
+    public Button registerExtraModeTile(
+            PracticeMode mode,
+            String titleKey,
+            String subtitleKey,
+            Icon icon,
+            String iconTintClass,
+            String badgeTintClass,
+            boolean japaneseOnly
+    ) {
         Objects.requireNonNull(mode, "mode must not be null");
         Objects.requireNonNull(titleKey, "titleKey must not be null");
         Objects.requireNonNull(subtitleKey, "subtitleKey must not be null");
@@ -390,7 +415,8 @@ public class DeckDetailController implements RefreshableView {
                 icon,
                 iconTintClass == null ? "vector-icon-accent" : iconTintClass,
                 badgeTintClass == null ? "kpi-icon-sakura" : badgeTintClass,
-                false
+                false,
+                japaneseOnly
         );
         modeTiles.add(handle);
         rebuildModeLaunchStripLayout();
@@ -973,7 +999,8 @@ public class DeckDetailController implements RefreshableView {
                 Icon.PLAY_SOLID,
                 "vector-icon-sakura",
                 "kpi-icon-sakura",
-                true
+                true,
+                false
         ));
         modeTiles.add(createModeTile(
                 "modeTileFlashcardsButton",
@@ -983,6 +1010,7 @@ public class DeckDetailController implements RefreshableView {
                 Icon.DECKS,
                 "vector-icon-violet",
                 "kpi-icon-violet",
+                false,
                 false
         ));
         modeTiles.add(createModeTile(
@@ -993,6 +1021,7 @@ public class DeckDetailController implements RefreshableView {
                 Icon.SPARKLES,
                 "vector-icon-emerald",
                 "kpi-icon-emerald",
+                false,
                 false
         ));
         modeTiles.add(createModeTile(
@@ -1003,6 +1032,7 @@ public class DeckDetailController implements RefreshableView {
                 Icon.GRADUATION,
                 "vector-icon-blue",
                 "kpi-icon-blue",
+                false,
                 false
         ));
         rebuildModeLaunchStripLayout();
@@ -1016,7 +1046,8 @@ public class DeckDetailController implements RefreshableView {
             Icon icon,
             String iconTintClass,
             String badgeTintClass,
-            boolean isFsrsTile
+            boolean isFsrsTile,
+            boolean japaneseOnly
     ) {
         StackPane iconBadge = VectorIconHelper.createKpiIconBadge(icon, badgeTintClass, iconTintClass);
 
@@ -1046,6 +1077,7 @@ public class DeckDetailController implements RefreshableView {
 
         VBox content = new VBox(6, topRow, titleLabel, subtitleLabel);
         content.setAlignment(Pos.TOP_LEFT);
+        content.setPrefWidth(165.0);
         content.setMaxWidth(Double.MAX_VALUE);
 
         Button tileButton = new Button();
@@ -1057,34 +1089,90 @@ public class DeckDetailController implements RefreshableView {
         tileButton.setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
         tileButton.setGraphic(content);
         tileButton.setMaxWidth(Double.MAX_VALUE);
-        tileButton.setMaxHeight(Double.MAX_VALUE);
+        tileButton.setMinHeight(104.0);
+        tileButton.setPrefHeight(112.0);
+        tileButton.setMaxHeight(128.0);
         tileButton.setOnAction(event -> handleLaunchStudyMode(mode));
         MotionHelper.installTactileFeedback(tileButton);
         SakuraHoverEffectHelper.installCursorGlow(tileButton);
 
-        return new ModeTileHandle(mode, tileButton, titleLabel, subtitleLabel, titleKey, subtitleKey, isFsrsTile);
+        return new ModeTileHandle(
+                mode, tileButton, titleLabel, subtitleLabel, titleKey, subtitleKey, isFsrsTile, japaneseOnly);
+    }
+
+    private boolean isTileVisibleForCurrentDeck(ModeTileHandle handle) {
+        if (!handle.japaneseOnly()) {
+            return true;
+        }
+        TargetLanguage effectiveLanguage = currentDeck != null
+                ? currentDeck.targetLanguage()
+                : (appSettingsService != null ? appSettingsService.getLearningLanguage() : TargetLanguage.JA);
+        return effectiveLanguage == TargetLanguage.JA;
     }
 
     private void rebuildModeLaunchStripLayout() {
         modeLaunchStrip.getChildren().clear();
         modeLaunchStrip.getColumnConstraints().clear();
+        modeLaunchStrip.getRowConstraints().clear();
         if (modeTiles.isEmpty()) {
             return;
         }
-        double percentWidth = 100.0 / modeTiles.size();
-        for (int index = 0; index < modeTiles.size(); index++) {
+        List<ModeTileHandle> visibleTiles = new ArrayList<>();
+        for (ModeTileHandle handle : modeTiles) {
+            boolean visible = isTileVisibleForCurrentDeck(handle);
+            handle.button().setVisible(visible);
+            handle.button().setManaged(visible);
+            if (visible) {
+                visibleTiles.add(handle);
+            }
+        }
+        if (visibleTiles.isEmpty()) {
+            return;
+        }
+
+        // Giữ tối đa 5 ô cốt lõi trên hàng đầu để đảm bảo độ rộng >= 175px ở 1280x720; các ô mở rộng nằm gọn ở hàng 2
+        int primaryRowCount = Math.min(5, visibleTiles.size());
+        double percentWidth = 100.0 / primaryRowCount;
+        RowConstraints primaryRow = new RowConstraints();
+        primaryRow.setVgrow(Priority.NEVER);
+        primaryRow.setFillHeight(true);
+        modeLaunchStrip.getRowConstraints().add(primaryRow);
+
+        for (int index = 0; index < primaryRowCount; index++) {
             ColumnConstraints col = new ColumnConstraints();
             col.setPercentWidth(percentWidth);
             col.setHgrow(Priority.ALWAYS);
             col.setFillWidth(true);
             modeLaunchStrip.getColumnConstraints().add(col);
 
-            Button button = modeTiles.get(index).button();
+            Button button = visibleTiles.get(index).button();
             GridPane.setHgrow(button, Priority.ALWAYS);
-            GridPane.setVgrow(button, Priority.ALWAYS);
+            GridPane.setVgrow(button, Priority.NEVER);
             GridPane.setFillWidth(button, true);
             GridPane.setFillHeight(button, true);
             modeLaunchStrip.add(button, index, 0);
+        }
+
+        if (visibleTiles.size() > 5) {
+            RowConstraints secondaryRow = new RowConstraints();
+            secondaryRow.setVgrow(Priority.NEVER);
+            secondaryRow.setFillHeight(true);
+            modeLaunchStrip.getRowConstraints().add(secondaryRow);
+
+            HBox extraRow = new HBox(12);
+            extraRow.setAlignment(Pos.CENTER_LEFT);
+            extraRow.setMaxWidth(Double.MAX_VALUE);
+            for (int index = 5; index < visibleTiles.size(); index++) {
+                Button extraButton = visibleTiles.get(index).button();
+                extraButton.setMaxWidth(Double.MAX_VALUE);
+                HBox.setHgrow(extraButton, Priority.ALWAYS);
+                extraRow.getChildren().add(extraButton);
+            }
+            GridPane.setColumnSpan(extraRow, primaryRowCount);
+            GridPane.setHgrow(extraRow, Priority.ALWAYS);
+            GridPane.setVgrow(extraRow, Priority.NEVER);
+            GridPane.setFillWidth(extraRow, true);
+            modeLaunchStrip.add(extraRow, 0, 1);
         }
     }
 
@@ -1220,6 +1308,7 @@ public class DeckDetailController implements RefreshableView {
 
         rebuildPreviewOrder(preferredPreviewCardId);
         renderHeader();
+        rebuildModeLaunchStripLayout();
         updateModeTilesState();
         updateSearchPrompt();
         updateFilterPillLabels();
@@ -1999,7 +2088,8 @@ public class DeckDetailController implements RefreshableView {
             Label subtitleLabel,
             String titleKey,
             String subtitleKey,
-            boolean fsrsTile
+            boolean fsrsTile,
+            boolean japaneseOnly
     ) {
     }
 

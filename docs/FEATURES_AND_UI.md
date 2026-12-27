@@ -515,6 +515,18 @@ Known limitations of offline word class resolution (`KuromojiWordClassResolver`)
 * Ambiguous inputs always return unsupported (`Optional.empty()`) instead of guessing. No "ends with iru/eru means ichidan" heuristic is used.
 * Pure-Kana cross-class homophones (such as `かえる`, `きる`, `いる`, `くる`), cross-class Kanji homographs in IPADIC (such as `過ぎる`, `居る`, `為る`), multi-token phrases, already-conjugated forms, unknown words, and single-Kanji literary suru/zuru verbs (such as `愛する`, `論ずる`) are intentionally reported as unsupported in v1.
 
+#### Conjugation Drill Mode (Japanese Decks Only)
+
+The Conjugation Drill mode (`ConjugationDrillController`, `study-conjugation-pane.fxml`) is registered in the Study Workspace mode router and as a dedicated launch tile in Deck Detail for Japanese (`JA`) decks only. When the active learning language or deck is English (`EN`), the mode pill and launch tile are hidden completely.
+
+Capabilities:
+
+* **Single-deck setup card:** Grouped conjugation form checklist (`Polite`, `Plain`, `Te / Conditional`, `Potential / Passive / Causative`, `Other`), question count (`10`, `20`, `All`), card scope (`ALL_ACTIVE`, `FSRS_DUE`, `STARRED_ONLY`, `UNMASTERED_ONLY`), answer script (`Kanji or Kana` or `Kana only`), and Romaji tolerance toggle initialized from existing typing preferences.
+* **Background word-class resolution:** Evaluates every `VOCABULARY` card off the JavaFX Application Thread via `WordClassResolver`, caches results for the session, displays `X eligible / Y unsupported`, and disables Start with an explanation when no eligible cards exist.
+* **Interactive drill screen:** Displays the dictionary form with Furigana via `FuriganaView`, card meaning, localized target form badge, and answer input with the `TextInputControl` focus guard (`Enter` to check/advance, `Tab` to reveal one more Kana hint, `Esc` to exit with confirmation once at least one question has been answered).
+* **Immediate grammar feedback:** Shows canonical answer, documented accepted alternatives, a localized rule explanation keyed by `ConjugationRule` (`conjugation.rule.*`), optional Japanese TTS pronunciation gated by `listActiveVoices(JA)`, and an `Override: I was right` action.
+* **Summary and persistence:** Reports overall score, accuracy per form, skipped unsupported card count, and missed items with a `Retry Missed` action. Persists completed sessions only to `practice_sessions` (`study_mode = 'CONJUGATION'`, `prompt_direction = 'DICTIONARY_TO_FORM'`) without writing FSRS reviews or `card_learn_progress`.
+
 ### 5.5. Offline Handwriting Kanji Recognition
 
 SenkoJE includes a pure Java offline handwriting Kanji recognition engine (`HandwritingRecognizer`) powered by the bundled KanjiVG stroke-order dataset (`kanji_strokes.json`).

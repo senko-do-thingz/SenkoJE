@@ -12,6 +12,7 @@ import com.senkoje.application.service.PracticeSessionService;
 import com.senkoje.application.service.RadicalService;
 import com.senkoje.application.service.ReviewService;
 import com.senkoje.application.service.StudySessionService;
+import com.senkoje.domain.conjugation.WordClassResolver;
 import com.senkoje.domain.fsrs.FsrsParameters;
 import com.senkoje.domain.fsrs.FsrsScheduler;
 import com.senkoje.domain.practice.ReadingNormalizer;
@@ -51,6 +52,7 @@ import com.senkoje.infrastructure.kanji.OnlineKanjiApiClient;
 import com.senkoje.infrastructure.nlp.EnglishTextTokenizer;
 import com.senkoje.infrastructure.nlp.FuriganaSegmentBuilder;
 import com.senkoje.infrastructure.nlp.JapaneseTokenizerService;
+import com.senkoje.infrastructure.nlp.KuromojiWordClassResolver;
 import com.senkoje.infrastructure.tts.BundledOfflineTtsProvider;
 import com.senkoje.infrastructure.tts.SystemTtsProvider;
 import com.senkoje.infrastructure.tts.TtsManager;
@@ -136,6 +138,7 @@ public class ApplicationContainer implements AutoCloseable {
     private final BackgroundTaskExecutor backgroundTaskExecutor;
     private final TtsManager ttsManager;
     private final JapaneseTokenizerService japaneseTokenizerService;
+    private final WordClassResolver wordClassResolver;
     private final FuriganaSegmentBuilder furiganaSegmentBuilder;
     private final EnglishTextTokenizer englishTextTokenizer;
 
@@ -282,6 +285,7 @@ public class ApplicationContainer implements AutoCloseable {
         );
         // Khởi tạo dịch vụ Kuromoji ở chế độ tải lười, không nạp từ điển ngay lúc khởi động ứng dụng
         this.japaneseTokenizerService = new JapaneseTokenizerService();
+        this.wordClassResolver = new KuromojiWordClassResolver(this.japaneseTokenizerService);
         this.furiganaSegmentBuilder = new FuriganaSegmentBuilder();
         this.englishTextTokenizer = new EnglishTextTokenizer();
 
@@ -410,6 +414,10 @@ public class ApplicationContainer implements AutoCloseable {
 
     public JapaneseTokenizerService getJapaneseTokenizerService() {
         return japaneseTokenizerService;
+    }
+
+    public WordClassResolver getWordClassResolver() {
+        return wordClassResolver;
     }
 
     public FuriganaSegmentBuilder getFuriganaSegmentBuilder() {

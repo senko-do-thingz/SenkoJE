@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.TextFlow?>
+
+<StackPane fx:id="listeningRootPane"
+           xmlns="http://javafx.com/javafx/25"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.senkoje.presentation.controller.study.SentenceListeningController"
+           styleClass="study-workspace-root, listening-mode-root">
+
+    <!-- Trạng thái đang tải danh sách câu ví dụ và kiểm tra giọng đọc TTS trên luồng nền -->
+    <VBox fx:id="listeningLoadingBox" styleClass="screen-container" spacing="12" alignment="CENTER"
+          visible="false" managed="false">
+        <ProgressIndicator maxWidth="38" maxHeight="38"/>
+        <Label fx:id="listeningLoadingLabel" styleClass="section-title"/>
+    </VBox>
+
+    <!-- Trạng thái chặn khi thiếu giọng đọc TTS ngoại tuyến hoặc bộ thẻ chưa có câu ví dụ phù hợp -->
+    <VBox fx:id="listeningGatedPane" styleClass="screen-container" spacing="16" alignment="CENTER"
+          visible="false" managed="false">
+        <VBox styleClass="card-panel, listening-gated-card" spacing="14" maxWidth="580" alignment="CENTER">
+            <StackPane fx:id="listeningGatedIconHost" alignment="CENTER"/>
+            <Label fx:id="listeningGatedTitleLabel" styleClass="screen-title"
+                   textAlignment="CENTER" wrapText="true"/>
+            <Label fx:id="listeningGatedDescriptionLabel" styleClass="screen-subtitle"
+                   textAlignment="CENTER" wrapText="true"/>
+            <HBox spacing="10" alignment="CENTER">
+                <Button fx:id="listeningOpenSettingsButton" styleClass="primary-button"
+                        minWidth="-Infinity" visible="false" managed="false"
+                        onAction="#handleOpenTtsSettings"/>
+                <Button fx:id="listeningGatedBackButton" styleClass="secondary-button"
+                        minWidth="-Infinity" onAction="#handleExitSession"/>
+            </HBox>
+        </VBox>
+    </VBox>
+
+    <!-- Giai đoạn 1: Thẻ thiết lập chế độ Luyện nghe câu (Dictation / Meaning, số câu, phạm vi thẻ) -->
+    <VBox fx:id="listeningSetupPane" styleClass="study-active-container" spacing="12"
+          visible="false" managed="false">
+        <HBox styleClass="study-topbar" spacing="10" alignment="CENTER_LEFT">
+            <Label fx:id="listeningSetupDeckTitleLabel" styleClass="section-title" minWidth="-Infinity"/>
+            <Label fx:id="listeningSetupModeBadge" styleClass="listening-mode-badge" minWidth="-Infinity"/>
+            <Label fx:id="listeningSetupLangBadge" styleClass="badge, badge-accent" minWidth="-Infinity"/>
+            <Label fx:id="listeningSetupLevelBadge" styleClass="badge, badge-pos" minWidth="-Infinity"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="listeningBackFromSetupButton" styleClass="secondary-button"
+                    focusTraversable="false" minWidth="-Infinity" onAction="#handleExitSession"/>
+        </HBox>
+
+        <ScrollPane fx:id="listeningSetupScrollPane" fitToWidth="true" hbarPolicy="NEVER"
+                    VBox.vgrow="ALWAYS" styleClass="study-card-scroll">
+            <VBox alignment="TOP_CENTER" spacing="14" fillWidth="true">
+                <VBox fx:id="listeningSetupCard" styleClass="card-panel, listening-setup-card"
+                      spacing="14" maxWidth="740">
+                    <VBox spacing="4">
+                        <Label fx:id="listeningSetupTitleLabel" styleClass="screen-title"/>
+                        <Label fx:id="listeningSetupSubtitleLabel" styleClass="screen-subtitle" wrapText="true"/>
+                        <Label fx:id="listeningSetupAvailabilityLabel" styleClass="listening-availability-pill"
+                               wrapText="true"/>
+                    </VBox>
+
+                    <Separator/>
+
+                    <!-- Bộ chọn phân chế độ: Nghe chép câu (Dictation) / Nghe chọn nghĩa (Meaning) -->
+                    <VBox spacing="8">
+                        <Label fx:id="listeningSubModeLabel" styleClass="test-mode-section-label"/>
+                        <FlowPane hgap="8" vgap="8">
+                            <ToggleButton fx:id="listeningSubModeDictationButton"
+                                          styleClass="study-config-pill, test-mode-choice-pill" selected="true"/>
+                            <ToggleButton fx:id="listeningSubModeMeaningButton"
+                                          styleClass="study-config-pill, test-mode-choice-pill"/>
+                        </FlowPane>
+                        <Label fx:id="listeningSubModeHintLabel" styleClass="listening-submode-hint"
+                               wrapText="true" maxWidth="Infinity"/>
+                    </VBox>
+
+                    <!-- Bộ chọn số lượng câu -->
+                    <VBox spacing="8">
+                        <Label fx:id="listeningCountLabel" styleClass="test-mode-section-label"/>
+                        <FlowPane hgap="8" vgap="8">
+                            <ToggleButton fx:id="listeningCount5Button"
+                                          styleClass="study-config-pill, test-mode-choice-pill" text="5"/>
+                            <ToggleButton fx:id="listeningCount10Button"
+                                          styleClass="study-config-pill, test-mode-choice-pill" text="10"
+                                          selected="true"/>
+                            <ToggleButton fx:id="listeningCount20Button"
+                                          styleClass="study-config-pill, test-mode-choice-pill" text="20"/>
+                            <ToggleButton fx:id="listeningCountAllButton"
+                                          styleClass="study-config-pill, test-mode-choice-pill"/>
+                        </FlowPane>
+                    </VBox>
+
+                    <!-- Bộ chọn phạm vi thẻ -->
+                    <VBox spacing="8">
+                        <Label fx:id="listeningScopeLabel" styleClass="test-mode-section-label"/>
+                        <FlowPane hgap="8" vgap="8">
+                            <ToggleButton fx:id="listeningScopeAllButton"
+                                          styleClass="study-config-pill, test-mode-choice-pill" selected="true"/>
+                            <ToggleButton fx:id="listeningScopeStarredButton"
+                                          styleClass="study-config-pill, test-mode-choice-pill"/>
+                            <ToggleButton fx:id="listeningScopeUnmasteredButton"
+                                          styleClass="study-config-pill, test-mode-choice-pill"/>
+                        </FlowPane>
+                    </VBox>
+
+                    <Label fx:id="listeningSetupValidationLabel" styleClass="test-mode-validation-banner"
+                           wrapText="true" visible="false" managed="false"/>
+
+                    <Button fx:id="startListeningButton" styleClass="primary-button, test-mode-primary-cta"
+                            maxWidth="Infinity" onAction="#handleStartSession"/>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </VBox>
+
+    <!-- Giai đoạn 2: Không gian luyện nghe câu đang hoạt động -->
+    <VBox fx:id="listeningActivePane" styleClass="study-active-container" spacing="12"
+          visible="false" managed="false">
+        <VBox styleClass="study-topbar" spacing="8">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label fx:id="listeningActiveDeckTitleLabel" styleClass="section-title" minWidth="120"/>
+                <Label fx:id="listeningActiveSubModeBadge" styleClass="listening-mode-badge" minWidth="-Infinity"/>
+                <Label fx:id="listeningActiveLangBadge" styleClass="badge, badge-accent" minWidth="-Infinity"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="listeningProgressLabel" styleClass="muted-label" minWidth="-Infinity"/>
+                <Label fx:id="listeningScorePillLabel" styleClass="badge, badge-pos" minWidth="-Infinity"/>
+                <Button fx:id="listeningExitButton" styleClass="secondary-button" focusTraversable="false"
+                        minWidth="-Infinity" onAction="#handleExitSession"/>
+            </HBox>
+            <ProgressBar fx:id="listeningProgressBar" styleClass="listening-progress-bar"
+                         maxWidth="Infinity" progress="0.0"/>
+        </VBox>
+
+        <ScrollPane fx:id="listeningActiveScrollPane" fitToWidth="true" hbarPolicy="NEVER"
+                    VBox.vgrow="ALWAYS" styleClass="study-card-scroll">
+            <VBox alignment="TOP_CENTER" spacing="12" fillWidth="true">
+                <VBox fx:id="listeningStageCard" styleClass="listening-stage-card" spacing="11"
+                      maxWidth="760" fillWidth="true">
+
+                    <!-- Khối điều khiển âm thanh TTS: Nghe lại (R), Chậm 0.75x (Shift+R) và TtsSpeedSelector -->
+                    <HBox fx:id="listeningAudioHeroBox" styleClass="listening-audio-hero"
+                          spacing="10" alignment="CENTER_LEFT">
+                        <Button fx:id="listeningReplayButton" styleClass="primary-button"
+                                focusTraversable="false" minWidth="-Infinity"
+                                onAction="#handleReplayNormal"/>
+                        <Button fx:id="listeningSlowReplayButton" styleClass="secondary-button"
+                                focusTraversable="false" minWidth="-Infinity"
+                                onAction="#handleReplaySlow"/>
+                        <HBox fx:id="listeningTtsSpeedHost" alignment="CENTER_LEFT"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="listeningSpeakingIndicatorLabel" styleClass="listening-speaking-pill"
+                               visible="false" managed="false" minWidth="-Infinity"/>
+                    </HBox>
+
+                    <Label fx:id="listeningAudioStatusLabel" styleClass="test-mode-validation-banner"
+                           wrapText="true" visible="false" managed="false"/>
+
+                    <!-- Phân chế độ 1: Nghe chép câu (AUDIO_TO_SENTENCE) -->
+                    <VBox fx:id="listeningDictationSection" spacing="10" fillWidth="true"
+                          visible="false" managed="false">
+                        <Label fx:id="listeningDictationCueLabel" styleClass="study-template-cue"
+                               wrapText="true"/>
+                        <HBox spacing="8" alignment="CENTER">
+                            <TextField fx:id="listeningDictationInputField" HBox.hgrow="ALWAYS"
+                                       styleClass="study-dictation-input"
+                                       onAction="#handleSubmitDictation"/>
+                            <Button fx:id="listeningSubmitDictationButton" styleClass="primary-button"
+                                    minWidth="-Infinity" onAction="#handleSubmitDictation"/>
+                        </HBox>
+                        <HBox fx:id="listeningSkipRow" alignment="CENTER_RIGHT">
+                            <Button fx:id="listeningSkipButton" styleClass="secondary-button"
+                                    focusTraversable="false" minWidth="-Infinity"
+                                    onAction="#handleSkipDictation"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Phân chế độ 2: Nghe chọn nghĩa 4 phương án (AUDIO_TO_MEANING) -->
+                    <VBox fx:id="listeningMeaningSection" spacing="10" fillWidth="true"
+                          visible="false" managed="false">
+                        <Label fx:id="listeningMeaningCueLabel" styleClass="study-template-cue"
+                               wrapText="true"/>
+                        <GridPane fx:id="listeningMeaningGrid" hgap="12" vgap="12">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="50.0" hgrow="ALWAYS"/>
+                                <ColumnConstraints percentWidth="50.0" hgrow="ALWAYS"/>
+                            </columnConstraints>
+                            <Button fx:id="listeningMeaningOption0" styleClass="listening-option-btn"
+                                    maxWidth="Infinity" minHeight="64" wrapText="true" focusTraversable="false"
+                                    GridPane.columnIndex="0" GridPane.rowIndex="0"
+                                    onAction="#handleMeaningOption0"/>
+                            <Button fx:id="listeningMeaningOption1" styleClass="listening-option-btn"
+                                    maxWidth="Infinity" minHeight="64" wrapText="true" focusTraversable="false"
+                                    GridPane.columnIndex="1" GridPane.rowIndex="0"
+                                    onAction="#handleMeaningOption1"/>
+                            <Button fx:id="listeningMeaningOption2" styleClass="listening-option-btn"
+                                    maxWidth="Infinity" minHeight="64" wrapText="true" focusTraversable="false"
+                                    GridPane.columnIndex="0" GridPane.rowIndex="1"
+                                    onAction="#handleMeaningOption2"/>
+                            <Button fx:id="listeningMeaningOption3" styleClass="listening-option-btn"
+                                    maxWidth="Infinity" minHeight="64" wrapText="true" focusTraversable="false"
+                                    GridPane.columnIndex="1" GridPane.rowIndex="1"
+                                    onAction="#handleMeaningOption3"/>
+                        </GridPane>
+                    </VBox>
+
+                    <!-- Khối phản hồi tức thì sau khi nộp câu trả lời hoặc chọn phương án -->
+                    <VBox fx:id="listeningFeedbackBox" styleClass="listening-feedback-box"
+                          spacing="10" fillWidth="true" visible="false" managed="false">
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label fx:id="listeningFeedbackBadge" styleClass="badge" minWidth="-Infinity"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button fx:id="listeningNextButton" styleClass="primary-button"
+                                    focusTraversable="false" minWidth="-Infinity"
+                                    onAction="#handleNextSentence"/>
+                        </HBox>
+
+                        <VBox fx:id="listeningDiffSection" spacing="5" visible="false" managed="false">
+                            <Label fx:id="listeningDiffHeadingLabel" styleClass="test-mode-comparison-key"/>
+                            <TextFlow fx:id="listeningDiffTextFlow" styleClass="listening-diff-flow"/>
+                        </VBox>
+
+                        <VBox fx:id="listeningRevealBox" spacing="4">
+                            <Label fx:id="listeningOriginalHeadingLabel" styleClass="test-mode-comparison-key"/>
+                            <Label fx:id="listeningOriginalSentenceLabel" styleClass="listening-original-sentence"
+                                   wrapText="true"/>
+                            <Label fx:id="listeningTranslationLabel" styleClass="listening-translation-text"
+                                   wrapText="true" visible="false" managed="false"/>
+                            <Label fx:id="listeningSourceCardLabel" styleClass="muted-label"
+                                   wrapText="true" visible="false" managed="false"/>
+                        </VBox>
+                    </VBox>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+
+        <HBox alignment="CENTER">
+            <Label fx:id="listeningShortcutFooterLabel" styleClass="muted-label"/>
+        </HBox>
+    </VBox>
+
+    <!-- Giai đoạn 3: Màn hình tổng kết phiên Luyện nghe câu kèm kết quả từng câu -->
+    <VBox fx:id="listeningSummaryPane" styleClass="study-active-container" spacing="12"
+          visible="false" managed="false">
+        <ScrollPane fx:id="listeningSummaryScrollPane" fitToWidth="true" hbarPolicy="NEVER"
+                    VBox.vgrow="ALWAYS" styleClass="study-card-scroll">
+            <VBox alignment="TOP_CENTER" spacing="14" fillWidth="true">
+                <VBox fx:id="listeningSummaryCard" styleClass="card-panel, listening-summary-card"
+                      spacing="14" maxWidth="780" fillWidth="true">
+                    <VBox spacing="4" alignment="CENTER">
+                        <Label fx:id="listeningSummaryTitleLabel" styleClass="screen-title"
+                               textAlignment="CENTER" wrapText="true"/>
+                        <Label fx:id="listeningSummarySubtitleLabel" styleClass="screen-subtitle"
+                               textAlignment="CENTER" wrapText="true"/>
+                    </VBox>
+
+                    <HBox spacing="14" alignment="CENTER">
+                        <VBox styleClass="metric-card" alignment="CENTER" spacing="4" minWidth="165">
+                            <Label fx:id="listeningSummaryScoreLabel" styleClass="metric-value"/>
+                            <Label fx:id="listeningSummaryScoreCaptionLabel" styleClass="metric-label"/>
+                        </VBox>
+                        <VBox styleClass="metric-card" alignment="CENTER" spacing="4" minWidth="165">
+                            <Label fx:id="listeningSummaryPassedLabel" styleClass="metric-value"/>
+                            <Label fx:id="listeningSummaryPassedCaptionLabel" styleClass="metric-label"/>
+                        </VBox>
+                        <VBox styleClass="metric-card" alignment="CENTER" spacing="4" minWidth="165">
+                            <Label fx:id="listeningSummaryDurationLabel" styleClass="metric-value"/>
+                            <Label fx:id="listeningSummaryDurationCaptionLabel" styleClass="metric-label"/>
+                        </VBox>
+                    </HBox>
+
+                    <Label fx:id="listeningSummaryNoteLabel" styleClass="listening-summary-note"
+                           wrapText="true" maxWidth="Infinity" alignment="CENTER"/>
+
+                    <HBox spacing="10" alignment="CENTER">
+                        <Button fx:id="listeningSummaryRetryMissedButton" styleClass="primary-button"
+                                minWidth="-Infinity" visible="false" managed="false"
+                                onAction="#handleRetryMissed"/>
+                        <Button fx:id="listeningSummaryPracticeAgainButton" styleClass="primary-button"
+                                minWidth="-Infinity" onAction="#handlePracticeAgain"/>
+                        <Button fx:id="listeningSummaryBackButton" styleClass="secondary-button"
+                                minWidth="-Infinity" onAction="#handleExitSession"/>
+                    </HBox>
+
+                    <Separator/>
+
+                    <Label fx:id="listeningSummaryResultsHeadingLabel" styleClass="study-detail-heading"/>
+                    <VBox fx:id="listeningSummaryResultsBox" spacing="8" fillWidth="true"/>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </VBox>
+</StackPane>

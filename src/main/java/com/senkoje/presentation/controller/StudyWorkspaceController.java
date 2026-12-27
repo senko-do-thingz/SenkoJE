@@ -46,6 +46,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextInputControl;
@@ -84,6 +85,7 @@ public class StudyWorkspaceController implements RefreshableView {
     private final ThemeManager themeManager;
     private final BackgroundTaskExecutor backgroundTaskExecutor;
     private final Runnable onNavigateDashboard;
+    private Runnable onNavigateSettings;
 
     private final Map<PracticeMode, PracticeModeLauncher> practiceLaunchers = new EnumMap<>(PracticeMode.class);
     private final ToggleGroup primaryModeGroup = new ToggleGroup();
@@ -133,6 +135,8 @@ public class StudyWorkspaceController implements RefreshableView {
     @FXML
     private ToggleButton conjugationModeButton;
     @FXML
+    private ToggleButton listeningModeButton;
+    @FXML
     private HBox fsrsSubModeBar;
     @FXML
     private ToggleButton flashcardModeButton;
@@ -176,6 +180,12 @@ public class StudyWorkspaceController implements RefreshableView {
     private Button startSessionButton;
     @FXML
     private Label queueSummaryLabel;
+    @FXML
+    private HBox launcherTtsNoticeBox;
+    @FXML
+    private Label launcherTtsNoticeLabel;
+    @FXML
+    private Hyperlink launcherListeningSettingsLink;
     @FXML
     private HBox shortcutKeycapsBox;
     @FXML
@@ -350,6 +360,22 @@ public class StudyWorkspaceController implements RefreshableView {
     }
 
     /**
+     * Gắn hành động điều hướng sang màn hình Cài đặt TTS khi chế độ Nghe câu thiếu giọng đọc ngoại tuyến.
+     *
+     * @param onNavigateSettings hàm mở màn hình Cài đặt (có thể null)
+     */
+    public void setOnNavigateSettings(Runnable onNavigateSettings) {
+        this.onNavigateSettings = onNavigateSettings;
+        if (rootPane != null) {
+            if (Platform.isFxApplicationThread()) {
+                updateLauncherQueueSummary();
+            } else {
+                Platform.runLater(this::updateLauncherQueueSummary);
+            }
+        }
+    }
+
+    /**
      * Đăng ký bộ khởi chạy cho một chế độ luyện tập (Flashcards, Learn, Test hoặc Match).
      * Ngay khi được đăng ký, nút chế độ tương ứng trên màn hình chọn sẽ tự động kích hoạt.
      *
@@ -364,6 +390,10 @@ public class StudyWorkspaceController implements RefreshableView {
             if (mode == PracticeMode.MATCH && matchModeButton != null) {
                 matchModeButton.setVisible(true);
                 matchModeButton.setManaged(true);
+            }
+            if (mode == PracticeMode.LISTENING && listeningModeButton != null) {
+                listeningModeButton.setVisible(true);
+                listeningModeButton.setManaged(true);
             }
             updateModePillStates();
             updateLauncherQueueSummary();
@@ -699,6 +729,13 @@ public class StudyWorkspaceController implements RefreshableView {
     }
 
     @FXML
+    private void handleOpenTtsSettingsFromLauncher() {
+        if (onNavigateSettings != null) {
+            onNavigateSettings.run();
+        }
+    }
+
+    @FXML
     private void handleStartSelectedDeck() {
         if (selectedLauncherDeck == null) {
             return;
@@ -944,11 +981,21 @@ public class StudyWorkspaceController implements RefreshableView {
         }
 
         if (selectedPracticeMode != null && !isPracticeModeRegistered(selectedPracticeMode)) {
+            hideLauncherTtsNotice();
             showQueueMessage(localizationManager.get("study.mode.comingSoon"));
             startSessionButton.setText(localizationManager.get("study.launcher.start"));
             startSessionButton.setDisable(true);
             return;
         }
+
+        if (selectedPracticeMode == PracticeMode.LISTENING && !audioFirstVoiceAvailable) {
+            hideQueueMessage();
+            showLauncherTtsNotice();
+            startSessionButton.setText(localizationManager.get("study.launcher.start"));
+            startSessionButton.setDisable(true);
+            return;
+        }
+        hideLauncherTtsNotice();
 
         boolean allDecksAllowed = isAllDecksAllowedForSelectedMode();
         if (selectedLauncherDeck == null || (!allDecksAllowed && selectedLauncherDeck.deckId() == null)) {
@@ -1087,6 +1134,10 @@ public class StudyWorkspaceController implements RefreshableView {
         if (conjugationModeButton != null) {
             conjugationModeButton.setToggleGroup(primaryModeGroup);
         }
+        if (listeningModeButton != null) {
+            listeningModeButton.setToggleGroup(primaryModeGroup);
+            listeningModeButton.setUserData(PracticeMode.LISTENING);
+        }
 
         fsrsReviewModeButton.setUserData(null);
         freeFlashcardModeButton.setUserData(PracticeMode.FREE_FLASHCARD);
@@ -1121,6 +1172,12 @@ public class StudyWorkspaceController implements RefreshableView {
             fsrsSubModeBar.setVisible(isFsrs);
             fsrsSubModeBar.setManaged(isFsrs);
         }
+        boolean showPromptDirections = nextMode != PracticeMode.CONJUGATION
+                && nextMode != PracticeMode.LISTENING;
+        if (promptDirectionRow != null) {
+            promptDirectionRow.setVisible(showPromptDirections);
+            promptDirectionRow.setManaged(showPromptDirections);
+        }
         if (isFsrs) {
             selectCardScope(CardScope.FSRS_DUE);
         } else if (previousMode == null && selectedScope == CardScope.FSRS_DUE) {
@@ -1148,8 +1205,7 @@ public class StudyWorkspaceController implements RefreshableView {
             case TEST -> testModeButton;
             case MATCH -> matchModeButton;
             case CONJUGATION -> conjugationModeButton;
-            // Chưa có ô khởi chạy trên màn hình chọn cho LISTENING ở giai đoạn hiện tại
-            case LISTENING -> null;
+            case LISTENING -> listeningModeButton;
         };
         if (target != null && target != primaryModeGroup.getSelectedToggle()) {
             target.setSelected(true);
@@ -1171,7 +1227,6 @@ public class StudyWorkspaceController implements RefreshableView {
             matchModeButton.setManaged(true);
         }
         applyPracticeModePillState(matchModeButton, PracticeMode.MATCH, "study.mode.match");
-
         if (conjugationModeButton != null) {
             // Cách ly ngôn ngữ JA/EN: chỉ hiển thị nút Chia thể khi ngôn ngữ đang học là tiếng Nhật
             boolean showConjugation = currentLearningLanguage == TargetLanguage.JA;
@@ -1182,6 +1237,11 @@ public class StudyWorkspaceController implements RefreshableView {
                 fsrsReviewModeButton.setSelected(true);
             }
         }
+        if (listeningModeButton != null) {
+            listeningModeButton.setVisible(true);
+            listeningModeButton.setManaged(true);
+        }
+        applyPracticeModePillState(listeningModeButton, PracticeMode.LISTENING, "study.mode.listening");
     }
 
     private void applyPracticeModePillState(ToggleButton button, PracticeMode mode, String labelKey) {
@@ -1318,9 +1378,10 @@ public class StudyWorkspaceController implements RefreshableView {
         if (directionTermToReadingButton == null || directionAudioToTermButton == null) {
             return;
         }
-        // Chế độ Luyện chia thể luôn dùng chiều cố định DICTIONARY_TO_FORM nên ẩn hàng chọn chiều gợi ý chung
+        // Chế độ Luyện chia thể và Luyện nghe câu có thiết lập chiều riêng nên ẩn hàng chọn chiều gợi ý chung
         if (promptDirectionRow != null) {
-            boolean showDirectionRow = selectedPracticeMode != PracticeMode.CONJUGATION;
+            boolean showDirectionRow = selectedPracticeMode != PracticeMode.CONJUGATION
+                    && selectedPracticeMode != PracticeMode.LISTENING;
             promptDirectionRow.setVisible(showDirectionRow);
             promptDirectionRow.setManaged(showDirectionRow);
         }
@@ -1422,6 +1483,28 @@ public class StudyWorkspaceController implements RefreshableView {
         queueSummaryLabel.setText("");
         queueSummaryLabel.setVisible(false);
         queueSummaryLabel.setManaged(false);
+    }
+
+    private void showLauncherTtsNotice() {
+        if (launcherTtsNoticeBox == null) {
+            return;
+        }
+        launcherTtsNoticeLabel.setText(
+                localizationManager.get("listening.tts.noVoiceBanner", currentLearningLanguage.name()));
+        launcherListeningSettingsLink.setText(localizationManager.get("listening.tts.openSettingsLink"));
+        boolean hasSettingsLink = onNavigateSettings != null;
+        launcherListeningSettingsLink.setVisible(hasSettingsLink);
+        launcherListeningSettingsLink.setManaged(hasSettingsLink);
+        launcherTtsNoticeBox.setVisible(true);
+        launcherTtsNoticeBox.setManaged(true);
+    }
+
+    private void hideLauncherTtsNotice() {
+        if (launcherTtsNoticeBox == null) {
+            return;
+        }
+        launcherTtsNoticeBox.setVisible(false);
+        launcherTtsNoticeBox.setManaged(false);
     }
 
     private void showLauncherPane() {

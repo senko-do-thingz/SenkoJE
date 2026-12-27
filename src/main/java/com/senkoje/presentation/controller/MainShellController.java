@@ -253,6 +253,7 @@ public class MainShellController {
         ensureLearnModeRegistered(view);
         ensureMatchModeRegistered(view);
         ensureConjugationModeRegistered(view);
+        ensureListeningModeRegistered(view);
         if (cursorAmbientAura != null) {
             contentHost.getChildren().setAll(cursorAmbientAura, view.node());
         } else {
@@ -343,6 +344,35 @@ public class MainShellController {
         });
     }
 
+    private void ensureListeningModeRegistered(LoadedView view) {
+        if (view == null || !(view.controller() instanceof StudyWorkspaceController studyController)) {
+            return;
+        }
+        if (studyController.isPracticeModeRegistered(PracticeMode.LISTENING)) {
+            return;
+        }
+        // Đăng ký bộ khởi chạy Chế độ Luyện nghe câu (JA và EN) vào bộ định tuyến Không gian ôn tập
+        studyController.registerPracticeMode(PracticeMode.LISTENING, (request, onReturnToLauncher) -> {
+            com.senkoje.presentation.controller.study.SentenceListeningController listeningController =
+                    new com.senkoje.presentation.controller.study.SentenceListeningController(
+                            container.getPracticeSessionService(),
+                            container.getDeckService(),
+                            container.getAppSettingsService(),
+                            container.getTtsManager(),
+                            container.getJapaneseTokenizerService(),
+                            localizationManager,
+                            container.getThemeManager(),
+                            container.getBackgroundTaskExecutor(),
+                            container.getClock(),
+                            onReturnToLauncher,
+                            () -> navigateTo(NavigationSection.SETTINGS)
+                    );
+            loadFxml("/fxml/study-listening-pane.fxml", listeningController);
+            listeningController.initializeForLaunch(request);
+            return listeningController;
+        });
+    }
+
     /**
      * Chuyển đến Không gian ôn tập và bắt đầu ngay phiên học FSRS-6 cho bộ thẻ được chọn.
      *
@@ -393,7 +423,8 @@ public class MainShellController {
                             this::openStudyForDeck
                     );
                     LoadedView loaded = loadFxml("/fxml/deck-detail-view.fxml", detailController);
-                    // Gắn ô khởi chạy thứ 5 (Ghép cặp tính giờ) vào màn hình Chi tiết bộ thẻ
+                    detailController.setOnNavigateSettings(() -> navigateTo(NavigationSection.SETTINGS));
+                    // Gắn ô khởi chạy thứ 5 (Ghép cặp tính giờ) và ô thứ 6 (Luyện nghe câu cho cả JA và EN)
                     detailController.registerExtraModeTile(
                             PracticeMode.MATCH,
                             "practice.match.deckTile.title",
@@ -411,6 +442,16 @@ public class MainShellController {
                             "vector-icon-cyan",
                             "kpi-icon-cyan",
                             true
+                    );
+                    // Gắn ô khởi chạy Luyện nghe câu (hiển thị cho cả bộ thẻ tiếng Nhật JA và tiếng Anh EN)
+                    detailController.registerExtraModeTile(
+                            PracticeMode.LISTENING,
+                            "listening.deckTile.title",
+                            "listening.deckTile.subtitle",
+                            Icon.SPEAKER,
+                            "vector-icon-blue",
+                            "kpi-icon-blue",
+                            false
                     );
                     return loaded;
                 }
@@ -671,6 +712,7 @@ public class MainShellController {
                 studyController.setDictionaryLookupService(container.getDictionaryLookupService());
                 studyController.setRadicalService(container.getRadicalService());
                 studyController.setCardService(container.getCardService());
+                studyController.setOnNavigateSettings(() -> navigateTo(NavigationSection.SETTINGS));
                 registerFreeFlashcardsMode(studyController);
                 yield loadFxml("/fxml/study-workspace-view.fxml", studyController);
             }

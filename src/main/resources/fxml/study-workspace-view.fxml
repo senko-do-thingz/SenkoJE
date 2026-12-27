@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.ToggleButton?>
@@ -20,15 +21,15 @@
                 styleClass="study-launcher-scroll">
         <VBox fx:id="launcherPane" styleClass="screen-container, study-launcher-root"
               spacing="14" alignment="CENTER">
-            <VBox spacing="4" maxWidth="760" alignment="CENTER">
+            <VBox spacing="4" maxWidth="800" alignment="CENTER">
                 <Label fx:id="launcherTitleLabel" styleClass="screen-title" textAlignment="CENTER"/>
                 <Label fx:id="launcherSubtitleLabel" styleClass="screen-subtitle" wrapText="true"
                        textAlignment="CENTER"/>
             </VBox>
 
             <VBox fx:id="launcherFocusCard" styleClass="card-panel, study-launcher-card"
-                  spacing="12" maxWidth="820">
-                <!-- Thanh chọn chế độ học chính (Ôn tập FSRS-6 | Thẻ tự do | Học thích ứng | Kiểm tra | Ghép cặp | Chia thể JA) -->
+                  spacing="12" maxWidth="860">
+                <!-- Thanh chọn chế độ học chính (Ôn tập FSRS-6 | Thẻ tự do | Học thích ứng | Kiểm tra | Ghép cặp | Chia thể JA | Nghe câu) -->
                 <HBox fx:id="studyModeBar" styleClass="segmented-mode-bar" spacing="4" alignment="CENTER">
                     <ToggleButton fx:id="fsrsReviewModeButton" styleClass="segmented-mode-pill"
                                   HBox.hgrow="ALWAYS" maxWidth="Infinity" selected="true"/>
@@ -41,6 +42,8 @@
                     <ToggleButton fx:id="matchModeButton" styleClass="segmented-mode-pill"
                                   HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
                     <ToggleButton fx:id="conjugationModeButton" styleClass="segmented-mode-pill"
+                                  HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                    <ToggleButton fx:id="listeningModeButton" styleClass="segmented-mode-pill"
                                   HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
                 </HBox>
 
@@ -84,6 +87,15 @@
 
                 <Label fx:id="queueSummaryLabel" styleClass="muted-label" wrapText="true"
                        visible="false" managed="false"/>
+
+                <!-- Biểu ngữ cảnh báo thiếu giọng đọc TTS kèm liên kết mở nhanh Cài đặt TTS cho chế độ Nghe câu -->
+                <HBox fx:id="launcherTtsNoticeBox" styleClass="listening-launcher-tts-box"
+                      spacing="10" alignment="CENTER_LEFT" visible="false" managed="false">
+                    <Label fx:id="launcherTtsNoticeLabel" styleClass="muted-label" wrapText="true"
+                           HBox.hgrow="ALWAYS"/>
+                    <Hyperlink fx:id="launcherListeningSettingsLink" styleClass="deck-detail-settings-link"
+                               minWidth="-Infinity" onAction="#handleOpenTtsSettingsFromLauncher"/>
+                </HBox>
 
                 <!-- Nút CTA chính toàn chiều rộng -->
                 <Button fx:id="startSessionButton" styleClass="primary-button, study-launcher-cta"

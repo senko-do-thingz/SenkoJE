@@ -20,6 +20,7 @@ import com.senkoje.domain.practice.PromptDirection;
 import com.senkoje.domain.practice.TestConfig;
 import com.senkoje.infrastructure.exporter.StudySheetExporter;
 import com.senkoje.infrastructure.tts.TtsManager;
+import com.senkoje.infrastructure.tts.TtsVoice;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.RefreshableView;
 import com.senkoje.presentation.theme.MotionHelper;
@@ -61,6 +62,7 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.Dialog;
+import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ScrollPane;
@@ -104,6 +106,8 @@ public class DeckDetailController implements RefreshableView {
         MASTERED
     }
 
+    private static final int MAX_MODE_TILES_PER_ROW = 5;
+
     private static final List<MasteryStatus> GROUP_DISPLAY_ORDER = List.of(
             MasteryStatus.STILL_LEARNING,
             MasteryStatus.UNSTUDIED,
@@ -121,6 +125,7 @@ public class DeckDetailController implements RefreshableView {
     private final BackgroundTaskExecutor backgroundTaskExecutor;
     private final Runnable onNavigateBackToDecks;
     private final BiConsumer<Long, PracticeMode> onOpenStudyMode;
+    private Runnable onNavigateSettings;
 
     private final ToggleGroup filterToggleGroup = new ToggleGroup();
     private final List<ModeTileHandle> modeTiles = new ArrayList<>();
@@ -140,6 +145,7 @@ public class DeckDetailController implements RefreshableView {
     private boolean previewFlipped = false;
     private boolean previewShuffled = false;
     private boolean previewMeaningFirst = false;
+    private boolean ttsVoiceAvailable = false;
     private long loadGeneration = 0L;
     private long ttsRequestGeneration = 0L;
     private boolean listenersAttached = false;
@@ -422,6 +428,22 @@ public class DeckDetailController implements RefreshableView {
         rebuildModeLaunchStripLayout();
         updateModeTilesState();
         return handle.button();
+    }
+
+    /**
+     * Gắn hành động điều hướng sang màn hình Cài đặt TTS khi ô Luyện nghe câu thiếu giọng đọc ngoại tuyến.
+     *
+     * @param onNavigateSettings hàm mở màn hình Cài đặt (có thể null)
+     */
+    public void setOnNavigateSettings(Runnable onNavigateSettings) {
+        this.onNavigateSettings = onNavigateSettings;
+        if (rootPane != null) {
+            if (Platform.isFxApplicationThread()) {
+                updateModeTilesState();
+            } else {
+                Platform.runLater(this::updateModeTilesState);
+            }
+        }
     }
 
     /**
@@ -1096,8 +1118,43 @@ public class DeckDetailController implements RefreshableView {
         MotionHelper.installTactileFeedback(tileButton);
         SakuraHoverEffectHelper.installCursorGlow(tileButton);
 
+        boolean requiresTtsVoice = mode == PracticeMode.LISTENING;
+        Node cellNode = tileButton;
+        Hyperlink settingsLink = null;
+        if (requiresTtsVoice) {
+            Hyperlink link = new Hyperlink();
+            link.setId("modeTileListeningSettingsLink");
+            link.getStyleClass().add("deck-detail-settings-link");
+            link.setVisible(false);
+            link.setManaged(false);
+            link.setMaxWidth(Double.MAX_VALUE);
+            link.setOnAction(event -> {
+                stopTtsOffFxThread();
+                if (onNavigateSettings != null) {
+                    onNavigateSettings.run();
+                }
+            });
+            VBox cellBox = new VBox(4, tileButton, link);
+            cellBox.setMaxWidth(Double.MAX_VALUE);
+            cellBox.setMaxHeight(Double.MAX_VALUE);
+            VBox.setVgrow(tileButton, Priority.ALWAYS);
+            cellNode = cellBox;
+            settingsLink = link;
+        }
+
         return new ModeTileHandle(
-                mode, tileButton, titleLabel, subtitleLabel, titleKey, subtitleKey, isFsrsTile, japaneseOnly);
+                mode,
+                tileButton,
+                cellNode,
+                settingsLink,
+                titleLabel,
+                subtitleLabel,
+                titleKey,
+                subtitleKey,
+                isFsrsTile,
+                japaneseOnly,
+                requiresTtsVoice
+        );
     }
 
     private boolean isTileVisibleForCurrentDeck(ModeTileHandle handle) {
@@ -1120,6 +1177,8 @@ public class DeckDetailController implements RefreshableView {
         List<ModeTileHandle> visibleTiles = new ArrayList<>();
         for (ModeTileHandle handle : modeTiles) {
             boolean visible = isTileVisibleForCurrentDeck(handle);
+            handle.cellNode().setVisible(visible);
+            handle.cellNode().setManaged(visible);
             handle.button().setVisible(visible);
             handle.button().setManaged(visible);
             if (visible) {
@@ -1131,7 +1190,7 @@ public class DeckDetailController implements RefreshableView {
         }
 
         // Giữ tối đa 5 ô cốt lõi trên hàng đầu để đảm bảo độ rộng >= 175px ở 1280x720; các ô mở rộng nằm gọn ở hàng 2
-        int primaryRowCount = Math.min(5, visibleTiles.size());
+        int primaryRowCount = Math.min(MAX_MODE_TILES_PER_ROW, visibleTiles.size());
         double percentWidth = 100.0 / primaryRowCount;
         RowConstraints primaryRow = new RowConstraints();
         primaryRow.setVgrow(Priority.NEVER);
@@ -1145,28 +1204,30 @@ public class DeckDetailController implements RefreshableView {
             col.setFillWidth(true);
             modeLaunchStrip.getColumnConstraints().add(col);
 
-            Button button = visibleTiles.get(index).button();
-            GridPane.setHgrow(button, Priority.ALWAYS);
-            GridPane.setVgrow(button, Priority.NEVER);
-            GridPane.setFillWidth(button, true);
-            GridPane.setFillHeight(button, true);
-            modeLaunchStrip.add(button, index, 0);
+            Node cellNode = visibleTiles.get(index).cellNode();
+            GridPane.setHgrow(cellNode, Priority.ALWAYS);
+            GridPane.setVgrow(cellNode, Priority.NEVER);
+            GridPane.setFillWidth(cellNode, true);
+            GridPane.setFillHeight(cellNode, true);
+            modeLaunchStrip.add(cellNode, index, 0);
         }
 
-        if (visibleTiles.size() > 5) {
+        if (visibleTiles.size() > MAX_MODE_TILES_PER_ROW) {
             RowConstraints secondaryRow = new RowConstraints();
             secondaryRow.setVgrow(Priority.NEVER);
             secondaryRow.setFillHeight(true);
             modeLaunchStrip.getRowConstraints().add(secondaryRow);
 
             HBox extraRow = new HBox(12);
-            extraRow.setAlignment(Pos.CENTER_LEFT);
+            extraRow.setAlignment(Pos.TOP_LEFT);
             extraRow.setMaxWidth(Double.MAX_VALUE);
-            for (int index = 5; index < visibleTiles.size(); index++) {
-                Button extraButton = visibleTiles.get(index).button();
-                extraButton.setMaxWidth(Double.MAX_VALUE);
-                HBox.setHgrow(extraButton, Priority.ALWAYS);
-                extraRow.getChildren().add(extraButton);
+            for (int index = MAX_MODE_TILES_PER_ROW; index < visibleTiles.size(); index++) {
+                Node extraCell = visibleTiles.get(index).cellNode();
+                if (extraCell instanceof Region region) {
+                    region.setMaxWidth(Double.MAX_VALUE);
+                }
+                HBox.setHgrow(extraCell, Priority.ALWAYS);
+                extraRow.getChildren().add(extraCell);
             }
             GridPane.setColumnSpan(extraRow, primaryRowCount);
             GridPane.setHgrow(extraRow, Priority.ALWAYS);
@@ -1277,6 +1338,11 @@ public class DeckDetailController implements RefreshableView {
                 return null;
             }
             Deck deck = deckOpt.get();
+            boolean hasVoice = false;
+            if (ttsManager != null) {
+                List<TtsVoice> voices = ttsManager.listActiveVoices(deck.targetLanguage());
+                hasVoice = voices != null && !voices.isEmpty();
+            }
             DeckPracticeSummary summary = practiceSessionService.loadDeckPracticeSummary(deckId);
             List<Card> cards = cardService.listCardsByDeck(deckId);
             List<DeckCardEntry> active = new ArrayList<>();
@@ -1288,7 +1354,7 @@ public class DeckDetailController implements RefreshableView {
                         .getOrDefault(card.id(), MasteryStatus.UNSTUDIED);
                 active.add(new DeckCardEntry(card, status));
             }
-            return new LoadedDeckSnapshot(deck, summary, List.copyOf(active));
+            return new LoadedDeckSnapshot(deck, summary, List.copyOf(active), hasVoice);
         }, snapshot -> {
             if (generation != loadGeneration) {
                 return;
@@ -1305,6 +1371,7 @@ public class DeckDetailController implements RefreshableView {
         this.currentDeck = snapshot.deck();
         this.currentSummary = snapshot.summary();
         this.activeEntries = new ArrayList<>(snapshot.activeEntries());
+        this.ttsVoiceAvailable = snapshot.ttsVoiceAvailable();
 
         rebuildPreviewOrder(preferredPreviewCardId);
         renderHeader();
@@ -1419,10 +1486,34 @@ public class DeckDetailController implements RefreshableView {
             String title = localizationManager.get(handle.titleKey());
             String subtitle = localizationManager.get(handle.subtitleKey());
             handle.titleLabel().setText(title);
-            handle.subtitleLabel().setText(subtitle);
             handle.button().setAccessibleText(title);
+
+            if (handle.requiresTtsVoice() && currentDeck != null && !ttsVoiceAvailable) {
+                String reason = localizationManager.get(
+                        "listening.tts.noVoiceTileReason", currentDeck.targetLanguage().name());
+                handle.subtitleLabel().setText(reason);
+                handle.button().setDisable(true);
+                if (!handle.button().getStyleClass().contains("deck-detail-mode-tile-tts-disabled")) {
+                    handle.button().getStyleClass().add("deck-detail-mode-tile-tts-disabled");
+                }
+                handle.button().setTooltip(new Tooltip(reason));
+                if (handle.settingsLink() != null) {
+                    handle.settingsLink().setText(localizationManager.get("listening.tts.openSettingsLink"));
+                    boolean showLink = onNavigateSettings != null;
+                    handle.settingsLink().setVisible(showLink);
+                    handle.settingsLink().setManaged(showLink);
+                }
+                continue;
+            }
+
+            handle.button().getStyleClass().remove("deck-detail-mode-tile-tts-disabled");
+            handle.subtitleLabel().setText(subtitle);
             handle.button().setDisable(!hasCards);
             handle.button().setTooltip(hasCards ? null : new Tooltip(emptyTooltipText));
+            if (handle.settingsLink() != null) {
+                handle.settingsLink().setVisible(false);
+                handle.settingsLink().setManaged(false);
+            }
         }
     }
 
@@ -2084,12 +2175,15 @@ public class DeckDetailController implements RefreshableView {
     private record ModeTileHandle(
             PracticeMode mode,
             Button button,
+            Node cellNode,
+            Hyperlink settingsLink,
             Label titleLabel,
             Label subtitleLabel,
             String titleKey,
             String subtitleKey,
             boolean fsrsTile,
-            boolean japaneseOnly
+            boolean japaneseOnly,
+            boolean requiresTtsVoice
     ) {
     }
 
@@ -2099,7 +2193,8 @@ public class DeckDetailController implements RefreshableView {
     private record LoadedDeckSnapshot(
             Deck deck,
             DeckPracticeSummary summary,
-            List<DeckCardEntry> activeEntries
+            List<DeckCardEntry> activeEntries,
+            boolean ttsVoiceAvailable
     ) {
     }
 

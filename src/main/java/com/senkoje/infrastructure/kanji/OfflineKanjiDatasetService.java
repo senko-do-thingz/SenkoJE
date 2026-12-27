@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.senkoje.domain.kanji.HandwritingRecognizer;
 import com.senkoje.domain.model.KangxiRadical;
 import com.senkoje.domain.model.KanjiDataSource;
 import com.senkoje.domain.model.KanjiInfo;
@@ -73,12 +74,14 @@ public class OfflineKanjiDatasetService {
     private final String radicalStrokesResourcePath;
     private final OfflineRadicalDatasetLoader radicalDatasetLoader;
     private final ObjectMapper objectMapper;
+    private final Object handwritingRecognizerLock = new Object();
     private volatile Map<String, KanjiInfo> cachedEntries;
     private volatile List<IndexedKanji> cachedIndex;
     private volatile Map<String, IndexedKanji> cachedIndexByKanji;
     private volatile Map<String, List<String>> cachedStrokePaths;
     private volatile Map<String, List<String>> cachedRadicalStrokePaths;
     private volatile Map<Integer, List<KanjiLookupComponent>> cachedLookupComponents;
+    private volatile HandwritingRecognizer cachedHandwritingRecognizer;
 
     /**
      * Khởi tạo dịch vụ với tệp dữ liệu Jouyou Kanji và tệp thứ tự nét viết mặc định trong classpath.
@@ -244,6 +247,40 @@ public class OfflineKanjiDatasetService {
         }
         List<String> radicalPaths = loadRadicalStrokesIfNeeded().get(trimmed);
         return radicalPaths == null ? List.of() : radicalPaths;
+    }
+
+    /**
+     * Trả về bộ nhận diện chữ Hán viết tay ngoại tuyến dùng chung (khởi tạo lười một lần từ dữ liệu nét
+     * đã nạp của {@code kanji_strokes.json}, không bao giờ phân tích lại tệp JSON hai lần).
+     * Nên gọi trên luồng nền (ví dụ qua {@code BackgroundTaskExecutor}) ở lần sử dụng đầu tiên.
+     *
+     * @return thể hiện {@link HandwritingRecognizer} bất biến và an toàn đa luồng
+     */
+    public HandwritingRecognizer getHandwritingRecognizer() {
+        HandwritingRecognizer existing = cachedHandwritingRecognizer;
+        if (existing != null) {
+            return existing;
+        }
+        synchronized (handwritingRecognizerLock) {
+            if (cachedHandwritingRecognizer != null) {
+                return cachedHandwritingRecognizer;
+            }
+            Map<String, List<String>> strokePaths = loadStrokesIfNeeded();
+            HandwritingRecognizer built = new HandwritingRecognizer(strokePaths);
+            cachedHandwritingRecognizer = built;
+            LOGGER.info("Initialized offline HandwritingRecognizer with {} Kanji templates",
+                    built.getCandidateCount());
+            return built;
+        }
+    }
+
+    /**
+     * Kiểm tra bộ nhận diện chữ Hán viết tay đã được khởi tạo trong bộ nhớ đệm hay chưa.
+     *
+     * @return {@code true} nếu bộ nhận diện đã sẵn sàng truy vấn ngay
+     */
+    public boolean isHandwritingRecognizerLoaded() {
+        return cachedHandwritingRecognizer != null;
     }
 
     /**
@@ -1069,6 +1106,15 @@ public class OfflineKanjiDatasetService {
     private record ScoredKanji(KanjiInfo info, int score) {
     }
 
+    /**
+     * Mở luồng tài nguyên cho tệp dữ liệu nét viết KanjiVG (có thể ghi đè trong kiểm thử để đếm số lần nạp).
+     *
+     * @return luồng đọc tệp JSON nét viết KanjiVG hoặc {@code null} nếu không tìm thấy
+     */
+    protected InputStream openStrokesResourceStream() {
+        return getClass().getResourceAsStream(strokesResourcePath);
+    }
+
     private Map<String, List<String>> loadStrokesIfNeeded() {
         Map<String, List<String>> existing = cachedStrokePaths;
         if (existing != null) {
@@ -1078,7 +1124,7 @@ public class OfflineKanjiDatasetService {
             if (cachedStrokePaths != null) {
                 return cachedStrokePaths;
             }
-            try (InputStream stream = getClass().getResourceAsStream(strokesResourcePath)) {
+            try (InputStream stream = openStrokesResourceStream()) {
                 if (stream == null) {
                     throw new IllegalStateException("Bundled offline kanji strokes dataset not found: " + strokesResourcePath);
                 }

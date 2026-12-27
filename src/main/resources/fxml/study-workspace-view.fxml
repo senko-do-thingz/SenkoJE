@@ -27,8 +27,8 @@
             </VBox>
 
             <VBox fx:id="launcherFocusCard" styleClass="card-panel, study-launcher-card"
-                  spacing="12" maxWidth="760">
-                <!-- Thanh chọn chế độ học chính (Ôn tập FSRS-6 | Thẻ tự do | Học thích ứng | Kiểm tra | Ghép cặp) -->
+                  spacing="12" maxWidth="820">
+                <!-- Thanh chọn chế độ học chính (Ôn tập FSRS-6 | Thẻ tự do | Học thích ứng | Kiểm tra | Ghép cặp | Chia thể JA) -->
                 <HBox fx:id="studyModeBar" styleClass="segmented-mode-bar" spacing="4" alignment="CENTER">
                     <ToggleButton fx:id="fsrsReviewModeButton" styleClass="segmented-mode-pill"
                                   HBox.hgrow="ALWAYS" maxWidth="Infinity" selected="true"/>
@@ -39,6 +39,8 @@
                     <ToggleButton fx:id="testModeButton" styleClass="segmented-mode-pill"
                                   HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
                     <ToggleButton fx:id="matchModeButton" styleClass="segmented-mode-pill"
+                                  HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                    <ToggleButton fx:id="conjugationModeButton" styleClass="segmented-mode-pill"
                                   HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
                 </HBox>
 

@@ -6095,3 +6095,257 @@
 .radicals-draw-container {
     -fx-padding: 2 0 4 0;
 }
+
+/* ==========================================================================
+ * Chế độ Luyện chia thể tiếng Nhật (Conjugation Drill Mode)
+ * ========================================================================== */
+
+.conjugation-root {
+    -fx-background-color: transparent;
+}
+
+.conjugation-stage {
+    -fx-padding: 16 20 16 20;
+}
+
+.conjugation-topbar {
+    -fx-padding: 10 14 10 14;
+}
+
+.conjugation-mode-badge {
+    -fx-background-color: #ECFEFF;
+    -fx-border-color: #67E8F9;
+    -fx-border-width: 1;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 3 10 3 10;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0E7490;
+}
+
+.conjugation-setup-card {
+    -fx-padding: 18 22 18 22;
+}
+
+.conjugation-eligibility-pill {
+    -fx-background-color: #ECFEFF;
+    -fx-border-color: #67E8F9;
+    -fx-border-width: 1;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-padding: 5 11 5 11;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #155E75;
+}
+
+.conjugation-eligibility-empty {
+    -fx-background-color: #FFF1F2;
+    -fx-border-color: #FDA4AF;
+    -fx-text-fill: #9F1239;
+}
+
+.conjugation-form-group-card {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 10 12 10 12;
+}
+
+.conjugation-form-group-title {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0E7490;
+}
+
+.conjugation-form-checkbox {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.conjugation-progress-bar {
+    -fx-pref-height: 7;
+    -fx-min-height: 7;
+    -fx-max-height: 7;
+}
+
+.conjugation-progress-bar > .track {
+    -fx-background-color: rgba(15, 23, 42, 0.08);
+    -fx-background-radius: 999;
+}
+
+.conjugation-progress-bar > .bar {
+    -fx-background-color: linear-gradient(to right, #0891B2, #E11D48);
+    -fx-background-radius: 999;
+    -fx-background-insets: 0;
+}
+
+.conjugation-stage-card {
+    -fx-background-color: -senko-bg-surface;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 18;
+    -fx-background-radius: 18;
+    -fx-padding: 22 26 22 26;
+}
+
+.conjugation-target-form-pill {
+    -fx-background-color: #FFF1F6;
+    -fx-border-color: #F9A8D4;
+    -fx-border-width: 1;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 5 14 5 14;
+    -fx-font-size: 13.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #9D174D;
+}
+
+.conjugation-furigana-host {
+    -fx-padding: 4 0 2 0;
+}
+
+.conjugation-furigana-host .furigana-view {
+    -fx-padding: 2 0 2 0;
+    -fx-alignment: CENTER;
+}
+
+.conjugation-furigana-host .furigana-line {
+    -fx-alignment: BOTTOM_CENTER;
+}
+
+.conjugation-furigana-host .furigana-base {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.conjugation-furigana-host .furigana-ruby {
+    -fx-font-size: 13px;
+    -fx-text-fill: #DB2777;
+}
+
+.conjugation-meaning-label {
+    -fx-font-size: 16px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+.conjugation-feedback-box {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 14 16 14 16;
+}
+
+.conjugation-feedback-correct {
+    -fx-background-color: #ECFDF5;
+    -fx-border-color: #6EE7B7;
+}
+
+.conjugation-feedback-correct .conjugation-feedback-title {
+    -fx-text-fill: #047857;
+}
+
+.conjugation-feedback-incorrect {
+    -fx-background-color: #FFF1F2;
+    -fx-border-color: #FDA4AF;
+}
+
+.conjugation-feedback-incorrect .conjugation-feedback-title {
+    -fx-text-fill: #BE123C;
+}
+
+.conjugation-feedback-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.conjugation-feedback-canonical {
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.conjugation-feedback-alternatives {
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+.conjugation-feedback-rule {
+    -fx-background-color: rgba(15, 23, 42, 0.03);
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 8 12 8 12;
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.conjugation-summary-score {
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #DB2777;
+}
+
+.conjugation-breakdown-pill {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 6 12 6 12;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.conjugation-breakdown-pill-high {
+    -fx-background-color: #ECFDF5;
+    -fx-border-color: #6EE7B7;
+    -fx-text-fill: #065F46;
+}
+
+.conjugation-breakdown-pill-low {
+    -fx-background-color: #FFF1F2;
+    -fx-border-color: #FDA4AF;
+    -fx-text-fill: #9F1239;
+}
+
+.conjugation-missed-row {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: #FECDD3;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 10 14 10 14;
+}
+
+.conjugation-missed-term {
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.conjugation-missed-answer-wrong {
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-size: 12.5px;
+    -fx-text-fill: #BE123C;
+}
+
+.conjugation-missed-answer-expected {
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #047857;
+}

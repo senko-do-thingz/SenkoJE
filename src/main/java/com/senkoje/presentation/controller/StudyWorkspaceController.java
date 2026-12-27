@@ -131,6 +131,8 @@ public class StudyWorkspaceController implements RefreshableView {
     @FXML
     private ToggleButton matchModeButton;
     @FXML
+    private ToggleButton conjugationModeButton;
+    @FXML
     private HBox fsrsSubModeBar;
     @FXML
     private ToggleButton flashcardModeButton;
@@ -421,6 +423,7 @@ public class StudyWorkspaceController implements RefreshableView {
             appSettingsService.addLearningLanguageListener(lang -> {
                 Runnable applyLanguage = () -> {
                     currentLearningLanguage = lang == null ? TargetLanguage.JA : lang;
+                    updateModePillStates();
                     updateDirectionControlsForLanguage();
                     if (activePane == null || !activePane.hasActiveSession()) {
                         loadLauncherDecks(null);
@@ -514,7 +517,9 @@ public class StudyWorkspaceController implements RefreshableView {
             return;
         }
 
-        PromptDirection effectiveDirection = resolveEffectiveDirection();
+        PromptDirection effectiveDirection = mode == PracticeMode.CONJUGATION
+                ? PromptDirection.DICTIONARY_TO_FORM
+                : resolveEffectiveDirection();
         PracticeLaunchRequest request = new PracticeLaunchRequest(
                 deckId,
                 currentLearningLanguage,
@@ -873,6 +878,7 @@ public class StudyWorkspaceController implements RefreshableView {
             currentLearningLanguage = loadData.learningLanguage();
             audioFirstVoiceAvailable = loadData.hasTtsVoice();
             availableDecks = loadData.options();
+            updateModePillStates();
             selectBestLauncherDeck(preferredDeckId);
             updateDirectionControlsForLanguage();
             renderLauncherDeckList();
@@ -1078,12 +1084,18 @@ public class StudyWorkspaceController implements RefreshableView {
         learnModeButton.setToggleGroup(primaryModeGroup);
         testModeButton.setToggleGroup(primaryModeGroup);
         matchModeButton.setToggleGroup(primaryModeGroup);
+        if (conjugationModeButton != null) {
+            conjugationModeButton.setToggleGroup(primaryModeGroup);
+        }
 
         fsrsReviewModeButton.setUserData(null);
         freeFlashcardModeButton.setUserData(PracticeMode.FREE_FLASHCARD);
         learnModeButton.setUserData(PracticeMode.LEARN);
         testModeButton.setUserData(PracticeMode.TEST);
         matchModeButton.setUserData(PracticeMode.MATCH);
+        if (conjugationModeButton != null) {
+            conjugationModeButton.setUserData(PracticeMode.CONJUGATION);
+        }
 
         fsrsReviewModeButton.setSelected(true);
         primaryModeGroup.selectedToggleProperty().addListener((obs, oldToggle, newToggle) -> {
@@ -1115,6 +1127,7 @@ public class StudyWorkspaceController implements RefreshableView {
             selectCardScope(CardScope.ALL_ACTIVE);
         }
         updateScopeControlsForSelectedMode();
+        updateDirectionControlsForLanguage();
 
         // Khi chuyển sang Learn/Test/Match mà đang chọn "Tất cả bộ thẻ", tự chuyển sang bộ thẻ cụ thể đầu tiên
         if (!isAllDecksAllowedForSelectedMode()
@@ -1134,8 +1147,9 @@ public class StudyWorkspaceController implements RefreshableView {
             case LEARN -> learnModeButton;
             case TEST -> testModeButton;
             case MATCH -> matchModeButton;
-            // Chưa có ô khởi chạy trên màn hình chọn cho CONJUGATION và LISTENING ở giai đoạn nền tảng lược đồ
-            case CONJUGATION, LISTENING -> null;
+            case CONJUGATION -> conjugationModeButton;
+            // Chưa có ô khởi chạy trên màn hình chọn cho LISTENING ở giai đoạn hiện tại
+            case LISTENING -> null;
         };
         if (target != null && target != primaryModeGroup.getSelectedToggle()) {
             target.setSelected(true);
@@ -1157,6 +1171,17 @@ public class StudyWorkspaceController implements RefreshableView {
             matchModeButton.setManaged(true);
         }
         applyPracticeModePillState(matchModeButton, PracticeMode.MATCH, "study.mode.match");
+
+        if (conjugationModeButton != null) {
+            // Cách ly ngôn ngữ JA/EN: chỉ hiển thị nút Chia thể khi ngôn ngữ đang học là tiếng Nhật
+            boolean showConjugation = currentLearningLanguage == TargetLanguage.JA;
+            conjugationModeButton.setVisible(showConjugation);
+            conjugationModeButton.setManaged(showConjugation);
+            applyPracticeModePillState(conjugationModeButton, PracticeMode.CONJUGATION, "study.mode.conjugation");
+            if (!showConjugation && selectedPracticeMode == PracticeMode.CONJUGATION) {
+                fsrsReviewModeButton.setSelected(true);
+            }
+        }
     }
 
     private void applyPracticeModePillState(ToggleButton button, PracticeMode mode, String labelKey) {
@@ -1292,6 +1317,12 @@ public class StudyWorkspaceController implements RefreshableView {
     private void updateDirectionControlsForLanguage() {
         if (directionTermToReadingButton == null || directionAudioToTermButton == null) {
             return;
+        }
+        // Chế độ Luyện chia thể luôn dùng chiều cố định DICTIONARY_TO_FORM nên ẩn hàng chọn chiều gợi ý chung
+        if (promptDirectionRow != null) {
+            boolean showDirectionRow = selectedPracticeMode != PracticeMode.CONJUGATION;
+            promptDirectionRow.setVisible(showDirectionRow);
+            promptDirectionRow.setManaged(showDirectionRow);
         }
         // Cách ly ngôn ngữ JA/EN: chỉ hiển thị chiều Thuật ngữ -> Cách đọc khi đang học tiếng Nhật
         boolean isJapanese = currentLearningLanguage == TargetLanguage.JA;

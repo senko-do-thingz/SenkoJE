@@ -252,6 +252,7 @@ public class MainShellController {
         LoadedView view = loadedViews.computeIfAbsent(section, this::loadSectionView);
         ensureLearnModeRegistered(view);
         ensureMatchModeRegistered(view);
+        ensureConjugationModeRegistered(view);
         if (cursorAmbientAura != null) {
             contentHost.getChildren().setAll(cursorAmbientAura, view.node());
         } else {
@@ -400,6 +401,16 @@ public class MainShellController {
                             Icon.SHUFFLE,
                             "vector-icon-amber",
                             "kpi-icon-amber"
+                    );
+                    // Gắn ô khởi chạy Luyện chia thể (chỉ hiển thị cho bộ thẻ tiếng Nhật JA)
+                    detailController.registerExtraModeTile(
+                            PracticeMode.CONJUGATION,
+                            "deckDetail.mode.conjugation.title",
+                            "deckDetail.mode.conjugation.subtitle",
+                            Icon.EDIT,
+                            "vector-icon-cyan",
+                            "kpi-icon-cyan",
+                            true
                     );
                     return loaded;
                 }
@@ -845,6 +856,34 @@ public class MainShellController {
                             () -> studyController.isPracticeModeRegistered(PracticeMode.LEARN)
                     );
             loadFxml("/fxml/study-test-pane.fxml", controller);
+            controller.initializeForLaunch(request);
+            return controller;
+        });
+    }
+
+    private void ensureConjugationModeRegistered(LoadedView view) {
+        if (view == null
+                || !(view.controller() instanceof StudyWorkspaceController studyController)
+                || studyController.isPracticeModeRegistered(PracticeMode.CONJUGATION)) {
+            return;
+        }
+        // Đăng ký bộ khởi chạy Chế độ Luyện chia thể tiếng Nhật vào bộ định tuyến Không gian ôn tập
+        studyController.registerPracticeMode(PracticeMode.CONJUGATION, (request, onReturnToLauncher) -> {
+            com.senkoje.presentation.controller.study.ConjugationDrillController controller =
+                    new com.senkoje.presentation.controller.study.ConjugationDrillController(
+                            container.getPracticeSessionService(),
+                            container.getDeckService(),
+                            container.getAppSettingsService(),
+                            container.getTtsManager(),
+                            container.getWordClassResolver(),
+                            container.getFuriganaSegmentBuilder(),
+                            localizationManager,
+                            container.getThemeManager(),
+                            container.getBackgroundTaskExecutor(),
+                            container.getClock(),
+                            onReturnToLauncher
+                    );
+            loadFxml("/fxml/study-conjugation-pane.fxml", controller);
             controller.initializeForLaunch(request);
             return controller;
         });

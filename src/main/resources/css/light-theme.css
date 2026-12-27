@@ -6349,3 +6349,257 @@
     -fx-font-weight: bold;
     -fx-text-fill: #047857;
 }
+
+
+/* ==========================================================================
+ * Chế độ Luyện nghe câu (Sentence Listening Mode - Chế độ sáng)
+ * ========================================================================== */
+
+.deck-detail-mode-tile-tts-disabled,
+.deck-detail-mode-tile-tts-disabled:disabled {
+    -fx-opacity: 0.78;
+    -fx-border-color: #FDA4AF;
+}
+
+.deck-detail-settings-link {
+    -fx-text-fill: #DB2777;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 4 1 4;
+    -fx-border-color: transparent;
+    -fx-underline: true;
+    -fx-cursor: hand;
+}
+
+.deck-detail-settings-link:hover {
+    -fx-text-fill: #9D174D;
+}
+
+.listening-mode-root {
+    -fx-background-color: transparent;
+}
+
+.listening-mode-badge {
+    -fx-background-color: #E0F2FE;
+    -fx-border-color: #7DD3FC;
+    -fx-border-width: 1;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 3 10 3 10;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0369A1;
+}
+
+.listening-progress-bar {
+    -fx-pref-height: 6;
+    -fx-min-height: 6;
+    -fx-max-height: 6;
+}
+
+.listening-progress-bar > .track {
+    -fx-background-color: #E5DCEB;
+    -fx-background-radius: 999;
+}
+
+.listening-progress-bar > .bar {
+    -fx-background-color: linear-gradient(to right, #EC4899, #0284C7);
+    -fx-background-radius: 999;
+    -fx-background-insets: 0;
+}
+
+.listening-setup-card {
+    -fx-padding: 20 24 20 24;
+}
+
+.listening-availability-pill {
+    -fx-background-color: #F0F9FF;
+    -fx-border-color: #BAE6FD;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 7 12 7 12;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #0369A1;
+}
+
+.listening-submode-hint {
+    -fx-background-color: #FAF6FC;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 9 12 9 12;
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+.listening-stage-card {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: -senko-border-strong;
+    -fx-border-width: 1;
+    -fx-border-radius: 18;
+    -fx-background-radius: 18;
+    -fx-padding: 16 22 16 22;
+}
+
+.listening-audio-hero {
+    -fx-background-color: #F0F9FF;
+    -fx-border-color: #BAE6FD;
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 11 14 11 14;
+}
+
+.listening-speaking-pill {
+    -fx-background-color: #FCE7F3;
+    -fx-border-color: #F472B6;
+    -fx-border-width: 1;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 4 10 4 10;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #BE185D;
+}
+
+.listening-option-btn {
+    -fx-background-color: #FCFAFE;
+    -fx-border-color: -senko-border-strong;
+    -fx-border-width: 1.2;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 12 14 12 14;
+    -fx-font-size: 13.5px;
+    -fx-text-fill: -senko-text-primary;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+}
+
+.listening-option-btn:hover {
+    -fx-border-color: #EC4899;
+    -fx-background-color: #FFF1F6;
+}
+
+.listening-option-correct,
+.listening-option-correct:disabled {
+    -fx-background-color: #D1FAE5;
+    -fx-border-color: #10B981;
+    -fx-text-fill: #065F46;
+    -fx-opacity: 1.0;
+}
+
+.listening-option-incorrect,
+.listening-option-incorrect:disabled {
+    -fx-background-color: #FFE4E6;
+    -fx-border-color: #F43F5E;
+    -fx-text-fill: #9F1239;
+    -fx-opacity: 1.0;
+}
+
+.listening-feedback-box {
+    -fx-background-color: #FAF6FC;
+    -fx-border-color: -senko-border-strong;
+    -fx-border-width: 1.2;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 14 16 14 16;
+}
+
+.listening-feedback-box-passed {
+    -fx-border-color: #10B981;
+}
+
+.listening-feedback-box-failed {
+    -fx-border-color: #F43F5E;
+}
+
+.listening-diff-flow {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 10 12 10 12;
+}
+
+.listening-diff-match {
+    -fx-fill: #047857;
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-size: 16px;
+    -fx-font-weight: 600;
+}
+
+.listening-diff-missing {
+    -fx-fill: #BE123C;
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-underline: true;
+}
+
+.listening-diff-extra {
+    -fx-fill: #B45309;
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-size: 15px;
+    -fx-strikethrough: true;
+}
+
+.listening-original-sentence {
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.listening-translation-text {
+    -fx-font-size: 13.5px;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+.listening-summary-card {
+    -fx-padding: 20 24 20 24;
+}
+
+.listening-summary-note {
+    -fx-background-color: #ECFDF5;
+    -fx-border-color: #6EE7B7;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 8 12 8 12;
+    -fx-font-size: 12px;
+    -fx-text-fill: #065F46;
+}
+
+.listening-summary-item-card {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1 1 1 4;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 11 14 11 14;
+}
+
+.listening-summary-item-passed {
+    -fx-border-color: -senko-border -senko-border -senko-border #059669;
+}
+
+.listening-summary-item-failed {
+    -fx-border-color: -senko-border -senko-border -senko-border #E11D48;
+}
+
+.listening-gated-card {
+    -fx-padding: 24 28 24 28;
+}
+
+.listening-launcher-tts-box {
+    -fx-background-color: #FFF1F2;
+    -fx-border-color: #FDA4AF;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 8 12 8 12;
+}

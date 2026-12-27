@@ -214,6 +214,35 @@ The application must explicitly report when offline speech synthesis is unavaila
 
 Do not claim universal offline TTS support until verified on the target operating systems.
 
+### 1.9. Sentence Listening Practice Mode
+
+SenkoJE provides an offline Sentence Listening mode (`PracticeMode.LISTENING`) available for both Japanese (`JA`) and English (`EN`) decks from the Study Workspace launcher and Deck Detail screen.
+
+Sentence pool and filtering:
+
+* Draws example sentences from `card_examples` of the selected single deck via batch loading (`findExamplesByDeckId`), excluding suspended cards and deduplicating repeated sentences.
+* Filters sentences by language-specific length bounds: 4 to 60 characters for Japanese (`JA`), and 3 to 25 words for English (`EN`).
+* Skips examples without a translation when the Meaning sub-mode is selected.
+
+Sub-modes (chosen on the setup card):
+
+* **Dictation (`AUDIO_TO_SENTENCE`):** Plays the sentence via offline TTS and grades typed input using `SentenceDictationGrader` (pass threshold: 90% similarity).
+  * **English (`EN`):** Case-insensitive and punctuation-insensitive comparison with word-level diff highlighting.
+  * **Japanese (`JA`):** Compares normalized Kana readings extracted off the JavaFX Application Thread via `JapaneseTokenizerService` (accepting Kanji or Kana input, ignoring punctuation and full-width/half-width differences) with character-level diff highlighting on the original sentence.
+* **Meaning (`AUDIO_TO_MEANING`):** Plays the sentence and asks the learner to select the matching translation among up to 4 unique options built from other examples in the same deck, prioritizing distractors of similar translation length.
+
+Mandatory TTS gating and playback controls:
+
+* Checks `TtsManager.listActiveVoices(targetLanguage)` off the JavaFX Application Thread. When no offline voice is available for the deck's target language, the Deck Detail tile, Study launcher, and listening screen show a disabled state with the localized reason and a direct link to Settings TTS.
+* Supports keyboard shortcuts `R` (replay at the `TtsSpeedSelector` rate), `Shift+R` (slow replay at `0.75x`), `1`-`4` (select Meaning options), `Enter` (check / continue), and `Esc` (exit with confirmation when answers exist).
+* Applies replay debounce and cancels stale audio playback immediately when advancing to the next sentence or exiting the session.
+
+Session persistence:
+
+* Displays a summary with per-sentence scores, audio replay buttons, and `Retry Missed`.
+* Records completed sessions in `practice_sessions` with `study_mode = 'LISTENING'` and `prompt_direction` set to `AUDIO_TO_SENTENCE` or `AUDIO_TO_MEANING`.
+* Never writes FSRS-6 reviews or modifies `review_states`, `review_logs`, or `card_learn_progress`.
+
 ## 2. Internationalization
 
 ### 2.1. Interface Languages

@@ -107,12 +107,28 @@ public class TtsManager implements AutoCloseable {
     public TtsPlaybackResult speak(String text, TargetLanguage language) {
         Objects.requireNonNull(language, "language must not be null");
         TtsPreferences prefs = appSettingsService.getTtsPreferences();
+        return speak(text, language, prefs.speechRate());
+    }
+
+    /**
+     * Phát âm một đoạn văn bản theo ngôn ngữ đích với tốc độ đọc ghi đè tạm thời
+     * (ví dụ phát chậm 0.75x trong chế độ Luyện nghe câu) mà không thay đổi tốc độ mặc định đã lưu.
+     *
+     * @param text nội dung văn bản cần đọc
+     * @param language ngôn ngữ đích của văn bản
+     * @param speechRate tốc độ đọc mong muốn (sẽ tự chuẩn hóa trong [0.5, 2.0])
+     * @return kết quả phát âm có cấu trúc
+     */
+    public TtsPlaybackResult speak(String text, TargetLanguage language, double speechRate) {
+        Objects.requireNonNull(language, "language must not be null");
+        TtsPreferences prefs = appSettingsService.getTtsPreferences();
+        double clampedRate = clampSpeechRate(speechRate);
         if (!prefs.enabled()) {
-            return unsupportedProvider.speak(new TtsPlaybackRequest(text, language, prefs.speechRate(), ""));
+            return unsupportedProvider.speak(new TtsPlaybackRequest(text, language, clampedRate, ""));
         }
         String preferredVoice = language == TargetLanguage.JA ? prefs.japaneseVoice() : prefs.englishVoice();
         TtsService provider = resolveActiveProvider();
-        return provider.speak(new TtsPlaybackRequest(text, language, prefs.speechRate(), preferredVoice));
+        return provider.speak(new TtsPlaybackRequest(text, language, clampedRate, preferredVoice));
     }
 
     /**

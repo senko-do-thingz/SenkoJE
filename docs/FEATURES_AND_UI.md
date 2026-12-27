@@ -503,3 +503,21 @@ Known limitations of offline word class resolution (`KuromojiWordClassResolver`)
 * Classification succeeds only when a term tokenizes in Kuromoji IPADIC to a single known dictionary-form token (`基本形`, or `名詞,形容動詞語幹` for na-adjectives) or a `noun + する` pair.
 * Ambiguous inputs always return unsupported (`Optional.empty()`) instead of guessing. No "ends with iru/eru means ichidan" heuristic is used.
 * Pure-Kana cross-class homophones (such as `かえる`, `きる`, `いる`, `くる`), cross-class Kanji homographs in IPADIC (such as `過ぎる`, `居る`, `為る`), multi-token phrases, already-conjugated forms, unknown words, and single-Kanji literary suru/zuru verbs (such as `愛する`, `論ずる`) are intentionally reported as unsupported in v1.
+
+### 5.5. Offline Handwriting Kanji Recognition
+
+SenkoJE includes a pure Java offline handwriting Kanji recognition engine (`HandwritingRecognizer`) powered by the bundled KanjiVG stroke-order dataset (`kanji_strokes.json`).
+
+Capabilities:
+
+* Fully offline geometric matching with no network calls or external native dependencies.
+* Aspect-ratio-preserving bounding-box normalization into the 109x109 KanjiVG coordinate space, keeping single-stroke and thin inputs (such as `一`, `乙`, and vertical strokes like `丨`) geometrically stable.
+* Ranked `RecognitionCandidate` results with similarity scores normalized to `[0.0, 1.0]`.
+* Lazy one-time initialization through the shared `OfflineKanjiDatasetService` instance without parsing `kanji_strokes.json` more than once.
+
+Known limitations:
+
+* **Jouyou Kanji set only:** Recognition candidates come exclusively from the 2,136 Jouyou Kanji included in `kanji_strokes.json`. Non-Jouyou Kanji, Kana, and Latin symbols are not indexed as targets.
+* **Stroke-count tolerance:** Candidates are filtered to within `+-2` strokes of the input stroke count by default (configurable), with a score bonus for exact stroke-count matches. Severely merged or split strokes outside this window will not match the target Kanji.
+* **Stroke-order tolerance:** Alignment combines Damerau-Levenshtein sequence dynamic programming (with skip/insert and adjacent-swap transitions) with order-independent minimum-cost stroke matching. Swapping two strokes (adjacent or non-adjacent) still recovers the target Kanji while preserving a slight ranking preference for standard KanjiVG stroke order. Reversing the drawing direction of individual strokes is penalized because stroke direction vectors are scored.
+* **Background execution:** First-use feature precomputation and recognition calls must be executed off the JavaFX Application Thread via `BackgroundTaskExecutor`.

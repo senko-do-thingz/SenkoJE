@@ -216,6 +216,7 @@ Responsible for:
 * Japanese verb and adjective conjugation rules (`com.senkoje.domain.conjugation`, pure JDK with a `WordClassResolver` port).
 * Card validation.
 * Deck configuration rules.
+* Offline Kanji stroke evaluation and handwriting recognition (`com.senkoje.domain.kanji`).
 
 Must remain independent of JavaFX and database implementation.
 
@@ -224,6 +225,7 @@ Must remain independent of JavaFX and database implementation.
 Responsible for:
 
 * Japanese NLP (Kuromoji tokenization, Furigana alignment, and `KuromojiWordClassResolver` adapting IPADIC morphological features to `WordClassResolver`).
+* Offline Kanji and radical datasets (`com.senkoje.infrastructure.kanji`).
 * Text-to-Speech providers.
 * File import and export.
 * Database backup utilities.
@@ -239,6 +241,34 @@ Responsible for:
 * SQLite transactions.
 * Database connections.
 * Flyway migrations.
+
+### 3.4. Offline Kanji Handwriting Recognition Data Flow
+
+Handwriting Kanji recognition is implemented as a pure Java domain engine in `com.senkoje.domain.kanji` backed by the bundled KanjiVG stroke dataset without duplicating JSON parsing:
+
+```text
+src/main/resources/kanji/kanji_strokes.json (2,136 Jouyou Kanji SVG paths)
+                    |
+                    v (parsed at most once, cached in memory)
+OfflineKanjiDatasetService (shared instance in ApplicationContainer)
+                    |
+                    v (lazy double-checked init on first use, off FX thread)
+HandwritingRecognizer (immutable, thread-safe, pure JDK)
+    |-- SvgStrokeSampler (shared SVG parsing and arc-length resampling with StrokeMatchEvaluator)
+    |-- Precomputed per-candidate features (stroke count buckets, normalized resampled points,
+    |   start/end points, unit direction vectors, stroke length ratios)
+    `-- recognize(inputStrokes, limit) -> List<RecognitionCandidate(kanji, score)>
+                    |
+                    v (invoked via BackgroundTaskExecutor)
+JavaFX Presentation Callers (receive ranked candidates on FX Application Thread)
+```
+
+Key design properties:
+
+* `SvgStrokeSampler` is package-private in `com.senkoje.domain.kanji` and shared by both `StrokeMatchEvaluator` (guided tracing) and `HandwritingRecognizer` (freehand recognition).
+* `HandwritingRecognizer` holds no shared mutable state after construction; per-query DP and assignment buffers are local to each `recognize(...)` call, guaranteeing thread-safe concurrent reads.
+* `OfflineKanjiDatasetService.getHandwritingRecognizer()` reuses the cached `kanji_strokes.json` map populated by `loadStrokesIfNeeded()`, ensuring `kanji_strokes.json` is never parsed twice regardless of call order.
+* First-use initialization and recognition queries must be dispatched through `BackgroundTaskExecutor` rather than on the JavaFX Application Thread.
 
 ## 4. Repository Structure
 
@@ -284,10 +314,12 @@ SenkoJE/
 |   |   |       |   +-- service/
 |   |   |       |   +-- fsrs/
 |   |   |       |   +-- conjugation/
+|   |   |       |   +-- kanji/
 |   |   |       |   +-- practice/
 |   |   |       |   +-- repository/
 |   |   |       |
 |   |   |       +-- infrastructure/
+|   |   |       |   +-- kanji/
 |   |   |       |   +-- nlp/
 |   |   |       |   +-- tts/
 |   |   |       |   +-- importer/

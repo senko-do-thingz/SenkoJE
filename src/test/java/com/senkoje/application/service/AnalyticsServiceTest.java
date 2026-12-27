@@ -6,10 +6,12 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.senkoje.app.ApplicationContainer;
 import com.senkoje.application.dto.DashboardSummary;
+import com.senkoje.application.dto.RecentSessionSummary;
 import com.senkoje.domain.model.Card;
 import com.senkoje.domain.model.CardType;
 import com.senkoje.domain.model.Deck;
 import com.senkoje.domain.model.DefinitionLanguage;
+import com.senkoje.domain.model.PracticeSession;
 import com.senkoje.domain.model.ProficiencyLevel;
 import com.senkoje.domain.model.ReviewRating;
 import com.senkoje.domain.model.StudySession;
@@ -88,6 +90,63 @@ class AnalyticsServiceTest {
             assertEquals("JLPT N5 Core", summary.recentSessions().getFirst().deckTitle());
             assertEquals(1, summary.heatmapDays().getLast().reviewCount());
             assertEquals(1, summary.heatmapDays().getLast().intensityLevel());
+        }
+    }
+
+    @Test
+    void shouldIncludeConjugationAndListeningInHeatmapStreakDailyTimeAndRecentSessions(@TempDir Path tempDir)
+            throws SQLException {
+        Instant todayInstant = LocalDate.of(2026, 11, 22).atTime(10, 0).atZone(VIETNAM_ZONE).toInstant();
+        Instant yesterdayInstant = LocalDate.of(2026, 11, 21).atTime(20, 0).atZone(VIETNAM_ZONE).toInstant();
+        Clock fixedClock = Clock.fixed(todayInstant, VIETNAM_ZONE);
+
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                tempDir.resolve("conjugation-listening-analytics.db"), new AppDataPathResolver(), fixedClock)) {
+            Deck jaDeck = container.getDeckService().createDeck(
+                    "JLPT N4 Verbs", TargetLanguage.JA, DefinitionLanguage.VI, ProficiencyLevel.JLPT_N4, "JA");
+            Deck enDeck = container.getDeckService().createDeck(
+                    "English Listening", TargetLanguage.EN, DefinitionLanguage.VI, ProficiencyLevel.CEFR_B1, "EN");
+
+            // JA: phiên CONJUGATION hôm qua (10 mục, 90s) và phiên LISTENING hôm nay (6 mục, 120s)
+            container.getPracticeSessionService().savePracticeSession(new PracticeSession(
+                    null, jaDeck.id(), TargetLanguage.JA, PracticeSession.MODE_CONJUGATION,
+                    PracticeSession.SCOPE_ALL_ACTIVE, PracticeSession.DIRECTION_DICTIONARY_TO_FORM,
+                    10, 9, 90.0, 90_000L, yesterdayInstant.minusSeconds(90), yesterdayInstant));
+            container.getPracticeSessionService().savePracticeSession(new PracticeSession(
+                    null, jaDeck.id(), TargetLanguage.JA, PracticeSession.MODE_LISTENING,
+                    PracticeSession.SCOPE_ALL_ACTIVE, PracticeSession.DIRECTION_AUDIO_TO_SENTENCE,
+                    6, 5, 83.3, 120_000L, todayInstant.minusSeconds(120), todayInstant));
+
+            // EN: phiên LISTENING hôm nay (4 mục, 60s) để xác minh cô lập JA/EN
+            container.getPracticeSessionService().savePracticeSession(new PracticeSession(
+                    null, enDeck.id(), TargetLanguage.EN, PracticeSession.MODE_LISTENING,
+                    PracticeSession.SCOPE_ALL_ACTIVE, PracticeSession.DIRECTION_AUDIO_TO_MEANING,
+                    4, 4, 100.0, 60_000L, todayInstant.minusSeconds(60), todayInstant));
+
+            DashboardSummary jaSummary = container.getAnalyticsService()
+                    .getDashboardSummary(todayInstant, TargetLanguage.JA);
+            assertEquals(0, jaSummary.reviewsCompletedToday());
+            assertEquals(120, jaSummary.dailyStudyTimeSeconds());
+            assertEquals(2, jaSummary.currentStreakDays());
+            assertEquals(6, jaSummary.heatmapDays().getLast().reviewCount());
+            assertEquals(2, jaSummary.heatmapDays().getLast().intensityLevel());
+            assertEquals(
+                    List.of(PracticeSession.MODE_LISTENING, PracticeSession.MODE_CONJUGATION),
+                    jaSummary.recentSessions().stream().map(RecentSessionSummary::studyMode).toList()
+            );
+
+            DashboardSummary enSummary = container.getAnalyticsService()
+                    .getDashboardSummary(todayInstant, TargetLanguage.EN);
+            assertEquals(0, enSummary.reviewsCompletedToday());
+            assertEquals(60, enSummary.dailyStudyTimeSeconds());
+            assertEquals(1, enSummary.currentStreakDays());
+            assertEquals(4, enSummary.heatmapDays().getLast().reviewCount());
+            assertEquals(1, enSummary.heatmapDays().getLast().intensityLevel());
+            assertEquals(
+                    List.of(PracticeSession.MODE_LISTENING),
+                    enSummary.recentSessions().stream().map(RecentSessionSummary::studyMode).toList()
+            );
+            assertEquals("English Listening", enSummary.recentSessions().getFirst().deckTitle());
         }
     }
 }

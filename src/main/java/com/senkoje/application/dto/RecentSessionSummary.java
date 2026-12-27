@@ -13,7 +13,7 @@ import java.util.Locale;
  * @param completedAt thời điểm kết thúc phiên (có thể null)
  * @param cardsReviewed số thẻ hoặc số mục đã hoàn thành trong phiên
  * @param durationSeconds tổng thời lượng học tính bằng giây
- * @param studyMode mã chế độ học (FSRS, FREE_FLASHCARD, LEARN, TEST hoặc MATCH)
+ * @param studyMode mã chế độ học (FSRS, FREE_FLASHCARD, LEARN, TEST, MATCH, CONJUGATION hoặc LISTENING)
  */
 public record RecentSessionSummary(
         long sessionId,

@@ -323,6 +323,137 @@ class DashboardPracticeAnalyticsUiTest {
         }
     }
 
+    @Test
+    void shouldRenderConjugationAndListeningModeBadgesAcrossThemesLocalesAndLanguages(@TempDir Path tempDir)
+            throws Exception {
+        Instant today = LocalDate.of(2026, 11, 22).atTime(15, 0).atZone(VIETNAM_ZONE).toInstant();
+        Instant yesterday = LocalDate.of(2026, 11, 21).atTime(18, 0).atZone(VIETNAM_ZONE).toInstant();
+        Clock fixedClock = Clock.fixed(today, VIETNAM_ZONE);
+
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                tempDir.resolve("dashboard-conjugation-listening.db"),
+                new AppDataPathResolver(),
+                fixedClock
+        )) {
+            Deck jaDeck = container.getDeckService().createDeck(
+                    "JLPT N4 Chia thể", TargetLanguage.JA, DefinitionLanguage.VI, ProficiencyLevel.JLPT_N4, "JA");
+            Deck enDeck = container.getDeckService().createDeck(
+                    "English Listening", TargetLanguage.EN, DefinitionLanguage.VI, ProficiencyLevel.CEFR_B1, "EN");
+
+            // JA: 1 phiên CONJUGATION hôm qua (8 mục, 110s) + 1 phiên LISTENING hôm nay (7 mục, 150s)
+            container.getPracticeSessionService().savePracticeSession(new PracticeSession(
+                    null, jaDeck.id(), TargetLanguage.JA, PracticeSession.MODE_CONJUGATION,
+                    PracticeSession.SCOPE_ALL_ACTIVE, PracticeSession.DIRECTION_DICTIONARY_TO_FORM,
+                    8, 7, 87.5, 110_000L, yesterday.minusSeconds(110), yesterday));
+            container.getPracticeSessionService().savePracticeSession(new PracticeSession(
+                    null, jaDeck.id(), TargetLanguage.JA, PracticeSession.MODE_LISTENING,
+                    PracticeSession.SCOPE_ALL_ACTIVE, PracticeSession.DIRECTION_AUDIO_TO_SENTENCE,
+                    7, 6, 85.7, 150_000L, today.minusSeconds(150), today));
+
+            // EN: 1 phiên LISTENING hôm nay (5 mục, 95s)
+            container.getPracticeSessionService().savePracticeSession(new PracticeSession(
+                    null, enDeck.id(), TargetLanguage.EN, PracticeSession.MODE_LISTENING,
+                    PracticeSession.SCOPE_ALL_ACTIVE, PracticeSession.DIRECTION_AUDIO_TO_MEANING,
+                    5, 5, 100.0, 95_000L, today.minusSeconds(95), today));
+
+            container.getAppSettingsService().setLearningLanguage(TargetLanguage.JA);
+            DashboardController controller = new DashboardController(
+                    container.getAnalyticsService(),
+                    container.getLocalizationManager(),
+                    container.getBackgroundTaskExecutor(),
+                    VIETNAM_ZONE,
+                    () -> {
+                    },
+                    () -> {
+                    }
+            );
+            controller.setAppSettingsService(container.getAppSettingsService());
+
+            Parent root = runOnFxThread(() -> {
+                container.getThemeManager().setTheme("dark");
+                container.getLocalizationManager().setLanguage("vi");
+                FXMLLoader loader = new FXMLLoader(
+                        DashboardController.class.getResource("/fxml/dashboard-view.fxml"));
+                loader.setControllerFactory(type -> controller);
+                Parent loaded = loader.load();
+                Scene scene = new Scene(loaded, 1280, 720);
+                container.getThemeManager().registerScene(scene);
+                controller.refresh();
+                return loaded;
+            });
+
+            waitUntil(() -> runOnFxThread(() -> {
+                root.applyCss();
+                root.layout();
+                VBox recentBox = (VBox) root.lookup("#recentSessionsContainer");
+                return recentBox != null && recentBox.getChildren().size() == 2;
+            }));
+
+            // Xác minh tiếng Việt + Dark Mode ở 1280x720
+            runOnFxThread(() -> {
+                root.applyCss();
+                root.layout();
+                Label reviewsToday = (Label) root.lookup("#reviewsTodayValue");
+                Label studyTimeToday = (Label) root.lookup("#studyTimeTodayValue");
+                Label streakValue = (Label) root.lookup("#currentStreakValue");
+                assertEquals("0", reviewsToday.getText());
+                assertEquals("2p 30g", studyTimeToday.getText());
+                assertEquals("2 ngày", streakValue.getText());
+
+                assertEquals(Set.of("Chia thể", "Luyện nghe"), collectModeBadgeTexts(root));
+                assertEquals(1, root.lookupAll(".recent-session-mode-badge-conjugation").size());
+                assertEquals(1, root.lookupAll(".recent-session-mode-badge-listening").size());
+                assertModeBadgesNotTruncated(root, "v14-vi-dark");
+                return null;
+            });
+
+            // Chuyển trực tiếp sang tiếng Anh + Light Mode ở 1280x720
+            runOnFxThread(() -> {
+                container.getThemeManager().setTheme("light");
+                container.getLocalizationManager().setLanguage("en");
+                root.applyCss();
+                root.layout();
+                root.applyCss();
+                root.layout();
+
+                Label studyTimeToday = (Label) root.lookup("#studyTimeTodayValue");
+                Label streakValue = (Label) root.lookup("#currentStreakValue");
+                assertEquals("2m 30s", studyTimeToday.getText());
+                assertEquals("2 days", streakValue.getText());
+
+                assertEquals(Set.of("Conjugation", "Listening"), collectModeBadgeTexts(root));
+                assertModeBadgesNotTruncated(root, "v14-en-light");
+                return null;
+            });
+
+            // Đổi ngôn ngữ học sang EN -> chỉ hiển thị phiên Listening của EN
+            runOnFxThread(() -> {
+                container.getAppSettingsService().setLearningLanguage(TargetLanguage.EN);
+                controller.refresh();
+                return null;
+            });
+
+            waitUntil(() -> runOnFxThread(() -> {
+                root.applyCss();
+                root.layout();
+                VBox recentBox = (VBox) root.lookup("#recentSessionsContainer");
+                return recentBox != null && recentBox.getChildren().size() == 1;
+            }));
+
+            runOnFxThread(() -> {
+                root.applyCss();
+                root.layout();
+                Label studyTimeToday = (Label) root.lookup("#studyTimeTodayValue");
+                assertEquals("1m 35s", studyTimeToday.getText());
+                assertEquals(Set.of("Listening"), collectModeBadgeTexts(root));
+                assertEquals(0, root.lookupAll(".recent-session-mode-badge-conjugation").size());
+                assertEquals(1, root.lookupAll(".recent-session-mode-badge-listening").size());
+                assertModeBadgesNotTruncated(root, "v14-en-isolated");
+                return null;
+            });
+        }
+    }
+
     private static Set<String> collectModeBadgeTexts(Parent root) {
         return root.lookupAll("#recentSessionsContainer .recent-session-mode-badge").stream()
                 .filter(Label.class::isInstance)

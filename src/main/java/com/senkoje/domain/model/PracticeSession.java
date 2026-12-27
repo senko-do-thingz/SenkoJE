@@ -10,9 +10,9 @@ import java.util.Set;
  * @param id mã định danh duy nhất của phiên luyện tập (có thể null khi chưa lưu)
  * @param deckId mã bộ thẻ liên quan (có thể null với chế độ toàn bộ thẻ hoặc khi bộ thẻ đã bị xóa)
  * @param targetLanguage ngôn ngữ đích của phiên luyện tập (JA hoặc EN)
- * @param studyMode mã chế độ luyện tập (FREE_FLASHCARD, LEARN, TEST hoặc MATCH)
+ * @param studyMode mã chế độ luyện tập (FREE_FLASHCARD, LEARN, TEST, MATCH, CONJUGATION hoặc LISTENING)
  * @param cardScope phạm vi chọn thẻ (FSRS_DUE, ALL_ACTIVE, STARRED_ONLY hoặc UNMASTERED_ONLY)
- * @param promptDirection chiều câu hỏi (TERM_TO_MEANING, MEANING_TO_TERM, TERM_TO_READING hoặc AUDIO_TO_TERM)
+ * @param promptDirection chiều câu hỏi (TERM_TO_MEANING, MEANING_TO_TERM, TERM_TO_READING, AUDIO_TO_TERM, DICTIONARY_TO_FORM, AUDIO_TO_SENTENCE hoặc AUDIO_TO_MEANING)
  * @param totalItems tổng số mục đã luyện tập trong phiên
  * @param correctItems số mục trả lời đúng trong phiên
  * @param scorePercent tỷ lệ điểm đạt được trong khoảng 0.0 đến 100.0
@@ -39,6 +39,8 @@ public record PracticeSession(
     public static final String MODE_LEARN = "LEARN";
     public static final String MODE_TEST = "TEST";
     public static final String MODE_MATCH = "MATCH";
+    public static final String MODE_CONJUGATION = "CONJUGATION";
+    public static final String MODE_LISTENING = "LISTENING";
 
     public static final String SCOPE_FSRS_DUE = "FSRS_DUE";
     public static final String SCOPE_ALL_ACTIVE = "ALL_ACTIVE";
@@ -49,12 +51,17 @@ public record PracticeSession(
     public static final String DIRECTION_MEANING_TO_TERM = "MEANING_TO_TERM";
     public static final String DIRECTION_TERM_TO_READING = "TERM_TO_READING";
     public static final String DIRECTION_AUDIO_TO_TERM = "AUDIO_TO_TERM";
+    public static final String DIRECTION_DICTIONARY_TO_FORM = "DICTIONARY_TO_FORM";
+    public static final String DIRECTION_AUDIO_TO_SENTENCE = "AUDIO_TO_SENTENCE";
+    public static final String DIRECTION_AUDIO_TO_MEANING = "AUDIO_TO_MEANING";
 
     public static final Set<String> ALLOWED_STUDY_MODES = Set.of(
             MODE_FREE_FLASHCARD,
             MODE_LEARN,
             MODE_TEST,
-            MODE_MATCH
+            MODE_MATCH,
+            MODE_CONJUGATION,
+            MODE_LISTENING
     );
 
     public static final Set<String> ALLOWED_CARD_SCOPES = Set.of(
@@ -68,7 +75,10 @@ public record PracticeSession(
             DIRECTION_TERM_TO_MEANING,
             DIRECTION_MEANING_TO_TERM,
             DIRECTION_TERM_TO_READING,
-            DIRECTION_AUDIO_TO_TERM
+            DIRECTION_AUDIO_TO_TERM,
+            DIRECTION_DICTIONARY_TO_FORM,
+            DIRECTION_AUDIO_TO_SENTENCE,
+            DIRECTION_AUDIO_TO_MEANING
     );
 
     /**

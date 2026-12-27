@@ -2293,7 +2293,8 @@ public class LearnModeController implements StudyModePane {
 
     private void selectDirectionToggleSilently(PromptDirection direction) {
         Toggle target = switch (direction) {
-            case TERM_TO_MEANING -> learnDirTermToMeaningButton;
+            case TERM_TO_MEANING, DICTIONARY_TO_FORM, AUDIO_TO_SENTENCE, AUDIO_TO_MEANING ->
+                    learnDirTermToMeaningButton;
             case MEANING_TO_TERM -> learnDirMeaningToTermButton;
             case TERM_TO_READING -> learnDirTermToReadingButton;
             case AUDIO_TO_TERM -> learnDirAudioToTermButton;
@@ -2412,8 +2413,9 @@ public class LearnModeController implements StudyModePane {
         }
         return switch (prompt.stepType()) {
             case MULTIPLE_CHOICE -> switch (prompt.effectiveDirection()) {
-                case TERM_TO_MEANING -> localizationManager.get("practice.learn.cue.mcqMeaning");
-                case MEANING_TO_TERM, AUDIO_TO_TERM -> localizationManager.get("practice.learn.cue.mcqTerm");
+                case TERM_TO_MEANING, AUDIO_TO_MEANING -> localizationManager.get("practice.learn.cue.mcqMeaning");
+                case MEANING_TO_TERM, AUDIO_TO_TERM, DICTIONARY_TO_FORM, AUDIO_TO_SENTENCE ->
+                        localizationManager.get("practice.learn.cue.mcqTerm");
                 case TERM_TO_READING -> localizationManager.get("practice.learn.cue.mcqReading");
             };
             case WRITTEN -> prompt.effectiveDirection() == PromptDirection.TERM_TO_MEANING

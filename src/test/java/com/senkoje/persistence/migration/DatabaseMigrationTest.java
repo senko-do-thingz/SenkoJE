@@ -12,7 +12,9 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import org.flywaydb.core.api.output.MigrateResult;
 import org.junit.jupiter.api.Test;
@@ -33,8 +35,8 @@ class DatabaseMigrationTest {
 
         MigrateResult result = migrator.migrate();
         assertTrue(result.success);
-        assertEquals(13, result.migrationsExecuted);
-        assertEquals("13", result.targetSchemaVersion);
+        assertEquals(14, result.migrationsExecuted);
+        assertEquals("14", result.targetSchemaVersion);
 
         Set<String> tables = new HashSet<>();
         Set<String> indexes = new HashSet<>();
@@ -291,6 +293,104 @@ class DatabaseMigrationTest {
             assertEquals(0, countRows(connection, "deck_folders"));
             assertEquals(1, countRows(connection, "folders"));
         }
+    }
+
+    @Test
+    void shouldEnforceExtendedV14PracticeSessionsConstraintsIndexesAndDeckSetNull() throws SQLException {
+        SqliteConnectionManager manager = new SqliteConnectionManager(tempDir.resolve("practice-v14.db"));
+        new DatabaseMigrator(manager).migrate();
+
+        try (Connection connection = manager.openConnection();
+             Statement statement = connection.createStatement()) {
+            statement.execute("""
+                    INSERT INTO decks (id, title, target_language, definition_language, level, created_at, updated_at)
+                    VALUES (1, 'N4 Verbs', 'JA', 'vi', 'N4', '2026-01-01T00:00:00Z', '2026-01-01T00:00:00Z')
+                    """);
+            statement.execute("""
+                    INSERT INTO decks (id, title, target_language, definition_language, level, created_at, updated_at)
+                    VALUES (2, 'IELTS Listening', 'EN', 'vi', 'B2', '2026-01-01T00:00:00Z', '2026-01-01T00:00:00Z')
+                    """);
+
+            // Chấp nhận 2 chế độ mới CONJUGATION, LISTENING và 3 chiều gợi ý mới từ V14
+            statement.execute("""
+                    INSERT INTO practice_sessions (
+                        id, deck_id, target_language, study_mode, card_scope, prompt_direction,
+                        total_items, correct_items, score_percent, duration_ms, started_at, completed_at
+                    ) VALUES (
+                        10, 1, 'JA', 'CONJUGATION', 'ALL_ACTIVE', 'DICTIONARY_TO_FORM',
+                        10, 9, 90.0, 65000, '2026-01-02T08:00:00Z', '2026-01-02T08:01:05Z'
+                    )
+                    """);
+            statement.execute("""
+                    INSERT INTO practice_sessions (
+                        id, deck_id, target_language, study_mode, card_scope, prompt_direction,
+                        total_items, correct_items, score_percent, duration_ms, started_at, completed_at
+                    ) VALUES (
+                        11, 1, 'JA', 'LISTENING', 'ALL_ACTIVE', 'AUDIO_TO_SENTENCE',
+                        8, 7, 87.5, 95000, '2026-01-02T09:00:00Z', '2026-01-02T09:01:35Z'
+                    )
+                    """);
+            statement.execute("""
+                    INSERT INTO practice_sessions (
+                        id, deck_id, target_language, study_mode, card_scope, prompt_direction,
+                        total_items, correct_items, score_percent, duration_ms, started_at, completed_at
+                    ) VALUES (
+                        12, 2, 'EN', 'LISTENING', 'STARRED_ONLY', 'AUDIO_TO_MEANING',
+                        6, 6, 100.0, 48000, '2026-01-02T10:00:00Z', '2026-01-02T10:00:48Z'
+                    )
+                    """);
+            assertEquals(3, countRows(connection, "practice_sessions"));
+
+            // Từ chối study_mode và prompt_direction không hợp lệ
+            assertThrows(SQLException.class, () -> statement.execute("""
+                    INSERT INTO practice_sessions (
+                        deck_id, target_language, study_mode, card_scope, prompt_direction,
+                        total_items, correct_items, score_percent, duration_ms, started_at, completed_at
+                    ) VALUES (
+                        1, 'JA', 'INVALID_MODE', 'ALL_ACTIVE', 'DICTIONARY_TO_FORM',
+                        5, 5, 100.0, 1000, '2026-01-02T11:00:00Z', '2026-01-02T11:00:01Z'
+                    )
+                    """));
+            assertThrows(SQLException.class, () -> statement.execute("""
+                    INSERT INTO practice_sessions (
+                        deck_id, target_language, study_mode, card_scope, prompt_direction,
+                        total_items, correct_items, score_percent, duration_ms, started_at, completed_at
+                    ) VALUES (
+                        1, 'JA', 'LISTENING', 'ALL_ACTIVE', 'INVALID_DIRECTION',
+                        5, 5, 100.0, 1000, '2026-01-02T11:00:00Z', '2026-01-02T11:00:01Z'
+                    )
+                    """));
+
+            // Xác minh đủ 3 chỉ mục đã được tái tạo đúng cột trên bảng practice_sessions
+            assertEquals(List.of("target_language", "completed_at"),
+                    listIndexColumns(connection, "idx_practice_sessions_lang_completed"));
+            assertEquals(List.of("deck_id", "study_mode"),
+                    listIndexColumns(connection, "idx_practice_sessions_deck_mode"));
+            assertEquals(List.of("deck_id", "study_mode", "duration_ms"),
+                    listIndexColumns(connection, "idx_practice_sessions_match_best"));
+
+            // Xóa bộ thẻ 1 phải giữ nguyên phiên luyện tập và đặt deck_id về NULL theo ON DELETE SET NULL
+            statement.execute("DELETE FROM decks WHERE id = 1");
+            try (PreparedStatement ps = connection.prepareStatement(
+                    "SELECT deck_id, study_mode, prompt_direction FROM practice_sessions WHERE id = 10");
+                 ResultSet rs = ps.executeQuery()) {
+                assertTrue(rs.next());
+                assertNull(rs.getObject("deck_id"));
+                assertEquals("CONJUGATION", rs.getString("study_mode"));
+                assertEquals("DICTIONARY_TO_FORM", rs.getString("prompt_direction"));
+            }
+        }
+    }
+
+    private List<String> listIndexColumns(Connection connection, String indexName) throws SQLException {
+        List<String> columns = new ArrayList<>();
+        try (Statement statement = connection.createStatement();
+             ResultSet rs = statement.executeQuery("PRAGMA index_info(" + indexName + ")")) {
+            while (rs.next()) {
+                columns.add(rs.getString("name"));
+            }
+        }
+        return columns;
     }
 
     private int countRows(Connection connection, String tableName) throws SQLException {

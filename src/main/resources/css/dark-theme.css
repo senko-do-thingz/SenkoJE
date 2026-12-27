@@ -483,6 +483,18 @@
     -fx-border-color: rgba(196, 181, 253, 0.30);
 }
 
+.recent-session-mode-badge-conjugation {
+    -fx-background-color: rgba(34, 211, 238, 0.14);
+    -fx-text-fill: #22D3EE;
+    -fx-border-color: rgba(34, 211, 238, 0.32);
+}
+
+.recent-session-mode-badge-listening {
+    -fx-background-color: rgba(251, 146, 60, 0.14);
+    -fx-text-fill: #FDBA74;
+    -fx-border-color: rgba(251, 146, 60, 0.32);
+}
+
 /* Nhãn phân loại dạng viên thuốc (Semantic Pill Badges) */
 .badge {
     -fx-background-color: -senko-bg-elevated;

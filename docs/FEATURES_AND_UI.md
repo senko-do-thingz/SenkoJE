@@ -470,3 +470,36 @@ Any bundled dictionary must:
 Pitch accent information must come from a verified source that explicitly provides pitch accent data.
 
 Do not infer pitch accent from Kuromoji alone.
+
+### 5.4. Japanese Conjugation Engine
+
+The offline conjugation engine (`com.senkoje.domain.conjugation`) conjugates Japanese verbs and adjectives in parallel for both surface form (preserving Kanji stems and changing only okurigana) and Hiragana reading.
+
+Supported word classes (`WordClass`):
+
+* `GODAN`: Group 1 verbs across all nine endings (`う く ぐ す つ ぬ ぶ む る`), including mandatory exceptions (`行く` te/ta/tara, `ある` plain negative `ない`/`なかった`, `問う`/`請う` u-onbin `問うて`/`問うた`/`問うたら`, and honorific godan verbs `いらっしゃる`, `おっしゃる`, `くださる`, `なさる`, `ござる` with polite stem `い` and imperative `い`).
+* `ICHIDAN`: Group 2 verbs, including the irregular imperative `くれ` for `くれる`.
+* `SURU`: Standalone `する` and `noun + する` compounds (for example `勉強する`).
+* `KURU`: `来る` / `くる` (and compounds ending in `来る` / `くる`), shifting readings across `く`, `こ`, and `き` while preserving Kanji `来`.
+* `I_ADJECTIVE`: i-adjectives, including the `いい` / `良い` exception switching to the `よ` stem in inflected forms (`よくない`, `よかった`, `よくて`, `よければ`, `よかったら`).
+* `NA_ADJECTIVE`: na-adjective stems (for example `静か`, `元気`).
+
+Supported conjugation forms (`ConjugationForm`, v1 scope):
+
+* Verbs support all 17 forms: `POLITE_PRESENT`, `POLITE_NEGATIVE`, `POLITE_PAST`, `POLITE_PAST_NEGATIVE`, `PLAIN_NEGATIVE`, `PLAIN_PAST`, `PLAIN_PAST_NEGATIVE`, `TE_FORM`, `POTENTIAL`, `PASSIVE`, `CAUSATIVE`, `CAUSATIVE_PASSIVE`, `VOLITIONAL`, `IMPERATIVE`, `CONDITIONAL_BA`, `CONDITIONAL_TARA`, `DESIRE_TAI`.
+* Adjectives (`I_ADJECTIVE` and `NA_ADJECTIVE`) support the 10 applicable forms: `POLITE_PRESENT`, `POLITE_NEGATIVE`, `POLITE_PAST`, `POLITE_PAST_NEGATIVE`, `PLAIN_NEGATIVE`, `PLAIN_PAST`, `PLAIN_PAST_NEGATIVE`, `TE_FORM`, `CONDITIONAL_BA`, `CONDITIONAL_TARA`.
+
+Canonical outputs and accepted answer alternatives (`ConjugationAnswerChecker`):
+
+* Both Kanji-surface and Hiragana answers are accepted by default (or Hiragana-only when Kana-only mode is selected), with optional Romaji tolerance through `ReadingNormalizer`.
+* Ichidan and `来る` potential: canonical output is always `られる` (`食べられる`, `来られる`); `ら抜き` forms (`食べれる`, `来れる`) are accepted as alternative answers only and are never produced as canonical.
+* Na-adjective negative and conditional forms: canonical outputs use `じゃない`, `じゃないです`, `じゃなかった`, `じゃなかったです`, and `なら`; `ではない`, `じゃありません`, `ではないです`, `ではありません`, `ではなかった`, `じゃありませんでした`, `ではなかったです`, `ではありませんでした`, `ならば`, and `であれば` are accepted as alternative answers.
+* I-adjective polite negative forms: canonical outputs use `くないです` and `くなかったです`; `くありません` and `くありませんでした` are accepted as alternative answers (and `よいです` is accepted alongside `いいです`).
+* Godan causative-passive: canonical output is `a-stem + せられる`; the shortened `a-stem + される` form is accepted as an alternative for non-`す` endings only (never for `す`-ending verbs such as `話す`).
+* Additional documented alternatives: `出来る` alongside `できる` for `する` potential, formal `せよ` alongside `しろ` for `する` imperative, and literary `よ` alongside `ろ` for regular ichidan imperative (excluding `くれる`).
+
+Known limitations of offline word class resolution (`KuromojiWordClassResolver`):
+
+* Classification succeeds only when a term tokenizes in Kuromoji IPADIC to a single known dictionary-form token (`基本形`, or `名詞,形容動詞語幹` for na-adjectives) or a `noun + する` pair.
+* Ambiguous inputs always return unsupported (`Optional.empty()`) instead of guessing. No "ends with iru/eru means ichidan" heuristic is used.
+* Pure-Kana cross-class homophones (such as `かえる`, `きる`, `いる`, `くる`), cross-class Kanji homographs in IPADIC (such as `過ぎる`, `居る`, `為る`), multi-token phrases, already-conjugated forms, unknown words, and single-Kanji literary suru/zuru verbs (such as `愛する`, `論ずる`) are intentionally reported as unsupported in v1.

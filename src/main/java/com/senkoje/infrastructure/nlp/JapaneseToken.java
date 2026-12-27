@@ -13,6 +13,8 @@ package com.senkoje.infrastructure.nlp;
  * @param startOffset vị trí ký tự bắt đầu trong văn bản gốc
  * @param endOffset vị trí ký tự kết thúc (không bao gồm) trong văn bản gốc
  * @param known cờ cho biết từ có nằm trong từ điển nội bộ Kuromoji hay không
+ * @param conjugationType nhóm chia thể theo từ điển IPADIC (ví dụ: 五段・カ行イ音便, 一段, サ変・スル; null nếu không chia thể)
+ * @param conjugationForm thể chia hiện tại theo từ điển IPADIC (ví dụ: 基本形, 連用形, 未然形; null nếu không chia thể)
  */
 public record JapaneseToken(
         String surface,
@@ -24,8 +26,52 @@ public record JapaneseToken(
         String partOfSpeechDetail,
         int startOffset,
         int endOffset,
-        boolean known
+        boolean known,
+        String conjugationType,
+        String conjugationForm
 ) {
+
+    /**
+     * Hàm khởi tạo tương thích ngược cho các mã gọi cũ chưa cung cấp thông tin chia thể IPADIC.
+     *
+     * @param surface dạng bề mặt xuất hiện trong văn bản gốc
+     * @param baseForm dạng nguyên thể từ điển
+     * @param readingKatakana cách đọc Katakana từ từ điển IPADIC
+     * @param readingHiragana cách đọc Hiragana chuyển đổi từ Katakana
+     * @param partOfSpeech nhãn từ loại tổng hợp ngắn gọn
+     * @param partOfSpeechLevel1 cấp từ loại chính
+     * @param partOfSpeechDetail chi tiết phân loại phụ của từ loại
+     * @param startOffset vị trí ký tự bắt đầu trong văn bản gốc
+     * @param endOffset vị trí ký tự kết thúc (không bao gồm) trong văn bản gốc
+     * @param known cờ cho biết từ có nằm trong từ điển nội bộ Kuromoji hay không
+     */
+    public JapaneseToken(
+            String surface,
+            String baseForm,
+            String readingKatakana,
+            String readingHiragana,
+            String partOfSpeech,
+            String partOfSpeechLevel1,
+            String partOfSpeechDetail,
+            int startOffset,
+            int endOffset,
+            boolean known
+    ) {
+        this(
+                surface,
+                baseForm,
+                readingKatakana,
+                readingHiragana,
+                partOfSpeech,
+                partOfSpeechLevel1,
+                partOfSpeechDetail,
+                startOffset,
+                endOffset,
+                known,
+                null,
+                null
+        );
+    }
 
     /**
      * Kiểm tra dạng bề mặt của token có chứa chữ Hán (Kanji) hay không.

@@ -9,7 +9,9 @@ public enum PracticeMode {
     FREE_FLASHCARD,
     LEARN,
     TEST,
-    MATCH;
+    MATCH,
+    CONJUGATION,
+    LISTENING;
 
     /**
      * Chuyển đổi mã chuỗi sang giá trị enum PracticeMode tương ứng.

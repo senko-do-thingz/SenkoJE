@@ -51,8 +51,8 @@ class DatabaseUpgradeSafetyTest {
 
         assertFalse(result.existingDatabaseDetected());
         assertNull(result.safetyBackupPath());
-        assertEquals(13, result.migrationsExecuted());
-        assertEquals("13", result.targetSchemaVersion());
+        assertEquals(14, result.migrationsExecuted());
+        assertEquals("14", result.targetSchemaVersion());
         assertTrue(result.integrityVerified());
         assertTrue(Files.exists(dbPath));
     }
@@ -102,11 +102,11 @@ class DatabaseUpgradeSafetyTest {
         assertNotNull(result.safetyBackupPath());
         assertTrue(Files.exists(result.safetyBackupPath()));
         assertTrue(result.safetyBackupPath().getFileName().toString().startsWith("senkoje-pre-upgrade-20261212-053000-000"));
-        assertEquals(12, result.migrationsExecuted());
-        assertEquals("13", result.targetSchemaVersion());
+        assertEquals(13, result.migrationsExecuted());
+        assertEquals("14", result.targetSchemaVersion());
         assertTrue(result.integrityVerified());
 
-        // Dữ liệu V1 vẫn nguyên vẹn sau khi nâng cấp lên V13 và các bảng mới từ V7 đến V13 đã tồn tại
+        // Dữ liệu V1 vẫn nguyên vẹn sau khi nâng cấp lên V14 và các bảng mới từ V7 đến V14 đã tồn tại
         assertEquals(1, countRows(connectionManager, "decks"));
         assertEquals(1, countRows(connectionManager, "cards"));
         assertEquals(0, countRows(connectionManager, "dictionary_entries"));
@@ -144,9 +144,9 @@ class DatabaseUpgradeSafetyTest {
         initialMigrator.migrateSafely();
         insertSampleV1DeckAndCard(connectionManager, "Protected Deck", "猫", "Cat");
 
-        // Thêm bản di trú V14 hỏng cú pháp để mô phỏng lỗi nâng cấp
+        // Thêm bản di trú V15 hỏng cú pháp để mô phỏng lỗi nâng cấp
         Files.writeString(
-                migrationDir.resolve("V14__broken_upgrade.sql"),
+                migrationDir.resolve("V15__broken_upgrade.sql"),
                 "ALTER TABLE decks ADD COLUMN temp_col TEXT;\nTHIS IS INVALID SQL SYNTAX FOR TESTING;\n",
                 StandardCharsets.UTF_8
         );
@@ -172,8 +172,8 @@ class DatabaseUpgradeSafetyTest {
         assertEquals(1, countRows(connectionManager, "decks"));
         assertEquals("Protected Deck", querySingleString(connectionManager, "SELECT title FROM decks LIMIT 1"));
         assertEquals("猫", querySingleString(connectionManager, "SELECT term FROM cards LIMIT 1"));
-        // Cột lỗi từ V14 không tồn tại sau khi hoàn tác
-        assertEquals("13", querySingleString(
+        // Cột lỗi từ V15 không tồn tại sau khi hoàn tác
+        assertEquals("14", querySingleString(
                 connectionManager,
                 "SELECT version FROM flyway_schema_history WHERE success = 1 ORDER BY installed_rank DESC LIMIT 1"
         ));
@@ -216,8 +216,8 @@ class DatabaseUpgradeSafetyTest {
 
         assertTrue(result.existingDatabaseDetected());
         assertNotNull(result.safetyBackupPath());
-        assertEquals(3, result.migrationsExecuted());
-        assertEquals("13", result.targetSchemaVersion());
+        assertEquals(4, result.migrationsExecuted());
+        assertEquals("14", result.targetSchemaVersion());
         assertTrue(result.integrityVerified());
 
         // Xác minh bản ghi kanji_cache cũ còn nguyên vẹn và các cột mới có giá trị mặc định hợp lệ
@@ -280,6 +280,134 @@ class DatabaseUpgradeSafetyTest {
         assertEquals("Pre-Upgrade V1 Deck", querySingleString(connectionManager, "SELECT title FROM decks LIMIT 1"));
     }
 
+    @Test
+    void upgradeFromV13ToV14RebuildsPracticeSessionsPreservingExistingRowsAndIndexes() throws Exception {
+        Path dbPath = tempDir.resolve("senkoje-v13-to-v14.db");
+        SqliteConnectionManager connectionManager = new SqliteConnectionManager(dbPath);
+
+        // Khởi tạo cơ sở dữ liệu ở phiên bản V13 và chèn sẵn dữ liệu practice_sessions đa chế độ (kể cả deck_id NULL)
+        Flyway.configure()
+                .dataSource(connectionManager.getJdbcUrl(), null, null)
+                .locations(DatabaseMigrator.DEFAULT_MIGRATION_LOCATION)
+                .target("13")
+                .load()
+                .migrate();
+        try (Connection connection = connectionManager.openConnection();
+             Statement statement = connection.createStatement()) {
+            statement.execute("""
+                    INSERT INTO decks (id, title, target_language, definition_language, level, created_at, updated_at)
+                    VALUES (1, 'N5 Core', 'JA', 'vi', 'N5', '2026-12-01T00:00:00Z', '2026-12-01T00:00:00Z'),
+                           (2, 'EN Core', 'EN', 'vi', 'B1', '2026-12-01T00:00:00Z', '2026-12-01T00:00:00Z')
+                    """);
+            statement.execute("""
+                    INSERT INTO practice_sessions (
+                        id, deck_id, target_language, study_mode, card_scope, prompt_direction,
+                        total_items, correct_items, score_percent, duration_ms, started_at, completed_at
+                    ) VALUES
+                        (10, NULL, 'JA', 'FREE_FLASHCARD', 'ALL_ACTIVE', 'TERM_TO_MEANING',
+                         12, 10, 83.3, 45000, '2026-12-10T08:00:00Z', '2026-12-10T08:00:45Z'),
+                        (20, 1, 'JA', 'LEARN', 'UNMASTERED_ONLY', 'TERM_TO_READING',
+                         7, 6, 85.7, 90000, '2026-12-11T09:00:00Z', '2026-12-11T09:01:30Z'),
+                        (30, 2, 'EN', 'MATCH', 'STARRED_ONLY', 'MEANING_TO_TERM',
+                         6, 6, 100.0, 14200, '2026-12-12T04:00:00Z', '2026-12-12T04:00:14Z')
+                    """);
+        }
+
+        DatabaseMigrator migrator = new DatabaseMigrator(
+                connectionManager,
+                DatabaseMigrator.DEFAULT_MIGRATION_LOCATION,
+                FIXED_CLOCK
+        );
+        UpgradeSafetyResult result = migrator.migrateSafely();
+
+        assertTrue(result.existingDatabaseDetected());
+        assertNotNull(result.safetyBackupPath());
+        assertTrue(Files.exists(result.safetyBackupPath()));
+        assertEquals(1, result.migrationsExecuted());
+        assertEquals("14", result.targetSchemaVersion());
+        assertTrue(result.integrityVerified());
+
+        // Toàn bộ 3 bản ghi V13 được bảo toàn nguyên vẹn từng cột, bảng tạm đã được đổi tên sạch
+        assertEquals(3, countRows(connectionManager, "practice_sessions"));
+        assertEquals("0", querySingleString(
+                connectionManager,
+                "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'practice_sessions_new'"
+        ));
+
+        try (Connection connection = connectionManager.openConnection();
+             Statement statement = connection.createStatement()) {
+            try (ResultSet rs = statement.executeQuery(
+                    "SELECT id, deck_id, target_language, study_mode, card_scope, prompt_direction, "
+                            + "total_items, correct_items, score_percent, duration_ms, started_at, completed_at "
+                            + "FROM practice_sessions ORDER BY id ASC")) {
+                assertTrue(rs.next());
+                assertEquals(10L, rs.getLong("id"));
+                assertNull(rs.getObject("deck_id"));
+                assertEquals("JA", rs.getString("target_language"));
+                assertEquals("FREE_FLASHCARD", rs.getString("study_mode"));
+                assertEquals("ALL_ACTIVE", rs.getString("card_scope"));
+                assertEquals("TERM_TO_MEANING", rs.getString("prompt_direction"));
+                assertEquals(12, rs.getInt("total_items"));
+                assertEquals(10, rs.getInt("correct_items"));
+                assertEquals(83.3, rs.getDouble("score_percent"), 0.001);
+                assertEquals(45000L, rs.getLong("duration_ms"));
+                assertEquals("2026-12-10T08:00:00Z", rs.getString("started_at"));
+                assertEquals("2026-12-10T08:00:45Z", rs.getString("completed_at"));
+
+                assertTrue(rs.next());
+                assertEquals(20L, rs.getLong("id"));
+                assertEquals(1L, rs.getLong("deck_id"));
+                assertEquals("LEARN", rs.getString("study_mode"));
+                assertEquals("TERM_TO_READING", rs.getString("prompt_direction"));
+
+                assertTrue(rs.next());
+                assertEquals(30L, rs.getLong("id"));
+                assertEquals(2L, rs.getLong("deck_id"));
+                assertEquals("MATCH", rs.getString("study_mode"));
+                assertEquals(14200L, rs.getLong("duration_ms"));
+
+                assertFalse(rs.next());
+            }
+
+            // Xác minh đầy đủ 3 chỉ mục gốc tồn tại sau khi tái tạo bảng
+            assertEquals("3", querySingleString(
+                    connectionManager,
+                    "SELECT COUNT(*) FROM sqlite_master WHERE type = 'index' AND tbl_name = 'practice_sessions' "
+                            + "AND name IN ('idx_practice_sessions_lang_completed', "
+                            + "'idx_practice_sessions_deck_mode', 'idx_practice_sessions_match_best')"
+            ));
+
+            // Xác minh bảng sau nâng cấp chấp nhận các chế độ và chiều gợi ý mới đồng thời giữ ràng buộc chặt
+            statement.execute("""
+                    INSERT INTO practice_sessions (
+                        deck_id, target_language, study_mode, card_scope, prompt_direction,
+                        total_items, correct_items, score_percent, duration_ms, started_at, completed_at
+                    ) VALUES
+                        (1, 'JA', 'CONJUGATION', 'ALL_ACTIVE', 'DICTIONARY_TO_FORM',
+                         10, 8, 80.0, 55000, '2026-12-12T05:00:00Z', '2026-12-12T05:00:55Z'),
+                        (1, 'JA', 'LISTENING', 'ALL_ACTIVE', 'AUDIO_TO_SENTENCE',
+                         5, 4, 80.0, 72000, '2026-12-12T05:10:00Z', '2026-12-12T05:11:12Z'),
+                        (2, 'EN', 'LISTENING', 'ALL_ACTIVE', 'AUDIO_TO_MEANING',
+                         6, 6, 100.0, 41000, '2026-12-12T05:20:00Z', '2026-12-12T05:20:41Z')
+                    """);
+            assertEquals(6, countRows(connectionManager, "practice_sessions"));
+            assertTrue(Long.parseLong(querySingleString(
+                    connectionManager,
+                    "SELECT MIN(id) FROM practice_sessions WHERE study_mode IN ('CONJUGATION', 'LISTENING')"
+            )) > 30L);
+
+            assertThrows(SQLException.class, () -> statement.execute("""
+                    INSERT INTO practice_sessions (
+                        deck_id, target_language, study_mode, card_scope, prompt_direction,
+                        total_items, correct_items, score_percent, duration_ms, started_at, completed_at
+                    ) VALUES (
+                        1, 'JA', 'UNSUPPORTED', 'ALL_ACTIVE', 'DICTIONARY_TO_FORM',
+                        5, 5, 100.0, 1000, '2026-12-12T05:30:00Z', '2026-12-12T05:30:01Z'
+                    )
+                    """));
+        }
+    }
+
     private void copyAllDefaultMigrations(Path targetDir) throws IOException {
         List<String> files = List.of(
                 "V1__create_core_schema.sql",
@@ -294,7 +422,8 @@ class DatabaseUpgradeSafetyTest {
                 "V10__add_radical_progress.sql",
                 "V11__expand_kanji_cache_metadata.sql",
                 "V12__add_starred_and_practice_tables.sql",
-                "V13__add_deck_folders.sql"
+                "V13__add_deck_folders.sql",
+                "V14__extend_practice_modes.sql"
         );
         for (String fileName : files) {
             try (InputStream stream = getClass().getResourceAsStream("/db/migration/" + fileName)) {

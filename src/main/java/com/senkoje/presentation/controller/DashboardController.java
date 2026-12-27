@@ -503,6 +503,14 @@ public class DashboardController implements RefreshableView {
                 labelText = localizationManager.get("dashboard.sessionMode.match");
                 modeStyleClass = "recent-session-mode-badge-match";
             }
+            case "CONJUGATION" -> {
+                labelText = localizationManager.get("dashboard.sessionMode.conjugation");
+                modeStyleClass = "recent-session-mode-badge-conjugation";
+            }
+            case "LISTENING" -> {
+                labelText = localizationManager.get("dashboard.sessionMode.listening");
+                modeStyleClass = "recent-session-mode-badge-listening";
+            }
             default -> {
                 labelText = localizationManager.get("dashboard.sessionMode.fsrs");
                 modeStyleClass = "recent-session-mode-badge-fsrs";

@@ -487,6 +487,18 @@
     -fx-border-color: #E9D5FF;
 }
 
+.recent-session-mode-badge-conjugation {
+    -fx-background-color: #ECFEFF;
+    -fx-text-fill: #0E7490;
+    -fx-border-color: #A5F3FC;
+}
+
+.recent-session-mode-badge-listening {
+    -fx-background-color: #FFF7ED;
+    -fx-text-fill: #C2410C;
+    -fx-border-color: #FED7AA;
+}
+
 /* Nhãn phân loại dạng viên thuốc tương phản cao */
 .badge {
     -fx-background-color: -senko-bg-elevated;

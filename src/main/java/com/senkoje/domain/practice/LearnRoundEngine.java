@@ -580,6 +580,11 @@ public class LearnRoundEngine {
     }
 
     private static PromptDirection resolveEffectiveDirection(PracticeCard card, PromptDirection configured) {
+        if (configured == PromptDirection.DICTIONARY_TO_FORM
+                || configured == PromptDirection.AUDIO_TO_SENTENCE
+                || configured == PromptDirection.AUDIO_TO_MEANING) {
+            return PromptDirection.TERM_TO_MEANING;
+        }
         if (configured == PromptDirection.TERM_TO_READING && card.targetLanguage() != TargetLanguage.JA) {
             return PromptDirection.TERM_TO_MEANING;
         }
@@ -588,9 +593,9 @@ public class LearnRoundEngine {
 
     private static String extractPromptText(PracticeCard card, PromptDirection effectiveDirection) {
         return switch (effectiveDirection) {
-            case TERM_TO_MEANING, TERM_TO_READING -> card.term();
+            case TERM_TO_MEANING, TERM_TO_READING, AUDIO_TO_TERM,
+                    DICTIONARY_TO_FORM, AUDIO_TO_SENTENCE, AUDIO_TO_MEANING -> card.term();
             case MEANING_TO_TERM -> card.meaning();
-            case AUDIO_TO_TERM -> card.term();
         };
     }
 

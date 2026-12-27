@@ -167,6 +167,31 @@ Stores:
 * Window preferences.
 * Other non-sensitive local configuration.
 
+### 2.10. practice_sessions
+
+Tracks non-FSRS practice sessions (Free Flashcards, Learn, Test, Match, Conjugation Drill, and Sentence Listening) separately from FSRS-6 review history (`study_sessions` and `review_logs`). Introduced in `V12` and rebuilt in `V14` to extend the `study_mode` and `prompt_direction` CHECK constraints.
+
+| Column | Type | Description |
+| ----- | ----- | ----- |
+| id | INTEGER | Primary key (AUTOINCREMENT) |
+| deck_id | INTEGER | Foreign key referencing `decks(id)` with `ON DELETE SET NULL`, nullable |
+| target_language | TEXT | `JA` / `EN` |
+| study_mode | TEXT | `FREE_FLASHCARD`, `LEARN`, `TEST`, `MATCH`, `CONJUGATION`, `LISTENING` |
+| card_scope | TEXT | `FSRS_DUE`, `ALL_ACTIVE`, `STARRED_ONLY`, `UNMASTERED_ONLY` |
+| prompt_direction | TEXT | `TERM_TO_MEANING`, `MEANING_TO_TERM`, `TERM_TO_READING`, `AUDIO_TO_TERM`, `DICTIONARY_TO_FORM`, `AUDIO_TO_SENTENCE`, `AUDIO_TO_MEANING` |
+| total_items | INTEGER | Total items practiced (>= 0) |
+| correct_items | INTEGER | Items answered correctly (>= 0) |
+| score_percent | REAL | Score percentage in `[0.0, 100.0]` |
+| duration_ms | INTEGER | Session duration in milliseconds (>= 0) |
+| started_at | TEXT | Start timestamp (ISO-8601 UTC) |
+| completed_at | TEXT | Completion timestamp (ISO-8601 UTC) |
+
+Indexes on `practice_sessions`:
+
+* `idx_practice_sessions_lang_completed` on `(target_language, completed_at)`
+* `idx_practice_sessions_deck_mode` on `(deck_id, study_mode)`
+* `idx_practice_sessions_match_best` on `(deck_id, study_mode, duration_ms)`
+
 ## 3. Database Constraints
 
 Mandatory requirements:
@@ -220,7 +245,20 @@ src/main/resources/db/migration/
     V3__add_fsrs_review_history.sql
     V4__add_study_sessions.sql
     V5__add_application_settings.sql
+    V6__add_kanji_cache.sql
+    V7__add_offline_dictionary.sql
+    V8__add_installed_curriculum_packs.sql
+    V9__add_dictionary_online_cache.sql
+    V10__add_radical_progress.sql
+    V11__expand_kanji_cache_metadata.sql
+    V12__add_starred_and_practice_tables.sql
+    V13__add_deck_folders.sql
+    V14__extend_practice_modes.sql
 ```
+
+Migration notes:
+
+* `V14__extend_practice_modes.sql` rebuilds `practice_sessions` via a temporary table (`practice_sessions_new`), explicit column-list copy, table swap, and recreation of all three indexes because SQLite does not support altering `CHECK` constraints in place. No foreign keys reference `practice_sessions`.
 
 The actual migration sequence must match the implemented schema.
 

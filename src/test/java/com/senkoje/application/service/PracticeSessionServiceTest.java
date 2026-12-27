@@ -210,6 +210,10 @@ class PracticeSessionServiceTest {
                     null, TargetLanguage.JA, CardScope.ALL_ACTIVE, PracticeMode.TEST, now));
             assertThrows(IllegalArgumentException.class, () -> service.loadPracticeCards(
                     null, TargetLanguage.JA, CardScope.ALL_ACTIVE, PracticeMode.MATCH, now));
+            assertThrows(IllegalArgumentException.class, () -> service.loadPracticeCards(
+                    null, TargetLanguage.JA, CardScope.ALL_ACTIVE, PracticeMode.CONJUGATION, now));
+            assertThrows(IllegalArgumentException.class, () -> service.loadPracticeCards(
+                    null, TargetLanguage.JA, CardScope.ALL_ACTIVE, PracticeMode.LISTENING, now));
         }
     }
 
@@ -627,6 +631,72 @@ class PracticeSessionServiceTest {
             assertTrue(container.getReviewLogRepository().findByCardId(new2.id()).isEmpty());
             assertEquals(1, container.getReviewLogRepository().findByCardId(dueReview.id()).size());
             assertNull(container.getReviewLogRepository().findByCardId(dueReview.id()).getFirst().sessionId());
+        }
+    }
+
+    @Test
+    void shouldPersistConjugationAndListeningSessionsAndRejectNullDeckScope(@TempDir Path tempDir)
+            throws SQLException {
+        Instant now = LocalDate.of(2026, 11, 22).atTime(16, 0).atZone(VIETNAM_ZONE).toInstant();
+        Clock fixedClock = Clock.fixed(now, VIETNAM_ZONE);
+
+        assertFalse(PracticeMode.CONJUGATION.supportsAllDecks());
+        assertFalse(PracticeMode.LISTENING.supportsAllDecks());
+        assertEquals(PracticeMode.CONJUGATION, PracticeMode.fromCode("conjugation"));
+        assertEquals(PracticeMode.LISTENING, PracticeMode.fromCode("listening"));
+        assertEquals(PromptDirection.DICTIONARY_TO_FORM, PromptDirection.fromCode("dictionary_to_form"));
+        assertEquals(PromptDirection.AUDIO_TO_SENTENCE, PromptDirection.fromCode("audio_to_sentence"));
+        assertEquals(PromptDirection.AUDIO_TO_MEANING, PromptDirection.fromCode("audio_to_meaning"));
+        assertTrue(PromptDirection.DICTIONARY_TO_FORM.isJapaneseOnly());
+        assertFalse(PromptDirection.AUDIO_TO_SENTENCE.isJapaneseOnly());
+        assertFalse(PromptDirection.AUDIO_TO_MEANING.isJapaneseOnly());
+
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                tempDir.resolve("practice-conjugation-listening.db"), new AppDataPathResolver(), fixedClock)) {
+            PracticeSessionService service = container.getPracticeSessionService();
+
+            Deck jaDeck = container.getDeckService().createDeck(
+                    "JLPT N4 Verbs", TargetLanguage.JA, DefinitionLanguage.VI, ProficiencyLevel.JLPT_N4, null);
+            Deck enDeck = container.getDeckService().createDeck(
+                    "English Listening B1", TargetLanguage.EN, DefinitionLanguage.VI, ProficiencyLevel.CEFR_B1, null);
+
+            PracticeSession conjugation = service.savePracticeSession(new PracticeSession(
+                    null, jaDeck.id(), TargetLanguage.JA, PracticeSession.MODE_CONJUGATION,
+                    PracticeSession.SCOPE_ALL_ACTIVE, PracticeSession.DIRECTION_DICTIONARY_TO_FORM,
+                    12, 10, 83.3, 95_000L, now.minusSeconds(180), now.minusSeconds(85)));
+            PracticeSession jaListening = service.savePracticeSession(new PracticeSession(
+                    null, jaDeck.id(), TargetLanguage.JA, PracticeSession.MODE_LISTENING,
+                    PracticeSession.SCOPE_ALL_ACTIVE, PracticeSession.DIRECTION_AUDIO_TO_SENTENCE,
+                    8, 7, 87.5, 64_000L, now.minusSeconds(70), now.minusSeconds(6)));
+            PracticeSession enListening = service.savePracticeSession(new PracticeSession(
+                    null, enDeck.id(), TargetLanguage.EN, PracticeSession.MODE_LISTENING,
+                    PracticeSession.SCOPE_STARRED_ONLY, PracticeSession.DIRECTION_AUDIO_TO_MEANING,
+                    6, 6, 100.0, 40_000L, now.minusSeconds(50), now.minusSeconds(10)));
+
+            assertNotNull(conjugation.id());
+            assertNotNull(jaListening.id());
+            assertNotNull(enListening.id());
+
+            PracticeSession reloadedConjugation = container.getPracticeSessionRepository()
+                    .findById(conjugation.id()).orElseThrow();
+            assertEquals(PracticeSession.MODE_CONJUGATION, reloadedConjugation.studyMode());
+            assertEquals(PracticeSession.DIRECTION_DICTIONARY_TO_FORM, reloadedConjugation.promptDirection());
+
+            PracticeSession reloadedEnListening = container.getPracticeSessionRepository()
+                    .findById(enListening.id()).orElseThrow();
+            assertEquals(PracticeSession.MODE_LISTENING, reloadedEnListening.studyMode());
+            assertEquals(PracticeSession.DIRECTION_AUDIO_TO_MEANING, reloadedEnListening.promptDirection());
+            assertEquals(TargetLanguage.EN, reloadedEnListening.targetLanguage());
+
+            // Hợp đồng 5: từ chối lưu phiên CONJUGATION hoặc LISTENING với deckId = null
+            assertThrows(IllegalArgumentException.class, () -> service.savePracticeSession(new PracticeSession(
+                    null, null, TargetLanguage.JA, PracticeSession.MODE_CONJUGATION,
+                    PracticeSession.SCOPE_ALL_ACTIVE, PracticeSession.DIRECTION_DICTIONARY_TO_FORM,
+                    5, 5, 100.0, 10_000L, now.minusSeconds(10), now)));
+            assertThrows(IllegalArgumentException.class, () -> service.savePracticeSession(new PracticeSession(
+                    null, null, TargetLanguage.EN, PracticeSession.MODE_LISTENING,
+                    PracticeSession.SCOPE_ALL_ACTIVE, PracticeSession.DIRECTION_AUDIO_TO_MEANING,
+                    5, 5, 100.0, 10_000L, now.minusSeconds(10), now)));
         }
     }
 }

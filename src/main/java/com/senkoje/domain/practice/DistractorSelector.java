@@ -209,6 +209,8 @@ public class DistractorSelector {
             case TERM_TO_MEANING -> card.meaning();
             case MEANING_TO_TERM, AUDIO_TO_TERM -> card.term();
             case TERM_TO_READING -> card.hasReading() ? card.reading() : card.term();
+            case DICTIONARY_TO_FORM, AUDIO_TO_SENTENCE, AUDIO_TO_MEANING ->
+                    throw new IllegalArgumentException("Unsupported prompt direction for DistractorSelector: " + effective);
         };
     }
 
@@ -313,6 +315,9 @@ public class DistractorSelector {
                 }
                 yield "";
             }
+            case DICTIONARY_TO_FORM, AUDIO_TO_SENTENCE, AUDIO_TO_MEANING ->
+                    throw new IllegalArgumentException(
+                            "Unsupported prompt direction for DistractorSelector: " + effectiveDirection);
         };
     }
 

@@ -1134,6 +1134,8 @@ public class StudyWorkspaceController implements RefreshableView {
             case LEARN -> learnModeButton;
             case TEST -> testModeButton;
             case MATCH -> matchModeButton;
+            // Chưa có ô khởi chạy trên màn hình chọn cho CONJUGATION và LISTENING ở giai đoạn nền tảng lược đồ
+            case CONJUGATION, LISTENING -> null;
         };
         if (target != null && target != primaryModeGroup.getSelectedToggle()) {
             target.setSelected(true);

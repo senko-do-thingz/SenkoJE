@@ -128,6 +128,8 @@ public class AnswerMatcher {
             case TERM_TO_MEANING -> matchDefinition(trimmedInput, acceptedAnswers, effectiveOptions);
             case TERM_TO_READING -> matchReading(card, trimmedInput, acceptedAnswers, effectiveOptions);
             case MEANING_TO_TERM, AUDIO_TO_TERM -> matchTerm(card, trimmedInput, acceptedAnswers, effectiveOptions);
+            case DICTIONARY_TO_FORM, AUDIO_TO_SENTENCE, AUDIO_TO_MEANING ->
+                    throw new IllegalArgumentException("Unsupported prompt direction for AnswerMatcher: " + direction);
         };
     }
 
@@ -172,6 +174,8 @@ public class AnswerMatcher {
                     answers.addAll(splitReadingCandidates(card.reading()));
                 }
             }
+            case DICTIONARY_TO_FORM, AUDIO_TO_SENTENCE, AUDIO_TO_MEANING ->
+                    throw new IllegalArgumentException("Unsupported prompt direction for AnswerMatcher: " + direction);
         }
         return List.copyOf(answers);
     }

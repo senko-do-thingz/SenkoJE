@@ -9,7 +9,10 @@ public enum PromptDirection {
     TERM_TO_MEANING,
     MEANING_TO_TERM,
     TERM_TO_READING,
-    AUDIO_TO_TERM;
+    AUDIO_TO_TERM,
+    DICTIONARY_TO_FORM,
+    AUDIO_TO_SENTENCE,
+    AUDIO_TO_MEANING;
 
     /**
      * Chuyển đổi mã chuỗi sang giá trị enum PromptDirection tương ứng.
@@ -27,9 +30,9 @@ public enum PromptDirection {
     /**
      * Kiểm tra chiều gợi ý hiện tại có chỉ dành riêng cho bộ thẻ tiếng Nhật hay không.
      *
-     * @return true nếu là chiều kiểm tra cách đọc tiếng Nhật (TERM_TO_READING)
+     * @return true nếu là chiều kiểm tra cách đọc (TERM_TO_READING) hoặc chia thể tiếng Nhật (DICTIONARY_TO_FORM)
      */
     public boolean isJapaneseOnly() {
-        return this == TERM_TO_READING;
+        return this == TERM_TO_READING || this == DICTIONARY_TO_FORM;
     }
 }

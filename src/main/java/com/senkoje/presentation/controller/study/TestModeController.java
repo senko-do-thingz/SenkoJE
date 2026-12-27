@@ -1965,7 +1965,8 @@ public class TestModeController implements StudyModePane {
             case TERM_TO_READING -> isJapaneseContext()
                     ? testDirTermToReadingButton
                     : testDirTermToMeaningButton;
-            case TERM_TO_MEANING, AUDIO_TO_TERM -> testDirTermToMeaningButton;
+            case TERM_TO_MEANING, AUDIO_TO_TERM, DICTIONARY_TO_FORM, AUDIO_TO_SENTENCE, AUDIO_TO_MEANING ->
+                    testDirTermToMeaningButton;
         };
         if (target != null) {
             target.setSelected(true);

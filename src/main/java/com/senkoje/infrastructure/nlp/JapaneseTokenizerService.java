@@ -163,6 +163,8 @@ public class JapaneseTokenizerService {
         String readingHiragana = readingKatakana == null
                 ? null
                 : KanaConverter.katakanaToHiragana(readingKatakana);
+        String conjugationType = normalizeFeature(raw.getConjugationType());
+        String conjugationForm = normalizeFeature(raw.getConjugationForm());
 
         return new JapaneseToken(
                 surface,
@@ -174,7 +176,9 @@ public class JapaneseTokenizerService {
                 detail,
                 startOffset,
                 endOffset,
-                raw.isKnown()
+                raw.isKnown(),
+                conjugationType,
+                conjugationForm
         );
     }
 
@@ -189,7 +193,9 @@ public class JapaneseTokenizerService {
                 "空白",
                 startOffset,
                 endOffset,
-                true
+                true,
+                null,
+                null
         );
     }
 

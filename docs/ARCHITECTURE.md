@@ -213,6 +213,7 @@ Responsible for:
 * Learning rules.
 * FSRS scheduling.
 * Review state transitions.
+* Japanese verb and adjective conjugation rules (`com.senkoje.domain.conjugation`, pure JDK with a `WordClassResolver` port).
 * Card validation.
 * Deck configuration rules.
 
@@ -222,7 +223,7 @@ Must remain independent of JavaFX and database implementation.
 
 Responsible for:
 
-* Japanese NLP.
+* Japanese NLP (Kuromoji tokenization, Furigana alignment, and `KuromojiWordClassResolver` adapting IPADIC morphological features to `WordClassResolver`).
 * Text-to-Speech providers.
 * File import and export.
 * Database backup utilities.
@@ -282,6 +283,8 @@ SenkoJE/
 |   |   |       |   +-- model/
 |   |   |       |   +-- service/
 |   |   |       |   +-- fsrs/
+|   |   |       |   +-- conjugation/
+|   |   |       |   +-- practice/
 |   |   |       |   +-- repository/
 |   |   |       |
 |   |   |       +-- infrastructure/

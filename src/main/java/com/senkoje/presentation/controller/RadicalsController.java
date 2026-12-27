@@ -25,6 +25,7 @@ import com.senkoje.domain.model.RadicalPosition;
 import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.infrastructure.tts.TtsManager;
 import com.senkoje.infrastructure.tts.TtsPlaybackResult;
+import com.senkoje.presentation.component.HandwritingInputPane;
 import com.senkoje.presentation.component.KanjiStrokeOrderView;
 import com.senkoje.presentation.component.RadicalDetailPane;
 import com.senkoje.presentation.component.RadicalDetailPane.PresentationMode;
@@ -93,10 +94,11 @@ import org.slf4j.LoggerFactory;
  */
 public class RadicalsController implements RefreshableView {
 
-    /** Hai chế độ hiển thị chính của màn hình 214 Bộ thủ. */
+    /** Ba chế độ hiển thị chính của màn hình 214 Bộ thủ: Học bộ thủ, Tổng quan và Vẽ chữ tìm Kanji. */
     public enum ViewMode {
         STUDY,
-        OVERVIEW
+        OVERVIEW,
+        DRAW
     }
 
     /** Ba chế độ lọc đơn tầng ở cột trái của tab Học bộ thủ. */
@@ -145,6 +147,7 @@ public class RadicalsController implements RefreshableView {
 
     private RadicalProgressRingView progressRingView;
     private RadicalDetailPane radicalDetailPane;
+    private HandwritingInputPane handwritingInputPane;
 
     private ViewMode activeViewMode = ViewMode.STUDY;
     private FilterMode activeFilterMode = FilterMode.STROKE;
@@ -185,6 +188,9 @@ public class RadicalsController implements RefreshableView {
 
     @FXML
     private Button overviewTabButton;
+
+    @FXML
+    private Button drawTabButton;
 
     @FXML
     private Label statusMessageLabel;
@@ -335,6 +341,16 @@ public class RadicalsController implements RefreshableView {
     @FXML
     private FlowPane recentPillsPane;
 
+    // Tab 3: Vẽ tay nhận diện chữ Hán
+    @FXML
+    private VBox drawKanjiPane;
+
+    @FXML
+    private Label drawKanjiSubtitleLabel;
+
+    @FXML
+    private VBox drawKanjiHost;
+
     /**
      * Khởi tạo bộ điều khiển màn hình 214 Bộ thủ Khang Hy bằng tiêm phụ thuộc qua hàm khởi tạo.
      */
@@ -443,6 +459,15 @@ public class RadicalsController implements RefreshableView {
     }
 
     /**
+     * Trả về thành phần nhập chữ Hán viết tay trong tab Vẽ chữ (phục vụ kiểm thử giao diện).
+     *
+     * @return thành phần HandwritingInputPane hoặc null nếu chưa khởi tạo
+     */
+    public HandwritingInputPane getHandwritingInputPane() {
+        return handwritingInputPane;
+    }
+
+    /**
      * Chuyển sang Tab 1: Học bộ thủ (mặc định).
      */
     @FXML
@@ -456,6 +481,14 @@ public class RadicalsController implements RefreshableView {
     @FXML
     public void handleShowOverviewTab() {
         switchViewMode(ViewMode.OVERVIEW, true);
+    }
+
+    /**
+     * Chuyển sang Tab 3: Vẽ tay nhận diện chữ Hán để mở nhanh hộp thoại chi tiết Kanji.
+     */
+    @FXML
+    public void handleShowDrawTab() {
+        switchViewMode(ViewMode.DRAW, true);
     }
 
     /**
@@ -943,6 +976,20 @@ public class RadicalsController implements RefreshableView {
         );
         this.radicalDetailPane.setSpeakEnabled(ttsManager != null);
         studyDetailBox.getChildren().setAll(radicalDetailPane);
+
+        if (drawKanjiHost != null) {
+            this.handwritingInputPane = new HandwritingInputPane(
+                    kanjiLookupService::getHandwritingRecognizer,
+                    localizationManager,
+                    backgroundTaskExecutor,
+                    this::openKanjiDialog,
+                    this::handleShowStudyTab,
+                    HandwritingInputPane.SPACIOUS_CANVAS_SIZE
+            );
+            this.handwritingInputPane.setId("radicalsHandwritingInputPane");
+            this.handwritingInputPane.getStyleClass().add("handwriting-input-pane-embedded");
+            drawKanjiHost.getChildren().setAll(this.handwritingInputPane);
+        }
     }
 
     private void setupFilterControls() {
@@ -1071,6 +1118,10 @@ public class RadicalsController implements RefreshableView {
         MotionHelper.installTactileFeedback(startReviewButton);
         MotionHelper.installTactileFeedback(studyTabButton);
         MotionHelper.installTactileFeedback(overviewTabButton);
+        if (drawTabButton != null) {
+            drawTabButton.setGraphic(VectorIconHelper.createIcon(Icon.EDIT, 13.0));
+            MotionHelper.installTactileFeedback(drawTabButton);
+        }
         MotionHelper.installTactileFeedback(filterModeStrokeBtn);
         MotionHelper.installTactileFeedback(filterModeTopicBtn);
         MotionHelper.installTactileFeedback(filterModePositionBtn);
@@ -1119,6 +1170,33 @@ public class RadicalsController implements RefreshableView {
             stepSelectedRadical(delta);
             event.consume();
         });
+
+        // Hỗ trợ phím tắt Ctrl+Z hoàn tác nét và Esc thoát tab Vẽ chữ về Học bộ thủ
+        if (rootPane != null) {
+            rootPane.addEventHandler(KeyEvent.KEY_PRESSED, event -> {
+                if (activeViewMode != ViewMode.DRAW || handwritingInputPane == null) {
+                    return;
+                }
+                if (event.getCode() == KeyCode.ESCAPE) {
+                    handleShowStudyTab();
+                    event.consume();
+                    return;
+                }
+                if ((event.isControlDown() || event.isMetaDown())
+                        && !event.isShiftDown()
+                        && event.getCode() == KeyCode.Z) {
+                    if (!(event.getTarget() instanceof TextInputControl)) {
+                        handwritingInputPane.undoLastStroke();
+                        event.consume();
+                    }
+                }
+            });
+            rootPane.sceneProperty().addListener((obs, oldScene, newScene) -> {
+                if (newScene == null && handwritingInputPane != null) {
+                    handwritingInputPane.cancelPendingRecognition();
+                }
+            });
+        }
     }
 
     private void stepSelectedRadical(int delta) {
@@ -1169,6 +1247,12 @@ public class RadicalsController implements RefreshableView {
         localizationManager.bind(startReviewButton, "radicals.action.startReview");
         localizationManager.bind(studyTabButton, "radicals.tab.study");
         localizationManager.bind(overviewTabButton, "radicals.tab.overview");
+        if (drawTabButton != null) {
+            localizationManager.bind(drawTabButton, "handwriting.tab.draw");
+        }
+        if (drawKanjiSubtitleLabel != null) {
+            localizationManager.bind(drawKanjiSubtitleLabel, "handwriting.radicals.subtitle");
+        }
 
         localizationManager.bind(filterModeStrokeBtn, "radicals.study.filter.stroke");
         localizationManager.bind(filterModeTopicBtn, "radicals.study.filter.topic");
@@ -1237,14 +1321,26 @@ public class RadicalsController implements RefreshableView {
         this.activeViewMode = mode;
         boolean study = mode == ViewMode.STUDY;
         boolean overview = mode == ViewMode.OVERVIEW;
+        boolean draw = mode == ViewMode.DRAW;
 
         studySplitPane.setVisible(study);
         studySplitPane.setManaged(study);
         overviewScrollPane.setVisible(overview);
         overviewScrollPane.setManaged(overview);
+        if (drawKanjiPane != null) {
+            drawKanjiPane.setVisible(draw);
+            drawKanjiPane.setManaged(draw);
+        }
 
         studyTabButton.getStyleClass().remove("radical-mode-tab-active");
         overviewTabButton.getStyleClass().remove("radical-mode-tab-active");
+        if (drawTabButton != null) {
+            drawTabButton.getStyleClass().remove("radical-mode-tab-active");
+        }
+
+        if (!draw && handwritingInputPane != null) {
+            handwritingInputPane.cancelPendingRecognition();
+        }
 
         if (study) {
             studyTabButton.getStyleClass().add("radical-mode-tab-active");
@@ -1253,10 +1349,20 @@ public class RadicalsController implements RefreshableView {
             }
             SakuraHoverEffectHelper.scheduleScrollPaneMinWidthSync(
                     studyDetailScrollPane, studyDetailBox, DETAIL_PANE_FLOOR_MIN_WIDTH);
-        } else {
+        } else if (overview) {
             overviewTabButton.getStyleClass().add("radical-mode-tab-active");
             if (animated) {
                 MotionHelper.animateContentSwap(overviewScrollPane);
+            }
+            if (radicalDetailPane != null) {
+                radicalDetailPane.getStrokeOrderView().stopAnimation();
+            }
+        } else {
+            if (drawTabButton != null) {
+                drawTabButton.getStyleClass().add("radical-mode-tab-active");
+            }
+            if (animated && drawKanjiPane != null) {
+                MotionHelper.animateContentSwap(drawKanjiPane);
             }
             if (radicalDetailPane != null) {
                 radicalDetailPane.getStrokeOrderView().stopAnimation();

@@ -39,6 +39,9 @@
                     visible="false" managed="false"
                     onAction="#handleClear"/>
         </StackPane>
+        <ToggleButton fx:id="handwritingToggleButton" styleClass="dictionary-toggle-button"
+                      minWidth="-Infinity" visible="false" managed="false"
+                      onAction="#handleToggleHandwriting"/>
         <Button fx:id="searchButton" styleClass="primary-button" minWidth="-Infinity"
                 onAction="#handleSearch"/>
         <Button fx:id="randomWordButton" styleClass="secondary-button" minWidth="-Infinity"
@@ -57,6 +60,8 @@
     </HBox>
 
     <VBox fx:id="radicalPickerHost" visible="false" managed="false"/>
+
+    <VBox fx:id="handwritingHost" visible="false" managed="false"/>
 
     <HBox spacing="10" alignment="CENTER_LEFT">
         <ProgressIndicator fx:id="loadingIndicator" maxWidth="16" maxHeight="16"

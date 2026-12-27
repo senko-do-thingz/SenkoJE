@@ -1,9 +1,13 @@
 package com.senkoje.presentation.component;
 
+import com.senkoje.domain.kanji.HandwritingRecognizer;
 import com.senkoje.domain.model.KanjiLookupComponent;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.theme.MotionHelper;
 import com.senkoje.presentation.theme.SmoothScrollHelper;
+import com.senkoje.presentation.theme.VectorIconHelper;
+import com.senkoje.presentation.theme.VectorIconHelper.Icon;
+import com.senkoje.presentation.util.BackgroundTaskExecutor;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -13,6 +17,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.function.Consumer;
+import java.util.function.Supplier;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.WeakChangeListener;
 import javafx.geometry.Pos;
@@ -34,7 +39,20 @@ import javafx.scene.layout.VBox;
  */
 public class KanjiRadicalPickerPane extends VBox {
 
+    /**
+     * Hai thẻ chức năng của bảng tra cứu hình dạng chữ Hán: chọn đa bộ thủ hoặc vẽ tay trực tiếp.
+     */
+    public enum PickerTab {
+        RADICALS,
+        DRAW
+    }
+
     private final LocalizationManager localizationManager;
+    private final HBox tabBar;
+    private final Button radicalsTabButton;
+    private final Button drawTabButton;
+    private final VBox radicalsContentBox;
+    private final VBox drawContentBox;
     private final Label selectedHeadingLabel;
     private final FlowPane selectedChipsPane;
     private final Button clearButton;
@@ -45,6 +63,8 @@ public class KanjiRadicalPickerPane extends VBox {
     private final Map<String, KanjiLookupComponent> metadataByGlyph = new LinkedHashMap<>();
     private final Set<String> selectedGlyphs = new LinkedHashSet<>();
 
+    private HandwritingInputPane handwritingInputPane;
+    private PickerTab activeTab = PickerTab.RADICALS;
     private Consumer<List<String>> onSelectionChanged;
     private boolean updatingSelection;
     private final ChangeListener<Locale> localeListener;
@@ -60,6 +80,31 @@ public class KanjiRadicalPickerPane extends VBox {
 
         setSpacing(8);
         getStyleClass().add("kanji-radical-picker-pane");
+
+        // Thanh chuyển thẻ Bộ thủ / Vẽ chữ (chỉ hiện khi được bật qua enableHandwritingTab)
+        radicalsTabButton = new Button();
+        radicalsTabButton.setId("radicalPickerRadicalsTabButton");
+        radicalsTabButton.getStyleClass().addAll("kanji-picker-tab-button", "kanji-picker-tab-button-active");
+        radicalsTabButton.setMinWidth(Region.USE_PREF_SIZE);
+        localizationManager.bind(radicalsTabButton, "handwriting.tab.radicals");
+        radicalsTabButton.setOnAction(event -> selectTab(PickerTab.RADICALS));
+        MotionHelper.installTactileFeedback(radicalsTabButton);
+
+        drawTabButton = new Button();
+        drawTabButton.setId("radicalPickerDrawTabButton");
+        drawTabButton.getStyleClass().add("kanji-picker-tab-button");
+        drawTabButton.setGraphic(VectorIconHelper.createIcon(Icon.EDIT, 13.0));
+        drawTabButton.setMinWidth(Region.USE_PREF_SIZE);
+        localizationManager.bind(drawTabButton, "handwriting.tab.draw");
+        drawTabButton.setOnAction(event -> selectTab(PickerTab.DRAW));
+        MotionHelper.installTactileFeedback(drawTabButton);
+
+        tabBar = new HBox(6, radicalsTabButton, drawTabButton);
+        tabBar.setId("radicalPickerTabBar");
+        tabBar.setAlignment(Pos.CENTER_LEFT);
+        tabBar.getStyleClass().add("kanji-picker-tab-bar");
+        tabBar.setVisible(false);
+        tabBar.setManaged(false);
 
         // Thanh đầu: hiển thị các chip bộ thủ đang chọn và nút Xóa bộ thủ
         HBox headerRow = new HBox(8);
@@ -98,12 +143,112 @@ public class KanjiRadicalPickerPane extends VBox {
         gridScrollPane.getStyleClass().add("kanji-radical-picker-scroll");
         SmoothScrollHelper.install(gridScrollPane);
 
-        getChildren().addAll(headerRow, gridScrollPane);
+        radicalsContentBox = new VBox(8, headerRow, gridScrollPane);
+        drawContentBox = new VBox();
+        drawContentBox.setVisible(false);
+        drawContentBox.setManaged(false);
+
+        getChildren().addAll(tabBar, radicalsContentBox, drawContentBox);
 
         this.localeListener = (obs, oldLocale, newLocale) -> refreshLocalizedText();
         localizationManager.localeProperty().addListener(new WeakChangeListener<>(localeListener));
 
         renderSelectedChips();
+    }
+
+    /**
+     * Bật thẻ "Vẽ chữ" bên cạnh bộ chọn đa bộ thủ, tái sử dụng {@link HandwritingInputPane}.
+     * Khi người dùng nhấp vào ứng viên Kanji nhận diện được, hàm {@code onKanjiCandidateSelected}
+     * sẽ được gọi (ví dụ để mở hộp thoại chi tiết chữ Hán).
+     *
+     * @param recognizerSupplier nguồn cung cấp bộ nhận diện ngoại tuyến (gọi trên luồng nền)
+     * @param backgroundTaskExecutor bộ thực thi tác vụ nền
+     * @param onKanjiCandidateSelected hàm gọi lại khi nhấp chọn ứng viên Kanji
+     * @param onClose hàm gọi lại khi đóng bằng phím Esc hoặc nút đóng (có thể null)
+     */
+    public void enableHandwritingTab(
+            Supplier<HandwritingRecognizer> recognizerSupplier,
+            BackgroundTaskExecutor backgroundTaskExecutor,
+            Consumer<String> onKanjiCandidateSelected,
+            Runnable onClose
+    ) {
+        Objects.requireNonNull(recognizerSupplier, "recognizerSupplier must not be null");
+        Objects.requireNonNull(backgroundTaskExecutor, "backgroundTaskExecutor must not be null");
+
+        Runnable closeAction = onClose != null ? onClose : () -> selectTab(PickerTab.RADICALS);
+        handwritingInputPane = new HandwritingInputPane(
+                recognizerSupplier,
+                localizationManager,
+                backgroundTaskExecutor,
+                onKanjiCandidateSelected,
+                closeAction,
+                HandwritingInputPane.DEFAULT_CANVAS_SIZE
+        );
+        handwritingInputPane.setId("radicalPickerHandwritingPane");
+        handwritingInputPane.getStyleClass().add("handwriting-input-pane-embedded");
+        drawContentBox.getChildren().setAll(handwritingInputPane);
+
+        tabBar.setVisible(true);
+        tabBar.setManaged(true);
+        selectTab(PickerTab.RADICALS);
+    }
+
+    /**
+     * Chuyển đổi giữa thẻ chọn đa bộ thủ ({@link PickerTab#RADICALS}) và thẻ vẽ tay ({@link PickerTab#DRAW}).
+     *
+     * @param tab thẻ mục tiêu cần hiển thị
+     */
+    public void selectTab(PickerTab tab) {
+        PickerTab resolved = tab == null ? PickerTab.RADICALS : tab;
+        if (resolved == PickerTab.DRAW && handwritingInputPane == null) {
+            resolved = PickerTab.RADICALS;
+        }
+        this.activeTab = resolved;
+
+        boolean isRadicals = resolved == PickerTab.RADICALS;
+        radicalsContentBox.setVisible(isRadicals);
+        radicalsContentBox.setManaged(isRadicals);
+        drawContentBox.setVisible(!isRadicals);
+        drawContentBox.setManaged(!isRadicals);
+
+        radicalsTabButton.getStyleClass().remove("kanji-picker-tab-button-active");
+        drawTabButton.getStyleClass().remove("kanji-picker-tab-button-active");
+        if (isRadicals) {
+            radicalsTabButton.getStyleClass().add("kanji-picker-tab-button-active");
+            if (handwritingInputPane != null) {
+                handwritingInputPane.cancelPendingRecognition();
+            }
+        } else {
+            drawTabButton.getStyleClass().add("kanji-picker-tab-button-active");
+        }
+    }
+
+    /**
+     * Trả về thẻ đang kích hoạt trong bảng tra cứu chữ Hán.
+     */
+    public PickerTab getActiveTab() {
+        return activeTab;
+    }
+
+    /**
+     * Hủy mọi tác vụ nhận diện vẽ tay đang chờ khi bảng chọn bị thu gọn hoặc ẩn đi.
+     */
+    public void cancelPendingHandwritingRecognition() {
+        if (handwritingInputPane != null) {
+            handwritingInputPane.cancelPendingRecognition();
+        }
+    }
+
+    public Button getRadicalsTabButton() {
+        return radicalsTabButton;
+    }
+
+    public Button getDrawTabButton() {
+        return drawTabButton;
+    }
+
+    public HandwritingInputPane getHandwritingInputPane() {
+        return handwritingInputPane;
     }
 
     /**

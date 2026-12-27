@@ -344,6 +344,17 @@ Navigation items:
 * Vocabulary inspection.
 * Add-to-deck action.
 
+#### Dictionary
+
+* Offline Japanese (JA), Kanji (KANJI), and English (EN) lookup aligned to the active learning language.
+* Kanji tab (JA learning language only) includes JLPT, grade, stroke count, multi-radical filter (`KanjiRadicalPickerPane`), and a `Draw` button next to the search field for offline handwriting Kanji search (`HandwritingInputPane`).
+* Clicking a handwriting candidate in Dictionary Kanji mode inserts the Kanji into the search field and runs the search; clicking a candidate inside the multi-radical picker `Draw` tab opens the Kanji detail dialog.
+
+#### Radicals
+
+* Available exclusively in Japanese (`JA`) learning mode and hidden completely in English (`EN`) mode.
+* Provides Study Radicals (214 Kangxi radicals with embedded stroke-order animation and practice whiteboard), Overview progress Bento, and a `Draw` tab powered by `HandwritingInputPane` where clicking any recognized candidate opens `KanjiDetailDialog`.
+
 #### Settings
 
 * Interface language.
@@ -521,3 +532,11 @@ Known limitations:
 * **Stroke-count tolerance:** Candidates are filtered to within `+-2` strokes of the input stroke count by default (configurable), with a score bonus for exact stroke-count matches. Severely merged or split strokes outside this window will not match the target Kanji.
 * **Stroke-order tolerance:** Alignment combines Damerau-Levenshtein sequence dynamic programming (with skip/insert and adjacent-swap transitions) with order-independent minimum-cost stroke matching. Swapping two strokes (adjacent or non-adjacent) still recovers the target Kanji while preserving a slight ranking preference for standard KanjiVG stroke order. Reversing the drawing direction of individual strokes is penalized because stroke direction vectors are scored.
 * **Background execution:** First-use feature precomputation and recognition calls must be executed off the JavaFX Application Thread via `BackgroundTaskExecutor`.
+
+Handwriting Kanji Search UI (`HandwritingInputPane`):
+
+* Reuses the shared `StrokeDrawingSurface` drawing surface and Dark/Light canvas theme tokens from `KanjiPracticeCanvas` with `Undo stroke`, `Clear`, and a live candidate strip of up to 10 Jouyou Kanji chips updated via debounced background recognition with stale-generation cancellation.
+* Exposed exclusively in Japanese (`JA`) learning mode via:
+  * **Dictionary Kanji tab:** `Draw` toggle button next to the search field (inserts clicked candidate into the search field and runs search), plus a `Draw` tab alongside the multi-radical picker inside `KanjiRadicalPickerPane` (opens `KanjiDetailDialog`).
+  * **Radicals screen:** `Draw` tab alongside Study Radicals and Overview (opens `KanjiDetailDialog` for clicked candidates).
+* Keyboard shortcuts: `Ctrl+Z` (or `Cmd+Z` on macOS) undoes the last stroke outside text inputs; `Esc` closes the handwriting pad or returns to the primary tab.

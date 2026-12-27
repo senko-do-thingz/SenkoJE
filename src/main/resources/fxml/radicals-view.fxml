@@ -37,13 +37,15 @@
         </HBox>
     </HBox>
 
-    <!-- Thanh chuyển đổi 2 tab gọn gàng: Học bộ thủ (mặc định) / Tổng quan -->
+    <!-- Thanh chuyển đổi 3 tab gọn gàng: Học bộ thủ (mặc định) / Tổng quan / Vẽ chữ -->
     <HBox alignment="CENTER_LEFT" spacing="10">
         <HBox styleClass="radical-mode-switcher" spacing="6" alignment="CENTER_LEFT">
             <Button fx:id="studyTabButton" styleClass="radical-mode-tab, radical-mode-tab-active"
                     onAction="#handleShowStudyTab"/>
             <Button fx:id="overviewTabButton" styleClass="radical-mode-tab"
                     onAction="#handleShowOverviewTab"/>
+            <Button fx:id="drawTabButton" styleClass="radical-mode-tab"
+                    onAction="#handleShowDrawTab"/>
         </HBox>
         <Region HBox.hgrow="ALWAYS"/>
         <Label fx:id="statusMessageLabel" styleClass="status-banner" visible="false" managed="false"/>
@@ -225,5 +227,14 @@
                 </HBox>
             </VBox>
         </ScrollPane>
+
+        <!-- TAB 3: Vẽ tay tìm chữ Hán (nhấp ứng viên để mở hộp thoại chi tiết Kanji) -->
+        <VBox fx:id="drawKanjiPane" spacing="12" styleClass="radicals-draw-container"
+              visible="false" managed="false">
+            <VBox spacing="12" styleClass="card-panel">
+                <Label fx:id="drawKanjiSubtitleLabel" styleClass="screen-subtitle" wrapText="true"/>
+                <VBox fx:id="drawKanjiHost"/>
+            </VBox>
+        </VBox>
     </StackPane>
 </VBox>

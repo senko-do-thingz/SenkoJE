@@ -97,3 +97,47 @@ SenkoJE detects leech cards (cards that are repeatedly forgotten) through a pure
   * `TAG_ONLY` (default): records `cards.leech_flagged_at` and notifies the study screen so the learner can edit or simplify the card.
   * `SUSPEND`: records `cards.leech_flagged_at` and suspends the card (`cards.suspended = 1`) in the same review transaction, preventing it from being requeued in the active session or future FSRS queues until unsuspended.
 * **No effect on FSRS-6 math:** Leech detection never alters FSRS-6 stability, difficulty, retrievability, interval calculation, or parameter weights. `FsrsMath` and `FsrsScheduler` remain strictly unchanged.
+
+## 8. Offline Parameter Optimizer Engine
+
+SenkoJE includes a pure Java, deterministic, 100% offline optimizer engine under `com.senkoje.domain.fsrs.optimizer` that fits the 21 FSRS-6 weights (`w0` to `w20`) to a user's historical review timeline without external machine learning dependencies.
+
+### 8.1 Sequence Preparation
+
+* Inputs are `ReviewHistoryItem` records containing card ID, explicit review timestamp, rating, and optional prior card state.
+* `ReviewSequenceBuilder` groups reviews by card ID in deterministic ascending order and sorts each card chronologically.
+* Elapsed intervals (`deltaDays`) are recomputed strictly from timestamps via `FsrsMath.elapsedDays`; stored `elapsed_days` values are never trusted.
+* Cards with incomplete history (first recorded review not starting from `NEW`, or a subsequent `NEW` state appearing mid-history) and cards with fewer than 2 reviews are dropped.
+* Every review after a card's first review produces a training sample `(historyPrefix, deltaDays, actualRecall)` where `actualRecall` is `0` for `AGAIN` and `1` for `HARD`, `GOOD`, or `EASY`.
+* Same-day reviews (`deltaDays < 1.0`) are preserved and modeled via the FSRS-6 short-term stability formula (`w17`, `w18`, `w19`) directly through `FsrsMath`.
+
+### 8.2 Loss Function and Evaluation Metrics
+
+* `FsrsLossFunction` computes binary cross-entropy between the FSRS-6 predicted retrievability (`FsrsMath.retrievability` using decay `w20`) and actual binary recall, clamping probabilities to `[1e-7, 1 - 1e-7]` for numerical safety.
+* Every FSRS-6 state transition (`initialMemoryState`, `nextMemoryState`, `retrievability`) is delegated directly to `FsrsMath`; no FSRS-6 equations are duplicated.
+* Calibration quality is measured by 20-bin RMSE (`RMSE(bins)`) grouped by predicted retrievability on the validation split.
+* Training includes L2 regularization toward the default FSRS-6 weights (`default strength = 1e-4`) to prevent overfitting on smaller review histories; reported validation log loss and RMSE remain unregularized.
+
+### 8.3 Optimization Algorithm and Gradients
+
+* `FsrsOptimizer` uses Adam (`beta1 = 0.9`, `beta2 = 0.999`, `epsilon = 1e-8`) with cosine learning rate annealing, configurable epochs (default `5`), target mini-batch size (default `512` reviews), initial learning rate (default `0.04`), and deterministic shuffling with a fixed seed (default `42`).
+* Cards are split deterministically 80/20 by card ID into training and validation sets. The optimizer retains the epoch parameters achieving the lowest validation log loss.
+* Gradients are computed via central finite differences (`h = 1e-5`, falling back to valid one-sided differences at parameter bounds) over linear-time card-sequence passes, paired with the exact analytic L2 penalty derivative. This preserves `FsrsMath` as the single source of truth while optimizing 10,000 reviews in under 1 second on a typical laptop.
+* Cooperative cancellation (`BooleanSupplier`) and monotonic progress reporting (`DoubleConsumer`) allow background execution without blocking the UI thread.
+
+### 8.4 Parameter Bounds Source
+
+* `FsrsParameterBounds` clamps all 21 weights after every optimizer update using the official open-source FSRS-6 reference bounds:
+  * `open-spaced-repetition/py-fsrs` v6.3.5 (`fsrs/scheduler.py`: `LOWER_BOUNDS_PARAMETERS`, `UPPER_BOUNDS_PARAMETERS`).
+  * `open-spaced-repetition/fsrs-rs` v7.0.0 (`src/parameter_clipper_v6.rs`: `clip_fsrs6_parameters`, with `S_MIN = 0.001`, `INIT_S_MAX = 100.0`, `D_MIN = 1.0`, `D_MAX = 10.0`, static upper cap `2.0` for `w17`/`w18`, and `w19 >= 0.0`).
+* All bounds strictly preserve `FsrsParameters` invariants (`w0..w3 >= 0.001 > 0` and `w20 >= 0.1 > 0`), and `NaN` values fall back to default weights before clamping.
+
+### 8.5 Acceptance Rule and Limitations
+
+* Minimum data threshold: at least `1000` eligible training reviews and `100` valid cards (`FsrsOptimizer.MIN_TRAINING_REVIEWS`, `FsrsOptimizer.MIN_CARDS`). Below this threshold, the engine returns `OptimizationResult.Status.INSUFFICIENT_DATA` without fitting.
+* Acceptance threshold: an optimization result is marked `accepted = true` only when validation log loss improves by at least `1%` relative (`(before - after) / before >= 0.01`).
+* Parameter version strings (for example `fsrs-6-user-<language>-<yyyyMMddHHmmss>`) are constructed by the caller and passed into the engine.
+* Limitations:
+  * Non-FSRS practice modes (such as Conjugation Drill and Sentence Listening) do not write FSRS review logs and are excluded from optimization.
+  * Because `FsrsParameterBounds` uses static upper caps for `w17` and `w18` (`2.0`) rather than dynamic relearning-step caps, callers with atypical multi-step relearning schedules rely on `FsrsMath` clamping for stability safety.
+  * Optimization reflects past review habits only; users should review validation metrics before activating fitted parameters.

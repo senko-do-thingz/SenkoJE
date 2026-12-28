@@ -87,3 +87,13 @@ All four rating outcomes must have automated tests.
 Use deterministic test inputs and reference test vectors to validate the Java implementation.
 
 The scheduler must not depend on the system clock directly. Inject a clock or pass explicit timestamps to make tests reproducible.
+
+## 7. Leech Detection
+
+SenkoJE detects leech cards (cards that are repeatedly forgotten) through a pure domain policy (`LeechPolicy`) evaluated in `ReviewService` inside the same SQLite transaction that persists `review_states` and `review_logs`.
+
+* **Trigger rule:** Applies only when a card in `REVIEW` state is rated `AGAIN` and the updated `lapses` count reaches `leech_threshold`, then repeats every `max(1, leech_threshold / 2)` additional lapses (matching standard SRS tools). Setting `leech_threshold = 0` disables leech detection for that deck.
+* **Per-deck actions:**
+  * `TAG_ONLY` (default): records `cards.leech_flagged_at` and notifies the study screen so the learner can edit or simplify the card.
+  * `SUSPEND`: records `cards.leech_flagged_at` and suspends the card (`cards.suspended = 1`) in the same review transaction, preventing it from being requeued in the active session or future FSRS queues until unsuspended.
+* **No effect on FSRS-6 math:** Leech detection never alters FSRS-6 stability, difficulty, retrievability, interval calculation, or parameter weights. `FsrsMath` and `FsrsScheduler` remain strictly unchanged.

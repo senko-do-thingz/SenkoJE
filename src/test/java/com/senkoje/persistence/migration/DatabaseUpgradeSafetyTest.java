@@ -51,8 +51,8 @@ class DatabaseUpgradeSafetyTest {
 
         assertFalse(result.existingDatabaseDetected());
         assertNull(result.safetyBackupPath());
-        assertEquals(14, result.migrationsExecuted());
-        assertEquals("14", result.targetSchemaVersion());
+        assertEquals(15, result.migrationsExecuted());
+        assertEquals("15", result.targetSchemaVersion());
         assertTrue(result.integrityVerified());
         assertTrue(Files.exists(dbPath));
     }
@@ -102,8 +102,8 @@ class DatabaseUpgradeSafetyTest {
         assertNotNull(result.safetyBackupPath());
         assertTrue(Files.exists(result.safetyBackupPath()));
         assertTrue(result.safetyBackupPath().getFileName().toString().startsWith("senkoje-pre-upgrade-20261212-053000-000"));
-        assertEquals(13, result.migrationsExecuted());
-        assertEquals("14", result.targetSchemaVersion());
+        assertEquals(14, result.migrationsExecuted());
+        assertEquals("15", result.targetSchemaVersion());
         assertTrue(result.integrityVerified());
 
         // Dữ liệu V1 vẫn nguyên vẹn sau khi nâng cấp lên V14 và các bảng mới từ V7 đến V14 đã tồn tại
@@ -144,9 +144,9 @@ class DatabaseUpgradeSafetyTest {
         initialMigrator.migrateSafely();
         insertSampleV1DeckAndCard(connectionManager, "Protected Deck", "猫", "Cat");
 
-        // Thêm bản di trú V15 hỏng cú pháp để mô phỏng lỗi nâng cấp
+        // Thêm bản di trú V16 hỏng cú pháp để mô phỏng lỗi nâng cấp
         Files.writeString(
-                migrationDir.resolve("V15__broken_upgrade.sql"),
+                migrationDir.resolve("V16__broken_upgrade.sql"),
                 "ALTER TABLE decks ADD COLUMN temp_col TEXT;\nTHIS IS INVALID SQL SYNTAX FOR TESTING;\n",
                 StandardCharsets.UTF_8
         );
@@ -172,8 +172,8 @@ class DatabaseUpgradeSafetyTest {
         assertEquals(1, countRows(connectionManager, "decks"));
         assertEquals("Protected Deck", querySingleString(connectionManager, "SELECT title FROM decks LIMIT 1"));
         assertEquals("猫", querySingleString(connectionManager, "SELECT term FROM cards LIMIT 1"));
-        // Cột lỗi từ V15 không tồn tại sau khi hoàn tác
-        assertEquals("14", querySingleString(
+        // Cột lỗi từ V16 không tồn tại sau khi hoàn tác
+        assertEquals("15", querySingleString(
                 connectionManager,
                 "SELECT version FROM flyway_schema_history WHERE success = 1 ORDER BY installed_rank DESC LIMIT 1"
         ));
@@ -216,8 +216,8 @@ class DatabaseUpgradeSafetyTest {
 
         assertTrue(result.existingDatabaseDetected());
         assertNotNull(result.safetyBackupPath());
-        assertEquals(4, result.migrationsExecuted());
-        assertEquals("14", result.targetSchemaVersion());
+        assertEquals(5, result.migrationsExecuted());
+        assertEquals("15", result.targetSchemaVersion());
         assertTrue(result.integrityVerified());
 
         // Xác minh bản ghi kanji_cache cũ còn nguyên vẹn và các cột mới có giá trị mặc định hợp lệ
@@ -323,8 +323,8 @@ class DatabaseUpgradeSafetyTest {
         assertTrue(result.existingDatabaseDetected());
         assertNotNull(result.safetyBackupPath());
         assertTrue(Files.exists(result.safetyBackupPath()));
-        assertEquals(1, result.migrationsExecuted());
-        assertEquals("14", result.targetSchemaVersion());
+        assertEquals(2, result.migrationsExecuted());
+        assertEquals("15", result.targetSchemaVersion());
         assertTrue(result.integrityVerified());
 
         // Toàn bộ 3 bản ghi V13 được bảo toàn nguyên vẹn từng cột, bảng tạm đã được đổi tên sạch
@@ -408,6 +408,86 @@ class DatabaseUpgradeSafetyTest {
         }
     }
 
+    @Test
+    void upgradeFromV14ToV15PreservesRowsAppliesLeechDefaultsIndexAndCheckConstraints() throws Exception {
+        Path dbPath = tempDir.resolve("senkoje-v14-to-v15.db");
+        SqliteConnectionManager connectionManager = new SqliteConnectionManager(dbPath);
+
+        // Khởi tạo cơ sở dữ liệu ở phiên bản V14 và chèn sẵn bộ thẻ, cấu hình cùng thẻ học tập
+        Flyway.configure()
+                .dataSource(connectionManager.getJdbcUrl(), null, null)
+                .locations(DatabaseMigrator.DEFAULT_MIGRATION_LOCATION)
+                .target("14")
+                .load()
+                .migrate();
+        try (Connection connection = connectionManager.openConnection();
+             Statement statement = connection.createStatement()) {
+            statement.execute("""
+                    INSERT INTO decks (id, title, target_language, definition_language, level, created_at, updated_at)
+                    VALUES (1, 'N4 Deck', 'JA', 'vi', 'N4', '2026-12-01T00:00:00Z', '2026-12-01T00:00:00Z')
+                    """);
+            statement.execute("""
+                    INSERT INTO deck_settings (deck_id, desired_retention, maximum_interval, new_cards_per_day,
+                                               maximum_reviews_per_day, learning_steps, relearning_steps, enable_fuzzing)
+                    VALUES (1, 0.88, 3650, 15, 150, '1m,10m', '10m', 1)
+                    """);
+            statement.execute("""
+                    INSERT INTO cards (id, deck_id, card_type, term, reading, meaning, suspended, starred, created_at, updated_at)
+                    VALUES (10, 1, 'VOCABULARY', '勉強', 'べんきょう', 'học tập', 0, 1,
+                            '2026-12-01T00:00:00Z', '2026-12-01T00:00:00Z')
+                    """);
+        }
+
+        DatabaseMigrator migrator = new DatabaseMigrator(
+                connectionManager,
+                DatabaseMigrator.DEFAULT_MIGRATION_LOCATION,
+                FIXED_CLOCK
+        );
+        UpgradeSafetyResult result = migrator.migrateSafely();
+
+        assertTrue(result.existingDatabaseDetected());
+        assertNotNull(result.safetyBackupPath());
+        assertTrue(Files.exists(result.safetyBackupPath()));
+        assertEquals(1, result.migrationsExecuted());
+        assertEquals("15", result.targetSchemaVersion());
+        assertTrue(result.integrityVerified());
+
+        try (Connection connection = connectionManager.openConnection();
+             Statement statement = connection.createStatement()) {
+            // Dữ liệu deck_settings hiện có được giữ nguyên kèm giá trị mặc định (8, TAG_ONLY)
+            try (ResultSet rs = statement.executeQuery(
+                    "SELECT desired_retention, leech_threshold, leech_action FROM deck_settings WHERE deck_id = 1")) {
+                assertTrue(rs.next());
+                assertEquals(0.88, rs.getDouble("desired_retention"), 0.0001);
+                assertEquals(8, rs.getInt("leech_threshold"));
+                assertEquals("TAG_ONLY", rs.getString("leech_action"));
+            }
+
+            // Dữ liệu cards hiện có được giữ nguyên với leech_flagged_at = NULL
+            try (ResultSet rs = statement.executeQuery(
+                    "SELECT term, starred, leech_flagged_at FROM cards WHERE id = 10")) {
+                assertTrue(rs.next());
+                assertEquals("勉強", rs.getString("term"));
+                assertEquals(1, rs.getInt("starred"));
+                assertNull(rs.getString("leech_flagged_at"));
+            }
+
+            // Chỉ mục idx_cards_deck_leech tồn tại sau nâng cấp
+            assertEquals("1", querySingleString(
+                    connectionManager,
+                    "SELECT COUNT(*) FROM sqlite_master WHERE type = 'index' AND name = 'idx_cards_deck_leech'"
+            ));
+
+            // Ràng buộc CHECK từ chối ngưỡng ngoài [0, 99] và hành động không hợp lệ
+            assertThrows(SQLException.class, () -> statement.execute(
+                    "UPDATE deck_settings SET leech_threshold = -1 WHERE deck_id = 1"));
+            assertThrows(SQLException.class, () -> statement.execute(
+                    "UPDATE deck_settings SET leech_threshold = 100 WHERE deck_id = 1"));
+            assertThrows(SQLException.class, () -> statement.execute(
+                    "UPDATE deck_settings SET leech_action = 'DELETE' WHERE deck_id = 1"));
+        }
+    }
+
     private void copyAllDefaultMigrations(Path targetDir) throws IOException {
         List<String> files = List.of(
                 "V1__create_core_schema.sql",
@@ -423,7 +503,8 @@ class DatabaseUpgradeSafetyTest {
                 "V11__expand_kanji_cache_metadata.sql",
                 "V12__add_starred_and_practice_tables.sql",
                 "V13__add_deck_folders.sql",
-                "V14__extend_practice_modes.sql"
+                "V14__extend_practice_modes.sql",
+                "V15__add_leech_detection.sql"
         );
         for (String fileName : files) {
             try (InputStream stream = getClass().getResourceAsStream("/db/migration/" + fileName)) {

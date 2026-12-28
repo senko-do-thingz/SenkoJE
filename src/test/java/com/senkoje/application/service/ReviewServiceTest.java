@@ -1,11 +1,14 @@
 package com.senkoje.application.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.senkoje.application.dto.DailyQuotaStatus;
+import com.senkoje.application.dto.StudySessionSnapshot;
+import com.senkoje.application.dto.SubmittedReviewOutcome;
 import com.senkoje.domain.fsrs.FsrsScheduler;
 import com.senkoje.domain.fsrs.SchedulingResult;
 import com.senkoje.domain.model.Card;
@@ -14,6 +17,7 @@ import com.senkoje.domain.model.CardType;
 import com.senkoje.domain.model.Deck;
 import com.senkoje.domain.model.DeckSettings;
 import com.senkoje.domain.model.DefinitionLanguage;
+import com.senkoje.domain.model.LeechAction;
 import com.senkoje.domain.model.ProficiencyLevel;
 import com.senkoje.domain.model.ReviewLog;
 import com.senkoje.domain.model.ReviewRating;
@@ -29,6 +33,7 @@ import com.senkoje.persistence.repository.SqliteDeckRepository;
 import com.senkoje.persistence.repository.SqliteReviewLogRepository;
 import com.senkoje.persistence.repository.SqliteReviewStateRepository;
 import com.senkoje.persistence.repository.SqliteReviewTransactionRepository;
+import com.senkoje.persistence.repository.SqliteStudySessionRepository;
 import com.senkoje.persistence.sqlite.SqliteConnectionManager;
 import java.nio.file.Path;
 import java.sql.SQLException;
@@ -38,6 +43,7 @@ import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -59,6 +65,7 @@ class ReviewServiceTest {
     private ReviewService reviewService;
     private SqliteReviewStateRepository reviewStateRepository;
     private SqliteReviewLogRepository reviewLogRepository;
+    private SqliteStudySessionRepository studySessionRepository;
 
     @BeforeEach
     void setUp() throws SQLException {
@@ -76,6 +83,7 @@ class ReviewServiceTest {
         SqliteCardRepository cardRepository = new SqliteCardRepository(manager);
         reviewStateRepository = new SqliteReviewStateRepository(manager);
         reviewLogRepository = new SqliteReviewLogRepository(manager);
+        studySessionRepository = new SqliteStudySessionRepository(manager);
         SqliteReviewTransactionRepository transactionRepository = new SqliteReviewTransactionRepository(manager);
 
         deckService = new DeckService(
@@ -255,5 +263,184 @@ class ReviewServiceTest {
         DailyQuotaStatus quotaNextDay = reviewService.getDailyQuotaStatus(deck.id(), nextDay);
         assertEquals(1, quotaNextDay.remainingNewCards());
         assertEquals(1, quotaNextDay.remainingReviews());
+    }
+
+    @Test
+    void shouldFlagLeechAtThresholdPreserveOnNonTriggeringReviewsAndRepeatEveryHalfThreshold() {
+        Deck deck = deckService.createDeck(
+                "Leech Tag Deck",
+                TargetLanguage.JA,
+                DefinitionLanguage.VI,
+                ProficiencyLevel.JLPT_N3,
+                null
+        );
+        // Ngưỡng 4 -> kích hoạt lần đầu tại lapses = 4, lặp lại sau mỗi max(1, 4 / 2) = 2 lần quên (6, 8, ...)
+        deckService.updateDeckSettings(new DeckSettings(
+                deck.id(), 0.90, 36500, 20, 200, "1m,10m", "10m", false, 4, LeechAction.TAG_ONLY
+        ));
+        Card card = cardService.createCard(
+                deck.id(), CardType.VOCABULARY, "微妙", "びみょう", "tinh tế, khó nói",
+                "na-adj", ProficiencyLevel.JLPT_N3, null, null, List.of(), List.of()
+        );
+
+        // Thiết lập thẻ ở REVIEW với lapses = 3 (chưa chạm ngưỡng 4)
+        Instant past = baseTime.minus(Duration.ofDays(3));
+        reviewStateRepository.save(new ReviewState(
+                card.id(), CardState.REVIEW, 4.0, 6.0, null,
+                baseTime.minus(Duration.ofHours(1)), past, 3.0, 2.0, 5, 3, past
+        ));
+
+        // Đánh giá AGAIN lần thứ 4 -> kích hoạt leech TAG_ONLY, không tạm ngưng
+        Instant firstTriggerTime = baseTime;
+        SchedulingResult hit4 = reviewService.submitReview(card.id(), ReviewRating.AGAIN, null, 1200, firstTriggerTime);
+        assertEquals(4, hit4.nextState().lapses());
+        assertTrue(hit4.leechTriggered());
+        assertFalse(hit4.leechSuspended());
+        Card afterHit4 = cardService.getCard(card.id()).orElseThrow();
+        assertEquals(Optional.of(firstTriggerTime), afterHit4.leechFlaggedAt());
+        assertFalse(afterHit4.suspended());
+
+        // Học lại thành công (RELEARNING -> REVIEW): lượt ôn không kích hoạt leech KHÔNG được xóa leechFlaggedAt sẵn có
+        Instant recoverTime = firstTriggerTime.plus(Duration.ofMinutes(10));
+        SchedulingResult recovered = reviewService.submitReview(card.id(), ReviewRating.GOOD, null, 900, recoverTime);
+        assertEquals(CardState.REVIEW, recovered.nextState().state());
+        assertFalse(recovered.leechTriggered());
+        assertEquals(Optional.of(firstTriggerTime), cardService.getCard(card.id()).orElseThrow().leechFlaggedAt());
+
+        // Đánh giá AGAIN lần thứ 5 -> KHÔNG kích hoạt lại (4 + 2 = 6 mới lặp), vẫn giữ dấu thời gian cũ
+        Instant lapse5Time = recoverTime.plus(Duration.ofDays(2));
+        SchedulingResult hit5 = reviewService.submitReview(card.id(), ReviewRating.AGAIN, null, 1100, lapse5Time);
+        assertEquals(5, hit5.nextState().lapses());
+        assertFalse(hit5.leechTriggered());
+        assertEquals(Optional.of(firstTriggerTime), cardService.getCard(card.id()).orElseThrow().leechFlaggedAt());
+
+        // Quay lại REVIEW rồi quên lần thứ 6 -> kích hoạt lặp lại và cập nhật dấu thời gian leech mới
+        Instant recover5Time = lapse5Time.plus(Duration.ofMinutes(10));
+        reviewService.submitReview(card.id(), ReviewRating.GOOD, null, 800, recover5Time);
+        Instant lapse6Time = recover5Time.plus(Duration.ofDays(2));
+        SchedulingResult hit6 = reviewService.submitReview(card.id(), ReviewRating.AGAIN, null, 1300, lapse6Time);
+        assertEquals(6, hit6.nextState().lapses());
+        assertTrue(hit6.leechTriggered());
+        assertFalse(hit6.leechSuspended());
+        assertEquals(Optional.of(lapse6Time), cardService.getCard(card.id()).orElseThrow().leechFlaggedAt());
+    }
+
+    @Test
+    void shouldNotTriggerLeechWhenThresholdIsZeroDisabled() {
+        Deck deck = deckService.createDeck(
+                "Leech Disabled Deck",
+                TargetLanguage.EN,
+                DefinitionLanguage.VI,
+                ProficiencyLevel.CEFR_B2,
+                null
+        );
+        deckService.updateDeckSettings(new DeckSettings(
+                deck.id(), 0.90, 36500, 20, 200, "1m,10m", "10m", false, 0, LeechAction.SUSPEND
+        ));
+        Card card = cardService.createCard(
+                deck.id(), CardType.VOCABULARY, "ubiquitous", "/juːˈbɪkwɪtəs/", "phổ biến khắp nơi",
+                "adjective", ProficiencyLevel.CEFR_C1, null, null, List.of(), List.of()
+        );
+
+        Instant past = baseTime.minus(Duration.ofDays(4));
+        reviewStateRepository.save(new ReviewState(
+                card.id(), CardState.REVIEW, 4.0, 6.0, null,
+                baseTime.minus(Duration.ofHours(1)), past, 4.0, 2.0, 15, 10, past
+        ));
+
+        SchedulingResult result = reviewService.submitReview(card.id(), ReviewRating.AGAIN, null, 1500, baseTime);
+        assertEquals(11, result.nextState().lapses());
+        assertFalse(result.leechTriggered());
+        assertFalse(result.leechSuspended());
+        Card reloaded = cardService.getCard(card.id()).orElseThrow();
+        assertFalse(reloaded.isLeech());
+        assertFalse(reloaded.suspended());
+    }
+
+    @Test
+    void shouldSuspendLeechCardInSameTransactionAndNotRequeueInStudySession() {
+        Deck deck = deckService.createDeck(
+                "Leech Suspend Deck",
+                TargetLanguage.JA,
+                DefinitionLanguage.VI,
+                ProficiencyLevel.JLPT_N2,
+                null
+        );
+        deckService.updateDeckSettings(new DeckSettings(
+                deck.id(), 0.90, 36500, 20, 200, "1m,10m", "10m", false, 3, LeechAction.SUSPEND
+        ));
+        Card card = cardService.createCard(
+                deck.id(), CardType.VOCABULARY, "懸念", "けねん", "mối lo ngại",
+                "noun", ProficiencyLevel.JLPT_N1, null, null, List.of(), List.of()
+        );
+
+        Instant past = baseTime.minus(Duration.ofDays(3));
+        reviewStateRepository.save(new ReviewState(
+                card.id(), CardState.REVIEW, 5.0, 6.5, null,
+                baseTime.minus(Duration.ofHours(1)), past, 3.0, 2.0, 4, 2, past
+        ));
+
+        StudySessionService sessionService = new StudySessionService(
+                reviewService, cardService, deckService, studySessionRepository, fixedClock);
+        StudySessionSnapshot started = sessionService.startSession(deck.id());
+        assertEquals(1, started.remainingCards());
+
+        SubmittedReviewOutcome outcome = sessionService.submitCurrentCardReview(
+                started.session().id(),
+                card.id(),
+                started.presentationSeq(),
+                ReviewRating.AGAIN
+        );
+
+        assertTrue(outcome.schedulingResult().leechTriggered());
+        assertTrue(outcome.schedulingResult().leechSuspended());
+        // Vì thẻ đã bị tạm ngưng tự động nên không được đưa lại vào hàng đợi học lại trong cùng phiên
+        assertTrue(outcome.sessionSnapshot().isCompleted());
+        assertEquals(0, outcome.sessionSnapshot().remainingCards());
+
+        Card reloaded = cardService.getCard(card.id()).orElseThrow();
+        assertEquals(Optional.of(baseTime), reloaded.leechFlaggedAt());
+        assertTrue(reloaded.suspended());
+        assertTrue(reviewService.getDueStudyQueue(deck.id(), baseTime).isEmpty());
+    }
+
+    @Test
+    void shouldRollbackLeechFlagAndSuspensionWhenReviewTransactionFails() {
+        Deck deck = deckService.createDeck(
+                "Leech Rollback Deck",
+                TargetLanguage.EN,
+                DefinitionLanguage.VI,
+                ProficiencyLevel.CEFR_B2,
+                null
+        );
+        deckService.updateDeckSettings(new DeckSettings(
+                deck.id(), 0.90, 36500, 20, 200, "1m,10m", "10m", false, 2, LeechAction.SUSPEND
+        ));
+        Card card = cardService.createCard(
+                deck.id(), CardType.VOCABULARY, "ephemeral", "/ɪˈfemərəl/", "phù du, ngắn ngủi",
+                "adjective", ProficiencyLevel.CEFR_C1, null, null, List.of(), List.of()
+        );
+
+        Instant past = baseTime.minus(Duration.ofDays(2));
+        reviewStateRepository.save(new ReviewState(
+                card.id(), CardState.REVIEW, 3.5, 5.5, null,
+                baseTime.minus(Duration.ofHours(1)), past, 2.0, 1.0, 3, 1, past
+        ));
+
+        // Gây lỗi khóa ngoại review_logs bằng sessionId không tồn tại -> toàn bộ giao dịch phải hoàn tác
+        assertThrows(
+                PersistenceException.class,
+                () -> reviewService.submitReview(card.id(), ReviewRating.AGAIN, 888888L, 1000, baseTime)
+        );
+
+        ReviewState unchangedState = reviewStateRepository.findByCardId(card.id()).orElseThrow();
+        assertEquals(CardState.REVIEW, unchangedState.state());
+        assertEquals(1, unchangedState.lapses());
+        assertTrue(reviewLogRepository.findByCardId(card.id()).isEmpty());
+
+        Card unchangedCard = cardService.getCard(card.id()).orElseThrow();
+        assertFalse(unchangedCard.isLeech());
+        assertTrue(unchangedCard.leechFlaggedAt().isEmpty());
+        assertFalse(unchangedCard.suspended());
     }
 }

@@ -6,16 +6,24 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.senkoje.app.ApplicationContainer;
+import com.senkoje.domain.model.Card;
+import com.senkoje.domain.model.CardState;
 import com.senkoje.domain.model.CardType;
 import com.senkoje.domain.model.Deck;
+import com.senkoje.domain.model.DeckSettings;
 import com.senkoje.domain.model.DefinitionLanguage;
+import com.senkoje.domain.model.LeechAction;
 import com.senkoje.domain.model.ProficiencyLevel;
+import com.senkoje.domain.model.ReviewRating;
+import com.senkoje.domain.model.ReviewState;
 import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.infrastructure.config.AppDataPathResolver;
 import com.senkoje.presentation.controller.MainShellController;
 import com.senkoje.presentation.navigation.NavigationSection;
 import java.nio.file.Path;
 import java.time.Clock;
+import java.time.Duration;
+import java.time.Instant;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.Callable;
@@ -42,6 +50,7 @@ import javafx.scene.control.SplitPane;
 import javafx.scene.control.TabPane;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.ToggleButton;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import org.junit.jupiter.api.BeforeAll;
@@ -748,6 +757,120 @@ class CardBrowserLayoutUiTest {
                 );
                 return null;
             });
+        }
+    }
+
+    @Test
+    void shouldFilterDisplayBadgeBulkClearLeechesAndOpenFromDeckDetailChip(@TempDir Path tempDir) throws Exception {
+        Path dbPath = tempDir.resolve("card-browser-leech-ui.db");
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                dbPath,
+                new AppDataPathResolver(),
+                Clock.system(ApplicationContainer.DEFAULT_TIMEZONE)
+        )) {
+            Deck deck = container.getDeckService().createDeck(
+                    "JLPT N3 Leech Deck", TargetLanguage.JA, DefinitionLanguage.VI, ProficiencyLevel.JLPT_N3, "Core");
+            container.getDeckService().updateDeckSettings(new DeckSettings(
+                    deck.id(), 0.90, 36500, 20, 200, "1m,10m", "10m", false, 2, LeechAction.TAG_ONLY));
+
+            Card leech1 = container.getCardService().createCard(
+                    deck.id(), CardType.VOCABULARY, "曖昧", "あいまい", "mơ hồ", "na-adj",
+                    ProficiencyLevel.JLPT_N3, null, null, List.of(), List.of());
+            Card leech2 = container.getCardService().createCard(
+                    deck.id(), CardType.VOCABULARY, "躊躇", "ちゅうちょ", "do dự", "noun",
+                    ProficiencyLevel.JLPT_N3, null, null, List.of(), List.of());
+            container.getCardService().createCard(
+                    deck.id(), CardType.VOCABULARY, "普通", "ふつう", "bình thường", "noun",
+                    ProficiencyLevel.JLPT_N4, null, null, List.of(), List.of());
+
+            // Kích hoạt cờ leech thật qua ReviewService cho 2 thẻ
+            Instant now = container.getClock().instant();
+            Instant past = now.minus(Duration.ofDays(3));
+            for (Card candidate : List.of(leech1, leech2)) {
+                container.getReviewStateRepository().save(new ReviewState(
+                        candidate.id(), CardState.REVIEW, 4.0, 6.0, null,
+                        now.minus(Duration.ofHours(1)), past, 3.0, 2.0, 3, 1, past));
+                container.getReviewService().submitReview(candidate.id(), ReviewRating.AGAIN, null, 900, now);
+            }
+
+            AtomicReference<MainShellController> shellRef = new AtomicReference<>();
+            Parent root = runOnFxThread(() -> {
+                container.getLocalizationManager().setLanguage("en");
+                container.getThemeManager().setTheme("dark");
+                MainShellController controller = new MainShellController(container);
+                shellRef.set(controller);
+                FXMLLoader loader = new FXMLLoader(
+                        MainShellController.class.getResource("/fxml/main-shell.fxml"));
+                loader.setControllerFactory(type -> controller);
+                Parent loadedRoot = loader.load();
+                Scene scene = new Scene(loadedRoot, 1280, 720);
+                container.getThemeManager().registerScene(scene);
+                controller.openDeckDetail(deck.id());
+                return loadedRoot;
+            });
+
+            // Xác minh chip số lượng leech xuất hiện trên Deck Detail và nhấp vào sẽ mở Card Browser lọc sẵn leech
+            waitUntil(() -> runOnFxThread(() -> {
+                layoutRoot(root);
+                Button chip = (Button) root.lookup("#deckDetailLeechChip");
+                return chip != null && chip.isVisible() && "2 leeches".equals(chip.getText());
+            }));
+
+            runOnFxThread(() -> {
+                Button chip = (Button) root.lookup("#deckDetailLeechChip");
+                chip.fire();
+                return null;
+            });
+
+            waitUntil(() -> runOnFxThread(() -> {
+                layoutRoot(root);
+                TableView<?> table = (TableView<?>) root.lookup("#cardsTable");
+                ToggleButton leechesToggle = (ToggleButton) root.lookup("#leechesOnlyToggleButton");
+                return table != null
+                        && leechesToggle != null
+                        && leechesToggle.isSelected()
+                        && table.getItems().size() == 2;
+            }));
+
+            // Xác minh huy hiệu leech trong khung xem trước và thao tác xóa cờ leech hàng loạt
+            runOnFxThread(() -> {
+                layoutRoot(root);
+                Label previewLeechBadge = (Label) root.lookup("#previewLeechBadge");
+                assertNotNull(previewLeechBadge, "Preview leech badge must be visible for leech card");
+                assertEquals("Leech", previewLeechBadge.getText());
+
+                @SuppressWarnings("unchecked")
+                TableView<Card> table = (TableView<Card>) root.lookup("#cardsTable");
+                table.getSelectionModel().selectAll();
+                layoutRoot(root);
+
+                Button clearLeechButton = (Button) root.lookup("#clearLeechButton");
+                assertNotNull(clearLeechButton, "Bulk clear leech button must exist");
+                assertTrue(clearLeechButton.isVisible(), "Clear leech button must be visible when leeches selected");
+                assertTrue(clearLeechButton.getText().contains("2"));
+                clearLeechButton.fire();
+                return null;
+            });
+
+            waitUntil(() -> runOnFxThread(() -> {
+                layoutRoot(root);
+                TableView<?> table = (TableView<?>) root.lookup("#cardsTable");
+                return table != null && table.getItems().isEmpty();
+            }));
+
+            assertEquals(0, container.getCardService().countLeechesByDeck(deck.id()));
+            // Quay lại Deck Detail: chip leech phải tự ẩn khi số leech bằng 0
+            runOnFxThread(() -> {
+                shellRef.get().openDeckDetail(deck.id());
+                return null;
+            });
+            waitUntil(() -> runOnFxThread(() -> {
+                layoutRoot(root);
+                Button chip = (Button) root.lookup("#deckDetailLeechChip");
+                Label title = (Label) root.lookup("#deckDetailTitleLabel");
+                return title != null && "JLPT N3 Leech Deck".equals(title.getText())
+                        && chip != null && !chip.isVisible();
+            }));
         }
     }
 

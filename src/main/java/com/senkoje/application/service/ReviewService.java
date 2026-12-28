@@ -2,6 +2,7 @@ package com.senkoje.application.service;
 
 import com.senkoje.application.dto.DailyQuotaStatus;
 import com.senkoje.domain.fsrs.FsrsScheduler;
+import com.senkoje.domain.fsrs.LeechPolicy;
 import com.senkoje.domain.fsrs.SchedulingResult;
 import com.senkoje.domain.model.Card;
 import com.senkoje.domain.model.CardState;
@@ -36,6 +37,7 @@ public class ReviewService {
     private final ReviewLogRepository reviewLogRepository;
     private final ReviewTransactionRepository reviewTransactionRepository;
     private final FsrsScheduler scheduler;
+    private final LeechPolicy leechPolicy = new LeechPolicy();
     private final Clock clock;
 
     /**
@@ -187,14 +189,26 @@ public class ReviewService {
                 sessionId,
                 responseTimeMs
         );
-        RecordedReview recorded = reviewTransactionRepository.saveStateAndAppendLog(
+        // Áp dụng chính sách phát hiện thẻ khó nhớ ngay trong giao dịch lưu lượt ôn mà không đổi toán học FSRS-6
+        LeechPolicy.LeechEvaluation leechEvaluation = leechPolicy.evaluate(
+                currentState.state(),
+                rating,
+                computed.nextState().lapses(),
+                settings
+        );
+        Instant leechFlaggedAt = leechEvaluation.triggered() ? reviewedAt : null;
+        RecordedReview recorded = reviewTransactionRepository.saveReviewOutcome(
                 computed.nextState(),
-                computed.reviewLog()
+                computed.reviewLog(),
+                leechFlaggedAt,
+                leechEvaluation.shouldSuspend()
         );
         return new SchedulingResult(
                 recorded.reviewState(),
                 recorded.reviewLog(),
-                computed.scheduledInterval()
+                computed.scheduledInterval(),
+                leechEvaluation.triggered(),
+                leechEvaluation.shouldSuspend()
         );
     }
 

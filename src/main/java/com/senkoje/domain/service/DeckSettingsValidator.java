@@ -58,6 +58,16 @@ public class DeckSettingsValidator {
         validateSteps("Learning steps", settings.learningSteps(), errors);
         validateSteps("Relearning steps", settings.relearningSteps(), errors);
 
+        if (settings.leechThreshold() < DeckSettings.MIN_LEECH_THRESHOLD
+                || settings.leechThreshold() > DeckSettings.MAX_LEECH_THRESHOLD) {
+            errors.add("Leech threshold must be between "
+                    + DeckSettings.MIN_LEECH_THRESHOLD + " and " + DeckSettings.MAX_LEECH_THRESHOLD);
+        }
+
+        if (settings.leechAction() == null) {
+            errors.add("Leech action must not be null");
+        }
+
         if (!errors.isEmpty()) {
             throw new DomainValidationException(errors);
         }

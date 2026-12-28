@@ -424,6 +424,7 @@ public class MainShellController {
                     );
                     LoadedView loaded = loadFxml("/fxml/deck-detail-view.fxml", detailController);
                     detailController.setOnNavigateSettings(() -> navigateTo(NavigationSection.SETTINGS));
+                    detailController.setOnOpenDeckLeeches(this::openCardBrowserForDeckLeeches);
                     // Gắn ô khởi chạy thứ 5 (Ghép cặp tính giờ) và ô thứ 6 (Luyện nghe câu cho cả JA và EN)
                     detailController.registerExtraModeTile(
                             PracticeMode.MATCH,
@@ -493,6 +494,19 @@ public class MainShellController {
         LoadedView browserView = loadedViews.get(NavigationSection.CARD_BROWSER);
         if (browserView != null && browserView.controller() instanceof CardBrowserController browserController) {
             browserController.selectDeckFilter(deckId);
+        }
+    }
+
+    /**
+     * Điều hướng sang Trình duyệt thẻ và lọc sẵn các thẻ khó nhớ thuộc một bộ thẻ cụ thể.
+     *
+     * @param deckId mã bộ thẻ cần xem danh sách thẻ khó nhớ
+     */
+    public void openCardBrowserForDeckLeeches(long deckId) {
+        navigateTo(NavigationSection.CARD_BROWSER);
+        LoadedView browserView = loadedViews.get(NavigationSection.CARD_BROWSER);
+        if (browserView != null && browserView.controller() instanceof CardBrowserController browserController) {
+            browserController.selectDeckLeechFilter(deckId);
         }
     }
 

@@ -6603,3 +6603,96 @@
     -fx-background-radius: 10;
     -fx-padding: 8 12 8 12;
 }
+
+/* Phát hiện thẻ khó nhớ (Leech Detection) */
+.badge-leech {
+    -fx-background-color: #FFE4E6;
+    -fx-text-fill: #9F1239;
+    -fx-border-color: #FDA4AF;
+    -fx-border-width: 1;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-padding: 2 8 2 8;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.badge-leech-compact {
+    -fx-background-color: #FFE4E6;
+    -fx-text-fill: #9F1239;
+    -fx-border-color: #FB7185;
+    -fx-border-width: 1;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-padding: 1 6 1 6;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.card-leech-filter-toggle {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: -senko-border-strong;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-text-fill: -senko-text-secondary;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+    -fx-padding: 6 12 6 12;
+    -fx-cursor: hand;
+}
+
+.card-leech-filter-toggle:hover {
+    -fx-border-color: #E11D48;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.card-leech-filter-toggle:selected,
+.card-leech-filter-toggle:selected:hover {
+    -fx-background-color: #FFE4E6;
+    -fx-border-color: #E11D48;
+    -fx-text-fill: #9F1239;
+}
+
+.study-leech-banner {
+    -fx-background-color: #FFF1F2;
+    -fx-border-color: #FDA4AF;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 10 14 10 14;
+}
+
+.study-leech-banner-text {
+    -fx-text-fill: #9F1239;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+}
+
+.deck-detail-leech-chip {
+    -fx-background-color: #FFE4E6;
+    -fx-text-fill: #9F1239;
+    -fx-border-color: #FDA4AF;
+    -fx-border-width: 1;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-padding: 3 10 3 10;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.deck-detail-leech-chip:hover {
+    -fx-background-color: #FECDD3;
+    -fx-border-color: #E11D48;
+    -fx-text-fill: #881337;
+}
+
+.deck-detail-leech-chip:pressed {
+    -fx-background-color: #FDA4AF;
+}
+
+.deck-settings-hint {
+    -fx-text-fill: -senko-text-muted;
+    -fx-font-size: 11.5px;
+}

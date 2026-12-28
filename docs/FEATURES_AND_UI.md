@@ -130,6 +130,16 @@ Requirements:
 
 The application must not silently discard completed reviews when a session is closed.
 
+#### Leech Detection and Management
+
+To help learners spot and revise cards that repeatedly lapse during FSRS-6 reviews:
+
+* **Per-deck configuration (`DeckSettingsDialog`):** Each deck configures `leech_threshold` (`0`-`99`, default `8`, where `0` disables detection) and `leech_action` (`TAG_ONLY` or `SUSPEND`, default `TAG_ONLY`).
+* **Non-blocking Study banner (`FsrsStudyPaneController`):** When a review triggers a leech, a non-blocking banner appears with `Edit card` (opens `CardEditorDialog` for the exact card that lapsed while preserving its leech flag) and `Dismiss` actions. If the deck action is `SUSPEND`, the banner explicitly states that the card was suspended and the card is not requeued in the active session.
+* **Card Browser (`CardBrowserController`):** Includes a `Leeches only` filter toggle, a compact `Leech` badge in the Status column and preview panel, and a contextual bulk action `Clear leech flag` for one or more selected leech cards.
+* **Deck Detail (`DeckDetailController`):** Displays a clickable leech count chip in the deck header whenever a deck contains one or more flagged leeches (including suspended leeches); clicking it opens Card Browser filtered to that deck with `Leeches only` active.
+* **Lifecycle rules:** Editing a card preserves `leechFlaggedAt`. Duplicating a deck copies the deck's leech settings and resets card leech flags to empty. Deck JSON exports intentionally omit card leech flags because leech state is per-learner review history.
+
 ### 1.5. Grammar Learning
 
 Grammar cards must support:

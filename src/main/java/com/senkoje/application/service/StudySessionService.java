@@ -218,9 +218,10 @@ public class StudySessionService {
             );
 
             // Cập nhật hàng đợi và thống kê sau khi ReviewService đã lưu giao dịch SQLite thành công
+            // Không đưa lại thẻ vào hàng đợi trong phiên nếu thẻ vừa bị tạm ngưng tự động do hành động leech SUSPEND
             state.accumulateActiveTime(now);
             state.queue.pollFirst();
-            if (shouldRequeueInSession(result.nextState(), now)) {
+            if (!result.leechSuspended() && shouldRequeueInSession(result.nextState(), now)) {
                 state.queue.addLast(result.nextState());
             }
 

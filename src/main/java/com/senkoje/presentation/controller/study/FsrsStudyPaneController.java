@@ -27,6 +27,7 @@ import com.senkoje.infrastructure.tts.TtsManager;
 import com.senkoje.infrastructure.tts.TtsPlaybackResult;
 import com.senkoje.infrastructure.tts.TtsVoice;
 import com.senkoje.presentation.component.TtsSpeedSelector;
+import com.senkoje.presentation.controller.CardEditorDialog;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.theme.MotionHelper;
 import com.senkoje.presentation.theme.SelectableTextHelper;
@@ -113,9 +114,20 @@ public class FsrsStudyPaneController implements StudyModePane {
     private long lastAutoPlayedPresentationSeq = -1L;
     private int displayedSeconds = 0;
     private Timeline sessionTimer;
+    private Long leechBannerCardId;
+    private String leechBannerCardTerm;
+    private boolean leechBannerSuspended = false;
 
     @FXML
     private StackPane fsrsRootPane;
+    @FXML
+    private HBox leechBannerBox;
+    @FXML
+    private Label leechBannerLabel;
+    @FXML
+    private Button leechEditCardButton;
+    @FXML
+    private Button leechDismissButton;
     @FXML
     private VBox activeSessionPane;
     @FXML
@@ -295,6 +307,9 @@ public class FsrsStudyPaneController implements StudyModePane {
         if (studyStarCardButton != null) {
             updateStarButtonUi();
         }
+        if (leechBannerBox != null && leechBannerCardId != null) {
+            updateLeechBannerUi();
+        }
     }
 
     @FXML
@@ -339,6 +354,7 @@ public class FsrsStudyPaneController implements StudyModePane {
         submittingReview = false;
         exitPendingAfterSubmit = false;
         cardStarOverrides.clear();
+        clearLeechBanner();
         backgroundTaskExecutor.submitFireAndForget(() -> studySessionService.finishSession(sessionId));
     }
 
@@ -440,6 +456,9 @@ public class FsrsStudyPaneController implements StudyModePane {
         } else {
             updateStarButtonUi();
             updateAudioFirstToggleUi(null);
+        }
+        if (leechBannerCardId != null) {
+            updateLeechBannerUi();
         }
     }
 
@@ -840,6 +859,7 @@ public class FsrsStudyPaneController implements StudyModePane {
         answerRevealed = false;
         submittingReview = false;
         cardStarOverrides.clear();
+        clearLeechBanner();
         if (onReturnToLauncher != null) {
             onReturnToLauncher.run();
         }
@@ -851,9 +871,89 @@ public class FsrsStudyPaneController implements StudyModePane {
         answerRevealed = false;
         submittingReview = false;
         cardStarOverrides.clear();
+        clearLeechBanner();
         if (onNavigateDashboard != null) {
             onNavigateDashboard.run();
         }
+    }
+
+    @FXML
+    public void handleDismissLeechBanner() {
+        clearLeechBanner();
+    }
+
+    @FXML
+    public void handleEditLeechCard() {
+        if (leechBannerCardId == null || cardService == null) {
+            return;
+        }
+        long targetCardId = leechBannerCardId;
+        backgroundTaskExecutor.runAsync(() -> {
+            Card card = cardService.getCard(targetCardId).orElse(null);
+            if (card == null) {
+                return null;
+            }
+            List<Deck> decks = deckService.listAllDecks();
+            List<CardMeaning> meanings = cardService.getMeanings(targetCardId);
+            List<CardExample> examples = cardService.getExamples(targetCardId);
+            return new EditableLeechCard(card, decks, meanings, examples);
+        }, details -> {
+            if (details == null) {
+                clearLeechBanner();
+                return;
+            }
+            CardEditorDialog.showAndWait(
+                    getWindow(),
+                    details.decks(),
+                    details.card(),
+                    details.meanings(),
+                    details.examples(),
+                    localizationManager,
+                    themeManager
+            ).ifPresent(form -> backgroundTaskExecutor.runAsync(
+                    () -> {
+                        Card edited = cardService.editCard(
+                                details.card().id(),
+                                form.cardType(),
+                                form.term(),
+                                form.reading(),
+                                form.meaning(),
+                                form.partOfSpeech(),
+                                form.level(),
+                                form.extraDataJson(),
+                                form.notes()
+                        );
+                        cardService.replaceMeanings(details.card().id(), form.meanings());
+                        cardService.replaceExamples(details.card().id(), form.examples());
+                        StudySessionSnapshot refreshedSnapshot = currentSnapshot != null && !currentSnapshot.isCompleted()
+                                ? studySessionService.getSessionSnapshot(currentSnapshot.session().id())
+                                : null;
+                        return new EditedLeechResult(edited, refreshedSnapshot);
+                    },
+                    result -> {
+                        if (Objects.equals(leechBannerCardId, result.card().id())) {
+                            leechBannerCardTerm = result.card().term();
+                            updateLeechBannerUi();
+                        }
+                        if (result.refreshedSnapshot() != null
+                                && currentSnapshot != null
+                                && !currentSnapshot.isCompleted()) {
+                            currentSnapshot = result.refreshedSnapshot();
+                            renderActiveSnapshot(currentSnapshot);
+                        }
+                    },
+                    this::showError
+            ));
+        }, this::showError);
+    }
+
+    /**
+     * Trả về mã thẻ đang hiển thị trong biểu ngữ thẻ khó nhớ (phục vụ kiểm thử giao diện).
+     *
+     * @return mã thẻ khó nhớ vừa kích hoạt hoặc null nếu biểu ngữ đang ẩn
+     */
+    public Long getLeechBannerCardId() {
+        return leechBannerCardId;
     }
 
     private void applyStartedSession(StudySessionSnapshot snapshot) {
@@ -864,6 +964,7 @@ public class FsrsStudyPaneController implements StudyModePane {
         exitPendingAfterSubmit = false;
         resetDictationInputState();
         hideAudioStatus();
+        clearLeechBanner();
 
         if (snapshot.isCompleted()) {
             stopSessionTimer();
@@ -890,7 +991,9 @@ public class FsrsStudyPaneController implements StudyModePane {
         }
 
         long sessionId = currentSnapshot.session().id();
-        long expectedCardId = currentSnapshot.currentCard().card().id();
+        Card reviewedCard = currentSnapshot.currentCard().card();
+        long expectedCardId = reviewedCard.id();
+        String reviewedCardTerm = reviewedCard.term();
         long expectedPresentationSeq = currentSnapshot.presentationSeq();
 
         // Khóa nút đánh giá và phím tắt ngay khi bắt đầu gửi để chặn gửi trùng lặp
@@ -906,6 +1009,15 @@ public class FsrsStudyPaneController implements StudyModePane {
                     submittingReview = false;
                     boolean shouldExitNow = exitPendingAfterSubmit;
                     exitPendingAfterSubmit = false;
+
+                    // Giữ đúng mã thẻ vừa đánh giá nếu lượt ôn này kích hoạt cờ thẻ khó nhớ
+                    if (outcome.schedulingResult().leechTriggered()) {
+                        showLeechBanner(
+                                expectedCardId,
+                                reviewedCardTerm,
+                                outcome.schedulingResult().leechSuspended()
+                        );
+                    }
 
                     StudySessionSnapshot nextSnapshot = outcome.sessionSnapshot();
                     currentSnapshot = nextSnapshot;
@@ -1596,6 +1708,13 @@ public class FsrsStudyPaneController implements StudyModePane {
         studyAnotherDeckButton.setGraphic(VectorIconHelper.createIcon(Icon.STUDY, 15.0, "vector-icon-white"));
         backToDashboardButton.setGraphic(VectorIconHelper.createIcon(Icon.DASHBOARD, 15.0));
 
+        if (leechEditCardButton != null) {
+            leechEditCardButton.setGraphic(VectorIconHelper.createIcon(Icon.EDIT, 13.0));
+            MotionHelper.installTactileFeedback(leechEditCardButton);
+        }
+        if (leechDismissButton != null) {
+            MotionHelper.installTactileFeedback(leechDismissButton);
+        }
         MotionHelper.installTactileFeedback(revealAnswerButton);
         MotionHelper.installTactileFeedback(againButton);
         MotionHelper.installTactileFeedback(hardButton);
@@ -1685,6 +1804,44 @@ public class FsrsStudyPaneController implements StudyModePane {
         audioStatusLabel.setManaged(false);
     }
 
+    private void showLeechBanner(long cardId, String cardTerm, boolean suspended) {
+        this.leechBannerCardId = cardId;
+        this.leechBannerCardTerm = cardTerm == null ? "" : cardTerm;
+        this.leechBannerSuspended = suspended;
+        updateLeechBannerUi();
+    }
+
+    private void updateLeechBannerUi() {
+        if (leechBannerBox == null || leechBannerLabel == null) {
+            return;
+        }
+        if (leechBannerCardId == null) {
+            leechBannerBox.setVisible(false);
+            leechBannerBox.setManaged(false);
+            return;
+        }
+        String messageKey = leechBannerSuspended ? "leech.banner.suspended" : "leech.banner.detected";
+        leechBannerLabel.setText(localizationManager.get(messageKey, leechBannerCardTerm));
+        if (leechEditCardButton != null) {
+            boolean canEdit = cardService != null;
+            leechEditCardButton.setVisible(canEdit);
+            leechEditCardButton.setManaged(canEdit);
+            leechEditCardButton.setDisable(!canEdit);
+        }
+        leechBannerBox.setVisible(true);
+        leechBannerBox.setManaged(true);
+    }
+
+    private void clearLeechBanner() {
+        this.leechBannerCardId = null;
+        this.leechBannerCardTerm = null;
+        this.leechBannerSuspended = false;
+        if (leechBannerBox != null) {
+            leechBannerBox.setVisible(false);
+            leechBannerBox.setManaged(false);
+        }
+    }
+
     private void setOptionalLabel(Label label, String text) {
         boolean present = text != null && !text.isBlank();
         label.setText(present ? text : "");
@@ -1708,6 +1865,12 @@ public class FsrsStudyPaneController implements StudyModePane {
         localizationManager.bind(summaryDurationCaptionLabel, "study.complete.duration");
         localizationManager.bind(studyAnotherDeckButton, "study.complete.studyAnother");
         localizationManager.bind(backToDashboardButton, "study.complete.backDashboard");
+        if (leechEditCardButton != null) {
+            localizationManager.bind(leechEditCardButton, "leech.banner.editCard");
+        }
+        if (leechDismissButton != null) {
+            localizationManager.bind(leechDismissButton, "leech.banner.dismiss");
+        }
     }
 
     private void refreshTypingOptionsOffFxThread() {
@@ -1758,5 +1921,19 @@ public class FsrsStudyPaneController implements StudyModePane {
                 ? localizationManager.get("common.error")
                 : error.getMessage();
         DialogHelper.showError(getWindow(), message, localizationManager, themeManager);
+    }
+
+    private record EditableLeechCard(
+            Card card,
+            List<Deck> decks,
+            List<CardMeaning> meanings,
+            List<CardExample> examples
+    ) {
+    }
+
+    private record EditedLeechResult(
+            Card card,
+            StudySessionSnapshot refreshedSnapshot
+    ) {
     }
 }

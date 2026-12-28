@@ -90,7 +90,8 @@ public class CardService {
                 false,
                 false,
                 now,
-                now
+                now,
+                Optional.empty()
         );
         List<CardMeaning> safeMeanings = meanings == null ? List.of() : meanings;
         List<CardExample> safeExamples = examples == null ? List.of() : examples;
@@ -133,7 +134,7 @@ public class CardService {
             String notes
     ) {
         Card existing = requireCard(cardId);
-        // Giữ nguyên tường minh cả trạng thái suspended lẫn starred khi chỉnh sửa nội dung thẻ
+        // Giữ nguyên tường minh các trạng thái suspended, starred và leechFlaggedAt khi chỉnh sửa nội dung thẻ
         Card updated = new Card(
                 existing.id(),
                 existing.deckId(),
@@ -148,7 +149,8 @@ public class CardService {
                 existing.suspended(),
                 existing.starred(),
                 existing.createdAt(),
-                clock.instant()
+                clock.instant(),
+                existing.leechFlaggedAt()
         );
         cardValidator.validate(updated);
         return cardRepository.update(updated);
@@ -232,6 +234,28 @@ public class CardService {
     }
 
     /**
+     * Tìm kiếm và lọc thẻ theo bộ thẻ, từ khóa, loại thẻ, trạng thái tạm ngưng, đánh dấu sao và cờ thẻ khó nhớ.
+     *
+     * @param deckId mã bộ thẻ cần lọc (có thể null)
+     * @param query từ khóa tìm kiếm (có thể null)
+     * @param cardType loại thẻ cần lọc (có thể null)
+     * @param suspended cờ tạm ngưng cần lọc (có thể null)
+     * @param starred cờ đánh dấu sao cần lọc (có thể null)
+     * @param leechOnly cờ lọc thẻ khó nhớ (có thể null)
+     * @return danh sách thẻ phù hợp
+     */
+    public List<Card> searchCards(
+            Long deckId,
+            String query,
+            CardType cardType,
+            Boolean suspended,
+            Boolean starred,
+            Boolean leechOnly
+    ) {
+        return cardRepository.search(deckId, query, cardType, suspended, starred, leechOnly);
+    }
+
+    /**
      * Tạm ngưng thẻ để không xuất hiện trong các phiên ôn tập tiếp theo.
      *
      * @param cardId mã thẻ
@@ -271,6 +295,36 @@ public class CardService {
      */
     public int setStarredBatch(List<Long> cardIds, boolean starred) {
         return cardRepository.setStarredBatch(cardIds, starred, clock.instant());
+    }
+
+    /**
+     * Xóa cờ thẻ khó nhớ (leech) của một thẻ mà không thay đổi số lần quên lịch sử trong review_states.
+     *
+     * @param cardId mã thẻ
+     * @return true nếu thẻ tồn tại và đã được cập nhật
+     */
+    public boolean clearLeechFlag(long cardId) {
+        return cardRepository.clearLeechFlag(cardId, clock.instant());
+    }
+
+    /**
+     * Xóa cờ thẻ khó nhớ hàng loạt cho danh sách thẻ trong một giao dịch nguyên tử.
+     *
+     * @param cardIds danh sách mã thẻ cần xóa cờ khó nhớ
+     * @return số lượng thẻ đã được xóa cờ khó nhớ
+     */
+    public int clearLeechFlagsBatch(List<Long> cardIds) {
+        return cardRepository.clearLeechFlagsBatch(cardIds, clock.instant());
+    }
+
+    /**
+     * Đếm tổng số thẻ đang bị gắn cờ khó nhớ trong một bộ thẻ (kể cả thẻ đã tạm ngưng).
+     *
+     * @param deckId mã bộ thẻ
+     * @return số lượng thẻ khó nhớ trong bộ thẻ
+     */
+    public int countLeechesByDeck(long deckId) {
+        return cardRepository.countLeechesByDeckId(deckId);
     }
 
     /**

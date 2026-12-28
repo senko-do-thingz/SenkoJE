@@ -2,6 +2,7 @@ package com.senkoje.presentation.controller;
 
 import com.senkoje.domain.model.Deck;
 import com.senkoje.domain.model.DeckSettings;
+import com.senkoje.domain.model.LeechAction;
 import com.senkoje.domain.service.DeckSettingsValidator;
 import com.senkoje.domain.service.DomainValidationException;
 import com.senkoje.presentation.i18n.LocalizationManager;
@@ -9,14 +10,19 @@ import com.senkoje.presentation.theme.MotionHelper;
 import com.senkoje.presentation.theme.SmoothScrollHelper;
 import com.senkoje.presentation.theme.ThemeManager;
 import java.util.Optional;
+import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.CheckBox;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListCell;
+import javafx.scene.control.Spinner;
+import javafx.scene.control.SpinnerValueFactory;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
@@ -24,10 +30,12 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.Window;
+import javafx.util.StringConverter;
 
 /**
  * Hộp thoại cấu hình FSRS-6 cho từng bộ thẻ: xác suất ghi nhớ mục tiêu, khoảng cách tối đa,
- * hạn mức hằng ngày, bước học ngắn hạn, bước học lại và độ nhiễu phân tán (fuzzing).
+ * hạn mức hằng ngày, bước học ngắn hạn, bước học lại, độ nhiễu phân tán (fuzzing)
+ * và cấu hình phát hiện thẻ khó nhớ (ngưỡng và hành động xử lý).
  */
 public final class DeckSettingsDialog {
 
@@ -100,6 +108,37 @@ public final class DeckSettingsDialog {
         CheckBox fuzzingCheckBox = new CheckBox(localizationManager.get("deckSettings.enableFuzzing"));
         fuzzingCheckBox.setSelected(baseline.enableFuzzing());
 
+        int initialThreshold = Math.max(
+                DeckSettings.MIN_LEECH_THRESHOLD,
+                Math.min(DeckSettings.MAX_LEECH_THRESHOLD, baseline.leechThreshold())
+        );
+        Spinner<Integer> leechThresholdSpinner = new Spinner<>(
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(
+                        DeckSettings.MIN_LEECH_THRESHOLD,
+                        DeckSettings.MAX_LEECH_THRESHOLD,
+                        initialThreshold
+                )
+        );
+        leechThresholdSpinner.setId("leechThresholdSpinner");
+        leechThresholdSpinner.setEditable(true);
+        leechThresholdSpinner.setMaxWidth(Double.MAX_VALUE);
+
+        Label leechThresholdHintLabel = new Label(localizationManager.get("leech.settings.thresholdHint"));
+        leechThresholdHintLabel.setId("leechThresholdHintLabel");
+        leechThresholdHintLabel.getStyleClass().add("deck-settings-hint");
+        leechThresholdHintLabel.setWrapText(true);
+        VBox leechThresholdBox = new VBox(4, leechThresholdSpinner, leechThresholdHintLabel);
+
+        ComboBox<LeechAction> leechActionComboBox = new ComboBox<>(
+                FXCollections.observableArrayList(LeechAction.TAG_ONLY, LeechAction.SUSPEND)
+        );
+        leechActionComboBox.setId("leechActionComboBox");
+        leechActionComboBox.setMaxWidth(Double.MAX_VALUE);
+        configureLeechActionCombo(leechActionComboBox, localizationManager);
+        leechActionComboBox.setValue(
+                baseline.leechAction() != null ? baseline.leechAction() : DeckSettings.DEFAULT_LEECH_ACTION
+        );
+
         Label errorLabel = new Label();
         errorLabel.getStyleClass().add("status-error");
         errorLabel.setVisible(false);
@@ -132,6 +171,10 @@ public final class DeckSettingsDialog {
         grid.add(new Label(localizationManager.get("deckSettings.relearningSteps")), 0, 5);
         grid.add(relearningStepsField, 1, 5);
         grid.add(fuzzingCheckBox, 1, 6);
+        grid.add(new Label(localizationManager.get("leech.settings.threshold")), 0, 7);
+        grid.add(leechThresholdBox, 1, 7);
+        grid.add(new Label(localizationManager.get("leech.settings.action")), 0, 8);
+        grid.add(leechActionComboBox, 1, 8);
 
         GridPane.setHgrow(retentionField, Priority.ALWAYS);
         GridPane.setHgrow(maxIntervalField, Priority.ALWAYS);
@@ -139,6 +182,8 @@ public final class DeckSettingsDialog {
         GridPane.setHgrow(maxReviewsField, Priority.ALWAYS);
         GridPane.setHgrow(learningStepsField, Priority.ALWAYS);
         GridPane.setHgrow(relearningStepsField, Priority.ALWAYS);
+        GridPane.setHgrow(leechThresholdBox, Priority.ALWAYS);
+        GridPane.setHgrow(leechActionComboBox, Priority.ALWAYS);
 
         VBox content = new VBox(8, grid, errorLabel);
         dialog.getDialogPane().setContent(content);
@@ -160,7 +205,9 @@ public final class DeckSettingsDialog {
                         maxReviewsField.getText(),
                         learningStepsField.getText(),
                         relearningStepsField.getText(),
-                        fuzzingCheckBox.isSelected()
+                        fuzzingCheckBox.isSelected(),
+                        parseLeechThreshold(leechThresholdSpinner),
+                        leechActionComboBox.getValue()
                 );
                 VALIDATOR.validate(candidate);
             } catch (NumberFormatException exception) {
@@ -188,11 +235,61 @@ public final class DeckSettingsDialog {
                     maxReviewsField.getText(),
                     learningStepsField.getText(),
                     relearningStepsField.getText(),
-                    fuzzingCheckBox.isSelected()
+                    fuzzingCheckBox.isSelected(),
+                    parseLeechThreshold(leechThresholdSpinner),
+                    leechActionComboBox.getValue()
             );
         });
 
         return dialog;
+    }
+
+    private static void configureLeechActionCombo(
+            ComboBox<LeechAction> comboBox,
+            LocalizationManager localizationManager
+    ) {
+        StringConverter<LeechAction> converter = new StringConverter<>() {
+            @Override
+            public String toString(LeechAction action) {
+                return formatLeechAction(action, localizationManager);
+            }
+
+            @Override
+            public LeechAction fromString(String string) {
+                return null;
+            }
+        };
+        comboBox.setConverter(converter);
+        comboBox.setButtonCell(createLeechActionCell(localizationManager));
+        comboBox.setCellFactory(listView -> createLeechActionCell(localizationManager));
+    }
+
+    private static ListCell<LeechAction> createLeechActionCell(LocalizationManager localizationManager) {
+        return new ListCell<>() {
+            @Override
+            protected void updateItem(LeechAction item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null : formatLeechAction(item, localizationManager));
+            }
+        };
+    }
+
+    private static String formatLeechAction(LeechAction action, LocalizationManager localizationManager) {
+        if (action == null) {
+            return "";
+        }
+        return localizationManager.get(
+                action == LeechAction.SUSPEND ? "leech.action.suspend" : "leech.action.tagOnly"
+        );
+    }
+
+    private static int parseLeechThreshold(Spinner<Integer> spinner) {
+        String editorText = spinner.getEditor() == null ? null : spinner.getEditor().getText();
+        if (editorText != null && !editorText.isBlank()) {
+            return Integer.parseInt(editorText.trim());
+        }
+        Integer value = spinner.getValue();
+        return value == null ? DeckSettings.DEFAULT_LEECH_THRESHOLD : value;
     }
 
     private static DeckSettings parseSettings(
@@ -203,7 +300,9 @@ public final class DeckSettingsDialog {
             String maxReviewsText,
             String learningStepsText,
             String relearningStepsText,
-            boolean enableFuzzing
+            boolean enableFuzzing,
+            int leechThreshold,
+            LeechAction leechAction
     ) {
         return new DeckSettings(
                 deckId,
@@ -213,7 +312,9 @@ public final class DeckSettingsDialog {
                 Integer.parseInt(maxReviewsText.trim()),
                 learningStepsText == null ? "" : learningStepsText.trim(),
                 relearningStepsText == null ? "" : relearningStepsText.trim(),
-                enableFuzzing
+                enableFuzzing,
+                leechThreshold,
+                leechAction
         );
     }
 }

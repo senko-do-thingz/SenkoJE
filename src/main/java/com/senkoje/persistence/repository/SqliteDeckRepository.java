@@ -4,6 +4,7 @@ import com.senkoje.domain.model.CardState;
 import com.senkoje.domain.model.Deck;
 import com.senkoje.domain.model.DeckSettings;
 import com.senkoje.domain.model.DefinitionLanguage;
+import com.senkoje.domain.model.LeechAction;
 import com.senkoje.domain.model.ProficiencyLevel;
 import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.domain.repository.DeckRepository;
@@ -54,7 +55,9 @@ public class SqliteDeckRepository implements DeckRepository {
                     settings.maximumReviewsPerDay(),
                     settings.learningSteps(),
                     settings.relearningSteps(),
-                    settings.enableFuzzing()
+                    settings.enableFuzzing(),
+                    settings.leechThreshold(),
+                    settings.leechAction()
             );
             upsertDeckSettings(connection, settingsWithDeckId);
             return new Deck(
@@ -195,7 +198,8 @@ public class SqliteDeckRepository implements DeckRepository {
     public Optional<DeckSettings> findSettingsByDeckId(long deckId) {
         String sql = """
                 SELECT deck_id, desired_retention, maximum_interval, new_cards_per_day,
-                       maximum_reviews_per_day, learning_steps, relearning_steps, enable_fuzzing
+                       maximum_reviews_per_day, learning_steps, relearning_steps, enable_fuzzing,
+                       leech_threshold, leech_action
                 FROM deck_settings
                 WHERE deck_id = ?
                 """;
@@ -256,7 +260,9 @@ public class SqliteDeckRepository implements DeckRepository {
                     sourceSettings.maximumReviewsPerDay(),
                     sourceSettings.learningSteps(),
                     sourceSettings.relearningSteps(),
-                    sourceSettings.enableFuzzing()
+                    sourceSettings.enableFuzzing(),
+                    sourceSettings.leechThreshold(),
+                    sourceSettings.leechAction()
             );
             upsertDeckSettings(connection, copiedSettings);
 
@@ -303,9 +309,10 @@ public class SqliteDeckRepository implements DeckRepository {
         String sql = """
                 INSERT INTO deck_settings (
                     deck_id, desired_retention, maximum_interval, new_cards_per_day,
-                    maximum_reviews_per_day, learning_steps, relearning_steps, enable_fuzzing
+                    maximum_reviews_per_day, learning_steps, relearning_steps, enable_fuzzing,
+                    leech_threshold, leech_action
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(deck_id) DO UPDATE SET
                     desired_retention = excluded.desired_retention,
                     maximum_interval = excluded.maximum_interval,
@@ -313,7 +320,9 @@ public class SqliteDeckRepository implements DeckRepository {
                     maximum_reviews_per_day = excluded.maximum_reviews_per_day,
                     learning_steps = excluded.learning_steps,
                     relearning_steps = excluded.relearning_steps,
-                    enable_fuzzing = excluded.enable_fuzzing
+                    enable_fuzzing = excluded.enable_fuzzing,
+                    leech_threshold = excluded.leech_threshold,
+                    leech_action = excluded.leech_action
                 """;
         try (PreparedStatement ps = connection.prepareStatement(sql)) {
             ps.setLong(1, settings.deckId());
@@ -324,6 +333,11 @@ public class SqliteDeckRepository implements DeckRepository {
             ps.setString(6, settings.learningSteps());
             ps.setString(7, settings.relearningSteps());
             ps.setInt(8, settings.enableFuzzing() ? 1 : 0);
+            ps.setInt(9, settings.leechThreshold());
+            LeechAction effectiveAction = settings.leechAction() == null
+                    ? DeckSettings.DEFAULT_LEECH_ACTION
+                    : settings.leechAction();
+            ps.setString(10, effectiveAction.name());
             ps.executeUpdate();
         }
     }
@@ -340,12 +354,13 @@ public class SqliteDeckRepository implements DeckRepository {
                 WHERE deck_id = ?
                 ORDER BY id ASC
                 """;
+        // Khi nhân bản bộ thẻ, đặt lại leech_flagged_at về NULL cùng trạng thái FSRS-6 NEW cho thẻ sao chép
         String insertCardSql = """
                 INSERT INTO cards (
                     deck_id, card_type, term, reading, meaning, part_of_speech, level,
-                    extra_data, notes, suspended, starred, created_at, updated_at
+                    extra_data, notes, suspended, starred, leech_flagged_at, created_at, updated_at
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?)
                 """;
         String copyMeaningsSql = """
                 INSERT INTO card_meanings (card_id, language_code, meaning, display_order)
@@ -440,7 +455,8 @@ public class SqliteDeckRepository implements DeckRepository {
     private Optional<DeckSettings> findSettingsInConnection(Connection connection, long deckId) throws SQLException {
         String sql = """
                 SELECT deck_id, desired_retention, maximum_interval, new_cards_per_day,
-                       maximum_reviews_per_day, learning_steps, relearning_steps, enable_fuzzing
+                       maximum_reviews_per_day, learning_steps, relearning_steps, enable_fuzzing,
+                       leech_threshold, leech_action
                 FROM deck_settings
                 WHERE deck_id = ?
                 """;
@@ -469,6 +485,10 @@ public class SqliteDeckRepository implements DeckRepository {
     }
 
     private DeckSettings mapDeckSettings(ResultSet rs) throws SQLException {
+        String rawLeechAction = rs.getString("leech_action");
+        LeechAction leechAction = rawLeechAction == null || rawLeechAction.isBlank()
+                ? DeckSettings.DEFAULT_LEECH_ACTION
+                : LeechAction.fromCode(rawLeechAction);
         return new DeckSettings(
                 rs.getLong("deck_id"),
                 rs.getDouble("desired_retention"),
@@ -477,7 +497,9 @@ public class SqliteDeckRepository implements DeckRepository {
                 rs.getInt("maximum_reviews_per_day"),
                 rs.getString("learning_steps"),
                 rs.getString("relearning_steps"),
-                rs.getInt("enable_fuzzing") == 1
+                rs.getInt("enable_fuzzing") == 1,
+                rs.getInt("leech_threshold"),
+                leechAction
         );
     }
 

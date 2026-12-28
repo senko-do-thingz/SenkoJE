@@ -29,12 +29,19 @@
                 <Label text="/" styleClass="deck-detail-breadcrumb-sep"/>
                 <Label fx:id="deckDetailBreadcrumbCurrentLabel" styleClass="deck-detail-breadcrumb-current"/>
             </HBox>
-            <HBox alignment="CENTER_LEFT" spacing="8">
-                <Label fx:id="deckDetailTitleLabel" styleClass="screen-title" wrapText="true"/>
+            <Label fx:id="deckDetailTitleLabel" styleClass="screen-title" wrapText="true"/>
+            <FlowPane hgap="8" vgap="6" alignment="CENTER_LEFT">
                 <Label fx:id="deckDetailLevelPill" styleClass="badge,badge-pos" minWidth="-Infinity"/>
                 <Label fx:id="deckDetailLanguagePill" styleClass="badge,badge-accent" minWidth="-Infinity"/>
                 <Label fx:id="deckDetailCardCountLabel" styleClass="muted-label" minWidth="-Infinity"/>
-            </HBox>
+                <Button fx:id="deckDetailLeechChip"
+                        id="deckDetailLeechChip"
+                        styleClass="deck-detail-leech-chip"
+                        minWidth="-Infinity"
+                        visible="false"
+                        managed="false"
+                        onAction="#handleOpenDeckLeeches"/>
+            </FlowPane>
             <Label fx:id="deckDetailDescriptionLabel"
                    styleClass="muted-label"
                    wrapText="true"

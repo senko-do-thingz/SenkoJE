@@ -16,6 +16,7 @@ import com.senkoje.domain.model.CardType;
 import com.senkoje.domain.model.Deck;
 import com.senkoje.domain.model.DeckSettings;
 import com.senkoje.domain.model.DefinitionLanguage;
+import com.senkoje.domain.model.LeechAction;
 import com.senkoje.domain.model.ProficiencyLevel;
 import com.senkoje.domain.model.ReviewLog;
 import com.senkoje.domain.model.ReviewRating;
@@ -23,12 +24,20 @@ import com.senkoje.domain.model.ReviewState;
 import com.senkoje.domain.model.StudySession;
 import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.domain.repository.PersistenceException;
+import com.senkoje.domain.service.CardValidator;
+import com.senkoje.application.service.CardService;
+import com.senkoje.infrastructure.exporter.DeckJsonExporter;
+import com.senkoje.infrastructure.exporter.ExportCardBundle;
 import com.senkoje.persistence.migration.DatabaseMigrator;
 import com.senkoje.persistence.sqlite.SqliteConnectionManager;
+import java.io.IOException;
 import java.nio.file.Path;
 import java.sql.SQLException;
+import java.time.Clock;
 import java.time.Instant;
+import java.time.ZoneOffset;
 import java.util.List;
+import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -290,5 +299,92 @@ class SqliteRepositoriesTest {
         )));
         assertEquals("1280", appSettingRepository.findByKey("window.width").orElseThrow().settingValue());
         assertEquals("720", appSettingRepository.findByKey("window.height").orElseThrow().settingValue());
+    }
+
+    @Test
+    void shouldPersistLeechSettingsAndCardLeechLifecycleParity() throws IOException {
+        Instant now = Instant.parse("2026-04-10T08:00:00Z");
+        Instant flaggedAt = Instant.parse("2026-04-12T09:30:00Z");
+
+        DeckSettings customSettings = new DeckSettings(
+                null, 0.88, 3650, 15, 150, "1m,10m", "10m", true, 5, LeechAction.SUSPEND);
+        Deck deck = deckRepository.createWithSettings(
+                new Deck(null, "Leech Parity Deck", TargetLanguage.JA, DefinitionLanguage.VI,
+                        ProficiencyLevel.JLPT_N3, "Testing leech lifecycle", now, now),
+                customSettings
+        );
+        DeckSettings loadedSettings = deckRepository.findSettingsByDeckId(deck.id()).orElseThrow();
+        assertEquals(5, loadedSettings.leechThreshold());
+        assertEquals(LeechAction.SUSPEND, loadedSettings.leechAction());
+
+        // Tạo 2 thẻ có cờ leech (1 đang hoạt động, 1 tạm ngưng) và 1 thẻ thường
+        Card leechActive = cardRepository.createWithDetails(
+                new Card(null, deck.id(), CardType.VOCABULARY, "曖昧", "あいまい", "mơ hồ",
+                        "na-adj", ProficiencyLevel.JLPT_N2, null, null, false, true, now, now, Optional.of(flaggedAt)),
+                List.of(),
+                List.of(),
+                ReviewState.initialNew(null, now)
+        );
+        Card leechSuspended = cardRepository.createWithDetails(
+                new Card(null, deck.id(), CardType.VOCABULARY, "躊躇", "ちゅうちょ", "do dự",
+                        "noun", ProficiencyLevel.JLPT_N1, null, null, true, false, now, now, Optional.of(flaggedAt)),
+                List.of(),
+                List.of(),
+                ReviewState.initialNew(null, now)
+        );
+        Card normalCard = cardRepository.createWithDetails(
+                new Card(null, deck.id(), CardType.VOCABULARY, "本", "ほん", "sách",
+                        "noun", ProficiencyLevel.JLPT_N5, null, null, false, false, now, now, Optional.empty()),
+                List.of(),
+                List.of(),
+                ReviewState.initialNew(null, now)
+        );
+
+        assertEquals(Optional.of(flaggedAt), leechActive.leechFlaggedAt());
+        assertEquals(Optional.of(flaggedAt), cardRepository.findById(leechActive.id()).orElseThrow().leechFlaggedAt());
+        assertEquals(2, cardRepository.countLeechesByDeckId(deck.id()));
+        assertEquals(2, cardRepository.search(deck.id(), null, null, null, null, true).size());
+        assertEquals(1, cardRepository.search(deck.id(), null, null, null, null, false).size());
+
+        // CardService.editCard và SqliteCardRepository.update phải giữ nguyên leechFlaggedAt
+        CardService service = new CardService(
+                cardRepository, new CardValidator(), Clock.fixed(now.plusSeconds(120), ZoneOffset.UTC));
+        Card edited = service.editCard(
+                leechActive.id(), CardType.VOCABULARY, "曖昧", "あいまい", "mơ hồ, không rõ ràng",
+                "na-adj", ProficiencyLevel.JLPT_N2, null, "Updated note"
+        );
+        assertEquals(Optional.of(flaggedAt), edited.leechFlaggedAt());
+        assertEquals(Optional.of(flaggedAt), cardRepository.findById(leechActive.id()).orElseThrow().leechFlaggedAt());
+
+        // Nhân bản bộ thẻ giữ nguyên cấu hình leech của bộ thẻ nhưng đặt lại leech_flagged_at về rỗng trên thẻ sao chép
+        Deck copy = deckRepository.duplicateWithCards(deck.id(), "Leech Parity Copy", now.plusSeconds(300));
+        DeckSettings copiedSettings = deckRepository.findSettingsByDeckId(copy.id()).orElseThrow();
+        assertEquals(5, copiedSettings.leechThreshold());
+        assertEquals(LeechAction.SUSPEND, copiedSettings.leechAction());
+        assertEquals(0, cardRepository.countLeechesByDeckId(copy.id()));
+        for (Card copiedCard : cardRepository.findByDeckId(copy.id())) {
+            assertFalse(copiedCard.isLeech());
+            assertTrue(copiedCard.leechFlaggedAt().isEmpty());
+        }
+
+        // Xuất JSON không được ghi trường trạng thái leech của thẻ
+        DeckJsonExporter exporter = new DeckJsonExporter(Clock.fixed(now, ZoneOffset.UTC));
+        String exportedJson = exporter.exportDeckToString(
+                deck,
+                loadedSettings,
+                List.of(ExportCardBundle.ofSingleCard(edited))
+        );
+        assertFalse(exportedJson.contains("leech_flagged_at"));
+        assertFalse(exportedJson.contains("leechFlaggedAt"));
+
+        // Xóa cờ leech đơn lẻ và hàng loạt
+        assertTrue(cardRepository.clearLeechFlag(leechActive.id(), now.plusSeconds(400)));
+        assertFalse(cardRepository.findById(leechActive.id()).orElseThrow().isLeech());
+        assertEquals(1, cardRepository.countLeechesByDeckId(deck.id()));
+
+        int cleared = cardRepository.clearLeechFlagsBatch(
+                List.of(leechSuspended.id(), normalCard.id()), now.plusSeconds(500));
+        assertEquals(1, cleared);
+        assertEquals(0, cardRepository.countLeechesByDeckId(deck.id()));
     }
 }

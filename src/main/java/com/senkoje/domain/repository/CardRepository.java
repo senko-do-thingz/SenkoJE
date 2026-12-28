@@ -71,6 +71,26 @@ public interface CardRepository {
     List<Card> search(Long deckId, String query, CardType cardType, Boolean suspended, Boolean starred);
 
     /**
+     * Tìm kiếm và lọc thẻ theo bộ thẻ, từ khóa, loại thẻ, trạng thái tạm ngưng, đánh dấu sao và cờ thẻ khó nhớ.
+     *
+     * @param deckId mã bộ thẻ cần lọc (có thể null)
+     * @param query từ khóa tìm kiếm trên nội dung chính, cách đọc, nghĩa và ghi chú (có thể null)
+     * @param cardType loại thẻ cần lọc (có thể null)
+     * @param suspended trạng thái tạm ngưng cần lọc (có thể null)
+     * @param starred trạng thái đánh dấu sao cần lọc (có thể null)
+     * @param leechOnly cờ lọc thẻ khó nhớ (true: chỉ thẻ khó nhớ, false: chỉ thẻ thường, null: tất cả)
+     * @return danh sách thẻ phù hợp
+     */
+    List<Card> search(
+            Long deckId,
+            String query,
+            CardType cardType,
+            Boolean suspended,
+            Boolean starred,
+            Boolean leechOnly
+    );
+
+    /**
      * Cập nhật thông tin cốt lõi của một thẻ đã tồn tại.
      *
      * @param card thẻ cần cập nhật
@@ -107,6 +127,32 @@ public interface CardRepository {
      * @return số lượng thẻ đã được cập nhật thành công
      */
     int setStarredBatch(List<Long> cardIds, boolean starred, Instant updatedAt);
+
+    /**
+     * Xóa cờ thẻ khó nhớ (leech_flagged_at = NULL) cho một thẻ học tập.
+     *
+     * @param cardId mã thẻ
+     * @param updatedAt thời điểm cập nhật
+     * @return true nếu thẻ tồn tại và đã được cập nhật
+     */
+    boolean clearLeechFlag(long cardId, Instant updatedAt);
+
+    /**
+     * Xóa cờ thẻ khó nhớ hàng loạt cho nhiều thẻ trong một giao dịch nguyên tử.
+     *
+     * @param cardIds danh sách mã thẻ cần xóa cờ khó nhớ
+     * @param updatedAt thời điểm cập nhật
+     * @return số lượng thẻ đã được cập nhật thành công
+     */
+    int clearLeechFlagsBatch(List<Long> cardIds, Instant updatedAt);
+
+    /**
+     * Đếm tổng số thẻ đang bị gắn cờ khó nhớ trong một bộ thẻ (bao gồm cả thẻ đang tạm ngưng).
+     *
+     * @param deckId mã bộ thẻ
+     * @return số lượng thẻ khó nhớ trong bộ thẻ
+     */
+    int countLeechesByDeckId(long deckId);
 
     /**
      * Xóa thẻ theo mã định danh.

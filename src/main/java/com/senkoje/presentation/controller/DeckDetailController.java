@@ -126,6 +126,7 @@ public class DeckDetailController implements RefreshableView {
     private final Runnable onNavigateBackToDecks;
     private final BiConsumer<Long, PracticeMode> onOpenStudyMode;
     private Runnable onNavigateSettings;
+    private Consumer<Long> onOpenDeckLeeches;
 
     private final ToggleGroup filterToggleGroup = new ToggleGroup();
     private final List<ModeTileHandle> modeTiles = new ArrayList<>();
@@ -146,6 +147,7 @@ public class DeckDetailController implements RefreshableView {
     private boolean previewShuffled = false;
     private boolean previewMeaningFirst = false;
     private boolean ttsVoiceAvailable = false;
+    private int currentLeechCount = 0;
     private long loadGeneration = 0L;
     private long ttsRequestGeneration = 0L;
     private boolean listenersAttached = false;
@@ -166,6 +168,8 @@ public class DeckDetailController implements RefreshableView {
     private Label deckDetailLanguagePill;
     @FXML
     private Label deckDetailCardCountLabel;
+    @FXML
+    private Button deckDetailLeechChip;
     @FXML
     private Label deckDetailDescriptionLabel;
     @FXML
@@ -447,6 +451,24 @@ public class DeckDetailController implements RefreshableView {
     }
 
     /**
+     * Gắn hành động điều hướng sang Trình duyệt thẻ đã lọc sẵn các thẻ khó nhớ của bộ thẻ hiện tại.
+     *
+     * @param onOpenDeckLeeches hàm mở Trình duyệt thẻ theo mã bộ thẻ (có thể null)
+     */
+    public void setOnOpenDeckLeeches(Consumer<Long> onOpenDeckLeeches) {
+        this.onOpenDeckLeeches = onOpenDeckLeeches;
+    }
+
+    /**
+     * Trả về số lượng thẻ khó nhớ hiện có trong bộ thẻ (bao gồm cả thẻ tạm ngưng).
+     *
+     * @return số thẻ khó nhớ của bộ thẻ hiện tại
+     */
+    public int getCurrentLeechCount() {
+        return currentLeechCount;
+    }
+
+    /**
      * Trả về bộ thẻ hiện đang được hiển thị (phục vụ kiểm thử giao diện và kiểm tra trạng thái).
      *
      * @return bộ thẻ hiện tại hoặc null nếu chưa nạp xong
@@ -536,6 +558,15 @@ public class DeckDetailController implements RefreshableView {
         if (onNavigateBackToDecks != null) {
             onNavigateBackToDecks.run();
         }
+    }
+
+    @FXML
+    public void handleOpenDeckLeeches() {
+        if (currentDeck == null || currentDeck.id() == null || onOpenDeckLeeches == null) {
+            return;
+        }
+        stopTtsOffFxThread();
+        onOpenDeckLeeches.accept(currentDeck.id());
     }
 
     @FXML
@@ -1005,6 +1036,9 @@ public class DeckDetailController implements RefreshableView {
         deckDetailBulkEditButton.setGraphic(VectorIconHelper.createIcon(Icon.CARD_BROWSER, 14.0));
         deckDetailAddCardButton.setGraphic(VectorIconHelper.createIcon(Icon.PLUS, 14.0, "vector-icon-white"));
         deckDetailSettingsButton.setGraphic(VectorIconHelper.createIcon(Icon.SETTINGS, 14.0));
+        if (deckDetailLeechChip != null) {
+            MotionHelper.installTactileFeedback(deckDetailLeechChip);
+        }
         MotionHelper.installTactileFeedback(deckDetailBackButton);
         MotionHelper.installTactileFeedback(deckDetailBulkEditButton);
         MotionHelper.installTactileFeedback(deckDetailAddCardButton);
@@ -1344,6 +1378,7 @@ public class DeckDetailController implements RefreshableView {
                 hasVoice = voices != null && !voices.isEmpty();
             }
             DeckPracticeSummary summary = practiceSessionService.loadDeckPracticeSummary(deckId);
+            int leechCount = cardService.countLeechesByDeck(deckId);
             List<Card> cards = cardService.listCardsByDeck(deckId);
             List<DeckCardEntry> active = new ArrayList<>();
             for (Card card : cards) {
@@ -1354,7 +1389,7 @@ public class DeckDetailController implements RefreshableView {
                         .getOrDefault(card.id(), MasteryStatus.UNSTUDIED);
                 active.add(new DeckCardEntry(card, status));
             }
-            return new LoadedDeckSnapshot(deck, summary, List.copyOf(active), hasVoice);
+            return new LoadedDeckSnapshot(deck, summary, List.copyOf(active), hasVoice, leechCount);
         }, snapshot -> {
             if (generation != loadGeneration) {
                 return;
@@ -1372,6 +1407,7 @@ public class DeckDetailController implements RefreshableView {
         this.currentSummary = snapshot.summary();
         this.activeEntries = new ArrayList<>(snapshot.activeEntries());
         this.ttsVoiceAvailable = snapshot.ttsVoiceAvailable();
+        this.currentLeechCount = snapshot.leechCount();
 
         rebuildPreviewOrder(preferredPreviewCardId);
         renderHeader();
@@ -1418,6 +1454,10 @@ public class DeckDetailController implements RefreshableView {
             deckDetailLanguagePill.setVisible(false);
             deckDetailLanguagePill.setManaged(false);
             deckDetailCardCountLabel.setText("");
+            if (deckDetailLeechChip != null) {
+                deckDetailLeechChip.setVisible(false);
+                deckDetailLeechChip.setManaged(false);
+            }
             deckDetailDescriptionLabel.setVisible(false);
             deckDetailDescriptionLabel.setManaged(false);
             updateExportButtonState();
@@ -1438,6 +1478,19 @@ public class DeckDetailController implements RefreshableView {
 
         int activeCount = currentSummary == null ? activeEntries.size() : currentSummary.totalActiveCount();
         deckDetailCardCountLabel.setText(localizationManager.get("deckDetail.cardCount", activeCount));
+
+        if (deckDetailLeechChip != null) {
+            boolean hasLeeches = currentLeechCount > 0;
+            deckDetailLeechChip.setVisible(hasLeeches);
+            deckDetailLeechChip.setManaged(hasLeeches);
+            if (hasLeeches) {
+                deckDetailLeechChip.setText(currentLeechCount == 1
+                        ? localizationManager.get("leech.deckDetail.chipSingular")
+                        : localizationManager.get("leech.deckDetail.chip", currentLeechCount));
+                deckDetailLeechChip.setTooltip(new Tooltip(
+                        localizationManager.get("leech.deckDetail.chipTooltip")));
+            }
+        }
 
         String description = currentDeck.description();
         boolean hasDescription = description != null && !description.isBlank();
@@ -2194,7 +2247,8 @@ public class DeckDetailController implements RefreshableView {
             Deck deck,
             DeckPracticeSummary summary,
             List<DeckCardEntry> activeEntries,
-            boolean ttsVoiceAvailable
+            boolean ttsVoiceAvailable,
+            int leechCount
     ) {
     }
 

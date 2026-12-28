@@ -51,6 +51,8 @@ Never store the production database inside the installation directory or applica
 | learning_steps | TEXT | Serialized step configuration |
 | relearning_steps | TEXT | Serialized step configuration |
 | enable_fuzzing | INTEGER | Boolean |
+| leech_threshold | INTEGER | Lapses before flagging a card as a leech (0-99, 0 disables; default 8, added in V15) |
+| leech_action | TEXT | Action when leech triggers: `TAG_ONLY` or `SUSPEND` (default `TAG_ONLY`, added in V15) |
 
 Settings must be validated before persistence.
 
@@ -69,6 +71,8 @@ Settings must be validated before persistence.
 | extra_data | TEXT | Optional structured JSON |
 | notes | TEXT | Personal notes |
 | suspended | INTEGER | Suspension flag |
+| starred | INTEGER | Starred flag (0/1, added in V12) |
+| leech_flagged_at | TEXT | ISO-8601 UTC timestamp when flagged as a leech, nullable (added in V15) |
 | created_at | TEXT | Creation timestamp |
 | updated_at | TEXT | Modification timestamp |
 
@@ -217,6 +221,9 @@ ON cards(deck_id);
 CREATE INDEX idx_cards_type
 ON cards(card_type);
 
+CREATE INDEX idx_cards_deck_leech
+ON cards(deck_id, leech_flagged_at);
+
 -- Tạo chỉ mục tối ưu truy vấn lịch ôn tập FSRS-6
 CREATE INDEX idx_review_due
 ON review_states(due_at);
@@ -254,11 +261,13 @@ src/main/resources/db/migration/
     V12__add_starred_and_practice_tables.sql
     V13__add_deck_folders.sql
     V14__extend_practice_modes.sql
+    V15__add_leech_detection.sql
 ```
 
 Migration notes:
 
 * `V14__extend_practice_modes.sql` rebuilds `practice_sessions` via a temporary table (`practice_sessions_new`), explicit column-list copy, table swap, and recreation of all three indexes because SQLite does not support altering `CHECK` constraints in place. No foreign keys reference `practice_sessions`.
+* `V15__add_leech_detection.sql` adds `leech_threshold` (`DEFAULT 8`, `CHECK (leech_threshold BETWEEN 0 AND 99)`) and `leech_action` (`DEFAULT 'TAG_ONLY'`, `CHECK (leech_action IN ('TAG_ONLY', 'SUSPEND'))`) to `deck_settings`, adds nullable `leech_flagged_at` to `cards`, and creates `idx_cards_deck_leech` on `(deck_id, leech_flagged_at)`. Leech state is per-learner review metadata: it is reset to `NULL` on duplicated cards and is intentionally excluded from deck JSON exports.
 
 The actual migration sequence must match the implemented schema.
 

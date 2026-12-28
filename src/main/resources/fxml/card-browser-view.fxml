@@ -30,23 +30,28 @@
         <Button fx:id="newCardButton" styleClass="primary-button" onAction="#handleCreateCard"/>
     </HBox>
 
-    <HBox styleClass="toolbar-panel" spacing="8" alignment="CENTER_LEFT">
-        <TextField fx:id="searchField" HBox.hgrow="ALWAYS"/>
-        <ComboBox fx:id="deckFilterBox" prefWidth="162"/>
-        <ComboBox fx:id="typeFilterBox" prefWidth="142"/>
-        <ComboBox fx:id="levelFilterBox" minWidth="156" prefWidth="160"/>
-        <ComboBox fx:id="statusFilterBox" prefWidth="150"/>
-        <ToggleButton fx:id="starredOnlyToggleButton" styleClass="card-starred-filter-toggle" minWidth="-Infinity"/>
-    </HBox>
+    <VBox styleClass="toolbar-panel" spacing="8">
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <TextField fx:id="searchField" HBox.hgrow="ALWAYS"/>
+            <ToggleButton fx:id="starredOnlyToggleButton" styleClass="card-starred-filter-toggle" minWidth="-Infinity"/>
+            <ToggleButton fx:id="leechesOnlyToggleButton" styleClass="card-leech-filter-toggle" minWidth="-Infinity"/>
+        </HBox>
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <ComboBox fx:id="deckFilterBox" prefWidth="200" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+            <ComboBox fx:id="typeFilterBox" prefWidth="165"/>
+            <ComboBox fx:id="levelFilterBox" minWidth="160" prefWidth="170"/>
+            <ComboBox fx:id="statusFilterBox" prefWidth="165"/>
+        </HBox>
+    </VBox>
 
     <SplitPane fx:id="browserSplitPane" dividerPositions="0.67" styleClass="dictionary-split-pane" VBox.vgrow="ALWAYS">
         <TableView fx:id="cardsTable" minWidth="360">
             <columns>
-                <TableColumn fx:id="termColumn" minWidth="100" prefWidth="135"/>
-                <TableColumn fx:id="readingColumn" minWidth="95" prefWidth="125"/>
-                <TableColumn fx:id="meaningColumn" minWidth="135" prefWidth="195"/>
-                <TableColumn fx:id="levelColumn" minWidth="84" prefWidth="88"/>
-                <TableColumn fx:id="statusColumn" minWidth="124" prefWidth="136"/>
+                <TableColumn fx:id="termColumn" minWidth="100" prefWidth="102"/>
+                <TableColumn fx:id="readingColumn" minWidth="95" prefWidth="96"/>
+                <TableColumn fx:id="meaningColumn" minWidth="135" prefWidth="140"/>
+                <TableColumn fx:id="levelColumn" minWidth="84" prefWidth="84" maxWidth="84"/>
+                <TableColumn fx:id="statusColumn" minWidth="124" prefWidth="240"/>
             </columns>
         </TableView>
 
@@ -77,6 +82,12 @@
                     <Button fx:id="bulkUnstarButton" styleClass="secondary-button, compact-action-button"
                             HBox.hgrow="ALWAYS" minWidth="-Infinity" maxWidth="Infinity" snapToPixel="true"
                             onAction="#handleBulkUnstarSelected" visible="false" managed="false"/>
+                </HBox>
+                <!-- Thanh thao tác xóa cờ thẻ khó nhớ (hiện khi chọn ít nhất một thẻ khó nhớ) -->
+                <HBox fx:id="leechActionBar" spacing="8" snapToPixel="true" visible="false" managed="false">
+                    <Button fx:id="clearLeechButton" styleClass="secondary-button, compact-action-button"
+                            HBox.hgrow="ALWAYS" minWidth="-Infinity" maxWidth="Infinity" snapToPixel="true"
+                            onAction="#handleClearLeechSelected"/>
                 </HBox>
                 <Label fx:id="selectionCountLabel" styleClass="muted-label" wrapText="true"
                        maxWidth="Infinity" minHeight="-Infinity" visible="false" managed="false"/>

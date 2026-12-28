@@ -110,6 +110,8 @@ public class CardBrowserController implements RefreshableView {
     private boolean updatingResizePolicy = false;
     private boolean verticalScrollBarListenerBound = false;
     private Long pendingDeckFilterId;
+    private boolean pendingLeechesOnly = false;
+    private boolean clearLeechesOnNextRefresh = false;
 
     @FXML
     private Label titleLabel;
@@ -132,6 +134,8 @@ public class CardBrowserController implements RefreshableView {
     private ComboBox<String> statusFilterBox;
     @FXML
     private ToggleButton starredOnlyToggleButton;
+    @FXML
+    private ToggleButton leechesOnlyToggleButton;
 
     @FXML
     private Label selectionCountLabel;
@@ -147,6 +151,10 @@ public class CardBrowserController implements RefreshableView {
     private Button starCardButton;
     @FXML
     private Button bulkUnstarButton;
+    @FXML
+    private HBox leechActionBar;
+    @FXML
+    private Button clearLeechButton;
 
     @FXML
     private SplitPane browserSplitPane;
@@ -253,6 +261,21 @@ public class CardBrowserController implements RefreshableView {
      */
     public void selectDeckFilter(long deckId) {
         this.pendingDeckFilterId = deckId;
+        this.pendingLeechesOnly = false;
+        this.clearLeechesOnNextRefresh = true;
+        refresh();
+    }
+
+    /**
+     * Lọc danh sách thẻ theo một bộ thẻ cụ thể và bật sẵn bộ lọc Chỉ thẻ khó nhớ
+     * (dùng khi nhấp chip thẻ khó nhớ từ màn hình Chi tiết bộ thẻ).
+     *
+     * @param deckId mã bộ thẻ cần lọc thẻ khó nhớ
+     */
+    public void selectDeckLeechFilter(long deckId) {
+        this.pendingDeckFilterId = deckId;
+        this.pendingLeechesOnly = true;
+        this.clearLeechesOnNextRefresh = false;
         refresh();
     }
 
@@ -277,6 +300,14 @@ public class CardBrowserController implements RefreshableView {
         if (starredOnlyToggleButton != null) {
             updateStarredFilterGraphic(false);
             MotionHelper.installTactileFeedback(starredOnlyToggleButton);
+        }
+        if (leechesOnlyToggleButton != null) {
+            leechesOnlyToggleButton.setGraphic(VectorIconHelper.createIcon(Icon.FLAME, 13.0));
+            MotionHelper.installTactileFeedback(leechesOnlyToggleButton);
+        }
+        if (clearLeechButton != null) {
+            clearLeechButton.setGraphic(VectorIconHelper.createIcon(Icon.CLEAR, 13.0));
+            MotionHelper.installTactileFeedback(clearLeechButton);
         }
         MotionHelper.installTactileFeedback(newCardButton);
         bindLocalizedLabels();
@@ -437,6 +468,22 @@ public class CardBrowserController implements RefreshableView {
         applyStarredStateToSelection(selectedCards, false);
     }
 
+    @FXML
+    private void handleClearLeechSelected() {
+        List<Long> leechIds = cardsTable.getSelectionModel().getSelectedItems().stream()
+                .filter(card -> card != null && card.id() != null && card.isLeech())
+                .map(Card::id)
+                .toList();
+        if (leechIds.isEmpty()) {
+            return;
+        }
+        backgroundTaskExecutor.runAsyncVoid(
+                () -> cardService.clearLeechFlagsBatch(leechIds),
+                this::loadCards,
+                this::showError
+        );
+    }
+
     private void applyStarredStateToSelection(List<Card> selectedCards, boolean targetStarred) {
         if (selectedCards.size() == 1) {
             long cardId = selectedCards.getFirst().id();
@@ -518,6 +565,9 @@ public class CardBrowserController implements RefreshableView {
         Boolean starredFilter = (starredOnlyToggleButton != null && starredOnlyToggleButton.isSelected())
                 ? Boolean.TRUE
                 : null;
+        Boolean leechFilter = (leechesOnlyToggleButton != null && leechesOnlyToggleButton.isSelected())
+                ? Boolean.TRUE
+                : null;
         String levelValue = levelFilterBox.getValue();
 
         // Ghi nhớ các thẻ đang chọn để giữ nguyên vùng chọn sau khi nạp lại bảng (ví dụ sau khi gắn sao)
@@ -534,7 +584,8 @@ public class CardBrowserController implements RefreshableView {
         boolean filterByLanguage = appSettingsService != null;
 
         backgroundTaskExecutor.runAsync(() -> {
-            List<Card> rawCards = cardService.searchCards(deckId, query, cardType, suspendedFilter, starredFilter);
+            List<Card> rawCards = cardService.searchCards(
+                    deckId, query, cardType, suspendedFilter, starredFilter, leechFilter);
             if (filterByLanguage) {
                 rawCards = rawCards.stream()
                         .filter(c -> c.deckId() != null && allowedDeckIds.contains(c.deckId()))
@@ -619,6 +670,12 @@ public class CardBrowserController implements RefreshableView {
             Tooltip starredTooltip = new Tooltip();
             localizationManager.bindTooltip(starredTooltip, "cards.starred.filterTooltip");
             starredOnlyToggleButton.setTooltip(starredTooltip);
+        }
+        if (leechesOnlyToggleButton != null) {
+            localizationManager.bind(leechesOnlyToggleButton, "leech.browser.filterOnly");
+            Tooltip leechTooltip = new Tooltip();
+            localizationManager.bindTooltip(leechTooltip, "leech.browser.filterTooltip");
+            leechesOnlyToggleButton.setTooltip(leechTooltip);
         }
 
         localizationManager.bindColumn(termColumn, "cards.col.term");
@@ -744,6 +801,13 @@ public class CardBrowserController implements RefreshableView {
                 }
             });
         }
+        if (leechesOnlyToggleButton != null) {
+            leechesOnlyToggleButton.selectedProperty().addListener((obs, oldVal, newVal) -> {
+                if (!updatingDeckFilter) {
+                    loadCards();
+                }
+            });
+        }
     }
 
     private void updateStarredFilterGraphic(boolean selected) {
@@ -844,6 +908,19 @@ public class CardBrowserController implements RefreshableView {
             }
             deckFilterBox.setItems(FXCollections.observableArrayList(options));
             deckFilterBox.setValue(restored);
+            if (pendingLeechesOnly) {
+                pendingLeechesOnly = false;
+                if (leechesOnlyToggleButton != null) {
+                    leechesOnlyToggleButton.setSelected(true);
+                }
+                // Đặt bộ lọc trạng thái về Tất cả để hiện đủ cả thẻ khó nhớ đang hoạt động lẫn đã tạm ngưng
+                statusFilterBox.setValue(FILTER_ALL);
+            } else if (clearLeechesOnNextRefresh) {
+                clearLeechesOnNextRefresh = false;
+                if (leechesOnlyToggleButton != null) {
+                    leechesOnlyToggleButton.setSelected(false);
+                }
+            }
         } finally {
             updatingDeckFilter = false;
         }
@@ -911,6 +988,34 @@ public class CardBrowserController implements RefreshableView {
                 cell.getValue().level() == null ? "-" : cell.getValue().level().code()));
         statusColumn.setCellValueFactory(cell -> new SimpleStringProperty(
                 localizationManager.get(cell.getValue().suspended() ? "common.suspended" : "common.active")));
+        // Giữ nguyên văn bản trạng thái (Đang hoạt động / Tạm ngưng) và gắn thêm chip Khó nhớ khi thẻ bị gắn cờ leech
+        statusColumn.setCellFactory(col -> new TableCell<>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                    setGraphic(null);
+                    return;
+                }
+                setText(item);
+                int rowIndex = getIndex();
+                Card rowCard = (getTableView() != null
+                        && rowIndex >= 0
+                        && rowIndex < getTableView().getItems().size())
+                        ? getTableView().getItems().get(rowIndex)
+                        : null;
+                if (rowCard != null && rowCard.isLeech()) {
+                    Label chip = new Label(localizationManager.get("leech.badge"));
+                    chip.getStyleClass().add("badge-leech-compact");
+                    setGraphic(chip);
+                    setContentDisplay(ContentDisplay.RIGHT);
+                    setGraphicTextGap(6.0);
+                } else {
+                    setGraphic(null);
+                }
+            }
+        });
 
         cardsTable.getSelectionModel().getSelectedItems().addListener(
                 (ListChangeListener<Card>) change -> updateSelectionState());
@@ -1022,9 +1127,26 @@ public class CardBrowserController implements RefreshableView {
                 allSuspended ? Icon.CHECK : Icon.PAUSE, 14.0));
 
         updateStarActionControls(selectedItems);
+        updateLeechActionControls(selectedItems);
 
         SakuraHoverEffectHelper.scheduleScrollPaneMinWidthSync(
                 previewScrollPane, previewPane, PREVIEW_MIN_WIDTH_FLOOR);
+    }
+
+    private void updateLeechActionControls(List<Card> selectedItems) {
+        if (leechActionBar == null || clearLeechButton == null) {
+            return;
+        }
+        long leechCount = selectedItems.stream().filter(Card::isLeech).count();
+        boolean hasLeech = leechCount > 0;
+        leechActionBar.setVisible(hasLeech);
+        leechActionBar.setManaged(hasLeech);
+        clearLeechButton.setDisable(!hasLeech);
+        if (hasLeech) {
+            clearLeechButton.setText(leechCount == 1
+                    ? localizationManager.get("leech.browser.clearAction")
+                    : localizationManager.get("leech.browser.clearSelected", leechCount));
+        }
     }
 
     private void updateStarActionControls(List<Card> selectedItems) {
@@ -1123,6 +1245,12 @@ public class CardBrowserController implements RefreshableView {
             starredBadge.getStyleClass().addAll("badge", "badge-starred");
             starredBadge.setGraphic(VectorIconHelper.createIcon(Icon.STAR_SOLID, 11.0, "vector-icon-star-filled"));
             badges.getChildren().add(starredBadge);
+        }
+        if (card.isLeech()) {
+            Label leechBadge = new Label(localizationManager.get("leech.badge"));
+            leechBadge.setId("previewLeechBadge");
+            leechBadge.getStyleClass().addAll("badge", "badge-leech");
+            badges.getChildren().add(leechBadge);
         }
 
         previewContentBox.getChildren().addAll(termLabel, badges);

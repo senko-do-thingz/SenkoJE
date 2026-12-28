@@ -76,7 +76,8 @@ public class SqliteCardRepository implements CardRepository {
                     card.suspended(),
                     card.starred(),
                     card.createdAt(),
-                    card.updatedAt()
+                    card.updatedAt(),
+                    card.leechFlaggedAt()
             );
         });
     }
@@ -85,7 +86,7 @@ public class SqliteCardRepository implements CardRepository {
     public Optional<Card> findById(long cardId) {
         String sql = """
                 SELECT id, deck_id, card_type, term, reading, meaning, part_of_speech,
-                       level, extra_data, notes, suspended, starred, created_at, updated_at
+                       level, extra_data, notes, suspended, starred, leech_flagged_at, created_at, updated_at
                 FROM cards
                 WHERE id = ?
                 """;
@@ -106,7 +107,7 @@ public class SqliteCardRepository implements CardRepository {
     public List<Card> findByDeckId(long deckId) {
         String sql = """
                 SELECT id, deck_id, card_type, term, reading, meaning, part_of_speech,
-                       level, extra_data, notes, suspended, starred, created_at, updated_at
+                       level, extra_data, notes, suspended, starred, leech_flagged_at, created_at, updated_at
                 FROM cards
                 WHERE deck_id = ?
                 ORDER BY id ASC
@@ -127,14 +128,26 @@ public class SqliteCardRepository implements CardRepository {
 
     @Override
     public List<Card> search(Long deckId, String query, CardType cardType, Boolean suspended) {
-        return search(deckId, query, cardType, suspended, null);
+        return search(deckId, query, cardType, suspended, null, null);
     }
 
     @Override
     public List<Card> search(Long deckId, String query, CardType cardType, Boolean suspended, Boolean starred) {
+        return search(deckId, query, cardType, suspended, starred, null);
+    }
+
+    @Override
+    public List<Card> search(
+            Long deckId,
+            String query,
+            CardType cardType,
+            Boolean suspended,
+            Boolean starred,
+            Boolean leechOnly
+    ) {
         StringBuilder sql = new StringBuilder("""
                 SELECT id, deck_id, card_type, term, reading, meaning, part_of_speech,
-                       level, extra_data, notes, suspended, starred, created_at, updated_at
+                       level, extra_data, notes, suspended, starred, leech_flagged_at, created_at, updated_at
                 FROM cards
                 WHERE 1 = 1
                 """);
@@ -167,6 +180,9 @@ public class SqliteCardRepository implements CardRepository {
             sql.append(" AND starred = ?");
             params.add(starred ? 1 : 0);
         }
+        if (leechOnly != null) {
+            sql.append(leechOnly ? " AND leech_flagged_at IS NOT NULL" : " AND leech_flagged_at IS NULL");
+        }
         sql.append(" ORDER BY id ASC");
 
         return transactionExecutor.executeRead("search cards", connection -> {
@@ -195,7 +211,7 @@ public class SqliteCardRepository implements CardRepository {
         String sql = """
                 UPDATE cards
                 SET deck_id = ?, card_type = ?, term = ?, reading = ?, meaning = ?, part_of_speech = ?,
-                    level = ?, extra_data = ?, notes = ?, suspended = ?, starred = ?, updated_at = ?
+                    level = ?, extra_data = ?, notes = ?, suspended = ?, starred = ?, leech_flagged_at = ?, updated_at = ?
                 WHERE id = ?
                 """;
         return transactionExecutor.executeInTransaction("update card", connection -> {
@@ -211,8 +227,9 @@ public class SqliteCardRepository implements CardRepository {
                 setNullableString(ps, 9, card.notes());
                 ps.setInt(10, card.suspended() ? 1 : 0);
                 ps.setInt(11, card.starred() ? 1 : 0);
-                ps.setString(12, card.updatedAt().toString());
-                ps.setLong(13, card.id());
+                setNullableString(ps, 12, card.leechFlaggedAt().map(Instant::toString).orElse(null));
+                ps.setString(13, card.updatedAt().toString());
+                ps.setLong(14, card.id());
                 int updated = ps.executeUpdate();
                 if (updated == 0) {
                     throw new PersistenceException("Card not found for update: " + card.id());
@@ -225,15 +242,46 @@ public class SqliteCardRepository implements CardRepository {
     @Override
     public boolean setSuspended(long cardId, boolean suspended, Instant updatedAt) {
         Objects.requireNonNull(updatedAt, "updatedAt must not be null");
+        return transactionExecutor.executeInTransaction(
+                "update card suspended flag",
+                connection -> setSuspended(connection, cardId, suspended, updatedAt)
+        );
+    }
+
+    // Phương thức trợ giúp dùng chung trên kết nối giao dịch hiện có cho cả suspend trực tiếp và giao dịch ôn tập
+    static boolean setSuspended(
+            Connection connection,
+            long cardId,
+            boolean suspended,
+            Instant updatedAt
+    ) throws SQLException {
         String sql = "UPDATE cards SET suspended = ?, updated_at = ? WHERE id = ?";
-        return transactionExecutor.executeInTransaction("update card suspended flag", connection -> {
-            try (PreparedStatement ps = connection.prepareStatement(sql)) {
-                ps.setInt(1, suspended ? 1 : 0);
-                ps.setString(2, updatedAt.toString());
-                ps.setLong(3, cardId);
-                return ps.executeUpdate() > 0;
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setInt(1, suspended ? 1 : 0);
+            ps.setString(2, updatedAt.toString());
+            ps.setLong(3, cardId);
+            return ps.executeUpdate() > 0;
+        }
+    }
+
+    // Cập nhật dấu thời gian thẻ khó nhớ trên kết nối giao dịch hiện có
+    static boolean setLeechFlaggedAt(
+            Connection connection,
+            long cardId,
+            Instant leechFlaggedAt,
+            Instant updatedAt
+    ) throws SQLException {
+        String sql = "UPDATE cards SET leech_flagged_at = ?, updated_at = ? WHERE id = ?";
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            if (leechFlaggedAt == null) {
+                ps.setNull(1, Types.VARCHAR);
+            } else {
+                ps.setString(1, leechFlaggedAt.toString());
             }
-        });
+            ps.setString(2, updatedAt.toString());
+            ps.setLong(3, cardId);
+            return ps.executeUpdate() > 0;
+        }
     }
 
     @Override
@@ -280,6 +328,58 @@ public class SqliteCardRepository implements CardRepository {
                 }
             }
             return updatedTotal;
+        });
+    }
+
+    @Override
+    public boolean clearLeechFlag(long cardId, Instant updatedAt) {
+        Objects.requireNonNull(updatedAt, "updatedAt must not be null");
+        return transactionExecutor.executeInTransaction(
+                "clear card leech flag",
+                connection -> setLeechFlaggedAt(connection, cardId, null, updatedAt)
+        );
+    }
+
+    @Override
+    public int clearLeechFlagsBatch(List<Long> cardIds, Instant updatedAt) {
+        Objects.requireNonNull(updatedAt, "updatedAt must not be null");
+        if (cardIds == null || cardIds.isEmpty()) {
+            return 0;
+        }
+        Set<Long> uniqueIds = new LinkedHashSet<>();
+        for (Long cardId : cardIds) {
+            if (cardId != null) {
+                uniqueIds.add(cardId);
+            }
+        }
+        if (uniqueIds.isEmpty()) {
+            return 0;
+        }
+        String sql = "UPDATE cards SET leech_flagged_at = NULL, updated_at = ? WHERE id = ? AND leech_flagged_at IS NOT NULL";
+        return transactionExecutor.executeInTransaction("batch clear card leech flags", connection -> {
+            int updatedTotal = 0;
+            String timestamp = updatedAt.toString();
+            try (PreparedStatement ps = connection.prepareStatement(sql)) {
+                for (Long cardId : uniqueIds) {
+                    ps.setString(1, timestamp);
+                    ps.setLong(2, cardId);
+                    updatedTotal += ps.executeUpdate();
+                }
+            }
+            return updatedTotal;
+        });
+    }
+
+    @Override
+    public int countLeechesByDeckId(long deckId) {
+        String sql = "SELECT COUNT(*) FROM cards WHERE deck_id = ? AND leech_flagged_at IS NOT NULL";
+        return transactionExecutor.executeRead("count leech cards by deck id", connection -> {
+            try (PreparedStatement ps = connection.prepareStatement(sql)) {
+                ps.setLong(1, deckId);
+                try (ResultSet rs = ps.executeQuery()) {
+                    return rs.next() ? rs.getInt(1) : 0;
+                }
+            }
         });
     }
 
@@ -446,9 +546,9 @@ public class SqliteCardRepository implements CardRepository {
         String sql = """
                 INSERT INTO cards (
                     deck_id, card_type, term, reading, meaning, part_of_speech, level,
-                    extra_data, notes, suspended, starred, created_at, updated_at
+                    extra_data, notes, suspended, starred, leech_flagged_at, created_at, updated_at
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """;
         try (PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setLong(1, card.deckId());
@@ -462,8 +562,9 @@ public class SqliteCardRepository implements CardRepository {
             setNullableString(ps, 9, card.notes());
             ps.setInt(10, card.suspended() ? 1 : 0);
             ps.setInt(11, card.starred() ? 1 : 0);
-            ps.setString(12, card.createdAt().toString());
-            ps.setString(13, card.updatedAt().toString());
+            setNullableString(ps, 12, card.leechFlaggedAt().map(Instant::toString).orElse(null));
+            ps.setString(13, card.createdAt().toString());
+            ps.setString(14, card.updatedAt().toString());
             ps.executeUpdate();
             try (ResultSet keys = ps.getGeneratedKeys()) {
                 if (!keys.next()) {
@@ -582,6 +683,10 @@ public class SqliteCardRepository implements CardRepository {
 
     private Card mapCard(ResultSet rs) throws SQLException {
         String levelCode = rs.getString("level");
+        String leechRaw = rs.getString("leech_flagged_at");
+        Optional<Instant> leechFlaggedAt = (leechRaw == null || leechRaw.isBlank())
+                ? Optional.empty()
+                : Optional.of(Instant.parse(leechRaw));
         return new Card(
                 rs.getLong("id"),
                 rs.getLong("deck_id"),
@@ -596,7 +701,8 @@ public class SqliteCardRepository implements CardRepository {
                 rs.getInt("suspended") == 1,
                 rs.getInt("starred") == 1,
                 Instant.parse(rs.getString("created_at")),
-                Instant.parse(rs.getString("updated_at"))
+                Instant.parse(rs.getString("updated_at")),
+                leechFlaggedAt
         );
     }
 

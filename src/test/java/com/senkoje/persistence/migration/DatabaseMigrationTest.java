@@ -35,13 +35,14 @@ class DatabaseMigrationTest {
 
         MigrateResult result = migrator.migrate();
         assertTrue(result.success);
-        assertEquals(14, result.migrationsExecuted);
-        assertEquals("14", result.targetSchemaVersion);
+        assertEquals(15, result.migrationsExecuted);
+        assertEquals("15", result.targetSchemaVersion);
 
         Set<String> tables = new HashSet<>();
         Set<String> indexes = new HashSet<>();
         Set<String> kanjiCacheColumns = new HashSet<>();
         Set<String> cardsColumns = new HashSet<>();
+        Set<String> deckSettingsColumns = new HashSet<>();
         try (Connection connection = manager.openConnection();
              Statement statement = connection.createStatement()) {
             try (ResultSet rs = statement.executeQuery(
@@ -66,10 +67,17 @@ class DatabaseMigrationTest {
                     cardsColumns.add(rs.getString("name"));
                 }
             }
+            try (ResultSet rs = statement.executeQuery("PRAGMA table_info(deck_settings)")) {
+                while (rs.next()) {
+                    deckSettingsColumns.add(rs.getString("name"));
+                }
+            }
         }
 
-        // Xác minh cột starred từ V12 đã có trong bảng cards
+        // Xác minh cột starred từ V12 và leech_flagged_at từ V15 đã có trong bảng cards
         assertTrue(cardsColumns.contains("starred"));
+        assertTrue(cardsColumns.contains("leech_flagged_at"));
+        assertTrue(deckSettingsColumns.containsAll(Set.of("leech_threshold", "leech_action")));
 
         // Xác minh 6 cột mở rộng của V11 đã có đầy đủ trong bảng kanji_cache
         assertTrue(kanjiCacheColumns.containsAll(Set.of(
@@ -110,6 +118,7 @@ class DatabaseMigrationTest {
                 "idx_cards_deck_id",
                 "idx_cards_type",
                 "idx_cards_deck_starred",
+                "idx_cards_deck_leech",
                 "idx_review_due",
                 "idx_review_state",
                 "idx_review_logs_card_date",
@@ -379,6 +388,56 @@ class DatabaseMigrationTest {
                 assertEquals("CONJUGATION", rs.getString("study_mode"));
                 assertEquals("DICTIONARY_TO_FORM", rs.getString("prompt_direction"));
             }
+        }
+    }
+
+    @Test
+    void shouldEnforceV15LeechDetectionDefaultsIndexAndCheckConstraints() throws SQLException {
+        SqliteConnectionManager manager = new SqliteConnectionManager(tempDir.resolve("leech-v15.db"));
+        new DatabaseMigrator(manager).migrate();
+
+        try (Connection connection = manager.openConnection();
+             Statement statement = connection.createStatement()) {
+            statement.execute("""
+                    INSERT INTO decks (id, title, target_language, definition_language, level, created_at, updated_at)
+                    VALUES (1, 'N5 Core', 'JA', 'vi', 'N5', '2026-01-01T00:00:00Z', '2026-01-01T00:00:00Z')
+                    """);
+            statement.execute("""
+                    INSERT INTO deck_settings (deck_id, desired_retention, maximum_interval, new_cards_per_day,
+                                               maximum_reviews_per_day, learning_steps, relearning_steps, enable_fuzzing)
+                    VALUES (1, 0.90, 36500, 20, 200, '1m,10m', '10m', 1)
+                    """);
+            statement.execute("""
+                    INSERT INTO cards (id, deck_id, card_type, term, meaning, suspended, created_at, updated_at)
+                    VALUES (10, 1, 'VOCABULARY', '食べる', 'ăn', 0, '2026-01-01T00:00:00Z', '2026-01-01T00:00:00Z')
+                    """);
+
+            // Xác minh giá trị mặc định của V15: leech_threshold = 8, leech_action = TAG_ONLY, leech_flagged_at = NULL
+            try (ResultSet rs = statement.executeQuery(
+                    "SELECT leech_threshold, leech_action FROM deck_settings WHERE deck_id = 1")) {
+                assertTrue(rs.next());
+                assertEquals(8, rs.getInt("leech_threshold"));
+                assertEquals("TAG_ONLY", rs.getString("leech_action"));
+            }
+            try (ResultSet rs = statement.executeQuery("SELECT leech_flagged_at FROM cards WHERE id = 10")) {
+                assertTrue(rs.next());
+                assertNull(rs.getString("leech_flagged_at"));
+            }
+            assertEquals(List.of("deck_id", "leech_flagged_at"),
+                    listIndexColumns(connection, "idx_cards_deck_leech"));
+
+            // Xác minh ràng buộc CHECK từ chối leech_threshold ngoài [0, 99] và leech_action không hợp lệ
+            assertThrows(SQLException.class, () -> statement.execute(
+                    "UPDATE deck_settings SET leech_threshold = -1 WHERE deck_id = 1"));
+            assertThrows(SQLException.class, () -> statement.execute(
+                    "UPDATE deck_settings SET leech_threshold = 100 WHERE deck_id = 1"));
+            assertThrows(SQLException.class, () -> statement.execute(
+                    "UPDATE deck_settings SET leech_action = 'DELETE' WHERE deck_id = 1"));
+
+            // Chấp nhận giá trị biên hợp lệ 0, 99 và hành động SUSPEND
+            statement.execute("UPDATE deck_settings SET leech_threshold = 0, leech_action = 'SUSPEND' WHERE deck_id = 1");
+            statement.execute("UPDATE deck_settings SET leech_threshold = 99 WHERE deck_id = 1");
+            statement.execute("UPDATE cards SET leech_flagged_at = '2026-01-05T10:00:00Z' WHERE id = 10");
         }
     }
 

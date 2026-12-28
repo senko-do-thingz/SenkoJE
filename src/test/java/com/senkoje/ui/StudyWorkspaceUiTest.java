@@ -8,15 +8,23 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.senkoje.app.ApplicationContainer;
 import com.senkoje.application.dto.CardExtraData;
 import com.senkoje.application.mapper.CardExtraDataCodec;
+import com.senkoje.domain.model.Card;
+import com.senkoje.domain.model.CardState;
 import com.senkoje.domain.model.CardType;
 import com.senkoje.domain.model.Deck;
+import com.senkoje.domain.model.DeckSettings;
 import com.senkoje.domain.model.DefinitionLanguage;
+import com.senkoje.domain.model.LeechAction;
 import com.senkoje.domain.model.ProficiencyLevel;
+import com.senkoje.domain.model.ReviewState;
 import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.infrastructure.config.AppDataPathResolver;
+import com.senkoje.presentation.controller.DeckSettingsDialog;
 import com.senkoje.presentation.controller.StudyWorkspaceController;
 import java.nio.file.Path;
 import java.time.Clock;
+import java.time.Duration;
+import java.time.Instant;
 import java.util.List;
 import java.util.concurrent.Callable;
 import java.util.concurrent.CountDownLatch;
@@ -27,10 +35,14 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
+import javafx.scene.control.Spinner;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.HBox;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -213,6 +225,109 @@ class StudyWorkspaceUiTest {
             waitUntil(() -> runOnFxThread(() -> controller.getCurrentSnapshot() != null
                     && controller.getCurrentSnapshot().isCompleted()));
             assertEquals(1, controller.getCurrentSnapshot().completedReviews());
+        }
+    }
+
+    @Test
+    void shouldShowLeechBannerWithActualReviewedCardAndDeckSettingsControls(@TempDir Path tempDir) throws Exception {
+        Path dbPath = tempDir.resolve("study-leech-banner-ui.db");
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                dbPath,
+                new AppDataPathResolver(),
+                Clock.system(ApplicationContainer.DEFAULT_TIMEZONE)
+        )) {
+            Deck deck = container.getDeckService().createDeck(
+                    "Leech Study Deck", TargetLanguage.JA, DefinitionLanguage.VI, ProficiencyLevel.JLPT_N3, "Core");
+            DeckSettings custom = new DeckSettings(
+                    deck.id(), 0.90, 36500, 20, 200, "1m,10m", "10m", false, 2, LeechAction.SUSPEND);
+            container.getDeckService().updateDeckSettings(custom);
+
+            Card leechCard = container.getCardService().createCard(
+                    deck.id(), CardType.VOCABULARY, "憂鬱", "ゆううつ", "u sầu, chán nản",
+                    "na-adj", ProficiencyLevel.JLPT_N1, null, null, List.of(), List.of());
+            Instant now = container.getClock().instant();
+            Instant past = now.minus(Duration.ofDays(3));
+            container.getReviewStateRepository().save(new ReviewState(
+                    leechCard.id(), CardState.REVIEW, 4.0, 6.0, null,
+                    now.minus(Duration.ofHours(1)), past, 3.0, 2.0, 3, 1, past));
+
+            // Kiểm tra DeckSettingsDialog hiển thị đúng Spinner ngưỡng leech và ComboBox hành động leech
+            runOnFxThread(() -> {
+                container.getLocalizationManager().setLanguage("en");
+                Dialog<DeckSettings> dialog = DeckSettingsDialog.createDialog(
+                        null, deck, custom, container.getLocalizationManager(), container.getThemeManager());
+                dialog.getDialogPane().applyCss();
+                dialog.getDialogPane().layout();
+                @SuppressWarnings("unchecked")
+                Spinner<Integer> spinner = (Spinner<Integer>) dialog.getDialogPane().lookup("#leechThresholdSpinner");
+                @SuppressWarnings("unchecked")
+                ComboBox<LeechAction> combo = (ComboBox<LeechAction>) dialog.getDialogPane().lookup("#leechActionComboBox");
+                assertNotNull(spinner);
+                assertNotNull(combo);
+                assertEquals(2, spinner.getValue());
+                assertEquals(LeechAction.SUSPEND, combo.getValue());
+                return null;
+            });
+
+            StudyWorkspaceController controller = new StudyWorkspaceController(
+                    container.getStudySessionService(),
+                    container.getDeckService(),
+                    container.getAppSettingsService(),
+                    container.getLocalizationManager(),
+                    container.getThemeManager(),
+                    container.getBackgroundTaskExecutor(),
+                    () -> {
+                    }
+            );
+            controller.setCardService(container.getCardService());
+
+            Scene scene = runOnFxThread(() -> {
+                FXMLLoader loader = new FXMLLoader(
+                        StudyWorkspaceController.class.getResource("/fxml/study-workspace-view.fxml"));
+                loader.setControllerFactory(type -> controller);
+                Parent root = loader.load();
+                Scene createdScene = new Scene(root, 1000, 720);
+                container.getThemeManager().registerScene(createdScene);
+                controller.startStudyForDeck(deck.id());
+                return createdScene;
+            });
+
+            waitUntil(() -> runOnFxThread(() -> controller.getCurrentSnapshot() != null
+                    && !controller.getCurrentSnapshot().isCompleted()));
+
+            // Lật thẻ và chấm Again -> chạm ngưỡng leech (lapses = 2), tạm ngưng và hiện biểu ngữ dù phiên vừa kết thúc
+            runOnFxThread(() -> {
+                controller.handleRevealAnswer();
+                scene.getRoot().fireEvent(new KeyEvent(
+                        KeyEvent.KEY_PRESSED, "1", "1", KeyCode.DIGIT1, false, false, false, false));
+                return null;
+            });
+
+            waitUntil(() -> runOnFxThread(() -> controller.getCurrentSnapshot() != null
+                    && controller.getCurrentSnapshot().isCompleted()));
+
+            runOnFxThread(() -> {
+                Parent root = scene.getRoot();
+                root.applyCss();
+                root.layout();
+                HBox banner = (HBox) root.lookup("#leechBannerBox");
+                Label bannerLabel = (Label) root.lookup("#leechBannerLabel");
+                Button editButton = (Button) root.lookup("#leechEditCardButton");
+                Button dismissButton = (Button) root.lookup("#leechDismissButton");
+
+                assertNotNull(banner);
+                assertTrue(banner.isVisible(), "Leech banner must remain visible on session completion");
+                assertEquals(leechCard.id(), controller.getFsrsStudyPaneController().getLeechBannerCardId());
+                assertTrue(bannerLabel.getText().contains("憂鬱"));
+                assertTrue(bannerLabel.getText().toLowerCase().contains("suspended"));
+                assertTrue(editButton.isVisible());
+                assertTrue(dismissButton.isVisible());
+
+                // Nhấn Dismiss ẩn biểu ngữ cleanly
+                dismissButton.fire();
+                assertFalse(banner.isVisible());
+                return null;
+            });
         }
     }
 

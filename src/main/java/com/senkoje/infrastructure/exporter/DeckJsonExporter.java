@@ -175,6 +175,7 @@ public class DeckJsonExporter {
                 ));
             }
 
+            // Không xuất trạng thái thẻ khó nhớ (leechFlaggedAt) ra JSON vì đây là tiến độ ôn tập cá nhân của từng người học
             cardItems.add(new DeckExportPackage.CardItem(
                     card.term(),
                     card.reading(),

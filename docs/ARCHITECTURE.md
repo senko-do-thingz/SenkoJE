@@ -204,6 +204,7 @@ Responsible for:
 * Managing transactions.
 * Calling domain services.
 * Mapping domain results to presentation models.
+* Computing dashboard analytics (`AnalyticsService`) and FSRS-6 learning statistics (`StatisticsService`).
 
 #### Domain Layer
 
@@ -213,6 +214,7 @@ Responsible for:
 * Learning rules.
 * FSRS scheduling.
 * Review state transitions.
+* Pure FSRS-6 statistics records and calculators (`com.senkoje.domain.statistics`: due forecast, true retention summary, stability/difficulty/retrievability histograms, maturity breakdown, and review activity).
 * Japanese verb and adjective conjugation rules (`com.senkoje.domain.conjugation`, pure JDK with a `WordClassResolver` port).
 * Card validation.
 * Deck configuration rules.
@@ -313,6 +315,7 @@ SenkoJE/
 |   |   |       |   +-- model/
 |   |   |       |   +-- service/
 |   |   |       |   +-- fsrs/
+|   |   |       |   +-- statistics/
 |   |   |       |   +-- conjugation/
 |   |   |       |   +-- kanji/
 |   |   |       |   +-- practice/

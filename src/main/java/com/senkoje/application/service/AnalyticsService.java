@@ -145,9 +145,9 @@ public class AnalyticsService {
     public DashboardSummary getDashboardSummary(Instant asOf, TargetLanguage languageFilter) {
         Objects.requireNonNull(asOf, "asOf must not be null");
         ZoneId zone = clock.getZone();
-        LocalDate today = asOf.atZone(zone).toLocalDate();
-        Instant todayStart = today.atStartOfDay(zone).toInstant();
-        Instant todayEndExclusive = today.plusDays(1).atStartOfDay(zone).toInstant();
+        LocalDate today = localDateOf(asOf, zone);
+        Instant todayStart = startOfLocalDay(today, zone);
+        Instant todayEndExclusive = endOfLocalDayExclusive(today, zone);
         Instant todayEndInclusive = todayEndExclusive.minusNanos(1);
 
         List<Deck> allDecks = deckRepository.findAll().stream()
@@ -180,7 +180,7 @@ public class AnalyticsService {
 
         // Đọc toàn bộ nhật ký ôn tập trong 365 ngày gần nhất một lần duy nhất (lọc theo ngôn ngữ nếu có)
         LocalDate lookbackStartDate = today.minusDays(STREAK_LOOKBACK_DAYS - 1L);
-        Instant lookbackStart = lookbackStartDate.atStartOfDay(zone).toInstant();
+        Instant lookbackStart = startOfLocalDay(lookbackStartDate, zone);
         List<ReviewLog> recentLogs = languageFilter == null
                 ? reviewLogRepository.findByReviewedAtBetween(lookbackStart, todayEndInclusive)
                 : reviewLogRepository.findByReviewedAtBetweenAndLanguage(
@@ -298,6 +298,45 @@ public class AnalyticsService {
                 List.copyOf(heatmapDays),
                 recentSessions
         );
+    }
+
+    /**
+     * Chuyển đổi một mốc thời gian sang ngày địa phương theo múi giờ chuẩn của dịch vụ.
+     *
+     * @param instant mốc thời gian cần chuyển đổi
+     * @param zone múi giờ địa phương
+     * @return ngày địa phương tương ứng
+     */
+    public static LocalDate localDateOf(Instant instant, ZoneId zone) {
+        Objects.requireNonNull(instant, "instant must not be null");
+        Objects.requireNonNull(zone, "zone must not be null");
+        return instant.atZone(zone).toLocalDate();
+    }
+
+    /**
+     * Tính mốc bắt đầu (bao gồm) của một ngày địa phương theo múi giờ chỉ định.
+     *
+     * @param date ngày địa phương
+     * @param zone múi giờ địa phương
+     * @return mốc Instant bắt đầu ngày (00:00 địa phương)
+     */
+    public static Instant startOfLocalDay(LocalDate date, ZoneId zone) {
+        Objects.requireNonNull(date, "date must not be null");
+        Objects.requireNonNull(zone, "zone must not be null");
+        return date.atStartOfDay(zone).toInstant();
+    }
+
+    /**
+     * Tính mốc kết thúc (loại trừ) của một ngày địa phương theo múi giờ chỉ định.
+     *
+     * @param date ngày địa phương
+     * @param zone múi giờ địa phương
+     * @return mốc Instant bắt đầu ngày kế tiếp (00:00 địa phương hôm sau)
+     */
+    public static Instant endOfLocalDayExclusive(LocalDate date, ZoneId zone) {
+        Objects.requireNonNull(date, "date must not be null");
+        Objects.requireNonNull(zone, "zone must not be null");
+        return date.plusDays(1).atStartOfDay(zone).toInstant();
     }
 
     private int calculateStreakDays(LocalDate today, Map<LocalDate, Integer> dailyActivityCounts) {

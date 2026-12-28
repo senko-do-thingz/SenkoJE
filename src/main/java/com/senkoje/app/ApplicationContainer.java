@@ -11,6 +11,7 @@ import com.senkoje.application.service.KanjiLookupService;
 import com.senkoje.application.service.PracticeSessionService;
 import com.senkoje.application.service.RadicalService;
 import com.senkoje.application.service.ReviewService;
+import com.senkoje.application.service.StatisticsService;
 import com.senkoje.application.service.StudySessionService;
 import com.senkoje.domain.conjugation.WordClassResolver;
 import com.senkoje.domain.fsrs.FsrsParameters;
@@ -30,6 +31,7 @@ import com.senkoje.domain.repository.RadicalProgressRepository;
 import com.senkoje.domain.repository.ReviewLogRepository;
 import com.senkoje.domain.repository.ReviewStateRepository;
 import com.senkoje.domain.repository.ReviewTransactionRepository;
+import com.senkoje.domain.repository.StatisticsRepository;
 import com.senkoje.domain.repository.StudySessionRepository;
 import com.senkoje.domain.service.CardValidator;
 import com.senkoje.domain.service.DeckSettingsValidator;
@@ -72,6 +74,7 @@ import com.senkoje.persistence.repository.SqliteRadicalProgressRepository;
 import com.senkoje.persistence.repository.SqliteReviewLogRepository;
 import com.senkoje.persistence.repository.SqliteReviewStateRepository;
 import com.senkoje.persistence.repository.SqliteReviewTransactionRepository;
+import com.senkoje.persistence.repository.SqliteStatisticsRepository;
 import com.senkoje.persistence.repository.SqliteStudySessionRepository;
 import com.senkoje.persistence.sqlite.SqliteConnectionManager;
 import com.senkoje.presentation.i18n.LocalizationManager;
@@ -103,6 +106,7 @@ public class ApplicationContainer implements AutoCloseable {
     private final ReviewLogRepository reviewLogRepository;
     private final ReviewTransactionRepository reviewTransactionRepository;
     private final StudySessionRepository studySessionRepository;
+    private final StatisticsRepository statisticsRepository;
     private final AppSettingRepository appSettingRepository;
     private final KanjiCacheRepository kanjiCacheRepository;
     private final DictionaryRepository dictionaryRepository;
@@ -122,6 +126,7 @@ public class ApplicationContainer implements AutoCloseable {
     private final ReadingNormalizer readingNormalizer;
     private final PracticeSessionService practiceSessionService;
     private final AnalyticsService analyticsService;
+    private final StatisticsService statisticsService;
     private final OfflineKanjiDatasetService offlineKanjiDatasetService;
     private final OnlineKanjiApiClient onlineKanjiApiClient;
     private final KanjiLookupService kanjiLookupService;
@@ -196,6 +201,7 @@ public class ApplicationContainer implements AutoCloseable {
         this.reviewLogRepository = new SqliteReviewLogRepository(connectionManager);
         this.reviewTransactionRepository = new SqliteReviewTransactionRepository(connectionManager);
         this.studySessionRepository = new SqliteStudySessionRepository(connectionManager);
+        this.statisticsRepository = new SqliteStatisticsRepository(connectionManager);
         this.appSettingRepository = new SqliteAppSettingRepository(connectionManager);
         this.kanjiCacheRepository = new SqliteKanjiCacheRepository(connectionManager);
         this.dictionaryRepository = new SqliteDictionaryRepository(connectionManager);
@@ -248,6 +254,11 @@ public class ApplicationContainer implements AutoCloseable {
                 reviewLogRepository,
                 studySessionRepository,
                 practiceSessionRepository,
+                this.clock
+        );
+        this.statisticsService = new StatisticsService(
+                statisticsRepository,
+                fsrsScheduler.math(),
                 this.clock
         );
         // Dùng chung một thể hiện OfflineRadicalDatasetLoader cho cả OfflineKanjiDatasetService và RadicalService
@@ -370,6 +381,14 @@ public class ApplicationContainer implements AutoCloseable {
 
     public AnalyticsService getAnalyticsService() {
         return analyticsService;
+    }
+
+    public StatisticsService getStatisticsService() {
+        return statisticsService;
+    }
+
+    public StatisticsRepository getStatisticsRepository() {
+        return statisticsRepository;
     }
 
     public DeckRepository getDeckRepository() {

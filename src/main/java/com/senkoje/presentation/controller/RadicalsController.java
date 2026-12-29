@@ -390,7 +390,7 @@ public class RadicalsController implements RefreshableView {
     public void setTtsManager(TtsManager ttsManager) {
         this.ttsManager = ttsManager;
         if (radicalDetailPane != null) {
-            radicalDetailPane.setSpeakEnabled(ttsManager != null);
+            radicalDetailPane.setTtsManager(ttsManager);
         }
     }
 
@@ -974,7 +974,7 @@ public class RadicalsController implements RefreshableView {
                 this::openKanjiDialog,
                 radical -> handleSpeakSelectedRadical()
         );
-        this.radicalDetailPane.setSpeakEnabled(ttsManager != null);
+        this.radicalDetailPane.setTtsManager(ttsManager);
         studyDetailBox.getChildren().setAll(radicalDetailPane);
 
         if (drawKanjiHost != null) {

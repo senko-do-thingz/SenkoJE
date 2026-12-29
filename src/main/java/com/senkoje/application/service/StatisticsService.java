@@ -183,4 +183,15 @@ public class StatisticsService {
                 reviewActivity
         );
     }
+
+    /**
+     * Đếm số lượng thẻ đang bị gắn cờ khó nhớ (leech) theo ngôn ngữ đang học và bộ thẻ tùy chọn.
+     *
+     * @param languageFilter ngôn ngữ mục tiêu cần lọc (có thể null để tính mọi ngôn ngữ)
+     * @param deckId mã bộ thẻ cần lọc (có thể null để tính tất cả bộ thẻ)
+     * @return số lượng thẻ khó nhớ
+     */
+    public int countLeeches(TargetLanguage languageFilter, Long deckId) {
+        return statisticsRepository.countLeeches(languageFilter, deckId);
+    }
 }

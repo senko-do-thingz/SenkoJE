@@ -6,6 +6,7 @@ import com.senkoje.domain.model.KangxiRadical;
 import com.senkoje.domain.model.KanjiInfo;
 import com.senkoje.domain.model.RadicalFormula;
 import com.senkoje.domain.model.RadicalMasteryStatus;
+import com.senkoje.infrastructure.tts.TtsManager;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.theme.MotionHelper;
 import com.senkoje.presentation.theme.SelectableTextHelper;
@@ -82,6 +83,7 @@ public class RadicalDetailPane extends VBox {
     private final Label readingPrefixLabel;
     private final Label readingValueLabel;
     private final Button speakReadingButton;
+    private final TtsSpeedDropdownButton speakSpeedButton;
     private final Button toggleLearnedButton;
     private final Button addToDeckButton;
     private final Button popOutButton;
@@ -243,7 +245,7 @@ public class RadicalDetailPane extends VBox {
 
         speakReadingButton = new Button();
         speakReadingButton.setId(embedded ? "studySpeakReadingButton" : "detachedSpeakReadingButton");
-        speakReadingButton.getStyleClass().add("radical-speak-button");
+        speakReadingButton.getStyleClass().addAll("radical-speak-button", "tts-split-speak-btn");
         speakReadingButton.setMinWidth(Region.USE_PREF_SIZE);
         speakReadingButton.setGraphic(VectorIconHelper.createIcon(Icon.SPEAKER, 14.0));
         speakReadingButton.setDisable(onSpeakReading == null);
@@ -254,7 +256,20 @@ public class RadicalDetailPane extends VBox {
         });
         MotionHelper.installTactileFeedback(speakReadingButton);
 
-        HBox readingRow = new HBox(8, readingPrefixLabel, readingValueLabel, speakReadingButton);
+        speakSpeedButton = new TtsSpeedDropdownButton(
+                null,
+                localizationManager,
+                backgroundTaskExecutor,
+                true
+        );
+        speakSpeedButton.setId(embedded ? "studySpeakSpeedButton" : "detachedSpeakSpeedButton");
+        speakSpeedButton.setDisable(onSpeakReading == null);
+
+        HBox speakControlGroup = new HBox(0, speakReadingButton, speakSpeedButton);
+        speakControlGroup.getStyleClass().add("tts-speak-split-group");
+        speakControlGroup.setAlignment(Pos.CENTER_LEFT);
+
+        HBox readingRow = new HBox(8, readingPrefixLabel, readingValueLabel, speakControlGroup);
         readingRow.setAlignment(Pos.CENTER_LEFT);
         readingRow.setMinWidth(0);
 
@@ -426,6 +441,7 @@ public class RadicalDetailPane extends VBox {
         if (switchedRadical) {
             toggleEnglishButton.setSelected(false);
         }
+        speakSpeedButton.syncFromSettings();
         renderBoundItem(switchedRadical);
     }
 
@@ -470,12 +486,24 @@ public class RadicalDetailPane extends VBox {
     }
 
     /**
-     * Bật hoặc tắt trạng thái nút phát âm TTS khi dịch vụ TTS được gắn sau khi khởi tạo.
+     * Gắn trình quản lý phát âm TTS cho cả nút loa và nút mũi tên chọn tốc độ đọc.
+     *
+     * @param ttsManager trình quản lý phát âm TTS ngoại tuyến (có thể null)
+     */
+    public void setTtsManager(TtsManager ttsManager) {
+        speakSpeedButton.setTtsManager(ttsManager);
+        setSpeakEnabled(ttsManager != null);
+    }
+
+    /**
+     * Bật hoặc tắt trạng thái nút phát âm TTS và nút chọn tốc độ khi dịch vụ TTS được gắn sau khi khởi tạo.
      *
      * @param enabled true để kích hoạt nút phát âm
      */
     public void setSpeakEnabled(boolean enabled) {
-        speakReadingButton.setDisable(!enabled || onSpeakReading == null);
+        boolean disabled = !enabled || onSpeakReading == null;
+        speakReadingButton.setDisable(disabled);
+        speakSpeedButton.setDisable(disabled);
     }
 
     /**

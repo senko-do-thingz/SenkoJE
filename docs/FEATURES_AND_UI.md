@@ -334,12 +334,16 @@ Use a collapsible left sidebar.
 Navigation items:
 
 1. Dashboard.
-2. Decks.
-3. Study.
-4. Reading Sandbox.
-5. Card Browser.
-6. Import / Export.
-7. Settings.
+2. Statistics.
+3. Decks.
+4. Study.
+5. Reading Sandbox.
+6. Dictionary.
+7. 214 Radicals (Japanese learning mode only).
+8. Library and Grammar.
+9. Card Browser.
+10. Import / Export.
+11. Settings.
 
 ### 3.3. Main Application Screens
 
@@ -350,6 +354,15 @@ Navigation items:
 * Study streak.
 * Learning activity.
 * Recent sessions.
+
+#### Statistics
+
+* Dedicated FSRS-6 insights screen (`StatisticsController`, `statistics-view.fxml`) accessed directly below Dashboard in the sidebar and scoped strictly to the active learning language (`JA` or `EN`).
+* Top filter bar with deck selector (`All decks` plus decks of the active learning language only) and period selector (`Last 7 days`, `Last 30 days`, `Last 90 days`, `Last 365 days`, `All time`).
+* Six-card KPI row displaying overall true retention, young retention (`< 21` days), mature retention (`>= 21` days), reviews in period, average seconds per review, and real leech count (`cards.leech_flagged_at IS NOT NULL`).
+* Built-in JavaFX charts styled for Dark and Light themes with localized tooltips: 30-day due forecast (`StackedBarChart` splitting Review vs Learning with overdue cards folded into today), daily review activity (`BarChart`), and active-card histograms for stability, difficulty (1-10), and current retrievability (0%-100%).
+* Horizontal six-segment card maturity breakdown bar (`New`, `Learning`, `Relearning`, `Young`, `Mature`, `Suspended`) with localized counts and percentages.
+* Non-blocking background loading via `BackgroundTaskExecutor` with stale-request cancellation, clear loading and empty-review states while keeping filters active, and live `vi`/`en` switching without restart.
 
 #### Deck Library
 

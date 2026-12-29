@@ -375,6 +375,11 @@
     -fx-border-color: #A5F3FC;
 }
 
+.kpi-icon-danger {
+    -fx-background-color: #FFE4E6;
+    -fx-border-color: #FECDD3;
+}
+
 /* Huy hiệu chuỗi ngày học */
 .streak-badge {
     -fx-background-color: #ECFDF5;
@@ -2169,6 +2174,11 @@
     -fx-text-fill: -senko-text-primary;
 }
 
+.kanji-stroke-step-btn {
+    -fx-padding: 0;
+    -fx-alignment: center;
+}
+
 .kanji-stroke-start-dot {
     -fx-fill: #E11D48;
     -fx-stroke: #FFFFFF;
@@ -3228,6 +3238,88 @@
 .radical-speak-button:hover {
     -fx-border-color: #EC4899;
     -fx-background-color: #FFF1F6;
+}
+
+/* Nhóm nút tách đôi loa phát âm + mũi tên nhỏ chọn tốc độ đọc TTS (Chế độ sáng) */
+.tts-speak-split-group {
+    -fx-alignment: center-left;
+}
+
+.radical-speak-button.tts-split-speak-btn {
+    -fx-background-radius: 8 0 0 8;
+    -fx-border-radius: 8 0 0 8;
+    -fx-min-height: 24;
+    -fx-pref-height: 24;
+    -fx-max-height: 24;
+}
+
+.secondary-button.tts-split-speak-btn {
+    -fx-background-radius: 10 0 0 10;
+    -fx-border-radius: 10 0 0 10;
+    -fx-min-height: 34;
+    -fx-pref-height: 34;
+    -fx-max-height: 34;
+}
+
+.tts-speed-dropdown-btn {
+    -fx-padding: 0;
+    -fx-alignment: center;
+    -fx-cursor: hand;
+}
+
+.tts-speed-dropdown-btn-compact {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1 1 1 0;
+    -fx-background-radius: 0 8 8 0;
+    -fx-border-radius: 0 8 8 0;
+    -fx-min-width: 20;
+    -fx-pref-width: 20;
+    -fx-max-width: 20;
+    -fx-min-height: 24;
+    -fx-pref-height: 24;
+    -fx-max-height: 24;
+}
+
+.tts-speed-dropdown-btn-regular {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: -senko-border-strong;
+    -fx-border-width: 1 1 1 0;
+    -fx-background-radius: 0 10 10 0;
+    -fx-border-radius: 0 10 10 0;
+    -fx-min-width: 26;
+    -fx-pref-width: 26;
+    -fx-max-width: 26;
+    -fx-min-height: 34;
+    -fx-pref-height: 34;
+    -fx-max-height: 34;
+}
+
+.tts-speed-dropdown-btn-compact:hover {
+    -fx-border-color: #EC4899;
+    -fx-background-color: #FFF1F6;
+}
+
+.tts-speed-dropdown-btn-regular:hover {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: #EC4899;
+}
+
+.tts-speed-dropdown-btn:pressed {
+    -fx-background-color: #FCE7F3;
+    -fx-border-color: #EC4899;
+}
+
+.tts-speed-dropdown-btn:disabled {
+    -fx-opacity: 0.45;
+}
+
+.tts-speed-dropdown-btn .vector-icon-solid {
+    -fx-fill: -senko-text-secondary;
+}
+
+.tts-speed-dropdown-btn:hover .vector-icon-solid {
+    -fx-fill: -senko-text-primary;
 }
 
 /* Chip Kanji mở rộng kèm huy hiệu JLPT trên màn hình Bộ thủ */
@@ -6695,4 +6787,212 @@
 .deck-settings-hint {
     -fx-text-fill: -senko-text-muted;
     -fx-font-size: 11.5px;
+}
+
+/* Màn hình Thống kê FSRS-6 và biểu đồ JavaFX (Chế độ sáng) */
+.statistics-scroll-pane {
+    -fx-background-color: transparent;
+}
+
+.statistics-loading-box {
+    -fx-min-height: 220;
+    -fx-padding: 36 24 36 24;
+}
+
+.statistics-kpi-sub {
+    -fx-font-size: 11px;
+    -fx-text-fill: -senko-text-muted;
+}
+
+.statistics-chart {
+    -fx-background-color: transparent;
+    -fx-padding: 4 6 4 0;
+}
+
+.statistics-chart .chart-plot-background {
+    -fx-background-color: #FAF7FC;
+    -fx-background-radius: 8;
+}
+
+.statistics-chart .chart-vertical-grid-lines {
+    -fx-stroke: transparent;
+}
+
+.statistics-chart .chart-horizontal-grid-lines {
+    -fx-stroke: #E7DDF0;
+    -fx-stroke-dash-array: 3 4;
+}
+
+.statistics-chart .chart-alternative-row-fill {
+    -fx-fill: transparent;
+    -fx-stroke: transparent;
+}
+
+.statistics-chart .axis {
+    -fx-tick-label-fill: -senko-text-secondary;
+    -fx-tick-label-font: 10.5px "Noto Sans JP";
+    -fx-border-color: transparent;
+}
+
+.statistics-chart .axis .text {
+    -fx-fill: -senko-text-secondary;
+}
+
+.statistics-chart .axis-label {
+    -fx-text-fill: -senko-text-secondary;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+}
+
+.statistics-chart .axis-tick-mark,
+.statistics-chart .axis-minor-tick-mark {
+    -fx-stroke: #D6C6E4;
+}
+
+.statistics-chart .chart-legend {
+    -fx-background-color: transparent;
+    -fx-padding: 6 0 0 0;
+}
+
+.statistics-chart .chart-legend-item {
+    -fx-text-fill: -senko-text-secondary;
+    -fx-font-size: 11.5px;
+}
+
+.statistics-chart .chart-legend-item-symbol {
+    -fx-background-radius: 3;
+    -fx-padding: 5;
+}
+
+.statistics-chart .chart-bar {
+    -fx-background-radius: 4 4 0 0;
+    -fx-background-insets: 0;
+}
+
+.statistics-chart .chart-bar:hover {
+    -fx-opacity: 0.85;
+}
+
+.statistics-forecast-chart .default-color0.chart-bar,
+.statistics-forecast-chart .default-color0.chart-legend-item-symbol {
+    -fx-bar-fill: #EC4899;
+    -fx-background-color: #EC4899;
+}
+
+.statistics-forecast-chart .default-color1.chart-bar,
+.statistics-forecast-chart .default-color1.chart-legend-item-symbol {
+    -fx-bar-fill: #D97706;
+    -fx-background-color: #D97706;
+}
+
+.statistics-activity-chart .default-color0.chart-bar,
+.statistics-activity-chart .default-color0.chart-legend-item-symbol {
+    -fx-bar-fill: #9333EA;
+    -fx-background-color: #9333EA;
+}
+
+.statistics-stability-chart .default-color0.chart-bar,
+.statistics-stability-chart .default-color0.chart-legend-item-symbol {
+    -fx-bar-fill: #059669;
+    -fx-background-color: #059669;
+}
+
+.statistics-difficulty-chart .default-color0.chart-bar,
+.statistics-difficulty-chart .default-color0.chart-legend-item-symbol {
+    -fx-bar-fill: #E11D48;
+    -fx-background-color: #E11D48;
+}
+
+.statistics-retrievability-chart .default-color0.chart-bar,
+.statistics-retrievability-chart .default-color0.chart-legend-item-symbol {
+    -fx-bar-fill: #0284C7;
+    -fx-background-color: #0284C7;
+}
+
+.statistics-axis-range-row {
+    -fx-padding: 0 14 0 42;
+}
+
+.statistics-chart-tooltip {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #1E1630;
+    -fx-border-color: #F472B6;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 8 10 8 10;
+    -fx-font-size: 12px;
+    -fx-effect: dropshadow(gaussian, rgba(36, 20, 62, 0.14), 10, 0, 0, 3);
+}
+
+.statistics-maturity-track {
+    -fx-background-color: #EDE4F5;
+    -fx-background-radius: 999;
+    -fx-min-height: 18;
+    -fx-pref-height: 18;
+    -fx-max-height: 18;
+}
+
+.statistics-maturity-segment-first {
+    -fx-background-radius: 999 0 0 999;
+}
+
+.statistics-maturity-segment-last {
+    -fx-background-radius: 0 999 999 0;
+}
+
+.statistics-maturity-segment-single {
+    -fx-background-radius: 999;
+}
+
+.statistics-maturity-new {
+    -fx-background-color: #2563EB;
+}
+
+.statistics-maturity-learning {
+    -fx-background-color: #D97706;
+}
+
+.statistics-maturity-relearning {
+    -fx-background-color: #E11D48;
+}
+
+.statistics-maturity-young {
+    -fx-background-color: #9333EA;
+}
+
+.statistics-maturity-mature {
+    -fx-background-color: #059669;
+}
+
+.statistics-maturity-suspended {
+    -fx-background-color: #94A3B8;
+}
+
+.statistics-maturity-dot {
+    -fx-min-width: 10;
+    -fx-min-height: 10;
+    -fx-max-width: 10;
+    -fx-max-height: 10;
+    -fx-background-radius: 999;
+}
+
+.statistics-maturity-legend-item {
+    -fx-background-color: #FAF7FC;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 8 12 8 12;
+}
+
+.statistics-maturity-legend-name {
+    -fx-font-size: 12px;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+.statistics-maturity-legend-value {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
 }

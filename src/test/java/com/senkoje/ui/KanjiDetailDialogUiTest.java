@@ -578,6 +578,20 @@ class KanjiDetailDialogUiTest {
                         "Each interactive example word row should include TTS Speak and Copy buttons");
                 speakButtons.getFirst().fire();
 
+                // Xác minh nút mũi tên chọn tốc độ TTS đi kèm cạnh nút loa của từ vựng ví dụ và lưu tốc độ bền vững
+                var speedButtons = firstRow.lookupAll(".tts-speed-dropdown-btn").stream()
+                        .filter(com.senkoje.presentation.component.TtsSpeedDropdownButton.class::isInstance)
+                        .map(com.senkoje.presentation.component.TtsSpeedDropdownButton.class::cast)
+                        .toList();
+                assertEquals(1, speedButtons.size(),
+                        "Each example word row with TtsManager must render one compact TTS speed dropdown");
+                com.senkoje.presentation.component.TtsSpeedDropdownButton speedBtn = speedButtons.getFirst();
+                assertEquals(speakButtons.getFirst().getParent(), speedBtn.getParent(),
+                        "Example word speaker and speed dropdown must share the split-group container");
+                assertNotNull(speedBtn.getGraphic());
+                assertFalse(speedBtn.getGraphic().lookupAll(".vector-icon-solid").isEmpty());
+                speedBtn.selectRate(1.25);
+
                 // Kiểm tra bộ tạo dữ liệu điền sẵn dùng chung buildKanjiCardPrefill
                 var aiInfo = container.getKanjiLookupService().lookup("愛").orElseThrow();
                 var prefill = KanjiDetailDialog.buildKanjiCardPrefill(aiInfo, i18n);
@@ -587,7 +601,10 @@ class KanjiDetailDialogUiTest {
                 return null;
             });
 
-            waitUntil(() -> spokenTermRef.get() != null && spokenTermRef.get().contains("愛"), 5000);
+            waitUntil(() -> spokenTermRef.get() != null
+                    && spokenTermRef.get().contains("愛")
+                    && Math.abs(stubTts.getSpeechRate() - 1.25) < 0.005, 5000);
+            assertEquals(1.25, stubTts.getSpeechRate(), 0.005);
         }
     }
 

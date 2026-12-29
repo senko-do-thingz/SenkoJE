@@ -272,6 +272,7 @@ public final class RadicalDetailWindow {
                 speakCallback
         );
         paneHolder[0] = detailPane;
+        detailPane.setTtsManager(ttsManager);
         detailPane.bindItem(initialItem);
 
         VBox contentBox = new VBox(detailPane);

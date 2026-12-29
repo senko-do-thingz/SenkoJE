@@ -83,6 +83,9 @@ public class MainShellController {
     private Button navDashboardButton;
 
     @FXML
+    private Button navStatisticsButton;
+
+    @FXML
     private Button navDecksButton;
 
     @FXML
@@ -147,6 +150,7 @@ public class MainShellController {
         }
 
         navigationButtons.put(NavigationSection.DASHBOARD, navDashboardButton);
+        navigationButtons.put(NavigationSection.STATISTICS, navStatisticsButton);
         navigationButtons.put(NavigationSection.DECKS, navDecksButton);
         navigationButtons.put(NavigationSection.STUDY, navStudyButton);
         navigationButtons.put(NavigationSection.READING_SANDBOX, navReadingButton);
@@ -188,6 +192,11 @@ public class MainShellController {
     @FXML
     private void handleNavigateDashboard() {
         navigateTo(NavigationSection.DASHBOARD);
+    }
+
+    @FXML
+    private void handleNavigateStatistics() {
+        navigateTo(NavigationSection.STATISTICS);
     }
 
     @FXML
@@ -573,6 +582,7 @@ public class MainShellController {
 
     private void configureNavigationIcons() {
         setNavIcon(NavigationSection.DASHBOARD, Icon.DASHBOARD);
+        setNavIcon(NavigationSection.STATISTICS, Icon.STATISTICS);
         setNavIcon(NavigationSection.DECKS, Icon.DECKS);
         setNavIcon(NavigationSection.STUDY, Icon.STUDY);
         setNavIcon(NavigationSection.READING_SANDBOX, Icon.READING);
@@ -694,6 +704,17 @@ public class MainShellController {
                 );
                 dashboardController.setAppSettingsService(container.getAppSettingsService());
                 yield loadFxml("/fxml/dashboard-view.fxml", dashboardController);
+            }
+            case STATISTICS -> {
+                StatisticsController statisticsController = new StatisticsController(
+                        container.getStatisticsService(),
+                        container.getDeckService(),
+                        container.getAppSettingsService(),
+                        localizationManager,
+                        container.getBackgroundTaskExecutor(),
+                        container.getClock()
+                );
+                yield loadFxml("/fxml/statistics-view.fxml", statisticsController);
             }
             case DECKS -> {
                 DeckLibraryController deckLibraryController = new DeckLibraryController(

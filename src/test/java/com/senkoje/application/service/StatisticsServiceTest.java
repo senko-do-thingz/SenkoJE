@@ -32,6 +32,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.List;
+import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -78,6 +79,9 @@ class StatisticsServiceTest {
             );
             assertTrue(allTime.reviewActivity().days().isEmpty());
             assertEquals(0, allTime.reviewActivity().totalReviews());
+            assertEquals(0, container.getStatisticsService().countLeeches(TargetLanguage.JA, null));
+            assertEquals(0, container.getStatisticsService().countLeeches(TargetLanguage.EN, null));
+            assertEquals(0, container.getStatisticsService().countLeeches(null, null));
         }
     }
 
@@ -294,6 +298,21 @@ class StatisticsServiceTest {
             assertEquals(8, allLanguages.maturityBreakdown().totalCards());
             assertEquals(6, allLanguages.reviewActivity().totalReviews());
             assertEquals(5, allLanguages.dueForecast().totalDueCount());
+
+            // --- Kiểm tra đếm thẻ khó nhớ (leech) với cô lập ngôn ngữ JA/EN và lọc theo bộ thẻ ---
+            assertEquals(0, container.getStatisticsService().countLeeches(TargetLanguage.JA, null));
+            flagAsLeech(container, jaRelearning, asOf.minusSeconds(3600));
+            flagAsLeech(container, jaSuspended, asOf.minusSeconds(1800));
+            flagAsLeech(container, jaDeck2MatureFar, asOf.minusSeconds(900));
+            flagAsLeech(container, enYoungToday, asOf.minusSeconds(600));
+
+            assertEquals(3, container.getStatisticsService().countLeeches(TargetLanguage.JA, null));
+            assertEquals(2, container.getStatisticsService().countLeeches(TargetLanguage.JA, jaDeck1.id()));
+            assertEquals(1, container.getStatisticsService().countLeeches(TargetLanguage.JA, jaDeck2.id()));
+            assertEquals(1, container.getStatisticsService().countLeeches(TargetLanguage.EN, null));
+            assertEquals(1, container.getStatisticsService().countLeeches(TargetLanguage.EN, enDeck.id()));
+            assertEquals(0, container.getStatisticsService().countLeeches(TargetLanguage.JA, enDeck.id()));
+            assertEquals(4, container.getStatisticsService().countLeeches(null, null));
         }
     }
 
@@ -337,6 +356,11 @@ class StatisticsServiceTest {
                     .findFirst().orElseThrow().reviewCount());
             assertEquals(1, snapshot.dueForecast().days().get(2).reviewCount());
         }
+    }
+
+    private static void flagAsLeech(ApplicationContainer container, Card card, Instant flaggedAt) {
+        Card reloaded = container.getCardRepository().findById(card.id()).orElseThrow();
+        container.getCardRepository().update(reloaded.withLeechFlaggedAt(Optional.of(flaggedAt)));
     }
 
     private static Card createCard(

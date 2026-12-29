@@ -155,6 +155,15 @@ Grammar cards must support:
 
 Grammar cards must use the same review engine as vocabulary cards, while allowing different presentation templates.
 
+#### Built-in Grammar Library Conventions
+
+The offline built-in grammar library (`grammar_ja.json` and `grammar_en.json`) follows these structural rules:
+
+* **ID format:** Every grammar point ID must match `^(ja|en)_(n[1-5]|[abc][1-2])_[a-z0-9_]+$` (ASCII lowercase `snake_case`) with the `<lang>_<level>_` prefix matching the point's target language and proficiency level.
+* **ID immutability:** Never rename or delete any of the 98 existing built-in grammar point IDs so saved references, grammar cards, and external links remain stable.
+* **Granularity policy:** Each new grammar point must represent one concrete grammar pattern so future presentation and practice templates map cleanly without bundling unrelated structures.
+* **Schema boundary:** Keep exercise or generator-specific fields out of the core grammar JSON resources; generator metadata must live in separate files linked by grammar point ID.
+
 ### 1.6. Reading Sandbox
 
 Users can paste Japanese or English text into a dedicated workspace.

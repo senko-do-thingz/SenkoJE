@@ -1,0 +1,278 @@
+{
+  "dataset_key": "senkoje_grammar_ja_n5",
+  "version": "1.0.0",
+  "language": "JA",
+  "level": "N5",
+  "points": [
+    {
+      "id": "ja_n5_wa_desu",
+      "language": "JA",
+      "level": "N5",
+      "title": "〜は〜です",
+      "pattern": "N1 は N2 です",
+      "summary_vi": "N1 là N2 (câu khẳng định lịch sự cơ bản)",
+      "summary_en": "N1 is N2 (basic polite affirmative sentence)",
+      "explanation_vi": "Trợ từ は (đọc là wa) đánh dấu chủ đề của câu. です đứng cuối danh từ hoặc tính từ đuôi な để tạo câu khẳng định mang sắc thái lịch sự.",
+      "explanation_en": "The particle は (pronounced wa) marks the topic of the sentence. です follows a noun or na-adjective to form a polite affirmative statement.",
+      "usage_notes_vi": "Tránh nhầm lẫn trợ từ は với chữ わ trong cách viết. Dạng phủ định lịch sự tương ứng là ではありません hoặc じゃありません.",
+      "usage_notes_en": "Always write the topic particle as は, not わ. The polite negative counterpart is ではありません or じゃありません.",
+      "examples": [
+        {
+          "sentence": "私は学生です。",
+          "reading": "わたしは がくせいです。",
+          "meaning_vi": "Tôi là học sinh.",
+          "meaning_en": "I am a student."
+        },
+        {
+          "sentence": "ここは図書館です。",
+          "reading": "ここは としょかんです。",
+          "meaning_vi": "Đây là thư viện.",
+          "meaning_en": "This place is a library."
+        }
+      ]
+    },
+    {
+      "id": "ja_n5_no_possession",
+      "language": "JA",
+      "level": "N5",
+      "title": "〜の〜",
+      "pattern": "N1 の N2",
+      "summary_vi": "N2 của N1 (sở hữu, thuộc tính, nguồn gốc)",
+      "summary_en": "N1's N2 (possession, attribute, or belonging)",
+      "explanation_vi": "Trợ từ の nối hai danh từ với nhau, trong đó N1 bổ nghĩa cho danh từ chính N2 đứng phía sau. Cấu trúc này thể hiện quyền sở hữu, nơi thuộc về hoặc loại hình.",
+      "explanation_en": "The particle の connects two nouns so that N1 modifies the head noun N2. It expresses possession, affiliation, or category.",
+      "usage_notes_vi": "Thứ tự danh từ ngược với tiếng Việt: danh từ chính luôn đứng sau trợ từ の.",
+      "usage_notes_en": "Word order is opposite to Vietnamese: the main noun always comes after の.",
+      "examples": [
+        {
+          "sentence": "これは私の本です。",
+          "reading": "これは わたしの ほんです。",
+          "meaning_vi": "Đây là cuốn sách của tôi.",
+          "meaning_en": "This is my book."
+        },
+        {
+          "sentence": "日本語の先生は親切です。",
+          "reading": "にほんごの せんせいは しんせつです。",
+          "meaning_vi": "Giáo viên tiếng Nhật rất tốt bụng.",
+          "meaning_en": "The Japanese teacher is kind."
+        }
+      ]
+    },
+    {
+      "id": "ja_n5_masu_form",
+      "language": "JA",
+      "level": "N5",
+      "title": "〜ます / 〜ません",
+      "pattern": "V(thể ます) / V(thể ません)",
+      "summary_vi": "Động từ thể lịch sự (hiện tại, tương lai, thói quen)",
+      "summary_en": "Polite verb form (present, future, habitual action)",
+      "explanation_vi": "Động từ chia sang thể ます diễn tả hành động diễn ra ở hiện tại, tương lai hoặc thói quen hằng ngày với sắc thái lịch sự. Đổi ます thành ません để tạo dạng phủ định.",
+      "explanation_en": "The ます form expresses polite non-past actions, habits, or future intentions. Replace ます with ません for the polite negative.",
+      "usage_notes_vi": "Quá khứ khẳng định là ました và quá khứ phủ định là ませんでした.",
+      "usage_notes_en": "The polite past affirmative is ました and the past negative is ませんでした.",
+      "examples": [
+        {
+          "sentence": "毎日七時に起きます。",
+          "reading": "まいにち しちじに おきます。",
+          "meaning_vi": "Mỗi ngày tôi thức dậy lúc 7 giờ.",
+          "meaning_en": "I wake up at 7 o'clock every day."
+        },
+        {
+          "sentence": "私はコーヒーを飲みません。",
+          "reading": "わたしは コーヒーを のみません。",
+          "meaning_vi": "Tôi không uống cà phê.",
+          "meaning_en": "I do not drink coffee."
+        }
+      ]
+    },
+    {
+      "id": "ja_n5_wo_object",
+      "language": "JA",
+      "level": "N5",
+      "title": "〜を + Động từ",
+      "pattern": "N を + Ngoại động từ",
+      "summary_vi": "Đánh dấu tân ngữ trực tiếp của hành động",
+      "summary_en": "Marks the direct object of a transitive verb",
+      "explanation_vi": "Trợ từ を (đọc là o) đứng ngay sau danh từ chịu tác động trực tiếp từ ngoại động từ phía sau, như ăn, uống, đọc, xem, mua.",
+      "explanation_en": "The particle を (pronounced o) marks the direct object that receives the action of a transitive verb such as eat, drink, read, or buy.",
+      "usage_notes_vi": "を cũng dùng với các động từ di chuyển qua không gian như 公園を歩く (đi dạo trong công viên).",
+      "usage_notes_en": "を is also used with motion verbs passing through a space, such as 公園を歩く (walk through the park).",
+      "examples": [
+        {
+          "sentence": "毎朝パンを食べます。",
+          "reading": "まいあさ パンを たべます。",
+          "meaning_vi": "Mỗi sáng tôi ăn bánh mì.",
+          "meaning_en": "I eat bread every morning."
+        },
+        {
+          "sentence": "新しい辞書を買いました。",
+          "reading": "あたらしい じしょを かいました。",
+          "meaning_vi": "Tôi đã mua một cuốn từ điển mới.",
+          "meaning_en": "I bought a new dictionary."
+        }
+      ]
+    },
+    {
+      "id": "ja_n5_ni_de_location",
+      "language": "JA",
+      "level": "N5",
+      "title": "〜に / 〜で (Địa điểm)",
+      "pattern": "N(địa điểm) に / で",
+      "summary_vi": "Phân biệt địa điểm tồn tại (に) và địa điểm hành động (で)",
+      "summary_en": "Distinguishing location of existence (に) vs location of action (で)",
+      "explanation_vi": "Trợ từ に chỉ vị trí tồn tại (với います, あります) hoặc đích đến của chuyển động. Trợ từ で chỉ địa điểm nơi một hành động cụ thể diễn ra.",
+      "explanation_en": "Use に for the location of existence (with います, あります) or destination. Use で for the place where an action takes place.",
+      "usage_notes_vi": "Không dùng で với động từ あります / います khi chỉ vị trí tồn tại thông thường.",
+      "usage_notes_en": "Do not use で with あります or います for simple static existence.",
+      "examples": [
+        {
+          "sentence": "机の上に猫がいます。",
+          "reading": "つくえの うえに ねこが います。",
+          "meaning_vi": "Trên bàn có một con mèo.",
+          "meaning_en": "There is a cat on the desk."
+        },
+        {
+          "sentence": "図書館で日本語を勉強します。",
+          "reading": "としょかんで にほんごを べんきょうします。",
+          "meaning_vi": "Tôi học tiếng Nhật ở thư viện.",
+          "meaning_en": "I study Japanese at the library."
+        }
+      ]
+    },
+    {
+      "id": "ja_n5_te_kudasai",
+      "language": "JA",
+      "level": "N5",
+      "title": "〜てください",
+      "pattern": "V(thể て) + ください",
+      "summary_vi": "Hãy làm ~ (yêu cầu, đề nghị lịch sự)",
+      "summary_en": "Please do ~ (polite request or instruction)",
+      "explanation_vi": "Kết hợp động từ thể て với ください để đưa ra lời đề nghị, hướng dẫn hoặc nhờ vả một cách lịch sự trong giao tiếp hằng ngày.",
+      "explanation_en": "Attach ください to the te-form of a verb to make a polite request or give instructions.",
+      "usage_notes_vi": "Với cấp trên hoặc trong bối cảnh trang trọng, nên ưu tiên mẫu lịch sự hơn như 〜ていただけませんか.",
+      "usage_notes_en": "With superiors or in formal settings, softer request forms like 〜ていただけませんか are preferred.",
+      "examples": [
+        {
+          "sentence": "ここに名前を書いてください。",
+          "reading": "ここに なまえを かいてください。",
+          "meaning_vi": "Xin hãy viết tên vào đây.",
+          "meaning_en": "Please write your name here."
+        },
+        {
+          "sentence": "もう少しゆっくり話してください。",
+          "reading": "もうすこし ゆっくり はなしてください。",
+          "meaning_vi": "Xin hãy nói chậm hơn một chút.",
+          "meaning_en": "Please speak a little more slowly."
+        }
+      ]
+    },
+    {
+      "id": "ja_n5_te_imasu",
+      "language": "JA",
+      "level": "N5",
+      "title": "〜ています",
+      "pattern": "V(thể て) + います",
+      "summary_vi": "Đang làm ~ / Trạng thái kết quả duy trì",
+      "summary_en": "Is doing ~ (progressive) / Resulting ongoing state",
+      "explanation_vi": "Mẫu 〜ています diễn tả hành động đang diễn ra tại thời điểm nói, thói quen lặp lại đều đặn hoặc trạng thái kéo dài sau một biến đổi (ví dụ: kết hôn, sống ở đâu).",
+      "explanation_en": "〜ています expresses an ongoing action, a repeated habit, or a resulting state that continues after a change (such as being married or living somewhere).",
+      "usage_notes_vi": "Với các động từ biến đổi trạng thái như 知る, 結婚する, 住む, dạng 〜ています chỉ trạng thái hiện tại chứ không phải hành động đang xảy ra.",
+      "usage_notes_en": "With change-of-state verbs like 知る, 結婚する, and 住む, 〜ています describes the resulting state rather than an action in progress.",
+      "examples": [
+        {
+          "sentence": "今、雨が降っています。",
+          "reading": "いま、あめが ふっています。",
+          "meaning_vi": "Bây giờ trời đang mưa.",
+          "meaning_en": "It is raining right now."
+        },
+        {
+          "sentence": "私は東京に住んでいます。",
+          "reading": "わたしは とうきょうに すんでいます。",
+          "meaning_vi": "Tôi đang sống ở Tokyo.",
+          "meaning_en": "I live in Tokyo."
+        }
+      ]
+    },
+    {
+      "id": "ja_n5_tai_desu",
+      "language": "JA",
+      "level": "N5",
+      "title": "〜たいです",
+      "pattern": "V(bỏ ます) + たいです",
+      "summary_vi": "Muốn làm ~ (nguyện vọng của người nói)",
+      "summary_en": "Want to do ~ (speaker's desire)",
+      "explanation_vi": "Bỏ đuôi ます của động từ rồi thêm たいです để bày tỏ mong muốn của bản thân người nói. Từ kết hợp này chia giống như tính từ đuôi い.",
+      "explanation_en": "Remove ます from the verb stem and add たいです to express the speaker's desire. The resulting form conjugates like an i-adjective.",
+      "usage_notes_vi": "Khi nói về mong muốn của ngôi thứ ba, dùng 〜たがっています thay cho 〜たいです.",
+      "usage_notes_en": "To describe a third person's desire, use 〜たがっています instead of 〜たいです.",
+      "examples": [
+        {
+          "sentence": "日本へ行きたいです。",
+          "reading": "にほんへ いきたいです。",
+          "meaning_vi": "Tôi muốn đi Nhật Bản.",
+          "meaning_en": "I want to go to Japan."
+        },
+        {
+          "sentence": "冷たい水が飲みたいです。",
+          "reading": "つめたい みずが のみたいです。",
+          "meaning_vi": "Tôi muốn uống nước lạnh.",
+          "meaning_en": "I want to drink cold water."
+        }
+      ]
+    },
+    {
+      "id": "ja_n5_naide_kudasai",
+      "language": "JA",
+      "level": "N5",
+      "title": "〜ないでください",
+      "pattern": "V(thể ない) + でください",
+      "summary_vi": "Xin đừng làm ~ (đề nghị phủ định)",
+      "summary_en": "Please do not do ~ (polite negative request)",
+      "explanation_vi": "Ghép でください vào sau động từ thể ない để nhờ hoặc nhắc nhở ai đó không thực hiện một hành động nào đó một cách lịch sự.",
+      "explanation_en": "Attach でください to the nai-form of a verb to politely ask someone not to do something.",
+      "usage_notes_vi": "Chú ý chia đúng thể ない của động từ nhóm 1 (ví dụ: 書く -> 書かない, 待つ -> 待たない).",
+      "usage_notes_en": "Be careful to form the nai-form correctly for Group 1 verbs (e.g., 書く -> 書かない, 待つ -> 待たない).",
+      "examples": [
+        {
+          "sentence": "ここで写真を撮らないでください。",
+          "reading": "ここで しゃしんを とらないでください。",
+          "meaning_vi": "Xin đừng chụp ảnh ở đây.",
+          "meaning_en": "Please do not take photos here."
+        },
+        {
+          "sentence": "パスポートを忘れないでください。",
+          "reading": "パスポートを わすれないでください。",
+          "meaning_vi": "Xin đừng quên hộ chiếu.",
+          "meaning_en": "Please do not forget your passport."
+        }
+      ]
+    },
+    {
+      "id": "ja_n5_kara_reason",
+      "language": "JA",
+      "level": "N5",
+      "title": "〜から (Nguyên nhân)",
+      "pattern": "Mệnh đề 1 (nguyên nhân) + から、Mệnh đề 2 (kết quả)",
+      "summary_vi": "Vì ~ nên ~",
+      "summary_en": "Because ~ / Therefore ~",
+      "explanation_vi": "Đặt から sau mệnh đề chỉ lý do để nối với mệnh đề kết quả phía sau. Thường dùng tự nhiên trong hội thoại để nêu nguyên nhân chủ quan hoặc lý do trực tiếp.",
+      "explanation_en": "Place から after the clause giving a reason to connect it to the result clause. It is common in everyday conversation for direct or personal reasons.",
+      "usage_notes_vi": "Có thể đi sau cả thể lịch sự (〜ますから, 〜ですから) lẫn thể thông thường (〜るから, 〜だから).",
+      "usage_notes_en": "It can follow either polite forms (〜ますから, 〜ですから) or plain forms (〜るから, 〜だから).",
+      "examples": [
+        {
+          "sentence": "時間がないから、急ぎましょう。",
+          "reading": "じかんが ないから、いそぎましょう。",
+          "meaning_vi": "Vì không có thời gian nên hãy nhanh lên nào.",
+          "meaning_en": "Because there is no time, let's hurry."
+        },
+        {
+          "sentence": "今日は寒いから、コートを着ます。",
+          "reading": "きょうは さむいから、コートを きます。",
+          "meaning_vi": "Vì hôm nay lạnh nên tôi mặc áo khoác.",
+          "meaning_en": "Because it is cold today, I will wear a coat."
+        }
+      ]
+    }
+  ]
+}

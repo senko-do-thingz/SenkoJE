@@ -1,0 +1,278 @@
+{
+  "dataset_key": "senkoje_grammar_ja_n1",
+  "version": "1.0.0",
+  "language": "JA",
+  "level": "N1",
+  "points": [
+    {
+      "id": "ja_n1_ni_itatte_wa",
+      "language": "JA",
+      "level": "N1",
+      "title": "〜に至っては",
+      "pattern": "N / V(thể từ điển) + に至っては",
+      "summary_vi": "Đến mức ~ thì thậm chí ~ (ví dụ cực đoan)",
+      "summary_en": "When it comes to ~ (highlighting an extreme case)",
+      "explanation_vi": "Đưa ra một trường hợp cực đoan nhất để nhấn mạnh mức độ nghiêm trọng hoặc đáng kinh ngạc của sự việc, thường mang sắc thái phê phán hoặc ngạc nhiên.",
+      "explanation_en": "Presents an extreme example to emphasize how severe or astonishing a situation is, often with a critical or surprised tone.",
+      "usage_notes_vi": "Phân biệt với 〜に至る (đạt tới giai đoạn/kết quả nào đó).",
+      "usage_notes_en": "Distinguish from 〜に至る (reach a certain stage or outcome).",
+      "examples": [
+        {
+          "sentence": "彼は遅刻が多く、今日に至っては連絡もなく休んだ。",
+          "reading": "かれは ちこくが おおく、きょうに いたっては れんらくも なく やすんだ。",
+          "meaning_vi": "Anh ấy hay đi muộn, thậm chí đến hôm nay còn nghỉ mà không báo một lời.",
+          "meaning_en": "He is often late, and today he even took the day off without contacting anyone."
+        },
+        {
+          "sentence": "この地域の人口は減り続け、一部の村に至っては住民がゼロになった。",
+          "reading": "この ちいきの じんこうは へりつづけ、いちぶの むらに いたっては じゅうみんが ゼロに なった。",
+          "meaning_vi": "Dân số vùng này tiếp tục giảm, đến mức một số ngôi làng không còn cư dân nào.",
+          "meaning_en": "The region's population keeps shrinking, and in some villages there are now zero residents."
+        }
+      ]
+    },
+    {
+      "id": "ja_n1_wo_kagiri_ni",
+      "language": "JA",
+      "level": "N1",
+      "title": "〜を限りに",
+      "pattern": "N(thời điểm / giới hạn) + を限りに",
+      "summary_vi": "Lấy ~ làm mốc cuối cùng rồi kết thúc / Hết sức ~",
+      "summary_en": "Ending as of ~ / With all one's ~",
+      "explanation_vi": "Diễn tả việc chấm dứt hoàn toàn một trạng thái hoặc hoạt động tính từ mốc thời gian nêu trước. Ngoài ra, với 声・力 còn mang nghĩa 'hết cỡ, dốc toàn lực'.",
+      "explanation_en": "Marks a final cutoff point after which an activity or state ends. With words like 声 or 力, it means 'to the utmost limit'.",
+      "usage_notes_vi": "Mốc thời gian đi trước thường là 今日, 今月, 今年, 今回.",
+      "usage_notes_en": "The preceding noun is often a time boundary like 今日, 今月, 今年, or 今回.",
+      "examples": [
+        {
+          "sentence": "今月を限りに、この古い書店は閉店します。",
+          "reading": "こんげつを かぎりに、この ふるい しょてんは へいてんします。",
+          "meaning_vi": "Hết tháng này, hiệu sách cũ này sẽ đóng cửa.",
+          "meaning_en": "As of the end of this month, this old bookstore will close."
+        },
+        {
+          "sentence": "彼は声の限りに助けを呼んだ。",
+          "reading": "かれは こえの かぎりに たすけを よんだ。",
+          "meaning_vi": "Anh ấy gào hết sức gọi cứu giúp.",
+          "meaning_en": "He shouted for help at the top of his lungs."
+        }
+      ]
+    },
+    {
+      "id": "ja_n1_ni_hoka_naranai",
+      "language": "JA",
+      "level": "N1",
+      "title": "〜にほかならない",
+      "pattern": "N + にほかならない / Mệnh đề + からにほかならない",
+      "summary_vi": "Chính là ~ chứ không gì khác",
+      "summary_en": "Is nothing other than ~ / Precisely because ~",
+      "explanation_vi": "Khẳng định một cách dứt khoát nguyên nhân cốt lõi hoặc bản chất thực sự của vấn đề, loại trừ mọi khả năng giải thích khác.",
+      "explanation_en": "Assertively identifies the true essence or sole reason for something, ruling out other explanations.",
+      "usage_notes_vi": "Thường dùng trong văn nghị luận, phát biểu trang trọng và bài viết học thuật.",
+      "usage_notes_en": "Commonly used in essays, formal speeches, and academic writing.",
+      "examples": [
+        {
+          "sentence": "今回の成功は、チーム全員の努力の賜物にほかならない。",
+          "reading": "こんかいの せいこうは、チームぜんいんの どりょくの たまものに ほかならない。",
+          "meaning_vi": "Thành công lần này chính là thành quả nỗ lực của toàn đội chứ không gì khác.",
+          "meaning_en": "This success is nothing other than the fruit of the entire team's efforts."
+        },
+        {
+          "sentence": "彼が厳しく指導するのは、期待しているからにほかならない。",
+          "reading": "かれが きびしく しどうするのは、きたいしているからに ほかならない。",
+          "meaning_vi": "Việc anh ấy hướng dẫn nghiêm khắc chính là vì đang đặt kỳ vọng vào bạn.",
+          "meaning_en": "His strict guidance is precisely because he has high expectations."
+        }
+      ]
+    },
+    {
+      "id": "ja_n1_wo_yo_gi_naku_sareru",
+      "language": "JA",
+      "level": "N1",
+      "title": "〜を余儀なくされる",
+      "pattern": "N + を余儀なくされる",
+      "summary_vi": "Bị buộc phải ~ (không còn đường lui)",
+      "summary_en": "Be forced to ~ / Be compelled to ~",
+      "explanation_vi": "Diễn tả tình huống một cá nhân hay tổ chức bị hoàn cảnh khách quan ép buộc phải chấp nhận thay đổi, hủy bỏ hoặc rút lui dù không muốn.",
+      "explanation_en": "Expresses that external circumstances force a person or organization into an unavoidable action such as cancellation or withdrawal.",
+      "usage_notes_vi": "Danh từ đi trước thường là các danh động từ Hán-Nhật như 中止, 変更, 撤退, 延期.",
+      "usage_notes_en": "Usually preceded by Sino-Japanese verbal nouns such as 中止, 変更, 撤退, or 延期.",
+      "examples": [
+        {
+          "sentence": "悪天候のため、登山隊は引き返しを余儀なくされた。",
+          "reading": "あくてんこうの ため、とざんたいは ひきかえしを よぎなくされた。",
+          "meaning_vi": "Do thời tiết xấu, đoàn leo núi buộc phải quay đầu.",
+          "meaning_en": "Due to bad weather, the climbing team was forced to turn back."
+        },
+        {
+          "sentence": "資金難により、計画の大幅な修正を余儀なくされた。",
+          "reading": "しきんなんにより、けいかくの おおはばな しゅうせいを よぎなくされた。",
+          "meaning_vi": "Do khó khăn tài chính, kế hoạch buộc phải điều chỉnh lớn.",
+          "meaning_en": "Due to funding shortages, a major revision of the plan was forced."
+        }
+      ]
+    },
+    {
+      "id": "ja_n1_to_itte_mo_kagon_dewa_nai",
+      "language": "JA",
+      "level": "N1",
+      "title": "〜と言っても過言ではない",
+      "pattern": "Thể thông thường + と言っても過言ではない",
+      "summary_vi": "Nói là ~ cũng không hề quá lời",
+      "summary_en": "It is no exaggeration to say that ~",
+      "explanation_vi": "Dùng để nhấn mạnh mức độ to lớn hoặc tầm quan trọng đặc biệt của một nhận định mà người nói cho rằng hoàn toàn xác đáng.",
+      "explanation_en": "Emphasizes the magnitude or importance of a claim that the speaker considers fully justified.",
+      "usage_notes_vi": "Cấu trúc văn viết trang trọng, rất phổ biến trong bài thuyết trình và tiểu luận N1.",
+      "usage_notes_en": "A formal expression widely used in presentations and N1-level essays.",
+      "examples": [
+        {
+          "sentence": "この発明は社会を変えたと言っても過言ではない。",
+          "reading": "この はつめいは しゃかいを かえたと いっても かごんではない。",
+          "meaning_vi": "Nói rằng phát minh này đã thay đổi xã hội cũng không hề quá lời.",
+          "meaning_en": "It is no exaggeration to say that this invention changed society."
+        },
+        {
+          "sentence": "彼女は現代文学を代表する作家と言っても過言ではない。",
+          "reading": "かのじょは げんだいぶんがくを だいひょうする さっかと いっても かごんではない。",
+          "meaning_vi": "Nói bà là nhà văn tiêu biểu của văn học hiện đại cũng không quá lời.",
+          "meaning_en": "It is no exaggeration to call her a leading author of modern literature."
+        }
+      ]
+    },
+    {
+      "id": "ja_n1_nara_dewa",
+      "language": "JA",
+      "level": "N1",
+      "title": "〜ならでは",
+      "pattern": "N + ならでは / ならではの + N",
+      "summary_vi": "Chỉ có ở ~ mới có được (nét độc đáo tích cực)",
+      "summary_en": "Unique to ~ / Only possible with ~",
+      "explanation_vi": "Nêu bật đặc trưng độc nhất vô nhị và đáng trân trọng mà chỉ đối tượng được nhắc tới mới có thể mang lại.",
+      "explanation_en": "Highlights a distinctive, positive quality that only the mentioned subject possesses.",
+      "usage_notes_vi": "Chỉ dùng cho sắc thái đánh giá tích cực, không dùng cho khuyết điểm.",
+      "usage_notes_en": "Used exclusively with positive nuances, not for flaws or negative traits.",
+      "examples": [
+        {
+          "sentence": "これは老舗ならではの深い味わいだ。",
+          "reading": "これは しにせならではの ふかい あじわいだ。",
+          "meaning_vi": "Đây là hương vị đậm đà mà chỉ quán lâu đời mới có được.",
+          "meaning_en": "This is a rich flavor unique to a long-established shop."
+        },
+        {
+          "sentence": "地元住民ならではの穴場スポットを紹介してもらった。",
+          "reading": "じもとじゅうみんならではの あなばスポットを しょうかいしてもらった。",
+          "meaning_vi": "Tôi được giới thiệu những điểm đến ít người biết mà chỉ người bản địa mới rành.",
+          "meaning_en": "I was shown hidden gems that only local residents know."
+        }
+      ]
+    },
+    {
+      "id": "ja_n1_to_aimatte",
+      "language": "JA",
+      "level": "N1",
+      "title": "〜と相まって",
+      "pattern": "N + と相まって",
+      "summary_vi": "Kết hợp cộng hưởng cùng ~ mà tạo nên ~",
+      "summary_en": "Combined with ~ / Coupled with ~ (synergistic effect)",
+      "explanation_vi": "Diễn tả hai hay nhiều yếu tố cùng tác động đồng thời, cộng hưởng lẫn nhau làm khuếch đại kết quả ở vế sau.",
+      "explanation_en": "Describes two or more factors working together synergistically to amplify the resulting effect.",
+      "usage_notes_vi": "Thường xuất hiện trong văn miêu tả cảnh quan, phân tích kinh tế hoặc đánh giá nghệ thuật.",
+      "usage_notes_en": "Often appears in scenic descriptions, economic analyses, and artistic reviews.",
+      "examples": [
+        {
+          "sentence": "秋の紅葉が古い寺の風景と相まって、実に美しい。",
+          "reading": "あきの こうようが ふるい てらの ふうけいと あいまって、じつに うつくしい。",
+          "meaning_vi": "Lá đỏ mùa thu hòa quyện cùng khung cảnh ngôi chùa cổ tạo nên vẻ đẹp tuyệt mỹ.",
+          "meaning_en": "The autumn foliage, combined with the scenery of the old temple, is truly breathtaking."
+        },
+        {
+          "sentence": "円安が観光ブームと相まって、訪日客が急増した。",
+          "reading": "えんやすが かんこうブームと あいまって、ほうにちきゃくが きゅうぞうした。",
+          "meaning_vi": "Đồng yên yếu kết hợp với làn sóng du lịch khiến lượng khách đến Nhật tăng vọt.",
+          "meaning_en": "A weak yen, coupled with the tourism boom, caused a surge in visitors to Japan."
+        }
+      ]
+    },
+    {
+      "id": "ja_n1_koto_naku",
+      "language": "JA",
+      "level": "N1",
+      "title": "〜ことなく",
+      "pattern": "V(thể từ điển) + ことなく",
+      "summary_vi": "Mà không làm ~ (văn viết trang trọng của 〜ないで)",
+      "summary_en": "Without doing ~ (formal written counterpart of 〜ないで)",
+      "explanation_vi": "Diễn tả một hành động tiếp diễn hoặc hoàn thành mà không hề xảy ra sự việc nêu ở vế trước. Thường dùng trong văn chương, báo chí và diễn văn.",
+      "explanation_en": "Indicates that an action continues or finishes without the preceding event occurring. Common in literature, journalism, and formal speeches.",
+      "usage_notes_vi": "Không dùng trong câu mệnh lệnh hoặc hội thoại thân mật hằng ngày.",
+      "usage_notes_en": "Not used in casual daily speech or imperative sentences.",
+      "examples": [
+        {
+          "sentence": "彼は一度も弱音を吐くことなく、研究を続けた。",
+          "reading": "かれは いちども よわねを はくことなく、けんきゅうを つづけた。",
+          "meaning_vi": "Anh ấy tiếp tục nghiên cứu mà không một lần than vãn.",
+          "meaning_en": "He continued his research without uttering a single complaint."
+        },
+        {
+          "sentence": "機械は二十四時間休むことなく稼働している。",
+          "reading": "きかいは にじゅうよじかん やすむことなく かどうしている。",
+          "meaning_vi": "Cỗ máy vận hành suốt 24 giờ không ngừng nghỉ.",
+          "meaning_en": "The machine operates 24 hours a day without stopping."
+        }
+      ]
+    },
+    {
+      "id": "ja_n1_ni_taeru",
+      "language": "JA",
+      "level": "N1",
+      "title": "〜に堪える / 〜に堪えない",
+      "pattern": "N / V(thể từ điển) + に堪える / に堪えない",
+      "summary_vi": "Xứng đáng để ~ / Không thể chịu nổi ~",
+      "summary_en": "Worthy of ~ / Unbearable to ~",
+      "explanation_vi": "Dạng khẳng định 〜に堪える mang nghĩa đủ phẩm chất, xứng đáng để thưởng thức hoặc đánh giá (ví dụ: 鑑賞に堪える). Dạng phủ định 〜に堪えない biểu thị cảm xúc mãnh liệt hoặc điều không thể chấp nhận nổi.",
+      "explanation_en": "Affirmative 〜に堪える means worthy of appreciation or able to withstand. Negative 〜に堪えない expresses overwhelming emotion or something unbearable.",
+      "usage_notes_vi": "Cần phân biệt chữ Hán 堪える (chịu đựng, xứng đáng) với 耐える (chịu lực vật lý như 地震に耐える).",
+      "usage_notes_en": "Distinguish 堪える (worthy of / emotional endurance) from 耐える (physical resistance like withstanding an earthquake).",
+      "examples": [
+        {
+          "sentence": "この作品はプロの鑑賞に堪える完成度だ。",
+          "reading": "この さくひんは プロの かんしょうに たえる かんせいどだ。",
+          "meaning_vi": "Tác phẩm này có độ hoàn thiện xứng đáng để giới chuyên môn thưởng lãm.",
+          "meaning_en": "This work has a level of polish worthy of professional appreciation."
+        },
+        {
+          "sentence": "その知らせを聞いて、感謝に堪えない気持ちでいっぱいだ。",
+          "reading": "その しらせを きいて、かんしゃに たえない きもちで いっぱいだ。",
+          "meaning_vi": "Nghe tin đó, lòng tôi tràn ngập niềm biết ơn khôn xiết.",
+          "meaning_en": "Hearing that news, I am filled with deep gratitude."
+        }
+      ]
+    },
+    {
+      "id": "ja_n1_wo_kawakiri_ni",
+      "language": "JA",
+      "level": "N1",
+      "title": "〜を皮切りに",
+      "pattern": "N + を皮切りに / を皮切りとして",
+      "summary_vi": "Khởi đầu bằng ~ rồi lan rộng liên tiếp",
+      "summary_en": "Starting with ~ (followed by a chain of similar events)",
+      "explanation_vi": "Diễn tả một sự kiện đầu tiên đóng vai trò mở màn, kéo theo hàng loạt sự kiện tương tự diễn ra nối tiếp nhau sau đó.",
+      "explanation_en": "Marks an initial event that kicks off a series of similar subsequent events.",
+      "usage_notes_vi": "Vế sau thường diễn tả chuỗi hoạt động mở rộng về quy mô hoặc số lượng (tour diễn, chi nhánh, phong trào).",
+      "usage_notes_en": "The second clause typically describes an expanding series of events (tours, branches, movements).",
+      "examples": [
+        {
+          "sentence": "東京公演を皮切りに、全国ツアーが始まった。",
+          "reading": "とうきょうこうえんを かわきりに、ぜんこくツアーが はじまった。",
+          "meaning_vi": "Khởi đầu bằng buổi diễn ở Tokyo, chuyến lưu diễn toàn quốc đã bắt đầu.",
+          "meaning_en": "Starting with the Tokyo concert, the nationwide tour began."
+        },
+        {
+          "sentence": "第一号店の成功を皮切りに、海外展開が進んだ。",
+          "reading": "だいいちごうてんの せいこうを かわきりに、かいがいてんかいが すすんだ。",
+          "meaning_vi": "Khởi đầu từ thành công của cửa hàng đầu tiên, việc mở rộng ra nước ngoài đã tiến triển mạnh.",
+          "meaning_en": "Starting with the success of the first store, overseas expansion accelerated."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "dataset_key": "senkoje_grammar_ja_n4",
+  "version": "1.0.0",
+  "language": "JA",
+  "level": "N4",
+  "points": [
+    {
+      "id": "ja_n4_ta_koto_ga_aru",
+      "language": "JA",
+      "level": "N4",
+      "title": "〜たことがある",
+      "pattern": "V(thể た) + ことがある",
+      "summary_vi": "Đã từng làm ~ (kinh nghiệm trong quá khứ)",
+      "summary_en": "Have experienced doing ~ (past experience)",
+      "explanation_vi": "Dùng động từ thể た kết hợp với ことがある / ことがあります để diễn tả một trải nghiệm từng có ít nhất một lần trong đời.",
+      "explanation_en": "Combine the ta-form of a verb with ことがある / ことがあります to describe an experience you have had at least once.",
+      "usage_notes_vi": "Không dùng cho các việc mới xảy ra hôm qua hay tuần trước; mẫu này nhấn mạnh trải nghiệm tích lũy.",
+      "usage_notes_en": "Do not use this for routine recent events like yesterday; it highlights life experience.",
+      "examples": [
+        {
+          "sentence": "富士山に登ったことがあります。",
+          "reading": "ふじさんに のぼったことが あります。",
+          "meaning_vi": "Tôi đã từng leo núi Phú Sĩ.",
+          "meaning_en": "I have climbed Mount Fuji."
+        },
+        {
+          "sentence": "納豆を食べたことがありません。",
+          "reading": "なっとうを たべたことが ありません。",
+          "meaning_vi": "Tôi chưa từng ăn natto.",
+          "meaning_en": "I have never eaten natto."
+        }
+      ]
+    },
+    {
+      "id": "ja_n4_tari_tari_suru",
+      "language": "JA",
+      "level": "N4",
+      "title": "〜たり〜たりする",
+      "pattern": "V1(thể た)り + V2(thể た)り + する",
+      "summary_vi": "Lúc thì làm ~, lúc thì làm ~ (liệt kê hành động tiêu biểu)",
+      "summary_en": "Do things like ~ and ~ (listing representative actions)",
+      "explanation_vi": "Mẫu này liệt kê một vài hành động tiêu biểu trong số nhiều việc diễn ra xen kẽ hoặc không theo thứ tự cố định. Thì của câu được quyết định ở động từ する cuối cùng.",
+      "explanation_en": "This pattern lists representative actions without implying a strict chronological order. The tense is expressed on the final する.",
+      "usage_notes_vi": "Tránh chỉ dùng một lần 〜たり trong văn viết chuẩn N4; luôn kết thúc bằng する.",
+      "usage_notes_en": "Always close the pattern with する, and generally pair at least two 〜たり clauses in standard usage.",
+      "examples": [
+        {
+          "sentence": "週末は映画を見たり、買い物したりします。",
+          "reading": "しゅうまつは えいがを みたり、かいものしたり します。",
+          "meaning_vi": "Cuối tuần tôi thường xem phim, đi mua sắm và làm vài việc khác.",
+          "meaning_en": "On weekends, I watch movies, go shopping, and so on."
+        },
+        {
+          "sentence": "最近は暑かったり寒かったりします。",
+          "reading": "さいきんは あつかったり さむかったり します。",
+          "meaning_vi": "Gần đây trời lúc nóng lúc lạnh.",
+          "meaning_en": "Lately the weather has been hot and cold."
+        }
+      ]
+    },
+    {
+      "id": "ja_n4_koto_ga_dekiru",
+      "language": "JA",
+      "level": "N4",
+      "title": "〜ことができる",
+      "pattern": "V(thể từ điển) + ことができる",
+      "summary_vi": "Có thể làm ~ (khả năng hoặc điều kiện cho phép)",
+      "summary_en": "Can do ~ / Be able to do ~",
+      "explanation_vi": "Đặt ことができる sau động từ thể từ điển để diễn tả năng lực cá nhân hoặc khả năng thực hiện được nhờ điều kiện bên ngoài.",
+      "explanation_en": "Attach ことができる to the dictionary form of a verb to express ability or possibility.",
+      "usage_notes_vi": "Mẫu này mang sắc thái rõ ràng và hơi trang trọng hơn thể khả năng rút gọn (ví dụ: 話すことができる vs 話せる).",
+      "usage_notes_en": "This pattern is slightly more explicit and formal than the shorter potential verb form (e.g., 話すことができる vs 話せる).",
+      "examples": [
+        {
+          "sentence": "私は日本語を話すことができます。",
+          "reading": "わたしは にほんごを はなすことが できます。",
+          "meaning_vi": "Tôi có thể nói tiếng Nhật.",
+          "meaning_en": "I can speak Japanese."
+        },
+        {
+          "sentence": "ここでカードを使うことができますか。",
+          "reading": "ここで カードを つかうことが できますか。",
+          "meaning_vi": "Ở đây có thể dùng thẻ không?",
+          "meaning_en": "Can I use a card here?"
+        }
+      ]
+    },
+    {
+      "id": "ja_n4_nakereba_naranai",
+      "language": "JA",
+      "level": "N4",
+      "title": "〜なければならない",
+      "pattern": "V(thể ない bỏ い) + ければならない",
+      "summary_vi": "Phải làm ~ (nghĩa vụ, sự bắt buộc)",
+      "summary_en": "Must do ~ / Have to do ~",
+      "explanation_vi": "Diễn tả nghĩa vụ, quy định hoặc việc cần thiết phải thực hiện. Trong giao tiếp thân mật thường rút gọn thành 〜なきゃ hoặc 〜なくちゃ.",
+      "explanation_en": "Expresses obligation, rules, or necessity. In casual speech it is often shortened to 〜なきゃ or 〜なくちゃ.",
+      "usage_notes_vi": "Dạng tương đương mang sắc thái lịch sự hơn một chút là 〜なければいけません.",
+      "usage_notes_en": "A slightly softer polite alternative is 〜なければいけません.",
+      "examples": [
+        {
+          "sentence": "明日までにレポートを出さなければなりません。",
+          "reading": "あしたまでに レポートを ださなければなりません。",
+          "meaning_vi": "Tôi phải nộp báo cáo trước ngày mai.",
+          "meaning_en": "I must submit the report by tomorrow."
+        },
+        {
+          "sentence": "薬を飲まなければならない。",
+          "reading": "くすりを のまなければならない。",
+          "meaning_vi": "Phải uống thuốc.",
+          "meaning_en": "I have to take medicine."
+        }
+      ]
+    },
+    {
+      "id": "ja_n4_hou_ga_ii",
+      "language": "JA",
+      "level": "N4",
+      "title": "〜たほうがいい",
+      "pattern": "V(thể た / thể ない) + ほうがいい",
+      "summary_vi": "Nên làm ~ / Không nên làm ~ (lời khuyên)",
+      "summary_en": "Had better do ~ / Should do ~ (advice)",
+      "explanation_vi": "Dùng thể た + ほうがいい để khuyên nên làm gì, và thể ない + ほうがいい để khuyên không nên làm gì.",
+      "explanation_en": "Use the ta-form + ほうがいい to advise doing something, and the nai-form + ほうがいい to advise against it.",
+      "usage_notes_vi": "Mẫu này có sắc thái khuyên khá mạnh; với người lớn tuổi hoặc cấp trên nên thêm と思います ở cuối để mềm mại hơn.",
+      "usage_notes_en": "This advice sounds fairly direct; add と思います at the end to soften it with elders or superiors.",
+      "examples": [
+        {
+          "sentence": "早く寝たほうがいいですよ。",
+          "reading": "はやく ねたほうが いいですよ。",
+          "meaning_vi": "Bạn nên đi ngủ sớm đấy.",
+          "meaning_en": "You should go to bed early."
+        },
+        {
+          "sentence": "無理をしないほうがいいと思います。",
+          "reading": "むりを しないほうが いいと おもいます。",
+          "meaning_vi": "Tôi nghĩ bạn không nên làm quá sức.",
+          "meaning_en": "I think you had better not overwork yourself."
+        }
+      ]
+    },
+    {
+      "id": "ja_n4_to_omou",
+      "language": "JA",
+      "level": "N4",
+      "title": "〜と思う",
+      "pattern": "Thể thông thường + と思う",
+      "summary_vi": "Nghĩ rằng ~ (ý kiến, phỏng đoán của người nói)",
+      "summary_en": "I think that ~ (opinion or supposition)",
+      "explanation_vi": "Trợ từ と trích dẫn nội dung suy nghĩ ở thể thông thường trước động từ 思う để bày tỏ quan điểm cá nhân hoặc dự đoán.",
+      "explanation_en": "The quotative particle と links a plain-form clause to 思う to express the speaker's opinion or guess.",
+      "usage_notes_vi": "Khi nói về suy nghĩ của người khác, cần dùng dạng 〜と思っています thay vì 〜と思います.",
+      "usage_notes_en": "When describing someone else's opinion, use 〜と思っています instead of 〜と思います.",
+      "examples": [
+        {
+          "sentence": "明日は晴れると思います。",
+          "reading": "あしたは はれると おもいます。",
+          "meaning_vi": "Tôi nghĩ ngày mai trời sẽ nắng.",
+          "meaning_en": "I think it will be sunny tomorrow."
+        },
+        {
+          "sentence": "この映画はとても面白いと思います。",
+          "reading": "この えいがは とても おもしろいと おもいます。",
+          "meaning_vi": "Tôi nghĩ bộ phim này rất thú vị.",
+          "meaning_en": "I think this movie is very interesting."
+        }
+      ]
+    },
+    {
+      "id": "ja_n4_node_reason",
+      "language": "JA",
+      "level": "N4",
+      "title": "〜ので (Nguyên nhân khách quan)",
+      "pattern": "Thể thông thường (N/Aな + な) + ので",
+      "summary_vi": "Bởi vì ~ nên ~ (nhẹ nhàng, khách quan)",
+      "summary_en": "Because ~ / Since ~ (soft, objective reason)",
+      "explanation_vi": "Diễn tả mối quan hệ nguyên nhân - kết quả mang tính khách quan, tự nhiên và lịch sự hơn から. Thường dùng khi xin phép, giải thích lý do hoặc xin lỗi.",
+      "explanation_en": "Expresses an objective, natural cause-and-effect relationship and sounds softer and more polite than から.",
+      "usage_notes_vi": "Danh từ và tính từ đuôi な phải thêm な trước ので (ví dụ: 雨なので, 静かなので).",
+      "usage_notes_en": "Nouns and na-adjectives require な before ので (e.g., 雨なので, 静かなので).",
+      "examples": [
+        {
+          "sentence": "電車が遅れたので、会議に間に合いませんでした。",
+          "reading": "でんしゃが おくれたので、かいぎに まにあいませんでした。",
+          "meaning_vi": "Vì tàu bị trễ nên tôi đã không kịp cuộc họp.",
+          "meaning_en": "Because the train was delayed, I did not make it to the meeting."
+        },
+        {
+          "sentence": "頭が痛いので、今日は早く帰ります。",
+          "reading": "あたまが いたいので、きょうは はやく かえります。",
+          "meaning_vi": "Vì bị đau đầu nên hôm nay tôi về sớm.",
+          "meaning_en": "Since I have a headache, I will go home early today."
+        }
+      ]
+    },
+    {
+      "id": "ja_n4_te_miru",
+      "language": "JA",
+      "level": "N4",
+      "title": "〜てみる",
+      "pattern": "V(thể て) + みる",
+      "summary_vi": "Thử làm ~",
+      "summary_en": "Try doing ~ (to see what happens)",
+      "explanation_vi": "Kết hợp thể て với động từ bổ trợ みる để diễn tả việc làm thử một hành động nhằm kiểm chứng kết quả hoặc trải nghiệm cảm giác.",
+      "explanation_en": "Attach みる to the te-form of a verb to express trying something out to see how it goes.",
+      "usage_notes_vi": "みる trong mẫu này viết bằng Hiragana, không viết Kanji 見る.",
+      "usage_notes_en": "Write みる in Hiragana here rather than using the Kanji 見る.",
+      "examples": [
+        {
+          "sentence": "この靴を履いてみてもいいですか。",
+          "reading": "この くつを はいてみても いいですか。",
+          "meaning_vi": "Tôi đi thử đôi giày này có được không?",
+          "meaning_en": "May I try on these shoes?"
+        },
+        {
+          "sentence": "日本の料理を作ってみました。",
+          "reading": "にほんの りょうりを つくってみました。",
+          "meaning_vi": "Tôi đã thử nấu món ăn Nhật Bản.",
+          "meaning_en": "I tried making Japanese food."
+        }
+      ]
+    },
+    {
+      "id": "ja_n4_nagara",
+      "language": "JA",
+      "level": "N4",
+      "title": "〜ながら",
+      "pattern": "V1(bỏ ます) + ながら + V2",
+      "summary_vi": "Vừa làm V1 vừa làm V2",
+      "summary_en": "While doing V1, do V2 (simultaneous actions)",
+      "explanation_vi": "Diễn tả cùng một chủ ngữ thực hiện đồng thời hai hành động. Hành động chính luôn nằm ở vế sau (V2).",
+      "explanation_en": "Expresses two actions performed simultaneously by the same subject. The main action is always V2.",
+      "usage_notes_vi": "V1 phải là động từ có tính kéo dài như 聞く, 歩く, 食べる; không dùng với động từ tức thời.",
+      "usage_notes_en": "V1 must be a durative action such as listening, walking, or eating, not an instantaneous change.",
+      "examples": [
+        {
+          "sentence": "音楽を聞きながら勉強します。",
+          "reading": "おんがくを ききながら べんきょうします。",
+          "meaning_vi": "Tôi vừa nghe nhạc vừa học bài.",
+          "meaning_en": "I study while listening to music."
+        },
+        {
+          "sentence": "歩きながらスマホを見ないでください。",
+          "reading": "あるきながら スマホを みないでください。",
+          "meaning_vi": "Xin đừng vừa đi bộ vừa xem điện thoại.",
+          "meaning_en": "Please do not look at your phone while walking."
+        }
+      ]
+    },
+    {
+      "id": "ja_n4_you_ni_naru",
+      "language": "JA",
+      "level": "N4",
+      "title": "〜ようになる",
+      "pattern": "V(thể từ điển / thể khả năng / thể ない) + ようになる",
+      "summary_vi": "Trở nên có thể ~ / Bắt đầu có thói quen ~",
+      "summary_en": "Come to be able to ~ / Reach the point where ~",
+      "explanation_vi": "Diễn tả sự biến đổi dần theo thời gian về năng lực hoặc thói quen, từ trạng thái trước đây không thể hoặc không làm sang trạng thái mới.",
+      "explanation_en": "Describes a gradual change in ability or habit over time from not doing/being able to doing/being able.",
+      "usage_notes_vi": "Thường đi cùng động từ thể khả năng (話せるようになる, 読めるようになる) để chỉ sự tiến bộ.",
+      "usage_notes_en": "Frequently paired with potential verbs (話せるようになる, 読めるようになる) to express progress.",
+      "examples": [
+        {
+          "sentence": "毎日練習して、漢字が読めるようになりました。",
+          "reading": "まいにち れんしゅうして、かんじが よめるように なりました。",
+          "meaning_vi": "Nhờ luyện tập mỗi ngày, tôi đã có thể đọc được chữ Hán.",
+          "meaning_en": "By practicing every day, I became able to read Kanji."
+        },
+        {
+          "sentence": "最近、野菜を食べるようになりました。",
+          "reading": "さいきん、やさいを たべるように なりました。",
+          "meaning_vi": "Gần đây tôi đã bắt đầu ăn rau.",
+          "meaning_en": "Recently I have started eating vegetables."
+        }
+      ]
+    }
+  ]
+}

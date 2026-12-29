@@ -1,0 +1,224 @@
+{
+  "dataset_key": "senkoje_grammar_en_c1",
+  "version": "1.0.0",
+  "language": "EN",
+  "level": "C1",
+  "points": [
+    {
+      "id": "en_c1_negative_inversion",
+      "language": "EN",
+      "level": "C1",
+      "title": "Negative Adverbial Inversion (Đảo ngữ với trạng từ phủ định)",
+      "pattern": "Never / Rarely / Not only / Little + Auxiliary + S + V",
+      "summary_vi": "Đưa trạng từ phủ định hoặc giới hạn lên đầu câu để nhấn mạnh mạnh mẽ",
+      "summary_en": "Fronting negative or restrictive adverbials for emphatic formal style",
+      "explanation_vi": "Khi đặt các trạng từ mang nghĩa phủ định hoặc giới hạn (Never, Seldom, Not only, Under no circumstances, Hardly... when) ở đầu câu, phải đảo trợ động từ lên trước chủ ngữ.",
+      "explanation_en": "When negative or restrictive adverbials (Never, Seldom, Not only, Under no circumstances, Hardly... when) open a sentence, invert the auxiliary and subject.",
+      "usage_notes_vi": "Chỉ đảo ngữ ở mệnh đề chứa trạng từ đó; với Not only... but also, chỉ đảo ở vế đầu.",
+      "usage_notes_en": "Invert only the clause containing the negative adverbial; with Not only... but also, invert only the first clause.",
+      "examples": [
+        {
+          "sentence": "Not only did the app work completely offline, but it also loaded instantly.",
+          "reading": "",
+          "meaning_vi": "Ứng dụng không chỉ hoạt động hoàn toàn ngoại tuyến mà còn tải tức thì.",
+          "meaning_en": "Not only did the app work completely offline, but it also loaded instantly."
+        },
+        {
+          "sentence": "Rarely have I seen such a well-structured vocabulary curriculum.",
+          "reading": "",
+          "meaning_vi": "Hiếm khi nào tôi thấy một chương trình từ vựng có cấu trúc mạch lạc đến vậy.",
+          "meaning_en": "Rarely have I seen such a well-structured vocabulary curriculum."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_cleft_sentences",
+      "language": "EN",
+      "level": "C1",
+      "title": "Cleft Sentences (Câu chẻ nhấn mạnh)",
+      "pattern": "It is/was + X + that/who ... | What + S + V + is/was + X",
+      "summary_vi": "Tách câu để dồn trọng tâm vào một thành phần cụ thể",
+      "summary_en": "Splits a sentence to spotlight a particular element",
+      "explanation_vi": "Câu chẻ dạng It-cleft và What-cleft giúp nhấn mạnh chủ thể, nguyên nhân, thời điểm hoặc mục tiêu quan trọng nhất trong lập luận.",
+      "explanation_en": "It-clefts and What-clefts highlight the most important focus of a statement, such as the cause, agent, or key takeaway.",
+      "usage_notes_vi": "Rất hữu ích trong bài viết luận IELTS/TOEFL và thuyết trình chuyên nghiệp.",
+      "usage_notes_en": "Highly effective in academic essays, persuasive writing, and presentations.",
+      "examples": [
+        {
+          "sentence": "It is daily consistency that builds lasting language fluency.",
+          "reading": "",
+          "meaning_vi": "Chính sự đều đặn mỗi ngày mới xây dựng nên sự trôi chảy bền vững.",
+          "meaning_en": "It is daily consistency that builds lasting language fluency."
+        },
+        {
+          "sentence": "What surprised the team most was the speed of the offline search.",
+          "reading": "",
+          "meaning_vi": "Điều khiến cả nhóm ngạc nhiên nhất là tốc độ tìm kiếm ngoại tuyến.",
+          "meaning_en": "What surprised the team most was the speed of the offline search."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_subjunctive_mood",
+      "language": "EN",
+      "level": "C1",
+      "title": "Mandative Subjunctive (Thức giả định trang trọng)",
+      "pattern": "suggest / insist / recommend / essential + that + S + (not) + V(nguyên mẫu)",
+      "summary_vi": "Diễn tả đề xuất, yêu cầu hoặc sự cấp thiết trong văn phong trang trọng",
+      "summary_en": "Expresses proposals, demands, or urgency in formal contexts",
+      "explanation_vi": "Sau các động từ (recommend, demand, insist, propose) hoặc tính từ (vital, essential, imperative), mệnh đề that dùng động từ nguyên mẫu không chia ngôi hay thì.",
+      "explanation_en": "After verbs (recommend, demand, insist, propose) or adjectives (vital, essential, imperative), the that-clause takes the base verb regardless of subject or tense.",
+      "usage_notes_vi": "Dạng phủ định đặt 'not' trực tiếp trước động từ nguyên mẫu (insisted that he not be late).",
+      "usage_notes_en": "Form the negative by placing 'not' directly before the base verb (insisted that he not be late).",
+      "examples": [
+        {
+          "sentence": "The specification requires that every domain class remain free of UI imports.",
+          "reading": "",
+          "meaning_vi": "Đặc tả yêu cầu mọi lớp miền phải không chứa import giao diện.",
+          "meaning_en": "The specification requires that every domain class remain free of UI imports."
+        },
+        {
+          "sentence": "It is essential that the backup be verified before any schema upgrade.",
+          "reading": "",
+          "meaning_vi": "Điều thiết yếu là bản sao lưu phải được xác minh trước mọi lần nâng cấp lược đồ.",
+          "meaning_en": "It is essential that the backup be verified before any schema upgrade."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_inverted_conditionals",
+      "language": "EN",
+      "level": "C1",
+      "title": "Inverted Conditionals (Đảo ngữ câu điều kiện)",
+      "pattern": "Should S + V ... | Were S + to V ... | Had S + V3 ...",
+      "summary_vi": "Lược bỏ If và đảo trợ động từ cho văn phong trang trọng, súc tích",
+      "summary_en": "Omits If and inverts auxiliaries for formal, concise conditionals",
+      "explanation_vi": "Thay thế cho điều kiện loại 1 (Should + S + V), loại 2 (Were + S + to V / N) và loại 3 (Had + S + V3) trong văn bản học thuật và thương mại.",
+      "explanation_en": "Replaces 1st (Should + S + V), 2nd (Were + S + to V / N), and 3rd (Had + S + V3) conditionals in formal and business writing.",
+      "usage_notes_vi": "Trong dạng phủ định không viết tắt (viết Had he not called, không viết Hadn't he called).",
+      "usage_notes_en": "Do not contract negatives in inverted conditionals (write Had he not called, not Hadn't he called).",
+      "examples": [
+        {
+          "sentence": "Should you encounter any issue, please export a backup immediately.",
+          "reading": "",
+          "meaning_vi": "Nếu bạn gặp bất kỳ sự cố nào, xin hãy xuất bản sao lưu ngay lập tức.",
+          "meaning_en": "Should you encounter any issue, please export a backup immediately."
+        },
+        {
+          "sentence": "Had we overlooked that edge case, the migration would have failed.",
+          "reading": "",
+          "meaning_vi": "Nếu chúng ta bỏ sót trường hợp biên đó, quá trình di trú đã thất bại.",
+          "meaning_en": "Had we overlooked that edge case, the migration would have failed."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_future_perfect_continuous",
+      "language": "EN",
+      "level": "C1",
+      "title": "Future Perfect & Future Perfect Continuous",
+      "pattern": "S + will have + V3 | S + will have been + V-ing",
+      "summary_vi": "Hành động sẽ hoàn thành hoặc đã kéo dài được bao lâu tính tới một mốc tương lai",
+      "summary_en": "Actions completed or ongoing for a duration by a future point",
+      "explanation_vi": "Future Perfect nhấn mạnh việc hoàn tất trước một thời điểm tương lai (by next month); Future Perfect Continuous nhấn mạnh độ dài thời gian tích lũy tính đến mốc đó.",
+      "explanation_en": "Future Perfect focuses on completion before a future deadline (by next month); Future Perfect Continuous highlights accumulated duration up to that point.",
+      "usage_notes_vi": "Thường đi cùng giới từ 'by' (by 2027, by the end of the year).",
+      "usage_notes_en": "Typically paired with 'by' time expressions (by 2027, by the end of the year).",
+      "examples": [
+        {
+          "sentence": "By the end of this year, I will have mastered all 2,000 core Kanji.",
+          "reading": "",
+          "meaning_vi": "Tính đến cuối năm nay, tôi sẽ đã nắm vững toàn bộ 2.000 chữ Kanji cốt lõi.",
+          "meaning_en": "By the end of this year, I will have mastered all 2,000 core Kanji."
+        },
+        {
+          "sentence": "Next June, she will have been teaching linguistics for ten years.",
+          "reading": "",
+          "meaning_vi": "Vào tháng Sáu tới, cô ấy sẽ đã giảng dạy ngôn ngữ học được mười năm.",
+          "meaning_en": "Next June, she will have been teaching linguistics for ten years."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_complex_passive_reporting",
+      "language": "EN",
+      "level": "C1",
+      "title": "Impersonal & Personal Passive Reporting",
+      "pattern": "It is believed that ... | S + is believed to V / to have V3",
+      "summary_vi": "Tường thuật nhận định chung hoặc thông tin báo chí một cách khách quan",
+      "summary_en": "Reports general beliefs, research, or news objectively",
+      "explanation_vi": "Dùng cấu trúc bị động với các động từ say, believe, report, estimate, expect để trích dẫn nguồn tin mà không cần nêu chủ thể cụ thể.",
+      "explanation_en": "Uses passive reporting verbs (say, believe, report, estimate, expect) to present claims objectively.",
+      "usage_notes_vi": "Dùng 'to have + V3' khi sự việc được báo cáo đã xảy ra trước thời điểm nói.",
+      "usage_notes_en": "Use 'to have + V3' when the reported event happened prior to the reporting time.",
+      "examples": [
+        {
+          "sentence": "Spaced repetition is widely known to outperform passive rereading.",
+          "reading": "",
+          "meaning_vi": "Lặp lại ngắt quãng được biết đến rộng rãi là vượt trội hơn việc đọc lại thụ động.",
+          "meaning_en": "Spaced repetition is widely known to outperform passive rereading."
+        },
+        {
+          "sentence": "The manuscript is believed to have been written in the 14th century.",
+          "reading": "",
+          "meaning_vi": "Bản thảo được cho là đã được viết vào thế kỷ 14.",
+          "meaning_en": "The manuscript is believed to have been written in the 14th century."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_ellipsis_substitution",
+      "language": "EN",
+      "level": "C1",
+      "title": "Ellipsis & Substitution (Tỉnh lược và thay thế)",
+      "pattern": "so / neither / do so / one / ones / not",
+      "summary_vi": "Tránh lặp từ rườm rà để văn phong tự nhiên, mạch lạc hơn",
+      "summary_en": "Avoids clunky repetition for cohesive, natural discourse",
+      "explanation_vi": "Tỉnh lược (bỏ phần lặp lại đã rõ nghĩa) và thay thế (dùng one/ones cho danh từ, do so cho cụm động từ, so/not cho mệnh đề) là dấu hiệu của diễn đạt bậc cao.",
+      "explanation_en": "Ellipsis (omitting understood words) and substitution (one/ones for nouns, do so for verb phrases, so/not for clauses) create cohesive advanced prose.",
+      "usage_notes_vi": "Cụm 'do so' mang sắc thái trang trọng hơn 'do it / do that' trong văn viết học thuật.",
+      "usage_notes_en": "'Do so' is more formal and precise than 'do it / do that' in academic writing.",
+      "examples": [
+        {
+          "sentence": "Learners who review consistently retain far more than those who fail to do so.",
+          "reading": "",
+          "meaning_vi": "Người học ôn tập đều đặn ghi nhớ nhiều hơn hẳn những người không làm vậy.",
+          "meaning_en": "Learners who review consistently retain far more than those who fail to do so."
+        },
+        {
+          "sentence": "Will the dataset load offline? I certainly hope so.",
+          "reading": "",
+          "meaning_vi": "Bộ dữ liệu có nạp ngoại tuyến được không? Tôi chắc chắn hy vọng là có.",
+          "meaning_en": "Will the dataset load offline? I certainly hope so."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_participle_preposition_fronting",
+      "language": "EN",
+      "level": "C1",
+      "title": "Prepositional Relative Clauses (Giới từ + whom / which)",
+      "pattern": "N + in / on / through / by + which / whom",
+      "summary_vi": "Đặt giới từ trước đại từ quan hệ trong văn viết học thuật trang trọng",
+      "summary_en": "Places prepositions before relative pronouns in formal academic prose",
+      "explanation_vi": "Thay vì để giới từ rơi cuối mệnh đề, đặt giới từ ngay trước which (vật) hoặc whom (người) giúp câu chặt chẽ và chuẩn mực hơn.",
+      "explanation_en": "Placing the preposition before which (things) or whom (people) rather than stranding it at the end produces formal, tight prose.",
+      "usage_notes_vi": "Không bao giờ dùng 'that' hoặc 'who' ngay sau giới từ (phải dùng 'to whom', 'in which').",
+      "usage_notes_en": "Never use 'that' or 'who' immediately after a preposition (always use 'to whom' or 'in which').",
+      "examples": [
+        {
+          "sentence": "The framework upon which this scheduler is built relies on empirical memory data.",
+          "reading": "",
+          "meaning_vi": "Khung lý thuyết mà bộ lập lịch này xây dựng dựa trên dữ liệu trí nhớ thực nghiệm.",
+          "meaning_en": "The framework upon which this scheduler is built relies on empirical memory data."
+        },
+        {
+          "sentence": "The colleagues with whom she collaborated published a landmark paper.",
+          "reading": "",
+          "meaning_vi": "Những đồng nghiệp mà cô ấy hợp tác cùng đã công bố một bài báo mang tính bước ngoặt.",
+          "meaning_en": "The colleagues with whom she collaborated published a landmark paper."
+        }
+      ]
+    }
+  ]
+}

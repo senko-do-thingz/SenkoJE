@@ -1,0 +1,224 @@
+{
+  "dataset_key": "senkoje_grammar_en_a1",
+  "version": "1.0.0",
+  "language": "EN",
+  "level": "A1",
+  "points": [
+    {
+      "id": "en_a1_present_simple",
+      "language": "EN",
+      "level": "A1",
+      "title": "Present Simple (Thì hiện tại đơn)",
+      "pattern": "S + V(s/es) / S + do/does + not + V",
+      "summary_vi": "Diễn tả thói quen, lịch trình cố định và sự thật hiển nhiên",
+      "summary_en": "Expresses habits, fixed schedules, and general truths",
+      "explanation_vi": "Thì hiện tại đơn dùng cho hành động lặp lại thường xuyên, sở thích hoặc sự thật khoa học. Với chủ ngữ ngôi thứ ba số ít (he, she, it), thêm -s hoặc -es vào động từ thường.",
+      "explanation_en": "The present simple describes regular habits, preferences, and general facts. Add -s or -es to base verbs with third-person singular subjects (he, she, it).",
+      "usage_notes_vi": "Không thêm -s/-es sau trợ động từ does trong câu phủ định và nghi vấn (ví dụ: She does not work, không dùng She does not works).",
+      "usage_notes_en": "Never add -s/-es to the main verb after does in negatives or questions (e.g., She does not work, not She does not works).",
+      "examples": [
+        {
+          "sentence": "She drinks green tea every morning.",
+          "reading": "",
+          "meaning_vi": "Cô ấy uống trà xanh mỗi sáng.",
+          "meaning_en": "She drinks green tea every morning."
+        },
+        {
+          "sentence": "The train leaves at 8:30 AM.",
+          "reading": "",
+          "meaning_vi": "Chuyến tàu khởi hành lúc 8 giờ 30 sáng.",
+          "meaning_en": "The train leaves at 8:30 AM."
+        }
+      ]
+    },
+    {
+      "id": "en_a1_verb_to_be",
+      "language": "EN",
+      "level": "A1",
+      "title": "Verb 'to be' (Động từ to be ở hiện tại)",
+      "pattern": "S + am / is / are + N / Adj",
+      "summary_vi": "Giới thiệu danh tính, nghề nghiệp, trạng thái và vị trí",
+      "summary_en": "Introduces identity, profession, state, and location",
+      "explanation_vi": "Động từ to be chia thành am (I), is (he, she, it, danh từ số ít) và are (you, we, they, danh từ số nhiều). Dùng để nối chủ ngữ với danh từ, tính từ hoặc cụm chỉ nơi chốn.",
+      "explanation_en": "The verb to be takes am (I), is (he, she, it, singular nouns), and are (you, we, they, plural nouns) to link subjects to nouns, adjectives, or places.",
+      "usage_notes_vi": "Không dùng trợ động từ do/does với to be khi tạo câu hỏi hoặc phủ định (dùng Are you ready? thay vì Do you are ready?).",
+      "usage_notes_en": "Do not use do/does with to be in questions or negatives (use Are you ready?, not Do you are ready?).",
+      "examples": [
+        {
+          "sentence": "I am a software engineer from Hanoi.",
+          "reading": "",
+          "meaning_vi": "Tôi là một kỹ sư phần mềm đến từ Hà Nội.",
+          "meaning_en": "I am a software engineer from Hanoi."
+        },
+        {
+          "sentence": "They are very happy with the result.",
+          "reading": "",
+          "meaning_vi": "Họ rất vui với kết quả này.",
+          "meaning_en": "They are very happy with the result."
+        }
+      ]
+    },
+    {
+      "id": "en_a1_present_continuous",
+      "language": "EN",
+      "level": "A1",
+      "title": "Present Continuous (Thì hiện tại tiếp diễn)",
+      "pattern": "S + am / is / are + V-ing",
+      "summary_vi": "Hành động đang diễn ra ngay lúc nói hoặc kế hoạch gần",
+      "summary_en": "Actions happening right now or near-future arrangements",
+      "explanation_vi": "Dùng để mô tả sự việc đang diễn tiến tại thời điểm nói, tình huống tạm thời xung quanh hiện tại, hoặc lịch hẹn đã sắp xếp trong tương lai gần.",
+      "explanation_en": "Describes actions in progress at the moment of speaking, temporary situations, or confirmed near-future arrangements.",
+      "usage_notes_vi": "Hạn chế dùng với động từ trạng thái (stative verbs) như know, believe, own, seem.",
+      "usage_notes_en": "Avoid using the continuous form with stative verbs such as know, believe, own, or seem.",
+      "examples": [
+        {
+          "sentence": "We are studying Japanese together right now.",
+          "reading": "",
+          "meaning_vi": "Bây giờ chúng tôi đang cùng nhau học tiếng Nhật.",
+          "meaning_en": "We are studying Japanese together right now."
+        },
+        {
+          "sentence": "He is meeting his mentor this afternoon.",
+          "reading": "",
+          "meaning_vi": "Chiều nay anh ấy sẽ gặp người hướng dẫn của mình.",
+          "meaning_en": "He is meeting his mentor this afternoon."
+        }
+      ]
+    },
+    {
+      "id": "en_a1_articles_a_an_the",
+      "language": "EN",
+      "level": "A1",
+      "title": "Articles: a / an / the (Mạo từ cơ bản)",
+      "pattern": "a / an + N(đếm được số ít) | the + N(xác định)",
+      "summary_vi": "Phân biệt danh từ chưa xác định (a/an) và đã xác định (the)",
+      "summary_en": "Distinguishing indefinite (a/an) and definite (the) nouns",
+      "explanation_vi": "Dùng a trước âm phụ âm, an trước âm nguyên âm cho danh từ đếm được số ít nhắc đến lần đầu. Dùng the khi cả người nói và người nghe đều biết rõ đối tượng nào.",
+      "explanation_en": "Use a before consonant sounds and an before vowel sounds for singular countable nouns introduced for the first time. Use the for specific, known nouns.",
+      "usage_notes_vi": "Chọn a hay an dựa vào cách phát âm chứ không phải chữ cái đầu (ví dụ: an hour, a university).",
+      "usage_notes_en": "Choose a vs an by pronunciation, not spelling (e.g., an hour, a university).",
+      "examples": [
+        {
+          "sentence": "I bought an umbrella and a notebook.",
+          "reading": "",
+          "meaning_vi": "Tôi đã mua một chiếc ô và một cuốn sổ tay.",
+          "meaning_en": "I bought an umbrella and a notebook."
+        },
+        {
+          "sentence": "The notebook on the table is mine.",
+          "reading": "",
+          "meaning_vi": "Cuốn sổ tay ở trên bàn là của tôi.",
+          "meaning_en": "The notebook on the table is mine."
+        }
+      ]
+    },
+    {
+      "id": "en_a1_there_is_are",
+      "language": "EN",
+      "level": "A1",
+      "title": "There is / There are (Cấu trúc tồn tại)",
+      "pattern": "There is + N(số ít / không đếm được) | There are + N(số nhiều)",
+      "summary_vi": "Có cái gì đó ở một địa điểm nhất định",
+      "summary_en": "Indicates that something exists in a place",
+      "explanation_vi": "Dùng There is cho danh từ số ít hoặc không đếm được và There are cho danh từ số nhiều để giới thiệu sự tồn tại của sự vật, con người.",
+      "explanation_en": "Use There is with singular or uncountable nouns and There are with plural nouns to state that something exists.",
+      "usage_notes_vi": "Trong câu hỏi đảo is/are lên trước there (Is there a cafe nearby?).",
+      "usage_notes_en": "Invert is/are before there in questions (Is there a cafe nearby?).",
+      "examples": [
+        {
+          "sentence": "There is a quiet park near my house.",
+          "reading": "",
+          "meaning_vi": "Có một công viên yên tĩnh gần nhà tôi.",
+          "meaning_en": "There is a quiet park near my house."
+        },
+        {
+          "sentence": "There are twenty students in the classroom.",
+          "reading": "",
+          "meaning_vi": "Có hai mươi học sinh trong lớp học.",
+          "meaning_en": "There are twenty students in the classroom."
+        }
+      ]
+    },
+    {
+      "id": "en_a1_can_ability",
+      "language": "EN",
+      "level": "A1",
+      "title": "Can / Can't (Khả năng và xin phép)",
+      "pattern": "S + can / cannot (can't) + V(nguyên mẫu)",
+      "summary_vi": "Có thể làm gì hoặc xin phép một cách thân mật",
+      "summary_en": "Expresses ability or informal permission",
+      "explanation_vi": "Động từ khuyết thiếu can theo sau bởi động từ nguyên mẫu không 'to', giữ nguyên hình thức với mọi chủ ngữ để nói về năng lực hoặc sự cho phép.",
+      "explanation_en": "The modal verb can is followed by a bare infinitive and never changes form across subjects; it expresses ability or permission.",
+      "usage_notes_vi": "Không bao giờ dùng 'to' sau can (viết She can swim, không viết She can to swim).",
+      "usage_notes_en": "Never use 'to' after can (write She can swim, not She can to swim).",
+      "examples": [
+        {
+          "sentence": "I can read Hiragana and Katakana.",
+          "reading": "",
+          "meaning_vi": "Tôi có thể đọc Hiragana và Katakana.",
+          "meaning_en": "I can read Hiragana and Katakana."
+        },
+        {
+          "sentence": "Can I open the window?",
+          "reading": "",
+          "meaning_vi": "Tôi mở cửa sổ được không?",
+          "meaning_en": "Can I open the window?"
+        }
+      ]
+    },
+    {
+      "id": "en_a1_prepositions_in_on_at",
+      "language": "EN",
+      "level": "A1",
+      "title": "Prepositions of Time: in / on / at",
+      "pattern": "in (tháng/năm/mùa) | on (ngày/thứ) | at (giờ cụ thể)",
+      "summary_vi": "Giới từ chỉ thời gian theo độ lớn từ rộng đến cụ thể",
+      "summary_en": "Time prepositions from broad periods to exact points",
+      "explanation_vi": "Dùng in cho khoảng thời gian dài (tháng, năm, mùa, buổi trong ngày), on cho ngày cụ thể và thứ trong tuần, at cho mốc giờ chính xác hoặc các cụm cố định như at night.",
+      "explanation_en": "Use in for months, years, seasons, and parts of the day; on for days and dates; and at for exact clock times and fixed phrases like at night.",
+      "usage_notes_vi": "Ngoại lệ hay gặp: in the morning / in the afternoon nhưng at night.",
+      "usage_notes_en": "Common exception: in the morning / in the afternoon, but at night.",
+      "examples": [
+        {
+          "sentence": "The class starts at 9:00 AM on Monday.",
+          "reading": "",
+          "meaning_vi": "Lớp học bắt đầu lúc 9 giờ sáng vào thứ Hai.",
+          "meaning_en": "The class starts at 9:00 AM on Monday."
+        },
+        {
+          "sentence": "We usually travel to Japan in autumn.",
+          "reading": "",
+          "meaning_vi": "Chúng tôi thường đi du lịch Nhật Bản vào mùa thu.",
+          "meaning_en": "We usually travel to Japan in autumn."
+        }
+      ]
+    },
+    {
+      "id": "en_a1_wh_questions",
+      "language": "EN",
+      "level": "A1",
+      "title": "Wh- Questions (Câu hỏi có từ để hỏi)",
+      "pattern": "Wh-word + Auxiliary (do/does/is/are) + S + V?",
+      "summary_vi": "Đặt câu hỏi lấy thông tin cụ thể (Who, What, Where, When, Why, How)",
+      "summary_en": "Asking for specific information with Wh-words",
+      "explanation_vi": "Đặt từ để hỏi ở đầu câu, theo sau là trợ động từ (do/does hoặc to be) rồi mới đến chủ ngữ và động từ chính.",
+      "explanation_en": "Place the Wh-word first, followed by an auxiliary verb (do/does or be), then the subject and main verb.",
+      "usage_notes_vi": "Khi Who hoặc What đóng vai trò chủ ngữ, không cần mượn trợ động từ do/does (ví dụ: Who called you?).",
+      "usage_notes_en": "When Who or What is the subject, do not insert do/does (e.g., Who called you?).",
+      "examples": [
+        {
+          "sentence": "Where do you live?",
+          "reading": "",
+          "meaning_vi": "Bạn sống ở đâu?",
+          "meaning_en": "Where do you live?"
+        },
+        {
+          "sentence": "How often do you review flashcards?",
+          "reading": "",
+          "meaning_vi": "Bạn ôn tập thẻ ghi nhớ thường xuyên thế nào?",
+          "meaning_en": "How often do you review flashcards?"
+        }
+      ]
+    }
+  ]
+}

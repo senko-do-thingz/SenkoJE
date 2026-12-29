@@ -1,0 +1,29 @@
+{
+  "dataset_key": "senkoje_grammar_ja_n4_test_duplicate",
+  "version": "1.0.0",
+  "language": "JA",
+  "level": "N4",
+  "points": [
+    {
+      "id": "ja_n5_wa_desu",
+      "language": "JA",
+      "level": "N4",
+      "title": "〜は〜です (duplicate fixture)",
+      "pattern": "N1 は N2 です",
+      "summary_vi": "Bản mẫu trùng mã định danh xuyên tệp",
+      "summary_en": "Cross-file duplicate ID fixture",
+      "explanation_vi": "Mẫu thử nghiệm để kiểm tra phát hiện trùng mã định danh giữa các tệp trình độ.",
+      "explanation_en": "Fixture entry used to verify cross-file duplicate ID detection.",
+      "usage_notes_vi": "Chỉ dùng trong kiểm thử đơn vị.",
+      "usage_notes_en": "For unit testing only.",
+      "examples": [
+        {
+          "sentence": "私は学生です。",
+          "reading": "わたしは がくせいです。",
+          "meaning_vi": "Tôi là học sinh.",
+          "meaning_en": "I am a student."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "dataset_key": "senkoje_grammar_ja_n5_test_misplaced",
+  "version": "1.0.0",
+  "language": "JA",
+  "level": "N5",
+  "points": [
+    {
+      "id": "ja_n4_misplaced_sample",
+      "language": "JA",
+      "level": "N4",
+      "title": "〜てみる",
+      "pattern": "V-て + みる",
+      "summary_vi": "Thử làm việc gì đó",
+      "summary_en": "Try doing something",
+      "explanation_vi": "Mẫu thử nghiệm để kiểm tra phát hiện sai lệch cấp độ.",
+      "explanation_en": "Fixture entry used to verify strict per-level mismatch detection.",
+      "usage_notes_vi": "Chỉ dùng trong kiểm thử đơn vị.",
+      "usage_notes_en": "For unit testing only.",
+      "examples": [
+        {
+          "sentence": "食べてみます。",
+          "reading": "たべてみます。",
+          "meaning_vi": "Tôi sẽ ăn thử.",
+          "meaning_en": "I will try eating it."
+        }
+      ]
+    }
+  ]
+}

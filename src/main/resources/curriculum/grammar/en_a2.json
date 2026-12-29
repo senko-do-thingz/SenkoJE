@@ -1,0 +1,224 @@
+{
+  "dataset_key": "senkoje_grammar_en_a2",
+  "version": "1.0.0",
+  "language": "EN",
+  "level": "A2",
+  "points": [
+    {
+      "id": "en_a2_past_simple",
+      "language": "EN",
+      "level": "A2",
+      "title": "Past Simple (Thì quá khứ đơn)",
+      "pattern": "S + V-ed / V2 | S + did not + V",
+      "summary_vi": "Hành động đã xảy ra và chấm dứt hoàn toàn trong quá khứ",
+      "summary_en": "Completed actions at a specific time in the past",
+      "explanation_vi": "Thì quá khứ đơn mô tả sự việc xảy ra tại một mốc thời gian xác định trong quá khứ (yesterday, last week, in 2022). Động từ có quy tắc thêm -ed; động từ bất quy tắc dùng cột 2.",
+      "explanation_en": "The past simple describes finished actions at a definite past time (yesterday, last week, in 2022). Regular verbs add -ed; irregular verbs use the V2 form.",
+      "usage_notes_vi": "Sau did / didn't, động từ chính luôn trở về dạng nguyên mẫu (Did you go?, không dùng Did you went?).",
+      "usage_notes_en": "After did or didn't, always revert the main verb to its base form (Did you go?, not Did you went?).",
+      "examples": [
+        {
+          "sentence": "I visited Kyoto last summer.",
+          "reading": "",
+          "meaning_vi": "Tôi đã ghé thăm Kyoto vào mùa hè năm ngoái.",
+          "meaning_en": "I visited Kyoto last summer."
+        },
+        {
+          "sentence": "She did not finish the book yesterday.",
+          "reading": "",
+          "meaning_vi": "Hôm qua cô ấy đã không đọc xong cuốn sách.",
+          "meaning_en": "She did not finish the book yesterday."
+        }
+      ]
+    },
+    {
+      "id": "en_a2_comparatives_superlatives",
+      "language": "EN",
+      "level": "A2",
+      "title": "Comparatives & Superlatives (So sánh hơn và so sánh nhất)",
+      "pattern": "Adj-er / more + Adj + than | the + Adj-est / the most + Adj",
+      "summary_vi": "So sánh mức độ giữa hai hoặc nhiều đối tượng",
+      "summary_en": "Comparing two items (comparative) or three or more (superlative)",
+      "explanation_vi": "Tính từ ngắn (1 âm tiết) thêm -er / -est; tính từ dài (từ 2 âm tiết trở lên không kết thúc bằng -y) dùng more / the most.",
+      "explanation_en": "Short one-syllable adjectives take -er / -est; longer adjectives take more / the most.",
+      "usage_notes_vi": "Chú ý các tính từ bất quy tắc: good - better - best, bad - worse - worst, far - farther/further - farthest/furthest.",
+      "usage_notes_en": "Watch out for irregular forms: good - better - best, bad - worse - worst, far - farther/further - farthest/furthest.",
+      "examples": [
+        {
+          "sentence": "This dictionary is faster than the old one.",
+          "reading": "",
+          "meaning_vi": "Cuốn từ điển này nhanh hơn cuốn cũ.",
+          "meaning_en": "This dictionary is faster than the old one."
+        },
+        {
+          "sentence": "Mount Fuji is the highest mountain in Japan.",
+          "reading": "",
+          "meaning_vi": "Núi Phú Sĩ là ngọn núi cao nhất ở Nhật Bản.",
+          "meaning_en": "Mount Fuji is the highest mountain in Japan."
+        }
+      ]
+    },
+    {
+      "id": "en_a2_be_going_to",
+      "language": "EN",
+      "level": "A2",
+      "title": "Be going to (Tương lai có dự định)",
+      "pattern": "S + am / is / are + going to + V",
+      "summary_vi": "Kế hoạch đã có ý định trước hoặc dự đoán có căn cứ rõ ràng",
+      "summary_en": "Prior intentions/plans or predictions based on visible evidence",
+      "explanation_vi": "Dùng be going to khi bạn đã lên kế hoạch trước thời điểm nói, hoặc khi nhìn thấy dấu hiệu rõ ràng ở hiện tại cho thấy điều gì sắp xảy ra.",
+      "explanation_en": "Use be going to for plans decided before speaking, or predictions backed by present evidence.",
+      "usage_notes_vi": "Khác với will (quyết định tức thời ngay lúc nói), be going to nhấn mạnh kế hoạch đã chuẩn bị từ trước.",
+      "usage_notes_en": "Unlike will (spontaneous decisions), be going to emphasizes pre-existing intentions.",
+      "examples": [
+        {
+          "sentence": "I am going to take the JLPT N3 exam in December.",
+          "reading": "",
+          "meaning_vi": "Tôi dự định thi JLPT N3 vào tháng Mười Hai.",
+          "meaning_en": "I am going to take the JLPT N3 exam in December."
+        },
+        {
+          "sentence": "Look at those dark clouds - it is going to rain.",
+          "reading": "",
+          "meaning_vi": "Nhìn những đám mây đen kia kìa - trời sắp mưa rồi.",
+          "meaning_en": "Look at those dark clouds - it is going to rain."
+        }
+      ]
+    },
+    {
+      "id": "en_a2_present_perfect_intro",
+      "language": "EN",
+      "level": "A2",
+      "title": "Present Perfect (Trải nghiệm với ever / never)",
+      "pattern": "S + have / has + V3/V-ed",
+      "summary_vi": "Kinh nghiệm sống tính đến hiện tại (không nêu thời điểm cụ thể)",
+      "summary_en": "Life experiences up to the present without a specific past time",
+      "explanation_vi": "Thì hiện tại hoàn thành kết nối quá khứ với hiện tại. Ở trình độ A2, mẫu này thường dùng với ever (đã từng) và never (chưa từng) để hỏi và kể về trải nghiệm.",
+      "explanation_en": "The present perfect connects the past to the present. At A2, it is commonly used with ever and never to talk about life experiences.",
+      "usage_notes_vi": "Không dùng mốc thời gian quá khứ đã chấm dứt như yesterday hay last year với thì hiện tại hoàn thành.",
+      "usage_notes_en": "Do not pair finished past time markers like yesterday or last year with the present perfect.",
+      "examples": [
+        {
+          "sentence": "Have you ever eaten authentic ramen in Tokyo?",
+          "reading": "",
+          "meaning_vi": "Bạn đã bao giờ ăn ramen chuẩn vị ở Tokyo chưa?",
+          "meaning_en": "Have you ever eaten authentic ramen in Tokyo?"
+        },
+        {
+          "sentence": "I have never missed a daily review streak.",
+          "reading": "",
+          "meaning_vi": "Tôi chưa từng bỏ lỡ chuỗi ôn tập hằng ngày nào.",
+          "meaning_en": "I have never missed a daily review streak."
+        }
+      ]
+    },
+    {
+      "id": "en_a2_past_continuous",
+      "language": "EN",
+      "level": "A2",
+      "title": "Past Continuous (Thì quá khứ tiếp diễn)",
+      "pattern": "S + was / were + V-ing",
+      "summary_vi": "Hành động đang diễn ra tại một thời điểm trong quá khứ",
+      "summary_en": "An action in progress at a specific moment in the past",
+      "explanation_vi": "Dùng để mô tả bối cảnh đang diễn ra trong quá khứ hoặc hành động đang làm dở thì bị một hành động quá khứ đơn khác xen vào (kết hợp với when / while).",
+      "explanation_en": "Describes a background action in progress in the past, often interrupted by a past simple event (with when or while).",
+      "usage_notes_vi": "Hành động dài hơn đang tiếp diễn chia quá khứ tiếp diễn; hành động ngắn xen ngang chia quá khứ đơn.",
+      "usage_notes_en": "Use past continuous for the longer ongoing action and past simple for the shorter interrupting action.",
+      "examples": [
+        {
+          "sentence": "I was reading an article when the phone rang.",
+          "reading": "",
+          "meaning_vi": "Tôi đang đọc một bài báo thì điện thoại reo.",
+          "meaning_en": "I was reading an article when the phone rang."
+        },
+        {
+          "sentence": "At 8 PM yesterday, they were preparing dinner.",
+          "reading": "",
+          "meaning_vi": "Lúc 8 giờ tối hôm qua, họ đang chuẩn bị bữa tối.",
+          "meaning_en": "At 8 PM yesterday, they were preparing dinner."
+        }
+      ]
+    },
+    {
+      "id": "en_a2_countable_quantifiers",
+      "language": "EN",
+      "level": "A2",
+      "title": "Quantifiers: some / any / much / many / a lot of",
+      "pattern": "much + N(không đếm được) | many + N(số nhiều)",
+      "summary_vi": "Từ chỉ số lượng cho danh từ đếm được và không đếm được",
+      "summary_en": "Quantifiers for countable and uncountable nouns",
+      "explanation_vi": "Dùng some trong câu khẳng định và lời mời lịch sự; any trong câu phủ định và câu hỏi. Dùng many cho danh từ đếm được số nhiều và much cho danh từ không đếm được.",
+      "explanation_en": "Use some in affirmatives and polite offers; any in negatives and questions. Use many with plural countable nouns and much with uncountable nouns.",
+      "usage_notes_vi": "Trong câu khẳng định tự nhiên, a lot of thường được ưa chuộng hơn much.",
+      "usage_notes_en": "In natural affirmative sentences, a lot of is usually preferred over much.",
+      "examples": [
+        {
+          "sentence": "Do you have any questions about this grammar point?",
+          "reading": "",
+          "meaning_vi": "Bạn có câu hỏi nào về điểm ngữ pháp này không?",
+          "meaning_en": "Do you have any questions about this grammar point?"
+        },
+        {
+          "sentence": "She does not have much free time on weekdays.",
+          "reading": "",
+          "meaning_vi": "Cô ấy không có nhiều thời gian rảnh vào các ngày trong tuần.",
+          "meaning_en": "She does not have much free time on weekdays."
+        }
+      ]
+    },
+    {
+      "id": "en_a2_modals_obligation",
+      "language": "EN",
+      "level": "A2",
+      "title": "Should / Have to / Must (Lời khuyên và nghĩa vụ)",
+      "pattern": "S + should / must / have to + V",
+      "summary_vi": "Đưa ra lời khuyên (should) hoặc diễn tả sự bắt buộc (must / have to)",
+      "summary_en": "Giving advice (should) vs expressing obligation (must / have to)",
+      "explanation_vi": "Should dùng để khuyên bảo nhẹ nhàng. Have to thường diễn tả quy định hoặc áp lực bên ngoài; must thể hiện nghĩa vụ mạnh hoặc quy tắc trang trọng.",
+      "explanation_en": "Should gives friendly advice. Have to often expresses external rules or necessity, while must indicates strong personal or formal obligation.",
+      "usage_notes_vi": "Phủ định khác nghĩa hoàn toàn: don't have to = không cần thiết, còn mustn't = bị cấm.",
+      "usage_notes_en": "The negatives differ sharply: don't have to means unnecessary, whereas mustn't means prohibited.",
+      "examples": [
+        {
+          "sentence": "You should review difficult cards every evening.",
+          "reading": "",
+          "meaning_vi": "Bạn nên ôn lại các thẻ khó mỗi tối.",
+          "meaning_en": "You should review difficult cards every evening."
+        },
+        {
+          "sentence": "You must not use a phone during the exam.",
+          "reading": "",
+          "meaning_vi": "Bạn không được phép sử dụng điện thoại trong giờ thi.",
+          "meaning_en": "You must not use a phone during the exam."
+        }
+      ]
+    },
+    {
+      "id": "en_a2_first_conditional",
+      "language": "EN",
+      "level": "A2",
+      "title": "First Conditional (Câu điều kiện loại 1)",
+      "pattern": "If + S + V(hiện tại đơn), S + will + V",
+      "summary_vi": "Điều kiện có thật và có khả năng xảy ra ở tương lai",
+      "summary_en": "Real and likely conditions in the future",
+      "explanation_vi": "Diễn tả một giả thiết có thể xảy ra ở hiện tại hoặc tương lai cùng kết quả nhiều khả năng sẽ theo sau.",
+      "explanation_en": "Describes a realistic future possibility and its likely outcome.",
+      "usage_notes_vi": "Không dùng will trong mệnh đề If (viết If it rains, không viết If it will rain).",
+      "usage_notes_en": "Do not use will inside the If-clause (write If it rains, not If it will rain).",
+      "examples": [
+        {
+          "sentence": "If you practice for 20 minutes daily, your vocabulary will grow quickly.",
+          "reading": "",
+          "meaning_vi": "Nếu bạn luyện tập 20 phút mỗi ngày, vốn từ vựng của bạn sẽ tăng nhanh.",
+          "meaning_en": "If you practice for 20 minutes daily, your vocabulary will grow quickly."
+        },
+        {
+          "sentence": "We will stay indoors if the weather gets worse.",
+          "reading": "",
+          "meaning_vi": "Chúng tôi sẽ ở trong nhà nếu thời tiết xấu đi.",
+          "meaning_en": "We will stay indoors if the weather gets worse."
+        }
+      ]
+    }
+  ]
+}

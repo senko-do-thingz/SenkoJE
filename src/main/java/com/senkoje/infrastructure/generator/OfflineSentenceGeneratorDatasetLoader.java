@@ -48,7 +48,7 @@ public class OfflineSentenceGeneratorDatasetLoader {
     private static final Set<String> INFLECTABLE_JA_POS = Set.of("verb", "i_adjective", "na_adjective");
     private static final Pattern PLACEHOLDER_PATTERN = Pattern.compile("\\{([A-Za-z0-9_]+)(?:\\|([^}]*))?\\}");
     private static final Pattern FORBIDDEN_EMOJI_PATTERN = Pattern.compile(
-            "[\\uD83C-\\uD83E][\\uDC00-\\uDFFF]|[\\u2600-\\u27BF]"
+            "[\\x{1F000}-\\x{1FBFF}]|[\\u2600-\\u27BF]"
     );
 
     private final OfflineDictionaryDatasetLoader dictionaryDatasetLoader;
@@ -186,6 +186,9 @@ public class OfflineSentenceGeneratorDatasetLoader {
         List<LexiconEntry> lexiconEntries = validateAndMapLexicon(lexiconPayload, dictionaryByKey);
         List<SentenceTemplate> templates = validateAndMapTemplates(templatesPayload, knownGrammarPointIds);
         Set<String> blocklist = validateAndMapBlocklist(blocklistPayload);
+
+        // Quét lại toàn bộ văn bản sau giải mã JSON để chặn cả chuỗi thoát Unicode (\u2014, \uD83D\uDE00...)
+        validateParsedTypography(lexiconEntries, templates, blocklist);
 
         return new SentenceGeneratorDataset(
                 templatesPayload.version(),
@@ -512,6 +515,43 @@ public class OfflineSentenceGeneratorDatasetLoader {
             }
         }
         return Set.copyOf(blocked);
+    }
+
+    private static void validateParsedTypography(
+            List<LexiconEntry> lexiconEntries,
+            List<SentenceTemplate> templates,
+            Set<String> blocklist
+    ) {
+        for (LexiconEntry entry : lexiconEntries) {
+            validateOptionalTypography(entry.surface(), "lexicon:" + entry.id());
+            validateOptionalTypography(entry.reading(), "lexicon:" + entry.id());
+            validateOptionalTypography(entry.glossVi(), "lexicon:" + entry.id());
+            validateOptionalTypography(entry.glossEn(), "lexicon:" + entry.id());
+        }
+        for (SentenceTemplate template : templates) {
+            validateTemplatePartsTypography(template.id(), template.parts());
+            validateOptionalTypography(template.translationVi(), "template:" + template.id());
+            validateOptionalTypography(template.translationEn(), "template:" + template.id());
+        }
+        for (String blocked : blocklist) {
+            validateOptionalTypography(blocked, "ja_blocklist");
+        }
+    }
+
+    private static void validateTemplatePartsTypography(String templateId, List<TemplatePart> parts) {
+        for (TemplatePart part : parts) {
+            if (part instanceof TemplatePart.LiteralPart literal) {
+                validateOptionalTypography(literal.text(), "template:" + templateId);
+            } else if (part instanceof TemplatePart.OptionalGroupPart group) {
+                validateTemplatePartsTypography(templateId, group.parts());
+            }
+        }
+    }
+
+    private static void validateOptionalTypography(String content, String sourceLabel) {
+        if (content != null && !content.isEmpty()) {
+            validateNoForbiddenTypography(content, sourceLabel);
+        }
     }
 
     private static void validateNoForbiddenTypography(String content, String sourceLabel) {

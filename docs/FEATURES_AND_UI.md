@@ -157,7 +157,7 @@ Grammar cards must use the same review engine as vocabulary cards, while allowin
 
 #### Built-in Grammar Library Conventions
 
-The offline built-in grammar library (`grammar_ja.json` and `grammar_en.json`) follows these structural rules:
+The offline built-in grammar library (`curriculum/grammar/ja_n5.json`..`ja_n1.json` and `curriculum/grammar/en_a1.json`..`en_c2.json`) follows these structural rules:
 
 * **ID format:** Every grammar point ID must match `^(ja|en)_(n[1-5]|[abc][1-2])_[a-z0-9_]+$` (ASCII lowercase `snake_case`) with the `<lang>_<level>_` prefix matching the point's target language and proficiency level.
 * **ID immutability:** Never rename or delete any of the 98 existing built-in grammar point IDs so saved references, grammar cards, and external links remain stable.

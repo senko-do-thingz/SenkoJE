@@ -17,8 +17,9 @@ public final class VectorIconHelper {
      * Danh mục các biểu tượng vector chuẩn 24x24 sử dụng trong ứng dụng.
      */
     public enum Icon {
-        // Điều hướng thanh bên (9 mục)
+        // Điều hướng thanh bên (11 mục)
         DASHBOARD("M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z", false),
+        STATISTICS("M4 20h16M7 20v-7M12 20V8M17 20v-11", false),
         DECKS("M12 2L2 7l10 5 10-5-10-5zM2 12l10 5 10-5M2 17l10 5 10-5", false),
         STUDY("M5 3l14 9-14 9V3z", false),
         READING("M2 4h7a4 4 0 0 1 3 1.4A4 4 0 0 1 15 4h7v15h-7a3 3 0 0 0-3 3 3 3 0 0 0-3-3H2V4zM12 5.4V22", false),
@@ -45,6 +46,7 @@ public final class VectorIconHelper {
         FOLDER("M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z", false),
         CHEVRON_LEFT("M15 18l-6-6 6-6", false),
         CHEVRON_RIGHT("M9 18l6-6-6-6", false),
+        CARET_DOWN("M7 10l5 5 5-5z", true),
         PAUSE("M6 4h4v16H6zM14 4h4v16h-4z", false),
         EXIT("M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9", false),
         CHECK("M20 6L9 17l-5-5", false),

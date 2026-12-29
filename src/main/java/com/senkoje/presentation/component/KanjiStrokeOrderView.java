@@ -3,6 +3,8 @@ package com.senkoje.presentation.component;
 import com.senkoje.domain.kanji.StrokeMatchEvaluator;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.theme.MotionHelper;
+import com.senkoje.presentation.theme.VectorIconHelper;
+import com.senkoje.presentation.theme.VectorIconHelper.Icon;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -19,6 +21,7 @@ import javafx.geometry.Bounds;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.control.Button;
+import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.Label;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
@@ -200,22 +203,31 @@ public class KanjiStrokeOrderView extends VBox {
         playPauseButton.setAlignment(Pos.CENTER);
         playPauseButton.setOnAction(event -> togglePlayPause());
 
-        prevButton = new Button("<");
-        prevButton.getStyleClass().add("secondary-button");
-        prevButton.setMinWidth(34.0);
-        prevButton.setPrefWidth(34.0);
+        // Nút lùi/tiến nét dùng biểu tượng vector và padding 0 để không bị cắt nét trong khung 34x34
+        prevButton = new Button();
+        prevButton.setGraphic(VectorIconHelper.createIcon(Icon.CHEVRON_LEFT, 15.0));
+        prevButton.setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
+        prevButton.setAlignment(Pos.CENTER);
+        prevButton.getStyleClass().addAll("secondary-button", "kanji-stroke-step-btn");
+        prevButton.setMinSize(34.0, 34.0);
+        prevButton.setPrefSize(34.0, 34.0);
         Tooltip prevTooltip = new Tooltip();
         localizationManager.bindTooltip(prevTooltip, "kanji.stroke.previous");
         prevButton.setTooltip(prevTooltip);
+        prevButton.accessibleTextProperty().bind(prevTooltip.textProperty());
         prevButton.setOnAction(event -> stepPrevious());
 
-        nextButton = new Button(">");
-        nextButton.getStyleClass().add("secondary-button");
-        nextButton.setMinWidth(34.0);
-        nextButton.setPrefWidth(34.0);
+        nextButton = new Button();
+        nextButton.setGraphic(VectorIconHelper.createIcon(Icon.CHEVRON_RIGHT, 15.0));
+        nextButton.setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
+        nextButton.setAlignment(Pos.CENTER);
+        nextButton.getStyleClass().addAll("secondary-button", "kanji-stroke-step-btn");
+        nextButton.setMinSize(34.0, 34.0);
+        nextButton.setPrefSize(34.0, 34.0);
         Tooltip nextTooltip = new Tooltip();
         localizationManager.bindTooltip(nextTooltip, "kanji.stroke.next");
         nextButton.setTooltip(nextTooltip);
+        nextButton.accessibleTextProperty().bind(nextTooltip.textProperty());
         nextButton.setOnAction(event -> stepNext());
 
         resetButton = new Button();

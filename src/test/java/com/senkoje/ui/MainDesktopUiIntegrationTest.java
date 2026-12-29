@@ -21,12 +21,13 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * Kiểm thử tích hợp giao diện JavaFX xác minh khởi động khung chính, điều hướng 7 mục,
+ * Kiểm thử tích hợp giao diện JavaFX xác minh khởi động khung chính, điều hướng 11 mục,
  * thu gọn thanh bên, chuyển đổi Dark/Light theme và chuyển đổi ngôn ngữ vi/en trực tiếp.
  */
 class MainDesktopUiIntegrationTest {
@@ -68,29 +69,48 @@ class MainDesktopUiIntegrationTest {
                 Button dashboardButton = (Button) root.lookup("#navDashboardButton");
                 assertNotNull(dashboardButton);
                 assertEquals("Tổng quan", dashboardButton.getText());
+                Button statisticsButton = (Button) root.lookup("#navStatisticsButton");
+                assertNotNull(statisticsButton);
+                assertEquals("Thống kê", statisticsButton.getText());
+                Label versionPillLabel = (Label) root.lookup("#versionPillLabel");
+                assertNotNull(versionPillLabel);
+                assertEquals("DevBuild", versionPillLabel.getText());
 
                 // 2. Xác minh thu gọn và mở rộng thanh bên
                 assertFalse(controller.isSidebarCollapsed());
                 controller.handleToggleSidebar();
                 assertTrue(controller.isSidebarCollapsed());
                 assertEquals("DB", dashboardButton.getText());
+                assertEquals("SA", statisticsButton.getText());
                 controller.handleToggleSidebar();
                 assertFalse(controller.isSidebarCollapsed());
                 assertEquals("Tổng quan", dashboardButton.getText());
+                assertEquals("Thống kê", statisticsButton.getText());
 
-                // 3. Xác minh điều hướng mượt qua cả 7 khu vực chức năng
+                // 3. Xác minh điều hướng mượt qua cả 11 khu vực chức năng
                 for (NavigationSection section : NavigationSection.values()) {
                     controller.navigateTo(section);
                     assertEquals(section, controller.getActiveSection());
                 }
 
+                // Xác minh nhãn phiên bản trong phần Giới thiệu của Cài đặt là DevBuild
+                root.applyCss();
+                root.layout();
+                Label aboutVersionValueLabel = (Label) root.lookup("#aboutVersionValueLabel");
+                assertNotNull(aboutVersionValueLabel);
+                assertEquals("DevBuild", aboutVersionValueLabel.getText());
+
                 // 4. Xác minh chuyển đổi ngôn ngữ trực tiếp vi -> en -> vi không cần khởi động lại
                 container.getLocalizationManager().setLanguage("en");
                 assertEquals("Dashboard", dashboardButton.getText());
+                assertEquals("Statistics", statisticsButton.getText());
+                assertEquals("DevBuild", versionPillLabel.getText());
                 assertEquals("en", container.getAppSettingsService().getInterfaceLanguage());
 
                 container.getLocalizationManager().setLanguage("vi");
                 assertEquals("Tổng quan", dashboardButton.getText());
+                assertEquals("Thống kê", statisticsButton.getText());
+                assertEquals("DevBuild", versionPillLabel.getText());
                 assertEquals("vi", container.getAppSettingsService().getInterfaceLanguage());
 
                 // 5. Xác minh chuyển đổi chủ đề trực tiếp Dark -> Light -> Dark và lưu vào SQLite

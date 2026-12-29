@@ -2,6 +2,7 @@ package com.senkoje.presentation.component;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.senkoje.domain.kanji.StrokeMatchEvaluator;
@@ -15,6 +16,10 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 import javafx.application.Platform;
+import javafx.scene.Node;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.ContentDisplay;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -460,6 +465,56 @@ class KanjiStrokeOrderViewTest {
             assertFalse(view.getPlaybackOptionsRow().isVisible());
             assertFalse(view.getPlaybackOptionsRow().isManaged());
             assertFalse(view.isLoopEnabled());
+            return null;
+        });
+    }
+
+    @Test
+    void shouldRenderStepArrowVectorButtonsWithoutClippingInBothThemes() throws Exception {
+        OfflineKanjiDatasetService datasetService = new OfflineKanjiDatasetService();
+        List<String> sunStrokes = datasetService.findStrokePaths("日");
+        assertEquals(4, sunStrokes.size());
+
+        runOnFxThread(() -> {
+            LocalizationManager i18n = new LocalizationManager("vi");
+            KanjiStrokeOrderView view = new KanjiStrokeOrderView(i18n);
+            view.setStrokePaths(sunStrokes);
+            view.jumpToStroke(2);
+
+            Scene scene = new Scene(view, 620, 420);
+            List<Button> stepButtons = List.of(view.getPrevButton(), view.getNextButton());
+
+            for (String stylesheet : List.of("/css/dark-theme.css", "/css/light-theme.css")) {
+                scene.getStylesheets().setAll(getClass().getResource(stylesheet).toExternalForm());
+                view.applyCss();
+                view.layout();
+
+                for (Button button : stepButtons) {
+                    assertEquals(ContentDisplay.GRAPHIC_ONLY, button.getContentDisplay());
+                    assertTrue(button.getStyleClass().contains("kanji-stroke-step-btn"));
+                    Node graphic = button.getGraphic();
+                    assertNotNull(graphic, "Step button must have vector graphic in " + stylesheet);
+                    assertFalse(graphic.lookupAll(".vector-icon").isEmpty(),
+                            "Step button graphic must contain .vector-icon in " + stylesheet);
+
+                    double innerWidth = button.getWidth()
+                            - button.getInsets().getLeft()
+                            - button.getInsets().getRight();
+                    double graphicWidth = graphic.getLayoutBounds().getWidth();
+                    assertTrue(innerWidth >= 14.0,
+                            "Step button inner width too narrow in " + stylesheet + ": " + innerWidth);
+                    assertTrue(innerWidth >= graphicWidth,
+                            "Step button clipped vector graphic in " + stylesheet
+                                    + ": innerWidth=" + innerWidth + " < graphicWidth=" + graphicWidth);
+                }
+            }
+
+            // Xác minh accessibleText đồng bộ theo tooltip khi chuyển ngôn ngữ VI <-> EN
+            assertEquals(i18n.get("kanji.stroke.previous"), view.getPrevButton().getAccessibleText());
+            assertEquals(i18n.get("kanji.stroke.next"), view.getNextButton().getAccessibleText());
+            i18n.setLanguage("en");
+            assertEquals(i18n.get("kanji.stroke.previous"), view.getPrevButton().getAccessibleText());
+            assertEquals(i18n.get("kanji.stroke.next"), view.getNextButton().getAccessibleText());
             return null;
         });
     }

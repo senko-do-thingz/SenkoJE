@@ -39,6 +39,8 @@
                 <VBox spacing="5">
                     <Button fx:id="navDashboardButton" styleClass="nav-button" maxWidth="Infinity"
                             onAction="#handleNavigateDashboard"/>
+                    <Button fx:id="navStatisticsButton" styleClass="nav-button" maxWidth="Infinity"
+                            onAction="#handleNavigateStatistics"/>
                     <Button fx:id="navDecksButton" styleClass="nav-button" maxWidth="Infinity"
                             onAction="#handleNavigateDecks"/>
                     <Button fx:id="navStudyButton" styleClass="nav-button" maxWidth="Infinity"

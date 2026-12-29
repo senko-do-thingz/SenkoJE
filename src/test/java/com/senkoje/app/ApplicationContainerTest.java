@@ -60,19 +60,20 @@ class ApplicationContainerTest {
     }
 
     @Test
-    void shouldDefineAllTenNavigationSectionsInSpecificationOrder() {
-        // Xác minh thứ tự 10 mục điều hướng trên thanh bên (bao gồm 214 Bộ thủ ngay dưới Từ điển)
+    void shouldDefineAllElevenNavigationSectionsInSpecificationOrder() {
+        // Xác minh thứ tự 11 mục điều hướng trên thanh bên (Thống kê ngay dưới Tổng quan, 214 Bộ thủ dưới Từ điển)
         NavigationSection[] sections = NavigationSection.values();
-        assertEquals(10, sections.length);
+        assertEquals(11, sections.length);
         assertEquals(NavigationSection.DASHBOARD, sections[0]);
-        assertEquals(NavigationSection.DECKS, sections[1]);
-        assertEquals(NavigationSection.STUDY, sections[2]);
-        assertEquals(NavigationSection.READING_SANDBOX, sections[3]);
-        assertEquals(NavigationSection.DICTIONARY, sections[4]);
-        assertEquals(NavigationSection.RADICALS, sections[5]);
-        assertEquals(NavigationSection.LIBRARY, sections[6]);
-        assertEquals(NavigationSection.CARD_BROWSER, sections[7]);
-        assertEquals(NavigationSection.IMPORT_EXPORT, sections[8]);
-        assertEquals(NavigationSection.SETTINGS, sections[9]);
+        assertEquals(NavigationSection.STATISTICS, sections[1]);
+        assertEquals(NavigationSection.DECKS, sections[2]);
+        assertEquals(NavigationSection.STUDY, sections[3]);
+        assertEquals(NavigationSection.READING_SANDBOX, sections[4]);
+        assertEquals(NavigationSection.DICTIONARY, sections[5]);
+        assertEquals(NavigationSection.RADICALS, sections[6]);
+        assertEquals(NavigationSection.LIBRARY, sections[7]);
+        assertEquals(NavigationSection.CARD_BROWSER, sections[8]);
+        assertEquals(NavigationSection.IMPORT_EXPORT, sections[9]);
+        assertEquals(NavigationSection.SETTINGS, sections[10]);
     }
 }

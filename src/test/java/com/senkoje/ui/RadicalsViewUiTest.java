@@ -762,13 +762,33 @@ class RadicalsViewUiTest {
                 assertNotNull(speakBtn, "studySpeakReadingButton must exist next to reading row");
                 assertFalse(speakBtn.isDisabled(), "studySpeakReadingButton must be enabled when TtsManager is set");
                 speakBtn.fire();
+
+                // Xác minh nút mũi tên chọn tốc độ TTS nằm ngay cạnh nút loa và lưu tốc độ bền vững
+                com.senkoje.presentation.component.TtsSpeedDropdownButton speedBtn =
+                        (com.senkoje.presentation.component.TtsSpeedDropdownButton)
+                                rootRef.get().lookup("#studySpeakSpeedButton");
+                assertNotNull(speedBtn, "studySpeakSpeedButton must exist next to studySpeakReadingButton");
+                assertFalse(speedBtn.isDisabled(), "studySpeakSpeedButton must be enabled when TtsManager is set");
+                assertEquals(speakBtn.getParent(), speedBtn.getParent(),
+                        "Speaker button and speed dropdown must share the split-group container");
+                assertNotNull(speedBtn.getGraphic());
+                assertFalse(speedBtn.getGraphic().lookupAll(".vector-icon-solid").isEmpty(),
+                        "Speed dropdown must render solid downward triangle vector icon");
+                assertEquals(
+                        java.util.List.of("0.5x", "0.75x", "1.0x", "1.25x", "1.5x", "2.0x"),
+                        speedBtn.getSpeedMenu().getItems().stream()
+                                .map(javafx.scene.control.MenuItem::getText)
+                                .toList()
+                );
+                speedBtn.selectRate(1.5);
                 return null;
             });
 
             waitForFxCondition(() -> {
                 FlowPane allKanjiPane = (FlowPane) rootRef.get().lookup("#studyAllRadicalKanjiPane");
                 return allKanjiPane != null && allKanjiPane.isVisible() && allKanjiPane.getChildren().size() >= 50
-                        && "みず".equals(spokenTextRef.get());
+                        && "みず".equals(spokenTextRef.get())
+                        && Math.abs(stubTts.getSpeechRate() - 1.5) < 0.005;
             });
 
             runOnFxThread(() -> {
@@ -781,6 +801,7 @@ class RadicalsViewUiTest {
                 assertEquals("みず", spokenTextRef.get(),
                         "Radical TTS must speak primary Kana reading before '/'");
                 assertEquals(TargetLanguage.JA, spokenLangRef.get());
+                assertEquals(1.5, stubTts.getSpeechRate(), 0.005);
                 return null;
             });
         }

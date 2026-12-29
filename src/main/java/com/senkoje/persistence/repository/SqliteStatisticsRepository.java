@@ -278,6 +278,39 @@ public class SqliteStatisticsRepository implements StatisticsRepository {
         });
     }
 
+    @Override
+    public int countLeeches(TargetLanguage languageFilter, Long deckId) {
+        // Tận dụng chỉ mục idx_cards_deck_leech để đếm thẻ khó nhớ theo ngôn ngữ đang học và bộ thẻ tùy chọn
+        StringBuilder sql = new StringBuilder("""
+                SELECT COUNT(*)
+                FROM decks d
+                INNER JOIN cards c ON c.deck_id = d.id
+                WHERE c.leech_flagged_at IS NOT NULL
+                """);
+        if (languageFilter != null) {
+            sql.append(" AND d.target_language = ?");
+        }
+        if (deckId != null) {
+            sql.append(" AND c.deck_id = ?");
+        }
+
+        return transactionExecutor.executeRead("count flagged leech cards for statistics", connection -> {
+            try (PreparedStatement ps = connection.prepareStatement(sql.toString())) {
+                int index = 1;
+                if (languageFilter != null) {
+                    ps.setString(index++, languageFilter.name());
+                }
+                if (deckId != null) {
+                    ps.setLong(index++, deckId);
+                }
+
+                try (ResultSet rs = ps.executeQuery()) {
+                    return rs.next() ? rs.getInt(1) : 0;
+                }
+            }
+        });
+    }
+
     private List<DailyDueCount> queryDueCountsWithConstantOffset(
             TargetLanguage languageFilter,
             Long deckId,

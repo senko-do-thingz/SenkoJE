@@ -38,6 +38,7 @@ import javafx.scene.control.ToggleButton;
 import javafx.scene.control.Tooltip;
 import javafx.scene.input.Clipboard;
 import javafx.scene.input.ClipboardContent;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
@@ -1111,8 +1112,10 @@ public class KanjiDetailPane extends VBox {
                     MotionHelper.installTactileFeedback(speakBtn);
                 } else {
                     speakBtn.getStyleClass().add("secondary-button");
+                    speakBtn.setGraphic(VectorIconHelper.createIcon(Icon.SPEAKER, 13.0));
                     speakBtn.setMinWidth(Region.USE_PREF_SIZE);
                 }
+                speakBtn.setOnMouseClicked(MouseEvent::consume);
                 speakBtn.setOnAction(ev -> {
                     ev.consume();
                     if (onSpeakWord != null) {
@@ -1121,7 +1124,21 @@ public class KanjiDetailPane extends VBox {
                         speakTermDirectly(word.term());
                     }
                 });
-                rowActions.getChildren().add(speakBtn);
+                if (ttsManager != null) {
+                    speakBtn.getStyleClass().add("tts-split-speak-btn");
+                    TtsSpeedDropdownButton speedBtn = new TtsSpeedDropdownButton(
+                            ttsManager,
+                            localizationManager,
+                            backgroundTaskExecutor,
+                            dialogMode
+                    );
+                    HBox speakGroup = new HBox(0, speakBtn, speedBtn);
+                    speakGroup.getStyleClass().add("tts-speak-split-group");
+                    speakGroup.setAlignment(Pos.CENTER_LEFT);
+                    rowActions.getChildren().add(speakGroup);
+                } else {
+                    rowActions.getChildren().add(speakBtn);
+                }
             }
 
             if (dialogMode) {

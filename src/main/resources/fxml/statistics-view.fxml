@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.StackedBarChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fx:id="statisticsScrollPane"
+            xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.senkoje.presentation.controller.StatisticsController"
+            fitToWidth="true"
+            hbarPolicy="NEVER"
+            styleClass="statistics-scroll-pane">
+
+    <VBox fx:id="statisticsRootContainer" styleClass="screen-container" spacing="18">
+        <!-- Tiêu đề màn hình thống kê và nút làm mới -->
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label fx:id="titleLabel" styleClass="screen-title"/>
+                <Label fx:id="subtitleLabel" styleClass="screen-subtitle"/>
+            </VBox>
+            <Button fx:id="refreshButton" styleClass="secondary-button" onAction="#handleRefresh"/>
+        </HBox>
+
+        <!-- Thanh bộ lọc bộ thẻ và khoảng thời gian luôn giữ hiển thị để người dùng đổi phạm vi -->
+        <HBox fx:id="filterToolbar" styleClass="toolbar-panel" alignment="CENTER_LEFT" spacing="12">
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <Label fx:id="deckFilterLabel" styleClass="muted-label" minWidth="-Infinity"/>
+                <ComboBox fx:id="deckFilterComboBox" prefWidth="240" minWidth="180" maxWidth="280"/>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <Label fx:id="periodFilterLabel" styleClass="muted-label" minWidth="-Infinity"/>
+                <ComboBox fx:id="periodFilterComboBox" prefWidth="185" minWidth="150"/>
+            </HBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="activeLanguageBadgeLabel" styleClass="badge" minWidth="-Infinity"/>
+        </HBox>
+
+        <!-- Trạng thái đang tải dữ liệu thống kê trên luồng nền -->
+        <VBox fx:id="loadingStateBox" styleClass="card-panel"
+              alignment="CENTER" spacing="10" visible="false" managed="false">
+            <ProgressIndicator maxWidth="34" maxHeight="34"/>
+            <Label fx:id="loadingLabel" styleClass="muted-label"/>
+        </VBox>
+
+        <!-- Trạng thái trống khi phạm vi lọc hiện tại chưa có lượt ôn tập FSRS-6 nào -->
+        <VBox fx:id="emptyStateBox" styleClass="empty-state"
+              alignment="CENTER" spacing="10" visible="false" managed="false">
+            <StackPane fx:id="emptyIconHost" alignment="CENTER"/>
+            <Label fx:id="emptyTitleLabel" styleClass="section-title" textAlignment="CENTER" wrapText="true"/>
+            <Label fx:id="emptyDescriptionLabel" styleClass="muted-label"
+                   wrapText="true" textAlignment="CENTER" maxWidth="560"/>
+        </VBox>
+
+        <!-- Nội dung thống kê đầy đủ gồm hàng KPI, dự báo đến hạn, hoạt động ôn tập, phân bổ và histogram -->
+        <VBox fx:id="contentBox" spacing="18" visible="false" managed="false">
+
+            <!-- Hàng 6 thẻ KPI chia đều 6 cột; giữ bố cục gọn để dễ mở rộng thêm chỉ số tham số FSRS sau này -->
+            <GridPane fx:id="kpiGrid" hgap="10" vgap="12">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="16.6667" hgrow="ALWAYS"/>
+                    <ColumnConstraints percentWidth="16.6667" hgrow="ALWAYS"/>
+                    <ColumnConstraints percentWidth="16.6667" hgrow="ALWAYS"/>
+                    <ColumnConstraints percentWidth="16.6667" hgrow="ALWAYS"/>
+                    <ColumnConstraints percentWidth="16.6667" hgrow="ALWAYS"/>
+                    <ColumnConstraints percentWidth="16.6667" hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <VBox fx:id="kpiOverallRetentionCard" styleClass="metric-card" spacing="5" maxWidth="Infinity"
+                      GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <StackPane fx:id="kpiOverallRetentionIconHost" alignment="CENTER_LEFT"/>
+                    <Label fx:id="overallRetentionLabel" styleClass="metric-label"/>
+                    <Label fx:id="overallRetentionValue" styleClass="metric-value" text="--"/>
+                    <Label fx:id="overallRetentionSubLabel" styleClass="statistics-kpi-sub"/>
+                </VBox>
+
+                <VBox fx:id="kpiYoungRetentionCard" styleClass="metric-card" spacing="5" maxWidth="Infinity"
+                      GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <StackPane fx:id="kpiYoungRetentionIconHost" alignment="CENTER_LEFT"/>
+                    <Label fx:id="youngRetentionLabel" styleClass="metric-label"/>
+                    <Label fx:id="youngRetentionValue" styleClass="metric-value" text="--"/>
+                    <Label fx:id="youngRetentionSubLabel" styleClass="statistics-kpi-sub"/>
+                </VBox>
+
+                <VBox fx:id="kpiMatureRetentionCard" styleClass="metric-card" spacing="5" maxWidth="Infinity"
+                      GridPane.columnIndex="2" GridPane.rowIndex="0">
+                    <StackPane fx:id="kpiMatureRetentionIconHost" alignment="CENTER_LEFT"/>
+                    <Label fx:id="matureRetentionLabel" styleClass="metric-label"/>
+                    <Label fx:id="matureRetentionValue" styleClass="metric-value" text="--"/>
+                    <Label fx:id="matureRetentionSubLabel" styleClass="statistics-kpi-sub"/>
+                </VBox>
+
+                <VBox fx:id="kpiReviewsCard" styleClass="metric-card" spacing="5" maxWidth="Infinity"
+                      GridPane.columnIndex="3" GridPane.rowIndex="0">
+                    <StackPane fx:id="kpiReviewsIconHost" alignment="CENTER_LEFT"/>
+                    <Label fx:id="reviewsCountLabel" styleClass="metric-label"/>
+                    <Label fx:id="reviewsCountValue" styleClass="metric-value" text="0"/>
+                    <Label fx:id="reviewsCountSubLabel" styleClass="statistics-kpi-sub"/>
+                </VBox>
+
+                <VBox fx:id="kpiAvgTimeCard" styleClass="metric-card" spacing="5" maxWidth="Infinity"
+                      GridPane.columnIndex="4" GridPane.rowIndex="0">
+                    <StackPane fx:id="kpiAvgTimeIconHost" alignment="CENTER_LEFT"/>
+                    <Label fx:id="avgTimeLabel" styleClass="metric-label"/>
+                    <Label fx:id="avgTimeValue" styleClass="metric-value" text="--"/>
+                    <Label fx:id="avgTimeSubLabel" styleClass="statistics-kpi-sub"/>
+                </VBox>
+
+                <VBox fx:id="kpiLeechCard" styleClass="metric-card" spacing="5" maxWidth="Infinity"
+                      GridPane.columnIndex="5" GridPane.rowIndex="0">
+                    <StackPane fx:id="kpiLeechIconHost" alignment="CENTER_LEFT"/>
+                    <Label fx:id="leechCountLabel" styleClass="metric-label"/>
+                    <Label fx:id="leechCountValue" styleClass="metric-value" text="0"/>
+                    <Label fx:id="leechCountSubLabel" styleClass="statistics-kpi-sub"/>
+                </VBox>
+            </GridPane>
+
+            <!-- Biểu đồ cột chồng dự báo thẻ đến hạn 30 ngày tới (Ôn tập vs Đang học) -->
+            <VBox fx:id="dueForecastCard" styleClass="card-panel" spacing="10">
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <VBox spacing="2" HBox.hgrow="ALWAYS">
+                        <Label fx:id="dueForecastTitleLabel" styleClass="section-title"/>
+                        <Label fx:id="dueForecastSubtitleLabel" styleClass="muted-label"/>
+                    </VBox>
+                    <Label fx:id="dueForecastTotalBadge" styleClass="badge" minWidth="-Infinity"/>
+                </HBox>
+                <StackedBarChart fx:id="dueForecastChart" animated="false" legendVisible="true"
+                                 prefHeight="250" minHeight="220" categoryGap="4"
+                                 styleClass="statistics-chart">
+                    <xAxis>
+                        <CategoryAxis fx:id="dueForecastXAxis" side="BOTTOM"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis fx:id="dueForecastYAxis" side="LEFT" minorTickVisible="false"/>
+                    </yAxis>
+                </StackedBarChart>
+            </VBox>
+
+            <!-- Biểu đồ cột hoạt động ôn tập FSRS-6 theo ngày trong khoảng thời gian đã chọn -->
+            <VBox fx:id="reviewActivityCard" styleClass="card-panel" spacing="10">
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <VBox spacing="2" HBox.hgrow="ALWAYS">
+                        <Label fx:id="reviewActivityTitleLabel" styleClass="section-title"/>
+                        <Label fx:id="reviewActivitySubtitleLabel" styleClass="muted-label"/>
+                    </VBox>
+                    <Label fx:id="reviewActivityTotalBadge" styleClass="badge" minWidth="-Infinity"/>
+                </HBox>
+                <BarChart fx:id="reviewActivityChart" animated="false" legendVisible="false"
+                          prefHeight="250" minHeight="220" barGap="0" categoryGap="4"
+                          styleClass="statistics-chart">
+                    <xAxis>
+                        <CategoryAxis fx:id="reviewActivityXAxis" side="BOTTOM"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis fx:id="reviewActivityYAxis" side="LEFT" minorTickVisible="false"/>
+                    </yAxis>
+                </BarChart>
+                <HBox fx:id="reviewActivityRangeRow" alignment="CENTER_LEFT" styleClass="statistics-axis-range-row"
+                      visible="false" managed="false">
+                    <Label fx:id="reviewActivityRangeStartLabel" styleClass="muted-label"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="reviewActivityRangeMidLabel" styleClass="muted-label"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="reviewActivityRangeEndLabel" styleClass="muted-label"/>
+                </HBox>
+            </VBox>
+
+            <!-- Phân bổ mức độ trưởng thành của tập thẻ bằng thanh phân đoạn và chú giải 6 nhóm -->
+            <VBox fx:id="maturityCard" styleClass="card-panel" spacing="14">
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <VBox spacing="2" HBox.hgrow="ALWAYS">
+                        <Label fx:id="maturityTitleLabel" styleClass="section-title"/>
+                        <Label fx:id="maturitySubtitleLabel" styleClass="muted-label"/>
+                    </VBox>
+                    <Label fx:id="maturityTotalBadge" styleClass="badge" minWidth="-Infinity"/>
+                </HBox>
+
+                <GridPane fx:id="maturitySegmentedBar" styleClass="statistics-maturity-track">
+                    <columnConstraints>
+                        <ColumnConstraints fx:id="maturityNewCol" percentWidth="0.0"/>
+                        <ColumnConstraints fx:id="maturityLearningCol" percentWidth="0.0"/>
+                        <ColumnConstraints fx:id="maturityRelearningCol" percentWidth="0.0"/>
+                        <ColumnConstraints fx:id="maturityYoungCol" percentWidth="0.0"/>
+                        <ColumnConstraints fx:id="maturityMatureCol" percentWidth="0.0"/>
+                        <ColumnConstraints fx:id="maturitySuspendedCol" percentWidth="0.0"/>
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints percentHeight="100.0" vgrow="ALWAYS"/>
+                    </rowConstraints>
+                    <Region fx:id="maturityNewSegment" styleClass="statistics-maturity-new"
+                            GridPane.columnIndex="0" GridPane.rowIndex="0"
+                            minHeight="18" prefHeight="18" maxWidth="Infinity" maxHeight="Infinity"/>
+                    <Region fx:id="maturityLearningSegment" styleClass="statistics-maturity-learning"
+                            GridPane.columnIndex="1" GridPane.rowIndex="0"
+                            minHeight="18" prefHeight="18" maxWidth="Infinity" maxHeight="Infinity"/>
+                    <Region fx:id="maturityRelearningSegment" styleClass="statistics-maturity-relearning"
+                            GridPane.columnIndex="2" GridPane.rowIndex="0"
+                            minHeight="18" prefHeight="18" maxWidth="Infinity" maxHeight="Infinity"/>
+                    <Region fx:id="maturityYoungSegment" styleClass="statistics-maturity-young"
+                            GridPane.columnIndex="3" GridPane.rowIndex="0"
+                            minHeight="18" prefHeight="18" maxWidth="Infinity" maxHeight="Infinity"/>
+                    <Region fx:id="maturityMatureSegment" styleClass="statistics-maturity-mature"
+                            GridPane.columnIndex="4" GridPane.rowIndex="0"
+                            minHeight="18" prefHeight="18" maxWidth="Infinity" maxHeight="Infinity"/>
+                    <Region fx:id="maturitySuspendedSegment" styleClass="statistics-maturity-suspended"
+                            GridPane.columnIndex="5" GridPane.rowIndex="0"
+                            minHeight="18" prefHeight="18" maxWidth="Infinity" maxHeight="Infinity"/>
+                </GridPane>
+
+                <GridPane fx:id="maturityLegendGrid" hgap="14" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="33.3333" hgrow="ALWAYS"/>
+                        <ColumnConstraints percentWidth="33.3333" hgrow="ALWAYS"/>
+                        <ColumnConstraints percentWidth="33.3333" hgrow="ALWAYS"/>
+                    </columnConstraints>
+                </GridPane>
+            </VBox>
+
+            <!-- Hàng 2 biểu đồ phân bố: Độ ổn định (Stability) và Độ khó (Difficulty) -->
+            <GridPane fx:id="histogramsRowGrid" hgap="16" vgap="16">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50.0" hgrow="ALWAYS"/>
+                    <ColumnConstraints percentWidth="50.0" hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <VBox fx:id="stabilityCard" styleClass="card-panel" spacing="10"
+                      GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <VBox spacing="2">
+                        <Label fx:id="stabilityTitleLabel" styleClass="section-title"/>
+                        <Label fx:id="stabilitySubtitleLabel" styleClass="muted-label"/>
+                    </VBox>
+                    <BarChart fx:id="stabilityChart" animated="false" legendVisible="false"
+                              prefHeight="240" minHeight="210" barGap="0" categoryGap="12"
+                              styleClass="statistics-chart">
+                        <xAxis>
+                            <CategoryAxis fx:id="stabilityXAxis" side="BOTTOM"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis fx:id="stabilityYAxis" side="LEFT" minorTickVisible="false"/>
+                        </yAxis>
+                    </BarChart>
+                </VBox>
+
+                <VBox fx:id="difficultyCard" styleClass="card-panel" spacing="10"
+                      GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <VBox spacing="2">
+                        <Label fx:id="difficultyTitleLabel" styleClass="section-title"/>
+                        <Label fx:id="difficultySubtitleLabel" styleClass="muted-label"/>
+                    </VBox>
+                    <BarChart fx:id="difficultyChart" animated="false" legendVisible="false"
+                              prefHeight="240" minHeight="210" barGap="0" categoryGap="10"
+                              styleClass="statistics-chart">
+                        <xAxis>
+                            <CategoryAxis fx:id="difficultyXAxis" side="BOTTOM"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis fx:id="difficultyYAxis" side="LEFT" minorTickVisible="false"/>
+                        </yAxis>
+                    </BarChart>
+                </VBox>
+            </GridPane>
+
+            <!-- Biểu đồ phân bố xác suất nhớ lại hiện tại (Retrievability 0%-100%) -->
+            <VBox fx:id="retrievabilityCard" styleClass="card-panel" spacing="10">
+                <VBox spacing="2">
+                    <Label fx:id="retrievabilityTitleLabel" styleClass="section-title"/>
+                    <Label fx:id="retrievabilitySubtitleLabel" styleClass="muted-label"/>
+                </VBox>
+                <BarChart fx:id="retrievabilityChart" animated="false" legendVisible="false"
+                          prefHeight="240" minHeight="210" barGap="0" categoryGap="14"
+                          styleClass="statistics-chart">
+                    <xAxis>
+                        <CategoryAxis fx:id="retrievabilityXAxis" side="BOTTOM"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis fx:id="retrievabilityYAxis" side="LEFT" minorTickVisible="false"/>
+                    </yAxis>
+                </BarChart>
+            </VBox>
+        </VBox>
+    </VBox>
+</ScrollPane>

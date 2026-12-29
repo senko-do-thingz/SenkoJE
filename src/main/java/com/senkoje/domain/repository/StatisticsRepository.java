@@ -95,4 +95,16 @@ public interface StatisticsRepository {
             TargetLanguage languageFilter,
             Long deckId
     );
+
+    /**
+     * Đếm số lượng thẻ đang bị gắn cờ khó nhớ (leech_flagged_at IS NOT NULL) trong phạm vi lọc.
+     *
+     * @param languageFilter ngôn ngữ mục tiêu cần lọc (có thể null để tính mọi ngôn ngữ)
+     * @param deckId mã bộ thẻ cần lọc (có thể null để tính tất cả bộ thẻ)
+     * @return số lượng thẻ khó nhớ phù hợp
+     */
+    int countLeeches(
+            TargetLanguage languageFilter,
+            Long deckId
+    );
 }

@@ -1,0 +1,396 @@
+{
+  "version": "1.0.0",
+  "language": "JA",
+  "entries": [
+    {
+      "id": "ja_watashi",
+      "entry_key": "ja:jm:1311110",
+      "level_override": "N5",
+      "tags": ["first_person", "animate_person"],
+      "gloss_vi": "tôi",
+      "gloss_en": "I"
+    },
+    {
+      "id": "ja_taberu",
+      "entry_key": "ja:taberu",
+      "word_class": "ICHIDAN",
+      "tags": ["desirable_action", "requestable_action"],
+      "frames": {
+        "obj_wo": ["food"]
+      },
+      "gloss_vi": "ăn",
+      "gloss_en": "eat"
+    },
+    {
+      "id": "ja_nomu",
+      "entry_key": "ja:nomu",
+      "word_class": "GODAN",
+      "tags": ["desirable_action", "requestable_action"],
+      "frames": {
+        "obj_wo": ["drink"]
+      },
+      "gloss_vi": "uống",
+      "gloss_en": "drink"
+    },
+    {
+      "id": "ja_yomu",
+      "entry_key": "ja:yomu",
+      "word_class": "GODAN",
+      "tags": ["desirable_action", "requestable_action", "careful_request_verb"],
+      "frames": {
+        "obj_wo": ["readable"]
+      },
+      "gloss_vi": "đọc",
+      "gloss_en": "read"
+    },
+    {
+      "id": "ja_kaku",
+      "entry_key": "ja:kaku",
+      "word_class": "GODAN",
+      "tags": ["desirable_action", "requestable_action"],
+      "frames": {
+        "obj_wo": ["writable"]
+      },
+      "gloss_vi": "viết",
+      "gloss_en": "write"
+    },
+    {
+      "id": "ja_kiku",
+      "entry_key": "ja:kiku",
+      "word_class": "GODAN",
+      "tags": ["desirable_action", "requestable_action", "careful_request_verb"],
+      "frames": {
+        "obj_wo": ["audible"]
+      },
+      "gloss_vi": "nghe",
+      "gloss_en": "listen to"
+    },
+    {
+      "id": "ja_miru",
+      "entry_key": "ja:miru",
+      "word_class": "ICHIDAN",
+      "tags": ["desirable_action", "requestable_action"],
+      "frames": {
+        "obj_wo": ["watchable"]
+      },
+      "gloss_vi": "xem",
+      "gloss_en": "watch"
+    },
+    {
+      "id": "ja_kau",
+      "entry_key": "ja:kau",
+      "word_class": "GODAN",
+      "tags": ["desirable_action", "requestable_action"],
+      "frames": {
+        "obj_wo": ["buyable"]
+      },
+      "gloss_vi": "mua",
+      "gloss_en": "buy"
+    },
+    {
+      "id": "ja_benkyou_suru",
+      "entry_key": null,
+      "surface": "勉強する",
+      "reading": "べんきょうする",
+      "level": "N5",
+      "pos": "verb",
+      "word_class": "SURU",
+      "tags": ["desirable_action", "requestable_action"],
+      "frames": {
+        "obj_wo": ["study_subject"]
+      },
+      "gloss_vi": "học",
+      "gloss_en": "study"
+    },
+    {
+      "id": "ja_manabu",
+      "entry_key": "ja:manabu",
+      "word_class": "GODAN",
+      "tags": ["desirable_action", "study_verb"],
+      "frames": {
+        "obj_wo": ["study_subject"]
+      },
+      "gloss_vi": "học hỏi",
+      "gloss_en": "learn"
+    },
+    {
+      "id": "ja_shiraberu",
+      "entry_key": "ja:shiraberu",
+      "word_class": "ICHIDAN",
+      "tags": ["desirable_action", "requestable_action", "study_verb", "careful_request_verb"],
+      "frames": {
+        "obj_wo": ["research_topic"]
+      },
+      "gloss_vi": "tìm hiểu",
+      "gloss_en": "research"
+    },
+    {
+      "id": "ja_erabu",
+      "entry_key": "ja:erabu",
+      "word_class": "GODAN",
+      "tags": ["desirable_action", "requestable_action", "careful_request_verb"],
+      "frames": {
+        "obj_wo": ["selectable"]
+      },
+      "gloss_vi": "chọn",
+      "gloss_en": "choose"
+    },
+    {
+      "id": "ja_tsuzukeru",
+      "entry_key": "ja:tsuzukeru",
+      "word_class": "ICHIDAN",
+      "tags": ["desirable_action", "requestable_action"],
+      "frames": {
+        "obj_wo": ["continuable"]
+      },
+      "gloss_vi": "tiếp tục",
+      "gloss_en": "continue"
+    },
+    {
+      "id": "ja_tetsudau",
+      "entry_key": "ja:tetsudau",
+      "word_class": "GODAN",
+      "tags": ["desirable_action", "requestable_action"],
+      "frames": {
+        "obj_wo": ["helpable"]
+      },
+      "gloss_vi": "giúp đỡ",
+      "gloss_en": "help with"
+    },
+    {
+      "id": "ja_matsu",
+      "entry_key": "ja:jm:1410590",
+      "word_class": "GODAN",
+      "tags": ["desirable_action", "requestable_action"],
+      "frames": {
+        "obj_wo": ["waitable"]
+      },
+      "gloss_vi": "chờ",
+      "gloss_en": "wait for"
+    },
+    {
+      "id": "ja_raamen",
+      "entry_key": "ja:raamen",
+      "tags": ["food"],
+      "gloss_vi": "mì ramen",
+      "gloss_en": "ramen"
+    },
+    {
+      "id": "ja_sakana",
+      "entry_key": "ja:sakana",
+      "tags": ["food", "buyable"],
+      "gloss_vi": "cá",
+      "gloss_en": "fish"
+    },
+    {
+      "id": "ja_yasai",
+      "entry_key": "ja:yasai",
+      "tags": ["food", "buyable"],
+      "gloss_vi": "rau củ",
+      "gloss_en": "vegetables"
+    },
+    {
+      "id": "ja_koohii",
+      "entry_key": "ja:koohii",
+      "tags": ["drink", "buyable"],
+      "gloss_vi": "cà phê",
+      "gloss_en": "coffee"
+    },
+    {
+      "id": "ja_mizu",
+      "entry_key": "ja:mizu",
+      "tags": ["drink", "buyable"],
+      "gloss_vi": "nước",
+      "gloss_en": "water"
+    },
+    {
+      "id": "ja_ocha",
+      "entry_key": "ja:ocha",
+      "tags": ["drink", "buyable"],
+      "gloss_vi": "trà",
+      "gloss_en": "tea"
+    },
+    {
+      "id": "ja_hon",
+      "entry_key": "ja:hon",
+      "tags": ["readable", "buyable", "selectable"],
+      "gloss_vi": "một quyển sách",
+      "gloss_en": "a book"
+    },
+    {
+      "id": "ja_shinbun",
+      "entry_key": "ja:shinbun",
+      "tags": ["readable", "buyable"],
+      "gloss_vi": "báo",
+      "gloss_en": "the newspaper"
+    },
+    {
+      "id": "ja_zasshi",
+      "entry_key": "ja:zasshi",
+      "tags": ["readable", "buyable", "selectable"],
+      "gloss_vi": "một cuốn tạp chí",
+      "gloss_en": "a magazine"
+    },
+    {
+      "id": "ja_jisho",
+      "entry_key": "ja:jisho",
+      "tags": ["buyable", "selectable"],
+      "gloss_vi": "một quyển từ điển",
+      "gloss_en": "a dictionary"
+    },
+    {
+      "id": "ja_eiga",
+      "entry_key": "ja:eiga",
+      "tags": ["watchable", "selectable"],
+      "gloss_vi": "một bộ phim",
+      "gloss_en": "a movie"
+    },
+    {
+      "id": "ja_ongaku",
+      "entry_key": "ja:ongaku",
+      "tags": ["audible", "selectable"],
+      "gloss_vi": "âm nhạc",
+      "gloss_en": "music"
+    },
+    {
+      "id": "ja_nihongo",
+      "entry_key": "ja:nihongo",
+      "tags": ["study_subject"],
+      "gloss_vi": "tiếng Nhật",
+      "gloss_en": "Japanese"
+    },
+    {
+      "id": "ja_eigo",
+      "entry_key": "ja:eigo",
+      "tags": ["study_subject"],
+      "gloss_vi": "tiếng Anh",
+      "gloss_en": "English"
+    },
+    {
+      "id": "ja_kippu",
+      "entry_key": "ja:kippu",
+      "tags": ["buyable"],
+      "gloss_vi": "vé",
+      "gloss_en": "a ticket"
+    },
+    {
+      "id": "ja_imi",
+      "entry_key": "ja:curated:imi",
+      "tags": ["writable"],
+      "gloss_vi": "ý nghĩa",
+      "gloss_en": "the meaning"
+    },
+    {
+      "id": "ja_tenpura",
+      "entry_key": "ja:tenpura",
+      "tags": ["food"],
+      "gloss_vi": "tempura",
+      "gloss_en": "tempura"
+    },
+    {
+      "id": "ja_gohan",
+      "entry_key": "ja:jm:1270590",
+      "tags": ["food"],
+      "gloss_vi": "cơm",
+      "gloss_en": "rice"
+    },
+    {
+      "id": "ja_matcha",
+      "entry_key": "ja:matcha",
+      "tags": ["drink", "buyable"],
+      "gloss_vi": "trà matcha",
+      "gloss_en": "matcha"
+    },
+    {
+      "id": "ja_shousetsu",
+      "entry_key": "ja:shousetsu",
+      "tags": ["readable", "buyable", "selectable"],
+      "gloss_vi": "một cuốn tiểu thuyết",
+      "gloss_en": "a novel"
+    },
+    {
+      "id": "ja_rekishi",
+      "entry_key": "ja:rekishi",
+      "tags": ["study_subject", "research_topic"],
+      "gloss_vi": "lịch sử",
+      "gloss_en": "history"
+    },
+    {
+      "id": "ja_bunka",
+      "entry_key": "ja:bunka",
+      "tags": ["study_subject", "research_topic"],
+      "gloss_vi": "văn hóa",
+      "gloss_en": "culture"
+    },
+    {
+      "id": "ja_kagaku",
+      "entry_key": "ja:kagaku",
+      "tags": ["study_subject", "research_topic"],
+      "gloss_vi": "khoa học",
+      "gloss_en": "science"
+    },
+    {
+      "id": "ja_junbi",
+      "entry_key": "ja:junbi",
+      "tags": ["continuable", "helpable"],
+      "gloss_vi": "việc chuẩn bị",
+      "gloss_en": "the preparation"
+    },
+    {
+      "id": "ja_shitsumon",
+      "entry_key": "ja:shitsumon",
+      "tags": ["writable"],
+      "gloss_vi": "câu hỏi",
+      "gloss_en": "a question"
+    },
+    {
+      "id": "ja_setsumei",
+      "entry_key": "ja:setsumei",
+      "tags": ["audible", "waitable"],
+      "gloss_vi": "lời giải thích",
+      "gloss_en": "the explanation"
+    },
+    {
+      "id": "ja_bunpou",
+      "entry_key": "ja:bunpou",
+      "tags": ["study_subject"],
+      "gloss_vi": "ngữ pháp",
+      "gloss_en": "grammar"
+    },
+    {
+      "id": "ja_hatsuon",
+      "entry_key": "ja:hatsuon",
+      "tags": ["audible", "study_subject"],
+      "gloss_vi": "phát âm",
+      "gloss_en": "pronunciation"
+    },
+    {
+      "id": "ja_jyouhou",
+      "entry_key": "ja:jyouhou",
+      "tags": ["research_topic"],
+      "gloss_vi": "thông tin",
+      "gloss_en": "the information"
+    },
+    {
+      "id": "ja_genin",
+      "entry_key": "ja:genin",
+      "tags": ["research_topic"],
+      "gloss_vi": "nguyên nhân",
+      "gloss_en": "the cause"
+    },
+    {
+      "id": "ja_kekka",
+      "entry_key": "ja:kekka",
+      "tags": ["waitable"],
+      "gloss_vi": "kết quả",
+      "gloss_en": "the result"
+    },
+    {
+      "id": "ja_fukushuu",
+      "entry_key": "ja:fukushuu",
+      "tags": ["continuable"],
+      "gloss_vi": "việc ôn tập",
+      "gloss_en": "the review"
+    }
+  ]
+}

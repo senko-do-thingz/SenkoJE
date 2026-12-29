@@ -13,8 +13,10 @@ import com.senkoje.application.service.KanjiLookupService;
 import com.senkoje.application.service.PracticeSessionService;
 import com.senkoje.application.service.RadicalService;
 import com.senkoje.application.service.ReviewService;
+import com.senkoje.application.service.SentenceGeneratorService;
 import com.senkoje.application.service.StatisticsService;
 import com.senkoje.application.service.StudySessionService;
+import com.senkoje.domain.conjugation.Conjugator;
 import com.senkoje.domain.conjugation.WordClassResolver;
 import com.senkoje.domain.practice.ReadingNormalizer;
 import com.senkoje.domain.repository.AppSettingRepository;
@@ -49,6 +51,7 @@ import com.senkoje.infrastructure.config.AppDataPathResolver;
 import com.senkoje.infrastructure.curriculum.OfflineCurriculumDatasetLoader;
 import com.senkoje.infrastructure.dictionary.OfflineDictionaryDatasetLoader;
 import com.senkoje.infrastructure.dictionary.OnlineDictionaryApiClient;
+import com.senkoje.infrastructure.generator.OfflineSentenceGeneratorDatasetLoader;
 import com.senkoje.infrastructure.kanji.OfflineKanjiDatasetService;
 import com.senkoje.infrastructure.kanji.OfflineRadicalDatasetLoader;
 import com.senkoje.infrastructure.kanji.OnlineKanjiApiClient;
@@ -140,6 +143,8 @@ public class ApplicationContainer implements AutoCloseable {
     private final DictionaryLookupService dictionaryLookupService;
     private final OfflineCurriculumDatasetLoader offlineCurriculumDatasetLoader;
     private final CurriculumLibraryService curriculumLibraryService;
+    private final OfflineSentenceGeneratorDatasetLoader offlineSentenceGeneratorDatasetLoader;
+    private final SentenceGeneratorService sentenceGeneratorService;
     private final OfflineRadicalDatasetLoader offlineRadicalDatasetLoader;
     private final RadicalService radicalService;
 
@@ -330,6 +335,16 @@ public class ApplicationContainer implements AutoCloseable {
                 this.deckJsonImporter,
                 this.atomicDeckImporter,
                 this.clock
+        );
+        // Dịch vụ sinh câu ví dụ ngoại tuyến tái sử dụng bộ nạp từ điển, ngữ pháp và căn chỉnh Furigana sẵn có
+        this.offlineSentenceGeneratorDatasetLoader = new OfflineSentenceGeneratorDatasetLoader(
+                this.offlineDictionaryDatasetLoader,
+                this.offlineCurriculumDatasetLoader,
+                new Conjugator()
+        );
+        this.sentenceGeneratorService = new SentenceGeneratorService(
+                this.offlineSentenceGeneratorDatasetLoader,
+                this.furiganaSegmentBuilder
         );
         // Dịch vụ 214 bộ thủ Khang Hy ngoại tuyến kèm lưu tiến độ trong SQLite (dùng lại bộ nạp chung)
         this.radicalService = new RadicalService(
@@ -541,6 +556,10 @@ public class ApplicationContainer implements AutoCloseable {
 
     public CurriculumLibraryService getCurriculumLibraryService() {
         return curriculumLibraryService;
+    }
+
+    public SentenceGeneratorService getSentenceGeneratorService() {
+        return sentenceGeneratorService;
     }
 
     public RadicalProgressRepository getRadicalProgressRepository() {

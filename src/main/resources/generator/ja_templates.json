@@ -1,0 +1,176 @@
+{
+  "version": "1.0.0",
+  "language": "JA",
+  "templates": [
+    {
+      "id": "ja_n5_tai_desu_basic_wo",
+      "grammar_point_id": "ja_n5_tai_desu",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "optional_group",
+          "group_id": "opt_subject",
+          "probability": 0.45,
+          "parts": [
+            {
+              "type": "slot",
+              "name": "SUBJ",
+              "pos": "pronoun",
+              "required_tags": ["first_person"]
+            },
+            {
+              "type": "literal",
+              "text": "は"
+            }
+          ]
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["desirable_action"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "DESIRE_TAI"
+        },
+        {
+          "type": "literal",
+          "text": "です。"
+        }
+      ],
+      "translation_vi": "{SUBJ|Tôi} muốn {VERB} {OBJ}.",
+      "translation_en": "{SUBJ|I} want to {VERB} {OBJ}."
+    },
+    {
+      "id": "ja_n5_tai_desu_study_n4",
+      "grammar_point_id": "ja_n5_tai_desu",
+      "min_vocab_level": "N4",
+      "parts": [
+        {
+          "type": "optional_group",
+          "group_id": "opt_subject",
+          "probability": 0.5,
+          "parts": [
+            {
+              "type": "slot",
+              "name": "SUBJ",
+              "pos": "pronoun",
+              "required_tags": ["first_person"]
+            },
+            {
+              "type": "literal",
+              "text": "は"
+            }
+          ]
+        },
+        {
+          "type": "literal",
+          "text": "もっと"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["study_verb"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "DESIRE_TAI"
+        },
+        {
+          "type": "literal",
+          "text": "です。"
+        }
+      ],
+      "translation_vi": "{SUBJ|Tôi} muốn {VERB} {OBJ} nhiều hơn nữa.",
+      "translation_en": "{SUBJ|I} want to {VERB} {OBJ} more."
+    },
+    {
+      "id": "ja_n5_te_kudasai_basic_wo",
+      "grammar_point_id": "ja_n5_te_kudasai",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["requestable_action"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "TE_FORM"
+        },
+        {
+          "type": "literal",
+          "text": "ください。"
+        }
+      ],
+      "translation_vi": "Xin hãy {VERB} {OBJ}.",
+      "translation_en": "Please {VERB} {OBJ}."
+    },
+    {
+      "id": "ja_n5_te_kudasai_careful_n4",
+      "grammar_point_id": "ja_n5_te_kudasai",
+      "min_vocab_level": "N4",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "よく"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["requestable_action", "careful_request_verb"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "TE_FORM"
+        },
+        {
+          "type": "literal",
+          "text": "ください。"
+        }
+      ],
+      "translation_vi": "Xin hãy {VERB} kỹ {OBJ}.",
+      "translation_en": "Please {VERB} {OBJ} carefully."
+    }
+  ]
+}

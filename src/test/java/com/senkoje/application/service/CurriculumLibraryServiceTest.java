@@ -162,7 +162,8 @@ class CurriculumLibraryServiceTest {
         assertEquals(point.summaryVi(), created.meaning());
         assertEquals(ProficiencyLevel.JLPT_N3, created.level());
         assertTrue(created.extraData().contains(point.pattern()));
-        assertEquals(2, container.getCardService().getExamples(created.id()).size());
+        assertTrue(point.examples().size() >= 2);
+        assertEquals(point.examples().size(), container.getCardService().getExamples(created.id()).size());
         assertEquals(2, container.getCardService().getMeanings(created.id()).size());
     }
 

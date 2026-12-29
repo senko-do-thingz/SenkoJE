@@ -216,6 +216,7 @@ Responsible for:
 * Review state transitions.
 * Pure FSRS-6 statistics records and calculators (`com.senkoje.domain.statistics`: due forecast, true retention summary, stability/difficulty/retrievability histograms, maturity breakdown, and review activity).
 * Japanese verb and adjective conjugation rules (`com.senkoje.domain.conjugation`, pure JDK with a `WordClassResolver` port).
+* Vocabulary-level-aware grammar sentence generation (`com.senkoje.domain.generator`, pure JDK domain model and engine).
 * Card validation.
 * Deck configuration rules.
 * Offline Kanji stroke evaluation and handwriting recognition (`com.senkoje.domain.kanji`).
@@ -228,6 +229,7 @@ Responsible for:
 
 * Japanese NLP (Kuromoji tokenization, Furigana alignment, and `KuromojiWordClassResolver` adapting IPADIC morphological features to `WordClassResolver`).
 * Offline Kanji and radical datasets (`com.senkoje.infrastructure.kanji`).
+* Offline sentence generator dataset loader and validation (`com.senkoje.infrastructure.generator`, Jackson-backed loader reading curated lexicon, templates, and blocklist resources).
 * Text-to-Speech providers.
 * File import and export.
 * Database backup utilities.
@@ -317,11 +319,13 @@ SenkoJE/
 |   |   |       |   +-- fsrs/
 |   |   |       |   +-- statistics/
 |   |   |       |   +-- conjugation/
+|   |   |       |   +-- generator/
 |   |   |       |   +-- kanji/
 |   |   |       |   +-- practice/
 |   |   |       |   +-- repository/
 |   |   |       |
 |   |   |       +-- infrastructure/
+|   |   |       |   +-- generator/
 |   |   |       |   +-- kanji/
 |   |   |       |   +-- nlp/
 |   |   |       |   +-- tts/

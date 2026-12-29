@@ -6,6 +6,7 @@ import com.senkoje.domain.fsrs.LeechPolicy;
 import com.senkoje.domain.fsrs.SchedulingResult;
 import com.senkoje.domain.model.Card;
 import com.senkoje.domain.model.CardState;
+import com.senkoje.domain.model.Deck;
 import com.senkoje.domain.model.DeckSettings;
 import com.senkoje.domain.model.ReviewLog;
 import com.senkoje.domain.model.ReviewRating;
@@ -36,19 +37,19 @@ public class ReviewService {
     private final ReviewStateRepository reviewStateRepository;
     private final ReviewLogRepository reviewLogRepository;
     private final ReviewTransactionRepository reviewTransactionRepository;
-    private final FsrsScheduler scheduler;
+    private final FsrsSchedulerProvider schedulerProvider;
     private final LeechPolicy leechPolicy = new LeechPolicy();
     private final Clock clock;
 
     /**
-     * Khởi tạo dịch vụ ôn tập với đồng hồ UTC mặc định của hệ thống.
+     * Khởi tạo dịch vụ ôn tập với một bộ lập lịch cố định và đồng hồ UTC mặc định của hệ thống.
      *
      * @param cardRepository kho lưu trữ thẻ
      * @param deckRepository kho lưu trữ bộ thẻ và cấu hình
      * @param reviewStateRepository kho lưu trữ trạng thái lập lịch
      * @param reviewLogRepository kho lưu trữ nhật ký ôn tập
      * @param reviewTransactionRepository kho lưu trữ giao dịch nguyên tử cho lượt ôn tập
-     * @param scheduler bộ lập lịch FSRS-6
+     * @param scheduler bộ lập lịch FSRS-6 cố định
      */
     public ReviewService(
             CardRepository cardRepository,
@@ -64,20 +65,20 @@ public class ReviewService {
                 reviewStateRepository,
                 reviewLogRepository,
                 reviewTransactionRepository,
-                scheduler,
+                FsrsSchedulerProvider.fixed(Objects.requireNonNull(scheduler, "scheduler must not be null")),
                 Clock.systemUTC()
         );
     }
 
     /**
-     * Khởi tạo dịch vụ ôn tập với nguồn đồng hồ được tiêm vào để kiểm thử tất định.
+     * Khởi tạo dịch vụ ôn tập với một bộ lập lịch cố định và nguồn đồng hồ tường minh (tương thích ngược cho kiểm thử).
      *
      * @param cardRepository kho lưu trữ thẻ
      * @param deckRepository kho lưu trữ bộ thẻ và cấu hình
      * @param reviewStateRepository kho lưu trữ trạng thái lập lịch
      * @param reviewLogRepository kho lưu trữ nhật ký ôn tập
      * @param reviewTransactionRepository kho lưu trữ giao dịch nguyên tử cho lượt ôn tập
-     * @param scheduler bộ lập lịch FSRS-6
+     * @param scheduler bộ lập lịch FSRS-6 cố định
      * @param clock nguồn thời gian và múi giờ xác định ranh giới ngày
      */
     public ReviewService(
@@ -87,6 +88,66 @@ public class ReviewService {
             ReviewLogRepository reviewLogRepository,
             ReviewTransactionRepository reviewTransactionRepository,
             FsrsScheduler scheduler,
+            Clock clock
+    ) {
+        this(
+                cardRepository,
+                deckRepository,
+                reviewStateRepository,
+                reviewLogRepository,
+                reviewTransactionRepository,
+                FsrsSchedulerProvider.fixed(Objects.requireNonNull(scheduler, "scheduler must not be null")),
+                clock
+        );
+    }
+
+    /**
+     * Khởi tạo dịch vụ ôn tập với nhà cung cấp bộ lập lịch theo ngôn ngữ và đồng hồ UTC mặc định.
+     *
+     * @param cardRepository kho lưu trữ thẻ
+     * @param deckRepository kho lưu trữ bộ thẻ và cấu hình
+     * @param reviewStateRepository kho lưu trữ trạng thái lập lịch
+     * @param reviewLogRepository kho lưu trữ nhật ký ôn tập
+     * @param reviewTransactionRepository kho lưu trữ giao dịch nguyên tử cho lượt ôn tập
+     * @param schedulerProvider nhà cung cấp bộ lập lịch FSRS-6 theo ngôn ngữ mục tiêu
+     */
+    public ReviewService(
+            CardRepository cardRepository,
+            DeckRepository deckRepository,
+            ReviewStateRepository reviewStateRepository,
+            ReviewLogRepository reviewLogRepository,
+            ReviewTransactionRepository reviewTransactionRepository,
+            FsrsSchedulerProvider schedulerProvider
+    ) {
+        this(
+                cardRepository,
+                deckRepository,
+                reviewStateRepository,
+                reviewLogRepository,
+                reviewTransactionRepository,
+                schedulerProvider,
+                Clock.systemUTC()
+        );
+    }
+
+    /**
+     * Khởi tạo dịch vụ ôn tập với nhà cung cấp bộ lập lịch theo ngôn ngữ và nguồn đồng hồ tường minh.
+     *
+     * @param cardRepository kho lưu trữ thẻ
+     * @param deckRepository kho lưu trữ bộ thẻ và cấu hình
+     * @param reviewStateRepository kho lưu trữ trạng thái lập lịch
+     * @param reviewLogRepository kho lưu trữ nhật ký ôn tập
+     * @param reviewTransactionRepository kho lưu trữ giao dịch nguyên tử cho lượt ôn tập
+     * @param schedulerProvider nhà cung cấp bộ lập lịch FSRS-6 theo ngôn ngữ mục tiêu
+     * @param clock nguồn thời gian và múi giờ xác định ranh giới ngày
+     */
+    public ReviewService(
+            CardRepository cardRepository,
+            DeckRepository deckRepository,
+            ReviewStateRepository reviewStateRepository,
+            ReviewLogRepository reviewLogRepository,
+            ReviewTransactionRepository reviewTransactionRepository,
+            FsrsSchedulerProvider schedulerProvider,
             Clock clock
     ) {
         this.cardRepository = Objects.requireNonNull(cardRepository, "cardRepository must not be null");
@@ -103,7 +164,10 @@ public class ReviewService {
                 reviewTransactionRepository,
                 "reviewTransactionRepository must not be null"
         );
-        this.scheduler = Objects.requireNonNull(scheduler, "scheduler must not be null");
+        this.schedulerProvider = Objects.requireNonNull(
+                schedulerProvider,
+                "schedulerProvider must not be null"
+        );
         this.clock = Objects.requireNonNull(clock, "clock must not be null");
     }
 
@@ -127,9 +191,12 @@ public class ReviewService {
     public Map<ReviewRating, SchedulingResult> previewReview(long cardId, Instant reviewedAt) {
         Objects.requireNonNull(reviewedAt, "reviewedAt must not be null");
         Card card = requireCard(cardId);
+        Deck deck = requireDeck(card.deckId());
         ReviewState currentState = requireReviewState(cardId);
         DeckSettings settings = requireDeckSettings(card.deckId());
-        return scheduler.previewAllRatings(currentState, settings, reviewedAt);
+        // Chọn bộ lập lịch FSRS-6 tương ứng với ngôn ngữ mục tiêu của bộ thẻ
+        FsrsScheduler activeScheduler = schedulerProvider.getScheduler(deck.targetLanguage());
+        return activeScheduler.previewAllRatings(currentState, settings, reviewedAt);
     }
 
     /**
@@ -176,12 +243,15 @@ public class ReviewService {
             throw new IllegalStateException("Cannot review a suspended card: " + cardId);
         }
 
+        Deck deck = requireDeck(card.deckId());
         ReviewState currentState = requireReviewState(cardId);
         DeckSettings settings = requireDeckSettings(card.deckId());
 
         enforceDailyLimits(card.deckId(), currentState.state(), settings, reviewedAt);
 
-        SchedulingResult computed = scheduler.schedule(
+        // Dùng bộ lập lịch của đúng ngôn ngữ bộ thẻ để review_logs.parameter_version ghi nhận chính xác phiên bản sử dụng
+        FsrsScheduler activeScheduler = schedulerProvider.getScheduler(deck.targetLanguage());
+        SchedulingResult computed = activeScheduler.schedule(
                 currentState,
                 rating,
                 settings,
@@ -360,6 +430,11 @@ public class ReviewService {
     private ReviewState requireReviewState(long cardId) {
         return reviewStateRepository.findByCardId(cardId)
                 .orElseThrow(() -> new IllegalArgumentException("Review state not found for card: " + cardId));
+    }
+
+    private Deck requireDeck(long deckId) {
+        return deckRepository.findById(deckId)
+                .orElseThrow(() -> new IllegalArgumentException("Deck not found: " + deckId));
     }
 
     private DeckSettings requireDeckSettings(long deckId) {

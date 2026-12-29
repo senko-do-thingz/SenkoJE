@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.senkoje.application.dto.DailyQuotaStatus;
 import com.senkoje.application.dto.StudySessionSnapshot;
 import com.senkoje.application.dto.SubmittedReviewOutcome;
+import com.senkoje.domain.fsrs.FsrsParameters;
 import com.senkoje.domain.fsrs.FsrsScheduler;
 import com.senkoje.domain.fsrs.SchedulingResult;
 import com.senkoje.domain.model.Card;
@@ -17,6 +18,8 @@ import com.senkoje.domain.model.CardType;
 import com.senkoje.domain.model.Deck;
 import com.senkoje.domain.model.DeckSettings;
 import com.senkoje.domain.model.DefinitionLanguage;
+import com.senkoje.domain.model.FsrsParameterSet;
+import com.senkoje.domain.model.FsrsParameterSet.Source;
 import com.senkoje.domain.model.LeechAction;
 import com.senkoje.domain.model.ProficiencyLevel;
 import com.senkoje.domain.model.ReviewLog;
@@ -30,6 +33,7 @@ import com.senkoje.domain.service.DeckValidator;
 import com.senkoje.persistence.migration.DatabaseMigrator;
 import com.senkoje.persistence.repository.SqliteCardRepository;
 import com.senkoje.persistence.repository.SqliteDeckRepository;
+import com.senkoje.persistence.repository.SqliteFsrsParameterSetRepository;
 import com.senkoje.persistence.repository.SqliteReviewLogRepository;
 import com.senkoje.persistence.repository.SqliteReviewStateRepository;
 import com.senkoje.persistence.repository.SqliteReviewTransactionRepository;
@@ -442,5 +446,103 @@ class ReviewServiceTest {
         assertFalse(unchangedCard.isLeech());
         assertTrue(unchangedCard.leechFlaggedAt().isEmpty());
         assertFalse(unchangedCard.suspended());
+    }
+
+    @Test
+    void shouldResolvePerLanguageSchedulerRecordParameterVersionAndApplyRollbackImmediately() {
+        SqliteConnectionManager manager = new SqliteConnectionManager(dbPath);
+        SqliteDeckRepository deckRepository = new SqliteDeckRepository(manager);
+        SqliteCardRepository cardRepository = new SqliteCardRepository(manager);
+        SqliteFsrsParameterSetRepository parameterSetRepository = new SqliteFsrsParameterSetRepository(manager);
+        FsrsSchedulerProvider schedulerProvider = new FsrsSchedulerProvider(parameterSetRepository, fixedClock);
+        FsrsOptimizationService optimizationService = new FsrsOptimizationService(
+                parameterSetRepository,
+                schedulerProvider,
+                fixedClock
+        );
+        ReviewService personalizedReviewService = new ReviewService(
+                cardRepository,
+                deckRepository,
+                reviewStateRepository,
+                reviewLogRepository,
+                new SqliteReviewTransactionRepository(manager),
+                schedulerProvider,
+                fixedClock
+        );
+
+        Deck jaDeck = deckService.createDeck(
+                "JA Personalized Deck", TargetLanguage.JA, DefinitionLanguage.VI, ProficiencyLevel.JLPT_N4, null);
+        Deck enDeck = deckService.createDeck(
+                "EN Default Deck", TargetLanguage.EN, DefinitionLanguage.VI, ProficiencyLevel.CEFR_B1, null);
+        deckService.updateDeckSettings(new DeckSettings(
+                jaDeck.id(), 0.90, 36500, 20, 200, "", "10m", false));
+        deckService.updateDeckSettings(new DeckSettings(
+                enDeck.id(), 0.90, 36500, 20, 200, "", "10m", false));
+
+        Card jaCard = cardService.createCard(
+                jaDeck.id(), CardType.VOCABULARY, "勉強", "べんきょう", "học tập",
+                "noun", ProficiencyLevel.JLPT_N4, null, null, List.of(), List.of());
+        Card enCard = cardService.createCard(
+                enDeck.id(), CardType.VOCABULARY, "study", "/ˈstʌdi/", "học tập",
+                "verb", ProficiencyLevel.CEFR_B1, null, null, List.of(), List.of());
+
+        // Kích hoạt bộ tham số cá nhân hóa riêng cho JA với trọng số w2 (Good initial stability) khác mặc định rõ rệt
+        double[] customJaWeights = FsrsParameters.defaults().weightsCopy();
+        customJaWeights[2] = 12.5;
+        FsrsParameterSet savedJa = parameterSetRepository.insert(new FsrsParameterSet(
+                null,
+                TargetLanguage.JA,
+                "fsrs-6-user-ja-20260501080000",
+                customJaWeights,
+                Source.OPTIMIZED,
+                1500,
+                150,
+                0.48,
+                0.41,
+                0.06,
+                0.04,
+                false,
+                baseTime
+        ));
+        optimizationService.activate(savedJa.id());
+
+        // previewReview phải phản ánh đúng bộ tham số của ngôn ngữ từng bộ thẻ
+        Map<ReviewRating, SchedulingResult> jaPreview = personalizedReviewService.previewReview(jaCard.id(), baseTime);
+        Map<ReviewRating, SchedulingResult> enPreview = personalizedReviewService.previewReview(enCard.id(), baseTime);
+        assertEquals("fsrs-6-user-ja-20260501080000", jaPreview.get(ReviewRating.GOOD).reviewLog().parameterVersion());
+        assertEquals(12.5, jaPreview.get(ReviewRating.GOOD).nextState().stability(), 1e-6);
+        assertEquals(FsrsParameters.DEFAULT_PARAMETER_VERSION,
+                enPreview.get(ReviewRating.GOOD).reviewLog().parameterVersion());
+        assertEquals(FsrsParameters.defaults().weight(2), enPreview.get(ReviewRating.GOOD).nextState().stability(), 1e-6);
+
+        // submitReview phải ghi chính xác review_logs.parameter_version theo ngôn ngữ của bộ thẻ
+        SchedulingResult jaSubmitted = personalizedReviewService.submitReview(
+                jaCard.id(), ReviewRating.GOOD, null, 1100, baseTime);
+        SchedulingResult enSubmitted = personalizedReviewService.submitReview(
+                enCard.id(), ReviewRating.GOOD, null, 1200, baseTime);
+        assertEquals("fsrs-6-user-ja-20260501080000", jaSubmitted.reviewLog().parameterVersion());
+        assertEquals(FsrsParameters.DEFAULT_PARAMETER_VERSION, enSubmitted.reviewLog().parameterVersion());
+        assertEquals("fsrs-6-user-ja-20260501080000",
+                reviewLogRepository.findByCardId(jaCard.id()).getFirst().parameterVersion());
+        assertEquals(FsrsParameters.DEFAULT_PARAMETER_VERSION,
+                reviewLogRepository.findByCardId(enCard.id()).getFirst().parameterVersion());
+
+        // Hoàn nguyên JA về mặc định -> có hiệu lực ngay ở lượt ôn kế tiếp mà không cần khởi động lại
+        optimizationService.resetToDefaults(TargetLanguage.JA);
+        Instant nextReviewTime = baseTime.plus(Duration.ofDays(13));
+        Map<ReviewRating, SchedulingResult> jaPreviewAfterReset =
+                personalizedReviewService.previewReview(jaCard.id(), nextReviewTime);
+        assertEquals(FsrsParameters.DEFAULT_PARAMETER_VERSION,
+                jaPreviewAfterReset.get(ReviewRating.GOOD).reviewLog().parameterVersion());
+
+        SchedulingResult jaAfterReset = personalizedReviewService.submitReview(
+                jaCard.id(), ReviewRating.GOOD, null, 1000, nextReviewTime);
+        assertEquals(FsrsParameters.DEFAULT_PARAMETER_VERSION, jaAfterReset.reviewLog().parameterVersion());
+
+        // Nhật ký cũ giữ nguyên phiên bản cá nhân hóa, nhật ký mới ghi nhận phiên bản mặc định
+        List<ReviewLog> jaLogs = reviewLogRepository.findByCardId(jaCard.id());
+        assertEquals(2, jaLogs.size());
+        assertEquals("fsrs-6-user-ja-20260501080000", jaLogs.get(0).parameterVersion());
+        assertEquals(FsrsParameters.DEFAULT_PARAMETER_VERSION, jaLogs.get(1).parameterVersion());
     }
 }

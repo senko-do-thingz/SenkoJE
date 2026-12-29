@@ -35,8 +35,8 @@ class DatabaseMigrationTest {
 
         MigrateResult result = migrator.migrate();
         assertTrue(result.success);
-        assertEquals(15, result.migrationsExecuted);
-        assertEquals("15", result.targetSchemaVersion);
+        assertEquals(16, result.migrationsExecuted);
+        assertEquals("16", result.targetSchemaVersion);
 
         Set<String> tables = new HashSet<>();
         Set<String> indexes = new HashSet<>();
@@ -110,7 +110,8 @@ class DatabaseMigrationTest {
                 "practice_sessions",
                 "card_learn_progress",
                 "folders",
-                "deck_folders"
+                "deck_folders",
+                "fsrs_parameter_sets"
         )));
 
         // Xác minh các chỉ mục cốt lõi cho thẻ, lịch ôn tập FSRS-6, từ điển ngoại tuyến, luyện tập V12 và thư mục V13
@@ -137,7 +138,9 @@ class DatabaseMigrationTest {
                 "idx_practice_sessions_deck_mode",
                 "idx_practice_sessions_match_best",
                 "idx_folders_lang_sort",
-                "idx_deck_folders_deck"
+                "idx_deck_folders_deck",
+                "idx_fsrs_parameter_sets_active",
+                "idx_fsrs_parameter_sets_lang_created"
         )));
     }
 
@@ -438,6 +441,82 @@ class DatabaseMigrationTest {
             statement.execute("UPDATE deck_settings SET leech_threshold = 0, leech_action = 'SUSPEND' WHERE deck_id = 1");
             statement.execute("UPDATE deck_settings SET leech_threshold = 99 WHERE deck_id = 1");
             statement.execute("UPDATE cards SET leech_flagged_at = '2026-01-05T10:00:00Z' WHERE id = 10");
+        }
+    }
+
+    @Test
+    void shouldEnforceV16FsrsParameterSetsConstraintsAndPartialUniqueActiveIndex() throws SQLException {
+        SqliteConnectionManager manager = new SqliteConnectionManager(tempDir.resolve("fsrs-params-v16.db"));
+        new DatabaseMigrator(manager).migrate();
+
+        String sampleWeights = "0.212,1.2931,2.3065,8.2956,6.4133,0.8334,3.0194,0.001,1.8722,0.1666,"
+                + "0.796,1.4835,0.0614,0.2629,1.6483,0.6014,1.8729,0.5425,0.0912,0.0658,0.1542";
+
+        try (Connection connection = manager.openConnection();
+             Statement statement = connection.createStatement()) {
+            // Cho phép nhiều dòng không kích hoạt (is_active = 0) cho cùng ngôn ngữ JA
+            statement.execute("""
+                    INSERT INTO fsrs_parameter_sets (
+                        target_language, parameter_version, weights, source, review_count, card_count,
+                        log_loss_before, log_loss_after, rmse_before, rmse_after, is_active, created_at
+                    ) VALUES
+                        ('JA', 'fsrs-6-user-ja-20260501000001', '%s', 'OPTIMIZED', 1200, 120,
+                         0.45, 0.40, 0.06, 0.04, 0, '2026-05-01T00:00:01Z'),
+                        ('JA', 'fsrs-6-user-ja-20260501000002', '%s', 'MANUAL_IMPORT', 1300, 130,
+                         NULL, NULL, NULL, NULL, 0, '2026-05-01T00:00:02Z')
+                    """.formatted(sampleWeights, sampleWeights));
+
+            // Cho phép đồng thời tối đa 1 dòng kích hoạt cho JA và 1 dòng kích hoạt cho EN
+            statement.execute("""
+                    INSERT INTO fsrs_parameter_sets (
+                        target_language, parameter_version, weights, source, review_count, card_count,
+                        is_active, created_at
+                    ) VALUES
+                        ('JA', 'fsrs-6-user-ja-20260501000003', '%s', 'OPTIMIZED', 1400, 140, 1, '2026-05-01T00:00:03Z'),
+                        ('EN', 'fsrs-6-user-en-20260501000004', '%s', 'OPTIMIZED', 1100, 110, 1, '2026-05-01T00:00:04Z')
+                    """.formatted(sampleWeights, sampleWeights));
+
+            // Chỉ mục duy nhất từng phần idx_fsrs_parameter_sets_active phải từ chối dòng kích hoạt thứ 2 cho JA
+            assertThrows(SQLException.class, () -> statement.execute("""
+                    INSERT INTO fsrs_parameter_sets (
+                        target_language, parameter_version, weights, source, review_count, card_count,
+                        is_active, created_at
+                    ) VALUES ('JA', 'fsrs-6-user-ja-20260501000005', '%s', 'OPTIMIZED', 1500, 150, 1, '2026-05-01T00:00:05Z')
+                    """.formatted(sampleWeights)));
+
+            // Ràng buộc UNIQUE trên parameter_version
+            assertThrows(SQLException.class, () -> statement.execute("""
+                    INSERT INTO fsrs_parameter_sets (
+                        target_language, parameter_version, weights, source, review_count, card_count,
+                        is_active, created_at
+                    ) VALUES ('EN', 'fsrs-6-user-ja-20260501000001', '%s', 'OPTIMIZED', 1000, 100, 0, '2026-05-01T00:00:06Z')
+                    """.formatted(sampleWeights)));
+
+            // Ràng buộc CHECK cho target_language, source, review_count, card_count và is_active
+            assertThrows(SQLException.class, () -> statement.execute("""
+                    INSERT INTO fsrs_parameter_sets (
+                        target_language, parameter_version, weights, source, review_count, card_count,
+                        is_active, created_at
+                    ) VALUES ('FR', 'fsrs-6-user-fr-1', '%s', 'OPTIMIZED', 1000, 100, 0, '2026-05-01T00:00:07Z')
+                    """.formatted(sampleWeights)));
+            assertThrows(SQLException.class, () -> statement.execute("""
+                    INSERT INTO fsrs_parameter_sets (
+                        target_language, parameter_version, weights, source, review_count, card_count,
+                        is_active, created_at
+                    ) VALUES ('JA', 'fsrs-6-user-ja-bad-source', '%s', 'DEFAULT', 1000, 100, 0, '2026-05-01T00:00:08Z')
+                    """.formatted(sampleWeights)));
+            assertThrows(SQLException.class, () -> statement.execute("""
+                    INSERT INTO fsrs_parameter_sets (
+                        target_language, parameter_version, weights, source, review_count, card_count,
+                        is_active, created_at
+                    ) VALUES ('JA', 'fsrs-6-user-ja-neg-rev', '%s', 'OPTIMIZED', -1, 100, 0, '2026-05-01T00:00:09Z')
+                    """.formatted(sampleWeights)));
+            assertThrows(SQLException.class, () -> statement.execute("""
+                    INSERT INTO fsrs_parameter_sets (
+                        target_language, parameter_version, weights, source, review_count, card_count,
+                        is_active, created_at
+                    ) VALUES ('JA', 'fsrs-6-user-ja-bad-active', '%s', 'OPTIMIZED', 1000, 100, 2, '2026-05-01T00:00:10Z')
+                    """.formatted(sampleWeights)));
         }
     }
 

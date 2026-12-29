@@ -2,6 +2,7 @@ package com.senkoje.application.service;
 
 import com.senkoje.domain.fsrs.FsrsMath;
 import com.senkoje.domain.fsrs.FsrsParameters;
+import com.senkoje.domain.fsrs.FsrsScheduler;
 import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.domain.repository.StatisticsRepository;
 import com.senkoje.domain.statistics.CardMemorySnapshot;
@@ -32,7 +33,7 @@ import java.util.Objects;
 public class StatisticsService {
 
     private final StatisticsRepository statisticsRepository;
-    private final FsrsMath fsrsMath;
+    private final FsrsSchedulerProvider schedulerProvider;
     private final Clock clock;
 
     /**
@@ -46,18 +47,43 @@ public class StatisticsService {
     }
 
     /**
-     * Khởi tạo dịch vụ thống kê với bộ công thức FSRS-6 tường minh.
+     * Khởi tạo dịch vụ thống kê với bộ công thức FSRS-6 tường minh cố định (tương thích ngược).
      *
      * @param statisticsRepository kho lưu trữ truy vấn thống kê
      * @param fsrsMath bộ công thức FSRS-6 dùng để tính xác suất nhớ lại hiện tại
      * @param clock nguồn thời gian và múi giờ chuẩn của ứng dụng
      */
     public StatisticsService(StatisticsRepository statisticsRepository, FsrsMath fsrsMath, Clock clock) {
+        this(
+                statisticsRepository,
+                FsrsSchedulerProvider.fixed(new FsrsScheduler(
+                        Objects.requireNonNull(fsrsMath, "fsrsMath must not be null").parameters(),
+                        Objects.requireNonNull(clock, "clock must not be null")
+                )),
+                clock
+        );
+    }
+
+    /**
+     * Khởi tạo dịch vụ thống kê với nhà cung cấp bộ lập lịch FSRS-6 theo từng ngôn ngữ học.
+     *
+     * @param statisticsRepository kho lưu trữ truy vấn thống kê
+     * @param schedulerProvider nhà cung cấp bộ lập lịch FSRS-6 theo ngôn ngữ mục tiêu
+     * @param clock nguồn thời gian và múi giờ chuẩn của ứng dụng
+     */
+    public StatisticsService(
+            StatisticsRepository statisticsRepository,
+            FsrsSchedulerProvider schedulerProvider,
+            Clock clock
+    ) {
         this.statisticsRepository = Objects.requireNonNull(
                 statisticsRepository,
                 "statisticsRepository must not be null"
         );
-        this.fsrsMath = Objects.requireNonNull(fsrsMath, "fsrsMath must not be null");
+        this.schedulerProvider = Objects.requireNonNull(
+                schedulerProvider,
+                "schedulerProvider must not be null"
+        );
         this.clock = Objects.requireNonNull(clock, "clock must not be null");
     }
 
@@ -167,7 +193,9 @@ public class StatisticsService {
         );
         Histogram stabilityHistogram = Histogram.forStabilityFromSnapshots(activeMemorySnapshots);
         Histogram difficultyHistogram = Histogram.forDifficultyFromSnapshots(activeMemorySnapshots);
-        Histogram retrievabilityHistogram = Histogram.forRetrievability(activeMemorySnapshots, asOf, fsrsMath);
+        // Dùng công thức FSRS-6 đang kích hoạt của ngôn ngữ lọc (rơi về mặc định nếu languageFilter == null)
+        FsrsMath activeMath = schedulerProvider.getScheduler(languageFilter).math();
+        Histogram retrievabilityHistogram = Histogram.forRetrievability(activeMemorySnapshots, asOf, activeMath);
 
         return new StatisticsSnapshot(
                 languageFilter,
@@ -193,5 +221,18 @@ public class StatisticsService {
      */
     public int countLeeches(TargetLanguage languageFilter, Long deckId) {
         return statisticsRepository.countLeeches(languageFilter, deckId);
+    }
+
+    /**
+     * Lấy mã phiên bản bộ tham số FSRS-6 đang có hiệu lực cho ngôn ngữ lọc (rơi về mặc định nếu null).
+     *
+     * @param languageFilter ngôn ngữ mục tiêu đang lọc (có thể null)
+     * @return chuỗi parameter_version đang áp dụng
+     */
+    public String getActiveParameterVersion(TargetLanguage languageFilter) {
+        if (languageFilter == null) {
+            return FsrsParameters.DEFAULT_PARAMETER_VERSION;
+        }
+        return schedulerProvider.getActiveParameterVersion(languageFilter);
     }
 }

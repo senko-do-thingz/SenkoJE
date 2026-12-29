@@ -98,6 +98,7 @@ public class ImportExportController implements RefreshableView {
     private final LocalizationManager localizationManager;
     private final ThemeManager themeManager;
     private final BackgroundTaskExecutor backgroundTaskExecutor;
+    private Runnable onDatabaseRestored;
 
     private AppSettingsService appSettingsService;
     private final ObjectProperty<TargetLanguage> activeLearningLanguageProperty =
@@ -1709,6 +1710,16 @@ public class ImportExportController implements RefreshableView {
         );
     }
 
+    /**
+     * Đăng ký hàm gọi lại chạy ngay sau khi phục hồi bản sao lưu SQLite thành công
+     * (ví dụ để xóa bộ đệm bộ lập lịch FSRS-6 theo ngôn ngữ).
+     *
+     * @param onDatabaseRestored hàm gọi lại sau khi phục hồi cơ sở dữ liệu
+     */
+    public void setOnDatabaseRestored(Runnable onDatabaseRestored) {
+        this.onDatabaseRestored = onDatabaseRestored;
+    }
+
     @FXML
     public void handleRestoreBackup() {
         FileChooser chooser = new FileChooser();
@@ -1740,6 +1751,9 @@ public class ImportExportController implements RefreshableView {
                 result -> {
                     restoreBackupButton.setDisable(false);
                     backupProgressLabel.setText("");
+                    if (onDatabaseRestored != null) {
+                        onDatabaseRestored.run();
+                    }
                     refresh();
 
                     String msg = MessageFormat.format(

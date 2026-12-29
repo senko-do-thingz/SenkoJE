@@ -196,6 +196,31 @@ Indexes on `practice_sessions`:
 * `idx_practice_sessions_deck_mode` on `(deck_id, study_mode)`
 * `idx_practice_sessions_match_best` on `(deck_id, study_mode, duration_ms)`
 
+### 2.11. fsrs_parameter_sets
+
+Stores per-language personalized 21-weight FSRS-6 parameter sets produced by the offline optimizer or manual import, along with validation metrics and activation state. Introduced in `V16`. Default FSRS-6 weights (`fsrs-6-default-v1`) are never stored in this table; having no active row (`is_active = 1`) for a language means that language uses `FsrsParameters.defaults()`.
+
+| Column | Type | Description |
+| ----- | ----- | ----- |
+| id | INTEGER | Primary key (AUTOINCREMENT) |
+| target_language | TEXT | `JA` / `EN` |
+| parameter_version | TEXT | Unique version identifier (for example `fsrs-6-user-ja-20260501120000`) |
+| weights | TEXT | 21 comma-separated doubles formatted in `Locale.ROOT` with full precision |
+| source | TEXT | `OPTIMIZED` or `MANUAL_IMPORT` |
+| review_count | INTEGER | Eligible training review count (>= 0) |
+| card_count | INTEGER | Eligible card count (>= 0) |
+| log_loss_before | REAL | Validation log loss before optimization, nullable |
+| log_loss_after | REAL | Validation log loss after optimization, nullable |
+| rmse_before | REAL | 20-bin validation RMSE before optimization, nullable |
+| rmse_after | REAL | 20-bin validation RMSE after optimization, nullable |
+| is_active | INTEGER | Activation flag (`0` or `1`, default `0`) |
+| created_at | TEXT | Creation timestamp (ISO-8601 UTC) |
+
+Indexes on `fsrs_parameter_sets`:
+
+* `idx_fsrs_parameter_sets_active` (partial unique index): `ON fsrs_parameter_sets(target_language) WHERE is_active = 1` (enforces at most one active parameter set per learning language)
+* `idx_fsrs_parameter_sets_lang_created`: `ON fsrs_parameter_sets(target_language, created_at DESC)` (supports recent history queries per language)
+
 ## 3. Database Constraints
 
 Mandatory requirements:
@@ -262,12 +287,14 @@ src/main/resources/db/migration/
     V13__add_deck_folders.sql
     V14__extend_practice_modes.sql
     V15__add_leech_detection.sql
+    V16__add_fsrs_parameter_sets.sql
 ```
 
 Migration notes:
 
 * `V14__extend_practice_modes.sql` rebuilds `practice_sessions` via a temporary table (`practice_sessions_new`), explicit column-list copy, table swap, and recreation of all three indexes because SQLite does not support altering `CHECK` constraints in place. No foreign keys reference `practice_sessions`.
 * `V15__add_leech_detection.sql` adds `leech_threshold` (`DEFAULT 8`, `CHECK (leech_threshold BETWEEN 0 AND 99)`) and `leech_action` (`DEFAULT 'TAG_ONLY'`, `CHECK (leech_action IN ('TAG_ONLY', 'SUSPEND'))`) to `deck_settings`, adds nullable `leech_flagged_at` to `cards`, and creates `idx_cards_deck_leech` on `(deck_id, leech_flagged_at)`. Leech state is per-learner review metadata: it is reset to `NULL` on duplicated cards and is intentionally excluded from deck JSON exports.
+* `V16__add_fsrs_parameter_sets.sql` creates `fsrs_parameter_sets` with CHECK constraints for `target_language` (`JA`, `EN`), `source` (`OPTIMIZED`, `MANUAL_IMPORT`), non-negative counts, and `is_active` (`0`, `1`), plus partial unique index `idx_fsrs_parameter_sets_active` and history index `idx_fsrs_parameter_sets_lang_created`. Parameter sets are included automatically in full SQLite database backups (`VACUUM INTO`) and intentionally excluded from individual deck JSON exports.
 
 The actual migration sequence must match the implemented schema.
 

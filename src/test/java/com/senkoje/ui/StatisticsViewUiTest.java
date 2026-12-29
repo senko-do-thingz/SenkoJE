@@ -12,6 +12,8 @@ import com.senkoje.domain.model.CardState;
 import com.senkoje.domain.model.CardType;
 import com.senkoje.domain.model.Deck;
 import com.senkoje.domain.model.DefinitionLanguage;
+import com.senkoje.domain.model.FsrsParameterSet;
+import com.senkoje.domain.model.FsrsParameterSet.Source;
 import com.senkoje.domain.model.ProficiencyLevel;
 import com.senkoje.domain.model.ReviewLog;
 import com.senkoje.domain.model.ReviewRating;
@@ -215,6 +217,10 @@ class StatisticsViewUiTest {
                 assertEquals("5", ((Label) root.lookup("#reviewsCountValue")).getText());
                 assertEquals("2", ((Label) root.lookup("#leechCountValue")).getText());
                 assertEquals("75.0%", ((Label) root.lookup("#overallRetentionValue")).getText());
+                assertEquals(
+                        FsrsParameters.DEFAULT_PARAMETER_VERSION,
+                        ((Label) root.lookup("#activeParameterVersionValue")).getText()
+                );
 
                 ComboBox<DeckFilterOption> deckBox =
                         (ComboBox<DeckFilterOption>) root.lookup("#deckFilterComboBox");
@@ -289,7 +295,35 @@ class StatisticsViewUiTest {
                         && leechValue != null && "0".equals(leechValue.getText());
             }));
 
-            // 4. Kiểm tra chuyển ngôn ngữ đang học JA -> EN: tự làm mới sang bộ EN (2 lượt ôn, 1 thẻ khó nhớ)
+            // 4. Kích hoạt bộ tham số FSRS-6 cá nhân hóa cho JA -> kiểm tra KPI cập nhật ngay và cô lập với EN
+            double[] customJaWeights = FsrsParameters.defaults().weightsCopy();
+            customJaWeights[20] = 0.25;
+            FsrsParameterSet savedJaParams = container.getFsrsParameterSetRepository().insert(new FsrsParameterSet(
+                    null,
+                    TargetLanguage.JA,
+                    "fsrs-6-user-ja-20261122100000",
+                    customJaWeights,
+                    Source.OPTIMIZED,
+                    1250,
+                    130,
+                    0.47,
+                    0.41,
+                    0.06,
+                    0.04,
+                    false,
+                    asOf
+            ));
+            container.getFsrsOptimizationService().activate(savedJaParams.id());
+            runOnFxThread(() -> {
+                ((Button) shell.root().lookup("#refreshButton")).fire();
+                return null;
+            });
+            waitUntil(() -> runOnFxThread(() -> {
+                Label paramLabel = (Label) shell.root().lookup("#activeParameterVersionValue");
+                return paramLabel != null && "fsrs-6-user-ja-20261122100000".equals(paramLabel.getText());
+            }));
+
+            // 5. Kiểm tra chuyển ngôn ngữ đang học JA -> EN: tự làm mới sang bộ EN (2 lượt ôn, 1 thẻ khó nhớ, tham số mặc định)
             runOnFxThread(() -> {
                 container.getAppSettingsService().setLearningLanguage(TargetLanguage.EN);
                 return null;
@@ -297,15 +331,17 @@ class StatisticsViewUiTest {
             waitUntil(() -> runOnFxThread(() -> {
                 Label reviewsValue = (Label) shell.root().lookup("#reviewsCountValue");
                 Label leechValue = (Label) shell.root().lookup("#leechCountValue");
+                Label paramLabel = (Label) shell.root().lookup("#activeParameterVersionValue");
                 ComboBox<DeckFilterOption> deckBox =
                         (ComboBox<DeckFilterOption>) shell.root().lookup("#deckFilterComboBox");
                 return reviewsValue != null && "2".equals(reviewsValue.getText())
                         && leechValue != null && "1".equals(leechValue.getText())
+                        && paramLabel != null && FsrsParameters.DEFAULT_PARAMETER_VERSION.equals(paramLabel.getText())
                         && deckBox.getItems().size() == 2
                         && deckBox.getValue().isAllDecks();
             }));
 
-            // Chuyển lại JA để kiểm tra toàn bộ bố cục 1280x720 với dữ liệu đầy đủ ở cả Dark/Light và vi/en
+            // Chuyển lại JA để kiểm tra toàn bộ bố cục 1280x720 với dữ liệu đầy đủ và mã tham số dài ở cả Dark/Light và vi/en
             runOnFxThread(() -> {
                 container.getAppSettingsService().setLearningLanguage(TargetLanguage.JA);
                 ComboBox<StatisticsPeriod> periodBox =
@@ -315,7 +351,9 @@ class StatisticsViewUiTest {
             });
             waitUntil(() -> runOnFxThread(() -> {
                 Label reviewsValue = (Label) shell.root().lookup("#reviewsCountValue");
-                return reviewsValue != null && "5".equals(reviewsValue.getText());
+                Label paramLabel = (Label) shell.root().lookup("#activeParameterVersionValue");
+                return reviewsValue != null && "5".equals(reviewsValue.getText())
+                        && paramLabel != null && "fsrs-6-user-ja-20261122100000".equals(paramLabel.getText());
             }));
 
             // 5. Xác minh chuyển đổi chủ đề Dark/Light, chuyển đổi ngôn ngữ vi/en và giới hạn bố cục 1280x720
@@ -371,6 +409,13 @@ class StatisticsViewUiTest {
                         // Xác minh 6 thẻ KPI nằm trên cùng 1 hàng ngang với chiều rộng đồng đều và không cắt nhãn
                         Set<Node> metricCards = shell.root().lookupAll("#kpiGrid .metric-card");
                         assertEquals(6, metricCards.size());
+                        Label activeParamVersionLabel = (Label) shell.root().lookup("#activeParameterVersionValue");
+                        assertNotNull(activeParamVersionLabel);
+                        assertEquals("fsrs-6-user-ja-20261122100000", activeParamVersionLabel.getText());
+                        assertTrue(
+                                activeParamVersionLabel.getWidth() + 0.5 >= activeParamVersionLabel.prefWidth(-1),
+                                "Active parameter version label truncated in theme=" + theme + ", lang=" + lang
+                        );
                         List<VBox> cards = new ArrayList<>();
                         for (Node node : metricCards) {
                             cards.add((VBox) node);

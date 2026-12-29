@@ -87,15 +87,30 @@ class CurriculumLibraryUiTest {
                 return null;
             });
 
-            // 1. Đợi thẻ Lý thuyết ngữ pháp nạp bất đồng bộ đủ 50 điểm ngữ pháp tiếng Nhật ngoài luồng JavaFX
-            waitUntil(() -> runOnFxThread(() -> controllerRef.get().getDisplayedGrammarPoints().size() == 50), 10_000);
+            // Truy vấn kỳ vọng động từ dịch vụ để không phụ thuộc số lượng điểm ngữ pháp cứng
+            int expectedJaTotal = container.getCurriculumLibraryService()
+                    .listGrammarPoints(TargetLanguage.JA, null, null).size();
+            int expectedJaN3 = container.getCurriculumLibraryService()
+                    .listGrammarPoints(TargetLanguage.JA, "N3", null).size();
+            int expectedEnTotal = container.getCurriculumLibraryService()
+                    .listGrammarPoints(TargetLanguage.EN, null, null).size();
+            int expectedEnC2 = container.getCurriculumLibraryService()
+                    .listGrammarPoints(TargetLanguage.EN, "C2", null).size();
+
+            assertTrue(expectedJaTotal >= 50, "Expected at least 50 Japanese grammar points");
+            assertTrue(expectedJaN3 >= 10, "Expected at least 10 Japanese N3 grammar points");
+            assertTrue(expectedEnTotal >= 48, "Expected at least 48 English grammar points");
+            assertTrue(expectedEnC2 >= 8, "Expected at least 8 English C2 grammar points");
+
+            // 1. Đợi thẻ Lý thuyết ngữ pháp nạp bất đồng bộ đủ danh sách điểm ngữ pháp tiếng Nhật ngoài luồng JavaFX
+            waitUntil(() -> runOnFxThread(() -> controllerRef.get().getDisplayedGrammarPoints().size() == expectedJaTotal), 10_000);
 
             runOnFxThread(() -> {
                 Parent root = rootRef.get();
                 CurriculumLibraryController controller = controllerRef.get();
                 TabPane tabPane = (TabPane) root.lookup("#libraryTabPane");
                 assertNotNull(tabPane);
-                assertEquals(50, controller.getDisplayedGrammarPoints().size());
+                assertEquals(expectedJaTotal, controller.getDisplayedGrammarPoints().size());
                 Label detailTitle = (Label) tabPane.getTabs().get(0).getContent().lookup("#grammarDetailTitleLabel");
                 assertNotNull(detailTitle);
                 assertFalse(detailTitle.getText().isBlank());
@@ -116,19 +131,19 @@ class CurriculumLibraryUiTest {
                 controller.selectGrammarLevel("N3");
                 return null;
             });
-            waitUntil(() -> runOnFxThread(() -> controllerRef.get().getDisplayedGrammarPoints().size() == 10), 10_000);
+            waitUntil(() -> runOnFxThread(() -> controllerRef.get().getDisplayedGrammarPoints().size() == expectedJaN3), 10_000);
 
             runOnFxThread(() -> {
                 controllerRef.get().selectGrammarLanguage(TargetLanguage.EN);
                 return null;
             });
-            waitUntil(() -> runOnFxThread(() -> controllerRef.get().getDisplayedGrammarPoints().size() == 48), 10_000);
+            waitUntil(() -> runOnFxThread(() -> controllerRef.get().getDisplayedGrammarPoints().size() == expectedEnTotal), 10_000);
 
             runOnFxThread(() -> {
                 controllerRef.get().selectGrammarLevel("C2");
                 return null;
             });
-            waitUntil(() -> runOnFxThread(() -> controllerRef.get().getDisplayedGrammarPoints().size() == 8), 10_000);
+            waitUntil(() -> runOnFxThread(() -> controllerRef.get().getDisplayedGrammarPoints().size() == expectedEnC2), 10_000);
 
             runOnFxThread(() -> {
                 Parent root = rootRef.get();

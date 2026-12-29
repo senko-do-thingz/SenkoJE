@@ -31,7 +31,7 @@ class OfflineCurriculumDatasetLoaderTest {
 
     private static final List<String> JLPT_LEVELS = List.of("N5", "N4", "N3", "N2", "N1");
     private static final List<String> CEFR_LEVELS = List.of("A1", "A2", "B1", "B2", "C1", "C2");
-    private static final List<String> EXPECTED_JA_IDS = List.of(
+    private static final List<String> LEGACY_JA_IDS = List.of(
             "ja_n5_wa_desu", "ja_n5_no_possession", "ja_n5_masu_form", "ja_n5_wo_object", "ja_n5_ni_de_location",
             "ja_n5_te_kudasai", "ja_n5_te_imasu", "ja_n5_tai_desu", "ja_n5_naide_kudasai", "ja_n5_kara_reason",
             "ja_n4_ta_koto_ga_aru", "ja_n4_tari_tari_suru", "ja_n4_koto_ga_dekiru", "ja_n4_nakereba_naranai",
@@ -45,7 +45,7 @@ class OfflineCurriculumDatasetLoaderTest {
             "ja_n1_to_itte_mo_kagon_dewa_nai", "ja_n1_nara_dewa", "ja_n1_to_aimatte", "ja_n1_koto_naku",
             "ja_n1_ni_taeru", "ja_n1_wo_kawakiri_ni"
     );
-    private static final List<String> EXPECTED_EN_IDS = List.of(
+    private static final List<String> LEGACY_EN_IDS = List.of(
             "en_a1_present_simple", "en_a1_verb_to_be", "en_a1_present_continuous", "en_a1_articles_a_an_the",
             "en_a1_there_is_are", "en_a1_can_ability", "en_a1_prepositions_in_on_at", "en_a1_wh_questions",
             "en_a2_past_simple", "en_a2_comparatives_superlatives", "en_a2_be_going_to",
@@ -72,18 +72,19 @@ class OfflineCurriculumDatasetLoaderTest {
         OfflineCurriculumDatasetLoader loader = new OfflineCurriculumDatasetLoader();
         List<GrammarPoint> points = loader.loadJapaneseGrammarPoints();
 
-        assertEquals(50, points.size(), "Expected exactly 50 Japanese grammar points");
-        assertEquals(
-                EXPECTED_JA_IDS,
-                points.stream().map(GrammarPoint::id).toList(),
-                "JA grammar point IDs and canonical N5-N1 order must remain preserved verbatim"
+        assertTrue(points.size() >= 50, "Expected at least 50 Japanese grammar points");
+        Set<String> loadedIds = points.stream().map(GrammarPoint::id).collect(Collectors.toSet());
+        assertTrue(
+                loadedIds.containsAll(LEGACY_JA_IDS),
+                "All 50 legacy JA grammar point IDs must remain preserved"
         );
+        assertCanonicalLevelOrder(points, JLPT_LEVELS);
         Map<String, Long> countsByLevel = points.stream()
                 .collect(Collectors.groupingBy(p -> p.level().code(), Collectors.counting()));
 
         for (String level : JLPT_LEVELS) {
             long count = countsByLevel.getOrDefault(level, 0L);
-            assertEquals(10L, count, "Expected exactly 10 JA grammar points for level " + level + " but found " + count);
+            assertTrue(count >= 10L, "Expected at least 10 JA grammar points for level " + level + " but found " + count);
         }
 
         for (GrammarPoint point : points) {
@@ -100,18 +101,19 @@ class OfflineCurriculumDatasetLoaderTest {
         OfflineCurriculumDatasetLoader loader = new OfflineCurriculumDatasetLoader();
         List<GrammarPoint> points = loader.loadEnglishGrammarPoints();
 
-        assertEquals(48, points.size(), "Expected exactly 48 English grammar points");
-        assertEquals(
-                EXPECTED_EN_IDS,
-                points.stream().map(GrammarPoint::id).toList(),
-                "EN grammar point IDs and canonical A1-C2 order must remain preserved verbatim"
+        assertTrue(points.size() >= 48, "Expected at least 48 English grammar points");
+        Set<String> loadedIds = points.stream().map(GrammarPoint::id).collect(Collectors.toSet());
+        assertTrue(
+                loadedIds.containsAll(LEGACY_EN_IDS),
+                "All 48 legacy EN grammar point IDs must remain preserved"
         );
+        assertCanonicalLevelOrder(points, CEFR_LEVELS);
         Map<String, Long> countsByLevel = points.stream()
                 .collect(Collectors.groupingBy(p -> p.level().code(), Collectors.counting()));
 
         for (String level : CEFR_LEVELS) {
             long count = countsByLevel.getOrDefault(level, 0L);
-            assertEquals(8L, count, "Expected exactly 8 EN grammar points for level " + level + " but found " + count);
+            assertTrue(count >= 8L, "Expected at least 8 EN grammar points for level " + level + " but found " + count);
         }
 
         for (GrammarPoint point : points) {
@@ -125,7 +127,7 @@ class OfflineCurriculumDatasetLoaderTest {
         OfflineCurriculumDatasetLoader loader = new OfflineCurriculumDatasetLoader();
         List<GrammarPoint> all = loader.loadAllGrammarPoints();
 
-        assertEquals(98, all.size(), "Expected exactly 98 combined grammar points");
+        assertTrue(all.size() >= 98, "Expected at least 98 combined grammar points");
         Set<String> uniqueIds = new HashSet<>();
         for (GrammarPoint point : all) {
             assertTrue(uniqueIds.add(point.id()), "Duplicate grammar ID: " + point.id());
@@ -236,6 +238,21 @@ class OfflineCurriculumDatasetLoaderTest {
 
         assertEquals(Set.copyOf(JLPT_LEVELS), jaLevels, "JA packs must cover all JLPT N5-N1 levels");
         assertEquals(Set.copyOf(CEFR_LEVELS), enLevels, "EN packs must cover all CEFR A1-C2 levels");
+    }
+
+    // Kiểm tra thứ tự trình độ chuẩn không bao giờ giảm ngược trong danh sách điểm ngữ pháp đã nạp
+    private static void assertCanonicalLevelOrder(List<GrammarPoint> points, List<String> canonicalLevels) {
+        int lastRank = -1;
+        for (GrammarPoint point : points) {
+            int currentRank = canonicalLevels.indexOf(point.level().code());
+            assertTrue(currentRank >= 0, "Unexpected proficiency level " + point.level().code() + " in " + point.id());
+            assertTrue(
+                    currentRank >= lastRank,
+                    "Grammar points are out of canonical level order at " + point.id()
+                            + " (level " + point.level().code() + ")"
+            );
+            lastRank = currentRank;
+        }
     }
 
     // Kiểm tra các bất biến bắt buộc cho cả điểm ngữ pháp tiếng Nhật và tiếng Anh

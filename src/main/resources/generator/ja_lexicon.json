@@ -139,7 +139,7 @@
       "id": "ja_tsuzukeru",
       "entry_key": "ja:tsuzukeru",
       "word_class": "ICHIDAN",
-      "tags": ["desirable_action", "requestable_action", "study_verb"],
+      "tags": ["desirable_action", "requestable_action"],
       "frames": {
         "obj_wo": ["continuable"]
       },
@@ -192,7 +192,7 @@
     {
       "id": "ja_koohii",
       "entry_key": "ja:koohii",
-      "tags": ["drink", "buyable", "selectable"],
+      "tags": ["drink", "buyable"],
       "gloss_vi": "cà phê",
       "gloss_en": "coffee"
     },
@@ -206,7 +206,7 @@
     {
       "id": "ja_ocha",
       "entry_key": "ja:ocha",
-      "tags": ["drink", "buyable", "selectable"],
+      "tags": ["drink", "buyable"],
       "gloss_vi": "trà",
       "gloss_en": "tea"
     },
@@ -297,7 +297,7 @@
     {
       "id": "ja_matcha",
       "entry_key": "ja:matcha",
-      "tags": ["drink", "buyable", "selectable"],
+      "tags": ["drink", "buyable"],
       "gloss_vi": "trà matcha",
       "gloss_en": "matcha"
     },

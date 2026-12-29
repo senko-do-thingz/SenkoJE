@@ -3,6 +3,7 @@ package com.senkoje.presentation.controller;
 import com.senkoje.application.service.AppSettingsService;
 import com.senkoje.application.service.DeckService;
 import com.senkoje.application.service.StatisticsService;
+import com.senkoje.domain.fsrs.FsrsParameters;
 import com.senkoje.domain.model.Deck;
 import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.domain.statistics.DailyDueCount;
@@ -98,6 +99,7 @@ public class StatisticsController implements RefreshableView {
     private boolean updatingFilters;
     private StatisticsSnapshot latestSnapshot;
     private int latestLeechCount;
+    private String latestParameterVersion = FsrsParameters.DEFAULT_PARAMETER_VERSION;
     private TargetLanguage latestLanguage = TargetLanguage.JA;
 
     @FXML
@@ -206,6 +208,16 @@ public class StatisticsController implements RefreshableView {
     private Label leechCountValue;
     @FXML
     private Label leechCountSubLabel;
+    @FXML
+    private HBox kpiParameterCard;
+    @FXML
+    private StackPane kpiParameterIconHost;
+    @FXML
+    private Label activeParameterTitleLabel;
+    @FXML
+    private Label activeParameterModeBadge;
+    @FXML
+    private Label activeParameterVersionValue;
 
     @FXML
     private VBox dueForecastCard;
@@ -344,7 +356,8 @@ public class StatisticsController implements RefreshableView {
             List<Deck> decks,
             Long effectiveDeckId,
             StatisticsSnapshot snapshot,
-            int leechCount
+            int leechCount,
+            String activeParameterVersion
     ) {
     }
 
@@ -389,7 +402,7 @@ public class StatisticsController implements RefreshableView {
             updateActiveLanguageBadge(latestLanguage);
             updateChartAxisLabels();
             if (latestSnapshot != null) {
-                renderSnapshot(latestSnapshot, latestLeechCount);
+                renderSnapshot(latestSnapshot, latestLeechCount, latestParameterVersion);
             }
         });
     }
@@ -418,12 +431,14 @@ public class StatisticsController implements RefreshableView {
                             clock.instant()
                     );
                     int leechCount = statisticsService.countLeeches(activeLanguage, effectiveDeckId);
+                    String activeParameterVersion = statisticsService.getActiveParameterVersion(activeLanguage);
                     return new LoadedStatisticsData(
                             activeLanguage,
                             languageDecks,
                             effectiveDeckId,
                             snapshot,
-                            leechCount
+                            leechCount,
+                            activeParameterVersion
                     );
                 },
                 loaded -> {
@@ -433,9 +448,10 @@ public class StatisticsController implements RefreshableView {
                     latestLanguage = loaded.language();
                     latestSnapshot = loaded.snapshot();
                     latestLeechCount = loaded.leechCount();
+                    latestParameterVersion = loaded.activeParameterVersion();
                     syncDeckFilterItems(loaded.decks(), loaded.effectiveDeckId());
                     updateActiveLanguageBadge(loaded.language());
-                    renderSnapshot(loaded.snapshot(), loaded.leechCount());
+                    renderSnapshot(loaded.snapshot(), loaded.leechCount(), loaded.activeParameterVersion());
                 },
                 error -> {
                     if (generation != loadGeneration.get()) {
@@ -477,6 +493,10 @@ public class StatisticsController implements RefreshableView {
                 VectorIconHelper.createKpiIconBadge(Icon.CLOCK, "kpi-icon-cyan", "vector-icon-cyan"));
         kpiLeechIconHost.getChildren().setAll(
                 VectorIconHelper.createKpiIconBadge(Icon.FLAME, "kpi-icon-danger", "vector-icon-danger"));
+        if (kpiParameterIconHost != null) {
+            kpiParameterIconHost.getChildren().setAll(
+                    VectorIconHelper.createKpiIconBadge(Icon.SETTINGS, "kpi-icon-violet", "vector-icon-violet"));
+        }
 
         // Tắt hoàn toàn hiệu ứng animation của mọi biểu đồ JavaFX để tránh lỗi hiển thị khi làm mới nhanh hoặc chạy headless
         dueForecastChart.setAnimated(false);
@@ -601,6 +621,9 @@ public class StatisticsController implements RefreshableView {
         localizationManager.bind(reviewsCountLabel, "statistics.kpi.reviews");
         localizationManager.bind(avgTimeLabel, "statistics.kpi.avgTime");
         localizationManager.bind(leechCountLabel, "statistics.kpi.leeches");
+        if (activeParameterTitleLabel != null) {
+            localizationManager.bind(activeParameterTitleLabel, "statistics.kpi.parameterVersion");
+        }
 
         localizationManager.bind(dueForecastTitleLabel, "statistics.forecast.title");
         localizationManager.bind(dueForecastSubtitleLabel, "statistics.forecast.subtitle");
@@ -688,14 +711,14 @@ public class StatisticsController implements RefreshableView {
         setSectionVisible(contentBox, true);
     }
 
-    private void renderSnapshot(StatisticsSnapshot snapshot, int leechCount) {
+    private void renderSnapshot(StatisticsSnapshot snapshot, int leechCount, String activeParameterVersion) {
         if (snapshot == null || !snapshot.hasReviews()) {
             showEmptyState();
             return;
         }
 
         showContentState();
-        renderKpiRow(snapshot, leechCount);
+        renderKpiRow(snapshot, leechCount, activeParameterVersion);
         renderDueForecastChart(snapshot.dueForecast());
         renderReviewActivityChart(snapshot.reviewActivity());
         renderMaturityBreakdown(snapshot.maturityBreakdown());
@@ -704,7 +727,7 @@ public class StatisticsController implements RefreshableView {
         renderRetrievabilityHistogram(snapshot.retrievabilityHistogram());
     }
 
-    private void renderKpiRow(StatisticsSnapshot snapshot, int leechCount) {
+    private void renderKpiRow(StatisticsSnapshot snapshot, int leechCount, String activeParameterVersion) {
         RetentionSummary retention = snapshot.retentionSummary();
         renderRetentionCard(retention.overall(), overallRetentionValue, overallRetentionSubLabel);
         renderRetentionCard(retention.young(), youngRetentionValue, youngRetentionSubLabel);
@@ -736,6 +759,34 @@ public class StatisticsController implements RefreshableView {
         leechCountSubLabel.setText(localizationManager.get(
                 leechCount == 1 ? "statistics.kpi.leechSubSingular" : "statistics.kpi.leechSubPlural"
         ));
+
+        renderActiveParameterBanner(activeParameterVersion);
+    }
+
+    private void renderActiveParameterBanner(String activeParameterVersion) {
+        String effectiveVersion = (activeParameterVersion == null || activeParameterVersion.isBlank())
+                ? FsrsParameters.DEFAULT_PARAMETER_VERSION
+                : activeParameterVersion.trim();
+        boolean isDefault = FsrsParameters.DEFAULT_PARAMETER_VERSION.equals(effectiveVersion);
+        if (activeParameterVersionValue != null) {
+            activeParameterVersionValue.setText(effectiveVersion);
+            Tooltip versionTooltip = new Tooltip(
+                    localizationManager.get("statistics.kpi.parameterTooltip", effectiveVersion)
+            );
+            versionTooltip.getStyleClass().add("statistics-chart-tooltip");
+            activeParameterVersionValue.setTooltip(versionTooltip);
+        }
+        if (activeParameterModeBadge != null) {
+            activeParameterModeBadge.setText(localizationManager.get(
+                    isDefault
+                            ? "statistics.kpi.parameterMode.default"
+                            : "statistics.kpi.parameterMode.personalized"
+            ));
+            activeParameterModeBadge.getStyleClass().removeAll("fsrs-badge-neutral", "fsrs-badge-success");
+            activeParameterModeBadge.getStyleClass().add(
+                    isDefault ? "fsrs-badge-neutral" : "fsrs-badge-success"
+            );
+        }
     }
 
     private void renderRetentionCard(RetentionRate rate, Label valueLabel, Label subLabel) {

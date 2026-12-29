@@ -126,6 +126,18 @@
                     <Label fx:id="leechCountValue" styleClass="metric-value" text="0"/>
                     <Label fx:id="leechCountSubLabel" styleClass="statistics-kpi-sub"/>
                 </VBox>
+
+                <!-- Thanh KPI toàn chiều rộng hiển thị phiên bản bộ tham số FSRS-6 đang kích hoạt của ngôn ngữ học -->
+                <HBox fx:id="kpiParameterCard" styleClass="statistics-param-kpi-card"
+                      alignment="CENTER_LEFT" spacing="10" maxWidth="Infinity"
+                      GridPane.columnIndex="0" GridPane.rowIndex="1" GridPane.columnSpan="6">
+                    <StackPane fx:id="kpiParameterIconHost" alignment="CENTER"/>
+                    <Label fx:id="activeParameterTitleLabel" styleClass="metric-label" minWidth="-Infinity"/>
+                    <Label fx:id="activeParameterModeBadge" styleClass="fsrs-badge-neutral" minWidth="-Infinity"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="activeParameterVersionValue" styleClass="statistics-param-version-value"
+                           text="fsrs-6-default-v1" minWidth="-Infinity"/>
+                </HBox>
             </GridPane>
 
             <!-- Biểu đồ cột chồng dự báo thẻ đến hạn 30 ngày tới (Ôn tập vs Đang học) -->

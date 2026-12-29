@@ -258,6 +258,10 @@ public class MainShellController {
                 return;
             }
         }
+        // Hủy an toàn tiến trình tối ưu hóa FSRS-6 đang chạy nếu người dùng rời màn hình Cài đặt
+        if (previous == NavigationSection.SETTINGS && section != NavigationSection.SETTINGS) {
+            cancelPendingSettingsOptimization();
+        }
         LoadedView view = loadedViews.computeIfAbsent(section, this::loadSectionView);
         ensureLearnModeRegistered(view);
         ensureMatchModeRegistered(view);
@@ -291,11 +295,19 @@ public class MainShellController {
      * @return true nếu được phép đóng hoặc không có phiên đang chạy; false nếu người dùng hủy bỏ
      */
     public boolean requestCloseActiveSession() {
+        cancelPendingSettingsOptimization();
         LoadedView studyView = loadedViews.get(NavigationSection.STUDY);
         if (studyView != null && studyView.controller() instanceof StudyWorkspaceController studyController) {
             return studyController.requestCloseActiveSession();
         }
         return true;
+    }
+
+    private void cancelPendingSettingsOptimization() {
+        LoadedView settingsView = loadedViews.get(NavigationSection.SETTINGS);
+        if (settingsView != null && settingsView.controller() instanceof SettingsController settingsController) {
+            settingsController.cancelPendingOptimization();
+        }
     }
 
     private void ensureLearnModeRegistered(LoadedView view) {
@@ -832,25 +844,31 @@ public class MainShellController {
                 cardBrowserController.setAppSettingsService(container.getAppSettingsService());
                 yield loadFxml("/fxml/card-browser-view.fxml", cardBrowserController);
             }
-            case IMPORT_EXPORT -> loadFxml("/fxml/import-export-view.fxml", new ImportExportController(
-                    container.getDeckService(),
-                    container.getCardService(),
-                    container.getDeckRepository(),
-                    container.getCardRepository(),
-                    container.getDeckJsonExporter(),
-                    container.getVocabularyCsvExporter(),
-                    container.getDeckJsonImporter(),
-                    container.getVocabularyCsvImporter(),
-                    container.getAtomicDeckImporter(),
-                    container.getAnkiApkgImporter(),
-                    container.getSqliteBackupService(),
-                    localizationManager,
-                    container.getThemeManager(),
-                    container.getBackgroundTaskExecutor()
-            ));
+            case IMPORT_EXPORT -> {
+                ImportExportController importExportController = new ImportExportController(
+                        container.getDeckService(),
+                        container.getCardService(),
+                        container.getDeckRepository(),
+                        container.getCardRepository(),
+                        container.getDeckJsonExporter(),
+                        container.getVocabularyCsvExporter(),
+                        container.getDeckJsonImporter(),
+                        container.getVocabularyCsvImporter(),
+                        container.getAtomicDeckImporter(),
+                        container.getAnkiApkgImporter(),
+                        container.getSqliteBackupService(),
+                        localizationManager,
+                        container.getThemeManager(),
+                        container.getBackgroundTaskExecutor()
+                );
+                // Xóa bộ đệm bộ lập lịch FSRS-6 ngay sau khi phục hồi bản sao lưu SQLite thành công
+                importExportController.setOnDatabaseRestored(container.getFsrsSchedulerProvider()::invalidateAll);
+                yield loadFxml("/fxml/import-export-view.fxml", importExportController);
+            }
             case SETTINGS -> loadFxml("/fxml/settings-view.fxml", new SettingsController(
                     container.getAppSettingsService(),
                     container.getTtsManager(),
+                    container.getFsrsOptimizationService(),
                     localizationManager,
                     container.getThemeManager(),
                     container.getBackgroundTaskExecutor(),

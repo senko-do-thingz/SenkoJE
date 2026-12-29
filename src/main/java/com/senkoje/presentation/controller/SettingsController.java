@@ -3,7 +3,14 @@ package com.senkoje.presentation.controller;
 import com.senkoje.application.dto.TtsPreferences;
 import com.senkoje.application.dto.TypingPreferences;
 import com.senkoje.application.service.AppSettingsService;
+import com.senkoje.application.service.FsrsOptimizationService;
+import com.senkoje.application.service.FsrsOptimizationService.EligibilitySummary;
+import com.senkoje.application.service.FsrsOptimizationService.OptimizationRunOutcome;
+import com.senkoje.domain.fsrs.FsrsParameters;
+import com.senkoje.domain.fsrs.optimizer.OptimizationResult;
 import com.senkoje.domain.model.DeckSettings;
+import com.senkoje.domain.model.FsrsParameterSet;
+import com.senkoje.domain.model.FsrsParameterSet.Source;
 import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.domain.service.DeckSettingsValidator;
 import com.senkoje.domain.service.DomainValidationException;
@@ -19,21 +26,32 @@ import com.senkoje.presentation.theme.VectorIconHelper.Icon;
 import com.senkoje.presentation.util.BackgroundTaskExecutor;
 import com.senkoje.presentation.util.DialogHelper;
 import java.nio.file.Path;
+import java.text.NumberFormat;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicLong;
+import java.util.function.BiPredicate;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
+import javafx.scene.control.ProgressBar;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Slider;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.Window;
@@ -54,9 +72,12 @@ public class SettingsController implements RefreshableView {
     public static final String KEY_SRS_ENABLE_FUZZING = "srs.default.enable_fuzzing";
 
     private static final DeckSettingsValidator SRS_VALIDATOR = new DeckSettingsValidator();
+    private static final DateTimeFormatter HISTORY_TIME_FORMATTER =
+            DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm").withZone(ZoneId.systemDefault());
 
     private final AppSettingsService appSettingsService;
     private final TtsManager ttsManager;
+    private final FsrsOptimizationService fsrsOptimizationService;
     private final LocalizationManager localizationManager;
     private final ThemeManager themeManager;
     private final BackgroundTaskExecutor backgroundTaskExecutor;
@@ -64,6 +85,24 @@ public class SettingsController implements RefreshableView {
 
     private boolean loadingControls = false;
     private final ToggleGroup tabGroup = new ToggleGroup();
+
+    // Trạng thái điều phối bất đồng bộ và hủy hợp tác cho mục Cá nhân hóa FSRS-6
+    private final AtomicLong personalizationLoadGeneration = new AtomicLong(0L);
+    private final AtomicLong optimizationGeneration = new AtomicLong(0L);
+    private volatile AtomicBoolean activeOptimizationCancelFlag;
+    private boolean optimizationRunning = false;
+    private double latestOptimizationProgress = 0.0;
+    private TargetLanguage personalizationLanguage = TargetLanguage.JA;
+    private String latestActiveParameterVersion = FsrsParameters.DEFAULT_PARAMETER_VERSION;
+    private EligibilitySummary latestEligibility;
+    private List<FsrsParameterSet> latestHistory = List.of();
+    private OptimizationRunOutcome latestOptimizationOutcome;
+    private BiPredicate<String, String> confirmationHandler;
+
+    @FXML
+    private VBox settingsRootPane;
+    @FXML
+    private ScrollPane settingsScrollPane;
 
     @FXML
     private ToggleButton appearanceTabButton;
@@ -204,6 +243,69 @@ public class SettingsController implements RefreshableView {
     private CheckBox fuzzingCheckBox;
 
     @FXML
+    private VBox fsrsPersonalizationSection;
+    @FXML
+    private Label fsrsPersonalizationTitleLabel;
+    @FXML
+    private Label fsrsPersonalizationSubtitleLabel;
+    @FXML
+    private Label fsrsPersonalizationLangBadge;
+    @FXML
+    private VBox fsrsPersonalizationStatusBox;
+    @FXML
+    private Label fsrsActiveVersionLabel;
+    @FXML
+    private Label fsrsActiveModeBadge;
+    @FXML
+    private Label fsrsActiveVersionValue;
+    @FXML
+    private Label fsrsEligibilityLabel;
+    @FXML
+    private Label fsrsEligibilityValue;
+    @FXML
+    private Label fsrsEligibilityHintLabel;
+    @FXML
+    private Button optimizeFsrsButton;
+    @FXML
+    private Button cancelOptimizeFsrsButton;
+    @FXML
+    private Button resetFsrsParametersButton;
+    @FXML
+    private VBox fsrsOptimizeProgressBox;
+    @FXML
+    private Label fsrsOptimizeProgressLabel;
+    @FXML
+    private ProgressBar fsrsOptimizeProgressBar;
+    @FXML
+    private VBox fsrsOptimizeResultCard;
+    @FXML
+    private Label fsrsResultTitleLabel;
+    @FXML
+    private Label fsrsResultStatusBadge;
+    @FXML
+    private Label fsrsResultVersionLabel;
+    @FXML
+    private Label fsrsResultLogLossLabel;
+    @FXML
+    private Label fsrsResultRmseLabel;
+    @FXML
+    private Label fsrsResultDatasetLabel;
+    @FXML
+    private Label fsrsResultHintLabel;
+    @FXML
+    private Button applyOptimizedFsrsButton;
+    @FXML
+    private Button discardOptimizedFsrsButton;
+    @FXML
+    private VBox fsrsHistorySection;
+    @FXML
+    private Label fsrsHistoryTitleLabel;
+    @FXML
+    private Label fsrsHistoryEmptyLabel;
+    @FXML
+    private VBox fsrsHistoryListContainer;
+
+    @FXML
     private Label backupSectionLabel;
     @FXML
     private Label databasePathFieldLabel;
@@ -253,7 +355,7 @@ public class SettingsController implements RefreshableView {
     }
 
     /**
-     * Khởi tạo bộ điều khiển màn hình Cài đặt kèm trình điều phối TTS ngoại tuyến.
+     * Khởi tạo bộ điều khiển màn hình Cài đặt kèm trình điều phối TTS ngoại tuyến (tương thích ngược).
      *
      * @param appSettingsService dịch vụ cài đặt ứng dụng
      * @param ttsManager trình điều phối TTS ngoại tuyến (có thể null khi kiểm thử độc lập)
@@ -270,15 +372,74 @@ public class SettingsController implements RefreshableView {
             BackgroundTaskExecutor backgroundTaskExecutor,
             Path databasePath
     ) {
+        this(
+                appSettingsService,
+                ttsManager,
+                null,
+                localizationManager,
+                themeManager,
+                backgroundTaskExecutor,
+                databasePath
+        );
+    }
+
+    /**
+     * Khởi tạo bộ điều khiển màn hình Cài đặt đầy đủ gồm trình điều phối TTS và dịch vụ tối ưu FSRS-6.
+     *
+     * @param appSettingsService dịch vụ cài đặt ứng dụng
+     * @param ttsManager trình điều phối TTS ngoại tuyến (có thể null khi kiểm thử độc lập)
+     * @param fsrsOptimizationService dịch vụ tối ưu hóa và cá nhân hóa bộ tham số FSRS-6 (có thể null)
+     * @param localizationManager trình quản lý đa ngôn ngữ
+     * @param themeManager trình quản lý chủ đề
+     * @param backgroundTaskExecutor bộ thực thi tác vụ nền
+     * @param databasePath đường dẫn tệp cơ sở dữ liệu SQLite đang dùng
+     */
+    public SettingsController(
+            AppSettingsService appSettingsService,
+            TtsManager ttsManager,
+            FsrsOptimizationService fsrsOptimizationService,
+            LocalizationManager localizationManager,
+            ThemeManager themeManager,
+            BackgroundTaskExecutor backgroundTaskExecutor,
+            Path databasePath
+    ) {
         this.appSettingsService = Objects.requireNonNull(
                 appSettingsService, "appSettingsService must not be null");
         this.ttsManager = ttsManager;
+        this.fsrsOptimizationService = fsrsOptimizationService;
         this.localizationManager = Objects.requireNonNull(
                 localizationManager, "localizationManager must not be null");
         this.themeManager = Objects.requireNonNull(themeManager, "themeManager must not be null");
         this.backgroundTaskExecutor = Objects.requireNonNull(
                 backgroundTaskExecutor, "backgroundTaskExecutor must not be null");
         this.databasePath = Objects.requireNonNull(databasePath, "databasePath must not be null");
+    }
+
+    /**
+     * Thiết lập bộ xử lý xác nhận tùy chỉnh (hữu ích cho kiểm thử giao diện headless không chặn modal).
+     *
+     * @param confirmationHandler hàm nhận (tiêu đề, nội dung) và trả về true nếu xác nhận
+     */
+    public void setConfirmationHandler(BiPredicate<String, String> confirmationHandler) {
+        this.confirmationHandler = confirmationHandler;
+    }
+
+    /**
+     * Hủy an toàn tiến trình tối ưu hóa FSRS-6 đang chạy (nếu có) khi rời khỏi màn hình Cài đặt hoặc đổi ngôn ngữ học.
+     */
+    public void cancelPendingOptimization() {
+        AtomicBoolean cancelFlag = activeOptimizationCancelFlag;
+        if (cancelFlag != null) {
+            cancelFlag.set(true);
+        }
+        optimizationGeneration.incrementAndGet();
+        if (optimizationRunning) {
+            optimizationRunning = false;
+            latestOptimizationProgress = 0.0;
+            activeOptimizationCancelFlag = null;
+            updateOptimizationRunningControls();
+            showStatus(localizationManager.get("settings.fsrs.personalization.status.cancelled"), false);
+        }
     }
 
     @FXML
@@ -294,6 +455,7 @@ public class SettingsController implements RefreshableView {
         backupButton.setGraphic(VectorIconHelper.createIcon(Icon.FOLDER, 15.0));
         restoreButton.setGraphic(VectorIconHelper.createIcon(Icon.REFRESH, 15.0));
         MotionHelper.installTactileFeedback(saveAllButton);
+        configureFsrsPersonalizationControls();
         configureTabs();
         bindLocalizedLabels();
         configureSelectors();
@@ -306,7 +468,16 @@ public class SettingsController implements RefreshableView {
         localizationManager.localeProperty().addListener((obs, oldVal, newVal) -> {
             updateSpeechRateLabel();
             refreshComboBoxDisplays();
+            renderFsrsPersonalizationView();
         });
+        if (settingsRootPane != null) {
+            // Hủy an toàn mọi phiên tối ưu hóa đang chạy nếu màn hình Cài đặt bị gỡ khỏi Scene
+            settingsRootPane.sceneProperty().addListener((obs, oldScene, newScene) -> {
+                if (newScene == null) {
+                    cancelPendingOptimization();
+                }
+            });
+        }
         updateSpeechRateLabel();
         showStatus(localizationManager.get("settings.status.ready"), false);
     }
@@ -329,6 +500,8 @@ public class SettingsController implements RefreshableView {
             // Khi chuyển sang tab TTS, xóa bộ nhớ đệm và quét lại giọng đọc hệ điều hành mới nhất
             if (newToggle == ttsTabButton && !loadingControls) {
                 refreshTtsVoicesOnTabActivation();
+            } else if (newToggle == srsTabButton && !loadingControls) {
+                refreshFsrsPersonalizationAsync(resolveCurrentLearningLanguage());
             }
         });
         // Mặc định mở Tab 1 (Giao diện & Ngôn ngữ) khi người dùng truy cập màn hình Cài đặt
@@ -689,6 +862,12 @@ public class SettingsController implements RefreshableView {
                     loaded.tts().englishVoice(),
                     true
             );
+            if (personalizationLanguage != loaded.learningLanguage()) {
+                cancelPendingOptimization();
+                latestOptimizationOutcome = null;
+            }
+            personalizationLanguage = loaded.learningLanguage();
+            refreshFsrsPersonalizationAsync(loaded.learningLanguage());
         } finally {
             loadingControls = false;
         }
@@ -757,6 +936,21 @@ public class SettingsController implements RefreshableView {
         localizationManager.bind(relearningStepsFieldLabel, "deckSettings.relearningSteps");
         localizationManager.bind(fuzzingCheckBox, "deckSettings.enableFuzzing");
 
+        if (fsrsPersonalizationTitleLabel != null) {
+            localizationManager.bind(fsrsPersonalizationTitleLabel, "settings.fsrs.personalization.title");
+            localizationManager.bind(fsrsPersonalizationSubtitleLabel, "settings.fsrs.personalization.subtitle");
+            localizationManager.bind(fsrsActiveVersionLabel, "settings.fsrs.personalization.activeVersionLabel");
+            localizationManager.bind(fsrsEligibilityLabel, "settings.fsrs.personalization.eligibilityLabel");
+            localizationManager.bind(optimizeFsrsButton, "settings.fsrs.personalization.action.optimize");
+            localizationManager.bind(cancelOptimizeFsrsButton, "settings.fsrs.personalization.action.cancel");
+            localizationManager.bind(resetFsrsParametersButton, "settings.fsrs.personalization.action.resetDefaults");
+            localizationManager.bind(fsrsResultTitleLabel, "settings.fsrs.personalization.result.title");
+            localizationManager.bind(applyOptimizedFsrsButton, "settings.fsrs.personalization.action.apply");
+            localizationManager.bind(discardOptimizedFsrsButton, "settings.fsrs.personalization.action.discard");
+            localizationManager.bind(fsrsHistoryTitleLabel, "settings.fsrs.personalization.history.title");
+            localizationManager.bind(fsrsHistoryEmptyLabel, "settings.fsrs.personalization.history.empty");
+        }
+
         localizationManager.bind(backupSectionLabel, "settings.section.backup");
         localizationManager.bind(databasePathFieldLabel, "settings.backup.databasePath");
         localizationManager.bind(backupButton, "settings.backup.action.backup");
@@ -789,9 +983,15 @@ public class SettingsController implements RefreshableView {
             learningLanguageComboBox.valueProperty().addListener((obs, oldVal, newVal) -> {
                 if (!loadingControls && newVal != null && newVal != oldVal) {
                     applyLearningLanguageVisibility(newVal);
+                    cancelPendingOptimization();
+                    latestOptimizationOutcome = null;
+                    personalizationLanguage = newVal;
                     backgroundTaskExecutor.runAsyncVoid(
                             () -> appSettingsService.setLearningLanguage(newVal),
-                            () -> showStatus(localizationManager.get("settings.saved"), false),
+                            () -> {
+                                showStatus(localizationManager.get("settings.saved"), false);
+                                refreshFsrsPersonalizationAsync(newVal);
+                            },
                             error -> showStatus(extractErrorMessage(error), true)
                     );
                 }
@@ -1129,6 +1329,526 @@ public class SettingsController implements RefreshableView {
 
     private Window getWindow() {
         return titleLabel != null && titleLabel.getScene() != null ? titleLabel.getScene().getWindow() : null;
+    }
+
+    @FXML
+    private void handleOptimizeFsrsParameters() {
+        if (fsrsOptimizationService == null || optimizationRunning) {
+            return;
+        }
+        TargetLanguage targetLanguage = resolveCurrentLearningLanguage();
+        personalizationLanguage = targetLanguage;
+
+        long runId = optimizationGeneration.incrementAndGet();
+        AtomicBoolean cancelFlag = new AtomicBoolean(false);
+        activeOptimizationCancelFlag = cancelFlag;
+        optimizationRunning = true;
+        latestOptimizationProgress = 0.0;
+        latestOptimizationOutcome = null;
+        updateOptimizationRunningControls();
+        renderResultCard();
+
+        backgroundTaskExecutor.runAsync(
+                () -> fsrsOptimizationService.optimize(
+                        targetLanguage,
+                        () -> cancelFlag.get() || Thread.currentThread().isInterrupted(),
+                        progressValue -> Platform.runLater(() -> {
+                            if (runId != optimizationGeneration.get() || !optimizationRunning) {
+                                return;
+                            }
+                            latestOptimizationProgress = Math.max(0.0, Math.min(1.0, progressValue));
+                            updateOptimizationProgressDisplay();
+                        })
+                ),
+                outcome -> {
+                    if (runId != optimizationGeneration.get()) {
+                        return;
+                    }
+                    optimizationRunning = false;
+                    activeOptimizationCancelFlag = null;
+                    updateOptimizationRunningControls();
+
+                    if (outcome.optimizationResult().isCancelled()) {
+                        showStatus(localizationManager.get("settings.fsrs.personalization.status.cancelled"), false);
+                        return;
+                    }
+                    if (outcome.optimizationResult().isInsufficientData()) {
+                        latestOptimizationOutcome = null;
+                        renderResultCard();
+                        refreshFsrsPersonalizationAsync(targetLanguage);
+                        return;
+                    }
+                    latestOptimizationOutcome = outcome;
+                    renderResultCard();
+                    // Tải lại lịch sử ngay để bộ tham số mới lưu (chưa kích hoạt) hiển thị tức thì trong danh sách
+                    refreshFsrsPersonalizationAsync(targetLanguage);
+                },
+                error -> {
+                    if (runId != optimizationGeneration.get()) {
+                        return;
+                    }
+                    optimizationRunning = false;
+                    activeOptimizationCancelFlag = null;
+                    updateOptimizationRunningControls();
+                    showStatus(extractErrorMessage(error), true);
+                }
+        );
+    }
+
+    @FXML
+    private void handleCancelOptimizeFsrs() {
+        cancelPendingOptimization();
+    }
+
+    @FXML
+    private void handleApplyOptimizedFsrs() {
+        if (fsrsOptimizationService == null || latestOptimizationOutcome == null) {
+            return;
+        }
+        OptimizationResult result = latestOptimizationOutcome.optimizationResult();
+        if (!result.accepted() || latestOptimizationOutcome.savedParameterSet().isEmpty()) {
+            return;
+        }
+        FsrsParameterSet saved = latestOptimizationOutcome.savedParameterSet().get();
+        activateParameterSetWithConfirmation(saved, true);
+    }
+
+    @FXML
+    private void handleDiscardOptimizedFsrs() {
+        latestOptimizationOutcome = null;
+        renderResultCard();
+        showStatus(localizationManager.get("settings.fsrs.personalization.status.discarded"), false);
+    }
+
+    @FXML
+    private void handleResetFsrsParameters() {
+        if (fsrsOptimizationService == null || optimizationRunning) {
+            return;
+        }
+        boolean confirmed = confirmAction(
+                localizationManager.get("settings.fsrs.personalization.confirm.resetTitle"),
+                localizationManager.get("settings.fsrs.personalization.confirm.resetMessage")
+        );
+        if (!confirmed) {
+            return;
+        }
+        TargetLanguage targetLanguage = resolveCurrentLearningLanguage();
+        resetFsrsParametersButton.setDisable(true);
+        backgroundTaskExecutor.runAsyncVoid(
+                () -> fsrsOptimizationService.resetToDefaults(targetLanguage),
+                () -> {
+                    showStatus(localizationManager.get("settings.fsrs.personalization.status.resetDone"), false);
+                    refreshFsrsPersonalizationAsync(targetLanguage);
+                },
+                error -> {
+                    updateOptimizationRunningControls();
+                    showStatus(extractErrorMessage(error), true);
+                }
+        );
+    }
+
+    private void activateParameterSetWithConfirmation(FsrsParameterSet parameterSet, boolean clearResultCard) {
+        if (fsrsOptimizationService == null || parameterSet == null || parameterSet.id() == null) {
+            return;
+        }
+        boolean confirmed = confirmAction(
+                localizationManager.get("settings.fsrs.personalization.confirm.activateTitle"),
+                localizationManager.get(
+                        "settings.fsrs.personalization.confirm.activateMessage",
+                        parameterSet.parameterVersion()
+                )
+        );
+        if (!confirmed) {
+            return;
+        }
+        TargetLanguage targetLanguage = parameterSet.targetLanguage();
+        backgroundTaskExecutor.runAsync(
+                () -> fsrsOptimizationService.activate(parameterSet.id()),
+                activated -> {
+                    if (clearResultCard) {
+                        latestOptimizationOutcome = null;
+                        renderResultCard();
+                    }
+                    showStatus(
+                            localizationManager.get(
+                                    "settings.fsrs.personalization.status.activated",
+                                    activated.parameterVersion()
+                            ),
+                            false
+                    );
+                    refreshFsrsPersonalizationAsync(targetLanguage);
+                },
+                error -> showStatus(extractErrorMessage(error), true)
+        );
+    }
+
+    private boolean confirmAction(String title, String message) {
+        if (confirmationHandler != null) {
+            return confirmationHandler.test(title, message);
+        }
+        return DialogHelper.showConfirmation(
+                getWindow(),
+                title,
+                message,
+                localizationManager,
+                themeManager
+        );
+    }
+
+    private void configureFsrsPersonalizationControls() {
+        if (fsrsPersonalizationSection == null) {
+            return;
+        }
+        boolean available = fsrsOptimizationService != null;
+        setRegionVisible(fsrsPersonalizationSection, available);
+        if (!available) {
+            return;
+        }
+        if (fsrsPersonalizationLangBadge != null) {
+            fsrsPersonalizationLangBadge.getStyleClass().add("badge-accent");
+        }
+        if (optimizeFsrsButton != null) {
+            optimizeFsrsButton.setGraphic(VectorIconHelper.createIcon(Icon.SPARKLES, 14.0, "vector-icon-white"));
+            MotionHelper.installTactileFeedback(optimizeFsrsButton);
+        }
+        if (cancelOptimizeFsrsButton != null) {
+            cancelOptimizeFsrsButton.setGraphic(VectorIconHelper.createIcon(Icon.CLEAR, 14.0));
+        }
+        if (resetFsrsParametersButton != null) {
+            resetFsrsParametersButton.setGraphic(VectorIconHelper.createIcon(Icon.REFRESH, 14.0));
+        }
+        if (applyOptimizedFsrsButton != null) {
+            applyOptimizedFsrsButton.setGraphic(VectorIconHelper.createIcon(Icon.CHECK, 14.0, "vector-icon-white"));
+            MotionHelper.installTactileFeedback(applyOptimizedFsrsButton);
+        }
+        updateOptimizationRunningControls();
+    }
+
+    private void refreshFsrsPersonalizationAsync(TargetLanguage language) {
+        if (fsrsOptimizationService == null || fsrsPersonalizationSection == null) {
+            return;
+        }
+        TargetLanguage targetLanguage = language == null ? TargetLanguage.JA : language;
+        long generation = personalizationLoadGeneration.incrementAndGet();
+        backgroundTaskExecutor.runAsync(
+                () -> new LoadedPersonalizationState(
+                        targetLanguage,
+                        fsrsOptimizationService.getActiveParameterVersion(targetLanguage),
+                        fsrsOptimizationService.getEligibility(targetLanguage),
+                        fsrsOptimizationService.listHistory(targetLanguage)
+                ),
+                loaded -> {
+                    if (generation != personalizationLoadGeneration.get()) {
+                        return;
+                    }
+                    personalizationLanguage = loaded.language();
+                    latestActiveParameterVersion = loaded.activeParameterVersion();
+                    latestEligibility = loaded.eligibility();
+                    latestHistory = loaded.history();
+                    renderFsrsPersonalizationView();
+                },
+                error -> {
+                    if (generation != personalizationLoadGeneration.get()) {
+                        return;
+                    }
+                    showStatus(extractErrorMessage(error), true);
+                }
+        );
+    }
+
+    private void renderFsrsPersonalizationView() {
+        if (fsrsOptimizationService == null || fsrsPersonalizationSection == null) {
+            return;
+        }
+        Locale currentLocale = localizationManager.localeProperty().get();
+        NumberFormat integerFormat = NumberFormat.getIntegerInstance(currentLocale);
+
+        if (fsrsPersonalizationLangBadge != null) {
+            String langKey = personalizationLanguage == TargetLanguage.EN ? "targetLang.EN" : "targetLang.JA";
+            fsrsPersonalizationLangBadge.setText(localizationManager.get(langKey));
+        }
+
+        String activeVersion = (latestActiveParameterVersion == null || latestActiveParameterVersion.isBlank())
+                ? FsrsParameters.DEFAULT_PARAMETER_VERSION
+                : latestActiveParameterVersion;
+        boolean isDefault = FsrsParameters.DEFAULT_PARAMETER_VERSION.equals(activeVersion);
+
+        if (fsrsActiveVersionValue != null) {
+            fsrsActiveVersionValue.setText(activeVersion);
+        }
+        if (fsrsActiveModeBadge != null) {
+            fsrsActiveModeBadge.setText(localizationManager.get(
+                    isDefault
+                            ? "settings.fsrs.personalization.badgeDefault"
+                            : "settings.fsrs.personalization.badgePersonalized"
+            ));
+            fsrsActiveModeBadge.getStyleClass().removeAll("fsrs-badge-neutral", "fsrs-badge-success");
+            fsrsActiveModeBadge.getStyleClass().add(isDefault ? "fsrs-badge-neutral" : "fsrs-badge-success");
+        }
+
+        EligibilitySummary eligibility = latestEligibility != null
+                ? latestEligibility
+                : new EligibilitySummary(
+                        personalizationLanguage,
+                        0,
+                        0,
+                        fsrsOptimizationService.getOptimizerConfig().minTrainingReviews(),
+                        fsrsOptimizationService.getOptimizerConfig().minCards()
+                );
+
+        if (fsrsEligibilityValue != null) {
+            fsrsEligibilityValue.setText(localizationManager.get(
+                    "settings.fsrs.personalization.eligibilityValue",
+                    integerFormat.format(eligibility.eligibleReviews()),
+                    integerFormat.format(eligibility.minRequiredReviews()),
+                    integerFormat.format(eligibility.eligibleCards()),
+                    integerFormat.format(eligibility.minRequiredCards())
+            ));
+        }
+        if (fsrsEligibilityHintLabel != null) {
+            if (eligibility.isEligible()) {
+                fsrsEligibilityHintLabel.setText(
+                        localizationManager.get("settings.fsrs.personalization.readyHint"));
+            } else {
+                fsrsEligibilityHintLabel.setText(localizationManager.get(
+                        "settings.fsrs.personalization.insufficientHint",
+                        integerFormat.format(eligibility.minRequiredReviews()),
+                        integerFormat.format(eligibility.minRequiredCards())
+                ));
+            }
+        }
+
+        updateOptimizationRunningControls();
+        renderResultCard();
+        renderHistoryList();
+    }
+
+    private void updateOptimizationRunningControls() {
+        if (fsrsPersonalizationSection == null || fsrsOptimizationService == null) {
+            return;
+        }
+        boolean isEligible = latestEligibility != null && latestEligibility.isEligible();
+        boolean isDefault = FsrsParameters.DEFAULT_PARAMETER_VERSION.equals(latestActiveParameterVersion);
+
+        if (optimizeFsrsButton != null) {
+            optimizeFsrsButton.setDisable(optimizationRunning || !isEligible);
+        }
+        if (cancelOptimizeFsrsButton != null) {
+            cancelOptimizeFsrsButton.setVisible(optimizationRunning);
+            cancelOptimizeFsrsButton.setManaged(optimizationRunning);
+            cancelOptimizeFsrsButton.setDisable(!optimizationRunning);
+        }
+        if (resetFsrsParametersButton != null) {
+            resetFsrsParametersButton.setDisable(optimizationRunning || isDefault);
+        }
+        if (fsrsOptimizeProgressBox != null) {
+            fsrsOptimizeProgressBox.setVisible(optimizationRunning);
+            fsrsOptimizeProgressBox.setManaged(optimizationRunning);
+        }
+        if (fsrsHistoryListContainer != null) {
+            fsrsHistoryListContainer.setDisable(optimizationRunning);
+        }
+        updateOptimizationProgressDisplay();
+    }
+
+    private void updateOptimizationProgressDisplay() {
+        if (fsrsOptimizeProgressBar != null) {
+            fsrsOptimizeProgressBar.setProgress(latestOptimizationProgress);
+        }
+        if (fsrsOptimizeProgressLabel != null) {
+            int percent = (int) Math.round(latestOptimizationProgress * 100.0);
+            fsrsOptimizeProgressLabel.setText(
+                    localizationManager.get("settings.fsrs.personalization.progress", percent)
+            );
+        }
+    }
+
+    private void renderResultCard() {
+        if (fsrsOptimizeResultCard == null) {
+            return;
+        }
+        if (latestOptimizationOutcome == null) {
+            setRegionVisible(fsrsOptimizeResultCard, false);
+            return;
+        }
+
+        OptimizationResult result = latestOptimizationOutcome.optimizationResult();
+        if (result.status() != OptimizationResult.Status.OPTIMIZED) {
+            setRegionVisible(fsrsOptimizeResultCard, false);
+            return;
+        }
+
+        setRegionVisible(fsrsOptimizeResultCard, true);
+        boolean accepted = result.accepted() && latestOptimizationOutcome.savedParameterSet().isPresent();
+        Locale currentLocale = localizationManager.localeProperty().get();
+        NumberFormat integerFormat = NumberFormat.getIntegerInstance(currentLocale);
+
+        fsrsOptimizeResultCard.getStyleClass().remove("fsrs-personalization-result-rejected");
+        if (!accepted) {
+            fsrsOptimizeResultCard.getStyleClass().add("fsrs-personalization-result-rejected");
+        }
+
+        if (fsrsResultStatusBadge != null) {
+            fsrsResultStatusBadge.setText(localizationManager.get(
+                    accepted
+                            ? "settings.fsrs.personalization.result.badgeAccepted"
+                            : "settings.fsrs.personalization.result.badgeRejected"
+            ));
+            fsrsResultStatusBadge.getStyleClass().removeAll("fsrs-badge-success", "fsrs-badge-warning");
+            fsrsResultStatusBadge.getStyleClass().add(accepted ? "fsrs-badge-success" : "fsrs-badge-warning");
+        }
+
+        if (fsrsResultVersionLabel != null) {
+            fsrsResultVersionLabel.setText(localizationManager.get(
+                    "settings.fsrs.personalization.result.version",
+                    result.parameters().parameterVersion()
+            ));
+        }
+
+        double relativePct = result.relativeLogLossImprovement() * 100.0;
+        String signedDelta = String.format(
+                currentLocale,
+                "%+.2f%%",
+                -relativePct
+        );
+        if (fsrsResultLogLossLabel != null) {
+            fsrsResultLogLossLabel.setText(localizationManager.get(
+                    "settings.fsrs.personalization.result.logLoss",
+                    formatMetric(currentLocale, result.logLossBefore()),
+                    formatMetric(currentLocale, result.logLossAfter()),
+                    signedDelta
+            ));
+        }
+        if (fsrsResultRmseLabel != null) {
+            fsrsResultRmseLabel.setText(localizationManager.get(
+                    "settings.fsrs.personalization.result.rmse",
+                    formatMetric(currentLocale, result.rmseBefore()),
+                    formatMetric(currentLocale, result.rmseAfter())
+            ));
+        }
+        if (fsrsResultDatasetLabel != null) {
+            fsrsResultDatasetLabel.setText(localizationManager.get(
+                    "settings.fsrs.personalization.result.dataset",
+                    integerFormat.format(result.reviewCount()),
+                    integerFormat.format(result.cardCount())
+            ));
+        }
+        if (fsrsResultHintLabel != null) {
+            fsrsResultHintLabel.setText(localizationManager.get(
+                    accepted
+                            ? "settings.fsrs.personalization.result.acceptedHint"
+                            : "settings.fsrs.personalization.result.rejectedHint"
+            ));
+        }
+        if (applyOptimizedFsrsButton != null) {
+            applyOptimizedFsrsButton.setDisable(!accepted || optimizationRunning);
+        }
+    }
+
+    private void renderHistoryList() {
+        if (fsrsHistoryListContainer == null || fsrsHistoryEmptyLabel == null) {
+            return;
+        }
+        fsrsHistoryListContainer.getChildren().clear();
+        boolean empty = latestHistory == null || latestHistory.isEmpty();
+        setRegionVisible(fsrsHistoryEmptyLabel, empty);
+        setRegionVisible(fsrsHistoryListContainer, !empty);
+        if (empty) {
+            return;
+        }
+
+        Locale currentLocale = localizationManager.localeProperty().get();
+        NumberFormat integerFormat = NumberFormat.getIntegerInstance(currentLocale);
+
+        for (FsrsParameterSet entry : latestHistory) {
+            HBox row = new HBox(12);
+            row.setAlignment(Pos.CENTER_LEFT);
+            row.getStyleClass().add("fsrs-history-row");
+            if (entry.active()) {
+                row.getStyleClass().add("fsrs-history-row-active");
+            }
+
+            VBox infoBox = new VBox(3);
+            HBox.setHgrow(infoBox, Priority.ALWAYS);
+
+            HBox titleRow = new HBox(8);
+            titleRow.setAlignment(Pos.CENTER_LEFT);
+            Label versionLabel = new Label(entry.parameterVersion());
+            versionLabel.getStyleClass().add("fsrs-history-version");
+            titleRow.getChildren().add(versionLabel);
+
+            String sourceKey = entry.source() == Source.MANUAL_IMPORT
+                    ? "settings.fsrs.personalization.history.source.MANUAL_IMPORT"
+                    : "settings.fsrs.personalization.history.source.OPTIMIZED";
+            Label sourceBadge = new Label(localizationManager.get(sourceKey));
+            sourceBadge.getStyleClass().add("fsrs-badge-neutral");
+            sourceBadge.setMinWidth(Region.USE_PREF_SIZE);
+            titleRow.getChildren().add(sourceBadge);
+
+            if (entry.active()) {
+                Label activeBadge = new Label(
+                        localizationManager.get("settings.fsrs.personalization.history.activeBadge"));
+                activeBadge.getStyleClass().add("fsrs-badge-success");
+                activeBadge.setMinWidth(Region.USE_PREF_SIZE);
+                titleRow.getChildren().add(activeBadge);
+            }
+
+            String formattedTime = HISTORY_TIME_FORMATTER.format(entry.createdAt());
+            String metricsText;
+            if (entry.logLossBefore() != null && entry.logLossAfter() != null
+                    && entry.rmseBefore() != null && entry.rmseAfter() != null) {
+                metricsText = formattedTime + " | " + localizationManager.get(
+                        "settings.fsrs.personalization.history.metrics",
+                        formatMetric(currentLocale, entry.logLossBefore()),
+                        formatMetric(currentLocale, entry.logLossAfter()),
+                        formatMetric(currentLocale, entry.rmseBefore()),
+                        formatMetric(currentLocale, entry.rmseAfter()),
+                        integerFormat.format(entry.reviewCount()),
+                        integerFormat.format(entry.cardCount())
+                );
+            } else {
+                metricsText = formattedTime + " | " + localizationManager.get(
+                        "settings.fsrs.personalization.history.metricsNoEval",
+                        integerFormat.format(entry.reviewCount()),
+                        integerFormat.format(entry.cardCount())
+                );
+            }
+            Label metaLabel = new Label(metricsText);
+            metaLabel.getStyleClass().add("fsrs-history-meta");
+            metaLabel.setWrapText(true);
+
+            infoBox.getChildren().addAll(titleRow, metaLabel);
+            row.getChildren().add(infoBox);
+
+            Button activateButton = new Button(
+                    localizationManager.get("settings.fsrs.personalization.action.activate"));
+            activateButton.getStyleClass().add("secondary-button");
+            activateButton.setMinWidth(Region.USE_PREF_SIZE);
+            activateButton.setDisable(entry.active() || optimizationRunning);
+            activateButton.setOnAction(event -> activateParameterSetWithConfirmation(entry, false));
+            row.getChildren().add(activateButton);
+
+            fsrsHistoryListContainer.getChildren().add(row);
+        }
+    }
+
+    private TargetLanguage resolveCurrentLearningLanguage() {
+        if (learningLanguageComboBox != null && learningLanguageComboBox.getValue() != null) {
+            return learningLanguageComboBox.getValue();
+        }
+        return appSettingsService.getLearningLanguage();
+    }
+
+    private static String formatMetric(Locale locale, double value) {
+        return Double.isFinite(value) ? String.format(locale, "%.4f", value) : "--";
+    }
+
+    private record LoadedPersonalizationState(
+            TargetLanguage language,
+            String activeParameterVersion,
+            EligibilitySummary eligibility,
+            List<FsrsParameterSet> history
+    ) {
     }
 
     private record DetectedVoices(List<TtsVoice> jaVoices, List<TtsVoice> enVoices) {

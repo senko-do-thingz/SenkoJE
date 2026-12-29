@@ -359,7 +359,7 @@ Navigation items:
 
 * Dedicated FSRS-6 insights screen (`StatisticsController`, `statistics-view.fxml`) accessed directly below Dashboard in the sidebar and scoped strictly to the active learning language (`JA` or `EN`).
 * Top filter bar with deck selector (`All decks` plus decks of the active learning language only) and period selector (`Last 7 days`, `Last 30 days`, `Last 90 days`, `Last 365 days`, `All time`).
-* Six-card KPI row displaying overall true retention, young retention (`< 21` days), mature retention (`>= 21` days), reviews in period, average seconds per review, and real leech count (`cards.leech_flagged_at IS NOT NULL`).
+* Six-card KPI row displaying overall true retention, young retention (`< 21` days), mature retention (`>= 21` days), reviews in period, average seconds per review, and real leech count (`cards.leech_flagged_at IS NOT NULL`), paired with a full-width active FSRS-6 parameter version KPI strip showing whether the active learning language uses default (`fsrs-6-default-v1`) or personalized parameters.
 * Built-in JavaFX charts styled for Dark and Light themes with localized tooltips: 30-day due forecast (`StackedBarChart` splitting Review vs Learning with overdue cards folded into today), daily review activity (`BarChart`), and active-card histograms for stability, difficulty (1-10), and current retrievability (0%-100%).
 * Horizontal six-segment card maturity breakdown bar (`New`, `Learning`, `Relearning`, `Young`, `Mature`, `Suspended`) with localized counts and percentages.
 * Non-blocking background loading via `BackgroundTaskExecutor` with stale-request cancellation, clear loading and empty-review states while keeping filters active, and live `vi`/`en` switching without restart.
@@ -413,8 +413,12 @@ Navigation items:
 * Theme.
 * TTS provider and voice.
 * Speech speed.
-* SRS configuration.
-* Backup and restore.
+* SRS configuration and **FSRS-6 Personalization** (inside the FSRS-6 Schedule tab):
+  * Scoped per active learning language (`JA` or `EN`), displaying the active parameter version (`Default` or `Personalized`), eligible training review and card counts against the minimum requirements (`1,000` eligible reviews and `100` valid cards), and clear guidance when more review history is needed.
+  * `Optimize now` runs the offline FSRS-6 optimizer on `BackgroundTaskExecutor` with a live progress bar and cooperative `Cancel` (also cancelled safely on navigating away from Settings or switching learning language).
+  * Displays an optimization result card with localized validation log loss and 20-bin RMSE before/after and `Apply` / `Discard` actions (`Apply` is disabled with an explanation when validation log loss does not improve by at least 1%; `Apply` requires confirmation and activates immediately without restart; `Discard` dismisses the card while keeping accepted inactive runs in history).
+  * Displays the last 10 saved parameter sets for the active language with `Activate` (confirmation required) and `Reset to defaults` (confirmation required) for safe rollback.
+* Backup and restore (full SQLite backups include personalized FSRS-6 parameter sets; restoring clears cached schedulers immediately; individual deck JSON exports exclude parameter sets).
 * Application information.
 
 ### 3.4. Visual Guidelines

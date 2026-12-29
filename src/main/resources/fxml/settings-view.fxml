@@ -4,6 +4,7 @@
 <?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.Slider?>
@@ -16,7 +17,8 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox xmlns="http://javafx.com/javafx/25"
+<VBox fx:id="settingsRootPane"
+      xmlns="http://javafx.com/javafx/25"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.senkoje.presentation.controller.SettingsController"
       styleClass="screen-container"
@@ -38,7 +40,8 @@
 
     <!-- Trang cài đặt thống nhất kèm chân trang Lưu cố định -->
     <VBox styleClass="card-panel, settings-sheet" VBox.vgrow="ALWAYS" spacing="0">
-        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="settings-sheet-scroll">
+        <ScrollPane fx:id="settingsScrollPane" fitToWidth="true" hbarPolicy="NEVER"
+                    VBox.vgrow="ALWAYS" styleClass="settings-sheet-scroll">
             <StackPane alignment="TOP_LEFT">
 
                 <!-- Tab 1: Giao diện & Ngôn ngữ + Thông tin ứng dụng -->
@@ -171,7 +174,7 @@
                         <Label fx:id="srsNoteLabel" styleClass="muted-label" wrapText="true"/>
                     </VBox>
 
-                    <VBox styleClass="settings-row-last" spacing="12">
+                    <VBox styleClass="settings-row" spacing="12">
                         <GridPane hgap="16" vgap="12">
                             <columnConstraints>
                                 <ColumnConstraints minWidth="240" hgrow="ALWAYS"/>
@@ -196,6 +199,80 @@
                             <TextField fx:id="relearningStepsField" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
                         </GridPane>
                         <CheckBox fx:id="fuzzingCheckBox"/>
+                    </VBox>
+
+                    <!-- Mục Cá nhân hóa FSRS-6 ngoại tuyến theo từng ngôn ngữ học (JA / EN) -->
+                    <VBox fx:id="fsrsPersonalizationSection" styleClass="settings-row-last" spacing="12">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <VBox spacing="2" HBox.hgrow="ALWAYS">
+                                <Label fx:id="fsrsPersonalizationTitleLabel" styleClass="settings-row-title"/>
+                                <Label fx:id="fsrsPersonalizationSubtitleLabel" styleClass="muted-label" wrapText="true"/>
+                            </VBox>
+                            <Label fx:id="fsrsPersonalizationLangBadge" styleClass="badge" minWidth="-Infinity"/>
+                        </HBox>
+
+                        <VBox fx:id="fsrsPersonalizationStatusBox" styleClass="fsrs-personalization-card" spacing="10">
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label fx:id="fsrsActiveVersionLabel" styleClass="muted-label" minWidth="-Infinity"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="fsrsActiveModeBadge" styleClass="fsrs-badge-neutral" minWidth="-Infinity"/>
+                                <Label fx:id="fsrsActiveVersionValue" styleClass="fsrs-personalization-version"
+                                       text="fsrs-6-default-v1" minWidth="-Infinity"/>
+                            </HBox>
+
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label fx:id="fsrsEligibilityLabel" styleClass="muted-label" minWidth="-Infinity"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="fsrsEligibilityValue" styleClass="fsrs-personalization-metric"/>
+                            </HBox>
+
+                            <Label fx:id="fsrsEligibilityHintLabel" styleClass="muted-label" wrapText="true"/>
+
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Button fx:id="optimizeFsrsButton" styleClass="primary-button" minWidth="-Infinity"
+                                        onAction="#handleOptimizeFsrsParameters"/>
+                                <Button fx:id="cancelOptimizeFsrsButton" styleClass="secondary-button" minWidth="-Infinity"
+                                        visible="false" managed="false"
+                                        onAction="#handleCancelOptimizeFsrs"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Button fx:id="resetFsrsParametersButton" styleClass="secondary-button" minWidth="-Infinity"
+                                        onAction="#handleResetFsrsParameters"/>
+                            </HBox>
+
+                            <VBox fx:id="fsrsOptimizeProgressBox" styleClass="fsrs-personalization-progress-box"
+                                  spacing="6" visible="false" managed="false">
+                                <Label fx:id="fsrsOptimizeProgressLabel" styleClass="fsrs-personalization-metric"/>
+                                <ProgressBar fx:id="fsrsOptimizeProgressBar" maxWidth="Infinity" progress="0.0"/>
+                            </VBox>
+                        </VBox>
+
+                        <!-- Thẻ hiển thị kết quả tối ưu (Log loss và RMSE trước/sau) kèm nút Áp dụng / Bỏ qua -->
+                        <VBox fx:id="fsrsOptimizeResultCard" styleClass="fsrs-personalization-result-card"
+                              spacing="8" visible="false" managed="false">
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label fx:id="fsrsResultTitleLabel" styleClass="settings-row-title"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="fsrsResultStatusBadge" styleClass="fsrs-badge-success" minWidth="-Infinity"/>
+                            </HBox>
+                            <Label fx:id="fsrsResultVersionLabel" styleClass="muted-label" wrapText="true"/>
+                            <Label fx:id="fsrsResultLogLossLabel" styleClass="fsrs-personalization-metric" wrapText="true"/>
+                            <Label fx:id="fsrsResultRmseLabel" styleClass="fsrs-personalization-metric" wrapText="true"/>
+                            <Label fx:id="fsrsResultDatasetLabel" styleClass="muted-label" wrapText="true"/>
+                            <Label fx:id="fsrsResultHintLabel" styleClass="muted-label" wrapText="true"/>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Button fx:id="applyOptimizedFsrsButton" styleClass="primary-button" minWidth="-Infinity"
+                                        onAction="#handleApplyOptimizedFsrs"/>
+                                <Button fx:id="discardOptimizedFsrsButton" styleClass="secondary-button" minWidth="-Infinity"
+                                        onAction="#handleDiscardOptimizedFsrs"/>
+                            </HBox>
+                        </VBox>
+
+                        <!-- Danh sách lịch sử 10 bộ tham số gần nhất kèm nút Kích hoạt -->
+                        <VBox fx:id="fsrsHistorySection" spacing="8">
+                            <Label fx:id="fsrsHistoryTitleLabel" styleClass="settings-row-title"/>
+                            <Label fx:id="fsrsHistoryEmptyLabel" styleClass="muted-label" wrapText="true"/>
+                            <VBox fx:id="fsrsHistoryListContainer" spacing="8"/>
+                        </VBox>
                     </VBox>
                 </VBox>
 

@@ -141,3 +141,27 @@ SenkoJE includes a pure Java, deterministic, 100% offline optimizer engine under
   * Non-FSRS practice modes (such as Conjugation Drill and Sentence Listening) do not write FSRS review logs and are excluded from optimization.
   * Because `FsrsParameterBounds` uses static upper caps for `w17` and `w18` (`2.0`) rather than dynamic relearning-step caps, callers with atypical multi-step relearning schedules rely on `FsrsMath` clamping for stability safety.
   * Optimization reflects past review habits only; users should review validation metrics before activating fitted parameters.
+
+## 9. Per-Language Active Parameters and Rollback
+
+SenkoJE isolates personalized FSRS-6 parameter sets per learning language (`JA` and `EN`) so Japanese and English review histories never cross-contaminate scheduling weights.
+
+### 9.1 Storage and Default Fallback
+
+* Personalized parameter sets are persisted in `fsrs_parameter_sets` (`V16`) with `weights` serialized as 21 comma-separated doubles in `Locale.ROOT` full IEEE-754 precision.
+* The default parameter set (`fsrs-6-default-v1`) is never stored in `fsrs_parameter_sets`. When no row has `is_active = 1` for a given `target_language`, `FsrsSchedulerProvider` resolves `FsrsParameters.defaults()`.
+* A partial unique index (`idx_fsrs_parameter_sets_active` on `target_language WHERE is_active = 1`) enforces at most one active parameter set per learning language at the database level.
+
+### 9.2 Runtime Resolution and Audit Trail
+
+* `FsrsSchedulerProvider` caches one `FsrsScheduler` per `TargetLanguage` (`JA`, `EN`) with synchronized miss-load and invalidation so activation changes never serve stale weights.
+* `ReviewService` resolves the active `FsrsScheduler` by the reviewed card's deck `target_language` for both `previewReview` and `submitReview`.
+* Every persisted row in `review_logs.parameter_version` records the exact `parameter_version` of the `FsrsScheduler` that computed that review (`fsrs-6-default-v1` or `fsrs-6-user-<ja|en>-<yyyyMMddHHmmss>`).
+* `StatisticsService` also resolves active language parameters through `FsrsSchedulerProvider` so current retrievability histograms use the active `w20` decay and the Statistics screen displays the active `parameter_version`.
+
+### 9.3 Optimization Workflow, Activation, and Rollback
+
+* `FsrsOptimizationService` streams `ReviewHistoryItem` records filtered by `decks.target_language`, runs `FsrsOptimizer` off the JavaFX Application Thread with cooperative cancellation and progress callbacks, and persists an inactive row (`is_active = 0`) only when optimization completes with `accepted == true`.
+* Activation (`activate(id)`) runs inside a single SQLite transaction that deactivates any previously active row for the same language before activating the target row, then invalidates `FsrsSchedulerProvider` for that language. The new weights take effect on the very next review without restarting the application.
+* Learners can roll back at any time by activating an older saved entry from the History list or clicking `Reset to defaults` (`deactivateAllForLanguage` + cache invalidation), with explicit confirmation before changing active scheduling weights.
+* Full SQLite backups (`SqliteBackupService` via `VACUUM INTO`) automatically include `fsrs_parameter_sets`; restoring a backup invalidates all cached schedulers immediately. Individual deck JSON exports intentionally exclude `fsrs_parameter_sets`.

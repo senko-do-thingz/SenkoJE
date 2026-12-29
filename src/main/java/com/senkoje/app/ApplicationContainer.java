@@ -7,6 +7,8 @@ import com.senkoje.application.service.CurriculumLibraryService;
 import com.senkoje.application.service.DeckService;
 import com.senkoje.application.service.DictionaryLookupService;
 import com.senkoje.application.service.FolderService;
+import com.senkoje.application.service.FsrsOptimizationService;
+import com.senkoje.application.service.FsrsSchedulerProvider;
 import com.senkoje.application.service.KanjiLookupService;
 import com.senkoje.application.service.PracticeSessionService;
 import com.senkoje.application.service.RadicalService;
@@ -14,8 +16,6 @@ import com.senkoje.application.service.ReviewService;
 import com.senkoje.application.service.StatisticsService;
 import com.senkoje.application.service.StudySessionService;
 import com.senkoje.domain.conjugation.WordClassResolver;
-import com.senkoje.domain.fsrs.FsrsParameters;
-import com.senkoje.domain.fsrs.FsrsScheduler;
 import com.senkoje.domain.practice.ReadingNormalizer;
 import com.senkoje.domain.repository.AppSettingRepository;
 import com.senkoje.domain.repository.CardLearnProgressRepository;
@@ -25,6 +25,7 @@ import com.senkoje.domain.repository.DeckRepository;
 import com.senkoje.domain.repository.DictionaryOnlineCacheRepository;
 import com.senkoje.domain.repository.DictionaryRepository;
 import com.senkoje.domain.repository.FolderRepository;
+import com.senkoje.domain.repository.FsrsParameterSetRepository;
 import com.senkoje.domain.repository.KanjiCacheRepository;
 import com.senkoje.domain.repository.PracticeSessionRepository;
 import com.senkoje.domain.repository.RadicalProgressRepository;
@@ -68,6 +69,7 @@ import com.senkoje.persistence.repository.SqliteDeckRepository;
 import com.senkoje.persistence.repository.SqliteDictionaryOnlineCacheRepository;
 import com.senkoje.persistence.repository.SqliteDictionaryRepository;
 import com.senkoje.persistence.repository.SqliteFolderRepository;
+import com.senkoje.persistence.repository.SqliteFsrsParameterSetRepository;
 import com.senkoje.persistence.repository.SqliteKanjiCacheRepository;
 import com.senkoje.persistence.repository.SqlitePracticeSessionRepository;
 import com.senkoje.persistence.repository.SqliteRadicalProgressRepository;
@@ -116,11 +118,14 @@ public class ApplicationContainer implements AutoCloseable {
     private final PracticeSessionRepository practiceSessionRepository;
     private final CardLearnProgressRepository cardLearnProgressRepository;
     private final FolderRepository folderRepository;
+    private final FsrsParameterSetRepository fsrsParameterSetRepository;
 
     private final DeckService deckService;
     private final FolderService folderService;
     private final CardService cardService;
     private final AppSettingsService appSettingsService;
+    private final FsrsSchedulerProvider fsrsSchedulerProvider;
+    private final FsrsOptimizationService fsrsOptimizationService;
     private final ReviewService reviewService;
     private final StudySessionService studySessionService;
     private final ReadingNormalizer readingNormalizer;
@@ -210,11 +215,18 @@ public class ApplicationContainer implements AutoCloseable {
         this.radicalProgressRepository = new SqliteRadicalProgressRepository(connectionManager);
         this.practiceSessionRepository = new SqlitePracticeSessionRepository(connectionManager);
         this.cardLearnProgressRepository = new SqliteCardLearnProgressRepository(connectionManager);
+        this.fsrsParameterSetRepository = new SqliteFsrsParameterSetRepository(connectionManager);
 
         DeckValidator deckValidator = new DeckValidator();
         DeckSettingsValidator deckSettingsValidator = new DeckSettingsValidator();
         CardValidator cardValidator = new CardValidator();
-        FsrsScheduler fsrsScheduler = new FsrsScheduler(FsrsParameters.defaults(), this.clock);
+        // Nhà cung cấp bộ lập lịch FSRS-6 cá nhân hóa theo từng ngôn ngữ học (JA/EN) kèm bộ đệm có thể làm mới nóng
+        this.fsrsSchedulerProvider = new FsrsSchedulerProvider(fsrsParameterSetRepository, this.clock);
+        this.fsrsOptimizationService = new FsrsOptimizationService(
+                fsrsParameterSetRepository,
+                fsrsSchedulerProvider,
+                this.clock
+        );
 
         this.deckService = new DeckService(deckRepository, deckValidator, deckSettingsValidator, this.clock);
         this.cardService = new CardService(cardRepository, cardValidator, this.clock);
@@ -225,7 +237,7 @@ public class ApplicationContainer implements AutoCloseable {
                 reviewStateRepository,
                 reviewLogRepository,
                 reviewTransactionRepository,
-                fsrsScheduler,
+                fsrsSchedulerProvider,
                 this.clock
         );
         this.studySessionService = new StudySessionService(
@@ -258,7 +270,7 @@ public class ApplicationContainer implements AutoCloseable {
         );
         this.statisticsService = new StatisticsService(
                 statisticsRepository,
-                fsrsScheduler.math(),
+                fsrsSchedulerProvider,
                 this.clock
         );
         // Dùng chung một thể hiện OfflineRadicalDatasetLoader cho cả OfflineKanjiDatasetService và RadicalService
@@ -365,6 +377,18 @@ public class ApplicationContainer implements AutoCloseable {
 
     public ReviewService getReviewService() {
         return reviewService;
+    }
+
+    public FsrsParameterSetRepository getFsrsParameterSetRepository() {
+        return fsrsParameterSetRepository;
+    }
+
+    public FsrsSchedulerProvider getFsrsSchedulerProvider() {
+        return fsrsSchedulerProvider;
+    }
+
+    public FsrsOptimizationService getFsrsOptimizationService() {
+        return fsrsOptimizationService;
     }
 
     public StudySessionService getStudySessionService() {

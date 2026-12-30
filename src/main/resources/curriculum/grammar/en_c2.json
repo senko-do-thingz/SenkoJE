@@ -1,0 +1,224 @@
+{
+  "dataset_key": "senkoje_grammar_en_c2",
+  "version": "1.0.0",
+  "language": "EN",
+  "level": "C2",
+  "points": [
+    {
+      "id": "en_c2_fronting_and_locative_inversion",
+      "language": "EN",
+      "level": "C2",
+      "title": "Fronting & Locative Inversion (Đưa bổ ngữ lên đầu và đảo ngữ vị trí)",
+      "pattern": "Adj/Adv/Prepositional Phrase + V + S",
+      "summary_vi": "Đảo trật tự tự nhiên để tạo nhịp điệu tu từ và nhấn mạnh hình ảnh",
+      "summary_en": "Reorders standard syntax for rhetorical rhythm and vivid emphasis",
+      "explanation_vi": "Đưa cụm giới từ chỉ vị trí hoặc cụm phân từ lên đầu câu rồi đảo toàn bộ động từ chính (thường là nội động từ chỉ vị trí/chuyển động) lên trước chủ ngữ danh từ.",
+      "explanation_en": "Fronts a locative or participial phrase and inverts the full main verb before a noun subject for dramatic or literary emphasis.",
+      "usage_notes_vi": "Không đảo ngữ khi chủ ngữ là đại từ nhân xưng (viết On the desk it lay, không viết On the desk lay it).",
+      "usage_notes_en": "Do not invert when the subject is a personal pronoun (write On the desk it lay, not On the desk lay it).",
+      "examples": [
+        {
+          "sentence": "Beneath the calm surface lay decades of unresolved historical tension.",
+          "reading": "",
+          "meaning_vi": "Bên dưới bề mặt yên ả là hàng thập kỷ căng thẳng lịch sử chưa được giải quyết.",
+          "meaning_en": "Beneath the calm surface lay decades of unresolved historical tension."
+        },
+        {
+          "sentence": "Standing at the entrance of the archive was the chief curator.",
+          "reading": "",
+          "meaning_vi": "Đứng ngay lối vào kho lưu trữ là vị giám tuyển trưởng.",
+          "meaning_en": "Standing at the entrance of the archive was the chief curator."
+        }
+      ]
+    },
+    {
+      "id": "en_c2_concessive_as_though",
+      "language": "EN",
+      "level": "C2",
+      "title": "Concessive 'as / though' Fronting (Đảo tính từ/trạng từ nhượng bộ)",
+      "pattern": "Adj / Adv / Bare N + as / though + S + V",
+      "summary_vi": "Dù có ~ đến đâu đi nữa (cấu trúc nhượng bộ sắc sảo bậc C2)",
+      "summary_en": "However ~ it may be (concise, literary concession)",
+      "explanation_vi": "Đưa tính từ, trạng từ hoặc danh từ không mạo từ lên đầu câu trước as hoặc though để diễn đạt sự tương phản mạnh mẽ đầy tinh tế.",
+      "explanation_en": "Places an adjective, adverb, or bare noun before as or though to express sharp, sophisticated concession.",
+      "usage_notes_vi": "Khi đưa danh từ lên trước as/though, phải bỏ mạo từ a/an (ví dụ: Scholar though he was, ...).",
+      "usage_notes_en": "Omit the article a/an when fronting a singular countable noun (e.g., Scholar though he was, ...).",
+      "examples": [
+        {
+          "sentence": "Complex as the grammar system may appear, its core principles are logical.",
+          "reading": "",
+          "meaning_vi": "Hệ thống ngữ pháp dù có vẻ phức tạp đến đâu thì các nguyên lý cốt lõi của nó vẫn rất logic.",
+          "meaning_en": "Complex as the grammar system may appear, its core principles are logical."
+        },
+        {
+          "sentence": "Much as I admire concise prose, clarity must always come first.",
+          "reading": "",
+          "meaning_vi": "Dù tôi rất ngưỡng mộ lối viết cô đọng, sự rõ ràng vẫn luôn phải đặt lên hàng đầu.",
+          "meaning_en": "Much as I admire concise prose, clarity must always come first."
+        }
+      ]
+    },
+    {
+      "id": "en_c2_absolutes_nominative",
+      "language": "EN",
+      "level": "C2",
+      "title": "Nominative Absolute Clauses (Cụm phân từ độc lập)",
+      "pattern": "N + V-ing / V3 / Adj / Prepositional Phrase, S + V",
+      "summary_vi": "Bổ sung bối cảnh, nguyên nhân hoặc chi tiết song hành với chủ ngữ riêng",
+      "summary_en": "Provides background, cause, or attendant detail with its own subject",
+      "explanation_vi": "Khác với mệnh đề phân từ thông thường, cụm tuyệt đối giữ nguyên chủ ngữ riêng trước phân từ, giúp nén thông tin dày đặc trong văn chương và báo cáo chuyên sâu.",
+      "explanation_en": "Unlike standard participle clauses, an absolute clause retains its own explicit subject, packing rich detail into literary or analytical prose.",
+      "usage_notes_vi": "Có thể thêm 'with' ở đầu trong văn phong bớt trang trọng hơn (With the deadline approaching, ...).",
+      "usage_notes_en": "Adding 'with' at the beginning makes the structure slightly less literary (With the deadline approaching, ...).",
+      "examples": [
+        {
+          "sentence": "All tests having passed across three platforms, the team tagged the release.",
+          "reading": "",
+          "meaning_vi": "Khi toàn bộ bài kiểm thử đã đạt trên cả ba nền tảng, nhóm phát triển gắn thẻ phát hành.",
+          "meaning_en": "All tests having passed across three platforms, the team tagged the release."
+        },
+        {
+          "sentence": "Her voice steady despite the pressure, she delivered the closing argument.",
+          "reading": "",
+          "meaning_vi": "Giọng nói vững vàng bất chấp áp lực, cô ấy trình bày phần lập luận kết thúc.",
+          "meaning_en": "Her voice steady despite the pressure, she delivered the closing argument."
+        }
+      ]
+    },
+    {
+      "id": "en_c2_were_it_not_for",
+      "language": "EN",
+      "level": "C2",
+      "title": "Were it not for / Had it not been for (Nếu không có ~)",
+      "pattern": "Were it not for + N, S + would V | Had it not been for + N, S + would have V3",
+      "summary_vi": "Nhấn mạnh yếu tố quyết định làm thay đổi hoàn toàn kết quả",
+      "summary_en": "Emphasizes a decisive factor without which the outcome would change",
+      "explanation_vi": "Cấu trúc đảo ngữ điều kiện trang trọng thay cho 'If it were not for' (hiện tại) và 'If it had not been for' (quá khứ), thường dùng trong lập luận và tri ân.",
+      "explanation_en": "Formal inverted conditional replacing 'If it were not for' (present) and 'If it had not been for' (past), common in argumentation and formal tributes.",
+      "usage_notes_vi": "Theo sau luôn là danh từ hoặc cụm danh từ (hoặc 'the fact that + mệnh đề').",
+      "usage_notes_en": "Always followed by a noun/noun phrase (or 'the fact that + clause').",
+      "examples": [
+        {
+          "sentence": "Were it not for strict layer isolation, refactoring the storage engine would be risky.",
+          "reading": "",
+          "meaning_vi": "Nếu không có sự cô lập tầng chặt chẽ, việc tái cấu trúc tầng lưu trữ sẽ rất rủi ro.",
+          "meaning_en": "Were it not for strict layer isolation, refactoring the storage engine would be risky."
+        },
+        {
+          "sentence": "Had it not been for her meticulous review, the subtle encoding bug would have shipped.",
+          "reading": "",
+          "meaning_vi": "Nếu không nhờ sự rà soát tỉ mỉ của cô ấy, lỗi mã hóa tinh vi đó đã bị phát hành.",
+          "meaning_en": "Had it not been for her meticulous review, the subtle encoding bug would have shipped."
+        }
+      ]
+    },
+    {
+      "id": "en_c2_hedging_and_distancing",
+      "language": "EN",
+      "level": "C2",
+      "title": "Academic Hedging & Epistemic Nuance (Rào đón học thuật)",
+      "pattern": "It would appear that ... | tends to suggest | arguably | ostensibly",
+      "summary_vi": "Điều chỉnh độ chắc chắn của lập luận học thuật một cách chuẩn xác",
+      "summary_en": "Calibrates claim strength with precision in academic and critical discourse",
+      "explanation_vi": "Sử dụng động từ tình thái (may, might, would seem), trạng từ (arguably, ostensibly) và động từ nhận thức (indicate, suggest) để tránh khẳng định quá đà trong nghiên cứu.",
+      "explanation_en": "Combines modals (may, might, would seem), adverbs (arguably, ostensibly), and tentative verbs (indicate, suggest) to avoid overstatement in research.",
+      "usage_notes_vi": "Tránh lạm dụng quá nhiều lớp rào đón trong cùng một câu vì sẽ làm lập luận trở nên mơ hồ.",
+      "usage_notes_en": "Avoid stacking too many hedges in one clause, which can make an argument sound evasive.",
+      "examples": [
+        {
+          "sentence": "The preliminary findings would seem to indicate a modest gain in retention.",
+          "reading": "",
+          "meaning_vi": "Các phát hiện sơ bộ dường như cho thấy mức cải thiện vừa phải về khả năng ghi nhớ.",
+          "meaning_en": "The preliminary findings would seem to indicate a modest gain in retention."
+        },
+        {
+          "sentence": "This approach is arguably the most resilient design for offline desktop tools.",
+          "reading": "",
+          "meaning_vi": "Cách tiếp cận này có thể nói là thiết kế bền bỉ nhất cho các công cụ desktop ngoại tuyến.",
+          "meaning_en": "This approach is arguably the most resilient design for offline desktop tools."
+        }
+      ]
+    },
+    {
+      "id": "en_c2_correlative_no_sooner_scarcely",
+      "language": "EN",
+      "level": "C2",
+      "title": "No sooner ... than / Scarcely ... when (Vừa mới ~ thì ngay lập tức ~)",
+      "pattern": "No sooner had + S + V3 + than + S + V2 | Scarcely had + S + V3 + when + S + V2",
+      "summary_vi": "Diễn tả hai sự việc nối tiếp nhau gần như tức thời trong quá khứ",
+      "summary_en": "Expresses two past events happening in immediate succession",
+      "explanation_vi": "Đặt No sooner hoặc Scarcely/Hardly lên đầu câu kết hợp đảo ngữ quá khứ hoàn thành để nhấn mạnh tốc độ xảy ra gần như ngay lập tức của sự việc thứ hai.",
+      "explanation_en": "Fronts No sooner or Scarcely/Hardly with past perfect inversion to emphasize immediate succession of the second event.",
+      "usage_notes_vi": "Nhớ đúng cặp liên từ: No sooner đi với than; Hardly / Scarcely đi với when.",
+      "usage_notes_en": "Keep the correlative pairs strict: No sooner pairs with than; Hardly / Scarcely pair with when.",
+      "examples": [
+        {
+          "sentence": "No sooner had the migration completed than the indexing service began.",
+          "reading": "",
+          "meaning_vi": "Quá trình di trú vừa mới hoàn tất thì dịch vụ lập chỉ mục đã bắt đầu ngay lập tức.",
+          "meaning_en": "No sooner had the migration completed than the indexing service began."
+        },
+        {
+          "sentence": "Scarcely had she finished speaking when the audience broke into applause.",
+          "reading": "",
+          "meaning_vi": "Cô ấy vừa dứt lời thì cả khán phòng đã vỗ tay vang dội.",
+          "meaning_en": "Scarcely had she finished speaking when the audience broke into applause."
+        }
+      ]
+    },
+    {
+      "id": "en_c2_be_it_whether",
+      "language": "EN",
+      "level": "C2",
+      "title": "Formulaic Subjunctive: Be it ... or ... (Dù là ~ hay ~)",
+      "pattern": "Be it + X + or + Y | Suffice it to say (that) ...",
+      "summary_vi": "Cấu trúc giả định cố định mang sắc thái hùng biện và học thuật cao",
+      "summary_en": "Fixed subjunctive idioms for rhetorical and scholarly precision",
+      "explanation_vi": "Các cụm giả định cổ điển như 'be it X or Y' (dù là X hay Y), 'suffice it to say' (chỉ cần nói rằng), 'far be it from me' tạo độ sắc nét cho diễn đạt bậc C2.",
+      "explanation_en": "Classic subjunctive formulas such as 'be it X or Y', 'suffice it to say', and 'far be it from me' add precision and rhetorical polish at C2.",
+      "usage_notes_vi": "Giữ nguyên trật tự từ cố định của các cụm này; không chia lại động từ be thành is.",
+      "usage_notes_en": "Preserve the fixed word order of these formulas; do not conjugate be into is.",
+      "examples": [
+        {
+          "sentence": "Every learner, be it a beginner at N5 or an advanced N1 candidate, benefits from structured review.",
+          "reading": "",
+          "meaning_vi": "Mọi người học, dù là người mới ở N5 hay thí sinh N1 nâng cao, đều hưởng lợi từ việc ôn tập có hệ thống.",
+          "meaning_en": "Every learner, be it a beginner at N5 or an advanced N1 candidate, benefits from structured review."
+        },
+        {
+          "sentence": "Suffice it to say that offline reliability remains our top priority.",
+          "reading": "",
+          "meaning_vi": "Chỉ cần nói rằng độ tin cậy ngoại tuyến vẫn luôn là ưu tiên hàng đầu của chúng tôi.",
+          "meaning_en": "Suffice it to say that offline reliability remains our top priority."
+        }
+      ]
+    },
+    {
+      "id": "en_c2_it_is_high_time",
+      "language": "EN",
+      "level": "C2",
+      "title": "It is (high/about) time + Past Subjunctive / Would rather",
+      "pattern": "It is high time + S + V2/V-ed | S1 + would rather + S2 + V2 / had V3",
+      "summary_vi": "Đã đến lúc phải làm gì (hàm ý đáng lẽ nên làm sớm hơn) / Mong người khác làm gì",
+      "summary_en": "States that something is overdue or expresses a preference about another's action",
+      "explanation_vi": "Dùng quá khứ đơn sau 'It is high time + S' để nhấn mạnh một việc đã quá hạn cần làm ngay. Tương tự, 'would rather + S2 + V2' dùng khi muốn người khác làm điều gì ở hiện tại/tương lai.",
+      "explanation_en": "Uses past simple after 'It is high time + S' to stress that an action is overdue. Similarly, 'would rather + S2 + V2' expresses a preference about someone else's present/future action.",
+      "usage_notes_vi": "Khi cùng chủ ngữ, dùng 'would rather + V(nguyên mẫu)' (I would rather stay home).",
+      "usage_notes_en": "When both actions share the same subject, use 'would rather + bare infinitive' (I would rather stay home).",
+      "examples": [
+        {
+          "sentence": "It is high time we standardized our study routine across both languages.",
+          "reading": "",
+          "meaning_vi": "Đã đến lúc chúng ta chuẩn hóa lộ trình học tập cho cả hai ngôn ngữ rồi.",
+          "meaning_en": "It is high time we standardized our study routine across both languages."
+        },
+        {
+          "sentence": "I would rather you reviewed the grammar notes before taking the mock test.",
+          "reading": "",
+          "meaning_vi": "Tôi muốn bạn xem lại phần lý thuyết ngữ pháp trước khi làm bài thi thử hơn.",
+          "meaning_en": "I would rather you reviewed the grammar notes before taking the mock test."
+        }
+      ]
+    }
+  ]
+}

@@ -13,8 +13,11 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import org.slf4j.Logger;
@@ -22,62 +25,63 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Bộ nạp tài nguyên học liệu ngoại tuyến tích hợp sẵn trong SenkoJE từ classpath,
- * bao gồm thư viện lý thuyết ngữ pháp (N5-N1, A1-C2) và danh mục các gói từ vựng chuẩn.
+ * bao gồm thư viện lý thuyết ngữ pháp tách theo từng trình độ (N5-N1, A1-C2)
+ * và danh mục các gói từ vựng chuẩn.
  */
 public class OfflineCurriculumDatasetLoader {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(OfflineCurriculumDatasetLoader.class);
 
-    public static final String DEFAULT_JA_GRAMMAR_RESOURCE = "/curriculum/grammar_ja.json";
-    public static final String DEFAULT_EN_GRAMMAR_RESOURCE = "/curriculum/grammar_en.json";
+    public static final Map<ProficiencyLevel, String> DEFAULT_JA_GRAMMAR_RESOURCES = buildDefaultJaGrammarResources();
+    public static final Map<ProficiencyLevel, String> DEFAULT_EN_GRAMMAR_RESOURCES = buildDefaultEnGrammarResources();
     public static final String DEFAULT_PACK_CATALOG_RESOURCE = "/curriculum/packs/catalog.json";
 
-    private final String jaGrammarResourcePath;
-    private final String enGrammarResourcePath;
+    private final Map<ProficiencyLevel, String> jaGrammarResources;
+    private final Map<ProficiencyLevel, String> enGrammarResources;
     private final String packCatalogResourcePath;
     private final ObjectMapper objectMapper;
 
     /**
-     * Khởi tạo bộ nạp học liệu với đường dẫn tài nguyên JSON mặc định trong classpath.
+     * Khởi tạo bộ nạp học liệu với danh sách đường dẫn tài nguyên JSON mặc định theo từng trình độ trong classpath.
      */
     public OfflineCurriculumDatasetLoader() {
-        this(DEFAULT_JA_GRAMMAR_RESOURCE, DEFAULT_EN_GRAMMAR_RESOURCE, DEFAULT_PACK_CATALOG_RESOURCE);
+        this(DEFAULT_JA_GRAMMAR_RESOURCES, DEFAULT_EN_GRAMMAR_RESOURCES, DEFAULT_PACK_CATALOG_RESOURCE);
     }
 
     /**
-     * Khởi tạo bộ nạp học liệu với đường dẫn tài nguyên tùy chỉnh phục vụ kiểm thử tự động.
+     * Khởi tạo bộ nạp học liệu với danh sách tệp tài nguyên tùy chỉnh theo trình độ phục vụ kiểm thử tự động.
      *
-     * @param jaGrammarResourcePath đường dẫn tệp ngữ pháp tiếng Nhật
-     * @param enGrammarResourcePath đường dẫn tệp ngữ pháp tiếng Anh
+     * @param jaGrammarResources ánh xạ có thứ tự từ trình độ JLPT sang đường dẫn tệp ngữ pháp tiếng Nhật
+     * @param enGrammarResources ánh xạ có thứ tự từ trình độ CEFR sang đường dẫn tệp ngữ pháp tiếng Anh
      * @param packCatalogResourcePath đường dẫn tệp danh mục gói bộ thẻ
      */
     public OfflineCurriculumDatasetLoader(
-            String jaGrammarResourcePath,
-            String enGrammarResourcePath,
+            Map<ProficiencyLevel, String> jaGrammarResources,
+            Map<ProficiencyLevel, String> enGrammarResources,
             String packCatalogResourcePath
     ) {
-        this.jaGrammarResourcePath = Objects.requireNonNull(jaGrammarResourcePath, "jaGrammarResourcePath must not be null");
-        this.enGrammarResourcePath = Objects.requireNonNull(enGrammarResourcePath, "enGrammarResourcePath must not be null");
+        this.jaGrammarResources = copyGrammarResources(jaGrammarResources, "jaGrammarResources");
+        this.enGrammarResources = copyGrammarResources(enGrammarResources, "enGrammarResources");
         this.packCatalogResourcePath = Objects.requireNonNull(packCatalogResourcePath, "packCatalogResourcePath must not be null");
         this.objectMapper = new ObjectMapper();
     }
 
     /**
-     * Nạp danh sách điểm ngữ pháp tiếng Nhật (JLPT N5-N1) từ tài nguyên ngoại tuyến.
+     * Nạp danh sách điểm ngữ pháp tiếng Nhật (JLPT N5-N1) từ các tệp tài nguyên tách theo trình độ.
      *
-     * @return danh sách bất biến các điểm ngữ pháp tiếng Nhật
+     * @return danh sách bất biến các điểm ngữ pháp tiếng Nhật theo đúng thứ tự chuẩn
      */
     public List<GrammarPoint> loadJapaneseGrammarPoints() {
-        return loadGrammarFile(jaGrammarResourcePath, TargetLanguage.JA);
+        return loadGrammarFiles(jaGrammarResources, TargetLanguage.JA);
     }
 
     /**
-     * Nạp danh sách điểm ngữ pháp tiếng Anh (CEFR A1-C2) từ tài nguyên ngoại tuyến.
+     * Nạp danh sách điểm ngữ pháp tiếng Anh (CEFR A1-C2) từ các tệp tài nguyên tách theo trình độ.
      *
-     * @return danh sách bất biến các điểm ngữ pháp tiếng Anh
+     * @return danh sách bất biến các điểm ngữ pháp tiếng Anh theo đúng thứ tự chuẩn
      */
     public List<GrammarPoint> loadEnglishGrammarPoints() {
-        return loadGrammarFile(enGrammarResourcePath, TargetLanguage.EN);
+        return loadGrammarFiles(enGrammarResources, TargetLanguage.EN);
     }
 
     /**
@@ -173,7 +177,84 @@ public class OfflineCurriculumDatasetLoader {
         }
     }
 
-    private List<GrammarPoint> loadGrammarFile(String resourcePath, TargetLanguage expectedLanguage) {
+    // Tạo ánh xạ mặc định theo thứ tự chuẩn JLPT từ N5 đến N1 cho các tệp ngữ pháp tiếng Nhật
+    private static Map<ProficiencyLevel, String> buildDefaultJaGrammarResources() {
+        Map<ProficiencyLevel, String> resources = new LinkedHashMap<>();
+        resources.put(ProficiencyLevel.JLPT_N5, "/curriculum/grammar/ja_n5.json");
+        resources.put(ProficiencyLevel.JLPT_N4, "/curriculum/grammar/ja_n4.json");
+        resources.put(ProficiencyLevel.JLPT_N3, "/curriculum/grammar/ja_n3.json");
+        resources.put(ProficiencyLevel.JLPT_N2, "/curriculum/grammar/ja_n2.json");
+        resources.put(ProficiencyLevel.JLPT_N1, "/curriculum/grammar/ja_n1.json");
+        return Collections.unmodifiableMap(resources);
+    }
+
+    // Tạo ánh xạ mặc định theo thứ tự chuẩn CEFR từ A1 đến C2 cho các tệp ngữ pháp tiếng Anh
+    private static Map<ProficiencyLevel, String> buildDefaultEnGrammarResources() {
+        Map<ProficiencyLevel, String> resources = new LinkedHashMap<>();
+        resources.put(ProficiencyLevel.CEFR_A1, "/curriculum/grammar/en_a1.json");
+        resources.put(ProficiencyLevel.CEFR_A2, "/curriculum/grammar/en_a2.json");
+        resources.put(ProficiencyLevel.CEFR_B1, "/curriculum/grammar/en_b1.json");
+        resources.put(ProficiencyLevel.CEFR_B2, "/curriculum/grammar/en_b2.json");
+        resources.put(ProficiencyLevel.CEFR_C1, "/curriculum/grammar/en_c1.json");
+        resources.put(ProficiencyLevel.CEFR_C2, "/curriculum/grammar/en_c2.json");
+        return Collections.unmodifiableMap(resources);
+    }
+
+    // Sao chép phòng thủ ánh xạ tài nguyên ngữ pháp theo đúng thứ tự duyệt và kiểm tra không có giá trị rỗng
+    private static Map<ProficiencyLevel, String> copyGrammarResources(
+            Map<ProficiencyLevel, String> resources,
+            String parameterName
+    ) {
+        Objects.requireNonNull(resources, parameterName + " must not be null");
+        Map<ProficiencyLevel, String> copy = new LinkedHashMap<>(resources.size());
+        for (Map.Entry<ProficiencyLevel, String> entry : resources.entrySet()) {
+            ProficiencyLevel level = Objects.requireNonNull(
+                    entry.getKey(), parameterName + " must not contain null proficiency level keys");
+            String path = Objects.requireNonNull(
+                    entry.getValue(), parameterName + " must not contain null resource paths");
+            if (path.isBlank()) {
+                throw new IllegalArgumentException(
+                        parameterName + " must not contain blank resource path for level " + level.code());
+            }
+            copy.put(level, path);
+        }
+        return Collections.unmodifiableMap(copy);
+    }
+
+    // Nạp nối tiếp danh sách tệp ngữ pháp theo từng trình độ và chặn trùng mã định danh xuyên tệp
+    private List<GrammarPoint> loadGrammarFiles(
+            Map<ProficiencyLevel, String> grammarResources,
+            TargetLanguage expectedLanguage
+    ) {
+        List<GrammarPoint> combined = new ArrayList<>();
+        Set<String> seenIds = new LinkedHashSet<>();
+
+        for (Map.Entry<ProficiencyLevel, String> entry : grammarResources.entrySet()) {
+            ProficiencyLevel expectedLevel = entry.getKey();
+            String resourcePath = entry.getValue();
+            List<GrammarPoint> levelPoints = loadGrammarFile(resourcePath, expectedLanguage, expectedLevel);
+            for (GrammarPoint point : levelPoints) {
+                if (!seenIds.add(point.id())) {
+                    throw new IllegalStateException(
+                            "Duplicate grammar point ID across " + expectedLanguage
+                                    + " grammar resources: " + point.id());
+                }
+                combined.add(point);
+            }
+        }
+
+        LOGGER.info(
+                "Loaded {} offline {} grammar points across {} level files",
+                combined.size(), expectedLanguage, grammarResources.size());
+        return List.copyOf(combined);
+    }
+
+    // Đọc và kiểm tra chặt chẽ ngôn ngữ, trình độ cấp tệp và trình độ từng điểm ngữ pháp trong một tệp
+    private List<GrammarPoint> loadGrammarFile(
+            String resourcePath,
+            TargetLanguage expectedLanguage,
+            ProficiencyLevel expectedLevel
+    ) {
         try (InputStream stream = getClass().getResourceAsStream(resourcePath)) {
             if (stream == null) {
                 throw new IllegalStateException("Bundled grammar resource not found: " + resourcePath);
@@ -183,11 +264,25 @@ public class OfflineCurriculumDatasetLoader {
                 throw new IllegalStateException("Bundled grammar resource is empty: " + resourcePath);
             }
 
+            if (payload.language() == null || payload.language().isBlank()) {
+                throw new IllegalStateException(
+                        "Grammar resource language is missing for " + resourcePath);
+            }
             TargetLanguage fileLanguage = TargetLanguage.fromCode(payload.language());
             if (fileLanguage != expectedLanguage) {
                 throw new IllegalStateException(
                         "Grammar resource language mismatch for " + resourcePath
                                 + ": expected " + expectedLanguage + " but found " + fileLanguage);
+            }
+
+            // Nếu tệp khai báo trình độ ở cấp gốc, bắt buộc phải khớp chính xác với trình độ kỳ vọng
+            if (payload.level() != null && !payload.level().isBlank()) {
+                ProficiencyLevel fileLevel = ProficiencyLevel.of(payload.level());
+                if (!fileLevel.equals(expectedLevel)) {
+                    throw new IllegalStateException(
+                            "Grammar resource level mismatch for " + resourcePath
+                                    + ": expected " + expectedLevel.code() + " but found " + fileLevel.code());
+                }
             }
 
             List<GrammarPoint> points = new ArrayList<>(payload.points().size());
@@ -203,6 +298,18 @@ public class OfflineCurriculumDatasetLoader {
                     throw new IllegalStateException(
                             "Grammar point language mismatch for " + raw.id()
                                     + ": expected " + expectedLanguage + " but found " + pointLanguage);
+                }
+
+                // Kiểm tra nghiêm ngặt trình độ của từng điểm ngữ pháp để phát hiện điểm đặt nhầm tệp
+                if (raw.level() == null || raw.level().isBlank()) {
+                    throw new IllegalStateException(
+                            "Grammar point level is missing for " + raw.id() + " in " + resourcePath);
+                }
+                ProficiencyLevel pointLevel = ProficiencyLevel.of(raw.level());
+                if (!pointLevel.equals(expectedLevel)) {
+                    throw new IllegalStateException(
+                            "Grammar point level mismatch for " + raw.id() + " in " + resourcePath
+                                    + ": expected " + expectedLevel.code() + " but found " + pointLevel.code());
                 }
 
                 List<GrammarExample> examples = new ArrayList<>();
@@ -222,7 +329,7 @@ public class OfflineCurriculumDatasetLoader {
                 GrammarPoint point = new GrammarPoint(
                         raw.id(),
                         pointLanguage,
-                        ProficiencyLevel.of(raw.level()),
+                        pointLevel,
                         raw.title(),
                         raw.pattern(),
                         raw.summaryVi(),
@@ -239,7 +346,9 @@ public class OfflineCurriculumDatasetLoader {
                 points.add(point);
             }
 
-            LOGGER.info("Loaded {} offline {} grammar points from {}", points.size(), expectedLanguage, resourcePath);
+            LOGGER.debug(
+                    "Loaded {} offline {} {} grammar points from {}",
+                    points.size(), expectedLanguage, expectedLevel.code(), resourcePath);
             return List.copyOf(points);
         } catch (IOException exception) {
             throw new IllegalStateException("Failed to load bundled grammar resource: " + resourcePath, exception);
@@ -251,6 +360,7 @@ public class OfflineCurriculumDatasetLoader {
             @JsonProperty("dataset_key") String datasetKey,
             String version,
             String language,
+            String level,
             List<RawGrammarPoint> points
     ) {
     }

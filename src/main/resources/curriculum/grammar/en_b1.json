@@ -1,0 +1,224 @@
+{
+  "dataset_key": "senkoje_grammar_en_b1",
+  "version": "1.0.0",
+  "language": "EN",
+  "level": "B1",
+  "points": [
+    {
+      "id": "en_b1_present_perfect_continuous",
+      "language": "EN",
+      "level": "B1",
+      "title": "Present Perfect Continuous (Hiện tại hoàn thành tiếp diễn)",
+      "pattern": "S + have / has + been + V-ing",
+      "summary_vi": "Hành động bắt đầu trong quá khứ và vẫn đang tiếp diễn liên tục",
+      "summary_en": "Actions started in the past and continuing up to now",
+      "explanation_vi": "Nhấn mạnh tính liên tục và khoảng thời gian kéo dài của một hành động bắt đầu từ quá khứ cho đến hiện tại, thường đi cùng for và since.",
+      "explanation_en": "Emphasizes the duration and ongoing nature of an activity that began in the past and continues now, often with for and since.",
+      "usage_notes_vi": "So với hiện tại hoàn thành đơn (nhấn mạnh kết quả đã đạt được), thì tiếp diễn nhấn mạnh quá trình.",
+      "usage_notes_en": "Compared to present perfect simple (which highlights completion/result), the continuous form highlights ongoing duration.",
+      "examples": [
+        {
+          "sentence": "I have been learning Japanese for two years.",
+          "reading": "",
+          "meaning_vi": "Tôi đã và đang học tiếng Nhật được hai năm rồi.",
+          "meaning_en": "I have been learning Japanese for two years."
+        },
+        {
+          "sentence": "She has been working on this project since January.",
+          "reading": "",
+          "meaning_vi": "Cô ấy đã làm việc liên tục cho dự án này từ tháng Một.",
+          "meaning_en": "She has been working on this project since January."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_second_conditional",
+      "language": "EN",
+      "level": "B1",
+      "title": "Second Conditional (Câu điều kiện loại 2)",
+      "pattern": "If + S + V2/V-ed (were), S + would / could + V",
+      "summary_vi": "Giả thiết không có thật ở hiện tại hoặc ít khả năng xảy ra",
+      "summary_en": "Unreal or hypothetical situations in the present or future",
+      "explanation_vi": "Dùng để tưởng tượng tình huống trái ngược với thực tế hiện tại hoặc đưa ra lời khuyên theo cấu trúc 'If I were you'.",
+      "explanation_en": "Used to imagine situations contrary to present reality or give advice with 'If I were you'.",
+      "usage_notes_vi": "Trong văn phong chuẩn, dùng were cho mọi chủ ngữ trong mệnh đề If (If I were you, If he were here).",
+      "usage_notes_en": "In formal and standard English, use were for all subjects in the If-clause (If I were you, If he were here).",
+      "examples": [
+        {
+          "sentence": "If I lived in Osaka, I would speak Japanese every day.",
+          "reading": "",
+          "meaning_vi": "Nếu tôi sống ở Osaka, tôi sẽ nói tiếng Nhật mỗi ngày.",
+          "meaning_en": "If I lived in Osaka, I would speak Japanese every day."
+        },
+        {
+          "sentence": "If I were you, I would back up the database first.",
+          "reading": "",
+          "meaning_vi": "Nếu tôi là bạn, tôi sẽ sao lưu cơ sở dữ liệu trước.",
+          "meaning_en": "If I were you, I would back up the database first."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_passive_voice",
+      "language": "EN",
+      "level": "B1",
+      "title": "Passive Voice (Câu bị động)",
+      "pattern": "S + be (chia theo thì) + V3/V-ed (+ by O)",
+      "summary_vi": "Nhấn mạnh đối tượng chịu tác động hơn là người thực hiện",
+      "summary_en": "Focuses on the action or receiver rather than the agent",
+      "explanation_vi": "Dùng khi không biết người thực hiện hành động, người thực hiện không quan trọng, hoặc trong văn bản kỹ thuật, báo chí cần sự khách quan.",
+      "explanation_en": "Used when the doer is unknown or unimportant, or in technical and journalistic writing for an objective tone.",
+      "usage_notes_vi": "Chỉ ngoại động từ (có tân ngữ) mới chuyển được sang thể bị động.",
+      "usage_notes_en": "Only transitive verbs (verbs that take an object) can be transformed into the passive voice.",
+      "examples": [
+        {
+          "sentence": "All flashcards are stored locally on your computer.",
+          "reading": "",
+          "meaning_vi": "Tất cả thẻ ghi nhớ được lưu cục bộ trên máy tính của bạn.",
+          "meaning_en": "All flashcards are stored locally on your computer."
+        },
+        {
+          "sentence": "The new release was tested on three operating systems.",
+          "reading": "",
+          "meaning_vi": "Bản phát hành mới đã được kiểm thử trên ba hệ điều hành.",
+          "meaning_en": "The new release was tested on three operating systems."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_defining_relative_clauses",
+      "language": "EN",
+      "level": "B1",
+      "title": "Defining Relative Clauses (Mệnh đề quan hệ xác định)",
+      "pattern": "N + who / which / that / where + Mệnh đề",
+      "summary_vi": "Bổ sung thông tin thiết yếu để xác định rõ danh từ đứng trước",
+      "summary_en": "Adds essential information to identify the preceding noun",
+      "explanation_vi": "Dùng who/that cho người, which/that cho vật, where cho nơi chốn và whose cho sở hữu để ghép hai câu ngắn thành một câu mạch lạc.",
+      "explanation_en": "Uses who/that for people, which/that for things, where for places, and whose for possession to combine clauses smoothly.",
+      "usage_notes_vi": "Không đặt dấu phẩy trước mệnh đề quan hệ xác định; có thể lược bỏ đại từ quan hệ khi nó làm tân ngữ.",
+      "usage_notes_en": "Do not use commas around defining relative clauses; the relative pronoun can be omitted when it acts as an object.",
+      "examples": [
+        {
+          "sentence": "Spaced repetition is a method that helps you remember long term.",
+          "reading": "",
+          "meaning_vi": "Lặp lại ngắt quãng là một phương pháp giúp bạn ghi nhớ dài hạn.",
+          "meaning_en": "Spaced repetition is a method that helps you remember long term."
+        },
+        {
+          "sentence": "The teacher who explained this rule speaks clearly.",
+          "reading": "",
+          "meaning_vi": "Giáo viên người giải thích quy tắc này nói rất rõ ràng.",
+          "meaning_en": "The teacher who explained this rule speaks clearly."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_used_to",
+      "language": "EN",
+      "level": "B1",
+      "title": "Used to (Thói quen trong quá khứ nay không còn)",
+      "pattern": "S + used to + V | S + didn't use to + V",
+      "summary_vi": "Đã từng thường xuyên làm gì trong quá khứ nhưng hiện tại không còn nữa",
+      "summary_en": "Past habits or states that are no longer true",
+      "explanation_vi": "Diễn tả thói quen lặp lại hoặc trạng thái kéo dài trong quá khứ đã chấm dứt ở hiện tại.",
+      "explanation_en": "Expresses repeated past habits or long-term past states that no longer exist now.",
+      "usage_notes_vi": "Phân biệt với be used to + V-ing/N (quen với việc gì ở hiện tại).",
+      "usage_notes_en": "Do not confuse with be used to + V-ing/N (be accustomed to something).",
+      "examples": [
+        {
+          "sentence": "I used to memorize word lists by hand before using FSRS.",
+          "reading": "",
+          "meaning_vi": "Tôi từng học thuộc danh sách từ vựng bằng tay trước khi dùng FSRS.",
+          "meaning_en": "I used to memorize word lists by hand before using FSRS."
+        },
+        {
+          "sentence": "She didn't use to enjoy reading long essays.",
+          "reading": "",
+          "meaning_vi": "Trước đây cô ấy không thích đọc các bài luận dài.",
+          "meaning_en": "She didn't use to enjoy reading long essays."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_reported_speech",
+      "language": "EN",
+      "level": "B1",
+      "title": "Reported Speech (Câu tường thuật)",
+      "pattern": "S + said / told O + (that) + Mệnh đề (lùi thì)",
+      "summary_vi": "Thuật lại lời nói của người khác theo góc nhìn gián tiếp",
+      "summary_en": "Reporting what someone else said indirectly",
+      "explanation_vi": "Khi động từ tường thuật ở quá khứ (said, told, asked), động từ trong mệnh đề được tường thuật thường lùi một thì và đại từ, trạng từ thời gian thay đổi tương ứng.",
+      "explanation_en": "When the reporting verb is in the past (said, told, asked), verbs generally shift back one tense, and pronouns/time markers adjust accordingly.",
+      "usage_notes_vi": "Told luôn cần tân ngữ trực tiếp phía sau (She told me that...), còn said thì không (She said that...).",
+      "usage_notes_en": "Told always requires an indirect object (She told me that...), whereas said does not (She said that...).",
+      "examples": [
+        {
+          "sentence": "He said that he had finished the N4 vocabulary deck.",
+          "reading": "",
+          "meaning_vi": "Anh ấy nói rằng anh ấy đã hoàn thành bộ thẻ từ vựng N4.",
+          "meaning_en": "He said that he had finished the N4 vocabulary deck."
+        },
+        {
+          "sentence": "She told me that she would join the study group the next day.",
+          "reading": "",
+          "meaning_vi": "Cô ấy bảo tôi rằng cô ấy sẽ tham gia nhóm học vào ngày hôm sau.",
+          "meaning_en": "She told me that she would join the study group the next day."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_gerund_vs_infinitive",
+      "language": "EN",
+      "level": "B1",
+      "title": "Gerund vs Infinitive (V-ing và to-V)",
+      "pattern": "enjoy / avoid / finish + V-ing | decide / hope / plan + to-V",
+      "summary_vi": "Phân biệt động từ theo sau bởi danh động từ hay động từ nguyên mẫu có to",
+      "summary_en": "Choosing between V-ing and to-infinitive after specific verbs",
+      "explanation_vi": "Một số động từ luôn đi với V-ing (enjoy, suggest, avoid, keep), trong khi nhóm khác đi với to-V (decide, promise, afford, manage). Một vài động từ thay đổi nghĩa tùy dạng (remember, stop, try).",
+      "explanation_en": "Certain verbs require V-ing (enjoy, suggest, avoid, keep) while others take to-V (decide, promise, afford, manage). A few verbs change meaning depending on the form (remember, stop, try).",
+      "usage_notes_vi": "Sau giới từ luôn luôn dùng V-ing (ví dụ: interested in learning, look forward to meeting).",
+      "usage_notes_en": "Always use V-ing after a preposition (e.g., interested in learning, look forward to meeting).",
+      "examples": [
+        {
+          "sentence": "I enjoy reading short Japanese stories before sleep.",
+          "reading": "",
+          "meaning_vi": "Tôi thích đọc truyện ngắn tiếng Nhật trước khi ngủ.",
+          "meaning_en": "I enjoy reading short Japanese stories before sleep."
+        },
+        {
+          "sentence": "They decided to organize their cards by proficiency level.",
+          "reading": "",
+          "meaning_vi": "Họ đã quyết định sắp xếp thẻ theo trình độ.",
+          "meaning_en": "They decided to organize their cards by proficiency level."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_past_perfect",
+      "language": "EN",
+      "level": "B1",
+      "title": "Past Perfect (Thì quá khứ hoàn thành)",
+      "pattern": "S + had + V3/V-ed",
+      "summary_vi": "Hành động xảy ra và hoàn tất trước một thời điểm hoặc hành động khác trong quá khứ",
+      "summary_en": "An action completed before another past action or time",
+      "explanation_vi": "Dùng quá khứ hoàn thành để làm rõ trình tự thời gian giữa hai sự việc trong quá khứ: việc xảy ra trước chia had + V3, việc xảy ra sau chia quá khứ đơn.",
+      "explanation_en": "Clarifies the sequence of two past events: the earlier action uses had + V3 and the later action uses the past simple.",
+      "usage_notes_vi": "Thường đi cùng các liên từ như before, after, by the time, already.",
+      "usage_notes_en": "Commonly paired with before, after, by the time, and already.",
+      "examples": [
+        {
+          "sentence": "By the time we arrived at the station, the express train had already left.",
+          "reading": "",
+          "meaning_vi": "Khi chúng tôi đến nhà ga thì chuyến tàu tốc hành đã rời đi rồi.",
+          "meaning_en": "By the time we arrived at the station, the express train had already left."
+        },
+        {
+          "sentence": "She realized she had forgotten her notes at home.",
+          "reading": "",
+          "meaning_vi": "Cô ấy nhận ra mình đã quên sổ ghi chép ở nhà.",
+          "meaning_en": "She realized she had forgotten her notes at home."
+        }
+      ]
+    }
+  ]
+}

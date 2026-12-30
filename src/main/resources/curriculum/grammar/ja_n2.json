@@ -1,0 +1,278 @@
+{
+  "dataset_key": "senkoje_grammar_ja_n2",
+  "version": "1.0.0",
+  "language": "JA",
+  "level": "N2",
+  "points": [
+    {
+      "id": "ja_n2_ni_shite_wa",
+      "language": "JA",
+      "level": "N2",
+      "title": "〜にしては",
+      "pattern": "N / V(thể thông thường) + にしては",
+      "summary_vi": "So với ~ thì (khác với kỳ vọng thông thường)",
+      "summary_en": "For ~ / Considering ~ (contrary to typical expectation)",
+      "explanation_vi": "Đưa ra một tiêu chuẩn hoặc thân phận ở vế trước, rồi nêu nhận xét ở vế sau cho thấy thực tế vượt trội hoặc khác hẳn điều thường nghĩ.",
+      "explanation_en": "Sets a benchmark or identity in the first part, then states a result that differs from what is normally expected.",
+      "usage_notes_vi": "Khác với 〜わりに (có thể đi với tính từ và mức độ), 〜にしては chủ yếu đi với danh từ hoặc mệnh đề sự thật cụ thể.",
+      "usage_notes_en": "Unlike 〜わりに, 〜にしては mostly attaches to nouns or concrete factual clauses.",
+      "examples": [
+        {
+          "sentence": "初めて作ったにしては、とても美味しい。",
+          "reading": "はじめて つくったにしては、とても おいしい。",
+          "meaning_vi": "So với việc mới làm lần đầu thì món này rất ngon.",
+          "meaning_en": "For having made it for the first time, it is very delicious."
+        },
+        {
+          "sentence": "彼は日本に一年しか住んでいないにしては、日本語が上手だ。",
+          "reading": "かれは にほんに いちねんしか すんでいないにしては、にほんごが じょうずだ。",
+          "meaning_vi": "So với việc mới sống ở Nhật có một năm, tiếng Nhật của anh ấy rất giỏi.",
+          "meaning_en": "For someone who has only lived in Japan for a year, his Japanese is great."
+        }
+      ]
+    },
+    {
+      "id": "ja_n2_koto_wa_nai",
+      "language": "JA",
+      "level": "N2",
+      "title": "〜ことはない",
+      "pattern": "V(thể từ điển) + ことはない",
+      "summary_vi": "Không cần thiết phải làm ~",
+      "summary_en": "There is no need to ~",
+      "explanation_vi": "Khuyên nhủ hoặc trấn an rằng không cần thiết phải làm một hành động nào đó, thường mang sắc thái nhẹ nhàng động viên.",
+      "explanation_en": "Reassures or advises that there is no need to perform an action.",
+      "usage_notes_vi": "Phân biệt với 〜たことはない (chưa từng có kinh nghiệm làm gì).",
+      "usage_notes_en": "Do not confuse with 〜たことはない (have never experienced).",
+      "examples": [
+        {
+          "sentence": "まだ時間があるから、そんなに急ぐことはないよ。",
+          "reading": "まだ じかんが あるから、そんなに いそぐことは ないよ。",
+          "meaning_vi": "Vẫn còn thời gian nên không cần phải vội thế đâu.",
+          "meaning_en": "There is still time, so there is no need to rush like that."
+        },
+        {
+          "sentence": "結果はもう出たから、心配することはない。",
+          "reading": "けっかは もう でたから、しんぱいすることは ない。",
+          "meaning_vi": "Kết quả đã có rồi nên không cần lo lắng đâu.",
+          "meaning_en": "The result is already out, so there is no need to worry."
+        }
+      ]
+    },
+    {
+      "id": "ja_n2_ni_tsurete",
+      "language": "JA",
+      "level": "N2",
+      "title": "〜につれて",
+      "pattern": "V(thể từ điển) / N + につれて",
+      "summary_vi": "Cùng với việc ~ thì ~ (biến đổi theo một chiều)",
+      "summary_en": "As ~, ~ (parallel gradual change)",
+      "explanation_vi": "Diễn tả khi yếu tố ở vế trước thay đổi dần theo một hướng thì yếu tố ở vế sau cũng biến đổi tương ứng theo thời gian.",
+      "explanation_en": "Expresses that as one factor gradually changes in one direction, another factor changes alongside it.",
+      "usage_notes_vi": "Không dùng cho hành động mang tính ý chí, mệnh lệnh hay yêu cầu ở vế sau.",
+      "usage_notes_en": "The second clause cannot express personal volition, commands, or requests.",
+      "examples": [
+        {
+          "sentence": "年を取るにつれて、時間の流れが早く感じる。",
+          "reading": "としを とるにつれて、じかんの ながれが はやく かんじる。",
+          "meaning_vi": "Càng lớn tuổi, ta càng cảm thấy thời gian trôi nhanh hơn.",
+          "meaning_en": "As one grows older, time feels like it passes faster."
+        },
+        {
+          "sentence": "技術の発展につれて、生活は便利になった。",
+          "reading": "ぎじゅつの はってんにつれて、せいかつは べんりに なった。",
+          "meaning_vi": "Cùng với sự phát triển của công nghệ, cuộc sống trở nên tiện lợi hơn.",
+          "meaning_en": "As technology developed, life became more convenient."
+        }
+      ]
+    },
+    {
+      "id": "ja_n2_ni_kagiru",
+      "language": "JA",
+      "level": "N2",
+      "title": "〜に限る",
+      "pattern": "N / V(thể từ điển / thể ない) + に限る",
+      "summary_vi": "~ là tốt nhất / Không gì bằng ~",
+      "summary_en": "Nothing beats ~ / ~ is the best choice",
+      "explanation_vi": "Đưa ra nhận định chủ quan mạnh mẽ của người nói rằng một lựa chọn hay phương pháp nào đó là tối ưu nhất trong hoàn cảnh nhất định.",
+      "explanation_en": "Expresses the speaker's strong subjective opinion that a certain choice or method is the very best.",
+      "usage_notes_vi": "Phân biệt với 〜に限らず (không chỉ giới hạn ở ~) và 〜に限って (riêng lúc/riêng người ~).",
+      "usage_notes_en": "Distinguish from 〜に限らず (not limited to) and 〜に限って (of all times/people).",
+      "examples": [
+        {
+          "sentence": "暑い夏は冷たいスイカに限る。",
+          "reading": "あつい なつは つめたい スイカに かぎる。",
+          "meaning_vi": "Mùa hè nóng bức thì không gì bằng dưa hấu mát lạnh.",
+          "meaning_en": "In the hot summer, nothing beats cold watermelon."
+        },
+        {
+          "sentence": "疲れたときは早く寝るに限ります。",
+          "reading": "つかれた ときは はやく ねるに かぎります。",
+          "meaning_vi": "Lúc mệt mỏi thì đi ngủ sớm là tốt nhất.",
+          "meaning_en": "When you are tired, going to bed early is the best thing to do."
+        }
+      ]
+    },
+    {
+      "id": "ja_n2_mono_da",
+      "language": "JA",
+      "level": "N2",
+      "title": "〜ものだ (Bản chất / Hồi tưởng)",
+      "pattern": "Thể thông thường + ものだ",
+      "summary_vi": "Vốn dĩ là ~ / Thường hay ~ (trong quá khứ)",
+      "summary_en": "Naturally ~ (general truth) / Used to ~ (nostalgia)",
+      "explanation_vi": "Có hai cách dùng trọng tâm ở N2: nêu chân lý phổ quát / đạo lý tự nhiên (với hiện tại), hoặc hồi tưởng một thói quen xa xưa (với thể た + ものだ).",
+      "explanation_en": "Has two core N2 uses: stating a universal truth or social norm (non-past), or reminiscing about a past habit (ta-form + ものだ).",
+      "usage_notes_vi": "Dạng phủ định khuyên răn là 〜ものではない (không nên làm ~ theo lẽ thường).",
+      "usage_notes_en": "The negative 〜ものではない expresses a general moral admonition (one should not ~).",
+      "examples": [
+        {
+          "sentence": "子供のころ、よく川で泳いだものだ。",
+          "reading": "こどもの ころ、よく かわで およいだものだ。",
+          "meaning_vi": "Hồi nhỏ tôi thường hay bơi ở sông.",
+          "meaning_en": "When I was a child, I used to swim in the river often."
+        },
+        {
+          "sentence": "人の悪口は言うものではない。",
+          "reading": "ひとの わるぐちは いうものではない。",
+          "meaning_vi": "Không nên nói xấu người khác.",
+          "meaning_en": "One should not speak ill of others."
+        }
+      ]
+    },
+    {
+      "id": "ja_n2_zaru_wo_enai",
+      "language": "JA",
+      "level": "N2",
+      "title": "〜ざるを得ない",
+      "pattern": "V(thể ない bỏ ない) + ざるを得ない (する -> せざるを得ない)",
+      "summary_vi": "Đành phải làm ~ / Bất đắc dĩ phải ~",
+      "summary_en": "Cannot help but ~ / Have no choice but to ~",
+      "explanation_vi": "Diễn tả tình huống dù bản thân không mong muốn nhưng vì hoàn cảnh bắt buộc nên không còn lựa chọn nào khác ngoài việc phải làm.",
+      "explanation_en": "Expresses that although one does not want to, circumstances leave no choice but to do something.",
+      "usage_notes_vi": "Động từ する chia đặc biệt thành せざるを得ない. Đây là cấu trúc mang sắc thái văn viết hoặc trang trọng.",
+      "usage_notes_en": "The verb する irregularly becomes せざるを得ない. This structure has a formal or written tone.",
+      "examples": [
+        {
+          "sentence": "大雪のため、イベントを延期せざるを得なかった。",
+          "reading": "おおゆきの ため、イベントを えんきせざるを えなかった。",
+          "meaning_vi": "Vì tuyết rơi dày nên đành phải hoãn sự kiện.",
+          "meaning_en": "Due to heavy snow, we had no choice but to postpone the event."
+        },
+        {
+          "sentence": "予算が足りないので、計画を見直さざるを得ない。",
+          "reading": "よさんが たりないので、けいかくを みなおさざるを えない。",
+          "meaning_vi": "Vì thiếu ngân sách nên bất đắc dĩ phải xem xét lại kế hoạch.",
+          "meaning_en": "Since the budget is insufficient, we have no choice but to revise the plan."
+        }
+      ]
+    },
+    {
+      "id": "ja_n2_koto_kara",
+      "language": "JA",
+      "level": "N2",
+      "title": "〜ことから",
+      "pattern": "Thể thông thường (N である) + ことから",
+      "summary_vi": "Từ việc ~ nên ~ (căn cứ đặt tên, suy luận)",
+      "summary_en": "From the fact that ~ (basis for naming or inference)",
+      "explanation_vi": "Nêu ra một đặc điểm hoặc sự kiện cụ thể làm cơ sở để đặt tên, phán đoán hoặc suy luận ra kết quả ở vế sau.",
+      "explanation_en": "Cites a specific fact or feature as the basis for a name, judgment, or conclusion.",
+      "usage_notes_vi": "Rất thường gặp trong văn giải thích, báo chí và bài đọc hiểu JLPT N2.",
+      "usage_notes_en": "Very common in explanatory prose, news articles, and JLPT N2 reading passages.",
+      "examples": [
+        {
+          "sentence": "形が似ていることから、この島は亀島と呼ばれている。",
+          "reading": "かたちが にていることから、この しまは かめじまと よばれている。",
+          "meaning_vi": "Từ việc có hình dáng giống nhau nên hòn đảo này được gọi là đảo Rùa.",
+          "meaning_en": "From its similar shape, this island is called Turtle Island."
+        },
+        {
+          "sentence": "道が濡れていることから、昨夜雨が降ったと分かる。",
+          "reading": "みちが ぬれていることから、さくや あめが ふったと わかる。",
+          "meaning_vi": "Từ việc mặt đường bị ướt có thể biết đêm qua trời đã mưa.",
+          "meaning_en": "From the wet road, we can tell it rained last night."
+        }
+      ]
+    },
+    {
+      "id": "ja_n2_ni_motozuite",
+      "language": "JA",
+      "level": "N2",
+      "title": "〜に基づいて",
+      "pattern": "N + に基づいて / に基づく + N",
+      "summary_vi": "Dựa trên ~ / Căn cứ vào ~",
+      "summary_en": "Based on ~ / Grounded in ~",
+      "explanation_vi": "Diễn tả việc xây dựng kế hoạch, đưa ra phán quyết hoặc sáng tác dựa trên một nền tảng xác thực như số liệu, sự thật, kinh nghiệm hay luật định.",
+      "explanation_en": "Indicates that a plan, judgment, or creation is founded on verified data, facts, experience, or regulations.",
+      "usage_notes_vi": "Khi đứng trước danh từ, dùng dạng 〜に基づく + N (ví dụ: 実話に基づく映画).",
+      "usage_notes_en": "Before a noun, use 〜に基づく + N (e.g., 実話に基づく映画).",
+      "examples": [
+        {
+          "sentence": "調査データに基づいて報告書を作成した。",
+          "reading": "ちょうさデータに もとづいて ほうこくしょを さくせいした。",
+          "meaning_vi": "Tôi đã lập báo cáo dựa trên dữ liệu khảo sát.",
+          "meaning_en": "I prepared the report based on survey data."
+        },
+        {
+          "sentence": "この小説は実際の経験に基づいている。",
+          "reading": "この しょうせつは じっさいの けいけんに もとづいている。",
+          "meaning_vi": "Cuốn tiểu thuyết này dựa trên trải nghiệm có thật.",
+          "meaning_en": "This novel is based on real experience."
+        }
+      ]
+    },
+    {
+      "id": "ja_n2_kara_to_itte",
+      "language": "JA",
+      "level": "N2",
+      "title": "〜からといって",
+      "pattern": "Thể thông thường + からといって ... ない",
+      "summary_vi": "Dù nói là ~ nhưng cũng không hẳn ~",
+      "summary_en": "Just because ~ does not mean ~",
+      "explanation_vi": "Thừa nhận lý do ở vế trước nhưng bác bỏ kết luận quá vội vàng ở vế sau. Vế sau gần như luôn kết hợp với dạng phủ định như 〜わけではない, 〜とは限らない.",
+      "explanation_en": "Acknowledges the reason in the first clause while rejecting an overgeneralized conclusion in the second, which almost always ends in a negative.",
+      "usage_notes_vi": "Rất hay kết hợp thành cặp 〜からといって、〜とは限らない.",
+      "usage_notes_en": "Frequently paired with 〜とは限らない or 〜わけではない in the second clause.",
+      "examples": [
+        {
+          "sentence": "忙しいからといって、食事を抜いてはいけない。",
+          "reading": "いそがしいからといって、しょくじを ぬいては いけない。",
+          "meaning_vi": "Dù có bận rộn đi nữa cũng không được bỏ bữa.",
+          "meaning_en": "Just because you are busy does not mean you can skip meals."
+        },
+        {
+          "sentence": "お金があるからといって、幸せだとは限らない。",
+          "reading": "おかねが あるからといって、しあわせだとは かぎらない。",
+          "meaning_vi": "Không phải cứ có tiền là nhất định sẽ hạnh phúc.",
+          "meaning_en": "Just because someone has money does not necessarily mean they are happy."
+        }
+      ]
+    },
+    {
+      "id": "ja_n2_ue_de",
+      "language": "JA",
+      "level": "N2",
+      "title": "〜上で",
+      "pattern": "V(thể た) / N の + 上で",
+      "summary_vi": "Sau khi đã làm ~ rồi mới ~ / Xét trên phương diện ~",
+      "summary_en": "After doing ~ / Upon doing ~ / In terms of ~",
+      "explanation_vi": "Khi đi với V(thể た), chỉ một bước chuẩn bị cần thiết phải hoàn thành trước khi tiến hành hành động tiếp theo. Khi đi với V(từ điển), mang nghĩa 'trong quá trình / xét về mặt'.",
+      "explanation_en": "With V(ta-form), indicates a necessary prerequisite completed before the next step. With V(dictionary form), means 'in the course of / in terms of'.",
+      "usage_notes_vi": "Vế trước và vế sau thường do cùng một chủ thể thực hiện một cách có chủ đích.",
+      "usage_notes_en": "Both clauses are usually carried out deliberately by the same agent.",
+      "examples": [
+        {
+          "sentence": "契約書をよく読んだ上で署名してください。",
+          "reading": "けいやくしょを よく よんだ うえで しょめいしてください。",
+          "meaning_vi": "Hãy ký tên sau khi đã đọc kỹ bản hợp đồng.",
+          "meaning_en": "Please sign after reading the contract carefully."
+        },
+        {
+          "sentence": "みんなで相談した上で決定します。",
+          "reading": "みんなで そうだんした うえで けっていします。",
+          "meaning_vi": "Chúng tôi sẽ quyết định sau khi thảo luận cùng mọi người.",
+          "meaning_en": "We will decide after consulting with everyone."
+        }
+      ]
+    }
+  ]
+}

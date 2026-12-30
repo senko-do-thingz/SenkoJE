@@ -1,0 +1,278 @@
+{
+  "dataset_key": "senkoje_grammar_ja_n3",
+  "version": "1.0.0",
+  "language": "JA",
+  "level": "N3",
+  "points": [
+    {
+      "id": "ja_n3_tame_ni",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜ために",
+      "pattern": "V(thể từ điển) / N の + ために",
+      "summary_vi": "Để ~ (mục đích) / Vì ~ (nguyên nhân)",
+      "summary_en": "In order to ~ (purpose) / Because of ~ (cause)",
+      "explanation_vi": "Khi đi với động từ mang ý chí, 〜ために chỉ mục đích rõ ràng (cùng chủ ngữ ở hai vế). Khi đi với danh từ hoặc thể quá khứ, mẫu này còn có thể chỉ nguyên nhân.",
+      "explanation_en": "With volitional verbs, 〜ために expresses a clear purpose (same subject in both clauses). With nouns or past tense, it can also indicate a cause.",
+      "usage_notes_vi": "Khác với 〜ように (dùng cho động từ không có ý chí hoặc thể khả năng), 〜ために đi với động từ có chủ ý.",
+      "usage_notes_en": "Unlike 〜ように (used with non-volitional or potential verbs), 〜ために pairs with volitional verbs.",
+      "examples": [
+        {
+          "sentence": "日本へ留学するために貯金しています。",
+          "reading": "にほんへ りゅうがくするために ちょきんしています。",
+          "meaning_vi": "Tôi đang tiết kiệm tiền để đi du học Nhật Bản.",
+          "meaning_en": "I am saving money in order to study abroad in Japan."
+        },
+        {
+          "sentence": "家族のために毎日頑張っています。",
+          "reading": "かぞくのために まいにち がんばっています。",
+          "meaning_vi": "Tôi cố gắng mỗi ngày vì gia đình.",
+          "meaning_en": "I work hard every day for my family."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_wake_dewa_nai",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜わけではない",
+      "pattern": "Thể thông thường (N の / Aな + な) + わけではない",
+      "summary_vi": "Không hẳn là ~ / Không có nghĩa là ~",
+      "summary_en": "It does not mean that ~ / Not necessarily ~",
+      "explanation_vi": "Dùng để phủ định một phần hoặc đính chính một sự suy diễn quá mức của người nghe, làm giảm sắc thái phủ định tuyệt đối.",
+      "explanation_en": "Used to partially negate a statement or correct an assumption without making an absolute denial.",
+      "usage_notes_vi": "Trong hội thoại lịch sự, dùng 〜わけではありません.",
+      "usage_notes_en": "In polite conversation, use 〜わけではありません.",
+      "examples": [
+        {
+          "sentence": "日本料理が嫌いなわけではありません。",
+          "reading": "にほんりょうりが きらいなわけでは ありません。",
+          "meaning_vi": "Không hẳn là tôi ghét món ăn Nhật Bản đâu.",
+          "meaning_en": "It is not that I dislike Japanese food."
+        },
+        {
+          "sentence": "高いからといって、必ずいいわけではない。",
+          "reading": "たかいからといって、かならず いいわけではない。",
+          "meaning_vi": "Không phải cứ đắt là nhất định tốt.",
+          "meaning_en": "Just because it is expensive does not necessarily mean it is good."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_koto_ni_suru",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜ことにする",
+      "pattern": "V(thể từ điển / thể ない) + ことにする",
+      "summary_vi": "Quyết định làm ~ (quyết định chủ quan)",
+      "summary_en": "Decide to do ~ (personal decision)",
+      "explanation_vi": "Diễn tả quyết định xuất phát từ ý chí của chính người nói. Khi chia ở dạng 〜ことにしている, mẫu này chỉ một thói quen hay nguyên tắc tự đặt ra.",
+      "explanation_en": "Expresses a decision made by the speaker's own will. In the form 〜ことにしている, it expresses a personal habit or rule.",
+      "usage_notes_vi": "Phân biệt với 〜ことになる (quyết định do hoàn cảnh hoặc người khác định đoạt).",
+      "usage_notes_en": "Contrast with 〜ことになる, which indicates a decision made externally or by circumstances.",
+      "examples": [
+        {
+          "sentence": "明日から毎日三十分走ることにしました。",
+          "reading": "あしたから まいにち さんじゅっぷん はしることに しました。",
+          "meaning_vi": "Tôi đã quyết định từ ngày mai sẽ chạy bộ 30 phút mỗi ngày.",
+          "meaning_en": "I decided to run for 30 minutes every day starting tomorrow."
+        },
+        {
+          "sentence": "健康のため、夜は甘いものを食べないことにしている。",
+          "reading": "けんこうのため、よるは あまいものを たべないことに している。",
+          "meaning_vi": "Vì sức khỏe, tôi đặt nguyên tắc không ăn đồ ngọt vào buổi tối.",
+          "meaning_en": "For my health, I make it a rule not to eat sweets at night."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_koto_ni_naru",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜ことになる",
+      "pattern": "V(thể từ điển / thể ない) + ことになる",
+      "summary_vi": "Được quyết định là ~ (quyết định khách quan, quy định)",
+      "summary_en": "It has been decided that ~ (external decision or rule)",
+      "explanation_vi": "Diễn tả một kết quả hoặc quyết định được đưa ra bởi tổ chức, tập thể hoặc hoàn cảnh bên ngoài, không nhấn mạnh ý chí cá nhân.",
+      "explanation_en": "Expresses a decision or arrangement made by an organization, group, or external circumstances rather than personal will.",
+      "usage_notes_vi": "Dạng 〜ことになっている dùng để nêu quy định hoặc lịch trình đã định sẵn.",
+      "usage_notes_en": "The form 〜ことになっている states an established rule or fixed schedule.",
+      "examples": [
+        {
+          "sentence": "来月から大阪支店で働くことになりました。",
+          "reading": "らいげつから おおさかしてんで はたらくことに なりました。",
+          "meaning_vi": "Đã có quyết định là từ tháng sau tôi sẽ làm việc ở chi nhánh Osaka.",
+          "meaning_en": "It has been decided that I will work at the Osaka branch from next month."
+        },
+        {
+          "sentence": "この部屋では靴を脱ぐことになっています。",
+          "reading": "この へやでは くつを ぬぐことに なっています。",
+          "meaning_vi": "Quy định là phải cởi giày trong căn phòng này.",
+          "meaning_en": "You are supposed to take off your shoes in this room."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_ba_hodo",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜ば〜ほど",
+      "pattern": "V(thể điều kiện ば) + V(từ điển) + ほど / Aい(ければ) + Aい + ほど",
+      "summary_vi": "Càng ~ càng ~",
+      "summary_en": "The more ~, the more ~",
+      "explanation_vi": "Diễn tả mức độ thay đổi tỉ lệ thuận giữa hai vế: khi mức độ ở vế trước tăng lên thì kết quả ở vế sau cũng tăng hoặc giảm tương ứng.",
+      "explanation_en": "Expresses a proportional relationship: as the condition in the first clause increases, the outcome in the second changes accordingly.",
+      "usage_notes_vi": "Trong hội thoại có thể lược bỏ vế điều kiện ば đầu tiên (ví dụ: 練習するほど上手になる).",
+      "usage_notes_en": "The initial ば clause can sometimes be omitted in casual usage (e.g., 練習するほど上手になる).",
+      "examples": [
+        {
+          "sentence": "日本語は勉強すれば勉強するほど面白くなります。",
+          "reading": "にほんごは べんきょうすれば べんきょうするほど おもしろくなります。",
+          "meaning_vi": "Tiếng Nhật càng học càng thấy thú vị.",
+          "meaning_en": "The more you study Japanese, the more interesting it becomes."
+        },
+        {
+          "sentence": "部屋は広ければ広いほどいいです。",
+          "reading": "へやは ひろければ ひろいほど いいです。",
+          "meaning_vi": "Phòng càng rộng thì càng tốt.",
+          "meaning_en": "The bigger the room, the better."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_okage_de",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜おかげで",
+      "pattern": "Thể thông thường (N の / Aな + な) + おかげで",
+      "summary_vi": "Nhờ có ~ mà ~ (kết quả tích cực)",
+      "summary_en": "Thanks to ~ (positive outcome)",
+      "explanation_vi": "Diễn tả nguyên nhân dẫn đến một kết quả tốt đẹp, mang hàm ý biết ơn đối với người hoặc sự việc đã giúp ích.",
+      "explanation_en": "Expresses a cause that led to a positive result, carrying a nuance of gratitude.",
+      "usage_notes_vi": "Tránh dùng cho kết quả tiêu cực (khi có kết quả xấu, dùng 〜せいで); chỉ dùng cho kết quả xấu khi mang ý mỉa mai.",
+      "usage_notes_en": "Use 〜せいで for negative results; 〜おかげで is only used for bad outcomes sarcastically.",
+      "examples": [
+        {
+          "sentence": "先生のおかげで試験に合格しました。",
+          "reading": "せんせいの おかげで しけんに ごうかくしました。",
+          "meaning_vi": "Nhờ có thầy/cô mà tôi đã đỗ kỳ thi.",
+          "meaning_en": "Thanks to my teacher, I passed the exam."
+        },
+        {
+          "sentence": "毎日復習したおかげで、単語を忘れにくくなった。",
+          "reading": "まいにち ふくしゅうした おかげで、たんごを わすれにくくなった。",
+          "meaning_vi": "Nhờ ôn tập mỗi ngày mà tôi ít quên từ vựng hơn.",
+          "meaning_en": "Thanks to reviewing every day, I forget vocabulary much less."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_sei_de",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜せいで",
+      "pattern": "Thể thông thường (N の / Aな + な) + せいで",
+      "summary_vi": "Tại vì ~ nên ~ (kết quả tiêu cực)",
+      "summary_en": "Because of ~ / Due to ~ (negative outcome)",
+      "explanation_vi": "Chỉ nguyên nhân gây ra một kết quả không mong muốn, thể hiện sự phàn nàn, đổ lỗi hoặc tiếc nuối.",
+      "explanation_en": "Indicates the cause of an undesirable result, often carrying a nuance of blame or regret.",
+      "usage_notes_vi": "Khi kết thúc câu bằng nguyên nhân, dùng 〜せいだ / 〜せいです.",
+      "usage_notes_en": "When ending the sentence with the cause, use 〜せいだ or 〜せいです.",
+      "examples": [
+        {
+          "sentence": "寝不足のせいで、授業に集中できなかった。",
+          "reading": "ねぶそくの せいで、じゅぎょうに しゅうちゅうできなかった。",
+          "meaning_vi": "Vì thiếu ngủ nên tôi không thể tập trung vào bài giảng.",
+          "meaning_en": "Because of lack of sleep, I could not concentrate in class."
+        },
+        {
+          "sentence": "台風が来たせいで、旅行が中止になった。",
+          "reading": "たいふうが きた せいで、りょこうが ちゅうしに なった。",
+          "meaning_vi": "Tại cơn bão kéo đến nên chuyến du lịch đã bị hủy.",
+          "meaning_en": "Because a typhoon arrived, the trip was canceled."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_toori_ni",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜とおりに",
+      "pattern": "V(từ điển / thể た) + とおりに / N の + とおりに",
+      "summary_vi": "Đúng như ~ / Theo đúng ~",
+      "summary_en": "Just as ~ / In the exact way ~",
+      "explanation_vi": "Diễn tả việc thực hiện hành động hoặc sự việc diễn ra trùng khớp hoàn toàn với một chỉ dẫn, dự đoán hoặc khuôn mẫu đã có.",
+      "explanation_en": "Indicates doing something or something happening exactly according to instructions, expectations, or a model.",
+      "usage_notes_vi": "Khi nối trực tiếp sau danh từ không có の, âm đầu bị biến âm thành 〜どおりに (ví dụ: 予定どおりに).",
+      "usage_notes_en": "When attached directly to a noun without の, it voices to 〜どおりに (e.g., 予定どおりに).",
+      "examples": [
+        {
+          "sentence": "説明書のとおりに組み立ててください。",
+          "reading": "せつめいしょの とおりに くみたててください。",
+          "meaning_vi": "Hãy lắp ráp theo đúng sách hướng dẫn.",
+          "meaning_en": "Please assemble it exactly according to the manual."
+        },
+        {
+          "sentence": "私が言ったとおりにやってみましょう。",
+          "reading": "わたしが いった とおりに やってみましょう。",
+          "meaning_vi": "Hãy thử làm theo đúng những gì tôi nói.",
+          "meaning_en": "Let's try doing it just as I said."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_ni_taishite",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜に対して",
+      "pattern": "N + に対して / に対する + N",
+      "summary_vi": "Đối với ~ / Trái ngược với ~",
+      "summary_en": "Toward ~ / Regarding ~ / In contrast to ~",
+      "explanation_vi": "Dùng để chỉ đối tượng hướng tới của thái độ, hành động hoặc cảm xúc. Ngoài ra còn dùng để so sánh sự tương phản giữa hai đối tượng.",
+      "explanation_en": "Marks the target of an attitude, action, or emotion. It can also contrast two opposing facts or situations.",
+      "usage_notes_vi": "Khi bổ nghĩa cho danh từ phía sau, đổi thành 〜に対する + N (ví dụ: 質問に対する答え).",
+      "usage_notes_en": "Before a noun, change to 〜に対する + N (e.g., 質問に対する答え).",
+      "examples": [
+        {
+          "sentence": "お客様に対して丁寧な言葉を使います。",
+          "reading": "おきゃくさまに たいして ていねいな ことばを つかいます。",
+          "meaning_vi": "Sử dụng ngôn từ lịch sự đối với khách hàng.",
+          "meaning_en": "Use polite language toward customers."
+        },
+        {
+          "sentence": "兄は静かなのに対して、弟はとても明るい。",
+          "reading": "あには しずかなのに たいして、おとうとは とても あかるい。",
+          "meaning_vi": "Trái ngược với người anh trầm tính, người em rất hoạt bát.",
+          "meaning_en": "In contrast to my quiet older brother, my younger brother is very cheerful."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_you_to_suru",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜ようとする",
+      "pattern": "V(thể ý chí よう) + とする",
+      "summary_vi": "Định làm ~ / Cố gắng làm ~ / Sắp sửa ~",
+      "summary_en": "Try to do ~ / Be about to do ~",
+      "explanation_vi": "Diễn tả nỗ lực thực hiện hành động ngay tại thời điểm đó hoặc khoảnh khắc ngay trước khi hành động xảy ra.",
+      "explanation_en": "Expresses attempting an action or being on the verge of doing something.",
+      "usage_notes_vi": "Khi đi với phủ định 〜ようとしない, mẫu này nhấn mạnh ai đó hoàn toàn không chịu cố gắng làm gì.",
+      "usage_notes_en": "In the negative 〜ようとしない, it emphasizes refusing to even try.",
+      "examples": [
+        {
+          "sentence": "家を出ようとしたとき、電話が鳴った。",
+          "reading": "いえを でようとした とき、でんわが なった。",
+          "meaning_vi": "Đúng lúc tôi định ra khỏi nhà thì điện thoại reo.",
+          "meaning_en": "Just as I was about to leave the house, the phone rang."
+        },
+        {
+          "sentence": "彼は何度失敗しても諦めようとしなかった。",
+          "reading": "かれは なんど しっぱいしても あきらめようと しなかった。",
+          "meaning_vi": "Dù thất bại bao nhiêu lần anh ấy cũng không chịu bỏ cuộc.",
+          "meaning_en": "No matter how many times he failed, he refused to give up."
+        }
+      ]
+    }
+  ]
+}

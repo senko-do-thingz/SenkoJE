@@ -1,0 +1,224 @@
+{
+  "dataset_key": "senkoje_grammar_en_b2",
+  "version": "1.0.0",
+  "language": "EN",
+  "level": "B2",
+  "points": [
+    {
+      "id": "en_b2_third_conditional",
+      "language": "EN",
+      "level": "B2",
+      "title": "Third Conditional (Câu điều kiện loại 3)",
+      "pattern": "If + S + had + V3, S + would / could + have + V3",
+      "summary_vi": "Giả thiết trái với sự thật đã xảy ra trong quá khứ",
+      "summary_en": "Hypothetical past conditions and imagined past results",
+      "explanation_vi": "Dùng để bày tỏ sự tiếc nuối hoặc phân tích kết quả khác đi nếu một sự kiện trong quá khứ đã diễn ra khác.",
+      "explanation_en": "Expresses regret or imagines how a past outcome would have differed under another past condition.",
+      "usage_notes_vi": "Trong văn viết trang trọng có thể đảo ngữ bỏ If: Had I known earlier, I would have helped.",
+      "usage_notes_en": "In formal writing, invert and omit If: Had I known earlier, I would have helped.",
+      "examples": [
+        {
+          "sentence": "If I had reviewed those Kanji earlier, I would have passed the quiz easily.",
+          "reading": "",
+          "meaning_vi": "Nếu tôi ôn những chữ Kanji đó sớm hơn, tôi đã vượt qua bài kiểm tra một cách dễ dàng.",
+          "meaning_en": "If I had reviewed those Kanji earlier, I would have passed the quiz easily."
+        },
+        {
+          "sentence": "They would have caught the flight if the traffic had not been so heavy.",
+          "reading": "",
+          "meaning_vi": "Họ đã kịp chuyến bay nếu giao thông không quá đông đúc.",
+          "meaning_en": "They would have caught the flight if the traffic had not been so heavy."
+        }
+      ]
+    },
+    {
+      "id": "en_b2_mixed_conditionals",
+      "language": "EN",
+      "level": "B2",
+      "title": "Mixed Conditionals (Câu điều kiện hỗn hợp)",
+      "pattern": "If + S + had + V3, S + would + V (quá khứ ảnh hưởng hiện tại)",
+      "summary_vi": "Kết hợp điều kiện quá khứ với kết quả ở hiện tại (hoặc ngược lại)",
+      "summary_en": "Combining a past condition with a present result (or vice versa)",
+      "explanation_vi": "Mẫu phổ biến nhất nối một hành động giả định trong quá khứ (loại 3) với hệ quả kéo dài đến tận hiện tại (loại 2).",
+      "explanation_en": "Most commonly links an unreal past condition (3rd conditional) to an ongoing present consequence (2nd conditional).",
+      "usage_notes_vi": "Kiểm tra trạng từ thời gian như now, today ở mệnh đề chính để nhận diện điều kiện hỗn hợp.",
+      "usage_notes_en": "Look for present time markers like now or today in the main clause to identify a mixed conditional.",
+      "examples": [
+        {
+          "sentence": "If she had accepted that job in Tokyo, she would be living in Japan now.",
+          "reading": "",
+          "meaning_vi": "Nếu cô ấy nhận công việc đó ở Tokyo, thì giờ này cô ấy đang sống ở Nhật rồi.",
+          "meaning_en": "If she had accepted that job in Tokyo, she would be living in Japan now."
+        },
+        {
+          "sentence": "If I spoke fluent Japanese, I would have applied for that scholarship last year.",
+          "reading": "",
+          "meaning_vi": "Nếu tôi nói tiếng Nhật trôi chảy, năm ngoái tôi đã nộp đơn xin học bổng đó rồi.",
+          "meaning_en": "If I spoke fluent Japanese, I would have applied for that scholarship last year."
+        }
+      ]
+    },
+    {
+      "id": "en_b2_modals_of_deduction",
+      "language": "EN",
+      "level": "B2",
+      "title": "Modals of Deduction (Suy luận logic)",
+      "pattern": "must / might / could / can't + V (hiện tại) | + have + V3 (quá khứ)",
+      "summary_vi": "Đưa ra phán đoán có mức độ chắc chắn khác nhau dựa trên bằng chứng",
+      "summary_en": "Drawing logical conclusions with varying certainty based on evidence",
+      "explanation_vi": "Dùng must (chắc chắn là), might/could (có thể là), can't (chắc chắn không phải là) để suy luận về hiện tại hoặc quá khứ (+ have + V3).",
+      "explanation_en": "Use must (near certainty), might/could (possibility), and can't (impossibility) to deduce present or past facts (+ have + V3).",
+      "usage_notes_vi": "Không dùng mustn't để phủ định suy luận; luôn dùng can't (He can't be at home, không dùng He mustn't be at home).",
+      "usage_notes_en": "Never use mustn't for negative deduction; always use can't (He can't be at home, not He mustn't be at home).",
+      "examples": [
+        {
+          "sentence": "The lights are off, so everyone must have gone home.",
+          "reading": "",
+          "meaning_vi": "Đèn đã tắt hết, vậy nên chắc chắn mọi người đã về nhà rồi.",
+          "meaning_en": "The lights are off, so everyone must have gone home."
+        },
+        {
+          "sentence": "That can't be the right reading; the Kanji has a different stroke count.",
+          "reading": "",
+          "meaning_vi": "Đó chắc chắn không thể là cách đọc đúng; chữ Kanji này có số nét khác.",
+          "meaning_en": "That can't be the right reading; the Kanji has a different stroke count."
+        }
+      ]
+    },
+    {
+      "id": "en_b2_wish_if_only",
+      "language": "EN",
+      "level": "B2",
+      "title": "Wish / If only (Câu ước và sự tiếc nuối)",
+      "pattern": "wish + V2/were (hiện tại) | wish + had + V3 (quá khứ) | wish + would + V (phàn nàn)",
+      "summary_vi": "Bày tỏ mong ước trái với hiện tại, tiếc nuối quá khứ hoặc mong sự thay đổi",
+      "summary_en": "Expressing present wishes, past regrets, or desire for change",
+      "explanation_vi": "Sau wish / If only, lùi một thì so với thực tế: quá khứ đơn cho ước muốn hiện tại, quá khứ hoàn thành cho tiếc nuối quá khứ, và would + V khi mong ai đó/điều gì thay đổi.",
+      "explanation_en": "After wish / If only, backshift one tense: past simple for present wishes, past perfect for past regrets, and would + V to express annoyance or desire for change.",
+      "usage_notes_vi": "If only mang sắc thái cảm xúc mạnh hơn wish.",
+      "usage_notes_en": "If only carries stronger emotional emphasis than wish.",
+      "examples": [
+        {
+          "sentence": "I wish I had more time to practice listening every morning.",
+          "reading": "",
+          "meaning_vi": "Tôi ước mình có nhiều thời gian hơn để luyện nghe mỗi sáng.",
+          "meaning_en": "I wish I had more time to practice listening every morning."
+        },
+        {
+          "sentence": "If only I had backed up my notes before reinstalling the system.",
+          "reading": "",
+          "meaning_vi": "Giá như tôi đã sao lưu ghi chú trước khi cài lại hệ thống.",
+          "meaning_en": "If only I had backed up my notes before reinstalling the system."
+        }
+      ]
+    },
+    {
+      "id": "en_b2_non_defining_relative",
+      "language": "EN",
+      "level": "B2",
+      "title": "Non-defining Relative Clauses (Mệnh đề quan hệ không xác định)",
+      "pattern": "N, who / which / whose ..., V",
+      "summary_vi": "Bổ sung thông tin giải thích thêm cho danh từ đã xác định sẵn",
+      "summary_en": "Adds extra non-essential information separated by commas",
+      "explanation_vi": "Đặt giữa hai dấu phẩy để cung cấp thông tin phụ cho danh từ riêng hoặc danh từ đã xác định. Có thể bỏ mệnh đề này mà câu vẫn đầy đủ nghĩa.",
+      "explanation_en": "Set off by commas to add supplementary information to an already identified noun. The main sentence remains complete without it.",
+      "usage_notes_vi": "Tuyệt đối không dùng 'that' và không được lược bỏ đại từ quan hệ trong mệnh đề không xác định.",
+      "usage_notes_en": "Never use 'that' and never omit the relative pronoun in a non-defining relative clause.",
+      "examples": [
+        {
+          "sentence": "Kyoto, which used to be Japan's imperial capital, is famous for its temples.",
+          "reading": "",
+          "meaning_vi": "Kyoto, nơi từng là cố đô của Nhật Bản, nổi tiếng với các ngôi chùa.",
+          "meaning_en": "Kyoto, which used to be Japan's imperial capital, is famous for its temples."
+        },
+        {
+          "sentence": "FSRS-6, which adapts to your memory curve, schedules reviews efficiently.",
+          "reading": "",
+          "meaning_vi": "FSRS-6, thuật toán thích ứng với đường cong trí nhớ của bạn, lập lịch ôn tập rất hiệu quả.",
+          "meaning_en": "FSRS-6, which adapts to your memory curve, schedules reviews efficiently."
+        }
+      ]
+    },
+    {
+      "id": "en_b2_participle_clauses",
+      "language": "EN",
+      "level": "B2",
+      "title": "Participle Clauses (Mệnh đề phân từ rút gọn)",
+      "pattern": "V-ing / V3 / Having + V3, S + V",
+      "summary_vi": "Rút gọn mệnh đề trạng ngữ cùng chủ ngữ giúp câu cô đọng, học thuật hơn",
+      "summary_en": "Condenses adverbial clauses sharing the same subject for concise style",
+      "explanation_vi": "Dùng V-ing cho nghĩa chủ động, V3 cho nghĩa bị động, và Having + V3 khi hành động ở vế rút gọn hoàn tất trước hành động chính.",
+      "explanation_en": "Use V-ing for active meaning, V3 for passive meaning, and Having + V3 when the reduced action finishes before the main clause.",
+      "usage_notes_vi": "Chủ ngữ ngầm của cụm phân từ phải trùng khớp với chủ ngữ của mệnh đề chính để tránh lỗi dangling participle.",
+      "usage_notes_en": "The implied subject of the participle must match the main clause subject to avoid a dangling participle.",
+      "examples": [
+        {
+          "sentence": "Having completed all due reviews, he closed the application with satisfaction.",
+          "reading": "",
+          "meaning_vi": "Sau khi hoàn thành toàn bộ thẻ đến hạn, anh ấy đóng ứng dụng một cách hài lòng.",
+          "meaning_en": "Having completed all due reviews, he closed the application with satisfaction."
+        },
+        {
+          "sentence": "Written in clear Vietnamese, the grammar guide is easy to follow.",
+          "reading": "",
+          "meaning_vi": "Được viết bằng tiếng Việt rõ ràng, tài liệu ngữ pháp này rất dễ theo dõi.",
+          "meaning_en": "Written in clear Vietnamese, the grammar guide is easy to follow."
+        }
+      ]
+    },
+    {
+      "id": "en_b2_concession_contrast",
+      "language": "EN",
+      "level": "B2",
+      "title": "Concession: Although / Despite / In spite of",
+      "pattern": "Although / Even though + S + V | Despite / In spite of + N / V-ing",
+      "summary_vi": "Diễn tả sự nhượng bộ và tương phản giữa hai ý",
+      "summary_en": "Expresses concession and contrast between clauses or phrases",
+      "explanation_vi": "Although và Even though theo sau là một mệnh đề hoàn chỉnh (S + V). Despite và In spite of là giới từ nên theo sau là danh từ, cụm danh từ hoặc V-ing.",
+      "explanation_en": "Although and Even though take a full clause (S + V). Despite and In spite of are prepositions followed by a noun, noun phrase, or V-ing.",
+      "usage_notes_vi": "Không dùng 'but' trong cùng câu với Although; muốn nối mệnh đề sau Despite thì dùng 'Despite the fact that + S + V'.",
+      "usage_notes_en": "Do not use 'but' alongside Although; to follow Despite with a clause, write 'Despite the fact that + S + V'.",
+      "examples": [
+        {
+          "sentence": "Although the passage contained rare Kanji, she understood the main idea.",
+          "reading": "",
+          "meaning_vi": "Mặc dù đoạn văn chứa nhiều chữ Kanji hiếm, cô ấy vẫn hiểu được ý chính.",
+          "meaning_en": "Although the passage contained rare Kanji, she understood the main idea."
+        },
+        {
+          "sentence": "Despite feeling tired, he finished his evening review session.",
+          "reading": "",
+          "meaning_vi": "Mặc dù cảm thấy mệt, anh ấy vẫn hoàn thành buổi ôn tập buổi tối.",
+          "meaning_en": "Despite feeling tired, he finished his evening review session."
+        }
+      ]
+    },
+    {
+      "id": "en_b2_causative_have_get",
+      "language": "EN",
+      "level": "B2",
+      "title": "Causative: Have / Get something done",
+      "pattern": "S + have / get + O + V3/V-ed",
+      "summary_vi": "Nhờ hoặc thuê người khác làm một việc gì đó cho mình",
+      "summary_en": "Arranging for someone else to perform a service for you",
+      "explanation_vi": "Dùng khi chủ ngữ không tự làm mà sắp xếp dịch vụ hoặc nhờ chuyên gia thực hiện hành động lên tân ngữ.",
+      "explanation_en": "Used when the subject arranges for a professional or another person to perform an action on an object.",
+      "usage_notes_vi": "Get mang sắc thái thân mật hơn have; cấu trúc này cũng đôi khi diễn tả trải nghiệm không may (He had his bike stolen).",
+      "usage_notes_en": "Get is slightly more informal than have; this form can also express an unfortunate event (He had his bike stolen).",
+      "examples": [
+        {
+          "sentence": "I had my laptop repaired before the semester started.",
+          "reading": "",
+          "meaning_vi": "Tôi đã mang máy tính xách tay đi sửa trước khi học kỳ bắt đầu.",
+          "meaning_en": "I had my laptop repaired before the semester started."
+        },
+        {
+          "sentence": "She is going to get her essay proofread by a native speaker.",
+          "reading": "",
+          "meaning_vi": "Cô ấy định nhờ một người bản xứ hiệu đính bài luận của mình.",
+          "meaning_en": "She is going to get her essay proofread by a native speaker."
+        }
+      ]
+    }
+  ]
+}

@@ -531,6 +531,276 @@
           "meaning_en": "Were the exam questions difficult?"
         }
       ]
+    },
+    {
+      "id": "en_a1_imperatives",
+      "language": "EN",
+      "level": "A1",
+      "title": "Imperatives (Câu mệnh lệnh và hướng dẫn)",
+      "pattern": "V(nguyên mẫu) + ... | Don't + V(nguyên mẫu) + ...",
+      "summary_vi": "Đưa ra yêu cầu, hướng dẫn, lời khuyên hoặc cấm đoán trực tiếp",
+      "summary_en": "Gives direct instructions, commands, advice, or prohibitions",
+      "explanation_vi": "Câu mệnh lệnh bắt đầu trực tiếp bằng động từ nguyên mẫu không cần chủ ngữ (ngầm hiểu là you). Dùng Don't (Do not) trước động từ nguyên mẫu để diễn tả lệnh cấm hoặc nhắc không làm việc gì.",
+      "explanation_en": "Imperative sentences start directly with the base verb without a stated subject (understood as you). Use Don't (Do not) before the base verb to tell someone not to do something.",
+      "usage_notes_vi": "Thêm please ở đầu hoặc cuối câu để câu mệnh lệnh trở nên lịch sự hơn (ví dụ: Please sit down hoặc Close the door, please).",
+      "usage_notes_en": "Add please at the start or end to sound more polite (e.g., Please sit down or Close the door, please).",
+      "examples": [
+        {
+          "sentence": "Open your book to page twelve, please.",
+          "reading": "",
+          "meaning_vi": "Vui lòng mở sách của bạn ra trang mười hai.",
+          "meaning_en": "Open your book to page twelve, please."
+        },
+        {
+          "sentence": "Don't forget to lock the front door.",
+          "reading": "",
+          "meaning_vi": "Đừng quên khóa cửa trước nhé.",
+          "meaning_en": "Don't forget to lock the front door."
+        },
+        {
+          "sentence": "Turn left at the traffic light and walk straight ahead.",
+          "reading": "",
+          "meaning_vi": "Rẽ trái ở đèn giao thông rồi đi thẳng về phía trước.",
+          "meaning_en": "Turn left at the traffic light and walk straight ahead."
+        }
+      ]
+    },
+    {
+      "id": "en_a1_adverbs_of_frequency",
+      "language": "EN",
+      "level": "A1",
+      "title": "Adverbs of Frequency (Trạng từ chỉ tần suất)",
+      "pattern": "S + always/usually/often/sometimes/never + V | S + be + Adv",
+      "summary_vi": "Nói mức độ thường xuyên của một thói quen hoặc hành động",
+      "summary_en": "Describes how often a habit or regular action happens",
+      "explanation_vi": "Các trạng từ chỉ tần suất (always, usually, often, sometimes, never) thường đi với thì hiện tại đơn để diễn tả mức độ lặp lại. Chúng đứng trước động từ thường nhưng đứng sau động từ to be.",
+      "explanation_en": "Adverbs of frequency (always, usually, often, sometimes, never) pair with the present simple to show how often something happens. They go before main verbs but after the verb to be.",
+      "usage_notes_vi": "Không dùng never chung với từ phủ định khác như don't/doesn't (viết He never eats fast food, không viết He doesn't never eat fast food).",
+      "usage_notes_en": "Do not combine never with another negative such as don't or doesn't (write He never eats fast food, not He doesn't never eat fast food).",
+      "examples": [
+        {
+          "sentence": "I always brush my teeth before breakfast.",
+          "reading": "",
+          "meaning_vi": "Tôi luôn đánh răng trước bữa sáng.",
+          "meaning_en": "I always brush my teeth before breakfast."
+        },
+        {
+          "sentence": "She is never late for her morning class.",
+          "reading": "",
+          "meaning_vi": "Cô ấy không bao giờ đi học buổi sáng muộn.",
+          "meaning_en": "She is never late for her morning class."
+        },
+        {
+          "sentence": "We sometimes cook dinner together on Friday nights.",
+          "reading": "",
+          "meaning_vi": "Thỉnh thoảng chúng tôi cùng nhau nấu bữa tối vào tối thứ Sáu.",
+          "meaning_en": "We sometimes cook dinner together on Friday nights."
+        }
+      ]
+    },
+    {
+      "id": "en_a1_prepositions_of_place",
+      "language": "EN",
+      "level": "A1",
+      "title": "Prepositions of Place (Giới từ chỉ vị trí)",
+      "pattern": "S + be + in / on / under / next to / between / behind + N",
+      "summary_vi": "Mô tả vị trí tương đối của người và đồ vật trong không gian",
+      "summary_en": "Describes the spatial position of people and objects",
+      "explanation_vi": "Dùng in (bên trong), on (trên bề mặt), under (bên dưới), next to (bên cạnh), between (ở giữa hai vật) và behind (phía sau) để xác định vị trí của sự vật so với mốc xung quanh.",
+      "explanation_en": "Use in (inside), on (on a surface), under (below), next to (beside), between (in the middle of two things), and behind (at the back of) to state where things are located.",
+      "usage_notes_vi": "Between luôn đi với hai đối tượng nối bằng and (ví dụ: between the bank and the bakery).",
+      "usage_notes_en": "Between is paired with two reference points joined by and (e.g., between the bank and the bakery).",
+      "examples": [
+        {
+          "sentence": "The cat is sleeping under the wooden chair.",
+          "reading": "",
+          "meaning_vi": "Con mèo đang ngủ ở dưới chiếc ghế gỗ.",
+          "meaning_en": "The cat is sleeping under the wooden chair."
+        },
+        {
+          "sentence": "The pharmacy is between the bank and the bakery.",
+          "reading": "",
+          "meaning_vi": "Hiệu thuốc nằm giữa ngân hàng và tiệm bánh.",
+          "meaning_en": "The pharmacy is between the bank and the bakery."
+        },
+        {
+          "sentence": "Your glasses are on the desk, next to the lamp.",
+          "reading": "",
+          "meaning_vi": "Kính của bạn ở trên bàn, ngay bên cạnh chiếc đèn.",
+          "meaning_en": "Your glasses are on the desk, next to the lamp."
+        }
+      ]
+    },
+    {
+      "id": "en_a1_adjective_position",
+      "language": "EN",
+      "level": "A1",
+      "title": "Basic Adjective Position (Vị trí cơ bản của tính từ)",
+      "pattern": "a/an/the + Adj + N | S + be + Adj",
+      "summary_vi": "Đặt tính từ trước danh từ hoặc sau động từ to be để mô tả",
+      "summary_en": "Places adjectives before nouns or after to be to describe people and things",
+      "explanation_vi": "Trong tiếng Anh, tính từ thường đứng trước danh từ mà nó bổ nghĩa (a quiet room) hoặc đứng sau động từ to be (The room is quiet). Tính từ không thay đổi hình thức theo danh từ số ít hay số nhiều.",
+      "explanation_en": "In English, adjectives normally come before the noun they modify (a quiet room) or after the verb to be (The room is quiet). Adjectives never change form for singular or plural nouns.",
+      "usage_notes_vi": "Không thêm -s vào tính từ khi đi với danh từ số nhiều (viết three red apples, không viết three reds apples).",
+      "usage_notes_en": "Never add -s to an adjective before a plural noun (write three red apples, not three reds apples).",
+      "examples": [
+        {
+          "sentence": "She wears a blue jacket on chilly days.",
+          "reading": "",
+          "meaning_vi": "Cô ấy mặc một chiếc áo khoác màu xanh vào những ngày se lạnh.",
+          "meaning_en": "She wears a blue jacket on chilly days."
+        },
+        {
+          "sentence": "The new cafe near our office is very cozy.",
+          "reading": "",
+          "meaning_vi": "Quán cà phê mới gần văn phòng của chúng tôi rất ấm cúng.",
+          "meaning_en": "The new cafe near our office is very cozy."
+        },
+        {
+          "sentence": "They have three friendly dogs in their yard.",
+          "reading": "",
+          "meaning_vi": "Họ có ba chú chó thân thiện ở trong sân.",
+          "meaning_en": "They have three friendly dogs in their yard."
+        }
+      ]
+    },
+    {
+      "id": "en_a1_like_love_hate_ing",
+      "language": "EN",
+      "level": "A1",
+      "title": "Like / Love / Hate + V-ing (Sở thích với động từ thêm -ing)",
+      "pattern": "S + like / love / hate + V-ing",
+      "summary_vi": "Diễn tả niềm yêu thích hoặc không thích khi làm một hoạt động",
+      "summary_en": "Expresses liking, loving, or disliking an activity using verb-ing",
+      "explanation_vi": "Sau các động từ chỉ cảm xúc về sở thích như like, love, enjoy và hate, ta dùng động từ thêm -ing (danh động từ) để nói chung về việc thích hay ghét làm hoạt động nào đó.",
+      "explanation_en": "After verbs of preference such as like, love, enjoy, and hate, use the -ing form of a verb (gerund) to talk about general likes and dislikes.",
+      "usage_notes_vi": "Chú ý quy tắc chính tả khi thêm -ing: bỏ -e cuối ở make -> making, gấp đôi phụ âm cuối ở swim -> swimming và run -> running.",
+      "usage_notes_en": "Watch spelling rules when adding -ing: drop final -e in make -> making, and double the final consonant in swim -> swimming and run -> running.",
+      "examples": [
+        {
+          "sentence": "I love listening to podcasts during my morning walk.",
+          "reading": "",
+          "meaning_vi": "Tôi rất thích nghe podcast trong lúc đi bộ buổi sáng.",
+          "meaning_en": "I love listening to podcasts during my morning walk."
+        },
+        {
+          "sentence": "He likes cooking Japanese curry for his friends.",
+          "reading": "",
+          "meaning_vi": "Anh ấy thích nấu cà ri Nhật Bản cho bạn bè của mình.",
+          "meaning_en": "He likes cooking Japanese curry for his friends."
+        },
+        {
+          "sentence": "They hate waiting in long lines at the airport.",
+          "reading": "",
+          "meaning_vi": "Họ ghét phải xếp hàng dài chờ đợi ở sân bay.",
+          "meaning_en": "They hate waiting in long lines at the airport."
+        }
+      ]
+    },
+    {
+      "id": "en_a1_would_like",
+      "language": "EN",
+      "level": "A1",
+      "title": "Would like + N / to-V (Yêu cầu và lời mời lịch sự)",
+      "pattern": "S + would like ('d like) + N / to + V | Would you like + N / to + V?",
+      "summary_vi": "Diễn đạt mong muốn hoặc đưa ra lời mời một cách lịch sự",
+      "summary_en": "Makes polite requests, orders, and offers using would like",
+      "explanation_vi": "Would like (viết tắt là 'd like) là cách nói lịch sự hơn của want, theo sau bởi danh từ hoặc to + động từ nguyên mẫu. Câu hỏi Would you like...? thường dùng để mời ai ăn uống hoặc đề nghị giúp đỡ.",
+      "explanation_en": "Would like (short form 'd like) is a polite way to say want, followed by a noun or to + base verb. Use Would you like...? to offer food, drinks, or invitations politely.",
+      "usage_notes_vi": "Phân biệt I like tea (sở thích chung) với I'd like a cup of tea (mong muốn ngay lúc này). Sau would like không dùng V-ing.",
+      "usage_notes_en": "Distinguish I like tea (general preference) from I'd like a cup of tea (polite wish right now). Do not use V-ing after would like.",
+      "examples": [
+        {
+          "sentence": "I'd like a glass of iced tea, please.",
+          "reading": "",
+          "meaning_vi": "Vui lòng cho tôi một ly trà đá.",
+          "meaning_en": "I'd like a glass of iced tea, please."
+        },
+        {
+          "sentence": "She would like to visit Hokkaido next winter.",
+          "reading": "",
+          "meaning_vi": "Cô ấy muốn đến thăm Hokkaido vào mùa đông tới.",
+          "meaning_en": "She would like to visit Hokkaido next winter."
+        },
+        {
+          "sentence": "Would you like to join us for lunch?",
+          "reading": "",
+          "meaning_vi": "Bạn có muốn ăn trưa cùng chúng tôi không?",
+          "meaning_en": "Would you like to join us for lunch?"
+        }
+      ]
+    },
+    {
+      "id": "en_a1_basic_conjunctions",
+      "language": "EN",
+      "level": "A1",
+      "title": "Basic Conjunctions: and / but / or / because (Liên từ cơ bản)",
+      "pattern": "Clause 1 + and / but / or / because + Clause 2",
+      "summary_vi": "Nối từ hoặc mệnh đề để thêm ý, đối lập, lựa chọn và nêu lý do",
+      "summary_en": "Connects words or clauses for addition, contrast, choice, and reason",
+      "explanation_vi": "Dùng and để thêm thông tin tương đồng, but để nối hai ý tương phản, or để đưa ra sự lựa chọn, và because để giải thích nguyên nhân của một sự việc.",
+      "explanation_en": "Use and to add similar ideas, but to show contrast, or to present alternatives, and because to give the reason for something.",
+      "usage_notes_vi": "Không dùng cả because và so trong cùng một câu (viết Because it is raining, we stay inside hoặc It is raining, so we stay inside).",
+      "usage_notes_en": "Never use both because and so in the same sentence (write Because it is raining, we stay inside or It is raining, so we stay inside).",
+      "examples": [
+        {
+          "sentence": "I study English in the morning and review Kanji at night.",
+          "reading": "",
+          "meaning_vi": "Tôi học tiếng Anh vào buổi sáng và ôn chữ Hán vào ban đêm.",
+          "meaning_en": "I study English in the morning and review Kanji at night."
+        },
+        {
+          "sentence": "The hotel is small, but the rooms are very clean.",
+          "reading": "",
+          "meaning_vi": "Khách sạn nhỏ, nhưng các phòng rất sạch sẽ.",
+          "meaning_en": "The hotel is small, but the rooms are very clean."
+        },
+        {
+          "sentence": "Do you want coffee or green tea?",
+          "reading": "",
+          "meaning_vi": "Bạn muốn uống cà phê hay trà xanh?",
+          "meaning_en": "Do you want coffee or green tea?"
+        },
+        {
+          "sentence": "We stay inside today because the weather is very cold.",
+          "reading": "",
+          "meaning_vi": "Hôm nay chúng tôi ở trong nhà vì thời tiết rất lạnh.",
+          "meaning_en": "We stay inside today because the weather is very cold."
+        }
+      ]
+    },
+    {
+      "id": "en_a1_how_much_how_many",
+      "language": "EN",
+      "level": "A1",
+      "title": "How much / How many (Hỏi số lượng và giá tiền)",
+      "pattern": "How many + N(số nhiều)? | How much + N(không đếm được)? | How much is/are ...?",
+      "summary_vi": "Đặt câu hỏi về số lượng danh từ đếm được, không đếm được và giá cả",
+      "summary_en": "Asks about quantities of countable/uncountable nouns and prices",
+      "explanation_vi": "Dùng How many trước danh từ đếm được số nhiều để hỏi số lượng. Dùng How much trước danh từ không đếm được để hỏi lượng, hoặc dùng cấu trúc How much is/are...? để hỏi giá tiền.",
+      "explanation_en": "Use How many before plural countable nouns to ask about number. Use How much before uncountable nouns to ask about amount, or use How much is/are...? to ask the price.",
+      "usage_notes_vi": "Với câu hỏi giá tiền, chia is cho vật số ít (How much is this shirt?) và are cho vật số nhiều (How much are these shoes?).",
+      "usage_notes_en": "When asking prices, match the verb to the item: How much is this shirt? (singular) vs How much are these shoes? (plural).",
+      "examples": [
+        {
+          "sentence": "How many languages do you speak?",
+          "reading": "",
+          "meaning_vi": "Bạn nói được bao nhiêu ngôn ngữ?",
+          "meaning_en": "How many languages do you speak?"
+        },
+        {
+          "sentence": "How much water do you drink every day?",
+          "reading": "",
+          "meaning_vi": "Mỗi ngày bạn uống bao nhiêu nước?",
+          "meaning_en": "How much water do you drink every day?"
+        },
+        {
+          "sentence": "How much is this notebook?",
+          "reading": "",
+          "meaning_vi": "Cuốn sổ tay này giá bao nhiêu?",
+          "meaning_en": "How much is this notebook?"
+        }
+      ]
     }
   ]
 }

@@ -28,6 +28,12 @@
           "reading": "",
           "meaning_vi": "Chuyến tàu khởi hành lúc 8 giờ 30 sáng.",
           "meaning_en": "The train leaves at 8:30 AM."
+        },
+        {
+          "sentence": "He does not drink coffee in the evening.",
+          "reading": "",
+          "meaning_vi": "Anh ấy không uống cà phê vào buổi tối.",
+          "meaning_en": "He does not drink coffee in the evening."
         }
       ]
     },
@@ -55,6 +61,12 @@
           "reading": "",
           "meaning_vi": "Họ rất vui với kết quả này.",
           "meaning_en": "They are very happy with the result."
+        },
+        {
+          "sentence": "Is the library open on Sunday?",
+          "reading": "",
+          "meaning_vi": "Thư viện có mở cửa vào Chủ nhật không?",
+          "meaning_en": "Is the library open on Sunday?"
         }
       ]
     },
@@ -82,6 +94,12 @@
           "reading": "",
           "meaning_vi": "Chiều nay anh ấy sẽ gặp người hướng dẫn của mình.",
           "meaning_en": "He is meeting his mentor this afternoon."
+        },
+        {
+          "sentence": "Are you listening to music right now?",
+          "reading": "",
+          "meaning_vi": "Bây giờ bạn có đang nghe nhạc không?",
+          "meaning_en": "Are you listening to music right now?"
         }
       ]
     },
@@ -109,6 +127,12 @@
           "reading": "",
           "meaning_vi": "Cuốn sổ tay ở trên bàn là của tôi.",
           "meaning_en": "The notebook on the table is mine."
+        },
+        {
+          "sentence": "My sister studies at a university near the city center.",
+          "reading": "",
+          "meaning_vi": "Chị gái tôi học tại một trường đại học gần trung tâm thành phố.",
+          "meaning_en": "My sister studies at a university near the city center."
         }
       ]
     },
@@ -136,6 +160,12 @@
           "reading": "",
           "meaning_vi": "Có hai mươi học sinh trong lớp học.",
           "meaning_en": "There are twenty students in the classroom."
+        },
+        {
+          "sentence": "Is there a bookstore near the train station?",
+          "reading": "",
+          "meaning_vi": "Có hiệu sách nào gần nhà ga không?",
+          "meaning_en": "Is there a bookstore near the train station?"
         }
       ]
     },
@@ -163,6 +193,12 @@
           "reading": "",
           "meaning_vi": "Tôi mở cửa sổ được không?",
           "meaning_en": "Can I open the window?"
+        },
+        {
+          "sentence": "She can't speak French, but she can speak English.",
+          "reading": "",
+          "meaning_vi": "Cô ấy không thể nói tiếng Pháp, nhưng cô ấy có thể nói tiếng Anh.",
+          "meaning_en": "She can't speak French, but she can speak English."
         }
       ]
     },
@@ -190,6 +226,12 @@
           "reading": "",
           "meaning_vi": "Chúng tôi thường đi du lịch Nhật Bản vào mùa thu.",
           "meaning_en": "We usually travel to Japan in autumn."
+        },
+        {
+          "sentence": "I usually review new words in the morning and read at night.",
+          "reading": "",
+          "meaning_vi": "Tôi thường ôn từ mới vào buổi sáng và đọc sách vào ban đêm.",
+          "meaning_en": "I usually review new words in the morning and read at night."
         }
       ]
     },
@@ -217,6 +259,276 @@
           "reading": "",
           "meaning_vi": "Bạn ôn tập thẻ ghi nhớ thường xuyên thế nào?",
           "meaning_en": "How often do you review flashcards?"
+        },
+        {
+          "sentence": "What time does the museum close today?",
+          "reading": "",
+          "meaning_vi": "Hôm nay bảo tàng đóng cửa lúc mấy giờ?",
+          "meaning_en": "What time does the museum close today?"
+        }
+      ]
+    },
+    {
+      "id": "en_a1_subject_object_pronouns",
+      "language": "EN",
+      "level": "A1",
+      "title": "Subject & Object Pronouns (Đại từ chủ ngữ và tân ngữ)",
+      "pattern": "Subject (I/you/he/she/it/we/they) + V + Object (me/you/him/her/it/us/them)",
+      "summary_vi": "Thay thế danh từ ở vị trí chủ ngữ hoặc tân ngữ để tránh lặp từ",
+      "summary_en": "Replaces nouns in subject or object position to avoid repetition",
+      "explanation_vi": "Đại từ chủ ngữ (I, you, he, she, it, we, they) đứng trước động từ làm chủ thể của hành động. Đại từ tân ngữ (me, you, him, her, it, us, them) đứng sau động từ thường hoặc giới từ.",
+      "explanation_en": "Subject pronouns (I, you, he, she, it, we, they) come before the verb as the doer of the action. Object pronouns (me, you, him, her, it, us, them) follow verbs or prepositions.",
+      "usage_notes_vi": "Luôn dùng đại từ tân ngữ sau giới từ như with, for, to, about (ví dụ: Come with us, không dùng Come with we).",
+      "usage_notes_en": "Always use object pronouns after prepositions such as with, for, to, and about (e.g., Come with us, not Come with we).",
+      "examples": [
+        {
+          "sentence": "She calls me every Sunday evening.",
+          "reading": "",
+          "meaning_vi": "Cô ấy gọi điện cho tôi vào mỗi tối Chủ nhật.",
+          "meaning_en": "She calls me every Sunday evening."
+        },
+        {
+          "sentence": "We know them from our English class.",
+          "reading": "",
+          "meaning_vi": "Chúng tôi quen họ từ lớp học tiếng Anh.",
+          "meaning_en": "We know them from our English class."
+        },
+        {
+          "sentence": "Can you send the schedule to him today?",
+          "reading": "",
+          "meaning_vi": "Hôm nay bạn có thể gửi lịch trình cho anh ấy không?",
+          "meaning_en": "Can you send the schedule to him today?"
+        }
+      ]
+    },
+    {
+      "id": "en_a1_possessive_adjectives",
+      "language": "EN",
+      "level": "A1",
+      "title": "Possessive Adjectives (Tính từ sở hữu)",
+      "pattern": "my / your / his / her / its / our / their + N",
+      "summary_vi": "Chỉ sự sở hữu đứng ngay trước danh từ",
+      "summary_en": "Shows ownership directly before a noun",
+      "explanation_vi": "Tính từ sở hữu (my, your, his, her, its, our, their) luôn đi kèm một danh từ theo sau để cho biết sự vật thuộc về ai. Dạng của tính từ sở hữu phụ thuộc vào người sở hữu, không phụ thuộc vào danh từ số ít hay số nhiều.",
+      "explanation_en": "Possessive adjectives (my, your, his, her, its, our, their) always appear before a noun to indicate ownership. Their form matches the owner, not whether the noun is singular or plural.",
+      "usage_notes_vi": "Phân biệt rõ its (của nó) và it's (viết tắt của it is), cũng như their (của họ) và they're (they are).",
+      "usage_notes_en": "Do not confuse its (belonging to it) with it's (it is), or their (belonging to them) with they're (they are).",
+      "examples": [
+        {
+          "sentence": "My backpack is on the desk.",
+          "reading": "",
+          "meaning_vi": "Ba lô của tôi đang ở trên bàn.",
+          "meaning_en": "My backpack is on the desk."
+        },
+        {
+          "sentence": "Her parents live in a small town near the sea.",
+          "reading": "",
+          "meaning_vi": "Bố mẹ của cô ấy sống ở một thị trấn nhỏ gần biển.",
+          "meaning_en": "Her parents live in a small town near the sea."
+        },
+        {
+          "sentence": "The cat always sleeps in its favorite basket.",
+          "reading": "",
+          "meaning_vi": "Con mèo luôn ngủ trong chiếc giỏ yêu thích của nó.",
+          "meaning_en": "The cat always sleeps in its favorite basket."
+        }
+      ]
+    },
+    {
+      "id": "en_a1_possessive_s",
+      "language": "EN",
+      "level": "A1",
+      "title": "Possessive 's and s' (Sở hữu cách với 's và s')",
+      "pattern": "N(số ít) + 's + N | N(số nhiều tận cùng -s) + ' + N",
+      "summary_vi": "Diễn tả quyền sở hữu hoặc mối quan hệ của người và động vật",
+      "summary_en": "Expresses ownership or relationships for people and animals",
+      "explanation_vi": "Thêm 's sau danh từ số ít hoặc danh từ số nhiều bất quy tắc không tận cùng bằng -s (children's) để chỉ sự sở hữu. Với danh từ số nhiều đã có -s ở cuối, chỉ cần thêm dấu nháy đơn (').",
+      "explanation_en": "Add 's to singular nouns or irregular plural nouns not ending in -s (children's) to show possession. For regular plural nouns ending in -s, add only an apostrophe (').",
+      "usage_notes_vi": "Không dùng 's cho đồ vật vô tri trong đa số trường hợp; hãy dùng of (ví dụ: the door of the room thay vì the room's door).",
+      "usage_notes_en": "For inanimate objects, usually use 'of' instead of 's (e.g., the door of the room rather than the room's door).",
+      "examples": [
+        {
+          "sentence": "That is Lan's bicycle outside the gate.",
+          "reading": "",
+          "meaning_vi": "Kia là chiếc xe đạp của Lan ở ngoài cổng.",
+          "meaning_en": "That is Lan's bicycle outside the gate."
+        },
+        {
+          "sentence": "My parents' house has a small vegetable garden.",
+          "reading": "",
+          "meaning_vi": "Nhà của bố mẹ tôi có một vườn rau nhỏ.",
+          "meaning_en": "My parents' house has a small vegetable garden."
+        },
+        {
+          "sentence": "The children's books are on the bottom shelf.",
+          "reading": "",
+          "meaning_vi": "Những cuốn sách của bọn trẻ ở trên kệ dưới cùng.",
+          "meaning_en": "The children's books are on the bottom shelf."
+        }
+      ]
+    },
+    {
+      "id": "en_a1_demonstratives_this_that",
+      "language": "EN",
+      "level": "A1",
+      "title": "Demonstratives: this / that / these / those (Từ chỉ định)",
+      "pattern": "this / that + N(số ít) | these / those + N(số nhiều)",
+      "summary_vi": "Chỉ định sự vật theo khoảng cách gần hay xa và số ít hay số nhiều",
+      "summary_en": "Points to things by distance (near vs far) and number (singular vs plural)",
+      "explanation_vi": "Dùng this (số ít) và these (số nhiều) cho người hoặc vật ở gần người nói. Dùng that (số ít) và those (số nhiều) cho người hoặc vật ở xa hơn về không gian hoặc thời gian.",
+      "explanation_en": "Use this (singular) and these (plural) for people or objects near the speaker. Use that (singular) and those (plural) for people or objects farther away in space or time.",
+      "usage_notes_vi": "Các từ này có thể đứng trước danh từ (this pen) hoặc đứng một mình làm đại từ (This is my pen).",
+      "usage_notes_en": "Demonstratives can stand before a noun (this pen) or stand alone as pronouns (This is my pen).",
+      "examples": [
+        {
+          "sentence": "This notebook is for English vocabulary.",
+          "reading": "",
+          "meaning_vi": "Cuốn sổ tay này dùng cho từ vựng tiếng Anh.",
+          "meaning_en": "This notebook is for English vocabulary."
+        },
+        {
+          "sentence": "That building across the street is the city library.",
+          "reading": "",
+          "meaning_vi": "Tòa nhà bên kia đường là thư viện thành phố.",
+          "meaning_en": "That building across the street is the city library."
+        },
+        {
+          "sentence": "These shoes are comfortable, and those boots are for winter.",
+          "reading": "",
+          "meaning_vi": "Đôi giày này rất êm chân, còn đôi bốt kia dùng cho mùa đông.",
+          "meaning_en": "These shoes are comfortable, and those boots are for winter."
+        }
+      ]
+    },
+    {
+      "id": "en_a1_plural_nouns",
+      "language": "EN",
+      "level": "A1",
+      "title": "Plural Nouns (Danh từ số nhiều có quy tắc và bất quy tắc)",
+      "pattern": "N + -s / -es / -ies | Irregular (man - men, child - children)",
+      "summary_vi": "Chuyển danh từ đếm được từ số ít sang số nhiều",
+      "summary_en": "Forms plural countable nouns using regular endings and common irregulars",
+      "explanation_vi": "Hầu hết danh từ số nhiều thêm -s; danh từ tận cùng bằng -s, -sh, -ch, -x, -o thường thêm -es; phụ âm + y đổi thành -ies. Một số danh từ phổ biến biến đổi bất quy tắc như man - men, woman - women, child - children, person - people.",
+      "explanation_en": "Most plural nouns add -s; nouns ending in -s, -sh, -ch, -x, or -o often add -es; consonant + y changes to -ies. Several common nouns have irregular plurals such as man - men, woman - women, child - children, and person - people.",
+      "usage_notes_vi": "Không thêm -s vào danh từ số nhiều bất quy tắc đã đổi dạng (viết children và people, không viết childrens hay peoples trong nghĩa số nhiều thông thường).",
+      "usage_notes_en": "Never add -s to already irregular plurals (write children and people, not childrens or peoples for general plurals).",
+      "examples": [
+        {
+          "sentence": "There are two buses waiting at the station.",
+          "reading": "",
+          "meaning_vi": "Có hai chiếc xe buýt đang đợi ở bến.",
+          "meaning_en": "There are two buses waiting at the station."
+        },
+        {
+          "sentence": "She visits three different cities every year.",
+          "reading": "",
+          "meaning_vi": "Mỗi năm cô ấy ghé thăm ba thành phố khác nhau.",
+          "meaning_en": "She visits three different cities every year."
+        },
+        {
+          "sentence": "Many people bring their children to this park on weekends.",
+          "reading": "",
+          "meaning_vi": "Nhiều người đưa con cái của họ đến công viên này vào cuối tuần.",
+          "meaning_en": "Many people bring their children to this park on weekends."
+        }
+      ]
+    },
+    {
+      "id": "en_a1_have_have_got",
+      "language": "EN",
+      "level": "A1",
+      "title": "Have / Has (Động từ have chỉ sự sở hữu và trạng thái)",
+      "pattern": "S + have / has + N | S + do/does + not + have + N",
+      "summary_vi": "Diễn tả quyền sở hữu, mối quan hệ gia đình và thói quen hằng ngày",
+      "summary_en": "Expresses possession, family relationships, and daily routines or states",
+      "explanation_vi": "Dùng have với I, you, we, they và has với he, she, it để nói về đồ vật sở hữu, gia đình hoặc các hoạt động hằng ngày (have breakfast, have a meeting). Trong câu phủ định và nghi vấn, dùng trợ động từ do/does và đưa động từ về dạng nguyên mẫu have.",
+      "explanation_en": "Use have with I, you, we, they and has with he, she, it for possessions, family members, or daily activities (have breakfast, have a meeting). In negatives and questions, use do/does with the base form have.",
+      "usage_notes_vi": "Không viết She doesn't has hay Does he has?; sau does hoặc doesn't luôn dùng have.",
+      "usage_notes_en": "Never write She doesn't has or Does he has?; always use have after does or doesn't.",
+      "examples": [
+        {
+          "sentence": "I have two younger brothers and a dog.",
+          "reading": "",
+          "meaning_vi": "Tôi có hai người em trai và một chú chó.",
+          "meaning_en": "I have two younger brothers and a dog."
+        },
+        {
+          "sentence": "He has a meeting at ten o'clock every Monday.",
+          "reading": "",
+          "meaning_vi": "Anh ấy có một cuộc họp lúc mười giờ mỗi thứ Hai.",
+          "meaning_en": "He has a meeting at ten o'clock every Monday."
+        },
+        {
+          "sentence": "Does your sister have a bicycle?",
+          "reading": "",
+          "meaning_vi": "Chị gái của bạn có xe đạp không?",
+          "meaning_en": "Does your sister have a bicycle?"
+        }
+      ]
+    },
+    {
+      "id": "en_a1_yes_no_questions",
+      "language": "EN",
+      "level": "A1",
+      "title": "Yes/No Questions & Short Answers (Câu hỏi Có/Không và câu trả lời ngắn)",
+      "pattern": "Am/Is/Are + S + ...? | Do/Does + S + V? -> Yes, S + aux / No, S + aux + not",
+      "summary_vi": "Đặt câu hỏi xác nhận đúng/sai và trả lời ngắn gọn tự nhiên",
+      "summary_en": "Forms Yes/No questions with be or do/does and natural short answers",
+      "explanation_vi": "Đảo am/is/are lên trước chủ ngữ với câu có động từ to be, hoặc đặt do/does ở đầu câu với động từ thường. Khi trả lời ngắn, lặp lại đúng trợ động từ tương ứng thay vì chỉ nói mỗi Yes hoặc No.",
+      "explanation_en": "Invert am/is/are before the subject for to be sentences, or place do/does at the start for main verbs. In short answers, repeat the matching auxiliary instead of saying only Yes or No.",
+      "usage_notes_vi": "Không viết tắt trợ động từ trong câu trả lời ngắn khẳng định (viết Yes, I am hoặc Yes, she is; không viết Yes, I'm hay Yes, she's).",
+      "usage_notes_en": "Never contract the auxiliary in affirmative short answers (write Yes, I am or Yes, she is; not Yes, I'm or Yes, she's).",
+      "examples": [
+        {
+          "sentence": "Are you a student here? - Yes, I am.",
+          "reading": "",
+          "meaning_vi": "Bạn có phải là sinh viên ở đây không? - Vâng, đúng vậy.",
+          "meaning_en": "Are you a student here? - Yes, I am."
+        },
+        {
+          "sentence": "Does he work on Saturdays? - No, he doesn't.",
+          "reading": "",
+          "meaning_vi": "Anh ấy có làm việc vào các ngày thứ Bảy không? - Không, anh ấy không làm.",
+          "meaning_en": "Does he work on Saturdays? - No, he doesn't."
+        },
+        {
+          "sentence": "Do they like spicy food? - Yes, they do.",
+          "reading": "",
+          "meaning_vi": "Họ có thích đồ ăn cay không? - Có, họ thích.",
+          "meaning_en": "Do they like spicy food? - Yes, they do."
+        }
+      ]
+    },
+    {
+      "id": "en_a1_past_simple_be",
+      "language": "EN",
+      "level": "A1",
+      "title": "Past Simple of 'to be': was / were (Quá khứ đơn của động từ to be)",
+      "pattern": "S + was / were + N / Adj | Was / Were + S + ...?",
+      "summary_vi": "Diễn tả trạng thái, danh tính hoặc vị trí trong quá khứ",
+      "summary_en": "Describes past states, identities, or locations using was and were",
+      "explanation_vi": "Dùng was với I, he, she, it và danh từ số ít; dùng were với you, we, they và danh từ số nhiều để nói về sự việc ở quá khứ. Để tạo câu phủ định thêm not (wasn't / weren't), và đảo was/were lên đầu câu để hỏi.",
+      "explanation_en": "Use was with I, he, she, it, and singular nouns, and were with you, we, they, and plural nouns for past states or locations. Add not for negatives (wasn't / weren't), and invert was/were to form questions.",
+      "usage_notes_vi": "Không dùng did với was hoặc were (viết Were you tired yesterday?, không viết Did you be tired yesterday?).",
+      "usage_notes_en": "Never use did with was or were (write Were you tired yesterday?, not Did you be tired yesterday?).",
+      "examples": [
+        {
+          "sentence": "I was very tired after the long trip yesterday.",
+          "reading": "",
+          "meaning_vi": "Hôm qua tôi đã rất mệt sau chuyến đi dài.",
+          "meaning_en": "I was very tired after the long trip yesterday."
+        },
+        {
+          "sentence": "They were not at home last night.",
+          "reading": "",
+          "meaning_vi": "Tối qua họ không có ở nhà.",
+          "meaning_en": "They were not at home last night."
+        },
+        {
+          "sentence": "Were the exam questions difficult?",
+          "reading": "",
+          "meaning_vi": "Các câu hỏi trong bài kiểm tra có khó không?",
+          "meaning_en": "Were the exam questions difficult?"
         }
       ]
     }

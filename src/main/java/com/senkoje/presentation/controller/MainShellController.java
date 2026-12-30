@@ -827,6 +827,7 @@ public class MainShellController {
                 libraryController.setOpenBrowserHandler(this::openCardBrowserForDeck);
                 libraryController.setReviewStateRepository(container.getReviewStateRepository());
                 libraryController.setAppSettingsService(container.getAppSettingsService());
+                libraryController.setSentenceGeneratorService(container.getSentenceGeneratorService());
                 yield loadFxml("/fxml/curriculum-library-view.fxml", libraryController);
             }
             case CARD_BROWSER -> {

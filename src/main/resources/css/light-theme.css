@@ -3566,6 +3566,75 @@
     -fx-padding: 12 14 12 14;
 }
 
+.library-generator-card {
+    -fx-border-color: rgba(236, 72, 153, 0.28);
+}
+
+.library-generator-controls {
+    -fx-padding: 2 0 2 0;
+}
+
+.library-generator-level-combo {
+    -fx-font-size: 13px;
+}
+
+.library-generator-furigana-toggle {
+    -fx-font-size: 13px;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.library-generator-output-card {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: -senko-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 12 16 12 16;
+}
+
+.library-generator-furigana-host .furigana-view {
+    -fx-padding: 2 0 2 0;
+}
+
+.library-generator-furigana-host .furigana-base {
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-smoothing-type: gray;
+    -fx-font-size: 20px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.library-generator-furigana-host .furigana-ruby {
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-smoothing-type: gray;
+    -fx-font-size: 11px;
+    -fx-text-fill: #DB2777;
+}
+
+.library-generator-plain-sentence {
+    -fx-font-family: "Segoe UI", "Noto Sans JP", sans-serif;
+    -fx-font-smoothing-type: gray;
+    -fx-font-size: 17px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.library-generator-translation {
+    -fx-font-size: 13.5px;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+.library-generator-unavailable {
+    -fx-background-color: #FFFBEB;
+    -fx-border-color: #FCD34D;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 10 12 10 12;
+    -fx-font-size: 13px;
+    -fx-text-fill: #92400E;
+}
+
 .library-packs-scroll {
     -fx-background-color: transparent;
     -fx-background: transparent;

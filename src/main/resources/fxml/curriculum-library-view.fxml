@@ -2,6 +2,7 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
@@ -175,6 +176,55 @@
                                                         <HBox fx:id="ttsSpeedHost" alignment="CENTER_LEFT"/>
                                                     </HBox>
                                                     <VBox fx:id="grammarExamplesContainer" spacing="8"/>
+                                                </VBox>
+
+                                                <VBox fx:id="grammarGeneratorSectionBox" spacing="10"
+                                                      styleClass="dictionary-section-card, library-generator-card"
+                                                      visible="false" managed="false">
+                                                    <padding>
+                                                        <Insets top="12" right="16" bottom="12" left="16"/>
+                                                    </padding>
+                                                    <VBox spacing="2">
+                                                        <Label fx:id="grammarGeneratorHeadingLabel"
+                                                               styleClass="dictionary-section-heading"
+                                                               minHeight="-Infinity"/>
+                                                        <Label fx:id="grammarGeneratorHintLabel"
+                                                               styleClass="dictionary-sub-heading"
+                                                               wrapText="true" minHeight="-Infinity"/>
+                                                    </VBox>
+                                                    <FlowPane fx:id="grammarGeneratorControlsPane" hgap="10" vgap="8"
+                                                              alignment="CENTER_LEFT"
+                                                              styleClass="library-generator-controls">
+                                                        <Button fx:id="grammarGeneratorButton"
+                                                                styleClass="primary-button"
+                                                                minWidth="-Infinity"
+                                                                onAction="#handleGenerateRandomSentence"/>
+                                                        <ComboBox fx:id="grammarGeneratorVocabLevelComboBox"
+                                                                  minWidth="205" prefWidth="220"
+                                                                  styleClass="library-generator-level-combo"/>
+                                                        <CheckBox fx:id="grammarGeneratorFuriganaCheckBox"
+                                                                  selected="true"
+                                                                  minWidth="-Infinity"
+                                                                  styleClass="library-generator-furigana-toggle"/>
+                                                    </FlowPane>
+                                                    <VBox fx:id="grammarGeneratorOutputCard" spacing="8"
+                                                          styleClass="library-generator-output-card">
+                                                        <VBox fx:id="grammarGeneratorFuriganaHost" fillWidth="true"
+                                                              styleClass="library-generator-furigana-host"
+                                                              visible="false" managed="false"/>
+                                                        <Label fx:id="grammarGeneratorPlainSentenceLabel"
+                                                               styleClass="library-generator-plain-sentence"
+                                                               wrapText="true" minHeight="-Infinity"
+                                                               visible="false" managed="false"/>
+                                                        <Label fx:id="grammarGeneratorTranslationLabel"
+                                                               styleClass="library-generator-translation"
+                                                               wrapText="true" minHeight="-Infinity"
+                                                               visible="false" managed="false"/>
+                                                        <Label fx:id="grammarGeneratorUnavailableLabel"
+                                                               styleClass="library-generator-unavailable"
+                                                               wrapText="true" minHeight="-Infinity"
+                                                               visible="false" managed="false"/>
+                                                    </VBox>
                                                 </VBox>
 
                                                 <VBox fx:id="grammarKanjiSectionBox" spacing="6"

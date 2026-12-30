@@ -834,6 +834,501 @@
           "meaning_en": "Today is not Sunday."
         }
       ]
+    },
+    {
+      "id": "ja_n5_ga_arimasu_imasu",
+      "language": "JA",
+      "level": "N5",
+      "title": "〜があります / 〜がいます",
+      "pattern": "N(địa điểm) に N(vật) があります / N(người, động vật) がいます",
+      "summary_vi": "Có ~ (phân biệt tồn tại của đồ vật với người và động vật)",
+      "summary_en": "There is / There are ~ (inanimate objects vs living beings)",
+      "explanation_vi": "Dùng があります để nói về sự tồn tại của đồ vật, cây cối, địa điểm hoặc sự kiện; dùng がいます cho người và động vật có khả năng tự di chuyển.",
+      "explanation_en": "Use があります for the existence of inanimate objects, plants, places, or events, and がいます for people and animals.",
+      "usage_notes_vi": "Vị trí tồn tại đi với trợ từ に và đối tượng tồn tại đi với trợ từ が. Dạng phủ định lần lượt là ありません và いません.",
+      "usage_notes_en": "Mark the location with に and the existing noun with が. The polite negatives are ありません and いません.",
+      "examples": [
+        {
+          "sentence": "庭に白い犬がいます。",
+          "reading": "にわに しろい いぬが います。",
+          "meaning_vi": "Ở trong vườn có một con chó trắng.",
+          "meaning_en": "There is a white dog in the garden."
+        },
+        {
+          "sentence": "教室に大きい時計があります。",
+          "reading": "きょうしつに おおきい とけいが あります。",
+          "meaning_vi": "Trong phòng học có một chiếc đồng hồ lớn.",
+          "meaning_en": "There is a big clock in the classroom."
+        },
+        {
+          "sentence": "冷蔵庫の中に牛乳がありません。",
+          "reading": "れいぞうこの なかに ぎゅうにゅうが ありません。",
+          "meaning_vi": "Trong tủ lạnh không có sữa bò.",
+          "meaning_en": "There is no milk in the refrigerator."
+        }
+      ]
+    },
+    {
+      "id": "ja_n5_i_adj_present",
+      "language": "JA",
+      "level": "N5",
+      "title": "Tính từ đuôi い (Hiện tại khẳng định / phủ định)",
+      "pattern": "Aい です / A(bỏ い) + くないです (くありません)",
+      "summary_vi": "Cách chia tính từ đuôi い ở thì hiện tại khẳng định và phủ định",
+      "summary_en": "i-adjective non-past affirmative and negative forms",
+      "explanation_vi": "Tính từ đuôi い kết hợp trực tiếp với です ở hiện tại khẳng định lịch sự. Để chuyển sang phủ định, bỏ い cuối rồi thêm くないです hoặc くありません.",
+      "explanation_en": "Attach です directly to an i-adjective for the polite non-past affirmative. To form the negative, drop the final い and add くないです or くありません.",
+      "usage_notes_vi": "Tính từ bất quy tắc いい (tốt) khi chia phủ định đổi gốc thành よくないです (không phải いくないです). Khi bổ nghĩa danh từ, đặt trực tiếp Aい trước N (ví dụ: 高い山).",
+      "usage_notes_en": "The irregular adjective いい (good) conjugates as よくないです in the negative (never いくないです). Before a noun, place the i-adjective directly (e.g., 高い山).",
+      "examples": [
+        {
+          "sentence": "このラーメンはとてもおいしいです。",
+          "reading": "この ラーメンは とても おいしいです。",
+          "meaning_vi": "Món mì ramen này rất ngon.",
+          "meaning_en": "This ramen is very delicious."
+        },
+        {
+          "sentence": "今日のテストはあまり難しくないです。",
+          "reading": "きょうの テストは あまり むずかしくないです。",
+          "meaning_vi": "Bài kiểm tra hôm nay không khó lắm.",
+          "meaning_en": "Today's test is not very difficult."
+        },
+        {
+          "sentence": "今日は天気がよくないです。",
+          "reading": "きょうは てんきが よくないです。",
+          "meaning_vi": "Hôm nay thời tiết không tốt.",
+          "meaning_en": "The weather is not good today."
+        }
+      ]
+    },
+    {
+      "id": "ja_n5_i_adj_past",
+      "language": "JA",
+      "level": "N5",
+      "title": "Tính từ đuôi い (Quá khứ khẳng định / phủ định)",
+      "pattern": "A(bỏ い) + かったです / A(bỏ い) + くなかったです",
+      "summary_vi": "Cách chia tính từ đuôi い ở thì quá khứ khẳng định và phủ định",
+      "summary_en": "i-adjective past affirmative and past negative forms",
+      "explanation_vi": "Để chuyển tính từ đuôi い sang quá khứ khẳng định, bỏ い rồi thêm かったです. Với quá khứ phủ định, bỏ い rồi thêm くなかったです (hoặc くありませんでした).",
+      "explanation_en": "To form the polite past affirmative of an i-adjective, drop い and add かったです. For the past negative, drop い and add くなかったです (or くありませんでした).",
+      "usage_notes_vi": "Không bao giờ nói 高いでした hay 寒いでした. Với tính từ いい, quá khứ là よかったです và quá khứ phủ định là よくなかったです.",
+      "usage_notes_en": "Never say 高いでした or 寒いでした. For いい, the past forms are よかったです and よくなかったです.",
+      "examples": [
+        {
+          "sentence": "昨日の映画はとても面白かったです。",
+          "reading": "きのうの えいがは とても おもしろかったです。",
+          "meaning_vi": "Bộ phim hôm qua rất thú vị.",
+          "meaning_en": "Yesterday's movie was very interesting."
+        },
+        {
+          "sentence": "去年の冬はあまり寒くなかったです。",
+          "reading": "きょねんの ふゆは あまり さむくなかったです。",
+          "meaning_vi": "Mùa đông năm ngoái không lạnh lắm.",
+          "meaning_en": "Last winter was not very cold."
+        },
+        {
+          "sentence": "昨日のコンサートはとてもよかったです。",
+          "reading": "きのうの コンサートは とても よかったです。",
+          "meaning_vi": "Buổi hòa nhạc hôm qua rất tuyệt vời.",
+          "meaning_en": "Yesterday's concert was really good."
+        }
+      ]
+    },
+    {
+      "id": "ja_n5_na_adj_present",
+      "language": "JA",
+      "level": "N5",
+      "title": "Tính từ đuôi な (Hiện tại & bổ nghĩa danh từ)",
+      "pattern": "Aな です / Aな + な + N",
+      "summary_vi": "Cách dùng tính từ đuôi な ở hiện tại và khi bổ nghĩa danh từ",
+      "summary_en": "na-adjective non-past affirmative and noun modification",
+      "explanation_vi": "Khi làm vị ngữ ở hiện tại khẳng định, tính từ đuôi な kết hợp trực tiếp với です (không kèm な). Khi đứng trước để bổ nghĩa cho danh từ, bắt buộc phải thêm な giữa tính từ và danh từ.",
+      "explanation_en": "As a polite non-past predicate, a na-adjective takes です directly without な. When modifying a noun directly, な must be placed between the adjective and the noun.",
+      "usage_notes_vi": "Cẩn thận các tính từ đuôi な có kết thúc viết bằng âm い như きれい (đẹp, sạch), 有名 (nổi tiếng), 嫌い (ghét); chúng vẫn chia như tính từ đuôi な (ví dụ: きれいな花).",
+      "usage_notes_en": "Watch out for na-adjectives ending in the い sound such as きれい (pretty/clean), 有名 (famous), and 嫌い (disliked); they still take な before nouns (e.g., きれいな花).",
+      "examples": [
+        {
+          "sentence": "この町はとても静かです。",
+          "reading": "この まちは とても しずかです。",
+          "meaning_vi": "Thị trấn này rất yên tĩnh.",
+          "meaning_en": "This town is very quiet."
+        },
+        {
+          "sentence": "奈良は有名な町です。",
+          "reading": "ならは ゆうめいな まちです。",
+          "meaning_vi": "Nara là một thành phố nổi tiếng.",
+          "meaning_en": "Nara is a famous city."
+        },
+        {
+          "sentence": "駅の近くに便利なスーパーがあります。",
+          "reading": "えきの ちかくに べんりな スーパーが あります。",
+          "meaning_vi": "Gần nhà ga có một siêu thị tiện lợi.",
+          "meaning_en": "There is a convenient supermarket near the station."
+        }
+      ]
+    },
+    {
+      "id": "ja_n5_na_adj_past",
+      "language": "JA",
+      "level": "N5",
+      "title": "Tính từ đuôi な (Quá khứ & phủ định)",
+      "pattern": "Aな + じゃありません / でした / じゃありませんでした",
+      "summary_vi": "Cách chia tính từ đuôi な ở dạng phủ định và quá khứ lịch sự",
+      "summary_en": "na-adjective polite negative and past forms",
+      "explanation_vi": "Tính từ đuôi な chia hoàn toàn giống danh từ: hiện tại phủ định dùng じゃありません (hoặc ではありません), quá khứ khẳng định dùng でした, và quá khứ phủ định dùng じゃありませんでした.",
+      "explanation_en": "na-adjectives conjugate just like nouns: use じゃありません (or ではありません) for present negative, でした for past affirmative, and じゃありませんでした for past negative.",
+      "usage_notes_vi": "Không chia tính từ đuôi な theo kiểu tính từ đuôi い (ví dụ: không nói 静かくない hay きれいかった).",
+      "usage_notes_en": "Do not apply i-adjective endings to na-adjectives (never say 静かくない or きれいかった).",
+      "examples": [
+        {
+          "sentence": "この部屋はあまり静かじゃありません。",
+          "reading": "この へやは あまり しずかじゃありません。",
+          "meaning_vi": "Căn phòng này không yên tĩnh lắm.",
+          "meaning_en": "This room is not very quiet."
+        },
+        {
+          "sentence": "昨日の漢字のテストは簡単でした。",
+          "reading": "きのうの かんじの テストは かんたんでした。",
+          "meaning_vi": "Bài kiểm tra Kanji hôm qua khá dễ.",
+          "meaning_en": "Yesterday's Kanji test was easy."
+        },
+        {
+          "sentence": "先週末はあまり暇じゃありませんでした。",
+          "reading": "せんしゅうまつは あまり ひまじゃありませんでした。",
+          "meaning_vi": "Cuối tuần trước tôi không rảnh lắm.",
+          "meaning_en": "I was not very free last weekend."
+        }
+      ]
+    },
+    {
+      "id": "ja_n5_deshita_past_copula",
+      "language": "JA",
+      "level": "N5",
+      "title": "〜でした / 〜じゃありませんでした",
+      "pattern": "N + でした / N + じゃありませんでした (ではありませんでした)",
+      "summary_vi": "Đã là ~ / Đã không phải là ~ (quá khứ lịch sự của です)",
+      "summary_en": "Was ~ / Was not ~ (polite past copula)",
+      "explanation_vi": "Đổi です thành でした để tạo câu danh từ ở thì quá khứ khẳng định lịch sự, và đổi じゃありません thành じゃありませんでした (hoặc ではありませんでした) cho quá khứ phủ định.",
+      "explanation_en": "Change です to でした for the polite past affirmative with nouns, and change じゃありません to じゃありませんでした (or ではありませんでした) for the past negative.",
+      "usage_notes_vi": "Thường đi kèm các trạng từ chỉ thời gian quá khứ như 昨日 (hôm qua), 先週 (tuần trước), 去年 (năm ngoái).",
+      "usage_notes_en": "Often paired with past time expressions such as 昨日 (yesterday), 先週 (last week), or 去年 (last year).",
+      "examples": [
+        {
+          "sentence": "昨日は雨でした。",
+          "reading": "きのうは あめでした。",
+          "meaning_vi": "Hôm qua trời đã mưa.",
+          "meaning_en": "It was rainy yesterday."
+        },
+        {
+          "sentence": "先週の月曜日は休みでした。",
+          "reading": "せんしゅうの げつようびは やすみでした。",
+          "meaning_vi": "Thứ Hai tuần trước là ngày nghỉ.",
+          "meaning_en": "Last Monday was a holiday."
+        },
+        {
+          "sentence": "おとといは水曜日じゃありませんでした。",
+          "reading": "おとといは すいようびじゃありませんでした。",
+          "meaning_vi": "Hôm kia không phải là thứ Tư.",
+          "meaning_en": "The day before yesterday was not Wednesday."
+        }
+      ]
+    },
+    {
+      "id": "ja_n5_mashita_past_verb",
+      "language": "JA",
+      "level": "N5",
+      "title": "〜ました / 〜ませんでした",
+      "pattern": "V(thể ました) / V(thể ませんでした)",
+      "summary_vi": "Đã làm ~ / Đã không làm ~ (động từ thể quá khứ lịch sự)",
+      "summary_en": "Did ~ / Did not do ~ (polite past verb forms)",
+      "explanation_vi": "Đổi đuôi ます thành ました để diễn tả hành động đã hoàn thành trong quá khứ một cách lịch sự. Để phủ định trong quá khứ, thêm でした vào sau ません tạo thành ませんでした.",
+      "explanation_en": "Replace ます with ました to express a completed past action politely. For the polite past negative, attach でした to ません to form ませんでした.",
+      "usage_notes_vi": "Với cả ba nhóm động từ, chỉ cần biết thể ます là có thể đổi ngay sang ました và ませんでした mà không có ngoại lệ.",
+      "usage_notes_en": "Once you know the ます form of any verb across all three groups, changing to ました and ませんでした has zero exceptions.",
+      "examples": [
+        {
+          "sentence": "今朝は六時に起きました。",
+          "reading": "けさは ろくじに おきました。",
+          "meaning_vi": "Sáng nay tôi đã thức dậy lúc 6 giờ.",
+          "meaning_en": "I woke up at 6 o'clock this morning."
+        },
+        {
+          "sentence": "昨日、友達にメールを送りました。",
+          "reading": "きのう、ともだちに メールを おくりました。",
+          "meaning_vi": "Hôm qua tôi đã gửi email cho bạn.",
+          "meaning_en": "Yesterday I sent an email to my friend."
+        },
+        {
+          "sentence": "昨晩はテレビを見ませんでした。",
+          "reading": "さくばんは テレビを みませんでした。",
+          "meaning_vi": "Tối hôm qua tôi đã không xem tivi.",
+          "meaning_en": "I did not watch TV last night."
+        }
+      ]
+    },
+    {
+      "id": "ja_n5_mashou",
+      "language": "JA",
+      "level": "N5",
+      "title": "〜ましょう",
+      "pattern": "V(bỏ ます) + ましょう",
+      "summary_vi": "Hãy cùng làm ~ nhé (rủ rê, đề xuất tích cực)",
+      "summary_en": "Let's do ~ (positive suggestion to act together)",
+      "explanation_vi": "Đổi ます thành ましょう để rủ người nghe cùng thực hiện một hành động hoặc đồng ý nhiệt tình với một lời mời.",
+      "explanation_en": "Replace ます with ましょう to suggest doing something together or to enthusiastically accept an invitation.",
+      "usage_notes_vi": "〜ましょう có sắc thái chủ động và gần gũi hơn 〜ませんか; thường dùng khi hai bên đã khá thân hoặc cùng chung kế hoạch.",
+      "usage_notes_en": "〜ましょう feels more direct and enthusiastic than 〜ませんか; it is commonly used among peers or when confirming a shared plan.",
+      "examples": [
+        {
+          "sentence": "少し休みましょう。",
+          "reading": "すこし やすみましょう。",
+          "meaning_vi": "Chúng ta nghỉ ngơi một chút nhé.",
+          "meaning_en": "Let's take a short break."
+        },
+        {
+          "sentence": "一緒に昼ご飯を食べましょう。",
+          "reading": "いっしょに ひるごはんを たべましょう。",
+          "meaning_vi": "Hãy cùng nhau ăn trưa nào.",
+          "meaning_en": "Let's eat lunch together."
+        },
+        {
+          "sentence": "もう遅いから、そろそろ帰りましょう。",
+          "reading": "もう おそいから、そろそろ かえりましょう。",
+          "meaning_vi": "Đã muộn rồi nên chúng ta sắp sửa về thôi nào.",
+          "meaning_en": "It is getting late, so let's head home soon."
+        }
+      ]
+    },
+    {
+      "id": "ja_n5_masen_ka",
+      "language": "JA",
+      "level": "N5",
+      "title": "〜ませんか",
+      "pattern": "V(bỏ ます) + ませんか",
+      "summary_vi": "Cùng làm ~ không? (lời mời lịch sự, tôn trọng ý kiến người nghe)",
+      "summary_en": "Won't you do ~? / Would you like to ~? (polite invitation)",
+      "explanation_vi": "Dùng câu hỏi phủ định 〜ませんか để mời ai đó cùng làm gì một cách lịch sự, tạo không gian thoải mái để người nghe đồng ý hoặc từ chối.",
+      "explanation_en": "Use the negative question 〜ませんか to invite someone politely while giving them room to accept or decline comfortably.",
+      "usage_notes_vi": "Khi đồng ý với lời mời 〜ませんか, thường đáp lại bằng ええ、いいですね hoặc 〜ましょう.",
+      "usage_notes_en": "Common ways to accept a 〜ませんか invitation include ええ、いいですね (Yes, sounds great) or replying with 〜ましょう.",
+      "examples": [
+        {
+          "sentence": "今晩一緒に映画を見ませんか。",
+          "reading": "こんばん いっしょに えいがを みませんか。",
+          "meaning_vi": "Tối nay bạn có muốn đi xem phim cùng không?",
+          "meaning_en": "Would you like to watch a movie together tonight?"
+        },
+        {
+          "sentence": "週末に公園へ行きませんか。",
+          "reading": "しゅうまつに こうえんへ いきませんか。",
+          "meaning_vi": "Cuối tuần đi công viên cùng nhau không?",
+          "meaning_en": "Won't you go to the park this weekend?"
+        },
+        {
+          "sentence": "ここで少しコーヒーを飲みませんか。",
+          "reading": "ここで すこし コーヒーを のみませんか。",
+          "meaning_vi": "Uống chút cà phê ở đây không?",
+          "meaning_en": "Would you like to have some coffee here?"
+        }
+      ]
+    },
+    {
+      "id": "ja_n5_mashou_ka",
+      "language": "JA",
+      "level": "N5",
+      "title": "〜ましょうか",
+      "pattern": "V(bỏ ます) + ましょうか",
+      "summary_vi": "Để tôi làm ~ giúp nhé? / Chúng ta ~ nhé? (đề nghị giúp đỡ hoặc gợi ý)",
+      "summary_en": "Shall I do ~ for you? / Shall we ~? (offering help or suggesting)",
+      "explanation_vi": "Thêm か vào sau 〜ましょう để chủ động đề nghị giúp đỡ người nghe hoặc đưa ra một gợi ý nhẹ nhàng cần người nghe xác nhận.",
+      "explanation_en": "Add か to 〜ましょう to politely offer assistance to the listener or make a gentle suggestion seeking agreement.",
+      "usage_notes_vi": "Ngữ cảnh sẽ phân biệt nghĩa 'để tôi làm giúp bạn' (ví dụ: 持ちましょうか) với nghĩa 'chúng ta cùng làm nhé' (ví dụ: そろそろ始めましょうか).",
+      "usage_notes_en": "Context distinguishes 'shall I help you' (e.g., 持ちましょうか) from 'shall we start' (e.g., そろそろ始めましょうか).",
+      "examples": [
+        {
+          "sentence": "重そうですね。荷物を持ちましょうか。",
+          "reading": "おもそうですね。にもつを もちましょうか。",
+          "meaning_vi": "Trông nặng quá nhỉ. Để tôi xách hành lý giúp nhé?",
+          "meaning_en": "That looks heavy. Shall I carry your luggage?"
+        },
+        {
+          "sentence": "暑いですから、窓を開けましょうか。",
+          "reading": "あついですから、まどを あけましょうか。",
+          "meaning_vi": "Vì trời nóng nên để tôi mở cửa sổ nhé?",
+          "meaning_en": "Since it is hot, shall I open the window?"
+        },
+        {
+          "sentence": "駅まで車で迎えに行きましょうか。",
+          "reading": "えきまで くるまで むかえに いきましょうか。",
+          "meaning_vi": "Để tôi lái xe ra ga đón bạn nhé?",
+          "meaning_en": "Shall I drive to the station to pick you up?"
+        }
+      ]
+    },
+    {
+      "id": "ja_n5_te_mo_ii",
+      "language": "JA",
+      "level": "N5",
+      "title": "〜てもいいです",
+      "pattern": "V(thể て) + もいいです (か)",
+      "summary_vi": "Làm ~ cũng được / Tôi có thể làm ~ không? (xin phép và cho phép)",
+      "summary_en": "May I do ~? / It is okay to do ~ (asking and giving permission)",
+      "explanation_vi": "Ghép もいいですか vào sau động từ thể て để xin phép thực hiện một hành động; bỏ か thành 〜てもいいです để cho phép ai đó làm điều gì.",
+      "explanation_en": "Attach もいいですか to the te-form of a verb to ask permission, and use 〜てもいいです to grant permission.",
+      "usage_notes_vi": "Khi từ chối lời xin phép một cách lịch sự, thường tránh nói quá gay gắt và dùng すみません、ちょっと... thay vì chỉ nói だめです.",
+      "usage_notes_en": "When declining a permission request politely, people often soften the refusal with すみません、ちょっと... rather than a blunt だめです.",
+      "examples": [
+        {
+          "sentence": "ここに座ってもいいですか。",
+          "reading": "ここに すわっても いいですか。",
+          "meaning_vi": "Tôi ngồi ở đây có được không?",
+          "meaning_en": "May I sit here?"
+        },
+        {
+          "sentence": "このテストでは辞書を使ってもいいです。",
+          "reading": "この テストでは じしょを つかっても いいです。",
+          "meaning_vi": "Trong bài kiểm tra này bạn được phép dùng từ điển.",
+          "meaning_en": "You may use a dictionary during this test."
+        },
+        {
+          "sentence": "終わった人はもう帰ってもいいですよ。",
+          "reading": "おわった ひとは もう かえっても いいですよ。",
+          "meaning_vi": "Những ai làm xong rồi có thể về trước đấy.",
+          "meaning_en": "Those who have finished may go home now."
+        }
+      ]
+    },
+    {
+      "id": "ja_n5_te_wa_ikemasen",
+      "language": "JA",
+      "level": "N5",
+      "title": "〜てはいけません",
+      "pattern": "V(thể て) + はいけません",
+      "summary_vi": "Không được làm ~ (cấm đoán, quy định)",
+      "summary_en": "Must not do ~ / Not allowed to do ~ (prohibition)",
+      "explanation_vi": "Ghép はいけません vào sau động từ thể て để nêu quy định cấm đoán hoặc nhắc nhở rằng hành động đó không được phép thực hiện.",
+      "explanation_en": "Attach はいけません to the te-form of a verb to state a rule or prohibition against doing something.",
+      "usage_notes_vi": "Mẫu này mang sắc thái cấm đoán rõ ràng, thường dùng cho nội quy, luật lệ hoặc khi giáo viên, cha mẹ nhắc nhở. Trong văn nói thân mật có thể rút gọn thành 〜ちゃだめ.",
+      "usage_notes_en": "This expresses a firm prohibition suited for rules or authority figures. In casual speech it is often shortened to 〜ちゃだめ.",
+      "examples": [
+        {
+          "sentence": "美術館の中で写真を撮ってはいけません。",
+          "reading": "びじゅつかんの なかで しゃしんを とっては いけません。",
+          "meaning_vi": "Không được chụp ảnh bên trong bảo tàng mỹ thuật.",
+          "meaning_en": "You must not take photos inside the art museum."
+        },
+        {
+          "sentence": "この部屋でたばこを吸ってはいけません。",
+          "reading": "この へやで たばこを すっては いけません。",
+          "meaning_vi": "Không được hút thuốc trong căn phòng này.",
+          "meaning_en": "You must not smoke in this room."
+        },
+        {
+          "sentence": "授業中にスマホを使ってはいけません。",
+          "reading": "じゅぎょうちゅうに スマホを つかっては いけません。",
+          "meaning_vi": "Không được dùng điện thoại thông minh trong giờ học.",
+          "meaning_en": "You are not allowed to use smartphones during class."
+        }
+      ]
+    },
+    {
+      "id": "ja_n5_te_kara",
+      "language": "JA",
+      "level": "N5",
+      "title": "〜てから",
+      "pattern": "V1(thể て) + から、V2",
+      "summary_vi": "Sau khi làm V1 rồi mới làm V2",
+      "summary_en": "After doing V1, do V2 (explicit chronological order)",
+      "explanation_vi": "Đặt から ngay sau động từ thể て để nhấn mạnh thứ tự thời gian: hành động V1 phải hoàn tất trước rồi hành động V2 mới diễn ra tiếp theo.",
+      "explanation_en": "Place から directly after the te-form of V1 to emphasize that V1 finishes first and V2 follows afterward.",
+      "usage_notes_vi": "Thì của cả câu luôn chia ở động từ V2 cuối câu; không dùng 〜てから nhiều lần liên tiếp trong cùng một câu ngắn.",
+      "usage_notes_en": "The tense of the whole sentence is marked on V2; avoid chaining multiple 〜てから clauses in one short sentence.",
+      "examples": [
+        {
+          "sentence": "手を洗ってからご飯を食べます。",
+          "reading": "てを あらってから ごはんを たべます。",
+          "meaning_vi": "Tôi rửa tay xong rồi mới ăn cơm.",
+          "meaning_en": "I wash my hands and then eat a meal."
+        },
+        {
+          "sentence": "仕事が終わってから、友達と晩ご飯を食べます。",
+          "reading": "しごとが おわってから、ともだちと ばんごはんを たべます。",
+          "meaning_vi": "Sau khi xong việc, tôi sẽ ăn tối cùng bạn.",
+          "meaning_en": "After work finishes, I will have dinner with my friend."
+        },
+        {
+          "sentence": "日本へ来てから、毎日日本語を話しています。",
+          "reading": "にほんへ きてから、まいにち にほんごを はなしています。",
+          "meaning_vi": "Từ sau khi đến Nhật Bản, ngày nào tôi cũng nói tiếng Nhật.",
+          "meaning_en": "Since coming to Japan, I have been speaking Japanese every day."
+        }
+      ]
+    },
+    {
+      "id": "ja_n5_te_sequence",
+      "language": "JA",
+      "level": "N5",
+      "title": "〜て、〜 (Nối chuỗi hành động)",
+      "pattern": "V1(thể て)、V2(thể て)、V3",
+      "summary_vi": "Làm V1, rồi V2, rồi V3 (liệt kê các hành động liên tiếp)",
+      "summary_en": "Do V1, then V2, then V3 (chaining sequential actions)",
+      "explanation_vi": "Dùng thể て để nối hai hoặc nhiều động từ xảy ra theo trình tự thời gian trong cùng một câu. Thì (hiện tại, quá khứ) và sắc thái lịch sự chỉ cần chia ở động từ cuối cùng.",
+      "explanation_en": "Use the te-form to link two or more actions in chronological sequence within one sentence. Tense and politeness are marked only on the final verb.",
+      "usage_notes_vi": "Nhớ các dạng thể て hay nhầm như 行く -> 行って, 書く -> 書いて, 泳ぐ -> 泳いで, 飲む -> 飲んで.",
+      "usage_notes_en": "Watch common te-form patterns such as 行く -> 行って, 書く -> 書いて, 泳ぐ -> 泳いで, and 飲む -> 飲んで.",
+      "examples": [
+        {
+          "sentence": "朝起きて、顔を洗って、朝ご飯を食べます。",
+          "reading": "あさ おきて、かおを あらって、あさごはんを たべます。",
+          "meaning_vi": "Buổi sáng tôi thức dậy, rửa mặt rồi ăn sáng.",
+          "meaning_en": "In the morning I wake up, wash my face, and eat breakfast."
+        },
+        {
+          "sentence": "昨日、図書館へ行って、本を借りました。",
+          "reading": "きのう、としょかんへ いって、ほんを かりました。",
+          "meaning_vi": "Hôm qua tôi đã đến thư viện và mượn sách.",
+          "meaning_en": "Yesterday I went to the library and borrowed a book."
+        },
+        {
+          "sentence": "家へ帰って、シャワーを浴びて、すぐ寝ました。",
+          "reading": "いえへ かえって、シャワーを あびて、すぐ ねました。",
+          "meaning_vi": "Tôi về nhà, tắm vòi sen rồi đi ngủ ngay.",
+          "meaning_en": "I went home, took a shower, and went straight to bed."
+        }
+      ]
+    },
+    {
+      "id": "ja_n5_nai_form_basics",
+      "language": "JA",
+      "level": "N5",
+      "title": "Thể 〜ない (Phủ định thông thường cơ bản)",
+      "pattern": "Nhóm 1: cột い -> cột あ + ない / Nhóm 2: bỏ る + ない / する -> しない / 来る -> 来ない",
+      "summary_vi": "Thể phủ định thông thường của động từ và nền tảng ghép nhiều mẫu câu N5",
+      "summary_en": "Plain negative verb form (nai-form) and core conjugation base",
+      "explanation_vi": "Thể 〜ない là dạng phủ định thông thường (không dùng ます) của động từ, dùng trong giao tiếp thân mật và làm gốc để ghép nhiều cấu trúc quan trọng như 〜ないでください.",
+      "explanation_en": "The 〜ない form is the plain negative of a verb, used in casual speech and as the building block for essential patterns such as 〜ないでください.",
+      "usage_notes_vi": "Lưu ý hai ngoại lệ quan trọng ở nhóm 1: động từ kết thúc bằng う đổi thành わない (ví dụ: 買う -> 買わない), và ある đổi thẳng thành ない (không nói あらない). 来る đọc là こない.",
+      "usage_notes_en": "Remember key exceptions: Group 1 verbs ending in う change to わない (e.g., 買う -> 買わない), ある becomes ない (never あらない), and 来る becomes 来ない (こない).",
+      "examples": [
+        {
+          "sentence": "明日は学校へ行かない。",
+          "reading": "あしたは がっこうへ いかない。",
+          "meaning_vi": "Ngày mai tôi không đi học.",
+          "meaning_en": "I am not going to school tomorrow."
+        },
+        {
+          "sentence": "私は甘いものをあまり食べない。",
+          "reading": "わたしは あまい ものを あまり たべない。",
+          "meaning_vi": "Tôi không ăn đồ ngọt nhiều lắm.",
+          "meaning_en": "I do not eat sweet things very much."
+        },
+        {
+          "sentence": "今日は忙しくて、時間がない。",
+          "reading": "きょうは いそがしくて、じかんが ない。",
+          "meaning_vi": "Hôm nay bận quá nên tôi không có thời gian.",
+          "meaning_en": "I am busy today, so I do not have time."
+        }
+      ]
     }
   ]
 }

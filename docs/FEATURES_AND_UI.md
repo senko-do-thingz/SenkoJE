@@ -164,6 +164,16 @@ The offline built-in grammar library (`curriculum/grammar/ja_n5.json`..`ja_n1.js
 * **Granularity policy:** Each new grammar point must represent one concrete grammar pattern so future presentation and practice templates map cleanly without bundling unrelated structures.
 * **Schema boundary:** Keep exercise or generator-specific fields out of the core grammar JSON resources; generator metadata must live in separate files linked by grammar point ID.
 
+#### Random Sentence Generator (Grammar Library)
+
+Within the Grammar Guide detail pane (`CurriculumLibraryController`), grammar points supported by `SentenceGeneratorService` display an offline Random Sentence Practice section below the illustrative examples:
+
+* **Availability gating:** Unsupported grammar points keep the generator section completely hidden (`visible=false, managed=false`). Support checks and generation run off the JavaFX Application Thread via `BackgroundTaskExecutor` with stale-request cancellation when switching grammar points rapidly.
+* **Random sentence generation:** Generates an initial sentence automatically on selection and provides a `Random Sentence` button that retries up to 8 times to avoid repeating the immediately preceding surface sentence.
+* **Independent vocabulary level filter:** Filters generated vocabulary strictly within the active target language's proficiency scale (JLPT `N5`-`N1` for Japanese, CEFR `A1`-`C2` for English), stored independently from the grammar point's own level across selections.
+* **Japanese Furigana and bilingual translations:** Japanese sentences render through `FuriganaView` with a `Show Furigana` toggle (hidden for English). Translations follow the active interface language (`vi`/`en`) on live locale switches without regenerating the displayed sentence, and the translation row is hidden cleanly when neither translation is present.
+* **Localized unavailability feedback:** When vocabulary at the selected level is insufficient or blocked, the card shows a clear localized banner suggesting the minimum required proficiency level when available.
+
 ### 1.6. Reading Sandbox
 
 Users can paste Japanese or English text into a dedicated workspace.

@@ -206,6 +206,9 @@
                                                                   selected="true"
                                                                   minWidth="-Infinity"
                                                                   styleClass="library-generator-furigana-toggle"/>
+                                                        <ComboBox fx:id="grammarGeneratorFuriganaFilterComboBox"
+                                                                  minWidth="215" prefWidth="235"
+                                                                  styleClass="library-generator-furigana-filter-combo"/>
                                                     </FlowPane>
                                                     <VBox fx:id="grammarGeneratorOutputCard" spacing="8"
                                                           styleClass="library-generator-output-card">
@@ -220,6 +223,69 @@
                                                                styleClass="library-generator-translation"
                                                                wrapText="true" minHeight="-Infinity"
                                                                visible="false" managed="false"/>
+                                                        <FlowPane fx:id="grammarGeneratorActionsRow" hgap="8" vgap="6"
+                                                                  alignment="CENTER_LEFT"
+                                                                  styleClass="library-generator-actions-row"
+                                                                  visible="false" managed="false">
+                                                            <HBox fx:id="grammarGeneratorTtsGroup" spacing="0"
+                                                                  alignment="CENTER_LEFT"
+                                                                  styleClass="tts-speak-split-group">
+                                                                <Button fx:id="grammarGeneratorSpeakButton"
+                                                                        styleClass="secondary-button, tts-split-speak-btn"
+                                                                        minWidth="-Infinity"
+                                                                        onAction="#handleSpeakGeneratedSentence"/>
+                                                            </HBox>
+                                                            <Button fx:id="grammarGeneratorSaveCardButton"
+                                                                    styleClass="secondary-button"
+                                                                    minWidth="-Infinity"
+                                                                    onAction="#handleSaveGeneratedSentenceToDeck"/>
+                                                        </FlowPane>
+                                                        <Label fx:id="grammarGeneratorTtsUnavailableLabel"
+                                                               styleClass="library-generator-tts-note"
+                                                               wrapText="true" minHeight="-Infinity"
+                                                               visible="false" managed="false"/>
+                                                        <Label fx:id="grammarGeneratorFeedbackLabel"
+                                                               styleClass="library-generator-feedback"
+                                                               wrapText="true" minHeight="-Infinity"
+                                                               visible="false" managed="false"/>
+                                                        <VBox fx:id="grammarGeneratorInspectorBox" spacing="6"
+                                                              styleClass="library-generator-inspector-card"
+                                                              visible="false" managed="false">
+                                                            <HBox spacing="8" alignment="TOP_LEFT">
+                                                                <VBox HBox.hgrow="ALWAYS" spacing="4">
+                                                                    <FlowPane fx:id="grammarGeneratorInspectorHeaderFlow"
+                                                                              hgap="8" vgap="4" alignment="CENTER_LEFT">
+                                                                        <Label fx:id="grammarGeneratorInspectorTermLabel"
+                                                                               styleClass="library-generator-inspector-term"
+                                                                               wrapText="true" minHeight="-Infinity"/>
+                                                                        <Label fx:id="grammarGeneratorInspectorReadingLabel"
+                                                                               styleClass="library-generator-inspector-reading"
+                                                                               wrapText="true" minHeight="-Infinity"/>
+                                                                        <FlowPane fx:id="grammarGeneratorInspectorBadgesPane"
+                                                                                  hgap="6" vgap="4" alignment="CENTER_LEFT"/>
+                                                                    </FlowPane>
+                                                                </VBox>
+                                                                <Button fx:id="grammarGeneratorInspectorCloseButton"
+                                                                        styleClass="secondary-button, compact-action-button"
+                                                                        minWidth="-Infinity"
+                                                                        onAction="#handleCloseGeneratorInspector"/>
+                                                            </HBox>
+                                                            <Label fx:id="grammarGeneratorInspectorFormNoteLabel"
+                                                                   styleClass="library-generator-inspector-meta"
+                                                                   wrapText="true" minHeight="-Infinity"
+                                                                   visible="false" managed="false"/>
+                                                            <Label fx:id="grammarGeneratorInspectorMeaningLabel"
+                                                                   styleClass="library-generator-inspector-meaning"
+                                                                   wrapText="true" minHeight="-Infinity"/>
+                                                            <VBox fx:id="grammarGeneratorInspectorKanjiBox" spacing="4"
+                                                                  visible="false" managed="false">
+                                                                <Label fx:id="grammarGeneratorInspectorKanjiHeadingLabel"
+                                                                       styleClass="dictionary-sub-heading"
+                                                                       minHeight="-Infinity"/>
+                                                                <FlowPane fx:id="grammarGeneratorInspectorKanjiPane"
+                                                                          hgap="6" vgap="6" alignment="CENTER_LEFT"/>
+                                                            </VBox>
+                                                        </VBox>
                                                         <Label fx:id="grammarGeneratorUnavailableLabel"
                                                                styleClass="library-generator-unavailable"
                                                                wrapText="true" minHeight="-Infinity"

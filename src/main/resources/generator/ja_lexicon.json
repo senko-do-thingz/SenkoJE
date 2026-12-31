@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "language": "JA",
   "entries": [
     {
@@ -11,10 +11,176 @@
       "gloss_en": "I"
     },
     {
+      "id": "ja_anata",
+      "entry_key": null,
+      "surface": "あなた",
+      "reading": "あなた",
+      "level": "N5",
+      "pos": "pronoun",
+      "tags": ["second_person", "animate_person"],
+      "gloss_vi": "bạn",
+      "gloss_en": "you"
+    },
+    {
+      "id": "ja_kare",
+      "entry_key": null,
+      "surface": "彼",
+      "reading": "かれ",
+      "level": "N5",
+      "pos": "pronoun",
+      "tags": ["third_person_sg", "person_subj", "animate_person"],
+      "gloss_vi": "anh ấy",
+      "gloss_en": "he"
+    },
+    {
+      "id": "ja_kanojo",
+      "entry_key": null,
+      "surface": "彼女",
+      "reading": "かのじょ",
+      "level": "N5",
+      "pos": "pronoun",
+      "tags": ["third_person_sg", "person_subj", "animate_person"],
+      "gloss_vi": "cô ấy",
+      "gloss_en": "she"
+    },
+    {
+      "id": "ja_tomodachi",
+      "entry_key": "ja:tomodachi",
+      "tags": ["person_noun", "person_subj", "person_companion", "animate_person"],
+      "gloss_vi": "bạn tôi",
+      "gloss_en": "my friend"
+    },
+    {
+      "id": "ja_sensei",
+      "entry_key": "ja:sensei",
+      "tags": ["person_noun", "person_companion", "animate_person"],
+      "gloss_vi": "thầy giáo",
+      "gloss_en": "the teacher"
+    },
+    {
+      "id": "ja_sensei_occ",
+      "entry_key": "ja:sensei",
+      "tags": ["occupation", "dream_occupation", "org_member"],
+      "gloss_vi": "một giáo viên",
+      "gloss_en": "a teacher"
+    },
+    {
+      "id": "ja_gakusei",
+      "entry_key": "ja:gakusei",
+      "tags": ["occupation", "org_member"],
+      "gloss_vi": "một sinh viên",
+      "gloss_en": "a student"
+    },
+    {
+      "id": "ja_isha",
+      "entry_key": null,
+      "surface": "医者",
+      "reading": "いしゃ",
+      "level": "N5",
+      "pos": "noun",
+      "tags": ["occupation", "dream_occupation"],
+      "gloss_vi": "một bác sĩ",
+      "gloss_en": "a doctor"
+    },
+    {
+      "id": "ja_kaishain",
+      "entry_key": null,
+      "surface": "会社員",
+      "reading": "かいしゃいん",
+      "level": "N5",
+      "pos": "noun",
+      "tags": ["occupation", "dream_occupation"],
+      "gloss_vi": "một nhân viên công ty",
+      "gloss_en": "an office worker"
+    },
+    {
+      "id": "ja_nihonjin",
+      "entry_key": null,
+      "surface": "日本人",
+      "reading": "にほんじん",
+      "level": "N5",
+      "pos": "noun",
+      "tags": ["occupation"],
+      "gloss_vi": "người Nhật",
+      "gloss_en": "Japanese"
+    },
+    {
+      "id": "ja_amerikajin",
+      "entry_key": "ja:jm:1018890",
+      "tags": ["occupation"],
+      "gloss_vi": "người Mỹ",
+      "gloss_en": "American"
+    },
+    {
+      "id": "ja_kazoku",
+      "entry_key": "ja:kazoku",
+      "tags": ["person_companion", "animate_person"],
+      "gloss_vi": "gia đình tôi",
+      "gloss_en": "my family"
+    },
+    {
+      "id": "ja_otousan",
+      "entry_key": "ja:jm:1002590",
+      "tags": ["person_noun", "person_subj", "person_companion", "animate_person"],
+      "gloss_vi": "bố tôi",
+      "gloss_en": "my father"
+    },
+    {
+      "id": "ja_okaasan",
+      "entry_key": "ja:jm:1002650",
+      "tags": ["person_noun", "person_subj", "person_companion", "animate_person"],
+      "gloss_vi": "mẹ tôi",
+      "gloss_en": "my mother"
+    },
+    {
+      "id": "ja_ani",
+      "entry_key": "ja:jm:1249900",
+      "tags": ["person_noun", "person_subj", "person_companion", "animate_person"],
+      "gloss_vi": "anh trai tôi",
+      "gloss_en": "my older brother"
+    },
+    {
+      "id": "ja_otouto",
+      "entry_key": "ja:jm:1581930",
+      "tags": ["person_noun", "person_subj", "person_companion", "animate_person"],
+      "gloss_vi": "em trai tôi",
+      "gloss_en": "my younger brother"
+    },
+    {
+      "id": "ja_imouto",
+      "entry_key": "ja:jm:1524590",
+      "tags": ["person_noun", "person_subj", "person_companion", "animate_person"],
+      "gloss_vi": "em gái tôi",
+      "gloss_en": "my younger sister"
+    },
+    {
+      "id": "ja_senpai",
+      "entry_key": "ja:senpai",
+      "tags": ["person_noun", "person_subj", "person_companion", "animate_person"],
+      "gloss_vi": "đàn anh của tôi",
+      "gloss_en": "my senior"
+    },
+    {
+      "id": "ja_inu",
+      "entry_key": "ja:jm:1258330",
+      "level_override": "N5",
+      "tags": ["animal", "likable"],
+      "gloss_vi": "một chú chó",
+      "gloss_en": "a dog"
+    },
+    {
+      "id": "ja_neko",
+      "entry_key": "ja:jm:1467640",
+      "level_override": "N5",
+      "tags": ["animal", "likable"],
+      "gloss_vi": "một chú mèo",
+      "gloss_en": "a cat"
+    },
+    {
       "id": "ja_taberu",
       "entry_key": "ja:taberu",
       "word_class": "ICHIDAN",
-      "tags": ["desirable_action", "requestable_action"],
+      "tags": ["desirable_action", "requestable_action", "dining_verb"],
       "frames": {
         "obj_wo": ["food"]
       },
@@ -25,7 +191,7 @@
       "id": "ja_nomu",
       "entry_key": "ja:nomu",
       "word_class": "GODAN",
-      "tags": ["desirable_action", "requestable_action"],
+      "tags": ["desirable_action", "requestable_action", "dining_verb"],
       "frames": {
         "obj_wo": ["drink"]
       },
@@ -36,9 +202,10 @@
       "id": "ja_yomu",
       "entry_key": "ja:yomu",
       "word_class": "GODAN",
-      "tags": ["desirable_action", "requestable_action", "careful_request_verb"],
+      "tags": ["desirable_action", "requestable_action", "careful_request_verb", "study_room_verb"],
       "frames": {
-        "obj_wo": ["readable"]
+        "obj_wo": ["readable"],
+        "obj_wo_careful": ["readable"]
       },
       "gloss_vi": "đọc",
       "gloss_en": "read"
@@ -47,7 +214,7 @@
       "id": "ja_kaku",
       "entry_key": "ja:kaku",
       "word_class": "GODAN",
-      "tags": ["desirable_action", "requestable_action"],
+      "tags": ["desirable_action", "requestable_action", "study_room_verb", "offerable_action"],
       "frames": {
         "obj_wo": ["writable"]
       },
@@ -60,7 +227,8 @@
       "word_class": "GODAN",
       "tags": ["desirable_action", "requestable_action", "careful_request_verb"],
       "frames": {
-        "obj_wo": ["audible"]
+        "obj_wo": ["audible_music", "audible_speech"],
+        "obj_wo_careful": ["audible_speech"]
       },
       "gloss_vi": "nghe",
       "gloss_en": "listen to"
@@ -80,7 +248,7 @@
       "id": "ja_kau",
       "entry_key": "ja:kau",
       "word_class": "GODAN",
-      "tags": ["desirable_action", "requestable_action"],
+      "tags": ["desirable_action", "requestable_action", "shop_verb", "offerable_action"],
       "frames": {
         "obj_wo": ["buyable"]
       },
@@ -95,7 +263,7 @@
       "level": "N5",
       "pos": "verb",
       "word_class": "SURU",
-      "tags": ["desirable_action", "requestable_action"],
+      "tags": ["desirable_action", "requestable_action", "study_room_verb"],
       "frames": {
         "obj_wo": ["study_subject"]
       },
@@ -117,9 +285,10 @@
       "id": "ja_shiraberu",
       "entry_key": "ja:shiraberu",
       "word_class": "ICHIDAN",
-      "tags": ["desirable_action", "requestable_action", "study_verb", "careful_request_verb"],
+      "tags": ["desirable_action", "requestable_action", "study_verb", "careful_request_verb", "study_room_verb"],
       "frames": {
-        "obj_wo": ["research_topic"]
+        "obj_wo": ["research_topic"],
+        "obj_wo_careful": ["research_topic"]
       },
       "gloss_vi": "tìm hiểu",
       "gloss_en": "research"
@@ -130,7 +299,8 @@
       "word_class": "GODAN",
       "tags": ["desirable_action", "requestable_action", "careful_request_verb"],
       "frames": {
-        "obj_wo": ["selectable"]
+        "obj_wo": ["selectable"],
+        "obj_wo_careful": ["selectable"]
       },
       "gloss_vi": "chọn",
       "gloss_en": "choose"
@@ -150,7 +320,7 @@
       "id": "ja_tetsudau",
       "entry_key": "ja:tetsudau",
       "word_class": "GODAN",
-      "tags": ["desirable_action", "requestable_action"],
+      "tags": ["desirable_action", "requestable_action", "offerable_action"],
       "frames": {
         "obj_wo": ["helpable"]
       },
@@ -169,51 +339,407 @@
       "gloss_en": "wait for"
     },
     {
+      "id": "ja_iku",
+      "entry_key": "ja:iku",
+      "word_class": "GODAN",
+      "tags": ["motion_verb"],
+      "gloss_vi": "đi đến",
+      "gloss_en": "go"
+    },
+    {
+      "id": "ja_kuru",
+      "entry_key": "ja:kuru",
+      "word_class": "KURU",
+      "tags": ["motion_verb"],
+      "gloss_vi": "đến",
+      "gloss_en": "come"
+    },
+    {
+      "id": "ja_kaeru",
+      "entry_key": "ja:kaeru",
+      "word_class": "GODAN",
+      "tags": ["return_verb"],
+      "gloss_vi": "trở về",
+      "gloss_en": "return"
+    },
+    {
+      "id": "ja_hanasu",
+      "entry_key": "ja:hanasu",
+      "word_class": "GODAN",
+      "tags": ["desirable_action", "requestable_action"],
+      "frames": {
+        "obj_wo": ["language"]
+      },
+      "gloss_vi": "nói",
+      "gloss_en": "speak"
+    },
+    {
+      "id": "ja_tsukuru",
+      "entry_key": null,
+      "surface": "作る",
+      "reading": "つくる",
+      "level": "N5",
+      "pos": "verb",
+      "word_class": "GODAN",
+      "tags": ["desirable_action", "requestable_action", "offerable_action"],
+      "frames": {
+        "obj_wo": ["cookable"]
+      },
+      "gloss_vi": "nấu",
+      "gloss_en": "make"
+    },
+    {
+      "id": "ja_okiru",
+      "entry_key": null,
+      "surface": "起きる",
+      "reading": "おきる",
+      "level": "N5",
+      "pos": "verb",
+      "word_class": "ICHIDAN",
+      "tags": ["daily_intransitive"],
+      "gloss_vi": "thức dậy",
+      "gloss_en": "wake up"
+    },
+    {
+      "id": "ja_neru",
+      "entry_key": null,
+      "surface": "寝る",
+      "reading": "ねる",
+      "level": "N5",
+      "pos": "verb",
+      "word_class": "ICHIDAN",
+      "tags": ["daily_intransitive"],
+      "gloss_vi": "ngủ",
+      "gloss_en": "sleep"
+    },
+    {
+      "id": "ja_yasumu",
+      "entry_key": null,
+      "surface": "休む",
+      "reading": "やすむ",
+      "level": "N5",
+      "pos": "verb",
+      "word_class": "GODAN",
+      "tags": ["daily_intransitive"],
+      "gloss_vi": "nghỉ ngơi",
+      "gloss_en": "rest"
+    },
+    {
+      "id": "ja_aruku",
+      "entry_key": null,
+      "surface": "歩く",
+      "reading": "あるく",
+      "level": "N5",
+      "pos": "verb",
+      "word_class": "GODAN",
+      "tags": ["daily_intransitive"],
+      "gloss_vi": "đi bộ",
+      "gloss_en": "walk"
+    },
+    {
+      "id": "ja_oyogu",
+      "entry_key": null,
+      "surface": "泳ぐ",
+      "reading": "およぐ",
+      "level": "N5",
+      "pos": "verb",
+      "word_class": "GODAN",
+      "tags": ["hobby_verb"],
+      "gloss_vi": "bơi lội",
+      "gloss_en": "swim"
+    },
+    {
+      "id": "ja_asobu",
+      "entry_key": null,
+      "surface": "遊ぶ",
+      "reading": "あそぶ",
+      "level": "N5",
+      "pos": "verb",
+      "word_class": "GODAN",
+      "tags": ["hobby_verb"],
+      "gloss_vi": "vui chơi",
+      "gloss_en": "play"
+    },
+    {
+      "id": "ja_tsukau",
+      "entry_key": null,
+      "surface": "使う",
+      "reading": "つかう",
+      "level": "N5",
+      "pos": "verb",
+      "word_class": "GODAN",
+      "tags": ["requestable_action"],
+      "frames": {
+        "obj_wo": ["usable"]
+      },
+      "gloss_vi": "sử dụng",
+      "gloss_en": "use"
+    },
+    {
+      "id": "ja_oshieru",
+      "entry_key": null,
+      "surface": "教える",
+      "reading": "おしえる",
+      "level": "N5",
+      "pos": "verb",
+      "word_class": "ICHIDAN",
+      "tags": ["desirable_action", "requestable_action", "offerable_action"],
+      "frames": {
+        "obj_wo": ["language"]
+      },
+      "gloss_vi": "dạy",
+      "gloss_en": "teach"
+    },
+    {
+      "id": "ja_narau",
+      "entry_key": null,
+      "surface": "習う",
+      "reading": "ならう",
+      "level": "N5",
+      "pos": "verb",
+      "word_class": "GODAN",
+      "tags": ["desirable_action"],
+      "frames": {
+        "obj_wo": ["language"]
+      },
+      "gloss_vi": "học",
+      "gloss_en": "learn"
+    },
+    {
+      "id": "ja_kariru",
+      "entry_key": null,
+      "surface": "借りる",
+      "reading": "かりる",
+      "level": "N5",
+      "pos": "verb",
+      "word_class": "ICHIDAN",
+      "tags": ["desirable_action"],
+      "frames": {
+        "obj_wo": ["readable"]
+      },
+      "gloss_vi": "mượn",
+      "gloss_en": "borrow"
+    },
+    {
+      "id": "ja_kasu",
+      "entry_key": "ja:jm:1411160",
+      "word_class": "GODAN",
+      "tags": ["requestable_action"],
+      "frames": {
+        "obj_wo": ["readable"]
+      },
+      "gloss_vi": "cho mượn",
+      "gloss_en": "lend"
+    },
+    {
+      "id": "ja_noru",
+      "entry_key": "ja:jm:1355120",
+      "word_class": "GODAN",
+      "tags": ["ride_verb"],
+      "gloss_vi": "lên xe",
+      "gloss_en": "ride"
+    },
+    {
+      "id": "ja_hataraku",
+      "entry_key": "ja:jm:1451150",
+      "word_class": "GODAN",
+      "tags": ["work_verb"],
+      "gloss_vi": "làm việc",
+      "gloss_en": "work"
+    },
+    {
+      "id": "ja_sumu",
+      "entry_key": "ja:jm:1334040",
+      "word_class": "GODAN",
+      "tags": ["live_verb"],
+      "gloss_vi": "sinh sống",
+      "gloss_en": "live"
+    },
+    {
+      "id": "ja_renshuu_suru",
+      "entry_key": null,
+      "surface": "練習する",
+      "reading": "れんしゅうする",
+      "level": "N5",
+      "pos": "verb",
+      "word_class": "SURU",
+      "tags": ["desirable_action", "requestable_action", "study_room_verb"],
+      "frames": {
+        "obj_wo": ["language", "skill_noun"]
+      },
+      "gloss_vi": "luyện tập",
+      "gloss_en": "practice"
+    },
+    {
+      "id": "ja_sanpo_suru",
+      "entry_key": null,
+      "surface": "散歩する",
+      "reading": "さんぽする",
+      "level": "N5",
+      "pos": "verb",
+      "word_class": "SURU",
+      "tags": ["hobby_verb"],
+      "gloss_vi": "đi dạo",
+      "gloss_en": "take a walk"
+    },
+    {
+      "id": "ja_souji_suru",
+      "entry_key": null,
+      "surface": "掃除する",
+      "reading": "そうじする",
+      "level": "N5",
+      "pos": "verb",
+      "word_class": "SURU",
+      "tags": ["requestable_action", "offerable_action"],
+      "frames": {
+        "obj_wo": ["cleanable"]
+      },
+      "gloss_vi": "dọn dẹp",
+      "gloss_en": "clean"
+    },
+    {
       "id": "ja_raamen",
       "entry_key": "ja:raamen",
-      "tags": ["food"],
+      "tags": ["food", "dish_food", "cookable", "orderable", "likable"],
       "gloss_vi": "mì ramen",
       "gloss_en": "ramen"
     },
     {
       "id": "ja_sakana",
       "entry_key": "ja:sakana",
-      "tags": ["food", "buyable"],
+      "tags": ["food", "light_food", "buyable", "cookable", "likable"],
       "gloss_vi": "cá",
       "gloss_en": "fish"
     },
     {
       "id": "ja_yasai",
       "entry_key": "ja:yasai",
-      "tags": ["food", "buyable"],
+      "tags": ["food", "light_food", "buyable", "likable"],
       "gloss_vi": "rau củ",
       "gloss_en": "vegetables"
     },
     {
+      "id": "ja_pan",
+      "entry_key": null,
+      "surface": "パン",
+      "reading": "パン",
+      "level": "N5",
+      "pos": "noun",
+      "tags": ["food", "light_food", "buyable", "orderable", "likable"],
+      "gloss_vi": "bánh mì",
+      "gloss_en": "bread"
+    },
+    {
+      "id": "ja_sushi",
+      "entry_key": null,
+      "surface": "寿司",
+      "reading": "すし",
+      "level": "N5",
+      "pos": "noun",
+      "tags": ["food", "dish_food", "cookable", "orderable", "likable"],
+      "gloss_vi": "sushi",
+      "gloss_en": "sushi"
+    },
+    {
+      "id": "ja_karee",
+      "entry_key": null,
+      "surface": "カレー",
+      "reading": "カレー",
+      "level": "N5",
+      "pos": "noun",
+      "tags": ["food", "dish_food", "cookable", "orderable", "likable"],
+      "gloss_vi": "cà ri",
+      "gloss_en": "curry"
+    },
+    {
+      "id": "ja_ringo",
+      "entry_key": null,
+      "surface": "りんご",
+      "reading": "りんご",
+      "level": "N5",
+      "pos": "noun",
+      "tags": ["food", "light_food", "buyable", "likable"],
+      "gloss_vi": "táo",
+      "gloss_en": "apples"
+    },
+    {
+      "id": "ja_tenpura",
+      "entry_key": "ja:tenpura",
+      "tags": ["food", "dish_food", "orderable", "likable"],
+      "gloss_vi": "tempura",
+      "gloss_en": "tempura"
+    },
+    {
+      "id": "ja_gohan",
+      "entry_key": "ja:jm:1270590",
+      "tags": ["food", "cookable"],
+      "gloss_vi": "cơm",
+      "gloss_en": "rice"
+    },
+    {
+      "id": "ja_niku",
+      "entry_key": "ja:jm:1463520",
+      "tags": ["food", "light_food", "buyable"],
+      "gloss_vi": "thịt",
+      "gloss_en": "meat"
+    },
+    {
+      "id": "ja_keeki",
+      "entry_key": "ja:jm:1047860",
+      "tags": ["food", "dish_food", "buyable", "orderable", "likable"],
+      "gloss_vi": "bánh ngọt",
+      "gloss_en": "cake"
+    },
+    {
       "id": "ja_koohii",
       "entry_key": "ja:koohii",
-      "tags": ["drink", "buyable"],
+      "tags": ["drink", "drink_hot", "buyable", "orderable", "likable"],
       "gloss_vi": "cà phê",
       "gloss_en": "coffee"
     },
     {
       "id": "ja_mizu",
       "entry_key": "ja:mizu",
-      "tags": ["drink", "buyable"],
+      "tags": ["drink", "drink_cold", "buyable", "orderable"],
       "gloss_vi": "nước",
       "gloss_en": "water"
     },
     {
       "id": "ja_ocha",
       "entry_key": "ja:ocha",
-      "tags": ["drink", "buyable"],
+      "tags": ["drink", "drink_hot", "buyable", "orderable", "likable"],
       "gloss_vi": "trà",
       "gloss_en": "tea"
     },
     {
+      "id": "ja_gyuunyuu",
+      "entry_key": null,
+      "surface": "牛乳",
+      "reading": "ぎゅうにゅう",
+      "level": "N5",
+      "pos": "noun",
+      "tags": ["drink", "drink_cold", "buyable", "orderable"],
+      "gloss_vi": "sữa tươi",
+      "gloss_en": "milk"
+    },
+    {
+      "id": "ja_matcha",
+      "entry_key": "ja:matcha",
+      "tags": ["drink", "drink_hot", "buyable", "orderable", "likable"],
+      "gloss_vi": "trà matcha",
+      "gloss_en": "matcha"
+    },
+    {
+      "id": "ja_juusu",
+      "entry_key": "ja:jm:1065950",
+      "tags": ["drink", "drink_cold", "buyable", "orderable", "likable"],
+      "gloss_vi": "nước ép",
+      "gloss_en": "juice"
+    },
+    {
       "id": "ja_hon",
       "entry_key": "ja:hon",
-      "tags": ["readable", "buyable", "selectable"],
+      "tags": ["readable", "buyable", "selectable", "item_with_art"],
       "gloss_vi": "một quyển sách",
       "gloss_en": "a book"
     },
@@ -227,14 +753,14 @@
     {
       "id": "ja_zasshi",
       "entry_key": "ja:zasshi",
-      "tags": ["readable", "buyable", "selectable"],
+      "tags": ["readable", "buyable", "selectable", "item_with_art"],
       "gloss_vi": "một cuốn tạp chí",
       "gloss_en": "a magazine"
     },
     {
       "id": "ja_jisho",
       "entry_key": "ja:jisho",
-      "tags": ["buyable", "selectable"],
+      "tags": ["buyable", "selectable", "usable", "item_with_art"],
       "gloss_vi": "một quyển từ điển",
       "gloss_en": "a dictionary"
     },
@@ -246,30 +772,80 @@
       "gloss_en": "a movie"
     },
     {
+      "id": "ja_terebi",
+      "entry_key": "ja:jm:1080510",
+      "tags": ["watchable"],
+      "gloss_vi": "tivi",
+      "gloss_en": "TV"
+    },
+    {
       "id": "ja_ongaku",
       "entry_key": "ja:ongaku",
-      "tags": ["audible", "selectable"],
+      "tags": ["audible_music", "selectable", "likable"],
       "gloss_vi": "âm nhạc",
       "gloss_en": "music"
     },
     {
+      "id": "ja_uta",
+      "entry_key": "ja:jm:1193180",
+      "tags": ["audible_music", "likable"],
+      "gloss_vi": "bài hát",
+      "gloss_en": "a song"
+    },
+    {
+      "id": "ja_rajio",
+      "entry_key": null,
+      "surface": "ラジオ",
+      "reading": "ラジオ",
+      "level": "N5",
+      "pos": "noun",
+      "tags": ["audible_music"],
+      "gloss_vi": "đài radio",
+      "gloss_en": "the radio"
+    },
+    {
+      "id": "ja_hanashi",
+      "entry_key": null,
+      "surface": "話",
+      "reading": "はなし",
+      "level": "N5",
+      "pos": "noun",
+      "tags": ["audible_speech"],
+      "gloss_vi": "câu chuyện",
+      "gloss_en": "the story"
+    },
+    {
       "id": "ja_nihongo",
       "entry_key": "ja:nihongo",
-      "tags": ["study_subject"],
+      "tags": ["study_subject", "language", "likable"],
       "gloss_vi": "tiếng Nhật",
       "gloss_en": "Japanese"
     },
     {
       "id": "ja_eigo",
       "entry_key": "ja:eigo",
-      "tags": ["study_subject"],
+      "tags": ["study_subject", "language", "likable"],
       "gloss_vi": "tiếng Anh",
       "gloss_en": "English"
     },
     {
+      "id": "ja_supeingo",
+      "entry_key": "ja:jm:1072980",
+      "tags": ["study_subject", "language"],
+      "gloss_vi": "tiếng Tây Ban Nha",
+      "gloss_en": "Spanish"
+    },
+    {
+      "id": "ja_doitsugo",
+      "entry_key": "ja:jm:1087980",
+      "tags": ["study_subject", "language"],
+      "gloss_vi": "tiếng Đức",
+      "gloss_en": "German"
+    },
+    {
       "id": "ja_kippu",
       "entry_key": "ja:kippu",
-      "tags": ["buyable"],
+      "tags": ["buyable", "item_with_art"],
       "gloss_vi": "vé",
       "gloss_en": "a ticket"
     },
@@ -281,30 +857,20 @@
       "gloss_en": "the meaning"
     },
     {
-      "id": "ja_tenpura",
-      "entry_key": "ja:tenpura",
-      "tags": ["food"],
-      "gloss_vi": "tempura",
-      "gloss_en": "tempura"
-    },
-    {
-      "id": "ja_gohan",
-      "entry_key": "ja:jm:1270590",
-      "tags": ["food"],
-      "gloss_vi": "cơm",
-      "gloss_en": "rice"
-    },
-    {
-      "id": "ja_matcha",
-      "entry_key": "ja:matcha",
-      "tags": ["drink", "buyable"],
-      "gloss_vi": "trà matcha",
-      "gloss_en": "matcha"
+      "id": "ja_tegami",
+      "entry_key": null,
+      "surface": "手紙",
+      "reading": "てがみ",
+      "level": "N5",
+      "pos": "noun",
+      "tags": ["writable", "readable", "item_with_art"],
+      "gloss_vi": "một bức thư",
+      "gloss_en": "a letter"
     },
     {
       "id": "ja_shousetsu",
       "entry_key": "ja:shousetsu",
-      "tags": ["readable", "buyable", "selectable"],
+      "tags": ["readable", "buyable", "selectable", "item_with_art"],
       "gloss_vi": "một cuốn tiểu thuyết",
       "gloss_en": "a novel"
     },
@@ -346,7 +912,7 @@
     {
       "id": "ja_setsumei",
       "entry_key": "ja:setsumei",
-      "tags": ["audible", "waitable"],
+      "tags": ["audible_speech", "waitable"],
       "gloss_vi": "lời giải thích",
       "gloss_en": "the explanation"
     },
@@ -360,9 +926,16 @@
     {
       "id": "ja_hatsuon",
       "entry_key": "ja:hatsuon",
-      "tags": ["audible", "study_subject"],
+      "tags": ["audible_speech", "study_subject"],
       "gloss_vi": "phát âm",
       "gloss_en": "pronunciation"
+    },
+    {
+      "id": "ja_tango",
+      "entry_key": "ja:tango",
+      "tags": ["study_subject", "writable"],
+      "gloss_vi": "từ vựng",
+      "gloss_en": "vocabulary"
     },
     {
       "id": "ja_jyouhou",
@@ -391,6 +964,916 @@
       "tags": ["continuable"],
       "gloss_vi": "việc ôn tập",
       "gloss_en": "the review"
+    },
+    {
+      "id": "ja_yoshuu",
+      "entry_key": "ja:yoshuu",
+      "tags": ["continuable", "helpable"],
+      "gloss_vi": "việc chuẩn bị bài",
+      "gloss_en": "the lesson preview"
+    },
+    {
+      "id": "ja_kaban",
+      "entry_key": null,
+      "surface": "かばん",
+      "reading": "かばん",
+      "level": "N5",
+      "pos": "noun",
+      "tags": ["item_bare", "item_sg", "buyable", "carryable"],
+      "gloss_vi": "cặp sách",
+      "gloss_en": "bag"
+    },
+    {
+      "id": "ja_kasa",
+      "entry_key": "ja:jm:1301940",
+      "level_override": "N5",
+      "tags": ["item_bare", "item_sg", "buyable", "carryable"],
+      "gloss_vi": "chiếc ô",
+      "gloss_en": "umbrella"
+    },
+    {
+      "id": "ja_tokei",
+      "entry_key": null,
+      "surface": "時計",
+      "reading": "とけい",
+      "level": "N5",
+      "pos": "noun",
+      "tags": ["item_bare", "item_sg", "buyable"],
+      "gloss_vi": "đồng hồ",
+      "gloss_en": "watch"
+    },
+    {
+      "id": "ja_pen",
+      "entry_key": null,
+      "surface": "ペン",
+      "reading": "ペン",
+      "level": "N5",
+      "pos": "noun",
+      "tags": ["item_bare", "item_sg", "buyable", "carryable", "usable"],
+      "gloss_vi": "cây bút",
+      "gloss_en": "pen"
+    },
+    {
+      "id": "ja_pasokon",
+      "entry_key": null,
+      "surface": "パソコン",
+      "reading": "パソコン",
+      "level": "N5",
+      "pos": "noun",
+      "tags": ["item_bare", "item_sg", "buyable", "usable"],
+      "gloss_vi": "máy tính",
+      "gloss_en": "laptop"
+    },
+    {
+      "id": "ja_kutsu",
+      "entry_key": "ja:curated:kutsu",
+      "tags": ["item_bare", "buyable"],
+      "gloss_vi": "đôi giày",
+      "gloss_en": "pair of shoes"
+    },
+    {
+      "id": "ja_shatsu",
+      "entry_key": "ja:jm:1061520",
+      "tags": ["item_bare", "item_sg", "buyable"],
+      "gloss_vi": "áo sơ mi",
+      "gloss_en": "shirt"
+    },
+    {
+      "id": "ja_kamera",
+      "entry_key": "ja:jm:1038350",
+      "tags": ["item_bare", "item_sg", "buyable", "usable"],
+      "gloss_vi": "máy ảnh",
+      "gloss_en": "camera"
+    },
+    {
+      "id": "ja_isu",
+      "entry_key": "ja:jm:1157070",
+      "tags": ["room_item"],
+      "gloss_vi": "một chiếc ghế",
+      "gloss_en": "a chair"
+    },
+    {
+      "id": "ja_tsukue",
+      "entry_key": null,
+      "surface": "机",
+      "reading": "つくえ",
+      "level": "N5",
+      "pos": "noun",
+      "tags": ["room_item"],
+      "gloss_vi": "một chiếc bàn",
+      "gloss_en": "a desk"
+    },
+    {
+      "id": "ja_jikan",
+      "entry_key": "ja:pack:ja_n5:4",
+      "tags": ["desirable_thing"],
+      "gloss_vi": "thời gian",
+      "gloss_en": "time"
+    },
+    {
+      "id": "ja_okane",
+      "entry_key": "ja:jm:1001820",
+      "tags": ["desirable_thing"],
+      "gloss_vi": "tiền",
+      "gloss_en": "money"
+    },
+    {
+      "id": "ja_densha",
+      "entry_key": "ja:densha",
+      "tags": ["vehicle", "ride_vehicle", "transit_fast"],
+      "gloss_vi": "tàu điện",
+      "gloss_en": "train"
+    },
+    {
+      "id": "ja_basu",
+      "entry_key": "ja:jm:1098390",
+      "level_override": "N5",
+      "tags": ["vehicle", "ride_vehicle", "transit_slow"],
+      "gloss_vi": "xe buýt",
+      "gloss_en": "bus"
+    },
+    {
+      "id": "ja_jitensha",
+      "entry_key": null,
+      "surface": "自転車",
+      "reading": "じてんしゃ",
+      "level": "N5",
+      "pos": "noun",
+      "tags": ["vehicle", "transit_slow", "item_sg"],
+      "gloss_vi": "xe đạp",
+      "gloss_en": "bicycle"
+    },
+    {
+      "id": "ja_kuruma",
+      "entry_key": null,
+      "surface": "車",
+      "reading": "くるま",
+      "level": "N5",
+      "pos": "noun",
+      "tags": ["vehicle", "transit_fast", "item_sg"],
+      "gloss_vi": "ô tô",
+      "gloss_en": "car"
+    },
+    {
+      "id": "ja_takushii",
+      "entry_key": "ja:jm:1076190",
+      "tags": ["vehicle", "ride_vehicle"],
+      "gloss_vi": "taxi",
+      "gloss_en": "taxi"
+    },
+    {
+      "id": "ja_gakkou",
+      "entry_key": "ja:gakkou",
+      "tags": ["visit_place", "building_place", "nice_place", "study_place", "study_out_place", "public_study_place", "place_from", "org_place"],
+      "gloss_vi": "trường học",
+      "gloss_en": "the school"
+    },
+    {
+      "id": "ja_daigaku",
+      "entry_key": "ja:daigaku",
+      "tags": ["visit_place", "building_place", "nice_place", "study_place", "study_out_place", "public_study_place", "place_from", "org_place"],
+      "gloss_vi": "trường đại học",
+      "gloss_en": "the university"
+    },
+    {
+      "id": "ja_toshokan",
+      "entry_key": "ja:toshokan",
+      "tags": ["visit_place", "building_place", "nice_place", "leisure_place", "study_place", "study_out_place", "public_study_place", "place_to", "room_place"],
+      "gloss_vi": "thư viện",
+      "gloss_en": "the library"
+    },
+    {
+      "id": "ja_eki",
+      "entry_key": "ja:eki",
+      "tags": ["visit_place", "building_place", "nice_place", "place_to"],
+      "gloss_vi": "nhà ga",
+      "gloss_en": "the station"
+    },
+    {
+      "id": "ja_byouin",
+      "entry_key": "ja:byouin",
+      "tags": ["visit_place", "building_place", "place_to"],
+      "gloss_vi": "bệnh viện",
+      "gloss_en": "the hospital"
+    },
+    {
+      "id": "ja_ginkou",
+      "entry_key": "ja:ginkou",
+      "tags": ["visit_place", "building_place", "place_to"],
+      "gloss_vi": "ngân hàng",
+      "gloss_en": "the bank"
+    },
+    {
+      "id": "ja_yuubinkyoku",
+      "entry_key": "ja:yuubinkyoku",
+      "tags": ["visit_place", "building_place", "place_to"],
+      "gloss_vi": "bưu điện",
+      "gloss_en": "the post office"
+    },
+    {
+      "id": "ja_kyoushitsu",
+      "entry_key": "ja:kyoushitsu",
+      "tags": ["study_place", "study_out_place", "room_place", "cleanable"],
+      "gloss_vi": "lớp học",
+      "gloss_en": "the classroom"
+    },
+    {
+      "id": "ja_kouen",
+      "entry_key": null,
+      "surface": "公園",
+      "reading": "こうえん",
+      "level": "N5",
+      "pos": "noun",
+      "tags": ["visit_place", "building_place", "nice_place", "leisure_place", "place_to"],
+      "gloss_vi": "công viên",
+      "gloss_en": "the park"
+    },
+    {
+      "id": "ja_resutoran",
+      "entry_key": null,
+      "surface": "レストラン",
+      "reading": "レストラン",
+      "level": "N5",
+      "pos": "noun",
+      "tags": ["visit_place", "building_place", "nice_place", "leisure_place", "dining_place", "dining_out_place", "place_to"],
+      "gloss_vi": "nhà hàng",
+      "gloss_en": "the restaurant"
+    },
+    {
+      "id": "ja_kissaten",
+      "entry_key": null,
+      "surface": "喫茶店",
+      "reading": "きっさてん",
+      "level": "N5",
+      "pos": "noun",
+      "tags": ["visit_place", "building_place", "nice_place", "leisure_place", "dining_place", "dining_out_place", "place_to"],
+      "gloss_vi": "quán cà phê",
+      "gloss_en": "the cafe"
+    },
+    {
+      "id": "ja_heya",
+      "entry_key": null,
+      "surface": "部屋",
+      "reading": "へや",
+      "level": "N5",
+      "pos": "noun",
+      "tags": ["study_place", "dining_place", "room_place", "cleanable"],
+      "gloss_vi": "căn phòng",
+      "gloss_en": "the room"
+    },
+    {
+      "id": "ja_ie",
+      "entry_key": null,
+      "surface": "家",
+      "reading": "いえ",
+      "level": "N5",
+      "pos": "noun",
+      "tags": ["study_place", "dining_place", "place_from", "cleanable"],
+      "gloss_vi": "nhà tôi",
+      "gloss_en": "my house"
+    },
+    {
+      "id": "ja_mise",
+      "entry_key": "ja:jm:1582120",
+      "level_override": "N5",
+      "tags": ["visit_place", "building_place", "nice_place", "shop_place"],
+      "gloss_vi": "cửa hàng",
+      "gloss_en": "the shop"
+    },
+    {
+      "id": "ja_suupaa",
+      "entry_key": "ja:jm:1066710",
+      "tags": ["visit_place", "building_place", "nice_place", "shop_place"],
+      "gloss_vi": "siêu thị",
+      "gloss_en": "the supermarket"
+    },
+    {
+      "id": "ja_depaato",
+      "entry_key": "ja:jm:1083590",
+      "tags": ["visit_place", "building_place", "nice_place", "leisure_place", "shop_place"],
+      "gloss_vi": "trung tâm thương mại",
+      "gloss_en": "the department store"
+    },
+    {
+      "id": "ja_tokyo",
+      "entry_key": "ja:tokyo",
+      "tags": ["visit_place", "nice_place", "leisure_place", "city_place"],
+      "gloss_vi": "Tokyo",
+      "gloss_en": "Tokyo"
+    },
+    {
+      "id": "ja_osaka",
+      "entry_key": "ja:jm:2078800",
+      "tags": ["visit_place", "nice_place", "leisure_place", "city_place"],
+      "gloss_vi": "Osaka",
+      "gloss_en": "Osaka"
+    },
+    {
+      "id": "ja_kyoto",
+      "entry_key": null,
+      "surface": "京都",
+      "reading": "きょうと",
+      "level": "N5",
+      "pos": "noun",
+      "tags": ["visit_place", "nice_place", "leisure_place", "city_place"],
+      "gloss_vi": "Kyoto",
+      "gloss_en": "Kyoto"
+    },
+    {
+      "id": "ja_yama",
+      "entry_key": "ja:curated:yama",
+      "tags": ["visit_place", "leisure_place"],
+      "gloss_vi": "núi",
+      "gloss_en": "the mountains"
+    },
+    {
+      "id": "ja_umi",
+      "entry_key": "ja:jm:1201190",
+      "tags": ["visit_place", "leisure_place"],
+      "gloss_vi": "biển",
+      "gloss_en": "the sea"
+    },
+    {
+      "id": "ja_koukou",
+      "entry_key": "ja:koukou",
+      "tags": ["visit_place", "building_place", "study_place", "study_out_place", "public_study_place", "org_place"],
+      "gloss_vi": "trường cấp ba",
+      "gloss_en": "the high school"
+    },
+    {
+      "id": "ja_shigoto",
+      "entry_key": "ja:shigoto",
+      "tags": ["event_noun"],
+      "gloss_vi": "công việc",
+      "gloss_en": "work"
+    },
+    {
+      "id": "ja_yasumi",
+      "entry_key": "ja:jm:1227500",
+      "tags": ["day_state"],
+      "gloss_vi": "ngày nghỉ",
+      "gloss_en": "a day off"
+    },
+    {
+      "id": "ja_ame",
+      "entry_key": "ja:jm:1171900",
+      "tags": ["day_state"],
+      "gloss_vi": "một ngày mưa",
+      "gloss_en": "a rainy day"
+    },
+    {
+      "id": "ja_hare",
+      "entry_key": null,
+      "surface": "晴れ",
+      "reading": "はれ",
+      "level": "N5",
+      "pos": "noun",
+      "tags": ["day_state"],
+      "gloss_vi": "một ngày nắng",
+      "gloss_en": "a sunny day"
+    },
+    {
+      "id": "ja_nichiyoubi",
+      "entry_key": null,
+      "surface": "日曜日",
+      "reading": "にちようび",
+      "level": "N5",
+      "pos": "noun",
+      "tags": ["day_state"],
+      "gloss_vi": "Chủ nhật",
+      "gloss_en": "Sunday"
+    },
+    {
+      "id": "ja_getsuyoubi",
+      "entry_key": null,
+      "surface": "月曜日",
+      "reading": "げつようび",
+      "level": "N5",
+      "pos": "noun",
+      "tags": ["day_state"],
+      "gloss_vi": "Thứ hai",
+      "gloss_en": "Monday"
+    },
+    {
+      "id": "ja_jugyou",
+      "entry_key": null,
+      "surface": "授業",
+      "reading": "じゅぎょう",
+      "level": "N5",
+      "pos": "noun",
+      "tags": ["event_noun"],
+      "gloss_vi": "buổi học",
+      "gloss_en": "class"
+    },
+    {
+      "id": "ja_ryokou",
+      "entry_key": "ja:ryokou",
+      "tags": ["event_noun", "likable"],
+      "gloss_vi": "chuyến du lịch",
+      "gloss_en": "the trip"
+    },
+    {
+      "id": "ja_renshuu",
+      "entry_key": "ja:renshuu",
+      "tags": ["event_noun", "continuable"],
+      "gloss_vi": "buổi luyện tập",
+      "gloss_en": "practice"
+    },
+    {
+      "id": "ja_tesuto",
+      "entry_key": "ja:jm:1079760",
+      "tags": ["event_noun"],
+      "gloss_vi": "bài kiểm tra",
+      "gloss_en": "the test"
+    },
+    {
+      "id": "ja_ryouri",
+      "entry_key": null,
+      "surface": "料理",
+      "reading": "りょうり",
+      "level": "N5",
+      "pos": "noun",
+      "tags": ["skill_noun", "likable"],
+      "gloss_vi": "nấu ăn",
+      "gloss_en": "cooking"
+    },
+    {
+      "id": "ja_piano",
+      "entry_key": null,
+      "surface": "ピアノ",
+      "reading": "ピアノ",
+      "level": "N5",
+      "pos": "noun",
+      "tags": ["skill_noun", "likable"],
+      "gloss_vi": "đàn piano",
+      "gloss_en": "playing the piano"
+    },
+    {
+      "id": "ja_sakkaa",
+      "entry_key": "ja:jm:1056700",
+      "tags": ["sport", "skill_noun", "likable"],
+      "gloss_vi": "bóng đá",
+      "gloss_en": "soccer"
+    },
+    {
+      "id": "ja_tenisu",
+      "entry_key": "ja:jm:1080000",
+      "tags": ["sport", "skill_noun", "likable"],
+      "gloss_vi": "quần vợt",
+      "gloss_en": "tennis"
+    },
+    {
+      "id": "ja_suiei",
+      "entry_key": "ja:jm:1371320",
+      "tags": ["sport", "skill_noun", "likable"],
+      "gloss_vi": "bơi lội",
+      "gloss_en": "swimming"
+    },
+    {
+      "id": "ja_gitaa",
+      "entry_key": "ja:jm:1042820",
+      "tags": ["skill_noun", "likable"],
+      "gloss_vi": "đàn guitar",
+      "gloss_en": "playing the guitar"
+    },
+    {
+      "id": "ja_haru",
+      "entry_key": "ja:jm:1341000",
+      "tags": ["season"],
+      "gloss_vi": "mùa xuân",
+      "gloss_en": "spring"
+    },
+    {
+      "id": "ja_natsu",
+      "entry_key": "ja:jm:1191320",
+      "tags": ["season"],
+      "gloss_vi": "mùa hè",
+      "gloss_en": "summer"
+    },
+    {
+      "id": "ja_aki",
+      "entry_key": "ja:jm:1332650",
+      "tags": ["season"],
+      "gloss_vi": "mùa thu",
+      "gloss_en": "autumn"
+    },
+    {
+      "id": "ja_fuyu",
+      "entry_key": "ja:jm:1446070",
+      "tags": ["season"],
+      "gloss_vi": "mùa đông",
+      "gloss_en": "winter"
+    },
+    {
+      "id": "ja_mainichi",
+      "entry_key": "ja:pack:ja_n5:5",
+      "tags": ["time_freq"],
+      "gloss_vi": "mỗi ngày",
+      "gloss_en": "every day"
+    },
+    {
+      "id": "ja_maiasa",
+      "entry_key": null,
+      "surface": "毎朝",
+      "reading": "まいあさ",
+      "level": "N5",
+      "pos": "noun",
+      "tags": ["time_freq"],
+      "gloss_vi": "mỗi sáng",
+      "gloss_en": "every morning"
+    },
+    {
+      "id": "ja_maiban",
+      "entry_key": null,
+      "surface": "毎晩",
+      "reading": "まいばん",
+      "level": "N5",
+      "pos": "noun",
+      "tags": ["time_freq"],
+      "gloss_vi": "mỗi tối",
+      "gloss_en": "every evening"
+    },
+    {
+      "id": "ja_maishuu",
+      "entry_key": null,
+      "surface": "毎週",
+      "reading": "まいしゅう",
+      "level": "N5",
+      "pos": "noun",
+      "tags": ["time_freq"],
+      "gloss_vi": "mỗi tuần",
+      "gloss_en": "every week"
+    },
+    {
+      "id": "ja_ookii",
+      "entry_key": "ja:ookii",
+      "word_class": "I_ADJECTIVE",
+      "tags": ["thing_i_adj", "place_i_adj"],
+      "gloss_vi": "lớn",
+      "gloss_en": "big"
+    },
+    {
+      "id": "ja_chiisai",
+      "entry_key": "ja:chiisai",
+      "word_class": "I_ADJECTIVE",
+      "tags": ["thing_i_adj", "place_i_adj"],
+      "gloss_vi": "nhỏ",
+      "gloss_en": "small"
+    },
+    {
+      "id": "ja_atarashii",
+      "entry_key": "ja:atarashii",
+      "word_class": "I_ADJECTIVE",
+      "tags": ["thing_i_adj", "place_i_adj"],
+      "gloss_vi": "mới",
+      "gloss_en": "new"
+    },
+    {
+      "id": "ja_furui",
+      "entry_key": "ja:furui",
+      "word_class": "I_ADJECTIVE",
+      "tags": ["thing_i_adj", "place_i_adj"],
+      "gloss_vi": "cũ",
+      "gloss_en": "old"
+    },
+    {
+      "id": "ja_oishii",
+      "entry_key": "ja:oishii",
+      "word_class": "I_ADJECTIVE",
+      "tags": ["food_i_adj"],
+      "gloss_vi": "ngon",
+      "gloss_en": "delicious"
+    },
+    {
+      "id": "ja_takai",
+      "entry_key": null,
+      "surface": "高い",
+      "reading": "たかい",
+      "level": "N5",
+      "pos": "i_adjective",
+      "word_class": "I_ADJECTIVE",
+      "tags": ["thing_i_adj", "food_i_adj"],
+      "gloss_vi": "đắt",
+      "gloss_en": "expensive"
+    },
+    {
+      "id": "ja_yasui",
+      "entry_key": null,
+      "surface": "安い",
+      "reading": "やすい",
+      "level": "N5",
+      "pos": "i_adjective",
+      "word_class": "I_ADJECTIVE",
+      "tags": ["thing_i_adj", "food_i_adj"],
+      "gloss_vi": "rẻ",
+      "gloss_en": "cheap"
+    },
+    {
+      "id": "ja_omoshiroi",
+      "entry_key": null,
+      "surface": "面白い",
+      "reading": "おもしろい",
+      "level": "N5",
+      "pos": "i_adjective",
+      "word_class": "I_ADJECTIVE",
+      "tags": ["activity_i_adj"],
+      "gloss_vi": "thú vị",
+      "gloss_en": "interesting"
+    },
+    {
+      "id": "ja_tanoshii",
+      "entry_key": null,
+      "surface": "楽しい",
+      "reading": "たのしい",
+      "level": "N5",
+      "pos": "i_adjective",
+      "word_class": "I_ADJECTIVE",
+      "tags": ["activity_i_adj"],
+      "gloss_vi": "vui vẻ",
+      "gloss_en": "fun"
+    },
+    {
+      "id": "ja_muzukashii",
+      "entry_key": null,
+      "surface": "難しい",
+      "reading": "むずかしい",
+      "level": "N5",
+      "pos": "i_adjective",
+      "word_class": "I_ADJECTIVE",
+      "tags": ["activity_i_adj"],
+      "gloss_vi": "khó",
+      "gloss_en": "difficult"
+    },
+    {
+      "id": "ja_yasashii",
+      "entry_key": null,
+      "surface": "易しい",
+      "reading": "やさしい",
+      "level": "N5",
+      "pos": "i_adjective",
+      "word_class": "I_ADJECTIVE",
+      "tags": ["activity_i_adj"],
+      "gloss_vi": "dễ",
+      "gloss_en": "easy"
+    },
+    {
+      "id": "ja_isogashii",
+      "entry_key": "ja:jm:1519290",
+      "level_override": "N5",
+      "word_class": "I_ADJECTIVE",
+      "tags": ["person_i_adj"],
+      "gloss_vi": "bận rộn",
+      "gloss_en": "busy"
+    },
+    {
+      "id": "ja_atsui",
+      "entry_key": null,
+      "surface": "暑い",
+      "reading": "あつい",
+      "level": "N5",
+      "pos": "i_adjective",
+      "word_class": "I_ADJECTIVE",
+      "tags": ["weather_i_adj", "weather_change_i"],
+      "gloss_vi": "nóng",
+      "gloss_en": "hot"
+    },
+    {
+      "id": "ja_samui",
+      "entry_key": "ja:jm:1210360",
+      "level_override": "N5",
+      "word_class": "I_ADJECTIVE",
+      "tags": ["weather_i_adj", "weather_change_i"],
+      "gloss_vi": "lạnh",
+      "gloss_en": "cold"
+    },
+    {
+      "id": "ja_atatakai",
+      "entry_key": null,
+      "surface": "暖かい",
+      "reading": "あたたかい",
+      "level": "N5",
+      "pos": "i_adjective",
+      "word_class": "I_ADJECTIVE",
+      "tags": ["weather_i_adj", "weather_change_i"],
+      "gloss_vi": "ấm áp",
+      "gloss_en": "warm"
+    },
+    {
+      "id": "ja_suzushii",
+      "entry_key": null,
+      "surface": "涼しい",
+      "reading": "すずしい",
+      "level": "N5",
+      "pos": "i_adjective",
+      "word_class": "I_ADJECTIVE",
+      "tags": ["weather_i_adj", "weather_change_i"],
+      "gloss_vi": "mát mẻ",
+      "gloss_en": "cool"
+    },
+    {
+      "id": "ja_hayai",
+      "entry_key": null,
+      "surface": "速い",
+      "reading": "はやい",
+      "level": "N5",
+      "pos": "i_adjective",
+      "word_class": "I_ADJECTIVE",
+      "tags": ["speed_i_adj"],
+      "gloss_vi": "nhanh",
+      "gloss_en": "fast"
+    },
+    {
+      "id": "ja_hiroi",
+      "entry_key": null,
+      "surface": "広い",
+      "reading": "ひろい",
+      "level": "N5",
+      "pos": "i_adjective",
+      "word_class": "I_ADJECTIVE",
+      "tags": ["place_i_adj"],
+      "gloss_vi": "rộng rãi",
+      "gloss_en": "spacious"
+    },
+    {
+      "id": "ja_chikai",
+      "entry_key": null,
+      "surface": "近い",
+      "reading": "ちかい",
+      "level": "N5",
+      "pos": "i_adjective",
+      "word_class": "I_ADJECTIVE",
+      "tags": ["place_i_adj"],
+      "gloss_vi": "gần",
+      "gloss_en": "close"
+    },
+    {
+      "id": "ja_ii",
+      "entry_key": null,
+      "surface": "いい",
+      "reading": "いい",
+      "level": "N5",
+      "pos": "i_adjective",
+      "word_class": "I_ADJECTIVE",
+      "tags": ["thing_i_adj"],
+      "gloss_vi": "tốt",
+      "gloss_en": "good"
+    },
+    {
+      "id": "ja_kawaii",
+      "entry_key": "ja:curated:kawaii",
+      "word_class": "I_ADJECTIVE",
+      "tags": ["animal_i_adj"],
+      "gloss_vi": "dễ thương",
+      "gloss_en": "cute"
+    },
+    {
+      "id": "ja_kurai",
+      "entry_key": "ja:jm:1154330",
+      "word_class": "I_ADJECTIVE",
+      "tags": ["weather_change_i"],
+      "gloss_vi": "tối",
+      "gloss_en": "dark"
+    },
+    {
+      "id": "ja_shizuka",
+      "entry_key": "ja:shizuka",
+      "word_class": "NA_ADJECTIVE",
+      "tags": ["place_na_adj", "place_positive_na", "city_na_adj", "place_change_na"],
+      "gloss_vi": "yên tĩnh",
+      "gloss_en": "quiet"
+    },
+    {
+      "id": "ja_yuumei",
+      "entry_key": "ja:yuumei",
+      "word_class": "NA_ADJECTIVE",
+      "tags": ["place_na_adj", "place_positive_na", "city_na_adj", "person_na_adj", "place_change_na"],
+      "gloss_vi": "nổi tiếng",
+      "gloss_en": "famous"
+    },
+    {
+      "id": "ja_genki",
+      "entry_key": "ja:pack:ja_n5:13",
+      "pos_override": "na_adjective",
+      "word_class": "NA_ADJECTIVE",
+      "tags": ["person_na_adj"],
+      "gloss_vi": "khỏe mạnh",
+      "gloss_en": "energetic"
+    },
+    {
+      "id": "ja_benri",
+      "entry_key": null,
+      "surface": "便利",
+      "reading": "べんり",
+      "level": "N5",
+      "pos": "na_adjective",
+      "word_class": "NA_ADJECTIVE",
+      "tags": ["place_na_adj", "place_positive_na", "city_na_adj", "place_change_na"],
+      "gloss_vi": "tiện lợi",
+      "gloss_en": "convenient"
+    },
+    {
+      "id": "ja_shinsetsu",
+      "entry_key": null,
+      "surface": "親切",
+      "reading": "しんせつ",
+      "level": "N5",
+      "pos": "na_adjective",
+      "word_class": "NA_ADJECTIVE",
+      "tags": ["person_na_adj"],
+      "gloss_vi": "tốt bụng",
+      "gloss_en": "kind"
+    },
+    {
+      "id": "ja_kirei",
+      "entry_key": null,
+      "surface": "きれい",
+      "reading": "きれい",
+      "level": "N5",
+      "pos": "na_adjective",
+      "word_class": "NA_ADJECTIVE",
+      "tags": ["place_na_adj", "place_positive_na", "city_na_adj", "place_change_na"],
+      "gloss_vi": "đẹp",
+      "gloss_en": "clean"
+    },
+    {
+      "id": "ja_nigiyaka",
+      "entry_key": null,
+      "surface": "にぎやか",
+      "reading": "にぎやか",
+      "level": "N5",
+      "pos": "na_adjective",
+      "word_class": "NA_ADJECTIVE",
+      "tags": ["place_na_adj", "city_na_adj", "place_change_na"],
+      "gloss_vi": "nhộn nhịp",
+      "gloss_en": "lively"
+    },
+    {
+      "id": "ja_hima",
+      "entry_key": null,
+      "surface": "暇",
+      "reading": "ひま",
+      "level": "N5",
+      "pos": "na_adjective",
+      "word_class": "NA_ADJECTIVE",
+      "tags": ["person_na_adj"],
+      "gloss_vi": "rảnh rỗi",
+      "gloss_en": "free"
+    },
+    {
+      "id": "ja_fuben",
+      "entry_key": "ja:fuben",
+      "word_class": "NA_ADJECTIVE",
+      "tags": ["place_na_adj"],
+      "gloss_vi": "bất tiện",
+      "gloss_en": "inconvenient"
+    },
+    {
+      "id": "ja_anzen",
+      "entry_key": "ja:anzen",
+      "word_class": "NA_ADJECTIVE",
+      "tags": ["place_na_adj", "place_positive_na", "city_na_adj", "place_change_na"],
+      "gloss_vi": "an toàn",
+      "gloss_en": "safe"
+    },
+    {
+      "id": "ja_kantan",
+      "entry_key": "ja:kantan",
+      "word_class": "NA_ADJECTIVE",
+      "tags": ["activity_na_adj"],
+      "gloss_vi": "đơn giản",
+      "gloss_en": "simple"
+    },
+    {
+      "id": "ja_teinei",
+      "entry_key": "ja:pack:ja_n4:11",
+      "word_class": "NA_ADJECTIVE",
+      "tags": ["person_na_adj"],
+      "gloss_vi": "lịch sự",
+      "gloss_en": "polite"
+    },
+    {
+      "id": "ja_fukuzatsu",
+      "entry_key": "ja:fukuzatsu",
+      "word_class": "NA_ADJECTIVE",
+      "tags": ["activity_na_adj"],
+      "gloss_vi": "phức tạp",
+      "gloss_en": "complex"
+    },
+    {
+      "id": "ja_hitsuyou",
+      "entry_key": "ja:hitsuyou",
+      "word_class": "NA_ADJECTIVE",
+      "tags": ["activity_na_adj"],
+      "gloss_vi": "cần thiết",
+      "gloss_en": "necessary"
+    },
+    {
+      "id": "ja_jyuuyou",
+      "entry_key": "ja:jyuuyou",
+      "word_class": "NA_ADJECTIVE",
+      "tags": ["activity_na_adj"],
+      "gloss_vi": "quan trọng",
+      "gloss_en": "important"
     }
   ]
 }

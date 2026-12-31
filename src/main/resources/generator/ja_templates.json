@@ -1,7 +1,841 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "language": "JA",
   "templates": [
+    {
+      "id": "ja_n5_wa_desu_first_person",
+      "grammar_point_id": "ja_n5_wa_desu",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "SUBJ",
+          "pos": "pronoun",
+          "required_tags": ["first_person"]
+        },
+        {
+          "type": "literal",
+          "text": "は"
+        },
+        {
+          "type": "slot",
+          "name": "OCC",
+          "pos": "noun",
+          "required_tags": ["occupation"]
+        },
+        {
+          "type": "literal",
+          "text": "です。"
+        }
+      ],
+      "translation_vi": "{SUBJ} là {OCC}.",
+      "translation_en": "{SUBJ} am {OCC}."
+    },
+    {
+      "id": "ja_n5_wa_desu_person_noun",
+      "grammar_point_id": "ja_n5_wa_desu",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PERSON",
+          "pos": "noun",
+          "required_tags": ["person_subj"]
+        },
+        {
+          "type": "literal",
+          "text": "は"
+        },
+        {
+          "type": "slot",
+          "name": "OCC",
+          "pos": "noun",
+          "required_tags": ["occupation"]
+        },
+        {
+          "type": "literal",
+          "text": "です。"
+        }
+      ],
+      "translation_vi": "{PERSON} là {OCC}.",
+      "translation_en": "{PERSON} is {OCC}."
+    },
+    {
+      "id": "ja_n5_wa_desu_pronoun_third",
+      "grammar_point_id": "ja_n5_wa_desu",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PERSON",
+          "pos": "pronoun",
+          "required_tags": ["third_person_sg"]
+        },
+        {
+          "type": "literal",
+          "text": "は"
+        },
+        {
+          "type": "slot",
+          "name": "OCC",
+          "pos": "noun",
+          "required_tags": ["occupation"]
+        },
+        {
+          "type": "literal",
+          "text": "です。"
+        }
+      ],
+      "translation_vi": "{PERSON} là {OCC}.",
+      "translation_en": "{PERSON} is {OCC}."
+    },
+    {
+      "id": "ja_n5_no_possession_my_item",
+      "grammar_point_id": "ja_n5_no_possession",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "これは"
+        },
+        {
+          "type": "slot",
+          "name": "OWNER",
+          "pos": "pronoun",
+          "required_tags": ["first_person"]
+        },
+        {
+          "type": "literal",
+          "text": "の"
+        },
+        {
+          "type": "slot",
+          "name": "ITEM",
+          "pos": "noun",
+          "required_tags": ["item_bare"]
+        },
+        {
+          "type": "literal",
+          "text": "です。"
+        }
+      ],
+      "translation_vi": "Đây là {ITEM} của {OWNER}.",
+      "translation_en": "This is my {ITEM}."
+    },
+    {
+      "id": "ja_n5_no_possession_person_item",
+      "grammar_point_id": "ja_n5_no_possession",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "それは"
+        },
+        {
+          "type": "slot",
+          "name": "OWNER",
+          "pos": "noun",
+          "required_tags": ["person_subj"]
+        },
+        {
+          "type": "literal",
+          "text": "の"
+        },
+        {
+          "type": "slot",
+          "name": "ITEM",
+          "pos": "noun",
+          "required_tags": ["item_bare"]
+        },
+        {
+          "type": "literal",
+          "text": "です。"
+        }
+      ],
+      "translation_vi": "Đó là {ITEM} của {OWNER}.",
+      "translation_en": "That is {OWNER}'s {ITEM}."
+    },
+    {
+      "id": "ja_n5_no_possession_org_member",
+      "grammar_point_id": "ja_n5_no_possession",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PERSON",
+          "pos": "noun",
+          "required_tags": ["person_subj"]
+        },
+        {
+          "type": "literal",
+          "text": "は"
+        },
+        {
+          "type": "slot",
+          "name": "ORG",
+          "pos": "noun",
+          "required_tags": ["org_place"]
+        },
+        {
+          "type": "literal",
+          "text": "の"
+        },
+        {
+          "type": "slot",
+          "name": "ROLE",
+          "pos": "noun",
+          "required_tags": ["org_member"]
+        },
+        {
+          "type": "literal",
+          "text": "です。"
+        }
+      ],
+      "translation_vi": "{PERSON} là {ROLE} của {ORG}.",
+      "translation_en": "{PERSON} is {ROLE} at {ORG}."
+    },
+    {
+      "id": "ja_n5_masu_form_habitual_present",
+      "grammar_point_id": "ja_n5_masu_form",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "optional_group",
+          "group_id": "opt_subject",
+          "probability": 0.45,
+          "parts": [
+            {
+              "type": "slot",
+              "name": "SUBJ",
+              "pos": "pronoun",
+              "required_tags": ["first_person"]
+            },
+            {
+              "type": "literal",
+              "text": "は"
+            }
+          ]
+        },
+        {
+          "type": "slot",
+          "name": "TIME",
+          "pos": "noun",
+          "required_tags": ["time_freq"]
+        },
+        {
+          "type": "literal",
+          "text": "、"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["desirable_action"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "POLITE_PRESENT"
+        },
+        {
+          "type": "literal",
+          "text": "。"
+        }
+      ],
+      "translation_vi": "{TIME}, {SUBJ|tôi} {VERB} {OBJ}.",
+      "translation_en": "{TIME}, {SUBJ|I} {VERB} {OBJ}."
+    },
+    {
+      "id": "ja_n5_masu_form_polite_negative",
+      "grammar_point_id": "ja_n5_masu_form",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "optional_group",
+          "group_id": "opt_subject",
+          "probability": 0.45,
+          "parts": [
+            {
+              "type": "slot",
+              "name": "SUBJ",
+              "pos": "pronoun",
+              "required_tags": ["first_person"]
+            },
+            {
+              "type": "literal",
+              "text": "は"
+            }
+          ]
+        },
+        {
+          "type": "literal",
+          "text": "あまり"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["desirable_action"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "POLITE_NEGATIVE"
+        },
+        {
+          "type": "literal",
+          "text": "。"
+        }
+      ],
+      "translation_vi": "{SUBJ|Tôi} không hay {VERB} {OBJ}.",
+      "translation_en": "{SUBJ|I} do not {VERB} {OBJ} very often."
+    },
+    {
+      "id": "ja_n5_masu_form_motion_future",
+      "grammar_point_id": "ja_n5_masu_form",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "明日、",
+          "reading": "あした、"
+        },
+        {
+          "type": "slot",
+          "name": "DEST",
+          "pos": "noun",
+          "required_tags": ["visit_place"]
+        },
+        {
+          "type": "literal",
+          "text": "へ"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["motion_verb"],
+          "conjugation_form": "POLITE_PRESENT"
+        },
+        {
+          "type": "literal",
+          "text": "。"
+        }
+      ],
+      "translation_vi": "Ngày mai tôi sẽ {VERB} {DEST}.",
+      "translation_en": "Tomorrow, I will {VERB} to {DEST}."
+    },
+    {
+      "id": "ja_n5_wo_object_basic",
+      "grammar_point_id": "ja_n5_wo_object",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "optional_group",
+          "group_id": "opt_subject",
+          "probability": 0.45,
+          "parts": [
+            {
+              "type": "slot",
+              "name": "SUBJ",
+              "pos": "pronoun",
+              "required_tags": ["first_person"]
+            },
+            {
+              "type": "literal",
+              "text": "は"
+            }
+          ]
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["desirable_action"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "POLITE_PRESENT"
+        },
+        {
+          "type": "literal",
+          "text": "。"
+        }
+      ],
+      "translation_vi": "{SUBJ|Tôi} sẽ {VERB} {OBJ}.",
+      "translation_en": "{SUBJ|I} will {VERB} {OBJ}."
+    },
+    {
+      "id": "ja_n5_wo_object_study_place",
+      "grammar_point_id": "ja_n5_wo_object",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PLACE",
+          "pos": "noun",
+          "required_tags": ["study_place"]
+        },
+        {
+          "type": "literal",
+          "text": "で"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["study_room_verb"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "POLITE_PRESENT"
+        },
+        {
+          "type": "literal",
+          "text": "。"
+        }
+      ],
+      "translation_vi": "Tôi {VERB} {OBJ} ở {PLACE}.",
+      "translation_en": "I {VERB} {OBJ} at {PLACE}."
+    },
+    {
+      "id": "ja_n5_wo_object_dining",
+      "grammar_point_id": "ja_n5_wo_object",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PLACE",
+          "pos": "noun",
+          "required_tags": ["dining_place"]
+        },
+        {
+          "type": "literal",
+          "text": "で"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["dining_verb"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "POLITE_PRESENT"
+        },
+        {
+          "type": "literal",
+          "text": "。"
+        }
+      ],
+      "translation_vi": "Tôi {VERB} {OBJ} ở {PLACE}.",
+      "translation_en": "I {VERB} {OBJ} at {PLACE}."
+    },
+    {
+      "id": "ja_n5_ni_de_location_de_action",
+      "grammar_point_id": "ja_n5_ni_de_location",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PLACE",
+          "pos": "noun",
+          "required_tags": ["study_place"]
+        },
+        {
+          "type": "literal",
+          "text": "で"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["study_room_verb"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "POLITE_PRESENT"
+        },
+        {
+          "type": "literal",
+          "text": "。"
+        }
+      ],
+      "translation_vi": "Tôi {VERB} {OBJ} tại {PLACE}.",
+      "translation_en": "I {VERB} {OBJ} at {PLACE}."
+    },
+    {
+      "id": "ja_n5_ni_de_location_ni_person",
+      "grammar_point_id": "ja_n5_ni_de_location",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PERSON",
+          "pos": "noun",
+          "required_tags": ["person_subj"]
+        },
+        {
+          "type": "literal",
+          "text": "は"
+        },
+        {
+          "type": "slot",
+          "name": "PLACE",
+          "pos": "noun",
+          "required_tags": ["building_place"]
+        },
+        {
+          "type": "literal",
+          "text": "にいます。"
+        }
+      ],
+      "translation_vi": "{PERSON} đang ở {PLACE}.",
+      "translation_en": "{PERSON} is at {PLACE}."
+    },
+    {
+      "id": "ja_n5_ni_de_location_ni_item",
+      "grammar_point_id": "ja_n5_ni_de_location",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PLACE",
+          "pos": "noun",
+          "required_tags": ["room_place"]
+        },
+        {
+          "type": "literal",
+          "text": "に"
+        },
+        {
+          "type": "slot",
+          "name": "ITEM",
+          "pos": "noun",
+          "required_tags": ["room_item"]
+        },
+        {
+          "type": "literal",
+          "text": "があります。"
+        }
+      ],
+      "translation_vi": "Ở {PLACE} có {ITEM}.",
+      "translation_en": "There is {ITEM} in {PLACE}."
+    },
+    {
+      "id": "ja_n5_te_kudasai_basic_wo",
+      "grammar_point_id": "ja_n5_te_kudasai",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["requestable_action"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "TE_FORM"
+        },
+        {
+          "type": "literal",
+          "text": "ください。"
+        }
+      ],
+      "translation_vi": "Xin hãy {VERB} {OBJ}.",
+      "translation_en": "Please {VERB} {OBJ}."
+    },
+    {
+      "id": "ja_n5_te_kudasai_careful_n4",
+      "grammar_point_id": "ja_n5_te_kudasai",
+      "min_vocab_level": "N4",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "よく"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo_careful"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["requestable_action", "careful_request_verb"],
+          "requires_frame_role": "obj_wo_careful",
+          "conjugation_form": "TE_FORM"
+        },
+        {
+          "type": "literal",
+          "text": "ください。"
+        }
+      ],
+      "translation_vi": "Xin hãy {VERB} kỹ {OBJ}.",
+      "translation_en": "Please {VERB} {OBJ} carefully."
+    },
+    {
+      "id": "ja_n5_te_kudasai_here_study",
+      "grammar_point_id": "ja_n5_te_kudasai",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "ここで"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["study_room_verb"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "TE_FORM"
+        },
+        {
+          "type": "literal",
+          "text": "ください。"
+        }
+      ],
+      "translation_vi": "Xin hãy {VERB} {OBJ} ở đây.",
+      "translation_en": "Please {VERB} {OBJ} here."
+    },
+    {
+      "id": "ja_n5_te_imasu_reading_now",
+      "grammar_point_id": "ja_n5_te_imasu",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "今、",
+          "reading": "いま、"
+        },
+        {
+          "type": "slot",
+          "name": "PLACE",
+          "pos": "noun",
+          "required_tags": ["study_place"]
+        },
+        {
+          "type": "literal",
+          "text": "で"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "required_tags": ["readable"]
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "literal",
+          "text": "読んでいます。",
+          "reading": "よんでいます。"
+        }
+      ],
+      "translation_vi": "Bây giờ tôi đang đọc {OBJ} ở {PLACE}.",
+      "translation_en": "Right now, I am reading {OBJ} at {PLACE}."
+    },
+    {
+      "id": "ja_n5_te_imasu_eating_now",
+      "grammar_point_id": "ja_n5_te_imasu",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "今、",
+          "reading": "いま、"
+        },
+        {
+          "type": "slot",
+          "name": "PLACE",
+          "pos": "noun",
+          "required_tags": ["dining_place"]
+        },
+        {
+          "type": "literal",
+          "text": "で"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "required_tags": ["food"]
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "literal",
+          "text": "食べています。",
+          "reading": "たべています。"
+        }
+      ],
+      "translation_vi": "Bây giờ tôi đang ăn {OBJ} ở {PLACE}.",
+      "translation_en": "Right now, I am eating {OBJ} at {PLACE}."
+    },
+    {
+      "id": "ja_n5_te_imasu_studying_now",
+      "grammar_point_id": "ja_n5_te_imasu",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "optional_group",
+          "group_id": "opt_subject",
+          "probability": 0.45,
+          "parts": [
+            {
+              "type": "slot",
+              "name": "SUBJ",
+              "pos": "pronoun",
+              "required_tags": ["first_person"]
+            },
+            {
+              "type": "literal",
+              "text": "は"
+            }
+          ]
+        },
+        {
+          "type": "literal",
+          "text": "今、",
+          "reading": "いま、"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "required_tags": ["study_subject"]
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "literal",
+          "text": "勉強しています。",
+          "reading": "べんきょうしています。"
+        }
+      ],
+      "translation_vi": "Bây giờ {SUBJ|tôi} đang học {OBJ}.",
+      "translation_en": "Right now, {SUBJ|I} am studying {OBJ}."
+    },
+    {
+      "id": "ja_n5_te_imasu_living_state",
+      "grammar_point_id": "ja_n5_te_imasu",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PERSON",
+          "pos": "noun",
+          "required_tags": ["person_subj"]
+        },
+        {
+          "type": "literal",
+          "text": "は"
+        },
+        {
+          "type": "slot",
+          "name": "CITY",
+          "pos": "noun",
+          "required_tags": ["city_place"]
+        },
+        {
+          "type": "literal",
+          "text": "に"
+        },
+        {
+          "type": "literal",
+          "text": "住んでいます。",
+          "reading": "すんでいます。"
+        }
+      ],
+      "translation_vi": "{PERSON} đang sống ở {CITY}.",
+      "translation_en": "{PERSON} lives in {CITY}."
+    },
     {
       "id": "ja_n5_tai_desu_basic_wo",
       "grammar_point_id": "ja_n5_tai_desu",
@@ -105,10 +939,2845 @@
       "translation_en": "{SUBJ|I} want to {VERB} {OBJ} more."
     },
     {
-      "id": "ja_n5_te_kudasai_basic_wo",
-      "grammar_point_id": "ja_n5_te_kudasai",
+      "id": "ja_n5_tai_desu_polite_negative_chain",
+      "grammar_point_id": "ja_n5_tai_desu",
       "min_vocab_level": "N5",
       "parts": [
+        {
+          "type": "optional_group",
+          "group_id": "opt_subject",
+          "probability": 0.45,
+          "parts": [
+            {
+              "type": "slot",
+              "name": "SUBJ",
+              "pos": "pronoun",
+              "required_tags": ["first_person"]
+            },
+            {
+              "type": "literal",
+              "text": "は"
+            }
+          ]
+        },
+        {
+          "type": "literal",
+          "text": "今、",
+          "reading": "いま、"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["desirable_action"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_chain": ["DESIRE_TAI", "POLITE_NEGATIVE"]
+        },
+        {
+          "type": "literal",
+          "text": "。"
+        }
+      ],
+      "translation_vi": "Hiện tại {SUBJ|tôi} không muốn {VERB} {OBJ}.",
+      "translation_en": "Right now, {SUBJ|I} do not want to {VERB} {OBJ}."
+    },
+    {
+      "id": "ja_n5_tai_desu_polite_past_chain",
+      "grammar_point_id": "ja_n5_tai_desu",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "optional_group",
+          "group_id": "opt_subject",
+          "probability": 0.45,
+          "parts": [
+            {
+              "type": "slot",
+              "name": "SUBJ",
+              "pos": "pronoun",
+              "required_tags": ["first_person"]
+            },
+            {
+              "type": "literal",
+              "text": "は"
+            }
+          ]
+        },
+        {
+          "type": "literal",
+          "text": "昨日、",
+          "reading": "きのう、"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["desirable_action"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_chain": ["DESIRE_TAI", "POLITE_PAST"]
+        },
+        {
+          "type": "literal",
+          "text": "。"
+        }
+      ],
+      "translation_vi": "Hôm qua {SUBJ|tôi} đã muốn {VERB} {OBJ}.",
+      "translation_en": "Yesterday, {SUBJ|I} wanted to {VERB} {OBJ}."
+    },
+    {
+      "id": "ja_n5_naide_kudasai_here",
+      "grammar_point_id": "ja_n5_naide_kudasai",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "ここで"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["requestable_action"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "PLAIN_NEGATIVE"
+        },
+        {
+          "type": "literal",
+          "text": "でください。"
+        }
+      ],
+      "translation_vi": "Xin đừng {VERB} {OBJ} ở đây.",
+      "translation_en": "Please do not {VERB} {OBJ} here."
+    },
+    {
+      "id": "ja_n5_naide_kudasai_study_place",
+      "grammar_point_id": "ja_n5_naide_kudasai",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PLACE",
+          "pos": "noun",
+          "required_tags": ["public_study_place"]
+        },
+        {
+          "type": "literal",
+          "text": "で"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["dining_verb"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "PLAIN_NEGATIVE"
+        },
+        {
+          "type": "literal",
+          "text": "でください。"
+        }
+      ],
+      "translation_vi": "Xin đừng {VERB} {OBJ} ở {PLACE}.",
+      "translation_en": "Please do not {VERB} {OBJ} at {PLACE}."
+    },
+    {
+      "id": "ja_n5_naide_kudasai_not_yet",
+      "grammar_point_id": "ja_n5_naide_kudasai",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "まだ"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["requestable_action"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "PLAIN_NEGATIVE"
+        },
+        {
+          "type": "literal",
+          "text": "でください。"
+        }
+      ],
+      "translation_vi": "Xin đừng {VERB} {OBJ} vội.",
+      "translation_en": "Please do not {VERB} {OBJ} yet."
+    },
+    {
+      "id": "ja_n5_kara_reason_food",
+      "grammar_point_id": "ja_n5_kara_reason",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "FOOD",
+          "pos": "noun",
+          "required_tags": ["food"]
+        },
+        {
+          "type": "literal",
+          "text": "は"
+        },
+        {
+          "type": "slot",
+          "name": "ADJ",
+          "pos": "i_adjective",
+          "required_tags": ["food_i_adj"],
+          "conjugation_form": "POLITE_PRESENT"
+        },
+        {
+          "type": "literal",
+          "text": "から、よく"
+        },
+        {
+          "type": "literal",
+          "text": "食べます。",
+          "reading": "たべます。"
+        }
+      ],
+      "translation_vi": "Vì {FOOD} {ADJ} nên tôi hay ăn.",
+      "translation_en": "Because {FOOD} is {ADJ}, I often eat it."
+    },
+    {
+      "id": "ja_n5_kara_reason_place",
+      "grammar_point_id": "ja_n5_kara_reason",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PLACE",
+          "pos": "noun",
+          "required_tags": ["nice_place"]
+        },
+        {
+          "type": "literal",
+          "text": "は"
+        },
+        {
+          "type": "slot",
+          "name": "ADJ",
+          "pos": "na_adjective",
+          "required_tags": ["place_positive_na"],
+          "conjugation_form": "POLITE_PRESENT"
+        },
+        {
+          "type": "literal",
+          "text": "から、よく"
+        },
+        {
+          "type": "literal",
+          "text": "行きます。",
+          "reading": "いきます。"
+        }
+      ],
+      "translation_vi": "Vì {PLACE} {ADJ} nên tôi hay đến đó.",
+      "translation_en": "Because {PLACE} is {ADJ}, I often go there."
+    },
+    {
+      "id": "ja_n5_kara_reason_no_time",
+      "grammar_point_id": "ja_n5_kara_reason",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "時間がありませんから、",
+          "reading": "じかんがありませんから、"
+        },
+        {
+          "type": "slot",
+          "name": "VEHICLE",
+          "pos": "noun",
+          "required_tags": ["vehicle"]
+        },
+        {
+          "type": "literal",
+          "text": "で"
+        },
+        {
+          "type": "literal",
+          "text": "行きます。",
+          "reading": "いきます。"
+        }
+      ],
+      "translation_vi": "Vì không có thời gian nên tôi đi bằng {VEHICLE}.",
+      "translation_en": "Because I do not have time, I will go by {VEHICLE}."
+    },
+    {
+      "id": "ja_n5_ka_question_daily_verb",
+      "grammar_point_id": "ja_n5_ka_question",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "TIME",
+          "pos": "noun",
+          "required_tags": ["time_freq"]
+        },
+        {
+          "type": "literal",
+          "text": "、"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["desirable_action"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "POLITE_PRESENT"
+        },
+        {
+          "type": "literal",
+          "text": "か。"
+        }
+      ],
+      "translation_vi": "Bạn có {VERB} {OBJ} {TIME} không?",
+      "translation_en": "Do you {VERB} {OBJ} {TIME}?"
+    },
+    {
+      "id": "ja_n5_ka_question_copula",
+      "grammar_point_id": "ja_n5_ka_question",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "それは"
+        },
+        {
+          "type": "slot",
+          "name": "ITEM",
+          "pos": "noun",
+          "required_tags": ["item_with_art"]
+        },
+        {
+          "type": "literal",
+          "text": "ですか。"
+        }
+      ],
+      "translation_vi": "Đó có phải là {ITEM} không?",
+      "translation_en": "Is that {ITEM}?"
+    },
+    {
+      "id": "ja_n5_ka_question_motion",
+      "grammar_point_id": "ja_n5_ka_question",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "明日、",
+          "reading": "あした、"
+        },
+        {
+          "type": "slot",
+          "name": "DEST",
+          "pos": "noun",
+          "required_tags": ["visit_place"]
+        },
+        {
+          "type": "literal",
+          "text": "へ"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["motion_verb"],
+          "conjugation_form": "POLITE_PRESENT"
+        },
+        {
+          "type": "literal",
+          "text": "か。"
+        }
+      ],
+      "translation_vi": "Ngày mai bạn có {VERB} {DEST} không?",
+      "translation_en": "Will you {VERB} to {DEST} tomorrow?"
+    },
+    {
+      "id": "ja_n5_mo_also_person_occ",
+      "grammar_point_id": "ja_n5_mo_also",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PERSON",
+          "pos": "noun",
+          "required_tags": ["person_subj"]
+        },
+        {
+          "type": "literal",
+          "text": "も"
+        },
+        {
+          "type": "slot",
+          "name": "OCC",
+          "pos": "noun",
+          "required_tags": ["occupation"]
+        },
+        {
+          "type": "literal",
+          "text": "です。"
+        }
+      ],
+      "translation_vi": "{PERSON} cũng là {OCC}.",
+      "translation_en": "{PERSON} is also {OCC}."
+    },
+    {
+      "id": "ja_n5_mo_also_first_person_verb",
+      "grammar_point_id": "ja_n5_mo_also",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "SUBJ",
+          "pos": "pronoun",
+          "required_tags": ["first_person"]
+        },
+        {
+          "type": "literal",
+          "text": "も"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["desirable_action"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "POLITE_PRESENT"
+        },
+        {
+          "type": "literal",
+          "text": "。"
+        }
+      ],
+      "translation_vi": "{SUBJ} cũng sẽ {VERB} {OBJ}.",
+      "translation_en": "{SUBJ} will also {VERB} {OBJ}."
+    },
+    {
+      "id": "ja_n5_mo_also_place_adj",
+      "grammar_point_id": "ja_n5_mo_also",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "CITY",
+          "pos": "noun",
+          "required_tags": ["city_place"]
+        },
+        {
+          "type": "literal",
+          "text": "も"
+        },
+        {
+          "type": "slot",
+          "name": "ADJ",
+          "pos": "na_adjective",
+          "required_tags": ["city_na_adj"],
+          "conjugation_form": "POLITE_PRESENT"
+        },
+        {
+          "type": "literal",
+          "text": "。"
+        }
+      ],
+      "translation_vi": "{CITY} cũng {ADJ}.",
+      "translation_en": "{CITY} is also {ADJ}."
+    },
+    {
+      "id": "ja_n5_ga_subject_like",
+      "grammar_point_id": "ja_n5_ga_subject",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "optional_group",
+          "group_id": "opt_subject",
+          "probability": 0.5,
+          "parts": [
+            {
+              "type": "slot",
+              "name": "SUBJ",
+              "pos": "pronoun",
+              "required_tags": ["first_person"]
+            },
+            {
+              "type": "literal",
+              "text": "は"
+            }
+          ]
+        },
+        {
+          "type": "slot",
+          "name": "TARGET",
+          "pos": "noun",
+          "required_tags": ["likable"]
+        },
+        {
+          "type": "literal",
+          "text": "が"
+        },
+        {
+          "type": "literal",
+          "text": "好きです。",
+          "reading": "すきです。"
+        }
+      ],
+      "translation_vi": "{SUBJ|Tôi} thích {TARGET}.",
+      "translation_en": "{SUBJ|I} like {TARGET}."
+    },
+    {
+      "id": "ja_n5_ga_subject_who_at_place",
+      "grammar_point_id": "ja_n5_ga_subject",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PLACE",
+          "pos": "noun",
+          "required_tags": ["visit_place"]
+        },
+        {
+          "type": "literal",
+          "text": "に"
+        },
+        {
+          "type": "slot",
+          "name": "PERSON",
+          "pos": "noun",
+          "required_tags": ["person_subj"]
+        },
+        {
+          "type": "literal",
+          "text": "がいます。"
+        }
+      ],
+      "translation_vi": "Ở {PLACE} có {PERSON}.",
+      "translation_en": "{PERSON} is at {PLACE}."
+    },
+    {
+      "id": "ja_n5_ga_subject_which_item",
+      "grammar_point_id": "ja_n5_ga_subject",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "どの"
+        },
+        {
+          "type": "slot",
+          "name": "ITEM",
+          "pos": "noun",
+          "required_tags": ["item_bare"]
+        },
+        {
+          "type": "literal",
+          "text": "が"
+        },
+        {
+          "type": "slot",
+          "name": "ADJ",
+          "pos": "i_adjective",
+          "required_tags": ["thing_i_adj"],
+          "conjugation_form": "POLITE_PRESENT"
+        },
+        {
+          "type": "literal",
+          "text": "か。"
+        }
+      ],
+      "translation_vi": "{ITEM} nào {ADJ}?",
+      "translation_en": "Which {ITEM} is {ADJ}?"
+    },
+    {
+      "id": "ja_n5_to_and_with_go_with",
+      "grammar_point_id": "ja_n5_to_and_with",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PERSON",
+          "pos": "noun",
+          "required_tags": ["person_companion"]
+        },
+        {
+          "type": "literal",
+          "text": "と"
+        },
+        {
+          "type": "slot",
+          "name": "DEST",
+          "pos": "noun",
+          "required_tags": ["visit_place"]
+        },
+        {
+          "type": "literal",
+          "text": "へ"
+        },
+        {
+          "type": "literal",
+          "text": "行きます。",
+          "reading": "いきます。"
+        }
+      ],
+      "translation_vi": "Tôi sẽ đi đến {DEST} cùng với {PERSON}.",
+      "translation_en": "I will go to {DEST} with {PERSON}."
+    },
+    {
+      "id": "ja_n5_to_and_with_do_with",
+      "grammar_point_id": "ja_n5_to_and_with",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PERSON",
+          "pos": "noun",
+          "required_tags": ["person_companion"]
+        },
+        {
+          "type": "literal",
+          "text": "と"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["desirable_action"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "POLITE_PRESENT"
+        },
+        {
+          "type": "literal",
+          "text": "。"
+        }
+      ],
+      "translation_vi": "Tôi sẽ {VERB} {OBJ} cùng với {PERSON}.",
+      "translation_en": "I will {VERB} {OBJ} with {PERSON}."
+    },
+    {
+      "id": "ja_n5_to_and_with_food_and_drink",
+      "grammar_point_id": "ja_n5_to_and_with",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "FOOD",
+          "pos": "noun",
+          "required_tags": ["food"]
+        },
+        {
+          "type": "literal",
+          "text": "と"
+        },
+        {
+          "type": "slot",
+          "name": "DRINK",
+          "pos": "noun",
+          "required_tags": ["drink"]
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "literal",
+          "text": "買います。",
+          "reading": "かいます。"
+        }
+      ],
+      "translation_vi": "Tôi sẽ mua {FOOD} và {DRINK}.",
+      "translation_en": "I will buy {FOOD} and {DRINK}."
+    },
+    {
+      "id": "ja_n5_ya_nado_buy_food_drink",
+      "grammar_point_id": "ja_n5_ya_nado",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "FOOD",
+          "pos": "noun",
+          "required_tags": ["food"]
+        },
+        {
+          "type": "literal",
+          "text": "や"
+        },
+        {
+          "type": "slot",
+          "name": "DRINK",
+          "pos": "noun",
+          "required_tags": ["drink"]
+        },
+        {
+          "type": "literal",
+          "text": "などを"
+        },
+        {
+          "type": "literal",
+          "text": "買います。",
+          "reading": "かいます。"
+        }
+      ],
+      "translation_vi": "Tôi sẽ mua những thứ như {FOOD} và {DRINK}.",
+      "translation_en": "I will buy things like {FOOD} and {DRINK}."
+    },
+    {
+      "id": "ja_n5_ya_nado_room_items",
+      "grammar_point_id": "ja_n5_ya_nado",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "部屋に",
+          "reading": "へやに"
+        },
+        {
+          "type": "slot",
+          "name": "ITEM1",
+          "pos": "noun",
+          "required_tags": ["room_item"]
+        },
+        {
+          "type": "literal",
+          "text": "や"
+        },
+        {
+          "type": "slot",
+          "name": "ITEM2",
+          "pos": "noun",
+          "required_tags": ["readable"]
+        },
+        {
+          "type": "literal",
+          "text": "などがあります。"
+        }
+      ],
+      "translation_vi": "Trong phòng có những thứ như {ITEM1} và {ITEM2}.",
+      "translation_en": "In the room, there are things like {ITEM1} and {ITEM2}."
+    },
+    {
+      "id": "ja_n5_ya_nado_bag_items",
+      "grammar_point_id": "ja_n5_ya_nado",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "かばんの中に",
+          "reading": "かばんのなかに"
+        },
+        {
+          "type": "slot",
+          "name": "ITEM1",
+          "pos": "noun",
+          "required_tags": ["carryable"]
+        },
+        {
+          "type": "literal",
+          "text": "や"
+        },
+        {
+          "type": "slot",
+          "name": "ITEM2",
+          "pos": "noun",
+          "required_tags": ["readable"]
+        },
+        {
+          "type": "literal",
+          "text": "などがあります。"
+        }
+      ],
+      "translation_vi": "Trong cặp có những thứ như {ITEM1} và {ITEM2}.",
+      "translation_en": "In the bag, there are things like {ITEM1} and {ITEM2}."
+    },
+    {
+      "id": "ja_n5_he_direction_tomorrow_go",
+      "grammar_point_id": "ja_n5_he_direction",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "明日、",
+          "reading": "あした、"
+        },
+        {
+          "type": "slot",
+          "name": "DEST",
+          "pos": "noun",
+          "required_tags": ["visit_place"]
+        },
+        {
+          "type": "literal",
+          "text": "へ"
+        },
+        {
+          "type": "literal",
+          "text": "行きます。",
+          "reading": "いきます。"
+        }
+      ],
+      "translation_vi": "Ngày mai tôi sẽ đi đến {DEST}.",
+      "translation_en": "Tomorrow, I will go to {DEST}."
+    },
+    {
+      "id": "ja_n5_he_direction_person_come",
+      "grammar_point_id": "ja_n5_he_direction",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PERSON",
+          "pos": "noun",
+          "required_tags": ["person_subj"]
+        },
+        {
+          "type": "literal",
+          "text": "は"
+        },
+        {
+          "type": "literal",
+          "text": "明日、",
+          "reading": "あした、"
+        },
+        {
+          "type": "slot",
+          "name": "DEST",
+          "pos": "noun",
+          "required_tags": ["visit_place"]
+        },
+        {
+          "type": "literal",
+          "text": "へ"
+        },
+        {
+          "type": "literal",
+          "text": "来ます。",
+          "reading": "きます。"
+        }
+      ],
+      "translation_vi": "Ngày mai {PERSON} sẽ đến {DEST}.",
+      "translation_en": "Tomorrow, {PERSON} will come to {DEST}."
+    },
+    {
+      "id": "ja_n5_he_direction_return_home",
+      "grammar_point_id": "ja_n5_he_direction",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "optional_group",
+          "group_id": "opt_subject",
+          "probability": 0.45,
+          "parts": [
+            {
+              "type": "slot",
+              "name": "SUBJ",
+              "pos": "pronoun",
+              "required_tags": ["first_person"]
+            },
+            {
+              "type": "literal",
+              "text": "は"
+            }
+          ]
+        },
+        {
+          "type": "literal",
+          "text": "夕方、",
+          "reading": "ゆうがた、"
+        },
+        {
+          "type": "slot",
+          "name": "HOME",
+          "pos": "noun",
+          "required_tags": ["city_place"]
+        },
+        {
+          "type": "literal",
+          "text": "へ"
+        },
+        {
+          "type": "literal",
+          "text": "帰ります。",
+          "reading": "かえります。"
+        }
+      ],
+      "translation_vi": "Chiều tối {SUBJ|tôi} sẽ trở về {HOME}.",
+      "translation_en": "In the evening, {SUBJ|I} will return to {HOME}."
+    },
+    {
+      "id": "ja_n5_kara_made_vehicle",
+      "grammar_point_id": "ja_n5_kara_made",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "FROM",
+          "pos": "noun",
+          "required_tags": ["place_from"]
+        },
+        {
+          "type": "literal",
+          "text": "から"
+        },
+        {
+          "type": "slot",
+          "name": "TO",
+          "pos": "noun",
+          "required_tags": ["place_to"]
+        },
+        {
+          "type": "literal",
+          "text": "まで"
+        },
+        {
+          "type": "slot",
+          "name": "VEHICLE",
+          "pos": "noun",
+          "required_tags": ["vehicle"]
+        },
+        {
+          "type": "literal",
+          "text": "で"
+        },
+        {
+          "type": "literal",
+          "text": "行きます。",
+          "reading": "いきます。"
+        }
+      ],
+      "translation_vi": "Tôi đi từ {FROM} đến {TO} bằng {VEHICLE}.",
+      "translation_en": "I go from {FROM} to {TO} by {VEHICLE}."
+    },
+    {
+      "id": "ja_n5_kara_made_walk",
+      "grammar_point_id": "ja_n5_kara_made",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "FROM",
+          "pos": "noun",
+          "required_tags": ["place_from"]
+        },
+        {
+          "type": "literal",
+          "text": "から"
+        },
+        {
+          "type": "slot",
+          "name": "TO",
+          "pos": "noun",
+          "required_tags": ["place_to"]
+        },
+        {
+          "type": "literal",
+          "text": "まで"
+        },
+        {
+          "type": "literal",
+          "text": "歩きます。",
+          "reading": "あるきます。"
+        }
+      ],
+      "translation_vi": "Tôi đi bộ từ {FROM} đến {TO}.",
+      "translation_en": "I walk from {FROM} to {TO}."
+    },
+    {
+      "id": "ja_n5_kara_made_time_study",
+      "grammar_point_id": "ja_n5_kara_made",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "朝から夜まで",
+          "reading": "あさからよるまで"
+        },
+        {
+          "type": "slot",
+          "name": "SUBJ_STUDY",
+          "pos": "noun",
+          "required_tags": ["study_subject"]
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "literal",
+          "text": "勉強します。",
+          "reading": "べんきょうします。"
+        }
+      ],
+      "translation_vi": "Tôi học {SUBJ_STUDY} từ sáng đến tối.",
+      "translation_en": "I study {SUBJ_STUDY} from morning until night."
+    },
+    {
+      "id": "ja_n5_de_means_vehicle",
+      "grammar_point_id": "ja_n5_de_means",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "VEHICLE",
+          "pos": "noun",
+          "required_tags": ["vehicle"]
+        },
+        {
+          "type": "literal",
+          "text": "で"
+        },
+        {
+          "type": "slot",
+          "name": "DEST",
+          "pos": "noun",
+          "required_tags": ["visit_place"]
+        },
+        {
+          "type": "literal",
+          "text": "へ"
+        },
+        {
+          "type": "literal",
+          "text": "行きます。",
+          "reading": "いきます。"
+        }
+      ],
+      "translation_vi": "Tôi đi đến {DEST} bằng {VEHICLE}.",
+      "translation_en": "I go to {DEST} by {VEHICLE}."
+    },
+    {
+      "id": "ja_n5_de_means_lang_write",
+      "grammar_point_id": "ja_n5_de_means",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "LANG",
+          "pos": "noun",
+          "required_tags": ["language"]
+        },
+        {
+          "type": "literal",
+          "text": "で"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "required_tags": ["writable"]
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "literal",
+          "text": "書きます。",
+          "reading": "かきます。"
+        }
+      ],
+      "translation_vi": "Tôi viết {OBJ} bằng {LANG}.",
+      "translation_en": "I write {OBJ} in {LANG}."
+    },
+    {
+      "id": "ja_n5_de_means_lang_talk",
+      "grammar_point_id": "ja_n5_de_means",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "LANG",
+          "pos": "noun",
+          "required_tags": ["language"]
+        },
+        {
+          "type": "literal",
+          "text": "で"
+        },
+        {
+          "type": "slot",
+          "name": "PERSON",
+          "pos": "noun",
+          "required_tags": ["person_companion"]
+        },
+        {
+          "type": "literal",
+          "text": "と"
+        },
+        {
+          "type": "literal",
+          "text": "話します。",
+          "reading": "はなします。"
+        }
+      ],
+      "translation_vi": "Tôi nói chuyện với {PERSON} bằng {LANG}.",
+      "translation_en": "I talk with {PERSON} in {LANG}."
+    },
+    {
+      "id": "ja_n5_ne_confirmation_food",
+      "grammar_point_id": "ja_n5_ne_confirmation",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "この"
+        },
+        {
+          "type": "slot",
+          "name": "FOOD",
+          "pos": "noun",
+          "required_tags": ["food"]
+        },
+        {
+          "type": "literal",
+          "text": "は"
+        },
+        {
+          "type": "slot",
+          "name": "ADJ",
+          "pos": "i_adjective",
+          "required_tags": ["food_i_adj"],
+          "conjugation_form": "POLITE_PRESENT"
+        },
+        {
+          "type": "literal",
+          "text": "ね。"
+        }
+      ],
+      "translation_vi": "Món {FOOD} này {ADJ} nhỉ.",
+      "translation_en": "This {FOOD} is {ADJ}, isn't it?"
+    },
+    {
+      "id": "ja_n5_ne_confirmation_weather",
+      "grammar_point_id": "ja_n5_ne_confirmation",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "今日は",
+          "reading": "きょうは"
+        },
+        {
+          "type": "slot",
+          "name": "ADJ",
+          "pos": "i_adjective",
+          "required_tags": ["weather_i_adj"],
+          "conjugation_form": "POLITE_PRESENT"
+        },
+        {
+          "type": "literal",
+          "text": "ね。"
+        }
+      ],
+      "translation_vi": "Hôm nay trời {ADJ} nhỉ.",
+      "translation_en": "Today is {ADJ}, isn't it?"
+    },
+    {
+      "id": "ja_n5_ne_confirmation_place",
+      "grammar_point_id": "ja_n5_ne_confirmation",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PLACE",
+          "pos": "noun",
+          "required_tags": ["nice_place"]
+        },
+        {
+          "type": "literal",
+          "text": "は"
+        },
+        {
+          "type": "slot",
+          "name": "ADJ",
+          "pos": "na_adjective",
+          "required_tags": ["place_na_adj"],
+          "conjugation_form": "POLITE_PRESENT"
+        },
+        {
+          "type": "literal",
+          "text": "ね。"
+        }
+      ],
+      "translation_vi": "{PLACE} thật {ADJ} nhỉ.",
+      "translation_en": "{PLACE} is {ADJ}, isn't it?"
+    },
+    {
+      "id": "ja_n5_yo_emphasis_food",
+      "grammar_point_id": "ja_n5_yo_emphasis",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "この"
+        },
+        {
+          "type": "slot",
+          "name": "FOOD",
+          "pos": "noun",
+          "required_tags": ["food"]
+        },
+        {
+          "type": "literal",
+          "text": "はとても"
+        },
+        {
+          "type": "slot",
+          "name": "ADJ",
+          "pos": "i_adjective",
+          "required_tags": ["food_i_adj"],
+          "conjugation_form": "POLITE_PRESENT"
+        },
+        {
+          "type": "literal",
+          "text": "よ。"
+        }
+      ],
+      "translation_vi": "Món {FOOD} này rất {ADJ} đấy.",
+      "translation_en": "This {FOOD} is very {ADJ}, you know."
+    },
+    {
+      "id": "ja_n5_yo_emphasis_place",
+      "grammar_point_id": "ja_n5_yo_emphasis",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PLACE",
+          "pos": "noun",
+          "required_tags": ["nice_place"]
+        },
+        {
+          "type": "literal",
+          "text": "は"
+        },
+        {
+          "type": "slot",
+          "name": "ADJ",
+          "pos": "na_adjective",
+          "required_tags": ["place_na_adj"],
+          "conjugation_form": "POLITE_PRESENT"
+        },
+        {
+          "type": "literal",
+          "text": "よ。"
+        }
+      ],
+      "translation_vi": "{PLACE} {ADJ} đấy.",
+      "translation_en": "{PLACE} is {ADJ}, you know."
+    },
+    {
+      "id": "ja_n5_yo_emphasis_plan",
+      "grammar_point_id": "ja_n5_yo_emphasis",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "明日、",
+          "reading": "あした、"
+        },
+        {
+          "type": "slot",
+          "name": "PERSON",
+          "pos": "noun",
+          "required_tags": ["person_subj"]
+        },
+        {
+          "type": "literal",
+          "text": "も"
+        },
+        {
+          "type": "slot",
+          "name": "DEST",
+          "pos": "noun",
+          "required_tags": ["visit_place"]
+        },
+        {
+          "type": "literal",
+          "text": "へ"
+        },
+        {
+          "type": "literal",
+          "text": "行きますよ。",
+          "reading": "いきますよ。"
+        }
+      ],
+      "translation_vi": "Ngày mai {PERSON} cũng đi đến {DEST} đấy.",
+      "translation_en": "Tomorrow, {PERSON} is going to {DEST} too, you know."
+    },
+    {
+      "id": "ja_n5_kore_sore_are_kore",
+      "grammar_point_id": "ja_n5_kore_sore_are",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "これは"
+        },
+        {
+          "type": "slot",
+          "name": "ITEM",
+          "pos": "noun",
+          "required_tags": ["item_with_art"]
+        },
+        {
+          "type": "literal",
+          "text": "です。"
+        }
+      ],
+      "translation_vi": "Đây là {ITEM}.",
+      "translation_en": "This is {ITEM}."
+    },
+    {
+      "id": "ja_n5_kore_sore_are_sore",
+      "grammar_point_id": "ja_n5_kore_sore_are",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "それは"
+        },
+        {
+          "type": "literal",
+          "text": "私の",
+          "reading": "わたしの"
+        },
+        {
+          "type": "slot",
+          "name": "ITEM",
+          "pos": "noun",
+          "required_tags": ["item_bare"]
+        },
+        {
+          "type": "literal",
+          "text": "です。"
+        }
+      ],
+      "translation_vi": "Đó là {ITEM} của tôi.",
+      "translation_en": "That is my {ITEM}."
+    },
+    {
+      "id": "ja_n5_kore_sore_are_are",
+      "grammar_point_id": "ja_n5_kore_sore_are",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "あれは"
+        },
+        {
+          "type": "slot",
+          "name": "OWNER",
+          "pos": "noun",
+          "required_tags": ["person_subj"]
+        },
+        {
+          "type": "literal",
+          "text": "の"
+        },
+        {
+          "type": "slot",
+          "name": "ITEM",
+          "pos": "noun",
+          "required_tags": ["item_bare"]
+        },
+        {
+          "type": "literal",
+          "text": "です。"
+        }
+      ],
+      "translation_vi": "Kia là {ITEM} của {OWNER}.",
+      "translation_en": "That over there is {OWNER}'s {ITEM}."
+    },
+    {
+      "id": "ja_n5_kono_sono_ano_kono",
+      "grammar_point_id": "ja_n5_kono_sono_ano",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "この"
+        },
+        {
+          "type": "slot",
+          "name": "ITEM",
+          "pos": "noun",
+          "required_tags": ["item_bare"]
+        },
+        {
+          "type": "literal",
+          "text": "は"
+        },
+        {
+          "type": "slot",
+          "name": "ADJ",
+          "pos": "i_adjective",
+          "required_tags": ["thing_i_adj"],
+          "conjugation_form": "POLITE_PRESENT"
+        },
+        {
+          "type": "literal",
+          "text": "。"
+        }
+      ],
+      "translation_vi": "{ITEM} này {ADJ}.",
+      "translation_en": "This {ITEM} is {ADJ}."
+    },
+    {
+      "id": "ja_n5_kono_sono_ano_sono",
+      "grammar_point_id": "ja_n5_kono_sono_ano",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "その"
+        },
+        {
+          "type": "slot",
+          "name": "FOOD",
+          "pos": "noun",
+          "required_tags": ["food"]
+        },
+        {
+          "type": "literal",
+          "text": "はとても"
+        },
+        {
+          "type": "slot",
+          "name": "ADJ",
+          "pos": "i_adjective",
+          "required_tags": ["food_i_adj"],
+          "conjugation_form": "POLITE_PRESENT"
+        },
+        {
+          "type": "literal",
+          "text": "。"
+        }
+      ],
+      "translation_vi": "Món {FOOD} đó rất {ADJ}.",
+      "translation_en": "That {FOOD} is very {ADJ}."
+    },
+    {
+      "id": "ja_n5_kono_sono_ano_ano",
+      "grammar_point_id": "ja_n5_kono_sono_ano",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "あの"
+        },
+        {
+          "type": "slot",
+          "name": "PLACE",
+          "pos": "noun",
+          "required_tags": ["study_place"]
+        },
+        {
+          "type": "literal",
+          "text": "は"
+        },
+        {
+          "type": "slot",
+          "name": "ADJ",
+          "pos": "na_adjective",
+          "required_tags": ["place_na_adj"],
+          "conjugation_form": "POLITE_PRESENT"
+        },
+        {
+          "type": "literal",
+          "text": "。"
+        }
+      ],
+      "translation_vi": "{PLACE} kia {ADJ}.",
+      "translation_en": "That {PLACE} over there is {ADJ}."
+    },
+    {
+      "id": "ja_n5_koko_soko_asoko_koko_is",
+      "grammar_point_id": "ja_n5_koko_soko_asoko",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "ここは"
+        },
+        {
+          "type": "slot",
+          "name": "PLACE",
+          "pos": "noun",
+          "required_tags": ["study_place"]
+        },
+        {
+          "type": "literal",
+          "text": "です。"
+        }
+      ],
+      "translation_vi": "Đây là {PLACE}.",
+      "translation_en": "Here is {PLACE}."
+    },
+    {
+      "id": "ja_n5_koko_soko_asoko_koko_de",
+      "grammar_point_id": "ja_n5_koko_soko_asoko",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "ここで"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["study_room_verb"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "POLITE_PRESENT"
+        },
+        {
+          "type": "literal",
+          "text": "。"
+        }
+      ],
+      "translation_vi": "Tôi {VERB} {OBJ} ở đây.",
+      "translation_en": "I {VERB} {OBJ} here."
+    },
+    {
+      "id": "ja_n5_koko_soko_asoko_asoko_ni",
+      "grammar_point_id": "ja_n5_koko_soko_asoko",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "あそこに"
+        },
+        {
+          "type": "slot",
+          "name": "PLACE",
+          "pos": "noun",
+          "required_tags": ["building_place"]
+        },
+        {
+          "type": "literal",
+          "text": "があります。"
+        }
+      ],
+      "translation_vi": "Ở đằng kia có {PLACE}.",
+      "translation_en": "Over there is {PLACE}."
+    },
+    {
+      "id": "ja_n5_question_words_doko",
+      "grammar_point_id": "ja_n5_question_words",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "どこで"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["desirable_action"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "POLITE_PRESENT"
+        },
+        {
+          "type": "literal",
+          "text": "か。"
+        }
+      ],
+      "translation_vi": "Bạn {VERB} {OBJ} ở đâu?",
+      "translation_en": "Where do you {VERB} {OBJ}?"
+    },
+    {
+      "id": "ja_n5_question_words_itsu",
+      "grammar_point_id": "ja_n5_question_words",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "いつ"
+        },
+        {
+          "type": "slot",
+          "name": "DEST",
+          "pos": "noun",
+          "required_tags": ["visit_place"]
+        },
+        {
+          "type": "literal",
+          "text": "へ"
+        },
+        {
+          "type": "literal",
+          "text": "行きますか。",
+          "reading": "いきますか。"
+        }
+      ],
+      "translation_vi": "Khi nào bạn đi đến {DEST}?",
+      "translation_en": "When will you go to {DEST}?"
+    },
+    {
+      "id": "ja_n5_question_words_dare",
+      "grammar_point_id": "ja_n5_question_words",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "だれと"
+        },
+        {
+          "type": "slot",
+          "name": "DEST",
+          "pos": "noun",
+          "required_tags": ["visit_place"]
+        },
+        {
+          "type": "literal",
+          "text": "へ"
+        },
+        {
+          "type": "literal",
+          "text": "行きますか。",
+          "reading": "いきますか。"
+        }
+      ],
+      "translation_vi": "Bạn đi đến {DEST} cùng với ai?",
+      "translation_en": "Who will you go to {DEST} with?"
+    },
+    {
+      "id": "ja_n5_question_words_nani",
+      "grammar_point_id": "ja_n5_question_words",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PLACE",
+          "pos": "noun",
+          "required_tags": ["dining_place"]
+        },
+        {
+          "type": "literal",
+          "text": "でなにを"
+        },
+        {
+          "type": "literal",
+          "text": "食べますか。",
+          "reading": "たべますか。"
+        }
+      ],
+      "translation_vi": "Bạn ăn gì ở {PLACE}?",
+      "translation_en": "What do you eat at {PLACE}?"
+    },
+    {
+      "id": "ja_n5_ja_arimasen_first_person",
+      "grammar_point_id": "ja_n5_ja_arimasen",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "SUBJ",
+          "pos": "pronoun",
+          "required_tags": ["first_person"]
+        },
+        {
+          "type": "literal",
+          "text": "は"
+        },
+        {
+          "type": "slot",
+          "name": "OCC",
+          "pos": "noun",
+          "required_tags": ["occupation"]
+        },
+        {
+          "type": "literal",
+          "text": "じゃありません。"
+        }
+      ],
+      "translation_vi": "{SUBJ} không phải là {OCC}.",
+      "translation_en": "{SUBJ} am not {OCC}."
+    },
+    {
+      "id": "ja_n5_ja_arimasen_dewa_formal",
+      "grammar_point_id": "ja_n5_ja_arimasen",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PERSON",
+          "pos": "noun",
+          "required_tags": ["person_subj"]
+        },
+        {
+          "type": "literal",
+          "text": "は"
+        },
+        {
+          "type": "slot",
+          "name": "OCC",
+          "pos": "noun",
+          "required_tags": ["occupation"]
+        },
+        {
+          "type": "literal",
+          "text": "ではありません。"
+        }
+      ],
+      "translation_vi": "{PERSON} không phải là {OCC}.",
+      "translation_en": "{PERSON} is not {OCC}."
+    },
+    {
+      "id": "ja_n5_ja_arimasen_item",
+      "grammar_point_id": "ja_n5_ja_arimasen",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "これは"
+        },
+        {
+          "type": "literal",
+          "text": "私の",
+          "reading": "わたしの"
+        },
+        {
+          "type": "slot",
+          "name": "ITEM",
+          "pos": "noun",
+          "required_tags": ["item_bare"]
+        },
+        {
+          "type": "literal",
+          "text": "じゃありません。"
+        }
+      ],
+      "translation_vi": "Đây không phải là {ITEM} của tôi.",
+      "translation_en": "This is not my {ITEM}."
+    },
+    {
+      "id": "ja_n5_ga_arimasu_imasu_thing",
+      "grammar_point_id": "ja_n5_ga_arimasu_imasu",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PLACE",
+          "pos": "noun",
+          "required_tags": ["room_place"]
+        },
+        {
+          "type": "literal",
+          "text": "に"
+        },
+        {
+          "type": "slot",
+          "name": "ITEM",
+          "pos": "noun",
+          "required_tags": ["room_item"]
+        },
+        {
+          "type": "literal",
+          "text": "があります。"
+        }
+      ],
+      "translation_vi": "Trong {PLACE} có {ITEM}.",
+      "translation_en": "There is {ITEM} in {PLACE}."
+    },
+    {
+      "id": "ja_n5_ga_arimasu_imasu_person",
+      "grammar_point_id": "ja_n5_ga_arimasu_imasu",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PLACE",
+          "pos": "noun",
+          "required_tags": ["building_place"]
+        },
+        {
+          "type": "literal",
+          "text": "に"
+        },
+        {
+          "type": "slot",
+          "name": "PERSON",
+          "pos": "noun",
+          "required_tags": ["person_subj"]
+        },
+        {
+          "type": "literal",
+          "text": "がいます。"
+        }
+      ],
+      "translation_vi": "Ở {PLACE} có {PERSON}.",
+      "translation_en": "{PERSON} is at {PLACE}."
+    },
+    {
+      "id": "ja_n5_ga_arimasu_imasu_animal",
+      "grammar_point_id": "ja_n5_ga_arimasu_imasu",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "公園に",
+          "reading": "こうえんに"
+        },
+        {
+          "type": "slot",
+          "name": "ANIMAL",
+          "pos": "noun",
+          "required_tags": ["animal"]
+        },
+        {
+          "type": "literal",
+          "text": "がいます。"
+        }
+      ],
+      "translation_vi": "Ở công viên có {ANIMAL}.",
+      "translation_en": "There is {ANIMAL} in the park."
+    },
+    {
+      "id": "ja_n5_i_adj_present_affirmative",
+      "grammar_point_id": "ja_n5_i_adj_present",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "この"
+        },
+        {
+          "type": "slot",
+          "name": "ITEM",
+          "pos": "noun",
+          "required_tags": ["item_bare"]
+        },
+        {
+          "type": "literal",
+          "text": "は"
+        },
+        {
+          "type": "slot",
+          "name": "ADJ",
+          "pos": "i_adjective",
+          "required_tags": ["thing_i_adj"],
+          "conjugation_form": "POLITE_PRESENT"
+        },
+        {
+          "type": "literal",
+          "text": "。"
+        }
+      ],
+      "translation_vi": "{ITEM} này {ADJ}.",
+      "translation_en": "This {ITEM} is {ADJ}."
+    },
+    {
+      "id": "ja_n5_i_adj_present_negative",
+      "grammar_point_id": "ja_n5_i_adj_present",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "この"
+        },
+        {
+          "type": "slot",
+          "name": "ITEM",
+          "pos": "noun",
+          "required_tags": ["item_bare"]
+        },
+        {
+          "type": "literal",
+          "text": "はあまり"
+        },
+        {
+          "type": "slot",
+          "name": "ADJ",
+          "pos": "i_adjective",
+          "required_tags": ["thing_i_adj"],
+          "conjugation_form": "POLITE_NEGATIVE"
+        },
+        {
+          "type": "literal",
+          "text": "。"
+        }
+      ],
+      "translation_vi": "{ITEM} này không {ADJ} lắm.",
+      "translation_en": "This {ITEM} is not very {ADJ}."
+    },
+    {
+      "id": "ja_n5_i_adj_present_food",
+      "grammar_point_id": "ja_n5_i_adj_present",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "FOOD",
+          "pos": "noun",
+          "required_tags": ["food"]
+        },
+        {
+          "type": "literal",
+          "text": "は"
+        },
+        {
+          "type": "slot",
+          "name": "ADJ",
+          "pos": "i_adjective",
+          "required_tags": ["food_i_adj"],
+          "conjugation_form": "POLITE_PRESENT"
+        },
+        {
+          "type": "literal",
+          "text": "。"
+        }
+      ],
+      "translation_vi": "{FOOD} thì {ADJ}.",
+      "translation_en": "{FOOD} is {ADJ}."
+    },
+    {
+      "id": "ja_n5_i_adj_past_food",
+      "grammar_point_id": "ja_n5_i_adj_past",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "昨日の",
+          "reading": "きのうの"
+        },
+        {
+          "type": "slot",
+          "name": "FOOD",
+          "pos": "noun",
+          "required_tags": ["food"]
+        },
+        {
+          "type": "literal",
+          "text": "は"
+        },
+        {
+          "type": "slot",
+          "name": "ADJ",
+          "pos": "i_adjective",
+          "required_tags": ["food_i_adj"],
+          "conjugation_form": "POLITE_PAST"
+        },
+        {
+          "type": "literal",
+          "text": "。"
+        }
+      ],
+      "translation_vi": "Món {FOOD} hôm qua đã {ADJ}.",
+      "translation_en": "Yesterday's {FOOD} was {ADJ}."
+    },
+    {
+      "id": "ja_n5_i_adj_past_weather",
+      "grammar_point_id": "ja_n5_i_adj_past",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "昨日は",
+          "reading": "きのうは"
+        },
+        {
+          "type": "slot",
+          "name": "ADJ",
+          "pos": "i_adjective",
+          "required_tags": ["weather_i_adj"],
+          "conjugation_form": "POLITE_PAST"
+        },
+        {
+          "type": "literal",
+          "text": "。"
+        }
+      ],
+      "translation_vi": "Hôm qua trời đã {ADJ}.",
+      "translation_en": "Yesterday was {ADJ}."
+    },
+    {
+      "id": "ja_n5_i_adj_past_negative",
+      "grammar_point_id": "ja_n5_i_adj_past",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "昨日、",
+          "reading": "きのう、"
+        },
+        {
+          "type": "slot",
+          "name": "SUBJ_STUDY",
+          "pos": "noun",
+          "required_tags": ["study_subject"]
+        },
+        {
+          "type": "literal",
+          "text": "の"
+        },
+        {
+          "type": "literal",
+          "text": "勉強は",
+          "reading": "べんきょうは"
+        },
+        {
+          "type": "literal",
+          "text": "あまり"
+        },
+        {
+          "type": "slot",
+          "name": "ADJ",
+          "pos": "i_adjective",
+          "required_tags": ["activity_i_adj"],
+          "conjugation_form": "POLITE_PAST_NEGATIVE"
+        },
+        {
+          "type": "literal",
+          "text": "。"
+        }
+      ],
+      "translation_vi": "Hôm qua việc học {SUBJ_STUDY} đã không {ADJ} lắm.",
+      "translation_en": "Yesterday, studying {SUBJ_STUDY} was not very {ADJ}."
+    },
+    {
+      "id": "ja_n5_na_adj_present_predicate",
+      "grammar_point_id": "ja_n5_na_adj_present",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PLACE",
+          "pos": "noun",
+          "required_tags": ["nice_place"]
+        },
+        {
+          "type": "literal",
+          "text": "は"
+        },
+        {
+          "type": "slot",
+          "name": "ADJ",
+          "pos": "na_adjective",
+          "required_tags": ["place_na_adj"],
+          "conjugation_form": "POLITE_PRESENT"
+        },
+        {
+          "type": "literal",
+          "text": "。"
+        }
+      ],
+      "translation_vi": "{PLACE} thì {ADJ}.",
+      "translation_en": "{PLACE} is {ADJ}."
+    },
+    {
+      "id": "ja_n5_na_adj_present_prenominal",
+      "grammar_point_id": "ja_n5_na_adj_present",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "CITY",
+          "pos": "noun",
+          "required_tags": ["city_place"]
+        },
+        {
+          "type": "literal",
+          "text": "は"
+        },
+        {
+          "type": "slot",
+          "name": "ADJ",
+          "pos": "na_adjective",
+          "required_tags": ["city_na_adj"],
+          "conjugation_form": "PRENOMINAL"
+        },
+        {
+          "type": "literal",
+          "text": "町です。",
+          "reading": "まちです。"
+        }
+      ],
+      "translation_vi": "{CITY} là một thành phố {ADJ}.",
+      "translation_en": "{CITY} is a {ADJ} city."
+    },
+    {
+      "id": "ja_n5_na_adj_present_person",
+      "grammar_point_id": "ja_n5_na_adj_present",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PERSON",
+          "pos": "noun",
+          "required_tags": ["person_subj"]
+        },
+        {
+          "type": "literal",
+          "text": "は"
+        },
+        {
+          "type": "slot",
+          "name": "ADJ",
+          "pos": "na_adjective",
+          "required_tags": ["person_na_adj"],
+          "conjugation_form": "POLITE_PRESENT"
+        },
+        {
+          "type": "literal",
+          "text": "。"
+        }
+      ],
+      "translation_vi": "{PERSON} thì {ADJ}.",
+      "translation_en": "{PERSON} is {ADJ}."
+    },
+    {
+      "id": "ja_n5_na_adj_present_activity_n4",
+      "grammar_point_id": "ja_n5_na_adj_present",
+      "min_vocab_level": "N4",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "SUBJ_STUDY",
+          "pos": "noun",
+          "required_tags": ["study_subject"]
+        },
+        {
+          "type": "literal",
+          "text": "の"
+        },
+        {
+          "type": "literal",
+          "text": "勉強は",
+          "reading": "べんきょうは"
+        },
+        {
+          "type": "slot",
+          "name": "ADJ",
+          "pos": "na_adjective",
+          "required_tags": ["activity_na_adj"],
+          "conjugation_form": "POLITE_PRESENT"
+        },
+        {
+          "type": "literal",
+          "text": "。"
+        }
+      ],
+      "translation_vi": "Việc học {SUBJ_STUDY} thì {ADJ}.",
+      "translation_en": "Studying {SUBJ_STUDY} is {ADJ}."
+    },
+    {
+      "id": "ja_n5_na_adj_past_affirmative",
+      "grammar_point_id": "ja_n5_na_adj_past",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "昨日、",
+          "reading": "きのう、"
+        },
+        {
+          "type": "slot",
+          "name": "PLACE",
+          "pos": "noun",
+          "required_tags": ["building_place"]
+        },
+        {
+          "type": "literal",
+          "text": "は"
+        },
+        {
+          "type": "slot",
+          "name": "ADJ",
+          "pos": "na_adjective",
+          "required_tags": ["place_na_adj"],
+          "conjugation_form": "POLITE_PAST"
+        },
+        {
+          "type": "literal",
+          "text": "。"
+        }
+      ],
+      "translation_vi": "Hôm qua {PLACE} đã {ADJ}.",
+      "translation_en": "Yesterday, {PLACE} was {ADJ}."
+    },
+    {
+      "id": "ja_n5_na_adj_past_present_neg",
+      "grammar_point_id": "ja_n5_na_adj_past",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PLACE",
+          "pos": "noun",
+          "required_tags": ["building_place"]
+        },
+        {
+          "type": "literal",
+          "text": "はあまり"
+        },
+        {
+          "type": "slot",
+          "name": "ADJ",
+          "pos": "na_adjective",
+          "required_tags": ["place_na_adj"],
+          "conjugation_form": "POLITE_NEGATIVE"
+        },
+        {
+          "type": "literal",
+          "text": "。"
+        }
+      ],
+      "translation_vi": "{PLACE} không {ADJ} lắm.",
+      "translation_en": "{PLACE} is not very {ADJ}."
+    },
+    {
+      "id": "ja_n5_na_adj_past_negative",
+      "grammar_point_id": "ja_n5_na_adj_past",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "昨日、",
+          "reading": "きのう、"
+        },
+        {
+          "type": "slot",
+          "name": "PLACE",
+          "pos": "noun",
+          "required_tags": ["building_place"]
+        },
+        {
+          "type": "literal",
+          "text": "は"
+        },
+        {
+          "type": "slot",
+          "name": "ADJ",
+          "pos": "na_adjective",
+          "required_tags": ["place_na_adj"],
+          "conjugation_form": "POLITE_PAST_NEGATIVE"
+        },
+        {
+          "type": "literal",
+          "text": "。"
+        }
+      ],
+      "translation_vi": "Hôm qua {PLACE} đã không {ADJ}.",
+      "translation_en": "Yesterday, {PLACE} was not {ADJ}."
+    },
+    {
+      "id": "ja_n5_deshita_past_copula_day",
+      "grammar_point_id": "ja_n5_deshita_past_copula",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "昨日は",
+          "reading": "きのうは"
+        },
+        {
+          "type": "slot",
+          "name": "STATE",
+          "pos": "noun",
+          "required_tags": ["day_state"]
+        },
+        {
+          "type": "literal",
+          "text": "でした。"
+        }
+      ],
+      "translation_vi": "Hôm qua là {STATE}.",
+      "translation_en": "Yesterday was {STATE}."
+    },
+    {
+      "id": "ja_n5_deshita_past_copula_last_year",
+      "grammar_point_id": "ja_n5_deshita_past_copula",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "去年、",
+          "reading": "きょねん、"
+        },
+        {
+          "type": "slot",
+          "name": "PERSON",
+          "pos": "noun",
+          "required_tags": ["person_subj"]
+        },
+        {
+          "type": "literal",
+          "text": "は"
+        },
+        {
+          "type": "slot",
+          "name": "OCC",
+          "pos": "noun",
+          "required_tags": ["occupation"]
+        },
+        {
+          "type": "literal",
+          "text": "でした。"
+        }
+      ],
+      "translation_vi": "Năm ngoái {PERSON} đã là {OCC}.",
+      "translation_en": "Last year, {PERSON} was {OCC}."
+    },
+    {
+      "id": "ja_n5_deshita_past_copula_negative",
+      "grammar_point_id": "ja_n5_deshita_past_copula",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "昨日は",
+          "reading": "きのうは"
+        },
+        {
+          "type": "slot",
+          "name": "STATE",
+          "pos": "noun",
+          "required_tags": ["day_state"]
+        },
+        {
+          "type": "literal",
+          "text": "じゃありませんでした。"
+        }
+      ],
+      "translation_vi": "Hôm qua không phải là {STATE}.",
+      "translation_en": "Yesterday was not {STATE}."
+    },
+    {
+      "id": "ja_n5_mashita_past_verb_negative",
+      "grammar_point_id": "ja_n5_mashita_past_verb",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "昨日、",
+          "reading": "きのう、"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["desirable_action"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "POLITE_PAST_NEGATIVE"
+        },
+        {
+          "type": "literal",
+          "text": "。"
+        }
+      ],
+      "translation_vi": "Hôm qua tôi đã không {VERB} {OBJ}.",
+      "translation_en": "Yesterday, I did not {VERB} {OBJ}."
+    },
+    {
+      "id": "ja_n5_mashita_past_verb_question",
+      "grammar_point_id": "ja_n5_mashita_past_verb",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "昨日、",
+          "reading": "きのう、"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["desirable_action"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "POLITE_PAST"
+        },
+        {
+          "type": "literal",
+          "text": "か。"
+        }
+      ],
+      "translation_vi": "Hôm qua bạn đã {VERB} {OBJ} không?",
+      "translation_en": "Did you {VERB} {OBJ} yesterday?"
+    },
+    {
+      "id": "ja_n5_mashita_past_verb_ate",
+      "grammar_point_id": "ja_n5_mashita_past_verb",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "昨日、",
+          "reading": "きのう、"
+        },
+        {
+          "type": "slot",
+          "name": "PLACE",
+          "pos": "noun",
+          "required_tags": ["dining_place"]
+        },
+        {
+          "type": "literal",
+          "text": "で"
+        },
+        {
+          "type": "slot",
+          "name": "FOOD",
+          "pos": "noun",
+          "required_tags": ["food"]
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "literal",
+          "text": "食べました。",
+          "reading": "たべました。"
+        }
+      ],
+      "translation_vi": "Hôm qua tôi đã ăn {FOOD} ở {PLACE}.",
+      "translation_en": "Yesterday, I ate {FOOD} at {PLACE}."
+    },
+    {
+      "id": "ja_n5_mashita_past_verb_went",
+      "grammar_point_id": "ja_n5_mashita_past_verb",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "昨日、",
+          "reading": "きのう、"
+        },
+        {
+          "type": "slot",
+          "name": "DEST",
+          "pos": "noun",
+          "required_tags": ["visit_place"]
+        },
+        {
+          "type": "literal",
+          "text": "へ"
+        },
+        {
+          "type": "literal",
+          "text": "行きました。",
+          "reading": "いきました。"
+        }
+      ],
+      "translation_vi": "Hôm qua tôi đã đi đến {DEST}.",
+      "translation_en": "Yesterday, I went to {DEST}."
+    },
+    {
+      "id": "ja_n5_mashou_together_action",
+      "grammar_point_id": "ja_n5_mashou",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "いっしょに"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["desirable_action"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "MASU_STEM"
+        },
+        {
+          "type": "literal",
+          "text": "ましょう。"
+        }
+      ],
+      "translation_vi": "Chúng ta hãy cùng {VERB} {OBJ} nhé.",
+      "translation_en": "Let's {VERB} {OBJ} together."
+    },
+    {
+      "id": "ja_n5_mashou_motion",
+      "grammar_point_id": "ja_n5_mashou",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "明日、",
+          "reading": "あした、"
+        },
+        {
+          "type": "slot",
+          "name": "DEST",
+          "pos": "noun",
+          "required_tags": ["visit_place"]
+        },
+        {
+          "type": "literal",
+          "text": "へ"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["motion_verb"],
+          "conjugation_form": "MASU_STEM"
+        },
+        {
+          "type": "literal",
+          "text": "ましょう。"
+        }
+      ],
+      "translation_vi": "Ngày mai chúng ta hãy cùng {VERB} {DEST} nhé.",
+      "translation_en": "Let's {VERB} to {DEST} tomorrow."
+    },
+    {
+      "id": "ja_n5_mashou_study_place",
+      "grammar_point_id": "ja_n5_mashou",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PLACE",
+          "pos": "noun",
+          "required_tags": ["study_place"]
+        },
+        {
+          "type": "literal",
+          "text": "で"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["study_room_verb"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "MASU_STEM"
+        },
+        {
+          "type": "literal",
+          "text": "ましょう。"
+        }
+      ],
+      "translation_vi": "Hãy cùng {VERB} {OBJ} ở {PLACE} nhé.",
+      "translation_en": "Let's {VERB} {OBJ} at {PLACE}."
+    },
+    {
+      "id": "ja_n5_masen_ka_together_action",
+      "grammar_point_id": "ja_n5_masen_ka",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "いっしょに"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["desirable_action"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "MASU_STEM"
+        },
+        {
+          "type": "literal",
+          "text": "ませんか。"
+        }
+      ],
+      "translation_vi": "Bạn có muốn cùng {VERB} {OBJ} không?",
+      "translation_en": "Would you like to {VERB} {OBJ} together?"
+    },
+    {
+      "id": "ja_n5_masen_ka_weekend_go",
+      "grammar_point_id": "ja_n5_masen_ka",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "週末に",
+          "reading": "しゅうまつに"
+        },
+        {
+          "type": "slot",
+          "name": "DEST",
+          "pos": "noun",
+          "required_tags": ["leisure_place"]
+        },
+        {
+          "type": "literal",
+          "text": "へ"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["motion_verb"],
+          "conjugation_form": "MASU_STEM"
+        },
+        {
+          "type": "literal",
+          "text": "ませんか。"
+        }
+      ],
+      "translation_vi": "Cuối tuần bạn có muốn {VERB} {DEST} không?",
+      "translation_en": "Would you like to {VERB} to {DEST} on the weekend?"
+    },
+    {
+      "id": "ja_n5_masen_ka_dining",
+      "grammar_point_id": "ja_n5_masen_ka",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PLACE",
+          "pos": "noun",
+          "required_tags": ["dining_place"]
+        },
+        {
+          "type": "literal",
+          "text": "で"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["dining_verb"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "MASU_STEM"
+        },
+        {
+          "type": "literal",
+          "text": "ませんか。"
+        }
+      ],
+      "translation_vi": "Bạn có muốn {VERB} {OBJ} ở {PLACE} không?",
+      "translation_en": "Won't you {VERB} {OBJ} at {PLACE}?"
+    },
+    {
+      "id": "ja_n5_mashou_ka_offer_action",
+      "grammar_point_id": "ja_n5_mashou_ka",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["offerable_action"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "MASU_STEM"
+        },
+        {
+          "type": "literal",
+          "text": "ましょうか。"
+        }
+      ],
+      "translation_vi": "Tôi {VERB} {OBJ} giúp bạn nhé?",
+      "translation_en": "Shall I {VERB} {OBJ}?"
+    },
+    {
+      "id": "ja_n5_mashou_ka_open_window",
+      "grammar_point_id": "ja_n5_mashou_ka",
+      "min_vocab_level": "N5",
+      "furigana": "窓[まど]を開[あ]けましょうか。",
+      "translation_vi": "Tôi mở cửa sổ nhé?",
+      "translation_en": "Shall I open the window?"
+    },
+    {
+      "id": "ja_n5_mashou_ka_carry_bag",
+      "grammar_point_id": "ja_n5_mashou_ka",
+      "min_vocab_level": "N5",
+      "furigana": "荷物[にもつ]を持[も]ちましょうか。",
+      "translation_vi": "Tôi xách hành lý giúp bạn nhé?",
+      "translation_en": "Shall I carry your luggage?"
+    },
+    {
+      "id": "ja_n5_te_mo_ii_ask_here",
+      "grammar_point_id": "ja_n5_te_mo_ii",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "ここで"
+        },
         {
           "type": "slot",
           "name": "OBJ",
@@ -130,20 +3799,26 @@
         },
         {
           "type": "literal",
-          "text": "ください。"
+          "text": "もいいですか。"
         }
       ],
-      "translation_vi": "Xin hãy {VERB} {OBJ}.",
-      "translation_en": "Please {VERB} {OBJ}."
+      "translation_vi": "Tôi có thể {VERB} {OBJ} ở đây được không?",
+      "translation_en": "May I {VERB} {OBJ} here?"
     },
     {
-      "id": "ja_n5_te_kudasai_careful_n4",
-      "grammar_point_id": "ja_n5_te_kudasai",
-      "min_vocab_level": "N4",
+      "id": "ja_n5_te_mo_ii_allow_place",
+      "grammar_point_id": "ja_n5_te_mo_ii",
+      "min_vocab_level": "N5",
       "parts": [
         {
+          "type": "slot",
+          "name": "PLACE",
+          "pos": "noun",
+          "required_tags": ["study_place"]
+        },
+        {
           "type": "literal",
-          "text": "よく"
+          "text": "で"
         },
         {
           "type": "slot",
@@ -160,17 +3835,2102 @@
           "type": "slot",
           "name": "VERB",
           "pos": "verb",
-          "required_tags": ["requestable_action", "careful_request_verb"],
+          "required_tags": ["study_room_verb"],
           "requires_frame_role": "obj_wo",
           "conjugation_form": "TE_FORM"
         },
         {
           "type": "literal",
-          "text": "ください。"
+          "text": "もいいです。"
         }
       ],
-      "translation_vi": "Xin hãy {VERB} kỹ {OBJ}.",
-      "translation_en": "Please {VERB} {OBJ} carefully."
+      "translation_vi": "Bạn có thể {VERB} {OBJ} ở {PLACE}.",
+      "translation_en": "You may {VERB} {OBJ} at {PLACE}."
+    },
+    {
+      "id": "ja_n5_te_mo_ii_use_item",
+      "grammar_point_id": "ja_n5_te_mo_ii",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "この"
+        },
+        {
+          "type": "slot",
+          "name": "ITEM",
+          "pos": "noun",
+          "required_tags": ["item_bare"]
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "literal",
+          "text": "使ってもいいですか。",
+          "reading": "つかってもいいですか。"
+        }
+      ],
+      "translation_vi": "Tôi dùng {ITEM} này được không?",
+      "translation_en": "May I use this {ITEM}?"
+    },
+    {
+      "id": "ja_n5_te_wa_ikemasen_here",
+      "grammar_point_id": "ja_n5_te_wa_ikemasen",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "ここで"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["requestable_action"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "TE_FORM"
+        },
+        {
+          "type": "literal",
+          "text": "はいけません。"
+        }
+      ],
+      "translation_vi": "Không được phép {VERB} {OBJ} ở đây.",
+      "translation_en": "You must not {VERB} {OBJ} here."
+    },
+    {
+      "id": "ja_n5_te_wa_ikemasen_study_dining",
+      "grammar_point_id": "ja_n5_te_wa_ikemasen",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PLACE",
+          "pos": "noun",
+          "required_tags": ["public_study_place"]
+        },
+        {
+          "type": "literal",
+          "text": "で"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["dining_verb"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "TE_FORM"
+        },
+        {
+          "type": "literal",
+          "text": "はいけません。"
+        }
+      ],
+      "translation_vi": "Không được phép {VERB} {OBJ} ở {PLACE}.",
+      "translation_en": "You must not {VERB} {OBJ} at {PLACE}."
+    },
+    {
+      "id": "ja_n5_te_wa_ikemasen_photo",
+      "grammar_point_id": "ja_n5_te_wa_ikemasen",
+      "min_vocab_level": "N5",
+      "furigana": "ここで写真[しゃしん]を撮[と]ってはいけません。",
+      "translation_vi": "Không được phép chụp ảnh ở đây.",
+      "translation_en": "You must not take photos here."
+    },
+    {
+      "id": "ja_n5_te_kara_then_go",
+      "grammar_point_id": "ja_n5_te_kara",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["desirable_action"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "TE_FORM"
+        },
+        {
+          "type": "literal",
+          "text": "から、"
+        },
+        {
+          "type": "slot",
+          "name": "DEST",
+          "pos": "noun",
+          "required_tags": ["visit_place"]
+        },
+        {
+          "type": "literal",
+          "text": "へ"
+        },
+        {
+          "type": "literal",
+          "text": "行きます。",
+          "reading": "いきます。"
+        }
+      ],
+      "translation_vi": "Sau khi {VERB} {OBJ}, tôi sẽ đi đến {DEST}.",
+      "translation_en": "After I {VERB} {OBJ}, I will go to {DEST}."
+    },
+    {
+      "id": "ja_n5_te_kara_eat_drink",
+      "grammar_point_id": "ja_n5_te_kara",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "FOOD",
+          "pos": "noun",
+          "required_tags": ["food"]
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "literal",
+          "text": "食べてから、",
+          "reading": "たべてから、"
+        },
+        {
+          "type": "slot",
+          "name": "DRINK",
+          "pos": "noun",
+          "required_tags": ["drink"]
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "literal",
+          "text": "飲みます。",
+          "reading": "のみます。"
+        }
+      ],
+      "translation_vi": "Sau khi ăn {FOOD}, tôi sẽ uống {DRINK}.",
+      "translation_en": "After I eat {FOOD}, I will drink {DRINK}."
+    },
+    {
+      "id": "ja_n5_te_kara_study_sleep",
+      "grammar_point_id": "ja_n5_te_kara",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "SUBJ_STUDY",
+          "pos": "noun",
+          "required_tags": ["study_subject"]
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "literal",
+          "text": "勉強してから、",
+          "reading": "べんきょうしてから、"
+        },
+        {
+          "type": "literal",
+          "text": "寝ます。",
+          "reading": "ねます。"
+        }
+      ],
+      "translation_vi": "Sau khi học {SUBJ_STUDY}, tôi sẽ đi ngủ.",
+      "translation_en": "After I study {SUBJ_STUDY}, I will go to sleep."
+    },
+    {
+      "id": "ja_n5_te_sequence_morning",
+      "grammar_point_id": "ja_n5_te_sequence",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "朝起きて、",
+          "reading": "あさおきて、"
+        },
+        {
+          "type": "slot",
+          "name": "FOOD",
+          "pos": "noun",
+          "required_tags": ["food"]
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "literal",
+          "text": "食べて、",
+          "reading": "たべて、"
+        },
+        {
+          "type": "slot",
+          "name": "DEST",
+          "pos": "noun",
+          "required_tags": ["visit_place"]
+        },
+        {
+          "type": "literal",
+          "text": "へ"
+        },
+        {
+          "type": "literal",
+          "text": "行きます。",
+          "reading": "いきます。"
+        }
+      ],
+      "translation_vi": "Buổi sáng tôi thức dậy, ăn {FOOD}, rồi đi đến {DEST}.",
+      "translation_en": "In the morning, I wake up, eat {FOOD}, and go to {DEST}."
+    },
+    {
+      "id": "ja_n5_te_sequence_go_study",
+      "grammar_point_id": "ja_n5_te_sequence",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PLACE",
+          "pos": "noun",
+          "required_tags": ["study_place"]
+        },
+        {
+          "type": "literal",
+          "text": "へ"
+        },
+        {
+          "type": "literal",
+          "text": "行って、",
+          "reading": "いって、"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["study_room_verb"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "POLITE_PRESENT"
+        },
+        {
+          "type": "literal",
+          "text": "。"
+        }
+      ],
+      "translation_vi": "Tôi đi đến {PLACE} rồi {VERB} {OBJ}.",
+      "translation_en": "I go to {PLACE} and {VERB} {OBJ}."
+    },
+    {
+      "id": "ja_n5_te_sequence_eat_drink_rest",
+      "grammar_point_id": "ja_n5_te_sequence",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "FOOD",
+          "pos": "noun",
+          "required_tags": ["food"]
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "literal",
+          "text": "食べて、",
+          "reading": "たべて、"
+        },
+        {
+          "type": "slot",
+          "name": "DRINK",
+          "pos": "noun",
+          "required_tags": ["drink"]
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "literal",
+          "text": "飲んで、",
+          "reading": "のんで、"
+        },
+        {
+          "type": "literal",
+          "text": "休みます。",
+          "reading": "やすみます。"
+        }
+      ],
+      "translation_vi": "Tôi ăn {FOOD}, uống {DRINK}, rồi nghỉ ngơi.",
+      "translation_en": "I eat {FOOD}, drink {DRINK}, and take a rest."
+    },
+    {
+      "id": "ja_n5_nai_form_basics_rarely",
+      "grammar_point_id": "ja_n5_nai_form_basics",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "optional_group",
+          "group_id": "opt_subject",
+          "probability": 0.45,
+          "parts": [
+            {
+              "type": "slot",
+              "name": "SUBJ",
+              "pos": "pronoun",
+              "required_tags": ["first_person"]
+            },
+            {
+              "type": "literal",
+              "text": "は"
+            }
+          ]
+        },
+        {
+          "type": "literal",
+          "text": "あまり"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["desirable_action"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "PLAIN_NEGATIVE"
+        },
+        {
+          "type": "literal",
+          "text": "。"
+        }
+      ],
+      "translation_vi": "{SUBJ|Tôi} không hay {VERB} {OBJ}.",
+      "translation_en": "{SUBJ|I} do not {VERB} {OBJ} very often."
+    },
+    {
+      "id": "ja_n5_nai_form_basics_today",
+      "grammar_point_id": "ja_n5_nai_form_basics",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "今日は",
+          "reading": "きょうは"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["desirable_action"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "PLAIN_NEGATIVE"
+        },
+        {
+          "type": "literal",
+          "text": "よ。"
+        }
+      ],
+      "translation_vi": "Hôm nay tôi sẽ không {VERB} {OBJ} đâu.",
+      "translation_en": "Today, I will not {VERB} {OBJ}, you know."
+    },
+    {
+      "id": "ja_n5_nai_form_basics_motion",
+      "grammar_point_id": "ja_n5_nai_form_basics",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "明日、",
+          "reading": "あした、"
+        },
+        {
+          "type": "slot",
+          "name": "DEST",
+          "pos": "noun",
+          "required_tags": ["visit_place"]
+        },
+        {
+          "type": "literal",
+          "text": "へ"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["motion_verb"],
+          "conjugation_form": "PLAIN_NEGATIVE"
+        },
+        {
+          "type": "literal",
+          "text": "。"
+        }
+      ],
+      "translation_vi": "Ngày mai tôi sẽ không {VERB} {DEST}.",
+      "translation_en": "Tomorrow, I will not {VERB} to {DEST}."
+    },
+    {
+      "id": "ja_n5_mae_ni_verb_dict",
+      "grammar_point_id": "ja_n5_mae_ni",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["desirable_action"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "DICTIONARY"
+        },
+        {
+          "type": "literal",
+          "text": "前に、",
+          "reading": "まえに、"
+        },
+        {
+          "type": "literal",
+          "text": "少し休みます。",
+          "reading": "すこしやすみます。"
+        }
+      ],
+      "translation_vi": "Trước khi {VERB} {OBJ}, tôi nghỉ một chút.",
+      "translation_en": "Before I {VERB} {OBJ}, I take a short rest."
+    },
+    {
+      "id": "ja_n5_mae_ni_noun",
+      "grammar_point_id": "ja_n5_mae_ni",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "EVENT",
+          "pos": "noun",
+          "required_tags": ["event_noun"]
+        },
+        {
+          "type": "literal",
+          "text": "の"
+        },
+        {
+          "type": "literal",
+          "text": "前に、",
+          "reading": "まえに、"
+        },
+        {
+          "type": "slot",
+          "name": "DRINK",
+          "pos": "noun",
+          "required_tags": ["drink"]
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "literal",
+          "text": "飲みます。",
+          "reading": "のみます。"
+        }
+      ],
+      "translation_vi": "Trước {EVENT}, tôi uống {DRINK}.",
+      "translation_en": "Before {EVENT}, I drink {DRINK}."
+    },
+    {
+      "id": "ja_n5_mae_ni_before_sleep",
+      "grammar_point_id": "ja_n5_mae_ni",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "寝る前に、",
+          "reading": "ねるまえに、"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "required_tags": ["readable"]
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "literal",
+          "text": "読みます。",
+          "reading": "よみます。"
+        }
+      ],
+      "translation_vi": "Trước khi đi ngủ, tôi đọc {OBJ}.",
+      "translation_en": "Before going to sleep, I read {OBJ}."
+    },
+    {
+      "id": "ja_n5_ato_de_verb_ta",
+      "grammar_point_id": "ja_n5_ato_de",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["desirable_action"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "PLAIN_PAST"
+        },
+        {
+          "type": "literal",
+          "text": "あとで、"
+        },
+        {
+          "type": "literal",
+          "text": "少し休みます。",
+          "reading": "すこしやすみます。"
+        }
+      ],
+      "translation_vi": "Sau khi {VERB} {OBJ}, tôi sẽ nghỉ một chút.",
+      "translation_en": "After I {VERB} {OBJ}, I will take a short rest."
+    },
+    {
+      "id": "ja_n5_ato_de_noun",
+      "grammar_point_id": "ja_n5_ato_de",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "EVENT",
+          "pos": "noun",
+          "required_tags": ["event_noun"]
+        },
+        {
+          "type": "literal",
+          "text": "のあとで、"
+        },
+        {
+          "type": "slot",
+          "name": "DEST",
+          "pos": "noun",
+          "required_tags": ["visit_place"]
+        },
+        {
+          "type": "literal",
+          "text": "へ"
+        },
+        {
+          "type": "literal",
+          "text": "行きます。",
+          "reading": "いきます。"
+        }
+      ],
+      "translation_vi": "Sau {EVENT}, tôi sẽ đi đến {DEST}.",
+      "translation_en": "After {EVENT}, I will go to {DEST}."
+    },
+    {
+      "id": "ja_n5_ato_de_eat_drink",
+      "grammar_point_id": "ja_n5_ato_de",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "FOOD",
+          "pos": "noun",
+          "required_tags": ["food"]
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "literal",
+          "text": "食べたあとで、",
+          "reading": "たべたあとで、"
+        },
+        {
+          "type": "slot",
+          "name": "DRINK",
+          "pos": "noun",
+          "required_tags": ["drink"]
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "literal",
+          "text": "飲みます。",
+          "reading": "のみます。"
+        }
+      ],
+      "translation_vi": "Sau khi ăn {FOOD}, tôi uống {DRINK}.",
+      "translation_en": "After I eat {FOOD}, I drink {DRINK}."
+    },
+    {
+      "id": "ja_n5_toki_verb_dict",
+      "grammar_point_id": "ja_n5_toki",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["desirable_action"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "DICTIONARY"
+        },
+        {
+          "type": "literal",
+          "text": "とき、とても"
+        },
+        {
+          "type": "literal",
+          "text": "楽しいです。",
+          "reading": "たのしいです。"
+        }
+      ],
+      "translation_vi": "Khi {VERB} {OBJ}, tôi thấy rất vui.",
+      "translation_en": "When I {VERB} {OBJ}, it is very fun."
+    },
+    {
+      "id": "ja_n5_toki_go_vehicle",
+      "grammar_point_id": "ja_n5_toki",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "DEST",
+          "pos": "noun",
+          "required_tags": ["visit_place"]
+        },
+        {
+          "type": "literal",
+          "text": "へ"
+        },
+        {
+          "type": "literal",
+          "text": "行くとき、",
+          "reading": "いくとき、"
+        },
+        {
+          "type": "slot",
+          "name": "VEHICLE",
+          "pos": "noun",
+          "required_tags": ["ride_vehicle"]
+        },
+        {
+          "type": "literal",
+          "text": "に"
+        },
+        {
+          "type": "literal",
+          "text": "乗ります。",
+          "reading": "のります。"
+        }
+      ],
+      "translation_vi": "Khi đi đến {DEST}, tôi đi bằng {VEHICLE}.",
+      "translation_en": "When I go to {DEST}, I take the {VEHICLE}."
+    },
+    {
+      "id": "ja_n5_toki_free_time",
+      "grammar_point_id": "ja_n5_toki",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "暇なとき、",
+          "reading": "ひまなとき、"
+        },
+        {
+          "type": "slot",
+          "name": "PLACE",
+          "pos": "noun",
+          "required_tags": ["study_place"]
+        },
+        {
+          "type": "literal",
+          "text": "で"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "required_tags": ["readable"]
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "literal",
+          "text": "読みます。",
+          "reading": "よみます。"
+        }
+      ],
+      "translation_vi": "Khi rảnh rỗi, tôi đọc {OBJ} ở {PLACE}.",
+      "translation_en": "When I am free, I read {OBJ} at {PLACE}."
+    },
+    {
+      "id": "ja_n5_no_ga_suki_verb",
+      "grammar_point_id": "ja_n5_no_ga_suki_jouzu",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "optional_group",
+          "group_id": "opt_subject",
+          "probability": 0.45,
+          "parts": [
+            {
+              "type": "slot",
+              "name": "SUBJ",
+              "pos": "pronoun",
+              "required_tags": ["first_person"]
+            },
+            {
+              "type": "literal",
+              "text": "は"
+            }
+          ]
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["desirable_action"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "DICTIONARY"
+        },
+        {
+          "type": "literal",
+          "text": "のが"
+        },
+        {
+          "type": "literal",
+          "text": "好きです。",
+          "reading": "すきです。"
+        }
+      ],
+      "translation_vi": "{SUBJ|Tôi} thích {VERB} {OBJ}.",
+      "translation_en": "{SUBJ|I} like to {VERB} {OBJ}."
+    },
+    {
+      "id": "ja_n5_no_ga_jouzu_skill",
+      "grammar_point_id": "ja_n5_no_ga_suki_jouzu",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PERSON",
+          "pos": "noun",
+          "required_tags": ["person_subj"]
+        },
+        {
+          "type": "literal",
+          "text": "は"
+        },
+        {
+          "type": "slot",
+          "name": "SKILL",
+          "pos": "noun",
+          "required_tags": ["skill_noun"]
+        },
+        {
+          "type": "literal",
+          "text": "が"
+        },
+        {
+          "type": "literal",
+          "text": "上手です。",
+          "reading": "じょうずです。"
+        }
+      ],
+      "translation_vi": "{PERSON} giỏi {SKILL}.",
+      "translation_en": "{PERSON} is good at {SKILL}."
+    },
+    {
+      "id": "ja_n5_no_ga_heta_skill",
+      "grammar_point_id": "ja_n5_no_ga_suki_jouzu",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "SUBJ",
+          "pos": "pronoun",
+          "required_tags": ["first_person"]
+        },
+        {
+          "type": "literal",
+          "text": "は"
+        },
+        {
+          "type": "slot",
+          "name": "SKILL",
+          "pos": "noun",
+          "required_tags": ["skill_noun"]
+        },
+        {
+          "type": "literal",
+          "text": "が"
+        },
+        {
+          "type": "literal",
+          "text": "下手です。",
+          "reading": "へたです。"
+        }
+      ],
+      "translation_vi": "{SUBJ} kém {SKILL}.",
+      "translation_en": "{SUBJ} am bad at {SKILL}."
+    },
+    {
+      "id": "ja_n5_no_ga_jouzu_cooking",
+      "grammar_point_id": "ja_n5_no_ga_suki_jouzu",
+      "min_vocab_level": "N5",
+      "furigana": "友達[ともだち]は料理[りょうり]を作[つく]るのが上手[じょうず]です。",
+      "translation_vi": "Bạn tôi nấu ăn rất giỏi.",
+      "translation_en": "My friend is good at cooking."
+    },
+    {
+      "id": "ja_n5_yori_hou_ga_food",
+      "grammar_point_id": "ja_n5_yori_hou_ga",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "N1",
+          "pos": "noun",
+          "required_tags": ["light_food"]
+        },
+        {
+          "type": "literal",
+          "text": "より"
+        },
+        {
+          "type": "slot",
+          "name": "N2",
+          "pos": "noun",
+          "required_tags": ["dish_food"]
+        },
+        {
+          "type": "literal",
+          "text": "のほうが"
+        },
+        {
+          "type": "literal",
+          "text": "美味しいです。",
+          "reading": "おいしいです。"
+        }
+      ],
+      "translation_vi": "So với {N1}, {N2} ngon hơn.",
+      "translation_en": "{N2} is more delicious than {N1}."
+    },
+    {
+      "id": "ja_n5_yori_hou_ga_drink_prefer",
+      "grammar_point_id": "ja_n5_yori_hou_ga",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "N1",
+          "pos": "noun",
+          "required_tags": ["drink_hot"]
+        },
+        {
+          "type": "literal",
+          "text": "のほうが"
+        },
+        {
+          "type": "slot",
+          "name": "N2",
+          "pos": "noun",
+          "required_tags": ["drink_cold"]
+        },
+        {
+          "type": "literal",
+          "text": "より"
+        },
+        {
+          "type": "literal",
+          "text": "好きです。",
+          "reading": "すきです。"
+        }
+      ],
+      "translation_vi": "Tôi thích {N1} hơn {N2}.",
+      "translation_en": "I prefer {N1} over {N2}."
+    },
+    {
+      "id": "ja_n5_yori_hou_ga_transit_speed",
+      "grammar_point_id": "ja_n5_yori_hou_ga",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "N1",
+          "pos": "noun",
+          "required_tags": ["transit_slow"]
+        },
+        {
+          "type": "literal",
+          "text": "より"
+        },
+        {
+          "type": "slot",
+          "name": "N2",
+          "pos": "noun",
+          "required_tags": ["transit_fast"]
+        },
+        {
+          "type": "literal",
+          "text": "のほうが"
+        },
+        {
+          "type": "literal",
+          "text": "速いです。",
+          "reading": "はやいです。"
+        }
+      ],
+      "translation_vi": "So với {N1}, {N2} nhanh hơn.",
+      "translation_en": "{N2} is faster than {N1}."
+    },
+    {
+      "id": "ja_n5_no_naka_de_ichiban_food",
+      "grammar_point_id": "ja_n5_no_naka_de_ichiban",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "食べ物の中で",
+          "reading": "たべもののなかで"
+        },
+        {
+          "type": "slot",
+          "name": "FOOD",
+          "pos": "noun",
+          "required_tags": ["food"]
+        },
+        {
+          "type": "literal",
+          "text": "が"
+        },
+        {
+          "type": "literal",
+          "text": "一番好きです。",
+          "reading": "いちばんすきです。"
+        }
+      ],
+      "translation_vi": "Trong các món ăn, tôi thích {FOOD} nhất.",
+      "translation_en": "Among foods, I like {FOOD} the most."
+    },
+    {
+      "id": "ja_n5_no_naka_de_ichiban_drink",
+      "grammar_point_id": "ja_n5_no_naka_de_ichiban",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "飲み物の中で",
+          "reading": "のみもののなかで"
+        },
+        {
+          "type": "slot",
+          "name": "DRINK",
+          "pos": "noun",
+          "required_tags": ["drink"]
+        },
+        {
+          "type": "literal",
+          "text": "が"
+        },
+        {
+          "type": "literal",
+          "text": "一番美味しいです。",
+          "reading": "いちばんおいしいです。"
+        }
+      ],
+      "translation_vi": "Trong các loại đồ uống, {DRINK} ngon nhất.",
+      "translation_en": "Among drinks, {DRINK} is the most delicious."
+    },
+    {
+      "id": "ja_n5_no_naka_de_ichiban_season_n4",
+      "grammar_point_id": "ja_n5_no_naka_de_ichiban",
+      "min_vocab_level": "N4",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "季節の中で",
+          "reading": "きせつのなかで"
+        },
+        {
+          "type": "slot",
+          "name": "SEASON",
+          "pos": "noun",
+          "required_tags": ["season"]
+        },
+        {
+          "type": "literal",
+          "text": "が"
+        },
+        {
+          "type": "literal",
+          "text": "一番好きです。",
+          "reading": "いちばんすきです。"
+        }
+      ],
+      "translation_vi": "Trong các mùa, tôi thích {SEASON} nhất.",
+      "translation_en": "Among the seasons, I like {SEASON} the most."
+    },
+    {
+      "id": "ja_n5_tsumori_desu_tomorrow_action",
+      "grammar_point_id": "ja_n5_tsumori_desu",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "明日、",
+          "reading": "あした、"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["desirable_action"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "DICTIONARY"
+        },
+        {
+          "type": "literal",
+          "text": "つもりです。"
+        }
+      ],
+      "translation_vi": "Ngày mai tôi dự định sẽ {VERB} {OBJ}.",
+      "translation_en": "Tomorrow, I plan to {VERB} {OBJ}."
+    },
+    {
+      "id": "ja_n5_tsumori_desu_weekend_motion",
+      "grammar_point_id": "ja_n5_tsumori_desu",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "週末に",
+          "reading": "しゅうまつに"
+        },
+        {
+          "type": "slot",
+          "name": "DEST",
+          "pos": "noun",
+          "required_tags": ["leisure_place"]
+        },
+        {
+          "type": "literal",
+          "text": "へ"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["motion_verb"],
+          "conjugation_form": "DICTIONARY"
+        },
+        {
+          "type": "literal",
+          "text": "つもりです。"
+        }
+      ],
+      "translation_vi": "Cuối tuần tôi dự định sẽ {VERB} {DEST}.",
+      "translation_en": "This weekend, I plan to {VERB} to {DEST}."
+    },
+    {
+      "id": "ja_n5_tsumori_desu_negative",
+      "grammar_point_id": "ja_n5_tsumori_desu",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "今日は",
+          "reading": "きょうは"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["desirable_action"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "PLAIN_NEGATIVE"
+        },
+        {
+          "type": "literal",
+          "text": "つもりです。"
+        }
+      ],
+      "translation_vi": "Hôm nay tôi dự định không {VERB} {OBJ}.",
+      "translation_en": "Today, I plan not to {VERB} {OBJ}."
+    },
+    {
+      "id": "ja_n5_ku_ni_naru_i_adj",
+      "grammar_point_id": "ja_n5_ku_ni_naru",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "だんだん"
+        },
+        {
+          "type": "slot",
+          "name": "ADJ",
+          "pos": "i_adjective",
+          "required_tags": ["weather_change_i"],
+          "conjugation_form": "ADVERBIAL"
+        },
+        {
+          "type": "literal",
+          "text": "なります。"
+        }
+      ],
+      "translation_vi": "Trời dần dần trở nên {ADJ}.",
+      "translation_en": "It gradually becomes {ADJ}."
+    },
+    {
+      "id": "ja_n5_ku_ni_naru_na_adj",
+      "grammar_point_id": "ja_n5_ku_ni_naru",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PLACE",
+          "pos": "noun",
+          "required_tags": ["nice_place"]
+        },
+        {
+          "type": "literal",
+          "text": "は"
+        },
+        {
+          "type": "slot",
+          "name": "ADJ",
+          "pos": "na_adjective",
+          "required_tags": ["place_change_na"],
+          "conjugation_form": "ADVERBIAL"
+        },
+        {
+          "type": "literal",
+          "text": "なりました。"
+        }
+      ],
+      "translation_vi": "{PLACE} đã trở nên {ADJ}.",
+      "translation_en": "{PLACE} became {ADJ}."
+    },
+    {
+      "id": "ja_n5_ku_ni_naru_noun_dream",
+      "grammar_point_id": "ja_n5_ku_ni_naru",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "将来、",
+          "reading": "しょうらい、"
+        },
+        {
+          "type": "slot",
+          "name": "OCC",
+          "pos": "noun",
+          "required_tags": ["dream_occupation"]
+        },
+        {
+          "type": "literal",
+          "text": "になりたいです。"
+        }
+      ],
+      "translation_vi": "Trong tương lai tôi muốn trở thành {OCC}.",
+      "translation_en": "In the future, I want to become {OCC}."
+    },
+    {
+      "id": "ja_n5_ga_hoshii_new_item",
+      "grammar_point_id": "ja_n5_ga_hoshii",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "optional_group",
+          "group_id": "opt_subject",
+          "probability": 0.45,
+          "parts": [
+            {
+              "type": "slot",
+              "name": "SUBJ",
+              "pos": "pronoun",
+              "required_tags": ["first_person"]
+            },
+            {
+              "type": "literal",
+              "text": "は"
+            }
+          ]
+        },
+        {
+          "type": "literal",
+          "text": "新しい",
+          "reading": "あたらしい"
+        },
+        {
+          "type": "slot",
+          "name": "ITEM",
+          "pos": "noun",
+          "required_tags": ["item_sg"]
+        },
+        {
+          "type": "literal",
+          "text": "がほしいです。"
+        }
+      ],
+      "translation_vi": "{SUBJ|Tôi} muốn có {ITEM} mới.",
+      "translation_en": "{SUBJ|I} want a new {ITEM}."
+    },
+    {
+      "id": "ja_n5_ga_hoshii_abstract",
+      "grammar_point_id": "ja_n5_ga_hoshii",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "optional_group",
+          "group_id": "opt_subject",
+          "probability": 0.45,
+          "parts": [
+            {
+              "type": "slot",
+              "name": "SUBJ",
+              "pos": "pronoun",
+              "required_tags": ["first_person"]
+            },
+            {
+              "type": "literal",
+              "text": "は"
+            }
+          ]
+        },
+        {
+          "type": "literal",
+          "text": "今、",
+          "reading": "いま、"
+        },
+        {
+          "type": "slot",
+          "name": "THING",
+          "pos": "noun",
+          "required_tags": ["desirable_thing"]
+        },
+        {
+          "type": "literal",
+          "text": "がほしいです。"
+        }
+      ],
+      "translation_vi": "Hiện tại {SUBJ|tôi} muốn có {THING}.",
+      "translation_en": "Right now, {SUBJ|I} want {THING}."
+    },
+    {
+      "id": "ja_n5_ga_hoshii_negative",
+      "grammar_point_id": "ja_n5_ga_hoshii",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "今は",
+          "reading": "いまは"
+        },
+        {
+          "type": "literal",
+          "text": "新しい",
+          "reading": "あたらしい"
+        },
+        {
+          "type": "slot",
+          "name": "ITEM",
+          "pos": "noun",
+          "required_tags": ["item_sg"]
+        },
+        {
+          "type": "literal",
+          "text": "がほしくないです。"
+        }
+      ],
+      "translation_vi": "Hiện tại tôi không muốn có {ITEM} mới.",
+      "translation_en": "Right now, I do not want a new {ITEM}."
+    },
+    {
+      "id": "ja_n5_wo_kudasai_order",
+      "grammar_point_id": "ja_n5_wo_kudasai",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "ITEM",
+          "pos": "noun",
+          "required_tags": ["orderable"]
+        },
+        {
+          "type": "literal",
+          "text": "をください。"
+        }
+      ],
+      "translation_vi": "Xin cho tôi {ITEM}.",
+      "translation_en": "Please give me {ITEM}."
+    },
+    {
+      "id": "ja_n5_wo_kudasai_counter",
+      "grammar_point_id": "ja_n5_wo_kudasai",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "ITEM",
+          "pos": "noun",
+          "required_tags": ["orderable"]
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "literal",
+          "text": "一つください。",
+          "reading": "ひとつください。"
+        }
+      ],
+      "translation_vi": "Xin cho tôi một phần {ITEM}.",
+      "translation_en": "Please give me one {ITEM}."
+    },
+    {
+      "id": "ja_n5_wo_kudasai_this_item",
+      "grammar_point_id": "ja_n5_wo_kudasai",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "この"
+        },
+        {
+          "type": "slot",
+          "name": "ITEM",
+          "pos": "noun",
+          "required_tags": ["item_bare"]
+        },
+        {
+          "type": "literal",
+          "text": "をください。"
+        }
+      ],
+      "translation_vi": "Xin cho tôi mua {ITEM} này.",
+      "translation_en": "Please give me this {ITEM}."
+    },
+    {
+      "id": "ja_n5_dake_morning_drink",
+      "grammar_point_id": "ja_n5_dake",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "朝は",
+          "reading": "あさは"
+        },
+        {
+          "type": "slot",
+          "name": "DRINK",
+          "pos": "noun",
+          "required_tags": ["drink"]
+        },
+        {
+          "type": "literal",
+          "text": "だけ"
+        },
+        {
+          "type": "literal",
+          "text": "飲みます。",
+          "reading": "のみます。"
+        }
+      ],
+      "translation_vi": "Buổi sáng tôi chỉ uống {DRINK} thôi.",
+      "translation_en": "In the morning, I only drink {DRINK}."
+    },
+    {
+      "id": "ja_n5_dake_person_go",
+      "grammar_point_id": "ja_n5_dake",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PERSON",
+          "pos": "noun",
+          "required_tags": ["person_subj"]
+        },
+        {
+          "type": "literal",
+          "text": "だけ"
+        },
+        {
+          "type": "slot",
+          "name": "DEST",
+          "pos": "noun",
+          "required_tags": ["visit_place"]
+        },
+        {
+          "type": "literal",
+          "text": "へ"
+        },
+        {
+          "type": "literal",
+          "text": "行きます。",
+          "reading": "いきます。"
+        }
+      ],
+      "translation_vi": "Chỉ có {PERSON} đi đến {DEST}.",
+      "translation_en": "Only {PERSON} will go to {DEST}."
+    },
+    {
+      "id": "ja_n5_dake_study_little",
+      "grammar_point_id": "ja_n5_dake",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "毎日、",
+          "reading": "まいにち、"
+        },
+        {
+          "type": "literal",
+          "text": "少しだけ",
+          "reading": "すこしだけ"
+        },
+        {
+          "type": "slot",
+          "name": "SUBJ_STUDY",
+          "pos": "noun",
+          "required_tags": ["study_subject"]
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "literal",
+          "text": "勉強します。",
+          "reading": "べんきょうします。"
+        }
+      ],
+      "translation_vi": "Mỗi ngày tôi chỉ học một chút {SUBJ_STUDY}.",
+      "translation_en": "Every day, I only study a little {SUBJ_STUDY}."
+    },
+    {
+      "id": "ja_n5_shika_masen_drink",
+      "grammar_point_id": "ja_n5_shika_masen",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "optional_group",
+          "group_id": "opt_subject",
+          "probability": 0.45,
+          "parts": [
+            {
+              "type": "slot",
+              "name": "SUBJ",
+              "pos": "pronoun",
+              "required_tags": ["first_person"]
+            },
+            {
+              "type": "literal",
+              "text": "は"
+            }
+          ]
+        },
+        {
+          "type": "slot",
+          "name": "DRINK",
+          "pos": "noun",
+          "required_tags": ["drink"]
+        },
+        {
+          "type": "literal",
+          "text": "しか"
+        },
+        {
+          "type": "literal",
+          "text": "飲みません。",
+          "reading": "のみません。"
+        }
+      ],
+      "translation_vi": "{SUBJ|Tôi} chỉ uống mỗi {DRINK} thôi.",
+      "translation_en": "{SUBJ|I} drink nothing but {DRINK}."
+    },
+    {
+      "id": "ja_n5_shika_masen_study",
+      "grammar_point_id": "ja_n5_shika_masen",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "optional_group",
+          "group_id": "opt_subject",
+          "probability": 0.45,
+          "parts": [
+            {
+              "type": "slot",
+              "name": "SUBJ",
+              "pos": "pronoun",
+              "required_tags": ["first_person"]
+            },
+            {
+              "type": "literal",
+              "text": "は"
+            }
+          ]
+        },
+        {
+          "type": "slot",
+          "name": "SUBJ_STUDY",
+          "pos": "noun",
+          "required_tags": ["study_subject"]
+        },
+        {
+          "type": "literal",
+          "text": "しか"
+        },
+        {
+          "type": "literal",
+          "text": "勉強しません。",
+          "reading": "べんきょうしません。"
+        }
+      ],
+      "translation_vi": "{SUBJ|Tôi} chỉ học mỗi {SUBJ_STUDY} thôi.",
+      "translation_en": "{SUBJ|I} study nothing but {SUBJ_STUDY}."
+    },
+    {
+      "id": "ja_n5_shika_masen_food",
+      "grammar_point_id": "ja_n5_shika_masen",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "朝は",
+          "reading": "あさは"
+        },
+        {
+          "type": "slot",
+          "name": "FOOD",
+          "pos": "noun",
+          "required_tags": ["food"]
+        },
+        {
+          "type": "literal",
+          "text": "しか"
+        },
+        {
+          "type": "literal",
+          "text": "食べません。",
+          "reading": "たべません。"
+        }
+      ],
+      "translation_vi": "Buổi sáng tôi chỉ ăn mỗi {FOOD} thôi.",
+      "translation_en": "In the morning, I eat nothing but {FOOD}."
+    },
+    {
+      "id": "ja_n5_mada_te_imasen_general",
+      "grammar_point_id": "ja_n5_mada_te_imasen",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "まだ"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["desirable_action"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "TE_FORM"
+        },
+        {
+          "type": "literal",
+          "text": "いません。"
+        }
+      ],
+      "translation_vi": "Tôi vẫn chưa {VERB} {OBJ}.",
+      "translation_en": "I have yet to {VERB} {OBJ}."
+    },
+    {
+      "id": "ja_n5_mada_te_imasen_food",
+      "grammar_point_id": "ja_n5_mada_te_imasen",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "まだ"
+        },
+        {
+          "type": "slot",
+          "name": "FOOD",
+          "pos": "noun",
+          "required_tags": ["food"]
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "literal",
+          "text": "食べていません。",
+          "reading": "たべていません。"
+        }
+      ],
+      "translation_vi": "Tôi vẫn chưa ăn {FOOD}.",
+      "translation_en": "I have not eaten {FOOD} yet."
+    },
+    {
+      "id": "ja_n5_mada_te_imasen_read",
+      "grammar_point_id": "ja_n5_mada_te_imasen",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "まだ"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "required_tags": ["readable"]
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "literal",
+          "text": "読んでいません。",
+          "reading": "よんでいません。"
+        }
+      ],
+      "translation_vi": "Tôi vẫn chưa đọc {OBJ}.",
+      "translation_en": "I have not read {OBJ} yet."
+    },
+    {
+      "id": "ja_n5_mou_mashita_question",
+      "grammar_point_id": "ja_n5_mou_mashita",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "もう"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["desirable_action"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "POLITE_PAST"
+        },
+        {
+          "type": "literal",
+          "text": "か。"
+        }
+      ],
+      "translation_vi": "Bạn đã {VERB} {OBJ} rồi à?",
+      "translation_en": "Did you already {VERB} {OBJ}?"
+    },
+    {
+      "id": "ja_n5_mou_mashita_food",
+      "grammar_point_id": "ja_n5_mou_mashita",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "もう"
+        },
+        {
+          "type": "slot",
+          "name": "FOOD",
+          "pos": "noun",
+          "required_tags": ["food"]
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "literal",
+          "text": "食べました。",
+          "reading": "たべました。"
+        }
+      ],
+      "translation_vi": "Tôi đã ăn {FOOD} rồi.",
+      "translation_en": "I already ate {FOOD}."
+    },
+    {
+      "id": "ja_n5_mou_mashita_read",
+      "grammar_point_id": "ja_n5_mou_mashita",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "もう"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "required_tags": ["readable"]
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "literal",
+          "text": "読みました。",
+          "reading": "よみました。"
+        }
+      ],
+      "translation_vi": "Tôi đã đọc {OBJ} rồi.",
+      "translation_en": "I already read {OBJ}."
+    },
+    {
+      "id": "ja_n5_mou_mashita_buy",
+      "grammar_point_id": "ja_n5_mou_mashita",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "literal",
+          "text": "もう"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "required_tags": ["buyable"]
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "literal",
+          "text": "買いました。",
+          "reading": "かいました。"
+        }
+      ],
+      "translation_vi": "Tôi đã mua {OBJ} rồi.",
+      "translation_en": "I already bought {OBJ}."
+    },
+    {
+      "id": "ja_n5_ni_iku_kuru_library_read",
+      "grammar_point_id": "ja_n5_ni_iku_kuru",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PLACE",
+          "pos": "noun",
+          "required_tags": ["study_out_place"]
+        },
+        {
+          "type": "literal",
+          "text": "へ"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["study_room_verb"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "MASU_STEM"
+        },
+        {
+          "type": "literal",
+          "text": "に"
+        },
+        {
+          "type": "literal",
+          "text": "行きます。",
+          "reading": "いきます。"
+        }
+      ],
+      "translation_vi": "Tôi đi đến {PLACE} để {VERB} {OBJ}.",
+      "translation_en": "I go to {PLACE} to {VERB} {OBJ}."
+    },
+    {
+      "id": "ja_n5_ni_iku_kuru_shop_buy",
+      "grammar_point_id": "ja_n5_ni_iku_kuru",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PLACE",
+          "pos": "noun",
+          "required_tags": ["shop_place"]
+        },
+        {
+          "type": "literal",
+          "text": "へ"
+        },
+        {
+          "type": "slot",
+          "name": "OBJ",
+          "pos": "noun",
+          "from_frame_of": "VERB",
+          "frame_role": "obj_wo"
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "slot",
+          "name": "VERB",
+          "pos": "verb",
+          "required_tags": ["shop_verb"],
+          "requires_frame_role": "obj_wo",
+          "conjugation_form": "MASU_STEM"
+        },
+        {
+          "type": "literal",
+          "text": "に"
+        },
+        {
+          "type": "literal",
+          "text": "行きます。",
+          "reading": "いきます。"
+        }
+      ],
+      "translation_vi": "Tôi đi đến {PLACE} để {VERB} {OBJ}.",
+      "translation_en": "I go to {PLACE} to {VERB} {OBJ}."
+    },
+    {
+      "id": "ja_n5_ni_iku_kuru_dining_eat",
+      "grammar_point_id": "ja_n5_ni_iku_kuru",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PLACE",
+          "pos": "noun",
+          "required_tags": ["dining_out_place"]
+        },
+        {
+          "type": "literal",
+          "text": "へ"
+        },
+        {
+          "type": "slot",
+          "name": "FOOD",
+          "pos": "noun",
+          "required_tags": ["dish_food"]
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "literal",
+          "text": "食べに行きます。",
+          "reading": "たべにいきます。"
+        }
+      ],
+      "translation_vi": "Tôi đi đến {PLACE} để ăn {FOOD}.",
+      "translation_en": "I go to {PLACE} to eat {FOOD}."
+    },
+    {
+      "id": "ja_n5_ni_iku_kuru_come_study",
+      "grammar_point_id": "ja_n5_ni_iku_kuru",
+      "min_vocab_level": "N5",
+      "parts": [
+        {
+          "type": "slot",
+          "name": "PLACE",
+          "pos": "noun",
+          "required_tags": ["study_out_place"]
+        },
+        {
+          "type": "literal",
+          "text": "へ"
+        },
+        {
+          "type": "slot",
+          "name": "SUBJ_STUDY",
+          "pos": "noun",
+          "required_tags": ["study_subject"]
+        },
+        {
+          "type": "literal",
+          "text": "を"
+        },
+        {
+          "type": "literal",
+          "text": "勉強しに来ます。",
+          "reading": "べんきょうしにきます。"
+        }
+      ],
+      "translation_vi": "Tôi đến {PLACE} để học {SUBJ_STUDY}.",
+      "translation_en": "I come to {PLACE} to study {SUBJ_STUDY}."
     }
   ]
 }

@@ -1,0 +1,2597 @@
+{
+  "version": "1.0.0",
+  "language": "JA",
+  "templates": [
+    {
+      "id": "ja_n4_ta_koto_ga_aru_positive",
+      "grammar_point_id": "ja_n4_ta_koto_ga_aru",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["desirable_action"], "requires_frame_role": "obj_wo", "conjugation_form": "PLAIN_PAST" },
+        { "type": "literal", "text": "ことがあります。" }
+      ],
+      "translation_vi": "Tôi đã từng {VERB} {OBJ}.",
+      "translation_en": "I have experienced {VERB} {OBJ} before."
+    },
+    {
+      "id": "ja_n4_ta_koto_ga_aru_negative",
+      "grammar_point_id": "ja_n4_ta_koto_ga_aru",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "まだ" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["desirable_action"], "requires_frame_role": "obj_wo", "conjugation_form": "PLAIN_PAST" },
+        { "type": "literal", "text": "ことがありません。" }
+      ],
+      "translation_vi": "Tôi vẫn chưa từng {VERB} {OBJ}.",
+      "translation_en": "I have never yet tried to {VERB} {OBJ}."
+    },
+    {
+      "id": "ja_n4_ta_koto_ga_aru_place",
+      "grammar_point_id": "ja_n4_ta_koto_ga_aru",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "slot", "name": "PLACE", "pos": "noun", "required_tags": ["city_place"] },
+        { "type": "literal", "text": "へ" },
+        { "type": "literal", "text": "行ったことがありますか。", "reading": "いったことがありますか。" }
+      ],
+      "translation_vi": "Bạn đã từng đi đến {PLACE} chưa?",
+      "translation_en": "Have you ever been to {PLACE}?"
+    },
+    {
+      "id": "ja_n4_koto_ga_dekiru_can",
+      "grammar_point_id": "ja_n4_koto_ga_dekiru",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "slot", "name": "PLACE", "pos": "noun", "required_tags": ["study_out_place"] },
+        { "type": "literal", "text": "で" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["study_room_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "DICTIONARY" },
+        { "type": "literal", "text": "ことができます。" }
+      ],
+      "translation_vi": "Có thể {VERB} {OBJ} ở {PLACE}.",
+      "translation_en": "You can {VERB} {OBJ} at {PLACE}."
+    },
+    {
+      "id": "ja_n4_koto_ga_dekiru_person",
+      "grammar_point_id": "ja_n4_koto_ga_dekiru",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "slot", "name": "PERSON", "pos": "noun", "required_tags": ["person_subj"] },
+        { "type": "literal", "text": "は" },
+        { "type": "slot", "name": "LANG", "pos": "noun", "required_tags": ["language"] },
+        { "type": "literal", "text": "を" },
+        { "type": "literal", "text": "話すことができます。", "reading": "はなすことができます。" }
+      ],
+      "translation_vi": "{PERSON} có thể nói {LANG}.",
+      "translation_en": "{PERSON} can speak {LANG}."
+    },
+    {
+      "id": "ja_n4_hou_ga_ii_affirm",
+      "grammar_point_id": "ja_n4_hou_ga_ii",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["study_room_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "PLAIN_PAST" },
+        { "type": "literal", "text": "ほうがいいですよ。" }
+      ],
+      "translation_vi": "Bạn nên {VERB} {OBJ} đấy.",
+      "translation_en": "You had better {VERB} {OBJ}."
+    },
+    {
+      "id": "ja_n4_hou_ga_ii_negative",
+      "grammar_point_id": "ja_n4_hou_ga_ii",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "今は", "reading": "いまは" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["desirable_action"], "requires_frame_role": "obj_wo", "conjugation_form": "PLAIN_NEGATIVE" },
+        { "type": "literal", "text": "ほうがいいと" },
+        { "type": "literal", "text": "思います。", "reading": "おもいます。" }
+      ],
+      "translation_vi": "Tôi nghĩ bây giờ bạn không nên {VERB} {OBJ}.",
+      "translation_en": "I think you had better not {VERB} {OBJ} right now."
+    },
+    {
+      "id": "ja_n4_to_omou_i_adj",
+      "grammar_point_id": "ja_n4_to_omou",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "この" },
+        { "type": "slot", "name": "FOOD", "pos": "noun", "required_tags": ["dish_food"] },
+        { "type": "literal", "text": "はとても" },
+        { "type": "slot", "name": "ADJ", "pos": "i_adjective", "required_tags": ["food_i_adj"], "conjugation_form": "DICTIONARY" },
+        { "type": "literal", "text": "と" },
+        { "type": "literal", "text": "思います。", "reading": "おもいます。" }
+      ],
+      "translation_vi": "Tôi nghĩ món {FOOD} này rất {ADJ}.",
+      "translation_en": "I think this {FOOD} is very {ADJ}."
+    },
+    {
+      "id": "ja_n4_to_omou_na_adj",
+      "grammar_point_id": "ja_n4_to_omou",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "slot", "name": "PLACE", "pos": "noun", "required_tags": ["city_place"] },
+        { "type": "literal", "text": "は" },
+        { "type": "slot", "name": "ADJ", "pos": "na_adjective", "required_tags": ["city_na_adj"], "conjugation_form": "DICTIONARY" },
+        { "type": "literal", "text": "だと" },
+        { "type": "literal", "text": "思います。", "reading": "おもいます。" }
+      ],
+      "translation_vi": "Tôi nghĩ {PLACE} thì {ADJ}.",
+      "translation_en": "I think {PLACE} is {ADJ}."
+    },
+    {
+      "id": "ja_n4_to_omou_verb",
+      "grammar_point_id": "ja_n4_to_omou",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "slot", "name": "PERSON", "pos": "noun", "required_tags": ["person_subj"] },
+        { "type": "literal", "text": "も" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["desirable_action"], "requires_frame_role": "obj_wo", "conjugation_form": "DICTIONARY" },
+        { "type": "literal", "text": "と" },
+        { "type": "literal", "text": "思います。", "reading": "おもいます。" }
+      ],
+      "translation_vi": "Tôi nghĩ {PERSON} cũng sẽ {VERB} {OBJ}.",
+      "translation_en": "I think {PERSON} will {VERB} {OBJ} too."
+    },
+    {
+      "id": "ja_n4_te_miru_past",
+      "grammar_point_id": "ja_n4_te_miru",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "初めて", "reading": "はじめて" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["desirable_action"], "requires_frame_role": "obj_wo", "conjugation_form": "TE_FORM" },
+        { "type": "literal", "text": "みました。" }
+      ],
+      "translation_vi": "Tôi đã lần đầu thử {VERB} {OBJ}.",
+      "translation_en": "I tried to {VERB} {OBJ} for the first time."
+    },
+    {
+      "id": "ja_n4_te_miru_desire",
+      "grammar_point_id": "ja_n4_te_miru",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "いつか" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["desirable_action"], "requires_frame_role": "obj_wo", "conjugation_form": "TE_FORM" },
+        { "type": "literal", "text": "みたいです。" }
+      ],
+      "translation_vi": "Một ngày nào đó tôi muốn thử {VERB} {OBJ}.",
+      "translation_en": "Someday I want to try to {VERB} {OBJ}."
+    },
+    {
+      "id": "ja_n4_you_ni_naru_potential",
+      "grammar_point_id": "ja_n4_you_ni_naru",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "slot", "name": "TIME", "pos": "noun", "required_tags": ["time_freq"] },
+        { "type": "literal", "text": "練習して、", "reading": "れんしゅうして、" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "が" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["study_room_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "POTENTIAL" },
+        { "type": "literal", "text": "ようになりました。" }
+      ],
+      "translation_vi": "Nhờ luyện tập {TIME}, tôi đã trở nên có thể {VERB} {OBJ}.",
+      "translation_en": "By practicing {TIME}, I became able to {VERB} {OBJ}."
+    },
+    {
+      "id": "ja_n4_you_ni_naru_habit",
+      "grammar_point_id": "ja_n4_you_ni_naru",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "最近、", "reading": "さいきん、" },
+        { "type": "slot", "name": "TIME", "pos": "noun", "required_tags": ["time_freq"] },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["desirable_action"], "requires_frame_role": "obj_wo", "conjugation_form": "DICTIONARY" },
+        { "type": "literal", "text": "ようになりました。" }
+      ],
+      "translation_vi": "Gần đây tôi đã bắt đầu {VERB} {OBJ} {TIME}.",
+      "translation_en": "Recently I have come to {VERB} {OBJ} {TIME}."
+    },
+    {
+      "id": "ja_n4_te_ageru_past",
+      "grammar_point_id": "ja_n4_te_ageru",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "slot", "name": "PERSON", "pos": "noun", "required_tags": ["person_subj"] },
+        { "type": "literal", "text": "に" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["favor_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "TE_FORM" },
+        { "type": "literal", "text": "あげました。" }
+      ],
+      "translation_vi": "Tôi đã {VERB} {OBJ} cho {PERSON}.",
+      "translation_en": "I did the favor to {VERB} {OBJ} for {PERSON}."
+    },
+    {
+      "id": "ja_n4_te_ageru_present",
+      "grammar_point_id": "ja_n4_te_ageru",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "今度", "reading": "こんど" },
+        { "type": "slot", "name": "PERSON", "pos": "noun", "required_tags": ["person_subj"] },
+        { "type": "literal", "text": "に" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["favor_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "TE_FORM" },
+        { "type": "literal", "text": "あげます。" }
+      ],
+      "translation_vi": "Lần tới tôi sẽ {VERB} {OBJ} cho {PERSON}.",
+      "translation_en": "Next time I will {VERB} {OBJ} for {PERSON}."
+    },
+    {
+      "id": "ja_n4_te_kureru_past",
+      "grammar_point_id": "ja_n4_te_kureru",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "slot", "name": "PERSON", "pos": "noun", "required_tags": ["person_subj"] },
+        { "type": "literal", "text": "が" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["favor_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "TE_FORM" },
+        { "type": "literal", "text": "くれました。" }
+      ],
+      "translation_vi": "{PERSON} đã {VERB} {OBJ} cho tôi.",
+      "translation_en": "{PERSON} kindly offered to {VERB} {OBJ} for me."
+    },
+    {
+      "id": "ja_n4_te_kureru_always",
+      "grammar_point_id": "ja_n4_te_kureru",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "slot", "name": "PERSON", "pos": "noun", "required_tags": ["person_subj"] },
+        { "type": "literal", "text": "はいつも" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["favor_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "TE_FORM" },
+        { "type": "literal", "text": "くれます。" }
+      ],
+      "translation_vi": "{PERSON} luôn {VERB} {OBJ} giúp tôi.",
+      "translation_en": "{PERSON} always helps to {VERB} {OBJ} for me."
+    },
+    {
+      "id": "ja_n4_te_morau_past",
+      "grammar_point_id": "ja_n4_te_morau",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "slot", "name": "PERSON", "pos": "noun", "required_tags": ["person_subj"] },
+        { "type": "literal", "text": "に" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["favor_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "TE_FORM" },
+        { "type": "literal", "text": "もらいました。" }
+      ],
+      "translation_vi": "Tôi đã nhờ {PERSON} {VERB} {OBJ} cho mình.",
+      "translation_en": "I had {PERSON} {VERB} {OBJ} for me."
+    },
+    {
+      "id": "ja_n4_te_morau_future",
+      "grammar_point_id": "ja_n4_te_morau",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "明日", "reading": "あした" },
+        { "type": "slot", "name": "PERSON", "pos": "noun", "required_tags": ["person_subj"] },
+        { "type": "literal", "text": "に" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["favor_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "TE_FORM" },
+        { "type": "literal", "text": "もらいます。" }
+      ],
+      "translation_vi": "Ngày mai tôi sẽ nhờ {PERSON} {VERB} {OBJ} giúp mình.",
+      "translation_en": "Tomorrow I will have {PERSON} {VERB} {OBJ} for me."
+    },
+    {
+      "id": "ja_n4_te_oku_prepare",
+      "grammar_point_id": "ja_n4_te_oku",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "slot", "name": "EVENT", "pos": "noun", "required_tags": ["event_noun"] },
+        { "type": "literal", "text": "の前に、", "reading": "のまえに、" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["study_room_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "TE_FORM" },
+        { "type": "literal", "text": "おきます。" }
+      ],
+      "translation_vi": "Trước {EVENT}, tôi sẽ {VERB} sẵn {OBJ}.",
+      "translation_en": "Before {EVENT}, I will {VERB} {OBJ} in advance."
+    },
+    {
+      "id": "ja_n4_te_oku_past",
+      "grammar_point_id": "ja_n4_te_oku",
+      "min_vocab_level": "N4",
+      "parts": [
+        { "type": "literal", "text": "昨日、", "reading": "きのう、" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["prep_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "TE_FORM" },
+        { "type": "literal", "text": "おきました。" }
+      ],
+      "translation_vi": "Hôm qua tôi đã {VERB} sẵn {OBJ} rồi.",
+      "translation_en": "Yesterday I went ahead to {VERB} {OBJ} in advance."
+    },
+    {
+      "id": "ja_n4_te_shimau_complete",
+      "grammar_point_id": "ja_n4_te_shimau",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "一日で", "reading": "いちにちで" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を全部", "reading": "をぜんぶ" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["study_room_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "TE_FORM" },
+        { "type": "literal", "text": "しまいました。" }
+      ],
+      "translation_vi": "Tôi đã {VERB} xong toàn bộ {OBJ} chỉ trong một ngày.",
+      "translation_en": "I finished getting through all of {OBJ} to {VERB} in a single day."
+    },
+    {
+      "id": "ja_n4_te_shimau_dining",
+      "grammar_point_id": "ja_n4_te_shimau",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "美味しくて、", "reading": "おいしくて、" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "をすぐ" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["dining_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "TE_FORM" },
+        { "type": "literal", "text": "しまいました。" }
+      ],
+      "translation_vi": "Vì ngon quá nên tôi đã {VERB} hết {OBJ} ngay lập tức.",
+      "translation_en": "It was so tasty that I quickly finished to {VERB} {OBJ}."
+    },
+    {
+      "id": "ja_n4_conditional_ba_study",
+      "grammar_point_id": "ja_n4_conditional_ba",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "slot", "name": "TIME", "pos": "noun", "required_tags": ["time_freq"] },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["study_room_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "CONDITIONAL_BA" },
+        { "type": "literal", "text": "、きっと" },
+        { "type": "literal", "text": "上手になります。", "reading": "じょうずになります。" }
+      ],
+      "translation_vi": "Nếu {TIME} bạn {VERB} {OBJ} thì chắc chắn sẽ giỏi lên.",
+      "translation_en": "If you {VERB} {OBJ} {TIME}, you will surely improve."
+    },
+    {
+      "id": "ja_n4_conditional_ba_adj",
+      "grammar_point_id": "ja_n4_conditional_ba",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "この" },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["item_bare"] },
+        { "type": "literal", "text": "が" },
+        { "type": "slot", "name": "ADJ", "pos": "i_adjective", "required_tags": ["thing_i_adj"], "conjugation_form": "CONDITIONAL_BA" },
+        { "type": "literal", "text": "、みんなに" },
+        { "type": "literal", "text": "人気があります。", "reading": "にんきがあります。" }
+      ],
+      "translation_vi": "Nếu chiếc {ITEM} này {ADJ} thì sẽ được mọi người yêu thích.",
+      "translation_en": "If this {ITEM} is {ADJ}, it is popular with everyone."
+    },
+    {
+      "id": "ja_n4_conditional_tara_verb",
+      "grammar_point_id": "ja_n4_conditional_tara",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["study_room_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "CONDITIONAL_TARA" },
+        { "type": "literal", "text": "、少し", "reading": "、すこし" },
+        { "type": "literal", "text": "休みましょう。", "reading": "やすみましょう。" }
+      ],
+      "translation_vi": "Khi {VERB} xong {OBJ}, chúng ta hãy nghỉ ngơi một chút nhé.",
+      "translation_en": "Once we {VERB} {OBJ}, let us take a short rest."
+    },
+    {
+      "id": "ja_n4_conditional_tara_adj",
+      "grammar_point_id": "ja_n4_conditional_tara",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "明日", "reading": "あした" },
+        { "type": "slot", "name": "ADJ", "pos": "i_adjective", "required_tags": ["weather_i_adj"], "conjugation_form": "CONDITIONAL_TARA" },
+        { "type": "literal", "text": "、" },
+        { "type": "slot", "name": "PLACE", "pos": "noun", "required_tags": ["leisure_place"] },
+        { "type": "literal", "text": "へ" },
+        { "type": "literal", "text": "行きましょう。", "reading": "いきましょう。" }
+      ],
+      "translation_vi": "Nếu ngày mai trời {ADJ} thì chúng ta cùng đi {PLACE} nhé.",
+      "translation_en": "If it is {ADJ} tomorrow, let us go to {PLACE}."
+    },
+    {
+      "id": "ja_n4_kamo_shirenai_verb",
+      "grammar_point_id": "ja_n4_kamo_shirenai",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "slot", "name": "PERSON", "pos": "noun", "required_tags": ["person_subj"] },
+        { "type": "literal", "text": "は" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["desirable_action"], "requires_frame_role": "obj_wo", "conjugation_form": "DICTIONARY" },
+        { "type": "literal", "text": "かもしれません。" }
+      ],
+      "translation_vi": "Có lẽ {PERSON} sẽ {VERB} {OBJ}.",
+      "translation_en": "{PERSON} might {VERB} {OBJ}."
+    },
+    {
+      "id": "ja_n4_kamo_shirenai_i_adj",
+      "grammar_point_id": "ja_n4_kamo_shirenai",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "来週は", "reading": "らいしゅうは" },
+        { "type": "slot", "name": "ADJ", "pos": "i_adjective", "required_tags": ["weather_i_adj"], "conjugation_form": "DICTIONARY" },
+        { "type": "literal", "text": "かもしれません。" }
+      ],
+      "translation_vi": "Tuần sau có lẽ trời sẽ {ADJ}.",
+      "translation_en": "Next week might be {ADJ}."
+    },
+    {
+      "id": "ja_n4_kamo_shirenai_na_adj",
+      "grammar_point_id": "ja_n4_kamo_shirenai",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "その" },
+        { "type": "slot", "name": "PLACE", "pos": "noun", "required_tags": ["nice_place"] },
+        { "type": "literal", "text": "は" },
+        { "type": "slot", "name": "ADJ", "pos": "na_adjective", "required_tags": ["place_na_adj"], "conjugation_form": "DICTIONARY" },
+        { "type": "literal", "text": "かもしれません。" }
+      ],
+      "translation_vi": "Có lẽ {PLACE} đó sẽ {ADJ}.",
+      "translation_en": "That {PLACE} might be {ADJ}."
+    },
+    {
+      "id": "ja_n4_deshou_i_adj",
+      "grammar_point_id": "ja_n4_deshou",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "slot", "name": "SEASON", "pos": "noun", "required_tags": ["season"] },
+        { "type": "literal", "text": "の" },
+        { "type": "slot", "name": "PLACE", "pos": "noun", "required_tags": ["city_place"] },
+        { "type": "literal", "text": "は" },
+        { "type": "slot", "name": "ADJ", "pos": "i_adjective", "required_tags": ["weather_i_adj"], "conjugation_form": "DICTIONARY" },
+        { "type": "literal", "text": "でしょう。" }
+      ],
+      "translation_vi": "{PLACE} vào {SEASON} chắc sẽ {ADJ} đấy.",
+      "translation_en": "{PLACE} in {SEASON} is probably {ADJ}."
+    },
+    {
+      "id": "ja_n4_deshou_na_adj",
+      "grammar_point_id": "ja_n4_deshou",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "slot", "name": "PLACE", "pos": "noun", "required_tags": ["nice_place"] },
+        { "type": "literal", "text": "はとても" },
+        { "type": "slot", "name": "ADJ", "pos": "na_adjective", "required_tags": ["place_positive_na"], "conjugation_form": "DICTIONARY" },
+        { "type": "literal", "text": "でしょう。" }
+      ],
+      "translation_vi": "{PLACE} chắc là rất {ADJ} phải không?",
+      "translation_en": "{PLACE} is probably very {ADJ}, isn't it?"
+    },
+    {
+      "id": "ja_n4_sou_da_hearsay_i_adj",
+      "grammar_point_id": "ja_n4_sou_da_hearsay",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "あの" },
+        { "type": "slot", "name": "PLACE", "pos": "noun", "required_tags": ["dining_out_place"] },
+        { "type": "literal", "text": "の" },
+        { "type": "slot", "name": "FOOD", "pos": "noun", "required_tags": ["dish_food"] },
+        { "type": "literal", "text": "は" },
+        { "type": "slot", "name": "ADJ", "pos": "i_adjective", "required_tags": ["food_i_adj"], "conjugation_form": "DICTIONARY" },
+        { "type": "literal", "text": "そうです。" }
+      ],
+      "translation_vi": "Nghe nói món {FOOD} ở {PLACE} kia {ADJ}.",
+      "translation_en": "I heard the {FOOD} at that {PLACE} is {ADJ}."
+    },
+    {
+      "id": "ja_n4_sou_da_hearsay_na_adj",
+      "grammar_point_id": "ja_n4_sou_da_hearsay",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "slot", "name": "PLACE", "pos": "noun", "required_tags": ["city_place"] },
+        { "type": "literal", "text": "はとても" },
+        { "type": "slot", "name": "ADJ", "pos": "na_adjective", "required_tags": ["city_na_adj"], "conjugation_form": "DICTIONARY" },
+        { "type": "literal", "text": "だそうです。" }
+      ],
+      "translation_vi": "Nghe nói {PLACE} rất {ADJ}.",
+      "translation_en": "I heard that {PLACE} is very {ADJ}."
+    },
+    {
+      "id": "ja_n4_tari_tari_c1",
+      "grammar_point_id": "ja_n4_tari_tari_suru",
+      "min_vocab_level": "N5",
+      "furigana": "土曜日[どようび]は部屋[へや]を掃除[そうじ]したり、洗濯[せんたく]したりします。",
+      "translation_vi": "Thứ Bảy tôi thường dọn phòng, giặt quần áo và làm vài việc khác.",
+      "translation_en": "On Saturdays, I clean my room, do laundry, and so on."
+    },
+    {
+      "id": "ja_n4_tari_tari_c2",
+      "grammar_point_id": "ja_n4_tari_tari_suru",
+      "min_vocab_level": "N5",
+      "furigana": "公園[こうえん]で犬[いぬ]と走[はし]ったり、ベンチで休[やす]んだりしました。",
+      "translation_vi": "Ở công viên tôi đã chạy cùng chú chó, nghỉ trên ghế đá và làm nhiều việc khác.",
+      "translation_en": "At the park, I ran with my dog, rested on a bench, and so on."
+    },
+    {
+      "id": "ja_n4_tari_tari_c3",
+      "grammar_point_id": "ja_n4_tari_tari_suru",
+      "min_vocab_level": "N4",
+      "furigana": "旅行[りょこう]では写真[しゃしん]を撮[と]ったり、お土産[みやげ]を選[えら]んだりしました。",
+      "translation_vi": "Trong chuyến du lịch tôi đã chụp ảnh, chọn quà lưu niệm và làm nhiều việc khác.",
+      "translation_en": "During the trip, I took photos, chose souvenirs, and did other things."
+    },
+    {
+      "id": "ja_n4_tari_tari_c4",
+      "grammar_point_id": "ja_n4_tari_tari_suru",
+      "min_vocab_level": "N4",
+      "furigana": "春[はる]の天気[てんき]は暖[あたた]かかったり涼[すず]しかったりします。",
+      "translation_vi": "Thời tiết mùa xuân lúc thì ấm áp lúc thì mát mẻ.",
+      "translation_en": "Spring weather alternates between warm and cool."
+    },
+    {
+      "id": "ja_n4_tari_tari_c5",
+      "grammar_point_id": "ja_n4_tari_tari_suru",
+      "min_vocab_level": "N4",
+      "furigana": "図書館[としょかん]で辞書[じしょ]を調[しら]べたり、作文[さくぶん]を書[か]いたりしています。",
+      "translation_vi": "Tôi đang tra từ điển, viết bài luận và làm nhiều việc khác ở thư viện.",
+      "translation_en": "I am looking up words in dictionaries, writing essays, and so on at the library."
+    },
+    {
+      "id": "ja_n4_nakereba_naranai_c1",
+      "grammar_point_id": "ja_n4_nakereba_naranai",
+      "min_vocab_level": "N5",
+      "furigana": "今日[きょう]は七時[しちじ]までに家[いえ]を出[で]なければなりません。",
+      "translation_vi": "Hôm nay tôi phải rời khỏi nhà trước bảy giờ.",
+      "translation_en": "Today I must leave home by seven o'clock."
+    },
+    {
+      "id": "ja_n4_nakereba_naranai_c2",
+      "grammar_point_id": "ja_n4_nakereba_naranai",
+      "min_vocab_level": "N5",
+      "furigana": "図書館[としょかん]では静[しず]かにしなければなりません。",
+      "translation_vi": "Ở trong thư viện phải giữ yên lặng.",
+      "translation_en": "You must stay quiet in the library."
+    },
+    {
+      "id": "ja_n4_nakereba_naranai_c3",
+      "grammar_point_id": "ja_n4_nakereba_naranai",
+      "min_vocab_level": "N4",
+      "furigana": "金曜日[きんようび]までに資料[しりょう]を準備[じゅんび]しなければなりません。",
+      "translation_vi": "Tôi phải chuẩn bị xong tài liệu trước thứ Sáu.",
+      "translation_en": "I have to prepare the materials by Friday."
+    },
+    {
+      "id": "ja_n4_nakereba_naranai_c4",
+      "grammar_point_id": "ja_n4_nakereba_naranai",
+      "min_vocab_level": "N4",
+      "furigana": "会議[かいぎ]の前[まえ]に席[せき]を予約[よやく]しなければなりません。",
+      "translation_vi": "Trước cuộc họp tôi phải đặt chỗ trước.",
+      "translation_en": "I must reserve seats before the meeting."
+    },
+    {
+      "id": "ja_n4_nakereba_naranai_c5",
+      "grammar_point_id": "ja_n4_nakereba_naranai",
+      "min_vocab_level": "N4",
+      "furigana": "外国[がいこく]へ行[い]くときはパスポートを持[も]って行[い]かなければなりません。",
+      "translation_vi": "Khi đi nước ngoài bạn bắt buộc phải mang theo hộ chiếu.",
+      "translation_en": "When going abroad, you must bring your passport."
+    },
+    {
+      "id": "ja_n4_node_reason_c1",
+      "grammar_point_id": "ja_n4_node_reason",
+      "min_vocab_level": "N5",
+      "furigana": "雨[あめ]が降[ふ]っているので、バスで学校[がっこう]へ行[い]きます。",
+      "translation_vi": "Vì trời đang mưa nên tôi đi học bằng xe buýt.",
+      "translation_en": "Since it is raining, I will go to school by bus."
+    },
+    {
+      "id": "ja_n4_node_reason_c2",
+      "grammar_point_id": "ja_n4_node_reason",
+      "min_vocab_level": "N5",
+      "furigana": "明日[あした]はテストなので、早[はや]く寝[ね]ます。",
+      "translation_vi": "Vì ngày mai có bài kiểm tra nên tôi đi ngủ sớm.",
+      "translation_en": "Because there is a test tomorrow, I will go to bed early."
+    },
+    {
+      "id": "ja_n4_node_reason_c3",
+      "grammar_point_id": "ja_n4_node_reason",
+      "min_vocab_level": "N4",
+      "furigana": "道[みち]が込[こ]んでいたので、到着[とうちゃく]が遅[おく]れました。",
+      "translation_vi": "Vì đường đông nên việc đến nơi bị trễ.",
+      "translation_en": "Because the road was congested, our arrival was delayed."
+    },
+    {
+      "id": "ja_n4_node_reason_c4",
+      "grammar_point_id": "ja_n4_node_reason",
+      "min_vocab_level": "N4",
+      "furigana": "荷物[にもつ]が重[おも]いので、タクシーに乗[の]りましょう。",
+      "translation_vi": "Vì hành lý nặng nên chúng ta hãy đi taxi nhé.",
+      "translation_en": "Since the luggage is heavy, let us take a taxi."
+    },
+    {
+      "id": "ja_n4_node_reason_c5",
+      "grammar_point_id": "ja_n4_node_reason",
+      "min_vocab_level": "N4",
+      "furigana": "説明[せつめい]が丁寧[ていねい]なので、すぐ理解[りかい]できました。",
+      "translation_vi": "Vì lời giải thích cẩn thận nên tôi đã hiểu ngay.",
+      "translation_en": "Since the explanation was thorough, I understood right away."
+    },
+    {
+      "id": "ja_n4_nagara_c1",
+      "grammar_point_id": "ja_n4_nagara",
+      "min_vocab_level": "N5",
+      "furigana": "コーヒーを飲[の]みながら新聞[しんぶん]を読[よ]みます。",
+      "translation_vi": "Tôi vừa uống cà phê vừa đọc báo.",
+      "translation_en": "I read the newspaper while drinking coffee."
+    },
+    {
+      "id": "ja_n4_nagara_c2",
+      "grammar_point_id": "ja_n4_nagara",
+      "min_vocab_level": "N5",
+      "furigana": "ラジオを聞[き]きながら朝[あさ]ごはんを作[つく]りました。",
+      "translation_vi": "Tôi đã vừa nghe đài vừa nấu bữa sáng.",
+      "translation_en": "I cooked breakfast while listening to the radio."
+    },
+    {
+      "id": "ja_n4_nagara_c3",
+      "grammar_point_id": "ja_n4_nagara",
+      "min_vocab_level": "N4",
+      "furigana": "地図[ちず]を見[み]ながら駅[えき]の近[ちか]くを歩[ある]きました。",
+      "translation_vi": "Tôi vừa nhìn bản đồ vừa đi bộ quanh nhà ga.",
+      "translation_en": "I walked near the station while looking at a map."
+    },
+    {
+      "id": "ja_n4_nagara_c4",
+      "grammar_point_id": "ja_n4_nagara",
+      "min_vocab_level": "N4",
+      "furigana": "先生[せんせい]の解説[かいせつ]を聞[き]きながらノートを取[と]ります。",
+      "translation_vi": "Tôi vừa nghe thầy giảng vừa ghi chép vào vở.",
+      "translation_en": "I take notes while listening to the teacher's commentary."
+    },
+    {
+      "id": "ja_n4_nagara_c5",
+      "grammar_point_id": "ja_n4_nagara",
+      "min_vocab_level": "N4",
+      "furigana": "アルバイトをしながら大学[だいがく]で経済[けいざい]を学[まな]んでいます。",
+      "translation_vi": "Tôi vừa đi làm thêm vừa học kinh tế ở đại học.",
+      "translation_en": "I am studying economics at university while working part-time."
+    },
+    {
+      "id": "ja_n4_te_aru_c1",
+      "grammar_point_id": "ja_n4_te_aru",
+      "min_vocab_level": "N5",
+      "furigana": "テーブルの上[うえ]に冷[つめ]たい水[みず]が並[なら]べてあります。",
+      "translation_vi": "Trên bàn có bày sẵn nước lạnh.",
+      "translation_en": "Cold water has been set out on the table."
+    },
+    {
+      "id": "ja_n4_te_aru_c2",
+      "grammar_point_id": "ja_n4_te_aru",
+      "min_vocab_level": "N5",
+      "furigana": "教室[きょうしつ]のドアがきちんと閉[し]めてあります。",
+      "translation_vi": "Cửa lớp học đã được đóng cẩn thận.",
+      "translation_en": "The classroom door has been neatly closed."
+    },
+    {
+      "id": "ja_n4_te_aru_c3",
+      "grammar_point_id": "ja_n4_te_aru",
+      "min_vocab_level": "N4",
+      "furigana": "黒板[こくばん]に明日[あした]の予定[よてい]が書[か]いてあります。",
+      "translation_vi": "Trên bảng đen có viết sẵn lịch trình ngày mai.",
+      "translation_en": "Tomorrow's schedule is written on the blackboard."
+    },
+    {
+      "id": "ja_n4_te_aru_c4",
+      "grammar_point_id": "ja_n4_te_aru",
+      "min_vocab_level": "N4",
+      "furigana": "会議室[かいぎしつ]に資料[しりょう]がもう用意[ようい]してあります。",
+      "translation_vi": "Trong phòng họp tài liệu đã được chuẩn bị sẵn rồi.",
+      "translation_en": "The materials are already prepared in the meeting room."
+    },
+    {
+      "id": "ja_n4_te_aru_c5",
+      "grammar_point_id": "ja_n4_te_aru",
+      "min_vocab_level": "N4",
+      "furigana": "玄関[げんかん]にきれいな花[はな]が飾[かざ]ってあります。",
+      "translation_vi": "Ở lối vào nhà có cắm trang trí hoa rất đẹp.",
+      "translation_en": "Beautiful flowers are arranged at the entrance."
+    },
+    {
+      "id": "ja_n4_te_iku_c1",
+      "grammar_point_id": "ja_n4_te_iku",
+      "min_vocab_level": "N5",
+      "furigana": "電車[でんしゃ]に乗[の]る前[まえ]に飲[の]み物[もの]を買[か]っていきます。",
+      "translation_vi": "Trước khi lên tàu tôi sẽ mua đồ uống mang theo.",
+      "translation_en": "I will buy a drink to take with me before boarding the train."
+    },
+    {
+      "id": "ja_n4_te_iku_c2",
+      "grammar_point_id": "ja_n4_te_iku",
+      "min_vocab_level": "N5",
+      "furigana": "鳥[とり]が遠[とお]くの空[そら]へ飛[と]んでいきました。",
+      "translation_vi": "Con chim bay xa dần về phía bầu trời.",
+      "translation_en": "The bird flew away into the distant sky."
+    },
+    {
+      "id": "ja_n4_te_iku_c3",
+      "grammar_point_id": "ja_n4_te_iku",
+      "min_vocab_level": "N4",
+      "furigana": "これから仕事[しごと]はもっと忙[いそが]しくなっていくでしょう。",
+      "translation_vi": "Từ nay trở đi công việc chắc sẽ ngày càng bận rộn hơn.",
+      "translation_en": "Work will probably keep getting busier from now on."
+    },
+    {
+      "id": "ja_n4_te_iku_c4",
+      "grammar_point_id": "ja_n4_te_iku",
+      "min_vocab_level": "N4",
+      "furigana": "秋[あき]になると日[ひ]がだんだん短[みじか]くなっていきます。",
+      "translation_vi": "Khi sang thu, ban ngày dần trở nên ngắn lại.",
+      "translation_en": "When autumn arrives, the days gradually grow shorter."
+    },
+    {
+      "id": "ja_n4_te_iku_c5",
+      "grammar_point_id": "ja_n4_te_iku",
+      "min_vocab_level": "N4",
+      "furigana": "この経験[けいけん]を大切[たいせつ]にしていきたいです。",
+      "translation_vi": "Từ nay tôi muốn luôn trân trọng trải nghiệm này.",
+      "translation_en": "I want to keep cherishing this experience moving forward."
+    },
+    {
+      "id": "ja_n4_te_kuru_c1",
+      "grammar_point_id": "ja_n4_te_kuru",
+      "min_vocab_level": "N5",
+      "furigana": "少[すこ]し涼[すず]しい風[かぜ]が吹[ふ]いてきました。",
+      "translation_vi": "Một làn gió mát bắt đầu thổi tới.",
+      "translation_en": "A cool breeze has started to blow."
+    },
+    {
+      "id": "ja_n4_te_kuru_c2",
+      "grammar_point_id": "ja_n4_te_kuru",
+      "min_vocab_level": "N5",
+      "furigana": "スーパーで果物[くだもの]を買[か]ってきますね。",
+      "translation_vi": "Tôi ra siêu thị mua trái cây rồi về ngay nhé.",
+      "translation_en": "I will go buy some fruit at the supermarket and come right back."
+    },
+    {
+      "id": "ja_n4_te_kuru_c3",
+      "grammar_point_id": "ja_n4_te_kuru",
+      "min_vocab_level": "N4",
+      "furigana": "最近[さいきん]、日本語[にほんご]のニュースが少[すこ]し分[わ]かってきました。",
+      "translation_vi": "Gần đây tôi đã bắt đầu hiểu được một chút bản tin tiếng Nhật.",
+      "translation_en": "Recently I have begun to understand Japanese news a little."
+    },
+    {
+      "id": "ja_n4_te_kuru_c4",
+      "grammar_point_id": "ja_n4_te_kuru",
+      "min_vocab_level": "N4",
+      "furigana": "学生[がくせい]のころからずっと日記[にっき]を書[か]いてきました。",
+      "translation_vi": "Từ hồi còn đi học tới giờ tôi vẫn luôn viết nhật ký.",
+      "translation_en": "I have been writing a diary ever since my student days."
+    },
+    {
+      "id": "ja_n4_te_kuru_c5",
+      "grammar_point_id": "ja_n4_te_kuru",
+      "min_vocab_level": "N4",
+      "furigana": "午後[ごご]になってお腹[なか]が空[す]いてきました。",
+      "translation_vi": "Đến buổi chiều thì tôi bắt đầu thấy đói bụng rồi.",
+      "translation_en": "Now that it is afternoon, I have started getting hungry."
+    },
+    {
+      "id": "ja_n4_conditional_nara_c1",
+      "grammar_point_id": "ja_n4_conditional_nara",
+      "min_vocab_level": "N5",
+      "furigana": "静[しず]かな場所[ばしょ]なら、図書館[としょかん]がいいですよ。",
+      "translation_vi": "Nếu bạn tìm nơi yên tĩnh thì thư viện rất phù hợp đấy.",
+      "translation_en": "If you want a quiet place, the library is a great choice."
+    },
+    {
+      "id": "ja_n4_conditional_nara_c2",
+      "grammar_point_id": "ja_n4_conditional_nara",
+      "min_vocab_level": "N5",
+      "furigana": "コーヒーなら、あの喫茶店[きっさてん]が安[やす]くて美味[おい]しいです。",
+      "translation_vi": "Nếu nói về cà phê thì quán cà phê kia vừa rẻ vừa ngon.",
+      "translation_en": "If it is coffee you want, that cafe is cheap and delicious."
+    },
+    {
+      "id": "ja_n4_conditional_nara_c3",
+      "grammar_point_id": "ja_n4_conditional_nara",
+      "min_vocab_level": "N4",
+      "furigana": "大阪[おおさか]へ行[い]くなら、たこ焼[や]きを食[た]べてみてください。",
+      "translation_vi": "Nếu bạn đi Osaka thì hãy thử ăn takoyaki nhé.",
+      "translation_en": "If you go to Osaka, please try eating takoyaki."
+    },
+    {
+      "id": "ja_n4_conditional_nara_c4",
+      "grammar_point_id": "ja_n4_conditional_nara",
+      "min_vocab_level": "N4",
+      "furigana": "日本語[にほんご]の辞書[じしょ]を買[か]うなら、例文[れいぶん]が多[おお]いものが便利[べんり]です。",
+      "translation_vi": "Nếu bạn định mua từ điển tiếng Nhật thì cuốn có nhiều câu ví dụ sẽ tiện lợi.",
+      "translation_en": "If you are buying a Japanese dictionary, one with many example sentences is useful."
+    },
+    {
+      "id": "ja_n4_conditional_nara_c5",
+      "grammar_point_id": "ja_n4_conditional_nara",
+      "min_vocab_level": "N4",
+      "furigana": "明日[あした]晴[は]れるなら、自転車[じてんしゃ]で公園[こうえん]へ行[い]きます。",
+      "translation_vi": "Nếu ngày mai trời nắng thì tôi sẽ đạp xe ra công viên.",
+      "translation_en": "If it is sunny tomorrow, I will cycle to the park."
+    },
+    {
+      "id": "ja_n4_conditional_to_c1",
+      "grammar_point_id": "ja_n4_conditional_to",
+      "min_vocab_level": "N5",
+      "furigana": "冬[ふゆ]になると、この山[やま]に雪[ゆき]が降[ふ]ります。",
+      "translation_vi": "Cứ đến mùa đông là tuyết lại rơi trên ngọn núi này.",
+      "translation_en": "When winter comes, snow falls on this mountain."
+    },
+    {
+      "id": "ja_n4_conditional_to_c2",
+      "grammar_point_id": "ja_n4_conditional_to",
+      "min_vocab_level": "N5",
+      "furigana": "次[つぎ]の角[かど]を左[ひだり]へ曲[ま]がると、郵便局[ゆうびんきょく]が見[み]えます。",
+      "translation_vi": "Rẽ trái ở góc phố tiếp theo là bạn sẽ thấy bưu điện.",
+      "translation_en": "If you turn left at the next corner, you will see the post office."
+    },
+    {
+      "id": "ja_n4_conditional_to_c3",
+      "grammar_point_id": "ja_n4_conditional_to",
+      "min_vocab_level": "N4",
+      "furigana": "このスイッチを押[お]すと、部屋[へや]の電気[でんき]がつきます。",
+      "translation_vi": "Cứ nhấn công tắc này là đèn phòng sẽ bật sáng.",
+      "translation_en": "When you press this switch, the room light turns on."
+    },
+    {
+      "id": "ja_n4_conditional_to_c4",
+      "grammar_point_id": "ja_n4_conditional_to",
+      "min_vocab_level": "N4",
+      "furigana": "夜[よる]遅[おそ]くコーヒーを飲[の]むと、なかなか眠[ねむ]れません。",
+      "translation_vi": "Hễ uống cà phê khuya là tôi rất khó ngủ.",
+      "translation_en": "Whenever I drink coffee late at night, I can hardly fall asleep."
+    },
+    {
+      "id": "ja_n4_conditional_to_c5",
+      "grammar_point_id": "ja_n4_conditional_to",
+      "min_vocab_level": "N4",
+      "furigana": "窓[まど]を開[あ]けると、涼[すず]しい風[かぜ]が入[はい]ってきます。",
+      "translation_vi": "Cứ mở cửa sổ ra là gió mát lại ùa vào.",
+      "translation_en": "When you open the window, a cool breeze comes in."
+    },
+    {
+      "id": "ja_n4_yasui_study",
+      "grammar_point_id": "ja_n4_yasui",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "この" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "はとても" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["study_room_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "MASU_STEM" },
+        { "type": "literal", "text": "やすいです。" }
+      ],
+      "translation_vi": "{OBJ} này rất dễ {VERB}.",
+      "translation_en": "This {OBJ} is very easy to {VERB}."
+    },
+    {
+      "id": "ja_n4_yasui_item",
+      "grammar_point_id": "ja_n4_yasui",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "新しい", "reading": "あたらしい" },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["usable"] },
+        { "type": "literal", "text": "は" },
+        { "type": "literal", "text": "使いやすくて", "reading": "つかいやすくて" },
+        { "type": "literal", "text": "便利です。", "reading": "べんりです。" }
+      ],
+      "translation_vi": "{ITEM} mới dễ dùng và rất tiện lợi.",
+      "translation_en": "The new {ITEM} is easy to use and convenient."
+    },
+    {
+      "id": "ja_n4_nikui_study",
+      "grammar_point_id": "ja_n4_nikui",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "この" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "は少し", "reading": "はすこし" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["study_room_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "MASU_STEM" },
+        { "type": "literal", "text": "にくいです。" }
+      ],
+      "translation_vi": "{OBJ} này hơi khó {VERB}.",
+      "translation_en": "This {OBJ} is a bit difficult to {VERB}."
+    },
+    {
+      "id": "ja_n4_nikui_item",
+      "grammar_point_id": "ja_n4_nikui",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "古い", "reading": "ふるい" },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["usable"] },
+        { "type": "literal", "text": "は" },
+        { "type": "literal", "text": "使いにくくなりました。", "reading": "つかいにくくなりました。" }
+      ],
+      "translation_vi": "{ITEM} cũ đã trở nên khó dùng rồi.",
+      "translation_en": "The old {ITEM} has become hard to use."
+    },
+    {
+      "id": "ja_n4_hajimeru_past",
+      "grammar_point_id": "ja_n4_hajimeru",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "先月から", "reading": "せんげつから" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["study_room_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "MASU_STEM" },
+        { "type": "literal", "text": "はじめました。" }
+      ],
+      "translation_vi": "Từ tháng trước tôi đã bắt đầu {VERB} {OBJ}.",
+      "translation_en": "I started to {VERB} {OBJ} last month."
+    },
+    {
+      "id": "ja_n4_hajimeru_present",
+      "grammar_point_id": "ja_n4_hajimeru",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "これから" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["desirable_action"], "requires_frame_role": "obj_wo", "conjugation_form": "MASU_STEM" },
+        { "type": "literal", "text": "はじめます。" }
+      ],
+      "translation_vi": "Từ bây giờ tôi sẽ bắt đầu {VERB} {OBJ}.",
+      "translation_en": "I will start to {VERB} {OBJ} now."
+    },
+    {
+      "id": "ja_n4_owaru_past",
+      "grammar_point_id": "ja_n4_owaru",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "さっき" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["study_room_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "MASU_STEM" },
+        { "type": "literal", "text": "おわりました。" }
+      ],
+      "translation_vi": "Lúc nãy tôi đã {VERB} xong {OBJ}.",
+      "translation_en": "A moment ago I finished getting to {VERB} {OBJ}."
+    },
+    {
+      "id": "ja_n4_owaru_tara",
+      "grammar_point_id": "ja_n4_owaru",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["dining_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "MASU_STEM" },
+        { "type": "literal", "text": "おわったら、", "reading": "おわったら、" },
+        { "type": "literal", "text": "出かけます。", "reading": "でかけます。" }
+      ],
+      "translation_vi": "Sau khi {VERB} xong {OBJ}, tôi sẽ đi ra ngoài.",
+      "translation_en": "After finishing to {VERB} {OBJ}, I will go out."
+    },
+    {
+      "id": "ja_n4_tsuzukeru_ongoing",
+      "grammar_point_id": "ja_n4_tsuzukeru",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "slot", "name": "TIME", "pos": "noun", "required_tags": ["time_freq"] },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["study_room_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "MASU_STEM" },
+        { "type": "literal", "text": "つづけています。" }
+      ],
+      "translation_vi": "Tôi vẫn đang tiếp tục {VERB} {OBJ} {TIME}.",
+      "translation_en": "I keep continuing to {VERB} {OBJ} {TIME}."
+    },
+    {
+      "id": "ja_n4_tsuzukeru_desire",
+      "grammar_point_id": "ja_n4_tsuzukeru",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "これからも" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["study_room_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "MASU_STEM" },
+        { "type": "literal", "text": "つづけたいです。" }
+      ],
+      "translation_vi": "Từ nay trở đi tôi vẫn muốn tiếp tục {VERB} {OBJ}.",
+      "translation_en": "From now on I want to keep continuing to {VERB} {OBJ}."
+    },
+    {
+      "id": "ja_n4_you_ni_suru_habit",
+      "grammar_point_id": "ja_n4_you_ni_suru",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "slot", "name": "TIME", "pos": "noun", "required_tags": ["time_freq"] },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["study_room_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "DICTIONARY" },
+        { "type": "literal", "text": "ようにしています。" }
+      ],
+      "translation_vi": "Tôi đang cố gắng {VERB} {OBJ} {TIME}.",
+      "translation_en": "I make sure to {VERB} {OBJ} {TIME}."
+    },
+    {
+      "id": "ja_n4_you_ni_suru_avoid",
+      "grammar_point_id": "ja_n4_you_ni_suru",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "夜遅くに", "reading": "よるおそくに" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["dining_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "PLAIN_NEGATIVE" },
+        { "type": "literal", "text": "ようにしています。" }
+      ],
+      "translation_vi": "Tôi đang cố gắng không {VERB} {OBJ} vào đêm muộn.",
+      "translation_en": "I try not to {VERB} {OBJ} late at night."
+    },
+    {
+      "id": "ja_n4_noni_purpose_benri",
+      "grammar_point_id": "ja_n4_noni_purpose",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "この" },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["usable"] },
+        { "type": "literal", "text": "は" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["study_room_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "DICTIONARY" },
+        { "type": "literal", "text": "のに" },
+        { "type": "literal", "text": "便利です。", "reading": "べんりです。" }
+      ],
+      "translation_vi": "{ITEM} này rất tiện lợi cho việc {VERB} {OBJ}.",
+      "translation_en": "This {ITEM} is convenient for getting to {VERB} {OBJ}."
+    },
+    {
+      "id": "ja_n4_noni_purpose_time",
+      "grammar_point_id": "ja_n4_noni_purpose",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "slot", "name": "PLACE", "pos": "noun", "required_tags": ["building_place"] },
+        { "type": "literal", "text": "へ" },
+        { "type": "literal", "text": "行くのに", "reading": "いくのに" },
+        { "type": "literal", "text": "二十分かかります。", "reading": "にじゅっぷんかかります。" }
+      ],
+      "translation_vi": "Đi đến {PLACE} mất hai mươi phút.",
+      "translation_en": "It takes twenty minutes to go to {PLACE}."
+    },
+    {
+      "id": "ja_n4_te_mo_adj",
+      "grammar_point_id": "ja_n4_te_mo",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "いくら" },
+        { "type": "slot", "name": "ADJ", "pos": "i_adjective", "required_tags": ["weather_i_adj"], "conjugation_form": "TE_FORM" },
+        { "type": "literal", "text": "も、" },
+        { "type": "slot", "name": "TIME", "pos": "noun", "required_tags": ["time_freq"] },
+        { "type": "literal", "text": "歩きます。", "reading": "あるきます。" }
+      ],
+      "translation_vi": "Cho dù trời có {ADJ} đến mấy thì {TIME} tôi vẫn đi bộ.",
+      "translation_en": "No matter how {ADJ} it is, I walk {TIME}."
+    },
+    {
+      "id": "ja_n4_te_mo_verb",
+      "grammar_point_id": "ja_n4_te_mo",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "何度", "reading": "なんど" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["study_room_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "TE_FORM" },
+        { "type": "literal", "text": "も、" },
+        { "type": "literal", "text": "新しい発見があります。", "reading": "あたらしいはっけんがあります。" }
+      ],
+      "translation_vi": "Cho dù có {VERB} {OBJ} bao nhiêu lần đi nữa vẫn có điều mới mẻ.",
+      "translation_en": "No matter how many times I {VERB} {OBJ}, there is a new discovery."
+    },
+    {
+      "id": "ja_n4_naide_instead",
+      "grammar_point_id": "ja_n4_naide",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "今日は", "reading": "きょうは" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["dining_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "PLAIN_NEGATIVE" },
+        { "type": "literal", "text": "で、" },
+        { "type": "literal", "text": "早く出かけました。", "reading": "はやくでかけました。" }
+      ],
+      "translation_vi": "Hôm nay tôi đã đi ra ngoài sớm mà không {VERB} {OBJ}.",
+      "translation_en": "Today I went out early without getting to {VERB} {OBJ}."
+    },
+    {
+      "id": "ja_n4_naide_without",
+      "grammar_point_id": "ja_n4_naide",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "メモを" },
+        { "type": "literal", "text": "見ないで", "reading": "みないで" },
+        { "type": "slot", "name": "LANG", "pos": "noun", "required_tags": ["language"] },
+        { "type": "literal", "text": "を" },
+        { "type": "literal", "text": "話してみました。", "reading": "はなしてみました。" }
+      ],
+      "translation_vi": "Tôi đã thử nói {LANG} mà không nhìn ghi chú.",
+      "translation_en": "I tried speaking {LANG} without looking at my notes."
+    },
+    {
+      "id": "ja_n4_bakari_recent",
+      "grammar_point_id": "ja_n4_bakari",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "さっき" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["desirable_action"], "requires_frame_role": "obj_wo", "conjugation_form": "PLAIN_PAST" },
+        { "type": "literal", "text": "ばかりです。" }
+      ],
+      "translation_vi": "Lúc nãy tôi vừa mới {VERB} {OBJ} xong.",
+      "translation_en": "I just finished getting to {VERB} {OBJ} a little while ago."
+    },
+    {
+      "id": "ja_n4_bakari_noun_mod",
+      "grammar_point_id": "ja_n4_bakari",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "これは" },
+        { "type": "literal", "text": "先週買ったばかりの", "reading": "せんしゅうかったばかりの" },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["item_bare"] },
+        { "type": "literal", "text": "です。" }
+      ],
+      "translation_vi": "Đây là chiếc {ITEM} tôi vừa mới mua tuần trước.",
+      "translation_en": "This is a {ITEM} that I just bought last week."
+    },
+    {
+      "id": "ja_n4_yotei_da_action",
+      "grammar_point_id": "ja_n4_yotei_da",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "週末は", "reading": "しゅうまつは" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["desirable_action"], "requires_frame_role": "obj_wo", "conjugation_form": "DICTIONARY" },
+        { "type": "literal", "text": "予定です。", "reading": "よていです。" }
+      ],
+      "translation_vi": "Cuối tuần tôi có kế hoạch {VERB} {OBJ}.",
+      "translation_en": "This weekend I plan to {VERB} {OBJ}."
+    },
+    {
+      "id": "ja_n4_yotei_da_visit",
+      "grammar_point_id": "ja_n4_yotei_da",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "来月", "reading": "らいげつ" },
+        { "type": "slot", "name": "PERSON", "pos": "noun", "required_tags": ["person_companion"] },
+        { "type": "literal", "text": "と" },
+        { "type": "slot", "name": "PLACE", "pos": "noun", "required_tags": ["city_place"] },
+        { "type": "literal", "text": "へ" },
+        { "type": "literal", "text": "行く予定です。", "reading": "いくよていです。" }
+      ],
+      "translation_vi": "Tháng sau tôi có lịch đi {PLACE} cùng {PERSON}.",
+      "translation_en": "Next month I am scheduled to go to {PLACE} with {PERSON}."
+    },
+    {
+      "id": "ja_n4_tsumori_datta_action",
+      "grammar_point_id": "ja_n4_tsumori_datta",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "昨日", "reading": "きのう" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["study_room_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "DICTIONARY" },
+        { "type": "literal", "text": "つもりでしたが、" },
+        { "type": "literal", "text": "時間がありませんでした。", "reading": "じかんがありませんでした。" }
+      ],
+      "translation_vi": "Hôm qua tôi đã định {VERB} {OBJ}, nhưng không có thời gian.",
+      "translation_en": "I had intended to {VERB} {OBJ} yesterday, but I had no time."
+    },
+    {
+      "id": "ja_n4_tsumori_datta_place",
+      "grammar_point_id": "ja_n4_tsumori_datta",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "日曜日に", "reading": "にちようびに" },
+        { "type": "slot", "name": "PLACE", "pos": "noun", "required_tags": ["leisure_place"] },
+        { "type": "literal", "text": "へ" },
+        { "type": "literal", "text": "行くつもりでした。", "reading": "いくつもりでした。" }
+      ],
+      "translation_vi": "Tôi đã định đi {PLACE} vào Chủ nhật.",
+      "translation_en": "I had planned to go to {PLACE} on Sunday."
+    },
+    {
+      "id": "ja_n4_te_hoshii_affirm",
+      "grammar_point_id": "ja_n4_te_hoshii",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "slot", "name": "PERSON", "pos": "noun", "required_tags": ["person_subj"] },
+        { "type": "literal", "text": "にこの" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["favor_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "TE_FORM" },
+        { "type": "literal", "text": "ほしいです。" }
+      ],
+      "translation_vi": "Tôi muốn {PERSON} {VERB} {OBJ} này.",
+      "translation_en": "I want {PERSON} to {VERB} this {OBJ}."
+    },
+    {
+      "id": "ja_n4_te_hoshii_neg",
+      "grammar_point_id": "ja_n4_te_hoshii",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "slot", "name": "PERSON", "pos": "noun", "required_tags": ["person_subj"] },
+        { "type": "literal", "text": "にはまだ" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["desirable_action"], "requires_frame_role": "obj_wo", "conjugation_form": "PLAIN_NEGATIVE" },
+        { "type": "literal", "text": "でほしいです。" }
+      ],
+      "translation_vi": "Tôi mong {PERSON} tạm thời đừng {VERB} {OBJ}.",
+      "translation_en": "I want {PERSON} not to {VERB} {OBJ} yet."
+    },
+    {
+      "id": "ja_n4_te_moraemasu_ka_favor",
+      "grammar_point_id": "ja_n4_te_moraemasu_ka",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "すみませんが、" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["favor_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "TE_FORM" },
+        { "type": "literal", "text": "もらえますか。" }
+      ],
+      "translation_vi": "Xin lỗi, bạn có thể {VERB} {OBJ} giúp tôi được không?",
+      "translation_en": "Excuse me, could you {VERB} {OBJ} for me?"
+    },
+    {
+      "id": "ja_n4_te_moraemasu_ka_soft",
+      "grammar_point_id": "ja_n4_te_moraemasu_ka",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "よかったら、" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["favor_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "TE_FORM" },
+        { "type": "literal", "text": "もらえませんか。" }
+      ],
+      "translation_vi": "Nếu tiện, bạn có thể {VERB} {OBJ} giúp tôi được không?",
+      "translation_en": "If you do not mind, could you please {VERB} {OBJ} for me?"
+    },
+    {
+      "id": "ja_n4_sou_da_appearance_c1",
+      "grammar_point_id": "ja_n4_sou_da_appearance",
+      "min_vocab_level": "N5",
+      "furigana": "この料理[りょうり]は温[あたた]かくて美味[おい]しそうです。",
+      "translation_vi": "Món ăn này nóng hổi và trông có vẻ rất ngon.",
+      "translation_en": "This dish is warm and looks delicious."
+    },
+    {
+      "id": "ja_n4_sou_da_appearance_c2",
+      "grammar_point_id": "ja_n4_sou_da_appearance",
+      "min_vocab_level": "N5",
+      "furigana": "兄[あに]は今日[きょう]とても楽[たの]しそうに話[はな]しています。",
+      "translation_vi": "Hôm nay anh trai tôi trông nói chuyện rất vui vẻ.",
+      "translation_en": "My older brother looks very happy as he talks today."
+    },
+    {
+      "id": "ja_n4_sou_da_appearance_c3",
+      "grammar_point_id": "ja_n4_sou_da_appearance",
+      "min_vocab_level": "N4",
+      "furigana": "強[つよ]い風[かぜ]で木[き]の枝[えだ]が折[お]れそうです。",
+      "translation_vi": "Gió thổi mạnh khiến cành cây trông như sắp gãy.",
+      "translation_en": "The tree branch looks like it is about to snap in the strong wind."
+    },
+    {
+      "id": "ja_n4_sou_da_appearance_c4",
+      "grammar_point_id": "ja_n4_sou_da_appearance",
+      "min_vocab_level": "N4",
+      "furigana": "この問題[もんだい]は複雑[ふくざつ]そうで、時間[じかん]がかかりそうです。",
+      "translation_vi": "Bài toán này trông có vẻ phức tạp và có vẻ sẽ tốn thời gian.",
+      "translation_en": "This problem looks complicated and seems likely to take time."
+    },
+    {
+      "id": "ja_n4_sou_da_appearance_c5",
+      "grammar_point_id": "ja_n4_sou_da_appearance",
+      "min_vocab_level": "N4",
+      "furigana": "その旅館[りょかん]は静[しず]かで居心地[いごこち]がよさそうです。",
+      "translation_vi": "Lữ quán đó yên tĩnh và trông có vẻ rất dễ chịu.",
+      "translation_en": "That inn is quiet and looks very comfortable."
+    },
+    {
+      "id": "ja_n4_you_da_c1",
+      "grammar_point_id": "ja_n4_you_da",
+      "min_vocab_level": "N5",
+      "furigana": "窓[まど]の外[そと]は少[すこ]し寒[さむ]いようです。",
+      "translation_vi": "Hình như ngoài cửa sổ trời hơi lạnh.",
+      "translation_en": "It seems a little cold outside the window."
+    },
+    {
+      "id": "ja_n4_you_da_c2",
+      "grammar_point_id": "ja_n4_you_da",
+      "min_vocab_level": "N5",
+      "furigana": "電車[でんしゃ]がもう駅[えき]に着[つ]いたようです。",
+      "translation_vi": "Hình như tàu điện đã tới nhà ga rồi.",
+      "translation_en": "It seems the train has already arrived at the station."
+    },
+    {
+      "id": "ja_n4_you_da_c3",
+      "grammar_point_id": "ja_n4_you_da",
+      "min_vocab_level": "N4",
+      "furigana": "彼[かれ]は会議[かいぎ]の準備[じゅんび]で忙[いそが]しいようです。",
+      "translation_vi": "Hình như anh ấy đang bận chuẩn bị cho cuộc họp.",
+      "translation_en": "He appears to be busy preparing for the meeting."
+    },
+    {
+      "id": "ja_n4_you_da_c4",
+      "grammar_point_id": "ja_n4_you_da",
+      "min_vocab_level": "N4",
+      "furigana": "この町[まち]の景色[けしき]は絵[え]のように美[うつく]しいです。",
+      "translation_vi": "Phong cảnh thị trấn này đẹp tựa như một bức tranh.",
+      "translation_en": "The scenery of this town is as beautiful as a painting."
+    },
+    {
+      "id": "ja_n4_you_da_c5",
+      "grammar_point_id": "ja_n4_you_da",
+      "min_vocab_level": "N4",
+      "furigana": "教室[きょうしつ]の電気[でんき]が消[き]えているので、授業[じゅぎょう]は終[お]わったようです。",
+      "translation_vi": "Đèn lớp học đã tắt rồi nên hình như buổi học kết thúc rồi.",
+      "translation_en": "The classroom lights are off, so the class seems to have ended."
+    },
+    {
+      "id": "ja_n4_mitai_da_c1",
+      "grammar_point_id": "ja_n4_mitai_da",
+      "min_vocab_level": "N5",
+      "furigana": "今日[きょう]は夏[なつ]みたいに暑[あつ]いですね。",
+      "translation_vi": "Hôm nay nóng cứ như mùa hè vậy nhỉ.",
+      "translation_en": "It is hot like summer today, isn't it?"
+    },
+    {
+      "id": "ja_n4_mitai_da_c2",
+      "grammar_point_id": "ja_n4_mitai_da",
+      "min_vocab_level": "N5",
+      "furigana": "友達[ともだち]はもう家[いえ]に帰[かえ]ったみたいです。",
+      "translation_vi": "Có vẻ như bạn tôi đã về nhà rồi.",
+      "translation_en": "It looks like my friend has already gone home."
+    },
+    {
+      "id": "ja_n4_mitai_da_c3",
+      "grammar_point_id": "ja_n4_mitai_da",
+      "min_vocab_level": "N4",
+      "furigana": "駅[えき]の前[まえ]に新[あたら]しいパン屋[や]ができたみたいですよ。",
+      "translation_vi": "Có vẻ như trước nhà ga mới mở một tiệm bánh mì đấy.",
+      "translation_en": "It seems a new bakery has opened in front of the station."
+    },
+    {
+      "id": "ja_n4_mitai_da_c4",
+      "grammar_point_id": "ja_n4_mitai_da",
+      "min_vocab_level": "N4",
+      "furigana": "パソコンの調子[ちょうし]が少[すこ]し悪[わる]いみたいです。",
+      "translation_vi": "Có vẻ như chiếc máy tính đang gặp chút trục trặc.",
+      "translation_en": "It seems the computer is not working quite right."
+    },
+    {
+      "id": "ja_n4_mitai_da_c5",
+      "grammar_point_id": "ja_n4_mitai_da",
+      "min_vocab_level": "N4",
+      "furigana": "猫[ねこ]がソファの上[うえ]で気持[きも]ちよさそうに眠[ねむ]っているみたいです。",
+      "translation_vi": "Có vẻ chú mèo đang ngủ rất ngon trên ghế sofa.",
+      "translation_en": "It looks like the cat is sleeping comfortably on the sofa."
+    },
+    {
+      "id": "ja_n4_rashii_c1",
+      "grammar_point_id": "ja_n4_rashii",
+      "min_vocab_level": "N5",
+      "furigana": "明日[あした]の午後[ごご]は晴[は]れるらしいです。",
+      "translation_vi": "Nghe nói chiều mai trời sẽ nắng.",
+      "translation_en": "Apparently it will be sunny tomorrow afternoon."
+    },
+    {
+      "id": "ja_n4_rashii_c2",
+      "grammar_point_id": "ja_n4_rashii",
+      "min_vocab_level": "N5",
+      "furigana": "今日[きょう]は冬[ふゆ]らしい冷[つめ]たい風[かぜ]が吹[ふ]いています。",
+      "translation_vi": "Hôm nay có gió lạnh rất đúng chất mùa đông thổi.",
+      "translation_en": "A chilly winter-like wind is blowing today."
+    },
+    {
+      "id": "ja_n4_rashii_c3",
+      "grammar_point_id": "ja_n4_rashii",
+      "min_vocab_level": "N4",
+      "furigana": "先輩[せんぱい]は来月[らいげつ]京都[きょうと]へ転勤[てんきん]するらしいです。",
+      "translation_vi": "Nghe đâu đàn anh tháng sau sẽ chuyển công tác đến Kyoto.",
+      "translation_en": "I hear my senior is transferring to Kyoto next month."
+    },
+    {
+      "id": "ja_n4_rashii_c4",
+      "grammar_point_id": "ja_n4_rashii",
+      "min_vocab_level": "N4",
+      "furigana": "その映画[えいが]は海外[かいがい]でもとても人気[にんき]があるらしいです。",
+      "translation_vi": "Nghe nói bộ phim đó cũng rất được yêu thích ở nước ngoài.",
+      "translation_en": "Apparently that movie is very popular overseas as well."
+    },
+    {
+      "id": "ja_n4_rashii_c5",
+      "grammar_point_id": "ja_n4_rashii",
+      "min_vocab_level": "N4",
+      "furigana": "丁寧[ていねい]なメモを残[のこ]すのは彼[かれ]らしいですね。",
+      "translation_vi": "Để lại lời nhắn chu đáo như thế thật đúng phong cách của anh ấy.",
+      "translation_en": "Leaving such a thoughtful note is so typical of him."
+    },
+    {
+      "id": "ja_n4_hazu_da_c1",
+      "grammar_point_id": "ja_n4_hazu_da",
+      "min_vocab_level": "N5",
+      "furigana": "図書館[としょかん]は午前[ごぜん]九時[くじ]から開[あ]いているはずです。",
+      "translation_vi": "Chắc chắn thư viện mở cửa từ chín giờ sáng.",
+      "translation_en": "The library should be open from nine in the morning."
+    },
+    {
+      "id": "ja_n4_hazu_da_c2",
+      "grammar_point_id": "ja_n4_hazu_da",
+      "min_vocab_level": "N5",
+      "furigana": "机[つくえ]の上[うえ]に鍵[かぎ]を置[お]いたはずです。",
+      "translation_vi": "Chắc chắn tôi đã đặt chìa khóa ở trên bàn.",
+      "translation_en": "I am sure I put the key on the desk."
+    },
+    {
+      "id": "ja_n4_hazu_da_c3",
+      "grammar_point_id": "ja_n4_hazu_da",
+      "min_vocab_level": "N4",
+      "furigana": "メールを送[おく]ったので、彼[かれ]は予定[よてい]を知[し]っているはずです。",
+      "translation_vi": "Vì tôi đã gửi email nên chắc chắn anh ấy biết lịch trình rồi.",
+      "translation_en": "Since I sent an email, he must know the schedule."
+    },
+    {
+      "id": "ja_n4_hazu_da_c4",
+      "grammar_point_id": "ja_n4_hazu_da",
+      "min_vocab_level": "N4",
+      "furigana": "こんなに寒[さむ]い日[ひ]に海[うみ]で泳[およ]げるはずがありません。",
+      "translation_vi": "Vào ngày lạnh thế này thì không thể nào bơi ngoài biển được.",
+      "translation_en": "There is no way anyone can swim in the sea on such a cold day."
+    },
+    {
+      "id": "ja_n4_hazu_da_c5",
+      "grammar_point_id": "ja_n4_hazu_da",
+      "min_vocab_level": "N4",
+      "furigana": "地図[ちず]をよく確認[かくにん]したから、道[みち]に迷[まよ]わないはずです。",
+      "translation_vi": "Vì đã xem kỹ bản đồ nên chắc chắn chúng ta sẽ không bị lạc đường.",
+      "translation_en": "Since we checked the map carefully, we should not get lost."
+    },
+    {
+      "id": "ja_n4_sugiru_c1",
+      "grammar_point_id": "ja_n4_sugiru",
+      "min_vocab_level": "N5",
+      "furigana": "このシャツは私[わたし]には大[おお]きすぎます。",
+      "translation_vi": "Chiếc áo sơ mi này quá rộng so với tôi.",
+      "translation_en": "This shirt is too big for me."
+    },
+    {
+      "id": "ja_n4_sugiru_c2",
+      "grammar_point_id": "ja_n4_sugiru",
+      "min_vocab_level": "N5",
+      "furigana": "夜[よる]コーヒーを飲[の]みすぎて眠[ねむ]れませんでした。",
+      "translation_vi": "Buổi tối tôi uống quá nhiều cà phê nên không ngủ được.",
+      "translation_en": "I drank too much coffee at night and could not sleep."
+    },
+    {
+      "id": "ja_n4_sugiru_c3",
+      "grammar_point_id": "ja_n4_sugiru",
+      "min_vocab_level": "N4",
+      "furigana": "駅[えき]の近[ちか]くのアパートは家賃[やちん]が高[たか]すぎます。",
+      "translation_vi": "Căn hộ gần nhà ga tiền thuê đắt quá.",
+      "translation_en": "The rent for apartments near the station is too expensive."
+    },
+    {
+      "id": "ja_n4_sugiru_c4",
+      "grammar_point_id": "ja_n4_sugiru",
+      "min_vocab_level": "N4",
+      "furigana": "昨日[きのう]は仕事[しごと]で疲[つか]れすぎて早[はや]く休[やす]みました。",
+      "translation_vi": "Hôm qua tôi mệt quá vì công việc nên đã đi nghỉ sớm.",
+      "translation_en": "Yesterday I was too tired from work and rested early."
+    },
+    {
+      "id": "ja_n4_sugiru_c5",
+      "grammar_point_id": "ja_n4_sugiru",
+      "min_vocab_level": "N4",
+      "furigana": "この部屋[へや]は静[しず]かすぎて少[すこ]し落[お]ち着[つ]きません。",
+      "translation_vi": "Căn phòng này yên tĩnh quá khiến tôi hơi không quen.",
+      "translation_en": "This room is too quiet, so I feel a bit uneasy."
+    },
+    {
+      "id": "ja_n4_dasu_c1",
+      "grammar_point_id": "ja_n4_dasu",
+      "min_vocab_level": "N5",
+      "furigana": "さっきから強[つよ]い風[かぜ]が吹[ふ]き出[だ]しました。",
+      "translation_vi": "Từ lúc nãy gió mạnh bỗng nổi lên.",
+      "translation_en": "A strong wind suddenly started blowing a moment ago."
+    },
+    {
+      "id": "ja_n4_dasu_c2",
+      "grammar_point_id": "ja_n4_dasu",
+      "min_vocab_level": "N5",
+      "furigana": "赤[あか]ちゃんが急[きゅう]に泣[な]き出[だ]しました。",
+      "translation_vi": "Em bé bỗng nhiên òa khóc.",
+      "translation_en": "The baby suddenly burst out crying."
+    },
+    {
+      "id": "ja_n4_dasu_c3",
+      "grammar_point_id": "ja_n4_dasu",
+      "min_vocab_level": "N4",
+      "furigana": "音楽[おんがく]が始[はじ]まると、子[こ]どもたちが踊[おど]り出[だ]しました。",
+      "translation_vi": "Khi âm nhạc vang lên, lũ trẻ bỗng nhiên bắt đầu nhảy múa.",
+      "translation_en": "When the music began, the children suddenly started dancing."
+    },
+    {
+      "id": "ja_n4_dasu_c4",
+      "grammar_point_id": "ja_n4_dasu",
+      "min_vocab_level": "N4",
+      "furigana": "駅[えき]に向[む]かって歩[ある]いていたら、雪[ゆき]が降[ふ]り出[だ]しました。",
+      "translation_vi": "Khi đang đi bộ về phía nhà ga thì tuyết bỗng đổ xuống.",
+      "translation_en": "While I was walking toward the station, it suddenly started to snow."
+    },
+    {
+      "id": "ja_n4_dasu_c5",
+      "grammar_point_id": "ja_n4_dasu",
+      "min_vocab_level": "N4",
+      "furigana": "静[しず]かだった教室[きょうしつ]で、生徒[せいと]たちが一斉[いっせい]に話[はな]し出[だ]しました。",
+      "translation_vi": "Trong lớp học vốn yên ắng, học sinh bỗng đồng loạt bắt đầu trò chuyện.",
+      "translation_en": "In the quiet classroom, the students suddenly started talking all at once."
+    },
+    {
+      "id": "ja_n4_you_ni_purpose_c1",
+      "grammar_point_id": "ja_n4_you_ni_purpose",
+      "min_vocab_level": "N5",
+      "furigana": "早[はや]く起[お]きられるように、目覚[めざ]まし時計[どけい]を二[ふた]つ置[お]きます。",
+      "translation_vi": "Để có thể dậy sớm, tôi đặt hai chiếc đồng hồ báo thức.",
+      "translation_en": "I set two alarm clocks so that I can wake up early."
+    },
+    {
+      "id": "ja_n4_you_ni_purpose_c2",
+      "grammar_point_id": "ja_n4_you_ni_purpose",
+      "min_vocab_level": "N5",
+      "furigana": "風邪[かぜ]を引[ひ]かないように、暖[あたた]かい服[ふく]を着[き]ます。",
+      "translation_vi": "Để không bị cảm lạnh, tôi mặc quần áo ấm.",
+      "translation_en": "I wear warm clothes so that I do not catch a cold."
+    },
+    {
+      "id": "ja_n4_you_ni_purpose_c3",
+      "grammar_point_id": "ja_n4_you_ni_purpose",
+      "min_vocab_level": "N4",
+      "furigana": "電車[でんしゃ]に間[ま]に合[あ]うように、十五分[じゅうごふん]早[はや]く家[いえ]を出[で]ました。",
+      "translation_vi": "Để kịp chuyến tàu, tôi đã rời nhà sớm mười lăm phút.",
+      "translation_en": "I left home fifteen minutes early so that I would catch the train."
+    },
+    {
+      "id": "ja_n4_you_ni_purpose_c4",
+      "grammar_point_id": "ja_n4_you_ni_purpose",
+      "min_vocab_level": "N4",
+      "furigana": "誰[だれ]でも読[よ]めるように、大[おお]きな字[じ]で案内[あんない]を書[か]きました。",
+      "translation_vi": "Để ai cũng có thể đọc được, tôi đã viết bảng hướng dẫn bằng chữ to.",
+      "translation_en": "I wrote the guide in large letters so that anyone can read it."
+    },
+    {
+      "id": "ja_n4_you_ni_purpose_c5",
+      "grammar_point_id": "ja_n4_you_ni_purpose",
+      "min_vocab_level": "N4",
+      "furigana": "大切[たいせつ]な書類[しょるい]をなくさないように、ファイルに入[い]れました。",
+      "translation_vi": "Để khỏi làm mất giấy tờ quan trọng, tôi đã cất vào cặp hồ sơ.",
+      "translation_en": "I put the important documents in a folder so that I would not lose them."
+    },
+    {
+      "id": "ja_n4_shi_shi_c1",
+      "grammar_point_id": "ja_n4_shi_shi",
+      "min_vocab_level": "N5",
+      "furigana": "この公園[こうえん]は広[ひろ]いし、静[しず]かだし、散歩[さんぽ]にぴったりです。",
+      "translation_vi": "Công viên này vừa rộng lại vừa yên tĩnh nên rất hợp để đi dạo.",
+      "translation_en": "This park is spacious and quiet, making it ideal for a walk."
+    },
+    {
+      "id": "ja_n4_shi_shi_c2",
+      "grammar_point_id": "ja_n4_shi_shi",
+      "min_vocab_level": "N5",
+      "furigana": "今日[きょう]は雨[あめ]だし、風[かぜ]も強[つよ]いし、家[いえ]にいましょう。",
+      "translation_vi": "Hôm nay vừa mưa lại vừa gió to, chúng ta cứ ở nhà thôi.",
+      "translation_en": "It is raining and windy today, so let us stay home."
+    },
+    {
+      "id": "ja_n4_shi_shi_c3",
+      "grammar_point_id": "ja_n4_shi_shi",
+      "min_vocab_level": "N4",
+      "furigana": "このスマホは軽[かる]いし、カメラもきれいだし、とても便利[べんり]です。",
+      "translation_vi": "Chiếc điện thoại này vừa nhẹ lại vừa chụp ảnh đẹp nên rất tiện lợi.",
+      "translation_en": "This smartphone is light and has a nice camera, so it is very convenient."
+    },
+    {
+      "id": "ja_n4_shi_shi_c4",
+      "grammar_point_id": "ja_n4_shi_shi",
+      "min_vocab_level": "N4",
+      "furigana": "駅[えき]から近[ちか]いし、スーパーもあるし、この町[まち]は住[す]みやすいです。",
+      "translation_vi": "Vừa gần nhà ga lại vừa có siêu thị nên thị trấn này rất dễ sống.",
+      "translation_en": "It is close to the station and has a supermarket, so this town is easy to live in."
+    },
+    {
+      "id": "ja_n4_shi_shi_c5",
+      "grammar_point_id": "ja_n4_shi_shi",
+      "min_vocab_level": "N4",
+      "furigana": "宿題[しゅくだい]も終[お]わったし、部屋[へや]も片付[かたづ]いたし、ゆっくり休[やす]めます。",
+      "translation_vi": "Bài tập đã xong mà phòng cũng gọn gàng rồi, tôi có thể nghỉ ngơi thoải mái.",
+      "translation_en": "My homework is done and my room is tidy, so I can relax."
+    },
+    {
+      "id": "ja_n4_noni_contrast_c1",
+      "grammar_point_id": "ja_n4_noni_contrast",
+      "min_vocab_level": "N5",
+      "furigana": "早[はや]く家[いえ]を出[で]たのに、バスが遅[おく]れました。",
+      "translation_vi": "Mặc dù đã ra khỏi nhà sớm thế mà xe buýt lại bị trễ.",
+      "translation_en": "Even though I left home early, the bus was delayed."
+    },
+    {
+      "id": "ja_n4_noni_contrast_c2",
+      "grammar_point_id": "ja_n4_noni_contrast",
+      "min_vocab_level": "N5",
+      "furigana": "もう四月[しがつ]なのに、まだ雪[ゆき]が降[ふ]っています。",
+      "translation_vi": "Mặc dù đã là tháng Tư rồi mà tuyết vẫn còn rơi.",
+      "translation_en": "Even though it is already April, it is still snowing."
+    },
+    {
+      "id": "ja_n4_noni_contrast_c3",
+      "grammar_point_id": "ja_n4_noni_contrast",
+      "min_vocab_level": "N4",
+      "furigana": "レストランを予約[よやく]したのに、急[きゅう]な仕事[しごと]で行[い]けませんでした。",
+      "translation_vi": "Mặc dù đã đặt bàn nhà hàng nhưng có việc đột xuất nên tôi không đi được.",
+      "translation_en": "Even though I reserved a restaurant, urgent work prevented me from going."
+    },
+    {
+      "id": "ja_n4_noni_contrast_c4",
+      "grammar_point_id": "ja_n4_noni_contrast",
+      "min_vocab_level": "N4",
+      "furigana": "丁寧[ていねい]に説明[せつめい]したのに、まだ誤解[ごかい]されています。",
+      "translation_vi": "Mặc dù đã giải thích cặn kẽ thế mà vẫn bị hiểu nhầm.",
+      "translation_en": "Even though I explained carefully, I am still misunderstood."
+    },
+    {
+      "id": "ja_n4_noni_contrast_c5",
+      "grammar_point_id": "ja_n4_noni_contrast",
+      "min_vocab_level": "N4",
+      "furigana": "この時計[とけい]は高[たか]かったのに、すぐ止[と]まってしまいました。",
+      "translation_vi": "Chiếc đồng hồ này rõ đắt thế mà đã hỏng mất rồi.",
+      "translation_en": "Even though this watch was expensive, it stopped working right away."
+    },
+    {
+      "id": "ja_n4_nakute_mo_ii_c1",
+      "grammar_point_id": "ja_n4_nakute_mo_ii",
+      "min_vocab_level": "N5",
+      "furigana": "今日[きょう]は雨[あめ]が降[ふ]らないので、傘[かさ]を持[も]って行[い]かなくてもいいです。",
+      "translation_vi": "Hôm nay trời không mưa nên bạn không cần mang ô đâu.",
+      "translation_en": "It will not rain today, so you do not have to bring an umbrella."
+    },
+    {
+      "id": "ja_n4_nakute_mo_ii_c2",
+      "grammar_point_id": "ja_n4_nakute_mo_ii",
+      "min_vocab_level": "N5",
+      "furigana": "ここには名前[なまえ]を書[か]かなくてもいいです。",
+      "translation_vi": "Ở chỗ này bạn không cần viết tên cũng được.",
+      "translation_en": "You do not need to write your name here."
+    },
+    {
+      "id": "ja_n4_nakute_mo_ii_c3",
+      "grammar_point_id": "ja_n4_nakute_mo_ii",
+      "min_vocab_level": "N4",
+      "furigana": "時間[じかん]が十分[じゅうぶん]ありますから、急[いそ]がなくてもいいですよ。",
+      "translation_vi": "Còn thừa thời gian nên bạn không cần phải vội đâu.",
+      "translation_en": "We have plenty of time, so you do not have to hurry."
+    },
+    {
+      "id": "ja_n4_nakute_mo_ii_c4",
+      "grammar_point_id": "ja_n4_nakute_mo_ii",
+      "min_vocab_level": "N4",
+      "furigana": "資料[しりょう]は画面[がめん]で見[み]られますから、印刷[いんさつ]しなくてもいいです。",
+      "translation_vi": "Tài liệu có thể xem trên màn hình nên không cần in ra đâu.",
+      "translation_en": "You can view the materials on screen, so you do not have to print them."
+    },
+    {
+      "id": "ja_n4_nakute_mo_ii_c5",
+      "grammar_point_id": "ja_n4_nakute_mo_ii",
+      "min_vocab_level": "N4",
+      "furigana": "土曜日[どようび]はスーツを着[き]なくてもいいですか。",
+      "translation_vi": "Thứ Bảy tôi không cần mặc vest có được không?",
+      "translation_en": "Do I not have to wear a suit on Saturdays?"
+    },
+    {
+      "id": "ja_n4_te_itadakemasen_ka_favor",
+      "grammar_point_id": "ja_n4_te_itadakemasen_ka",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "恐れ入りますが、", "reading": "おそれいりますが、" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["favor_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "TE_FORM" },
+        { "type": "literal", "text": "いただけませんか。" }
+      ],
+      "translation_vi": "Xin phép làm phiền, ngài có thể {VERB} {OBJ} giúp tôi được không ạ?",
+      "translation_en": "Excuse me, would you kindly {VERB} {OBJ} for me?"
+    },
+    {
+      "id": "ja_n4_te_itadakemasen_ka_polite",
+      "grammar_point_id": "ja_n4_te_itadakemasen_ka",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "先生、この", "reading": "せんせい、この" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["careful_request_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "TE_FORM" },
+        { "type": "literal", "text": "いただけますか。" }
+      ],
+      "translation_vi": "Thưa thầy, thầy có thể {VERB} {OBJ} này giúp em được không ạ?",
+      "translation_en": "Teacher, could you please {VERB} this {OBJ} for me?"
+    },
+    {
+      "id": "ja_n4_sasete_kudasai_study",
+      "grammar_point_id": "ja_n4_sasete_kudasai",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "私にも", "reading": "わたしにも" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["study_room_verb"], "requires_frame_role": "obj_wo", "conjugation_chain": ["CAUSATIVE", "TE_FORM"] },
+        { "type": "literal", "text": "ください。" }
+      ],
+      "translation_vi": "Xin hãy cho phép tôi cũng được {VERB} {OBJ}.",
+      "translation_en": "Please let me {VERB} {OBJ} as well."
+    },
+    {
+      "id": "ja_n4_sasete_kudasai_favor",
+      "grammar_point_id": "ja_n4_sasete_kudasai",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "ぜひ私に", "reading": "ぜひわたしに" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["favor_verb"], "requires_frame_role": "obj_wo", "conjugation_chain": ["CAUSATIVE", "TE_FORM"] },
+        { "type": "literal", "text": "ください。" }
+      ],
+      "translation_vi": "Nhất định hãy để tôi được {VERB} {OBJ} nhé.",
+      "translation_en": "Please definitely let me {VERB} {OBJ}."
+    },
+    {
+      "id": "ja_n4_passive_rareru_praise",
+      "grammar_point_id": "ja_n4_passive_rareru",
+      "min_vocab_level": "N4",
+      "parts": [
+        { "type": "slot", "name": "PERSON", "pos": "noun", "required_tags": ["person_subj"] },
+        { "type": "literal", "text": "に" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["passive_person_verb"], "conjugation_chain": ["PASSIVE", "POLITE_PAST"] },
+        { "type": "literal", "text": "。" }
+      ],
+      "translation_vi": "Tôi đã được {PERSON} {VERB}.",
+      "translation_en": "I was given to {VERB} by {PERSON}."
+    },
+    {
+      "id": "ja_n4_passive_rareru_c1",
+      "grammar_point_id": "ja_n4_passive_rareru",
+      "min_vocab_level": "N5",
+      "furigana": "満員[まんいん]電車[でんしゃ]で足[あし]を踏[ふ]まれました。",
+      "translation_vi": "Trên chuyến tàu đông nghịt tôi đã bị giẫm lên chân.",
+      "translation_en": "My foot was stepped on in the crowded train."
+    },
+    {
+      "id": "ja_n4_passive_rareru_c2",
+      "grammar_point_id": "ja_n4_passive_rareru",
+      "min_vocab_level": "N4",
+      "furigana": "この小説[しょうせつ]は世界中[せかいじゅう]の多[おお]くの人[ひと]に読[よ]まれています。",
+      "translation_vi": "Cuốn tiểu thuyết này được rất nhiều người trên khắp thế giới đọc.",
+      "translation_en": "This novel is read by many people all over the world."
+    },
+    {
+      "id": "ja_n4_passive_rareru_c3",
+      "grammar_point_id": "ja_n4_passive_rareru",
+      "min_vocab_level": "N4",
+      "furigana": "駅[えき]の近[ちか]くで外国[がいこく]の旅行者[りょこうしゃ]に道[みち]を聞[き]かれました。",
+      "translation_vi": "Gần nhà ga tôi đã được một du khách nước ngoài hỏi đường.",
+      "translation_en": "A foreign traveler asked me for directions near the station."
+    },
+    {
+      "id": "ja_n4_causative_saseru_present",
+      "grammar_point_id": "ja_n4_causative_saseru",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "先生は", "reading": "せんせいは" },
+        { "type": "slot", "name": "PERSON", "pos": "noun", "required_tags": ["person_subj"] },
+        { "type": "literal", "text": "に" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["causative_study_verb"], "requires_frame_role": "obj_wo", "conjugation_chain": ["CAUSATIVE", "POLITE_PRESENT"] },
+        { "type": "literal", "text": "。" }
+      ],
+      "translation_vi": "Thầy giáo cho {PERSON} {VERB} {OBJ}.",
+      "translation_en": "The teacher has {PERSON} {VERB} {OBJ}."
+    },
+    {
+      "id": "ja_n4_causative_saseru_past",
+      "grammar_point_id": "ja_n4_causative_saseru",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "先生は", "reading": "せんせいは" },
+        { "type": "slot", "name": "PERSON", "pos": "noun", "required_tags": ["person_subj"] },
+        { "type": "literal", "text": "に" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["causative_study_verb"], "requires_frame_role": "obj_wo", "conjugation_chain": ["CAUSATIVE", "POLITE_PAST"] },
+        { "type": "literal", "text": "。" }
+      ],
+      "translation_vi": "Thầy giáo đã yêu cầu {PERSON} {VERB} {OBJ}.",
+      "translation_en": "The teacher had {PERSON} {VERB} {OBJ}."
+    },
+    {
+      "id": "ja_n4_causative_passive_study",
+      "grammar_point_id": "ja_n4_causative_passive",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "授業で", "reading": "じゅぎょうで" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "をたくさん" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["causative_study_verb"], "requires_frame_role": "obj_wo", "conjugation_chain": ["CAUSATIVE_PASSIVE", "POLITE_PAST"] },
+        { "type": "literal", "text": "。" }
+      ],
+      "translation_vi": "Trong giờ học tôi bị bắt phải {VERB} rất nhiều {OBJ}.",
+      "translation_en": "In class I was made to {VERB} a lot of {OBJ}."
+    },
+    {
+      "id": "ja_n4_causative_passive_c1",
+      "grammar_point_id": "ja_n4_causative_passive",
+      "min_vocab_level": "N4",
+      "furigana": "兄[あに]に重[おも]い荷物[にもつ]を駅[えき]まで運[はこ]ばされました。",
+      "translation_vi": "Tôi bị anh trai bắt mang hành lý nặng ra tận nhà ga.",
+      "translation_en": "My older brother made me carry the heavy luggage all the way to the station."
+    },
+    {
+      "id": "ja_n4_potential_form_affirm",
+      "grammar_point_id": "ja_n4_potential_form",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "slot", "name": "PLACE", "pos": "noun", "required_tags": ["study_out_place"] },
+        { "type": "literal", "text": "で" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "が" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["study_room_verb"], "requires_frame_role": "obj_wo", "conjugation_chain": ["POTENTIAL", "POLITE_PRESENT"] },
+        { "type": "literal", "text": "。" }
+      ],
+      "translation_vi": "Ở {PLACE} có thể {VERB} {OBJ}.",
+      "translation_en": "You can {VERB} {OBJ} at {PLACE}."
+    },
+    {
+      "id": "ja_n4_potential_form_neg",
+      "grammar_point_id": "ja_n4_potential_form",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "時間がなくて、", "reading": "じかんがなくて、" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "が" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["desirable_action"], "requires_frame_role": "obj_wo", "conjugation_chain": ["POTENTIAL", "POLITE_NEGATIVE"] },
+        { "type": "literal", "text": "。" }
+      ],
+      "translation_vi": "Vì không có thời gian nên tôi không thể {VERB} {OBJ}.",
+      "translation_en": "I have no time, so I cannot {VERB} {OBJ}."
+    },
+    {
+      "id": "ja_n4_volitional_to_omou_present",
+      "grammar_point_id": "ja_n4_volitional_to_omou",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "今日", "reading": "きょう" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["desirable_action"], "requires_frame_role": "obj_wo", "conjugation_form": "VOLITIONAL" },
+        { "type": "literal", "text": "と" },
+        { "type": "literal", "text": "思います。", "reading": "おもいます。" }
+      ],
+      "translation_vi": "Hôm nay tôi định sẽ {VERB} {OBJ}.",
+      "translation_en": "Today I think I will {VERB} {OBJ}."
+    },
+    {
+      "id": "ja_n4_volitional_to_omou_ongoing",
+      "grammar_point_id": "ja_n4_volitional_to_omou",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "今度", "reading": "こんど" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "を" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["desirable_action"], "requires_frame_role": "obj_wo", "conjugation_form": "VOLITIONAL" },
+        { "type": "literal", "text": "と" },
+        { "type": "literal", "text": "思っています。", "reading": "おもっています。" }
+      ],
+      "translation_vi": "Lần tới tôi đang dự định sẽ {VERB} {OBJ}.",
+      "translation_en": "Next time I am planning to {VERB} {OBJ}."
+    },
+    {
+      "id": "ja_n4_ni_tsuite_research",
+      "grammar_point_id": "ja_n4_ni_tsuite",
+      "min_vocab_level": "N4",
+      "parts": [
+        { "type": "literal", "text": "図書館で", "reading": "としょかんで" },
+        { "type": "slot", "name": "TOPIC", "pos": "noun", "required_tags": ["research_topic"] },
+        { "type": "literal", "text": "について" },
+        { "type": "literal", "text": "調べています。", "reading": "しらべています。" }
+      ],
+      "translation_vi": "Tôi đang tìm hiểu về {TOPIC} ở thư viện.",
+      "translation_en": "I am researching about {TOPIC} at the library."
+    },
+    {
+      "id": "ja_n4_ni_tsuite_talk",
+      "grammar_point_id": "ja_n4_ni_tsuite",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "slot", "name": "PERSON", "pos": "noun", "required_tags": ["person_companion"] },
+        { "type": "literal", "text": "と" },
+        { "type": "slot", "name": "TOPIC", "pos": "noun", "required_tags": ["study_subject"] },
+        { "type": "literal", "text": "について" },
+        { "type": "literal", "text": "話しました。", "reading": "はなしました。" }
+      ],
+      "translation_vi": "Tôi đã trò chuyện với {PERSON} về {TOPIC}.",
+      "translation_en": "I talked with {PERSON} about {TOPIC}."
+    },
+    {
+      "id": "ja_n4_o_ni_naru_past",
+      "grammar_point_id": "ja_n4_o_ni_naru",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "先生はもう", "reading": "せんせいはもう" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "をお" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["keigo_o_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "MASU_STEM" },
+        { "type": "literal", "text": "になりましたか。" }
+      ],
+      "translation_vi": "Thưa thầy, thầy đã {VERB} {OBJ} chưa ạ?",
+      "translation_en": "Teacher, have you already got to {VERB} {OBJ}?"
+    },
+    {
+      "id": "ja_n4_o_ni_naru_present",
+      "grammar_point_id": "ja_n4_o_ni_naru",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "お客様は", "reading": "おきゃくさまは" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "をお" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["keigo_o_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "MASU_STEM" },
+        { "type": "literal", "text": "になっています。" }
+      ],
+      "translation_vi": "Quý khách đang {VERB} {OBJ} ạ.",
+      "translation_en": "The guest is politely continuing to {VERB} {OBJ}."
+    },
+    {
+      "id": "ja_n4_o_suru_offer",
+      "grammar_point_id": "ja_n4_o_suru",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "私が", "reading": "わたしが" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "をお" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["humble_o_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "MASU_STEM" },
+        { "type": "literal", "text": "しましょうか。" }
+      ],
+      "translation_vi": "Để tôi xin phép {VERB} {OBJ} giúp ngài nhé?",
+      "translation_en": "Shall I humbly {VERB} {OBJ} for you?"
+    },
+    {
+      "id": "ja_n4_o_suru_future",
+      "grammar_point_id": "ja_n4_o_suru",
+      "min_vocab_level": "N5",
+      "parts": [
+        { "type": "literal", "text": "明日", "reading": "あした" },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+        { "type": "literal", "text": "をお" },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["humble_o_verb"], "requires_frame_role": "obj_wo", "conjugation_form": "MASU_STEM" },
+        { "type": "literal", "text": "します。" }
+      ],
+      "translation_vi": "Ngày mai tôi xin phép {VERB} {OBJ} cho ngài ạ.",
+      "translation_en": "Tomorrow I will humbly {VERB} {OBJ} for you."
+    },
+    {
+      "id": "ja_n4_nakute_wa_ikenai_c1",
+      "grammar_point_id": "ja_n4_nakute_wa_ikenai",
+      "min_vocab_level": "N5",
+      "furigana": "今日[きょう]は早[はや]く家[いえ]に帰[かえ]らなくてはいけません。",
+      "translation_vi": "Hôm nay tôi phải về nhà sớm.",
+      "translation_en": "I have to go home early today."
+    },
+    {
+      "id": "ja_n4_nakute_wa_ikenai_c2",
+      "grammar_point_id": "ja_n4_nakute_wa_ikenai",
+      "min_vocab_level": "N5",
+      "furigana": "寝[ね]る前[まえ]に歯[は]を磨[みが]かなくてはいけません。",
+      "translation_vi": "Trước khi đi ngủ phải đánh răng.",
+      "translation_en": "You have to brush your teeth before going to bed."
+    },
+    {
+      "id": "ja_n4_nakute_wa_ikenai_c3",
+      "grammar_point_id": "ja_n4_nakute_wa_ikenai",
+      "min_vocab_level": "N4",
+      "furigana": "来週[らいしゅう]の試験[しけん]までに漢字[かんじ]を復習[ふくしゅう]しなくてはいけません。",
+      "translation_vi": "Trước kỳ thi tuần sau tôi phải ôn tập lại chữ Hán.",
+      "translation_en": "I have to review Kanji before next week's exam."
+    },
+    {
+      "id": "ja_n4_nakute_wa_ikenai_c4",
+      "grammar_point_id": "ja_n4_nakute_wa_ikenai",
+      "min_vocab_level": "N4",
+      "furigana": "大切[たいせつ]な連絡[れんらく]なので、すぐ返信[へんしん]しなくてはいけません。",
+      "translation_vi": "Vì là tin nhắn quan trọng nên tôi phải trả lời ngay.",
+      "translation_en": "It is an important message, so I must reply right away."
+    },
+    {
+      "id": "ja_n4_nakute_wa_ikenai_c5",
+      "grammar_point_id": "ja_n4_nakute_wa_ikenai",
+      "min_vocab_level": "N4",
+      "furigana": "午後[ごご]の会議[かいぎ]までに資料[しりょう]を翻訳[ほんやく]しなくてはいけません。",
+      "translation_vi": "Tôi phải dịch xong tài liệu trước cuộc họp buổi chiều.",
+      "translation_en": "I must translate the materials before the afternoon meeting."
+    },
+    {
+      "id": "ja_n4_zu_ni_c1",
+      "grammar_point_id": "ja_n4_zu_ni",
+      "min_vocab_level": "N5",
+      "furigana": "昨日[きのう]はテレビを見[み]ずに早[はや]く寝[ね]ました。",
+      "translation_vi": "Hôm qua tôi đã đi ngủ sớm mà không xem tivi.",
+      "translation_en": "Yesterday I went to bed early without watching TV."
+    },
+    {
+      "id": "ja_n4_zu_ni_c2",
+      "grammar_point_id": "ja_n4_zu_ni",
+      "min_vocab_level": "N5",
+      "furigana": "バスに乗[の]らずに駅[えき]まで歩[ある]きました。",
+      "translation_vi": "Tôi đã đi bộ đến nhà ga mà không bắt xe buýt.",
+      "translation_en": "I walked to the station without taking the bus."
+    },
+    {
+      "id": "ja_n4_zu_ni_c3",
+      "grammar_point_id": "ja_n4_zu_ni",
+      "min_vocab_level": "N4",
+      "furigana": "誰[だれ]にも相談[そうだん]せずに一人[ひとり]で決[き]めてしまいました。",
+      "translation_vi": "Tôi lỡ tự quyết định một mình mà không bàn bạc với ai.",
+      "translation_en": "I ended up deciding alone without consulting anyone."
+    },
+    {
+      "id": "ja_n4_zu_ni_c4",
+      "grammar_point_id": "ja_n4_zu_ni",
+      "min_vocab_level": "N4",
+      "furigana": "メモを見[み]ずに日本語[にほんご]で発表[はっぴょう]することができました。",
+      "translation_vi": "Tôi đã có thể thuyết trình bằng tiếng Nhật mà không nhìn ghi chú.",
+      "translation_en": "I was able to give a presentation in Japanese without looking at notes."
+    },
+    {
+      "id": "ja_n4_zu_ni_c5",
+      "grammar_point_id": "ja_n4_zu_ni",
+      "min_vocab_level": "N4",
+      "furigana": "昼[ひる]ごはんを食[た]べずに夕方[ゆうがた]まで仕事[しごと]を続[つづ]けました。",
+      "translation_vi": "Tôi đã làm việc liên tục đến chiều tối mà không ăn trưa.",
+      "translation_en": "I continued working until evening without eating lunch."
+    },
+    {
+      "id": "ja_n4_tokoro_da_c1",
+      "grammar_point_id": "ja_n4_tokoro_da",
+      "min_vocab_level": "N5",
+      "furigana": "これから家[いえ]を出[で]るところです。",
+      "translation_vi": "Bây giờ tôi sắp rời khỏi nhà đây.",
+      "translation_en": "I am just about to leave home now."
+    },
+    {
+      "id": "ja_n4_tokoro_da_c2",
+      "grammar_point_id": "ja_n4_tokoro_da",
+      "min_vocab_level": "N5",
+      "furigana": "今[いま]ちょうど晩[ばん]ごはんを作[つく]っているところです。",
+      "translation_vi": "Bây giờ tôi đang nấu dở bữa tối.",
+      "translation_en": "I am right in the middle of making dinner now."
+    },
+    {
+      "id": "ja_n4_tokoro_da_c3",
+      "grammar_point_id": "ja_n4_tokoro_da",
+      "min_vocab_level": "N4",
+      "furigana": "たった今[いま]テストが終[お]わったところです。",
+      "translation_vi": "Bài kiểm tra vừa mới kết thúc ngay lúc này.",
+      "translation_en": "The test has just finished this very moment."
+    },
+    {
+      "id": "ja_n4_tokoro_da_c4",
+      "grammar_point_id": "ja_n4_tokoro_da",
+      "min_vocab_level": "N4",
+      "furigana": "これから資料[しりょう]をメールで送[おく]るところです。",
+      "translation_vi": "Bây giờ tôi chuẩn bị gửi tài liệu qua email.",
+      "translation_en": "I am just about to send the materials by email."
+    },
+    {
+      "id": "ja_n4_tokoro_da_c5",
+      "grammar_point_id": "ja_n4_tokoro_da",
+      "min_vocab_level": "N4",
+      "furigana": "今[いま]みんなで旅行[りょこう]の計画[けいかく]を相談[そうだん]しているところです。",
+      "translation_vi": "Hiện tại mọi người đang cùng bàn bạc kế hoạch du lịch.",
+      "translation_en": "Right now everyone is discussing the travel plan together."
+    },
+    {
+      "id": "ja_n4_te_bakari_iru_c1",
+      "grammar_point_id": "ja_n4_te_bakari_iru",
+      "min_vocab_level": "N5",
+      "furigana": "妹[いもうと]はスマホを見[み]てばかりいます。",
+      "translation_vi": "Em gái tôi suốt ngày chỉ cắm mặt xem điện thoại.",
+      "translation_en": "My younger sister does nothing but look at her phone."
+    },
+    {
+      "id": "ja_n4_te_bakari_iru_c2",
+      "grammar_point_id": "ja_n4_te_bakari_iru",
+      "min_vocab_level": "N5",
+      "furigana": "雨[あめ]の日[ひ]は部屋[へや]で漫画[まんが]を読[よ]んでばかりいました。",
+      "translation_vi": "Ngày mưa tôi chỉ toàn đọc truyện tranh trong phòng.",
+      "translation_en": "On rainy days I did nothing but read manga in my room."
+    },
+    {
+      "id": "ja_n4_te_bakari_iru_c3",
+      "grammar_point_id": "ja_n4_te_bakari_iru",
+      "min_vocab_level": "N4",
+      "furigana": "勉強[べんきょう]しないで遊[あそ]んでばかりいては試験[しけん]に合格[ごうかく]できません。",
+      "translation_vi": "Nếu không học mà suốt ngày chỉ chơi thì sẽ không đỗ kỳ thi được đâu.",
+      "translation_en": "If you do nothing but play instead of studying, you cannot pass the exam."
+    },
+    {
+      "id": "ja_n4_te_bakari_iru_c4",
+      "grammar_point_id": "ja_n4_te_bakari_iru",
+      "min_vocab_level": "N4",
+      "furigana": "最近[さいきん]は外食[がいしょく]してばかりいるので、自分[じぶん]で料理[りょうり]したいです。",
+      "translation_vi": "Gần đây tôi toàn ăn ngoài nên muốn tự nấu ăn ở nhà.",
+      "translation_en": "Lately I have been eating out all the time, so I want to cook for myself."
+    },
+    {
+      "id": "ja_n4_te_bakari_iru_c5",
+      "grammar_point_id": "ja_n4_te_bakari_iru",
+      "min_vocab_level": "N4",
+      "furigana": "失敗[しっぱい]を心配[しんぱい]してばかりいないで、まず挑戦[ちょうせん]しましょう。",
+      "translation_vi": "Đừng chỉ mãi lo lắng chuyện thất bại, hãy thử thách trước đã.",
+      "translation_en": "Instead of just worrying about failure, let us try first."
+    },
+    {
+      "id": "ja_n4_aida_ni_c1",
+      "grammar_point_id": "ja_n4_aida_ni",
+      "min_vocab_level": "N5",
+      "furigana": "電車[でんしゃ]に乗[の]っている間[あいだ]、ずっと本[ほん]を読[よ]んでいました。",
+      "translation_vi": "Trong suốt lúc đi tàu điện, tôi đã đọc sách liên tục.",
+      "translation_en": "While riding the train, I was reading a book the whole time."
+    },
+    {
+      "id": "ja_n4_aida_ni_c2",
+      "grammar_point_id": "ja_n4_aida_ni",
+      "min_vocab_level": "N5",
+      "furigana": "昼休[ひるやす]みの間[あいだ]に郵便局[ゆうびんきょく]へ行[い]ってきました。",
+      "translation_vi": "Trong giờ nghỉ trưa tôi đã tranh thủ ra bưu điện.",
+      "translation_en": "During the lunch break, I went to the post office."
+    },
+    {
+      "id": "ja_n4_aida_ni_c3",
+      "grammar_point_id": "ja_n4_aida_ni",
+      "min_vocab_level": "N4",
+      "furigana": "留守[るす]の間[あいだ]に友達[ともだち]から荷物[にもつ]が届[とど]きました。",
+      "translation_vi": "Trong lúc tôi vắng nhà thì có bưu kiện của bạn gửi tới.",
+      "translation_en": "While I was away, a package arrived from my friend."
+    },
+    {
+      "id": "ja_n4_aida_ni_c4",
+      "grammar_point_id": "ja_n4_aida_ni",
+      "min_vocab_level": "N4",
+      "furigana": "暖[あたた]かい間[あいだ]にスープを飲[の]んでください。",
+      "translation_vi": "Xin hãy dùng súp trong lúc còn đang nóng.",
+      "translation_en": "Please drink the soup while it is still warm."
+    },
+    {
+      "id": "ja_n4_aida_ni_c5",
+      "grammar_point_id": "ja_n4_aida_ni",
+      "min_vocab_level": "N4",
+      "furigana": "学生[がくせい]の間[あいだ]にいろいろな国[くに]を旅行[りょこう]したいです。",
+      "translation_vi": "Trong thời gian còn là sinh viên tôi muốn đi du lịch nhiều nước.",
+      "translation_en": "While I am a student, I want to travel to various countries."
+    },
+    {
+      "id": "ja_n4_mama_c1",
+      "grammar_point_id": "ja_n4_mama",
+      "min_vocab_level": "N5",
+      "furigana": "眼鏡[めがね]をかけたまま寝[ね]てしまいました。",
+      "translation_vi": "Tôi lỡ để nguyên kính trên mặt mà ngủ quên mất.",
+      "translation_en": "I accidentally fell asleep with my glasses still on."
+    },
+    {
+      "id": "ja_n4_mama_c2",
+      "grammar_point_id": "ja_n4_mama",
+      "min_vocab_level": "N5",
+      "furigana": "テレビをつけたまま部屋[へや]を出[で]ないでください。",
+      "translation_vi": "Xin đừng rời khỏi phòng mà vẫn để nguyên tivi bật.",
+      "translation_en": "Please do not leave the room with the TV still on."
+    },
+    {
+      "id": "ja_n4_mama_c3",
+      "grammar_point_id": "ja_n4_mama",
+      "min_vocab_level": "N4",
+      "furigana": "図書館[としょかん]の本[ほん]を借[か]りたまま返[かえ]すのを忘[わす]れていました。",
+      "translation_vi": "Tôi cứ giữ nguyên sách mượn của thư viện mà quên trả mất.",
+      "translation_en": "I kept the borrowed library book and forgot to return it."
+    },
+    {
+      "id": "ja_n4_mama_c4",
+      "grammar_point_id": "ja_n4_mama",
+      "min_vocab_level": "N4",
+      "furigana": "コートを着[き]たままレストランに入[はい]りました。",
+      "translation_vi": "Tôi mặc nguyên áo khoác đi vào trong nhà hàng.",
+      "translation_en": "I entered the restaurant with my coat still on."
+    },
+    {
+      "id": "ja_n4_mama_c5",
+      "grammar_point_id": "ja_n4_mama",
+      "min_vocab_level": "N4",
+      "furigana": "この村[むら]は昔[むかし]のままの静[しず]かな景色[けしき]が残[のこ]っています。",
+      "translation_vi": "Ngôi làng này vẫn giữ nguyên khung cảnh yên bình như xưa.",
+      "translation_en": "This village still preserves its quiet scenery just as it was in the past."
+    },
+    {
+      "id": "ja_n4_te_sumimasen_c1",
+      "grammar_point_id": "ja_n4_te_sumimasen",
+      "min_vocab_level": "N5",
+      "furigana": "夜[よる]遅[おそ]くに電話[でんわ]してすみません。",
+      "translation_vi": "Xin lỗi vì đã gọi điện vào lúc tối muộn.",
+      "translation_en": "I am sorry for calling late at night."
+    },
+    {
+      "id": "ja_n4_te_sumimasen_c2",
+      "grammar_point_id": "ja_n4_te_sumimasen",
+      "min_vocab_level": "N5",
+      "furigana": "長[なが]い間[あいだ]お待[ま]たせしてすみませんでした。",
+      "translation_vi": "Tôi xin lỗi vì đã để bạn phải chờ lâu.",
+      "translation_en": "I am very sorry for keeping you waiting so long."
+    },
+    {
+      "id": "ja_n4_te_sumimasen_c3",
+      "grammar_point_id": "ja_n4_te_sumimasen",
+      "min_vocab_level": "N4",
+      "furigana": "約束[やくそく]の時間[じかん]を間違[まちが]えてすみませんでした。",
+      "translation_vi": "Tôi xin lỗi vì đã nhớ nhầm giờ hẹn.",
+      "translation_en": "I am sorry for getting the appointment time wrong."
+    },
+    {
+      "id": "ja_n4_te_sumimasen_c4",
+      "grammar_point_id": "ja_n4_te_sumimasen",
+      "min_vocab_level": "N4",
+      "furigana": "会議[かいぎ]に出席[しゅっせき]できなくてすみませんでした。",
+      "translation_vi": "Tôi xin lỗi vì đã không thể tham dự cuộc họp.",
+      "translation_en": "I am sorry that I could not attend the meeting."
+    },
+    {
+      "id": "ja_n4_te_sumimasen_c5",
+      "grammar_point_id": "ja_n4_te_sumimasen",
+      "min_vocab_level": "N4",
+      "furigana": "借[か]りた傘[かさ]をすぐ返[かえ]せなくてすみません。",
+      "translation_vi": "Xin lỗi vì tôi chưa thể trả lại ngay chiếc ô đã mượn.",
+      "translation_en": "I am sorry I could not return your borrowed umbrella right away."
+    },
+    {
+      "id": "ja_n4_te_yokatta_c1",
+      "grammar_point_id": "ja_n4_te_yokatta",
+      "min_vocab_level": "N5",
+      "furigana": "今日[きょう]みんなに会[あ]えてよかったです。",
+      "translation_vi": "Thật vui vì hôm nay được gặp mọi người.",
+      "translation_en": "I am glad I could see everyone today."
+    },
+    {
+      "id": "ja_n4_te_yokatta_c2",
+      "grammar_point_id": "ja_n4_te_yokatta",
+      "min_vocab_level": "N5",
+      "furigana": "早[はや]く家[いえ]を出[で]て本当[ほんとう]によかったです。",
+      "translation_vi": "Thật sự rất may vì đã rời khỏi nhà sớm.",
+      "translation_en": "I am truly glad I left home early."
+    },
+    {
+      "id": "ja_n4_te_yokatta_c3",
+      "grammar_point_id": "ja_n4_te_yokatta",
+      "min_vocab_level": "N4",
+      "furigana": "ホテルを早[はや]めに予約[よやく]しておいてよかったです。",
+      "translation_vi": "Thật may vì mình đã đặt trước khách sạn sớm.",
+      "translation_en": "I am glad I booked the hotel well in advance."
+    },
+    {
+      "id": "ja_n4_te_yokatta_c4",
+      "grammar_point_id": "ja_n4_te_yokatta",
+      "min_vocab_level": "N4",
+      "furigana": "雨[あめ]が降[ふ]らなくてよかったです。",
+      "translation_vi": "May quá trời đã không đổ mưa.",
+      "translation_en": "I am relieved that it did not rain."
+    },
+    {
+      "id": "ja_n4_te_yokatta_c5",
+      "grammar_point_id": "ja_n4_te_yokatta",
+      "min_vocab_level": "N4",
+      "furigana": "大切[たいせつ]な財布[さいふ]が無事[ぶじ]に見[み]つかってよかったです。",
+      "translation_vi": "Thật may vì đã tìm lại được chiếc ví quan trọng an toàn.",
+      "translation_en": "I am so glad my important wallet was found safely."
+    },
+    {
+      "id": "ja_n4_embedded_ka_c1",
+      "grammar_point_id": "ja_n4_embedded_ka",
+      "min_vocab_level": "N5",
+      "furigana": "次[つぎ]のバスがいつ来[く]るか知[し]っていますか。",
+      "translation_vi": "Bạn có biết khi nào chuyến xe buýt tiếp theo tới không?",
+      "translation_en": "Do you know when the next bus arrives?"
+    },
+    {
+      "id": "ja_n4_embedded_ka_c2",
+      "grammar_point_id": "ja_n4_embedded_ka",
+      "min_vocab_level": "N5",
+      "furigana": "誰[だれ]がこのケーキを作[つく]ったか教[おし]えてください。",
+      "translation_vi": "Hãy cho tôi biết ai đã làm chiếc bánh ngọt này nhé.",
+      "translation_en": "Please tell me who made this cake."
+    },
+    {
+      "id": "ja_n4_embedded_ka_c3",
+      "grammar_point_id": "ja_n4_embedded_ka",
+      "min_vocab_level": "N4",
+      "furigana": "駅[えき]までどのくらい時間[じかん]がかかるか調[しら]べます。",
+      "translation_vi": "Tôi sẽ kiểm tra xem đi tới nhà ga mất bao lâu.",
+      "translation_en": "I will check how long it takes to get to the station."
+    },
+    {
+      "id": "ja_n4_embedded_ka_c4",
+      "grammar_point_id": "ja_n4_embedded_ka",
+      "min_vocab_level": "N4",
+      "furigana": "なぜ彼[かれ]が来[こ]なかったか分[わ]かりません。",
+      "translation_vi": "Tôi không hiểu tại sao anh ấy đã không đến.",
+      "translation_en": "I do not know why he did not come."
+    },
+    {
+      "id": "ja_n4_embedded_ka_c5",
+      "grammar_point_id": "ja_n4_embedded_ka",
+      "min_vocab_level": "N4",
+      "furigana": "この言葉[ことば]がどんな意味[いみ]か辞書[じしょ]で確[たし]かめました。",
+      "translation_vi": "Tôi đã tra từ điển xem từ này có ý nghĩa gì.",
+      "translation_en": "I checked in the dictionary what this word means."
+    },
+    {
+      "id": "ja_n4_ka_dou_ka_c1",
+      "grammar_point_id": "ja_n4_ka_dou_ka",
+      "min_vocab_level": "N5",
+      "furigana": "明日[あした]図書館[としょかん]が開[あ]いているかどうか知[し]っていますか。",
+      "translation_vi": "Bạn có biết ngày mai thư viện có mở cửa hay không?",
+      "translation_en": "Do you know whether the library is open tomorrow?"
+    },
+    {
+      "id": "ja_n4_ka_dou_ka_c2",
+      "grammar_point_id": "ja_n4_ka_dou_ka",
+      "min_vocab_level": "N5",
+      "furigana": "この水[みず]が飲[の]めるかどうか聞[き]いてみます。",
+      "translation_vi": "Tôi sẽ thử hỏi xem nước này có uống được hay không.",
+      "translation_en": "I will ask whether this water is drinkable or not."
+    },
+    {
+      "id": "ja_n4_ka_dou_ka_c3",
+      "grammar_point_id": "ja_n4_ka_dou_ka",
+      "min_vocab_level": "N4",
+      "furigana": "荷物[にもつ]が無事[ぶじ]に届[とど]いたかどうか心配[しんぱい]しています。",
+      "translation_vi": "Tôi đang lo không biết hành lý đã tới nơi an toàn hay chưa.",
+      "translation_en": "I am worried about whether the package arrived safely."
+    },
+    {
+      "id": "ja_n4_ka_dou_ka_c4",
+      "grammar_point_id": "ja_n4_ka_dou_ka",
+      "min_vocab_level": "N4",
+      "furigana": "日曜日[にちようび]に参加[さんか]できるかどうか早[はや]めに連絡[れんらく]してください。",
+      "translation_vi": "Xin hãy báo sớm xem Chủ nhật bạn có thể tham gia hay không.",
+      "translation_en": "Please let me know early whether you can join on Sunday."
+    },
+    {
+      "id": "ja_n4_ka_dou_ka_c5",
+      "grammar_point_id": "ja_n4_ka_dou_ka",
+      "min_vocab_level": "N4",
+      "furigana": "その席[せき]が空[あ]いているかどうか店員[てんいん]に確認[かくにん]しました。",
+      "translation_vi": "Tôi đã hỏi nhân viên cửa hàng xem chỗ ngồi đó còn trống hay không.",
+      "translation_en": "I checked with the staff whether that seat was available."
+    },
+    {
+      "id": "ja_n4_to_iu_c1",
+      "grammar_point_id": "ja_n4_to_iu",
+      "min_vocab_level": "N5",
+      "furigana": "駅[えき]の近[ちか]くにみどりという大[おお]きな公園[こうえん]があります。",
+      "translation_vi": "Gần nhà ga có một công viên lớn tên là Midori.",
+      "translation_en": "Near the station there is a big park called Midori."
+    },
+    {
+      "id": "ja_n4_to_iu_c2",
+      "grammar_point_id": "ja_n4_to_iu",
+      "min_vocab_level": "N5",
+      "furigana": "昨日[きのう]佐藤[さとう]さんという方[かた]から電話[でんわ]がありました。",
+      "translation_vi": "Hôm qua có cuộc điện thoại từ một vị tên là Sato.",
+      "translation_en": "Yesterday there was a phone call from someone named Sato."
+    },
+    {
+      "id": "ja_n4_to_iu_c3",
+      "grammar_point_id": "ja_n4_to_iu",
+      "min_vocab_level": "N4",
+      "furigana": "この漢字[かんじ]は「静[しず]か」という意味[いみ]です。",
+      "translation_vi": "Chữ Hán này có nghĩa là yên tĩnh.",
+      "translation_en": "This Kanji means 'quiet'."
+    },
+    {
+      "id": "ja_n4_to_iu_c4",
+      "grammar_point_id": "ja_n4_to_iu",
+      "min_vocab_level": "N4",
+      "furigana": "来月[らいげつ]ここで音楽会[おんがくかい]が開[ひら]かれるという話[はなし]を聞[き]きました。",
+      "translation_vi": "Tôi nghe chuyện rằng tháng sau sẽ có buổi hòa nhạc tổ chức tại đây.",
+      "translation_en": "I heard that a concert will be held here next month."
+    },
+    {
+      "id": "ja_n4_to_iu_c5",
+      "grammar_point_id": "ja_n4_to_iu",
+      "min_vocab_level": "N4",
+      "furigana": "日本[にほん]には「一期一会[いちごいちえ]」という美[うつく]しい言葉[ことば]があります。",
+      "translation_vi": "Ở Nhật Bản có một cụm từ rất đẹp gọi là Nhất kỳ nhất hội.",
+      "translation_en": "In Japan there is a beautiful expression called ichigo-ichie."
+    },
+    {
+      "id": "ja_n4_ni_yotte_c1",
+      "grammar_point_id": "ja_n4_ni_yotte",
+      "min_vocab_level": "N5",
+      "furigana": "人[ひと]によって好[す]きな食[た]べ物[もの]が違[ちが]います。",
+      "translation_vi": "Tùy từng người mà món ăn yêu thích khác nhau.",
+      "translation_en": "Favorite foods differ depending on the person."
+    },
+    {
+      "id": "ja_n4_ni_yotte_c2",
+      "grammar_point_id": "ja_n4_ni_yotte",
+      "min_vocab_level": "N5",
+      "furigana": "日[ひ]によって仕事[しごと]の終[お]わる時間[じかん]が変[か]わります。",
+      "translation_vi": "Tùy từng ngày mà giờ tan làm thay đổi.",
+      "translation_en": "The time work ends changes depending on the day."
+    },
+    {
+      "id": "ja_n4_ni_yotte_c3",
+      "grammar_point_id": "ja_n4_ni_yotte",
+      "min_vocab_level": "N4",
+      "furigana": "この絵[え]は百年[ひゃくねん]前[まえ]の画家[がか]によって描[えが]かれました。",
+      "translation_vi": "Bức tranh này được vẽ bởi một họa sĩ từ một trăm năm trước.",
+      "translation_en": "This painting was painted by an artist a hundred years ago."
+    },
+    {
+      "id": "ja_n4_ni_yotte_c4",
+      "grammar_point_id": "ja_n4_ni_yotte",
+      "min_vocab_level": "N4",
+      "furigana": "台風[たいふう]によって電車[でんしゃ]の運転[うんてん]が止[と]まりました。",
+      "translation_vi": "Vì cơn bão mà hoạt động của tàu điện đã bị dừng lại.",
+      "translation_en": "Train service stopped due to the typhoon."
+    },
+    {
+      "id": "ja_n4_ni_yotte_c5",
+      "grammar_point_id": "ja_n4_ni_yotte",
+      "min_vocab_level": "N4",
+      "furigana": "地域[ちいき]によってお正月[しょうがつ]の料理[りょうり]が少[すこ]し違[ちが]います。",
+      "translation_vi": "Tùy từng vùng miền mà món ăn ngày Tết hơi khác nhau.",
+      "translation_en": "New Year dishes vary slightly depending on the region."
+    },
+    {
+      "id": "ja_n4_hodo_nai_c1",
+      "grammar_point_id": "ja_n4_hodo_nai",
+      "min_vocab_level": "N5",
+      "furigana": "今日[きょう]は昨日[きのう]ほど寒[さむ]くありません。",
+      "translation_vi": "Hôm nay không lạnh bằng hôm qua.",
+      "translation_en": "Today is not as cold as yesterday."
+    },
+    {
+      "id": "ja_n4_hodo_nai_c2",
+      "grammar_point_id": "ja_n4_hodo_nai",
+      "min_vocab_level": "N5",
+      "furigana": "バスは電車[でんしゃ]ほど速[はや]くないです。",
+      "translation_vi": "Xe buýt không nhanh bằng tàu điện.",
+      "translation_en": "The bus is not as fast as the train."
+    },
+    {
+      "id": "ja_n4_hodo_nai_c3",
+      "grammar_point_id": "ja_n4_hodo_nai",
+      "min_vocab_level": "N4",
+      "furigana": "今回[こんかい]の試験[しけん]は前回[ぜんかい]ほど難[むずか]しくありませんでした。",
+      "translation_vi": "Kỳ thi lần này không khó bằng lần trước.",
+      "translation_en": "This exam was not as difficult as the previous one."
+    },
+    {
+      "id": "ja_n4_hodo_nai_c4",
+      "grammar_point_id": "ja_n4_hodo_nai",
+      "min_vocab_level": "N4",
+      "furigana": "このレストランは駅[えき]の店[みせ]ほど込[こ]んでいません。",
+      "translation_vi": "Nhà hàng này không đông bằng quán ở nhà ga.",
+      "translation_en": "This restaurant is not as crowded as the shop at the station."
+    },
+    {
+      "id": "ja_n4_hodo_nai_c5",
+      "grammar_point_id": "ja_n4_hodo_nai",
+      "min_vocab_level": "N4",
+      "furigana": "小説[しょうせつ]は映画[えいが]ほど短[みじか]い時間[じかん]で終[お]わりません。",
+      "translation_vi": "Tiểu thuyết không đọc xong nhanh bằng xem một bộ phim.",
+      "translation_en": "A novel does not finish in as short a time as a movie."
+    },
+    {
+      "id": "ja_n4_keigo_sonkeigo_c1",
+      "grammar_point_id": "ja_n4_keigo_sonkeigo",
+      "min_vocab_level": "N5",
+      "furigana": "先生[せんせい]はもう教室[きょうしつ]にいらっしゃいます。",
+      "translation_vi": "Thầy giáo đã có mặt ở lớp học rồi ạ.",
+      "translation_en": "The teacher is already in the classroom."
+    },
+    {
+      "id": "ja_n4_keigo_sonkeigo_c2",
+      "grammar_point_id": "ja_n4_keigo_sonkeigo",
+      "min_vocab_level": "N5",
+      "furigana": "田中[たなか]先生[せんせい]が親切[しんせつ]に道[みち]を教[おし]えてくださいました。",
+      "translation_vi": "Thầy Tanaka đã tận tình chỉ đường cho tôi.",
+      "translation_en": "Professor Tanaka kindly showed me the way."
+    },
+    {
+      "id": "ja_n4_keigo_sonkeigo_c3",
+      "grammar_point_id": "ja_n4_keigo_sonkeigo",
+      "min_vocab_level": "N4",
+      "furigana": "社長[しゃちょう]は明日[あした]大阪[おおさか]へいらっしゃる予定[よてい]です。",
+      "translation_vi": "Giám đốc có lịch đi Osaka vào ngày mai ạ.",
+      "translation_en": "The company president is scheduled to go to Osaka tomorrow."
+    },
+    {
+      "id": "ja_n4_keigo_sonkeigo_c4",
+      "grammar_point_id": "ja_n4_keigo_sonkeigo",
+      "min_vocab_level": "N4",
+      "furigana": "先生[せんせい]がおっしゃった言葉[ことば]をノートに書[か]きました。",
+      "translation_vi": "Tôi đã ghi vào sổ lời mà thầy giáo đã nói.",
+      "translation_en": "I wrote down in my notebook the words the teacher said."
+    },
+    {
+      "id": "ja_n4_keigo_sonkeigo_c5",
+      "grammar_point_id": "ja_n4_keigo_sonkeigo",
+      "min_vocab_level": "N4",
+      "furigana": "お客様[きゃくさま]がわざわざお土産[みやげ]をくださいました。",
+      "translation_vi": "Quý khách đã cất công tặng quà lưu niệm cho chúng tôi.",
+      "translation_en": "The guest kindly gave us a souvenir."
+    },
+    {
+      "id": "ja_n4_te_orimasu_c1",
+      "grammar_point_id": "ja_n4_te_orimasu",
+      "min_vocab_level": "N5",
+      "furigana": "私[わたし]は毎日[まいにち]図書館[としょかん]で働[はたら]いております。",
+      "translation_vi": "Tôi đang làm việc tại thư viện mỗi ngày ạ.",
+      "translation_en": "I work at the library every day."
+    },
+    {
+      "id": "ja_n4_te_orimasu_c2",
+      "grammar_point_id": "ja_n4_te_orimasu",
+      "min_vocab_level": "N5",
+      "furigana": "こちらがお飲[の]み物[もの]のメニューでございます。",
+      "translation_vi": "Đây là thực đơn đồ uống ạ.",
+      "translation_en": "Here is the drink menu."
+    },
+    {
+      "id": "ja_n4_te_orimasu_c3",
+      "grammar_point_id": "ja_n4_te_orimasu",
+      "min_vocab_level": "N4",
+      "furigana": "お返事[へんじ]を心[こころ]よりお待[ま]ちしております。",
+      "translation_vi": "Chúng tôi chân thành mong chờ hồi âm của quý khách ạ.",
+      "translation_en": "We sincerely look forward to your reply."
+    },
+    {
+      "id": "ja_n4_te_orimasu_c4",
+      "grammar_point_id": "ja_n4_te_orimasu",
+      "min_vocab_level": "N4",
+      "furigana": "会議[かいぎ]の会場[かいじょう]は三階[さんがい]でございます。",
+      "translation_vi": "Hội trường cuộc họp nằm ở tầng ba ạ.",
+      "translation_en": "The meeting venue is on the third floor."
+    },
+    {
+      "id": "ja_n4_te_orimasu_c5",
+      "grammar_point_id": "ja_n4_te_orimasu",
+      "min_vocab_level": "N4",
+      "furigana": "詳[くわ]しい資料[しりょう]はすでにお送[おく]りしております。",
+      "translation_vi": "Tài liệu chi tiết chúng tôi đã xin phép gửi đi rồi ạ.",
+      "translation_en": "We have already sent you the detailed materials."
+    }
+  ]
+}

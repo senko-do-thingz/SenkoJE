@@ -202,7 +202,7 @@
       "id": "ja_yomu",
       "entry_key": "ja:yomu",
       "word_class": "GODAN",
-      "tags": ["desirable_action", "requestable_action", "careful_request_verb", "study_room_verb"],
+      "tags": ["desirable_action", "requestable_action", "careful_request_verb", "study_room_verb", "keigo_o_verb", "causative_study_verb"],
       "frames": {
         "obj_wo": ["readable"],
         "obj_wo_careful": ["readable"]
@@ -214,7 +214,7 @@
       "id": "ja_kaku",
       "entry_key": "ja:kaku",
       "word_class": "GODAN",
-      "tags": ["desirable_action", "requestable_action", "study_room_verb", "offerable_action"],
+      "tags": ["desirable_action", "requestable_action", "study_room_verb", "offerable_action", "keigo_o_verb", "causative_study_verb"],
       "frames": {
         "obj_wo": ["writable"]
       },
@@ -225,7 +225,7 @@
       "id": "ja_kiku",
       "entry_key": "ja:kiku",
       "word_class": "GODAN",
-      "tags": ["desirable_action", "requestable_action", "careful_request_verb"],
+      "tags": ["desirable_action", "requestable_action", "careful_request_verb", "keigo_o_verb"],
       "frames": {
         "obj_wo": ["audible_music", "audible_speech"],
         "obj_wo_careful": ["audible_speech"]
@@ -320,7 +320,7 @@
       "id": "ja_tetsudau",
       "entry_key": "ja:tetsudau",
       "word_class": "GODAN",
-      "tags": ["desirable_action", "requestable_action", "offerable_action"],
+      "tags": ["desirable_action", "requestable_action", "offerable_action", "humble_o_verb", "favor_verb"],
       "frames": {
         "obj_wo": ["helpable"]
       },
@@ -381,7 +381,7 @@
       "level": "N5",
       "pos": "verb",
       "word_class": "GODAN",
-      "tags": ["desirable_action", "requestable_action", "offerable_action"],
+      "tags": ["desirable_action", "requestable_action", "offerable_action", "favor_verb", "humble_o_verb"],
       "frames": {
         "obj_wo": ["cookable"]
       },
@@ -483,7 +483,7 @@
       "level": "N5",
       "pos": "verb",
       "word_class": "ICHIDAN",
-      "tags": ["desirable_action", "requestable_action", "offerable_action"],
+      "tags": ["desirable_action", "requestable_action", "offerable_action", "favor_verb", "humble_o_verb"],
       "frames": {
         "obj_wo": ["language"]
       },
@@ -524,7 +524,7 @@
       "id": "ja_kasu",
       "entry_key": "ja:jm:1411160",
       "word_class": "GODAN",
-      "tags": ["requestable_action"],
+      "tags": ["requestable_action", "favor_verb", "humble_o_verb"],
       "frames": {
         "obj_wo": ["readable"]
       },
@@ -863,7 +863,7 @@
       "reading": "てがみ",
       "level": "N5",
       "pos": "noun",
-      "tags": ["writable", "readable", "item_with_art"],
+      "tags": ["writable", "readable", "sendable", "item_with_art"],
       "gloss_vi": "một bức thư",
       "gloss_en": "a letter"
     },
@@ -933,7 +933,7 @@
     {
       "id": "ja_tango",
       "entry_key": "ja:tango",
-      "tags": ["study_subject", "writable"],
+      "tags": ["study_subject", "writable", "memorizable"],
       "gloss_vi": "từ vựng",
       "gloss_en": "vocabulary"
     },
@@ -1020,7 +1020,7 @@
       "reading": "パソコン",
       "level": "N5",
       "pos": "noun",
-      "tags": ["item_bare", "item_sg", "buyable", "usable"],
+      "tags": ["item_bare", "item_sg", "buyable", "usable", "fixable"],
       "gloss_vi": "máy tính",
       "gloss_en": "laptop"
     },
@@ -1099,7 +1099,7 @@
       "reading": "じてんしゃ",
       "level": "N5",
       "pos": "noun",
-      "tags": ["vehicle", "transit_slow", "item_sg"],
+      "tags": ["vehicle", "transit_slow", "item_sg", "fixable"],
       "gloss_vi": "xe đạp",
       "gloss_en": "bicycle"
     },
@@ -1195,7 +1195,7 @@
       "reading": "レストラン",
       "level": "N5",
       "pos": "noun",
-      "tags": ["visit_place", "building_place", "nice_place", "leisure_place", "dining_place", "dining_out_place", "place_to"],
+      "tags": ["visit_place", "building_place", "nice_place", "leisure_place", "dining_place", "dining_out_place", "place_to", "bookable"],
       "gloss_vi": "nhà hàng",
       "gloss_en": "the restaurant"
     },
@@ -1874,6 +1874,301 @@
       "tags": ["activity_na_adj"],
       "gloss_vi": "quan trọng",
       "gloss_en": "important"
+    },
+    {
+      "id": "ja_hakobu",
+      "entry_key": null,
+      "surface": "運ぶ",
+      "reading": "はこぶ",
+      "level": "N4",
+      "pos": "verb",
+      "word_class": "GODAN",
+      "tags": ["desirable_action", "requestable_action", "keigo_o_verb", "humble_o_verb", "favor_verb"],
+      "frames": {
+        "obj_wo": ["carryable"]
+      },
+      "gloss_vi": "mang vác",
+      "gloss_en": "carry"
+    },
+    {
+      "id": "ja_okuru",
+      "entry_key": null,
+      "surface": "送る",
+      "reading": "おくる",
+      "level": "N4",
+      "pos": "verb",
+      "word_class": "GODAN",
+      "tags": ["desirable_action", "requestable_action", "keigo_o_verb", "humble_o_verb", "favor_verb"],
+      "frames": {
+        "obj_wo": ["sendable"]
+      },
+      "gloss_vi": "gửi",
+      "gloss_en": "send"
+    },
+    {
+      "id": "ja_naosu",
+      "entry_key": null,
+      "surface": "直す",
+      "reading": "なおす",
+      "level": "N4",
+      "pos": "verb",
+      "word_class": "GODAN",
+      "tags": ["desirable_action", "requestable_action", "favor_verb", "humble_o_verb"],
+      "frames": {
+        "obj_wo": ["fixable"]
+      },
+      "gloss_vi": "sửa",
+      "gloss_en": "fix"
+    },
+    {
+      "id": "ja_homeru",
+      "entry_key": null,
+      "surface": "褒める",
+      "reading": "ほめる",
+      "level": "N4",
+      "pos": "verb",
+      "word_class": "ICHIDAN",
+      "tags": ["passive_person_verb"],
+      "gloss_vi": "khen ngợi",
+      "gloss_en": "praise"
+    },
+    {
+      "id": "ja_yoyaku_suru",
+      "entry_key": null,
+      "surface": "予約する",
+      "reading": "よやくする",
+      "level": "N4",
+      "pos": "verb",
+      "word_class": "SURU",
+      "tags": ["desirable_action", "requestable_action", "prep_verb"],
+      "frames": {
+        "obj_wo": ["bookable"]
+      },
+      "gloss_vi": "đặt trước",
+      "gloss_en": "reserve"
+    },
+    {
+      "id": "ja_setsumei_suru",
+      "entry_key": null,
+      "surface": "説明する",
+      "reading": "せつめいする",
+      "level": "N4",
+      "pos": "verb",
+      "word_class": "SURU",
+      "tags": ["desirable_action", "requestable_action", "favor_verb"],
+      "frames": {
+        "obj_wo": ["research_topic"]
+      },
+      "gloss_vi": "giải thích",
+      "gloss_en": "explain"
+    },
+    {
+      "id": "ja_honyaku_suru",
+      "entry_key": null,
+      "surface": "翻訳する",
+      "reading": "ほんやくする",
+      "level": "N4",
+      "pos": "verb",
+      "word_class": "SURU",
+      "tags": ["desirable_action", "requestable_action", "study_room_verb"],
+      "frames": {
+        "obj_wo": ["readable"]
+      },
+      "gloss_vi": "dịch",
+      "gloss_en": "translate"
+    },
+    {
+      "id": "ja_oboeru",
+      "entry_key": null,
+      "surface": "覚える",
+      "reading": "おぼえる",
+      "level": "N4",
+      "pos": "verb",
+      "word_class": "ICHIDAN",
+      "tags": ["desirable_action", "study_room_verb", "causative_study_verb"],
+      "frames": {
+        "obj_wo": ["memorizable"]
+      },
+      "gloss_vi": "ghi nhớ",
+      "gloss_en": "memorize"
+    },
+    {
+      "id": "ja_shoukai_suru",
+      "entry_key": null,
+      "surface": "紹介する",
+      "reading": "しょうかいする",
+      "level": "N4",
+      "pos": "verb",
+      "word_class": "SURU",
+      "tags": ["desirable_action", "favor_verb"],
+      "frames": {
+        "obj_wo": ["visit_place"]
+      },
+      "gloss_vi": "giới thiệu",
+      "gloss_en": "introduce"
+    },
+    {
+      "id": "ja_todokeru",
+      "entry_key": null,
+      "surface": "届ける",
+      "reading": "とどける",
+      "level": "N4",
+      "pos": "verb",
+      "word_class": "ICHIDAN",
+      "tags": ["requestable_action", "humble_o_verb", "favor_verb"],
+      "frames": {
+        "obj_wo": ["sendable"]
+      },
+      "gloss_vi": "chuyển giao",
+      "gloss_en": "deliver"
+    },
+    {
+      "id": "ja_nimotsu",
+      "entry_key": null,
+      "surface": "荷物",
+      "reading": "にもつ",
+      "level": "N4",
+      "pos": "noun",
+      "tags": ["carryable", "sendable", "item_bare"],
+      "gloss_vi": "hành lý",
+      "gloss_en": "the luggage"
+    },
+    {
+      "id": "ja_shiryou",
+      "entry_key": null,
+      "surface": "資料",
+      "reading": "しりょう",
+      "level": "N4",
+      "pos": "noun",
+      "tags": ["readable", "sendable", "writable"],
+      "gloss_vi": "tài liệu",
+      "gloss_en": "the materials"
+    },
+    {
+      "id": "ja_sakubun",
+      "entry_key": null,
+      "surface": "作文",
+      "reading": "さくぶん",
+      "level": "N4",
+      "pos": "noun",
+      "tags": ["readable", "writable", "fixable"],
+      "gloss_vi": "bài luận",
+      "gloss_en": "the essay"
+    },
+    {
+      "id": "ja_hoteru",
+      "entry_key": null,
+      "surface": "ホテル",
+      "reading": "ホテル",
+      "level": "N4",
+      "pos": "noun",
+      "tags": ["bookable", "visit_place", "building_place"],
+      "gloss_vi": "khách sạn",
+      "gloss_en": "a hotel"
+    },
+    {
+      "id": "ja_seki",
+      "entry_key": null,
+      "surface": "席",
+      "reading": "せき",
+      "level": "N4",
+      "pos": "noun",
+      "tags": ["bookable"],
+      "gloss_vi": "chỗ ngồi",
+      "gloss_en": "a seat"
+    },
+    {
+      "id": "ja_kanji",
+      "entry_key": null,
+      "surface": "漢字",
+      "reading": "かんじ",
+      "level": "N4",
+      "pos": "noun",
+      "tags": ["study_subject", "memorizable", "writable", "readable"],
+      "gloss_vi": "chữ Hán",
+      "gloss_en": "Kanji"
+    },
+    {
+      "id": "ja_keikaku",
+      "entry_key": null,
+      "surface": "計画",
+      "reading": "けいかく",
+      "level": "N4",
+      "pos": "noun",
+      "tags": ["research_topic", "writable"],
+      "gloss_vi": "kế hoạch",
+      "gloss_en": "the plan"
+    },
+    {
+      "id": "ja_keiken",
+      "entry_key": null,
+      "surface": "経験",
+      "reading": "けいけん",
+      "level": "N4",
+      "pos": "noun",
+      "tags": ["research_topic"],
+      "gloss_vi": "kinh nghiệm",
+      "gloss_en": "experience"
+    },
+    {
+      "id": "ja_subarashii",
+      "entry_key": null,
+      "surface": "素晴らしい",
+      "reading": "すばらしい",
+      "level": "N4",
+      "pos": "i_adjective",
+      "word_class": "I_ADJECTIVE",
+      "tags": ["thing_i_adj", "place_i_adj", "activity_i_adj"],
+      "gloss_vi": "tuyệt vời",
+      "gloss_en": "wonderful"
+    },
+    {
+      "id": "ja_mezurashii",
+      "entry_key": null,
+      "surface": "珍しい",
+      "reading": "めずらしい",
+      "level": "N4",
+      "pos": "i_adjective",
+      "word_class": "I_ADJECTIVE",
+      "tags": ["thing_i_adj", "food_i_adj"],
+      "gloss_vi": "hiếm có",
+      "gloss_en": "rare"
+    },
+    {
+      "id": "ja_kuwashii",
+      "entry_key": null,
+      "surface": "詳しい",
+      "reading": "くわしい",
+      "level": "N4",
+      "pos": "i_adjective",
+      "word_class": "I_ADJECTIVE",
+      "tags": ["activity_i_adj"],
+      "gloss_vi": "chi tiết",
+      "gloss_en": "detailed"
+    },
+    {
+      "id": "ja_taisetsu",
+      "entry_key": null,
+      "surface": "大切",
+      "reading": "たいせつ",
+      "level": "N4",
+      "pos": "na_adjective",
+      "word_class": "NA_ADJECTIVE",
+      "tags": ["activity_na_adj"],
+      "gloss_vi": "quan trọng",
+      "gloss_en": "important"
+    },
+    {
+      "id": "ja_jiyuu",
+      "entry_key": null,
+      "surface": "自由",
+      "reading": "じゆう",
+      "level": "N4",
+      "pos": "na_adjective",
+      "word_class": "NA_ADJECTIVE",
+      "tags": ["place_na_adj", "activity_na_adj"],
+      "gloss_vi": "tự do",
+      "gloss_en": "free"
     }
   ]
 }

@@ -1,0 +1,1165 @@
+{
+  "version": "1.0.0",
+  "language": "EN",
+  "templates": [
+    {
+      "id": "en_a1_present_simple_bare_habit",
+      "grammar_point_id": "en_a1_present_simple",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["trans_bare"], "requires_frame_role": "obj_bare", "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_bare" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "TIME", "pos": "time_phrase", "required_tags": ["habit_time"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} {VERB} {OBJ} {TIME}.",
+      "translation_en": "{SUBJ} {VERB} {OBJ} {TIME}."
+    },
+    {
+      "id": "en_a1_present_simple_count_habit",
+      "grammar_point_id": "en_a1_present_simple",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["trans_count"], "requires_frame_role": "obj_count", "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_count", "english_form": "ARTICLE_INDEFINITE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "TIME", "pos": "time_phrase", "required_tags": ["habit_time"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} {VERB} một {OBJ} {TIME}.",
+      "translation_en": "{SUBJ} {VERB} {OBJ} {TIME}."
+    },
+    {
+      "id": "en_a1_present_simple_negative",
+      "grammar_point_id": "en_a1_present_simple",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "AUX", "pos": "auxiliary", "required_tags": ["aux_do"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " not " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["trans_bare"], "requires_frame_role": "obj_bare", "english_form": "BASE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_bare" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "TIME", "pos": "time_phrase", "required_tags": ["habit_time"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} không {VERB} {OBJ} {TIME}.",
+      "translation_en": "{SUBJ} {AUX} not {VERB} {OBJ} {TIME}."
+    },
+    {
+      "id": "en_a1_verb_to_be_occupation",
+      "grammar_point_id": "en_a1_verb_to_be",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "BE", "pos": "auxiliary", "required_tags": ["aux_be"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OCC", "pos": "noun", "required_tags": ["occupation"], "english_form": "ARTICLE_INDEFINITE" },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} là một {OCC}.",
+      "translation_en": "{SUBJ} {BE} {OCC}."
+    },
+    {
+      "id": "en_a1_verb_to_be_adjective",
+      "grammar_point_id": "en_a1_verb_to_be",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "BE", "pos": "auxiliary", "required_tags": ["aux_be"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " very " },
+        { "type": "slot", "name": "ADJ", "pos": "adjective", "required_tags": ["person_adj"] },
+        { "type": "literal", "text": " today." }
+      ],
+      "translation_vi": "Hôm nay {SUBJ} rất {ADJ}.",
+      "translation_en": "{SUBJ} {BE} very {ADJ} today."
+    },
+    {
+      "id": "en_a1_verb_to_be_location",
+      "grammar_point_id": "en_a1_verb_to_be",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "BE", "pos": "auxiliary", "required_tags": ["aux_be"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " at the " },
+        { "type": "slot", "name": "PLACE", "pos": "noun", "required_tags": ["place_indef"] },
+        { "type": "literal", "text": " right now." }
+      ],
+      "translation_vi": "Bây giờ {SUBJ} đang ở {PLACE}.",
+      "translation_en": "{SUBJ} {BE} at the {PLACE} right now."
+    },
+    {
+      "id": "en_a1_present_continuous_bare",
+      "grammar_point_id": "en_a1_present_continuous",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "BE", "pos": "auxiliary", "required_tags": ["aux_be"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["trans_bare"], "requires_frame_role": "obj_bare", "english_form": "PRESENT_PARTICIPLE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_bare" },
+        { "type": "literal", "text": " right now." }
+      ],
+      "translation_vi": "Bây giờ {SUBJ} đang {VERB} {OBJ}.",
+      "translation_en": "{SUBJ} {BE} {VERB} {OBJ} right now."
+    },
+    {
+      "id": "en_a1_present_continuous_count",
+      "grammar_point_id": "en_a1_present_continuous",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "BE", "pos": "auxiliary", "required_tags": ["aux_be"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["trans_count"], "requires_frame_role": "obj_count", "english_form": "PRESENT_PARTICIPLE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_count", "english_form": "ARTICLE_INDEFINITE" },
+        { "type": "literal", "text": " right now." }
+      ],
+      "translation_vi": "Bây giờ {SUBJ} đang {VERB} một {OBJ}.",
+      "translation_en": "{SUBJ} {BE} {VERB} {OBJ} right now."
+    },
+    {
+      "id": "en_a1_present_continuous_place",
+      "grammar_point_id": "en_a1_present_continuous",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "BE", "pos": "auxiliary", "required_tags": ["aux_be"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["in_place_verb"], "english_form": "PRESENT_PARTICIPLE" },
+        { "type": "literal", "text": " at the " },
+        { "type": "slot", "name": "PLACE", "pos": "noun", "required_tags": ["place_indef"] },
+        { "type": "literal", "text": " right now." }
+      ],
+      "translation_vi": "Bây giờ {SUBJ} đang {VERB} ở {PLACE}.",
+      "translation_en": "{SUBJ} {BE} {VERB} at the {PLACE} right now."
+    },
+    {
+      "id": "en_a1_articles_indefinite_bag",
+      "grammar_point_id": "en_a1_articles_a_an_the",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "HAVE", "pos": "auxiliary", "required_tags": ["aux_have"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["bag_item"], "english_form": "ARTICLE_INDEFINITE" },
+        { "type": "literal", "text": " in the bag." }
+      ],
+      "translation_vi": "{SUBJ} có một {ITEM} ở trong túi.",
+      "translation_en": "{SUBJ} {HAVE} {ITEM} in the bag."
+    },
+    {
+      "id": "en_a1_articles_indefinite_place",
+      "grammar_point_id": "en_a1_articles_a_an_the",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["visit_verb"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "PLACE", "pos": "noun", "required_tags": ["place_indef"], "english_form": "ARTICLE_INDEFINITE" },
+        { "type": "literal", "text": " near the station." }
+      ],
+      "translation_vi": "{SUBJ} {VERB} một {PLACE} gần nhà ga.",
+      "translation_en": "{SUBJ} {VERB} {PLACE} near the station."
+    },
+    {
+      "id": "en_a1_articles_definite_the",
+      "grammar_point_id": "en_a1_articles_a_an_the",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "The " },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["tabletop_item"] },
+        { "type": "literal", "text": " on the " },
+        { "type": "slot", "name": "FURN", "pos": "noun", "required_tags": ["furniture"] },
+        { "type": "literal", "text": " is " },
+        { "type": "slot", "name": "ADJ", "pos": "adjective", "required_tags": ["thing_adj"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{ITEM} ở trên {FURN} thì {ADJ}.",
+      "translation_en": "The {ITEM} on the {FURN} is {ADJ}."
+    },
+    {
+      "id": "en_a1_articles_an_hour",
+      "grammar_point_id": "en_a1_articles_a_an_the",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["study_duration_verb"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " for " },
+        { "type": "slot", "name": "DUR", "pos": "noun", "required_tags": ["duration_hour"], "english_form": "ARTICLE_INDEFINITE" },
+        { "type": "literal", "text": " every evening." }
+      ],
+      "translation_vi": "Mỗi tối {SUBJ} {VERB} trong một {DUR}.",
+      "translation_en": "{SUBJ} {VERB} for {DUR} every evening."
+    },
+    {
+      "id": "en_a1_there_is_singular",
+      "grammar_point_id": "en_a1_there_is_are",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "There is " },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["tabletop_item"], "english_form": "ARTICLE_INDEFINITE" },
+        { "type": "literal", "text": " on the " },
+        { "type": "slot", "name": "FURN", "pos": "noun", "required_tags": ["furniture"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "Có một {ITEM} ở trên {FURN}.",
+      "translation_en": "There is {ITEM} on the {FURN}."
+    },
+    {
+      "id": "en_a1_there_are_plural",
+      "grammar_point_id": "en_a1_there_is_are",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "There are two " },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["tabletop_item"], "english_form": "PLURAL" },
+        { "type": "literal", "text": " on the " },
+        { "type": "slot", "name": "FURN", "pos": "noun", "required_tags": ["furniture"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "Có hai {ITEM} ở trên {FURN}.",
+      "translation_en": "There are two {ITEM} on the {FURN}."
+    },
+    {
+      "id": "en_a1_there_is_uncountable",
+      "grammar_point_id": "en_a1_there_is_are",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "There is some " },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["uncountable_food_drink"] },
+        { "type": "literal", "text": " on the table." }
+      ],
+      "translation_vi": "Có một ít {ITEM} ở trên bàn.",
+      "translation_en": "There is some {ITEM} on the table."
+    },
+    {
+      "id": "en_a1_can_ability_bare",
+      "grammar_point_id": "en_a1_can_ability",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " can " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["ability_bare"], "requires_frame_role": "obj_bare", "english_form": "BASE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_bare" },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} có thể {VERB} {OBJ}.",
+      "translation_en": "{SUBJ} can {VERB} {OBJ}."
+    },
+    {
+      "id": "en_a1_can_ability_count",
+      "grammar_point_id": "en_a1_can_ability",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " can " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["ability_count"], "requires_frame_role": "obj_count", "english_form": "BASE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_count", "english_form": "ARTICLE_INDEFINITE" },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} có thể {VERB} một {OBJ}.",
+      "translation_en": "{SUBJ} can {VERB} {OBJ}."
+    },
+    {
+      "id": "en_a1_can_request_question",
+      "grammar_point_id": "en_a1_can_ability",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "Can I " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["req_count"], "requires_frame_role": "obj_count", "english_form": "BASE" },
+        { "type": "literal", "text": " the " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_count" },
+        { "type": "literal", "text": "?" }
+      ],
+      "translation_vi": "Tôi có thể {VERB} {OBJ} được không?",
+      "translation_en": "Can I {VERB} the {OBJ}?"
+    },
+    {
+      "id": "en_a1_prep_time_at_on",
+      "grammar_point_id": "en_a1_prepositions_in_on_at",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["trans_bare"], "requires_frame_role": "obj_bare", "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_bare" },
+        { "type": "literal", "text": " at " },
+        { "type": "slot", "name": "CLOCK", "pos": "time_phrase", "required_tags": ["clock_time"] },
+        { "type": "literal", "text": " on " },
+        { "type": "slot", "name": "DAY", "pos": "time_phrase", "required_tags": ["weekday"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} {VERB} {OBJ} lúc {CLOCK} vào {DAY}.",
+      "translation_en": "{SUBJ} {VERB} {OBJ} at {CLOCK} on {DAY}."
+    },
+    {
+      "id": "en_a1_prep_time_in",
+      "grammar_point_id": "en_a1_prepositions_in_on_at",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["trans_bare"], "requires_frame_role": "obj_bare", "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_bare" },
+        { "type": "literal", "text": " in " },
+        { "type": "slot", "name": "PERIOD", "pos": "time_phrase", "required_tags": ["in_time"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} {VERB} {OBJ} vào {PERIOD}.",
+      "translation_en": "{SUBJ} {VERB} {OBJ} in {PERIOD}."
+    },
+    {
+      "id": "en_a1_prep_time_at_night",
+      "grammar_point_id": "en_a1_prepositions_in_on_at",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["trans_count"], "requires_frame_role": "obj_count", "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_count", "english_form": "ARTICLE_INDEFINITE" },
+        { "type": "literal", "text": " at night." }
+      ],
+      "translation_vi": "{SUBJ} {VERB} một {OBJ} vào ban đêm.",
+      "translation_en": "{SUBJ} {VERB} {OBJ} at night."
+    },
+    {
+      "id": "en_a1_wh_what",
+      "grammar_point_id": "en_a1_wh_questions",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "What " },
+        { "type": "slot", "name": "AUX", "pos": "auxiliary", "required_tags": ["aux_do"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["question_subj"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["wh_bare_verb"], "english_form": "BASE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "TIME", "pos": "time_phrase", "required_tags": ["habit_time"] },
+        { "type": "literal", "text": "?" }
+      ],
+      "translation_vi": "{SUBJ} {VERB} gì {TIME}?",
+      "translation_en": "What {AUX} {SUBJ} {VERB} {TIME}?"
+    },
+    {
+      "id": "en_a1_wh_where",
+      "grammar_point_id": "en_a1_wh_questions",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "Where " },
+        { "type": "slot", "name": "AUX", "pos": "auxiliary", "required_tags": ["aux_do"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["question_subj"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["where_verb"], "english_form": "BASE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "TIME", "pos": "time_phrase", "required_tags": ["habit_time"] },
+        { "type": "literal", "text": "?" }
+      ],
+      "translation_vi": "{SUBJ} {VERB} ở đâu {TIME}?",
+      "translation_en": "Where {AUX} {SUBJ} {VERB} {TIME}?"
+    },
+    {
+      "id": "en_a1_wh_when",
+      "grammar_point_id": "en_a1_wh_questions",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "When " },
+        { "type": "slot", "name": "AUX", "pos": "auxiliary", "required_tags": ["aux_do"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["question_subj"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["trans_bare"], "requires_frame_role": "obj_bare", "english_form": "BASE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_bare" },
+        { "type": "literal", "text": "?" }
+      ],
+      "translation_vi": "Khi nào {SUBJ} {VERB} {OBJ}?",
+      "translation_en": "When {AUX} {SUBJ} {VERB} {OBJ}?"
+    },
+    {
+      "id": "en_a1_pronouns_1p_to_3p",
+      "grammar_point_id": "en_a1_subject_object_pronouns",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_1p"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["interact_verb"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "pronoun", "required_tags": ["obj_3p"] },
+        { "type": "literal", "text": " on " },
+        { "type": "slot", "name": "DAY", "pos": "time_phrase", "required_tags": ["weekday"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} {VERB} {OBJ} vào {DAY}.",
+      "translation_en": "{SUBJ} {VERB} {OBJ} on {DAY}."
+    },
+    {
+      "id": "en_a1_pronouns_3p_to_1p",
+      "grammar_point_id": "en_a1_subject_object_pronouns",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_3p"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["interact_verb"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "pronoun", "required_tags": ["obj_1p"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "TIME", "pos": "time_phrase", "required_tags": ["habit_time"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} {VERB} {OBJ} {TIME}.",
+      "translation_en": "{SUBJ} {VERB} {OBJ} {TIME}."
+    },
+    {
+      "id": "en_a1_pronouns_after_preposition",
+      "grammar_point_id": "en_a1_subject_object_pronouns",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "Please send the " },
+        { "type": "slot", "name": "DOC", "pos": "noun", "required_tags": ["doc_item"] },
+        { "type": "literal", "text": " to " },
+        { "type": "slot", "name": "OBJ", "pos": "pronoun", "required_tags": ["obj_pronoun"] },
+        { "type": "literal", "text": " today." }
+      ],
+      "translation_vi": "Hôm nay vui lòng gửi {DOC} cho {OBJ}.",
+      "translation_en": "Please send the {DOC} to {OBJ} today."
+    },
+    {
+      "id": "en_a1_possessive_adj_on_furniture",
+      "grammar_point_id": "en_a1_possessive_adjectives",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "POSS", "pos": "determiner", "required_tags": ["poss_adj"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["tabletop_item"] },
+        { "type": "literal", "text": " is on the " },
+        { "type": "slot", "name": "FURN", "pos": "noun", "required_tags": ["furniture"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{ITEM} {POSS} đang ở trên {FURN}.",
+      "translation_en": "{POSS} {ITEM} is on the {FURN}."
+    },
+    {
+      "id": "en_a1_possessive_adj_family_place",
+      "grammar_point_id": "en_a1_possessive_adjectives",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "POSS", "pos": "determiner", "required_tags": ["poss_adj"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "FAM", "pos": "noun", "required_tags": ["family_member"] },
+        { "type": "literal", "text": " works at the " },
+        { "type": "slot", "name": "PLACE", "pos": "noun", "required_tags": ["workplace"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{FAM} {POSS} làm việc tại {PLACE}.",
+      "translation_en": "{POSS} {FAM} works at the {PLACE}."
+    },
+    {
+      "id": "en_a1_possessive_adj_description",
+      "grammar_point_id": "en_a1_possessive_adjectives",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "POSS", "pos": "determiner", "required_tags": ["poss_adj"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["owned_item"] },
+        { "type": "literal", "text": " is very " },
+        { "type": "slot", "name": "ADJ", "pos": "adjective", "required_tags": ["thing_adj"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{ITEM} {POSS} rất {ADJ}.",
+      "translation_en": "{POSS} {ITEM} is very {ADJ}."
+    },
+    {
+      "id": "en_a1_possessive_s_singular",
+      "grammar_point_id": "en_a1_possessive_s",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "That is my " },
+        { "type": "slot", "name": "OWNER", "pos": "noun", "required_tags": ["person_owner"] },
+        { "type": "literal", "text": "'s " },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["owned_item"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "Kia là {ITEM} của {OWNER} tôi.",
+      "translation_en": "That is my {OWNER}'s {ITEM}."
+    },
+    {
+      "id": "en_a1_possessive_s_described",
+      "grammar_point_id": "en_a1_possessive_s",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "My " },
+        { "type": "slot", "name": "OWNER", "pos": "noun", "required_tags": ["person_owner"] },
+        { "type": "literal", "text": "'s " },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["owned_item"] },
+        { "type": "literal", "text": " is very " },
+        { "type": "slot", "name": "ADJ", "pos": "adjective", "required_tags": ["thing_adj"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{ITEM} của {OWNER} tôi rất {ADJ}.",
+      "translation_en": "My {OWNER}'s {ITEM} is very {ADJ}."
+    },
+    {
+      "id": "en_a1_possessive_s_plural_parents",
+      "grammar_point_id": "en_a1_possessive_s",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "My parents' " },
+        { "type": "slot", "name": "PLACE", "pos": "noun", "required_tags": ["place_owned"] },
+        { "type": "literal", "text": " is very " },
+        { "type": "slot", "name": "ADJ", "pos": "adjective", "required_tags": ["thing_adj"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{PLACE} của bố mẹ tôi rất {ADJ}.",
+      "translation_en": "My parents' {PLACE} is very {ADJ}."
+    },
+    {
+      "id": "en_a1_demonstratives_singular",
+      "grammar_point_id": "en_a1_demonstratives_this_that",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "DEM", "pos": "determiner", "required_tags": ["dem_sg"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["owned_item"] },
+        { "type": "literal", "text": " is very " },
+        { "type": "slot", "name": "ADJ", "pos": "adjective", "required_tags": ["thing_adj"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{ITEM} {DEM} rất {ADJ}.",
+      "translation_en": "{DEM} {ITEM} is very {ADJ}."
+    },
+    {
+      "id": "en_a1_demonstratives_plural",
+      "grammar_point_id": "en_a1_demonstratives_this_that",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "DEM", "pos": "determiner", "required_tags": ["dem_pl"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["owned_item"], "english_form": "PLURAL" },
+        { "type": "literal", "text": " are very " },
+        { "type": "slot", "name": "ADJ", "pos": "adjective", "required_tags": ["thing_adj"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "Những {ITEM} {DEM} rất {ADJ}.",
+      "translation_en": "{DEM} {ITEM} are very {ADJ}."
+    },
+    {
+      "id": "en_a1_demonstratives_pronoun",
+      "grammar_point_id": "en_a1_demonstratives_this_that",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "DEM", "pos": "determiner", "required_tags": ["dem_sg"] },
+        { "type": "literal", "text": " is my " },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["owned_item"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "Cái {DEM} là {ITEM} của tôi.",
+      "translation_en": "{DEM} is my {ITEM}."
+    },
+    {
+      "id": "en_a1_plural_nouns_people",
+      "grammar_point_id": "en_a1_plural_nouns",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "Many " },
+        { "type": "slot", "name": "PEOPLE", "pos": "noun", "required_tags": ["people_plural"], "english_form": "PLURAL" },
+        { "type": "literal", "text": " visit this " },
+        { "type": "slot", "name": "PLACE", "pos": "noun", "required_tags": ["place_indef"] },
+        { "type": "literal", "text": " on weekends." }
+      ],
+      "translation_vi": "Nhiều {PEOPLE} ghé thăm {PLACE} này vào cuối tuần.",
+      "translation_en": "Many {PEOPLE} visit this {PLACE} on weekends."
+    },
+    {
+      "id": "en_a1_plural_nouns_vehicles",
+      "grammar_point_id": "en_a1_plural_nouns",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "Two " },
+        { "type": "slot", "name": "VEH", "pos": "noun", "required_tags": ["vehicle"], "english_form": "PLURAL" },
+        { "type": "literal", "text": " stop near the " },
+        { "type": "slot", "name": "PLACE", "pos": "noun", "required_tags": ["place_indef"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "Hai {VEH} dừng gần {PLACE}.",
+      "translation_en": "Two {VEH} stop near the {PLACE}."
+    },
+    {
+      "id": "en_a1_plural_nouns_geo",
+      "grammar_point_id": "en_a1_plural_nouns",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["visit_verb"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " three " },
+        { "type": "slot", "name": "GEO", "pos": "noun", "required_tags": ["geo_plural"], "english_form": "PLURAL" },
+        { "type": "literal", "text": " every year." }
+      ],
+      "translation_vi": "Mỗi năm {SUBJ} {VERB} ba {GEO}.",
+      "translation_en": "{SUBJ} {VERB} three {GEO} every year."
+    },
+    {
+      "id": "en_a1_have_singular",
+      "grammar_point_id": "en_a1_have_have_got",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "HAVE", "pos": "auxiliary", "required_tags": ["aux_have"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["owned_item"], "english_form": "ARTICLE_INDEFINITE" },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} có một {ITEM}.",
+      "translation_en": "{SUBJ} {HAVE} {ITEM}."
+    },
+    {
+      "id": "en_a1_have_plural",
+      "grammar_point_id": "en_a1_have_have_got",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "HAVE", "pos": "auxiliary", "required_tags": ["aux_have"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " two " },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["owned_item"], "english_form": "PLURAL" },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} có hai {ITEM}.",
+      "translation_en": "{SUBJ} {HAVE} two {ITEM}."
+    },
+    {
+      "id": "en_a1_have_negative",
+      "grammar_point_id": "en_a1_have_have_got",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "AUX", "pos": "auxiliary", "required_tags": ["aux_do"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " not have " },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["owned_item"], "english_form": "ARTICLE_INDEFINITE" },
+        { "type": "literal", "text": " right now." }
+      ],
+      "translation_vi": "Hiện tại {SUBJ} không có một {ITEM} nào.",
+      "translation_en": "{SUBJ} {AUX} not have {ITEM} right now."
+    },
+    {
+      "id": "en_a1_yes_no_do_bare",
+      "grammar_point_id": "en_a1_yes_no_questions",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "AUX", "pos": "auxiliary", "required_tags": ["aux_do"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["question_subj"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["trans_bare"], "requires_frame_role": "obj_bare", "english_form": "BASE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_bare" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "TIME", "pos": "time_phrase", "required_tags": ["habit_time"] },
+        { "type": "literal", "text": "?" }
+      ],
+      "translation_vi": "{SUBJ} có {VERB} {OBJ} {TIME} không?",
+      "translation_en": "{AUX} {SUBJ} {VERB} {OBJ} {TIME}?"
+    },
+    {
+      "id": "en_a1_yes_no_be_adj",
+      "grammar_point_id": "en_a1_yes_no_questions",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "BE", "pos": "auxiliary", "required_tags": ["aux_be"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["question_subj"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "ADJ", "pos": "adjective", "required_tags": ["person_adj"] },
+        { "type": "literal", "text": " today?" }
+      ],
+      "translation_vi": "Hôm nay {SUBJ} có {ADJ} không?",
+      "translation_en": "{BE} {SUBJ} {ADJ} today?"
+    },
+    {
+      "id": "en_a1_yes_no_be_occ",
+      "grammar_point_id": "en_a1_yes_no_questions",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "BE", "pos": "auxiliary", "required_tags": ["aux_be"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["question_subj"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OCC", "pos": "noun", "required_tags": ["occupation"], "english_form": "ARTICLE_INDEFINITE" },
+        { "type": "literal", "text": "?" }
+      ],
+      "translation_vi": "{SUBJ} có phải là một {OCC} không?",
+      "translation_en": "{BE} {SUBJ} {OCC}?"
+    },
+    {
+      "id": "en_a1_past_be_adjective",
+      "grammar_point_id": "en_a1_past_simple_be",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "BE", "pos": "auxiliary", "required_tags": ["aux_be"], "english_form": "PAST_BE_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " very " },
+        { "type": "slot", "name": "ADJ", "pos": "adjective", "required_tags": ["person_adj"] },
+        { "type": "literal", "text": " yesterday." }
+      ],
+      "translation_vi": "Hôm qua {SUBJ} đã rất {ADJ}.",
+      "translation_en": "{SUBJ} {BE} very {ADJ} yesterday."
+    },
+    {
+      "id": "en_a1_past_be_location",
+      "grammar_point_id": "en_a1_past_simple_be",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "BE", "pos": "auxiliary", "required_tags": ["aux_be"], "english_form": "PAST_BE_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " at the " },
+        { "type": "slot", "name": "PLACE", "pos": "noun", "required_tags": ["place_indef"] },
+        { "type": "literal", "text": " last weekend." }
+      ],
+      "translation_vi": "Cuối tuần trước {SUBJ} đã ở {PLACE}.",
+      "translation_en": "{SUBJ} {BE} at the {PLACE} last weekend."
+    },
+    {
+      "id": "en_a1_past_be_question",
+      "grammar_point_id": "en_a1_past_simple_be",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "BE", "pos": "auxiliary", "required_tags": ["aux_be"], "english_form": "PAST_BE_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["question_subj"] },
+        { "type": "literal", "text": " at the " },
+        { "type": "slot", "name": "PLACE", "pos": "noun", "required_tags": ["place_indef"] },
+        { "type": "literal", "text": " yesterday?" }
+      ],
+      "translation_vi": "Hôm qua {SUBJ} có ở {PLACE} không?",
+      "translation_en": "{BE} {SUBJ} at the {PLACE} yesterday?"
+    },
+    {
+      "id": "en_a1_imperatives_please",
+      "grammar_point_id": "en_a1_imperatives",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "Please " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["imp_count"], "requires_frame_role": "obj_count", "english_form": "BASE" },
+        { "type": "literal", "text": " the " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_count" },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "Vui lòng {VERB} {OBJ}.",
+      "translation_en": "Please {VERB} the {OBJ}."
+    },
+    {
+      "id": "en_a1_imperatives_dont_forget",
+      "grammar_point_id": "en_a1_imperatives",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "Don't forget to " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["imp_count"], "requires_frame_role": "obj_count", "english_form": "BASE" },
+        { "type": "literal", "text": " the " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_count" },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "Đừng quên {VERB} {OBJ}.",
+      "translation_en": "Don't forget to {VERB} the {OBJ}."
+    },
+    {
+      "id": "en_a1_imperatives_direct_polite",
+      "grammar_point_id": "en_a1_imperatives",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["imp_count"], "requires_frame_role": "obj_count", "english_form": "BASE" },
+        { "type": "literal", "text": " the " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_count" },
+        { "type": "literal", "text": ", please." }
+      ],
+      "translation_vi": "Hãy {VERB} {OBJ}, làm ơn.",
+      "translation_en": "{VERB} the {OBJ}, please."
+    },
+    {
+      "id": "en_a1_frequency_before_verb",
+      "grammar_point_id": "en_a1_adverbs_of_frequency",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "FREQ", "pos": "adverb", "required_tags": ["freq_adv"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["trans_bare"], "requires_frame_role": "obj_bare", "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_bare" },
+        { "type": "literal", "text": " in the morning." }
+      ],
+      "translation_vi": "{SUBJ} {FREQ} {VERB} {OBJ} vào buổi sáng.",
+      "translation_en": "{SUBJ} {FREQ} {VERB} {OBJ} in the morning."
+    },
+    {
+      "id": "en_a1_frequency_after_be_adj",
+      "grammar_point_id": "en_a1_adverbs_of_frequency",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "BE", "pos": "auxiliary", "required_tags": ["aux_be"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "FREQ", "pos": "adverb", "required_tags": ["freq_adv"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "ADJ", "pos": "adjective", "required_tags": ["person_adj"] },
+        { "type": "literal", "text": " in class." }
+      ],
+      "translation_vi": "Trong lớp {SUBJ} {FREQ} {ADJ}.",
+      "translation_en": "{SUBJ} {BE} {FREQ} {ADJ} in class."
+    },
+    {
+      "id": "en_a1_frequency_after_be_place",
+      "grammar_point_id": "en_a1_adverbs_of_frequency",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "BE", "pos": "auxiliary", "required_tags": ["aux_be"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "FREQ", "pos": "adverb", "required_tags": ["freq_adv"] },
+        { "type": "literal", "text": " at the " },
+        { "type": "slot", "name": "PLACE", "pos": "noun", "required_tags": ["place_indef"] },
+        { "type": "literal", "text": " on weekends." }
+      ],
+      "translation_vi": "Vào cuối tuần {SUBJ} {FREQ} có mặt ở {PLACE}.",
+      "translation_en": "{SUBJ} {BE} {FREQ} at the {PLACE} on weekends."
+    },
+    {
+      "id": "en_a1_prep_place_item_furniture",
+      "grammar_point_id": "en_a1_prepositions_of_place",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "The " },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["tabletop_item"] },
+        { "type": "literal", "text": " is " },
+        { "type": "slot", "name": "PREP", "pos": "preposition", "required_tags": ["prep_place_surface"] },
+        { "type": "literal", "text": " the " },
+        { "type": "slot", "name": "FURN", "pos": "noun", "required_tags": ["furniture"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{ITEM} {PREP} {FURN}.",
+      "translation_en": "The {ITEM} is {PREP} the {FURN}."
+    },
+    {
+      "id": "en_a1_prep_place_pet",
+      "grammar_point_id": "en_a1_prepositions_of_place",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "The " },
+        { "type": "slot", "name": "PET", "pos": "noun", "required_tags": ["pet"] },
+        { "type": "literal", "text": " is sleeping " },
+        { "type": "slot", "name": "PREP", "pos": "preposition", "required_tags": ["prep_place_pet"] },
+        { "type": "literal", "text": " the " },
+        { "type": "slot", "name": "FURN", "pos": "noun", "required_tags": ["furniture"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{PET} đang ngủ {PREP} {FURN}.",
+      "translation_en": "The {PET} is sleeping {PREP} the {FURN}."
+    },
+    {
+      "id": "en_a1_prep_place_buildings",
+      "grammar_point_id": "en_a1_prepositions_of_place",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "The " },
+        { "type": "slot", "name": "PLACE1", "pos": "noun", "required_tags": ["place_group_a"] },
+        { "type": "literal", "text": " is next to the " },
+        { "type": "slot", "name": "PLACE2", "pos": "noun", "required_tags": ["place_group_b"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{PLACE1} nằm ngay bên cạnh {PLACE2}.",
+      "translation_en": "The {PLACE1} is next to the {PLACE2}."
+    },
+    {
+      "id": "en_a1_adj_position_before_noun",
+      "grammar_point_id": "en_a1_adjective_position",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "HAVE", "pos": "auxiliary", "required_tags": ["aux_have"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "ADJ", "pos": "adjective", "required_tags": ["thing_adj"], "english_form": "ARTICLE_INDEFINITE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["owned_item"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} có một {ITEM} {ADJ}.",
+      "translation_en": "{SUBJ} {HAVE} {ADJ} {ITEM}."
+    },
+    {
+      "id": "en_a1_adj_position_after_be",
+      "grammar_point_id": "en_a1_adjective_position",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "The " },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["readable_count"] },
+        { "type": "literal", "text": " is very " },
+        { "type": "slot", "name": "ADJ", "pos": "adjective", "required_tags": ["readable_adj"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{ITEM} rất {ADJ}.",
+      "translation_en": "The {ITEM} is very {ADJ}."
+    },
+    {
+      "id": "en_a1_adj_position_plural_noun",
+      "grammar_point_id": "en_a1_adjective_position",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "HAVE", "pos": "auxiliary", "required_tags": ["aux_have"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " two " },
+        { "type": "slot", "name": "ADJ", "pos": "adjective", "required_tags": ["thing_adj"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["owned_item"], "english_form": "PLURAL" },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} có hai {ITEM} {ADJ}.",
+      "translation_en": "{SUBJ} {HAVE} two {ADJ} {ITEM}."
+    },
+    {
+      "id": "en_a1_like_ing_intransitive",
+      "grammar_point_id": "en_a1_like_love_hate_ing",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "PREF", "pos": "verb", "required_tags": ["pref_verb"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "ACT", "pos": "verb", "required_tags": ["gerund_intrans"], "english_form": "PRESENT_PARTICIPLE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "TIME", "pos": "time_phrase", "required_tags": ["habit_time"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} {PREF} {ACT} {TIME}.",
+      "translation_en": "{SUBJ} {PREF} {ACT} {TIME}."
+    },
+    {
+      "id": "en_a1_like_ing_bare_object",
+      "grammar_point_id": "en_a1_like_love_hate_ing",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "PREF", "pos": "verb", "required_tags": ["pref_verb"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "ACT", "pos": "verb", "required_tags": ["trans_bare"], "requires_frame_role": "obj_bare", "english_form": "PRESENT_PARTICIPLE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "ACT", "frame_role": "obj_bare" },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} {PREF} {ACT} {OBJ}.",
+      "translation_en": "{SUBJ} {PREF} {ACT} {OBJ}."
+    },
+    {
+      "id": "en_a1_like_ing_plural_object",
+      "grammar_point_id": "en_a1_like_love_hate_ing",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "PREF", "pos": "verb", "required_tags": ["pref_verb"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "ACT", "pos": "verb", "required_tags": ["trans_count"], "requires_frame_role": "obj_count", "english_form": "PRESENT_PARTICIPLE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "ACT", "frame_role": "obj_count", "english_form": "PLURAL" },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} {PREF} {ACT} các {OBJ}.",
+      "translation_en": "{SUBJ} {PREF} {ACT} {OBJ}."
+    },
+    {
+      "id": "en_a1_would_like_countable",
+      "grammar_point_id": "en_a1_would_like",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["desire_subj"] },
+        { "type": "literal", "text": " would like " },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["orderable_countable"], "english_form": "ARTICLE_INDEFINITE" },
+        { "type": "literal", "text": ", please." }
+      ],
+      "translation_vi": "{SUBJ} muốn một {ITEM}, vui lòng.",
+      "translation_en": "{SUBJ} would like {ITEM}, please."
+    },
+    {
+      "id": "en_a1_would_like_uncountable",
+      "grammar_point_id": "en_a1_would_like",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["desire_subj"] },
+        { "type": "literal", "text": " would like some " },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["uncountable_food_drink"] },
+        { "type": "literal", "text": ", please." }
+      ],
+      "translation_vi": "{SUBJ} muốn một ít {ITEM}, vui lòng.",
+      "translation_en": "{SUBJ} would like some {ITEM}, please."
+    },
+    {
+      "id": "en_a1_would_like_to_verb",
+      "grammar_point_id": "en_a1_would_like",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["desire_subj"] },
+        { "type": "literal", "text": " would like to " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["desire_count"], "requires_frame_role": "obj_count", "english_form": "BASE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_count", "english_form": "ARTICLE_INDEFINITE" },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} muốn {VERB} một {OBJ}.",
+      "translation_en": "{SUBJ} would like to {VERB} {OBJ}."
+    },
+    {
+      "id": "en_a1_conjunctions_and",
+      "grammar_point_id": "en_a1_basic_conjunctions",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "HAVE", "pos": "auxiliary", "required_tags": ["aux_have"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "ITEM1", "pos": "noun", "required_tags": ["item_group_a"], "english_form": "ARTICLE_INDEFINITE" },
+        { "type": "literal", "text": " and " },
+        { "type": "slot", "name": "ITEM2", "pos": "noun", "required_tags": ["item_group_b"], "english_form": "ARTICLE_INDEFINITE" },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} có một {ITEM1} và một {ITEM2}.",
+      "translation_en": "{SUBJ} {HAVE} {ITEM1} and {ITEM2}."
+    },
+    {
+      "id": "en_a1_conjunctions_but",
+      "grammar_point_id": "en_a1_basic_conjunctions",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "The " },
+        { "type": "slot", "name": "PLACE", "pos": "noun", "required_tags": ["place_indef"] },
+        { "type": "literal", "text": " is " },
+        { "type": "slot", "name": "ADJ1", "pos": "adjective", "required_tags": ["place_contrast_a"] },
+        { "type": "literal", "text": ", but it is very " },
+        { "type": "slot", "name": "ADJ2", "pos": "adjective", "required_tags": ["place_pos_adj"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{PLACE} thì {ADJ1}, nhưng rất {ADJ2}.",
+      "translation_en": "The {PLACE} is {ADJ1}, but it is very {ADJ2}."
+    },
+    {
+      "id": "en_a1_conjunctions_or",
+      "grammar_point_id": "en_a1_basic_conjunctions",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "Do you want " },
+        { "type": "slot", "name": "DRINK1", "pos": "noun", "required_tags": ["drink_a"] },
+        { "type": "literal", "text": " or " },
+        { "type": "slot", "name": "DRINK2", "pos": "noun", "required_tags": ["drink_b"] },
+        { "type": "literal", "text": "?" }
+      ],
+      "translation_vi": "Bạn muốn uống {DRINK1} hay {DRINK2}?",
+      "translation_en": "Do you want {DRINK1} or {DRINK2}?"
+    },
+    {
+      "id": "en_a1_conjunctions_because",
+      "grammar_point_id": "en_a1_basic_conjunctions",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "BE", "pos": "auxiliary", "required_tags": ["aux_be"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " inside the " },
+        { "type": "slot", "name": "PLACE", "pos": "noun", "required_tags": ["indoor_place"] },
+        { "type": "literal", "text": " because the weather is " },
+        { "type": "slot", "name": "ADJ", "pos": "adjective", "required_tags": ["weather_adj"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} đang ở bên trong {PLACE} vì thời tiết {ADJ}.",
+      "translation_en": "{SUBJ} {BE} inside the {PLACE} because the weather is {ADJ}."
+    },
+    {
+      "id": "en_a1_how_many_countable",
+      "grammar_point_id": "en_a1_how_much_how_many",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "How many " },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["countable_many"], "english_form": "PLURAL" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "AUX", "pos": "auxiliary", "required_tags": ["aux_do"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["question_subj"] },
+        { "type": "literal", "text": " have?" }
+      ],
+      "translation_vi": "{SUBJ} có bao nhiêu {ITEM}?",
+      "translation_en": "How many {ITEM} {AUX} {SUBJ} have?"
+    },
+    {
+      "id": "en_a1_how_much_uncountable",
+      "grammar_point_id": "en_a1_how_much_how_many",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "How much " },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["uncountable_drink"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "AUX", "pos": "auxiliary", "required_tags": ["aux_do"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["question_subj"] },
+        { "type": "literal", "text": " drink every day?" }
+      ],
+      "translation_vi": "Mỗi ngày {SUBJ} uống bao nhiêu {ITEM}?",
+      "translation_en": "How much {ITEM} {AUX} {SUBJ} drink every day?"
+    },
+    {
+      "id": "en_a1_how_much_price_singular",
+      "grammar_point_id": "en_a1_how_much_how_many",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "How much is this " },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["buyable"] },
+        { "type": "literal", "text": "?" }
+      ],
+      "translation_vi": "{ITEM} này giá bao nhiêu?",
+      "translation_en": "How much is this {ITEM}?"
+    },
+    {
+      "id": "en_a1_how_much_price_plural",
+      "grammar_point_id": "en_a1_how_much_how_many",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "How much are these " },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["buyable"], "english_form": "PLURAL" },
+        { "type": "literal", "text": "?" }
+      ],
+      "translation_vi": "Những {ITEM} này giá bao nhiêu?",
+      "translation_en": "How much are these {ITEM}?"
+    }
+  ]
+}

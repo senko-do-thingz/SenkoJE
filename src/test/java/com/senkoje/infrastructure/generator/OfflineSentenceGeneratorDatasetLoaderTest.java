@@ -389,14 +389,22 @@ class OfflineSentenceGeneratorDatasetLoaderTest {
     }
 
     @Test
-    void bundledDatasetCoversAll55N5GrammarPointsAndAlignsEveryLiteralReadingRoundTrip() {
+    void bundledDatasetCoversAllN5AndN4GrammarPointsAndAlignsEveryTemplateTokenRoundTrip() {
         SentenceGeneratorDataset dataset = loader.loadJapaneseDataset();
         OfflineCurriculumDatasetLoader curriculumLoader = new OfflineCurriculumDatasetLoader();
-        Set<String> allN5Ids = curriculumLoader.loadJapaneseGrammarPoints().stream()
+        List<GrammarPoint> jaPoints = curriculumLoader.loadJapaneseGrammarPoints();
+
+        Set<String> allN5Ids = jaPoints.stream()
                 .filter(point -> ProficiencyLevel.JLPT_N5.equals(point.level()))
                 .map(GrammarPoint::id)
                 .collect(Collectors.toSet());
         assertEquals(55, allN5Ids.size(), "Expected exactly 55 N5 grammar points in ja_n5.json");
+
+        Set<String> allN4Ids = jaPoints.stream()
+                .filter(point -> ProficiencyLevel.JLPT_N4.equals(point.level()))
+                .map(GrammarPoint::id)
+                .collect(Collectors.toSet());
+        assertEquals(75, allN4Ids.size(), "Expected exactly 75 N4 grammar points in ja_n4.json");
 
         Set<String> coveredIds = dataset.templates().stream()
                 .map(SentenceTemplate::grammarPointId)
@@ -405,20 +413,25 @@ class OfflineSentenceGeneratorDatasetLoaderTest {
                 "Missing N5 grammar point coverage: " + allN5Ids.stream()
                         .filter(id -> !coveredIds.contains(id))
                         .collect(Collectors.toList()));
+        assertTrue(coveredIds.containsAll(allN4Ids),
+                "Missing N4 grammar point coverage: " + allN4Ids.stream()
+                        .filter(id -> !coveredIds.contains(id))
+                        .collect(Collectors.toList()));
 
         FuriganaSegmentBuilder furiganaBuilder = new FuriganaSegmentBuilder();
         for (SentenceTemplate template : dataset.templates()) {
-            assertLiteralPartsAlignRoundTrip(template.id(), template.parts(), furiganaBuilder);
+            assertJapaneseTemplatePartsAlignRoundTrip(template.id(), template.parts(), furiganaBuilder);
         }
     }
 
     @Test
-    void bundledEnglishDatasetLoadsCleanlyAndCoversAll24A1GrammarPoints() {
+    void bundledEnglishDatasetLoadsCleanlyAndCoversAllA1AndA2GrammarPoints() {
         SentenceGeneratorDataset dataset = loader.loadEnglishDataset();
         OfflineCurriculumDatasetLoader curriculumLoader = new OfflineCurriculumDatasetLoader();
+        List<GrammarPoint> enPoints = curriculumLoader.loadEnglishGrammarPoints();
 
-        assertTrue(dataset.lexicon().size() >= 130, "Expected at least 130 curated EN lexicon entries");
-        assertTrue(dataset.templates().size() >= 48, "Expected at least 48 EN A1 templates");
+        assertTrue(dataset.lexicon().size() >= 165, "Expected at least 165 curated EN lexicon entries");
+        assertTrue(dataset.templates().size() >= 140, "Expected at least 140 EN A1+A2 templates");
 
         Set<ProficiencyLevel> levelsPresent = dataset.lexicon().stream()
                 .map(LexiconEntry::level)
@@ -427,17 +440,27 @@ class OfflineSentenceGeneratorDatasetLoaderTest {
         assertTrue(levelsPresent.contains(ProficiencyLevel.CEFR_A2));
         assertTrue(levelsPresent.contains(ProficiencyLevel.CEFR_B1));
 
-        Set<String> allA1Ids = curriculumLoader.loadEnglishGrammarPoints().stream()
+        Set<String> allA1Ids = enPoints.stream()
                 .filter(point -> ProficiencyLevel.CEFR_A1.equals(point.level()))
                 .map(GrammarPoint::id)
                 .collect(Collectors.toSet());
         assertEquals(24, allA1Ids.size(), "Expected exactly 24 A1 grammar points in en_a1.json");
+
+        Set<String> allA2Ids = enPoints.stream()
+                .filter(point -> ProficiencyLevel.CEFR_A2.equals(point.level()))
+                .map(GrammarPoint::id)
+                .collect(Collectors.toSet());
+        assertEquals(30, allA2Ids.size(), "Expected exactly 30 A2 grammar points in en_a2.json");
 
         Set<String> coveredIds = dataset.templates().stream()
                 .map(SentenceTemplate::grammarPointId)
                 .collect(Collectors.toSet());
         assertTrue(coveredIds.containsAll(allA1Ids),
                 "Missing EN A1 grammar point coverage: " + allA1Ids.stream()
+                        .filter(id -> !coveredIds.contains(id))
+                        .collect(Collectors.toList()));
+        assertTrue(coveredIds.containsAll(allA2Ids),
+                "Missing EN A2 grammar point coverage: " + allA2Ids.stream()
                         .filter(id -> !coveredIds.contains(id))
                         .collect(Collectors.toList()));
     }
@@ -551,7 +574,8 @@ class OfflineSentenceGeneratorDatasetLoaderTest {
                 loader.parseAndValidateEnglishDataset(validEnLexicon, emDashEn, validEnBlocklist));
     }
 
-    private static void assertLiteralPartsAlignRoundTrip(
+    // Xác minh mọi đoạn văn bản cố định và token tuyển chọn tiếng Nhật đều căn khớp khứ hồi với FuriganaSegmentBuilder
+    private static void assertJapaneseTemplatePartsAlignRoundTrip(
             String templateId,
             List<TemplatePart> parts,
             FuriganaSegmentBuilder furiganaBuilder
@@ -564,8 +588,16 @@ class OfflineSentenceGeneratorDatasetLoaderTest {
                 String recombined = aligned.stream().map(FuriganaPart::text).collect(Collectors.joining());
                 assertEquals(literal.text(), recombined,
                         "LiteralPart Furigana round-trip mismatch in " + templateId + ": " + literal.text());
+            } else if (part instanceof TemplatePart.FixedTokenPart fixed) {
+                SentenceToken token = fixed.token();
+                assertFalse(KanaConverter.containsKanji(token.reading()),
+                        "FixedTokenPart reading contains Kanji in " + templateId + ": " + token.reading());
+                List<FuriganaPart> aligned = furiganaBuilder.alignParts(token.surface(), token.reading());
+                String recombined = aligned.stream().map(FuriganaPart::text).collect(Collectors.joining());
+                assertEquals(token.surface(), recombined,
+                        "FixedTokenPart Furigana round-trip mismatch in " + templateId + ": " + token.surface());
             } else if (part instanceof TemplatePart.OptionalGroupPart group) {
-                assertLiteralPartsAlignRoundTrip(templateId, group.parts(), furiganaBuilder);
+                assertJapaneseTemplatePartsAlignRoundTrip(templateId, group.parts(), furiganaBuilder);
             }
         }
     }

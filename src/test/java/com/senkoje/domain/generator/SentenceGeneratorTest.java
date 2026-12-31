@@ -343,6 +343,166 @@ class SentenceGeneratorTest {
         assertFalse(legacyLiteral.isInspectable());
     }
 
+    @Test
+    void literalPartSupportsExplicitKanaReadingAndFixedTokenPartEmitsInspectableToken() {
+        SentenceToken fixedKanjiToken = new SentenceToken(
+                "勉強",
+                "べんきょう",
+                "ja:benkyou",
+                "勉強",
+                "べんきょう",
+                "noun",
+                ProficiencyLevel.JLPT_N5,
+                "học tập",
+                "study",
+                false
+        );
+
+        SentenceTemplate template = new SentenceTemplate(
+                "ja_n5_literal_and_fixed_test",
+                "ja_n5_mae_ni",
+                ProficiencyLevel.JLPT_N5,
+                List.of(
+                        new TemplatePart.FixedTokenPart(fixedKanjiToken),
+                        new TemplatePart.LiteralPart("の前に、", "のまえに、"),
+                        new TemplatePart.LiteralPart("休みます。", "やすみます。")
+                ),
+                "Trước khi học, tôi nghỉ ngơi.",
+                "Before studying, I take a rest."
+        );
+
+        SentenceGenerator generator = new SentenceGenerator(
+                conjugator,
+                List.of(template),
+                sampleLexicon(),
+                Set.of()
+        );
+
+        GeneratedSentence sentence = assertInstanceOf(
+                GenerationResult.Success.class,
+                generator.generate("ja_n5_mae_ni", ProficiencyLevel.JLPT_N5, new SplittableRandom(11L))
+        ).sentence();
+
+        assertEquals("勉強の前に、休みます。", sentence.surfaceText());
+        assertEquals("べんきょうのまえに、やすみます。", sentence.readingText());
+        assertEquals(3, sentence.tokens().size());
+
+        SentenceToken fixedOut = sentence.tokens().get(0);
+        assertEquals(fixedKanjiToken, fixedOut);
+        assertTrue(fixedOut.isInspectable());
+        assertFalse(fixedOut.literal());
+
+        SentenceToken literalOut = sentence.tokens().get(1);
+        assertEquals("の前に、", literalOut.surface());
+        assertEquals("のまえに、", literalOut.reading());
+        assertTrue(literalOut.literal());
+        assertFalse(literalOut.isInspectable());
+    }
+
+    @Test
+    void slotPartWithConjugationChainInflectsChainedFormsAndFiltersUnsupportedWordClasses() {
+        SentenceTemplate chainedNegTemplate = new SentenceTemplate(
+                "ja_n5_tai_neg_chain",
+                "ja_n5_tai_desu",
+                ProficiencyLevel.JLPT_N5,
+                List.of(
+                        new TemplatePart.SlotPart("OBJ", "noun", Set.of(), "VERB", "obj_wo", null, null),
+                        new TemplatePart.LiteralPart("を"),
+                        new TemplatePart.SlotPart(
+                                "VERB",
+                                "verb",
+                                Set.of("desirable_action"),
+                                null,
+                                null,
+                                "obj_wo",
+                                null,
+                                List.of(ConjugationForm.DESIRE_TAI, ConjugationForm.POLITE_NEGATIVE)
+                        ),
+                        new TemplatePart.LiteralPart("。")
+                ),
+                "Tôi không muốn {VERB} {OBJ}.",
+                "I do not want to {VERB} {OBJ}."
+        );
+
+        SentenceTemplate chainedPastTemplate = new SentenceTemplate(
+                "ja_n5_tai_past_chain",
+                "ja_n5_tai_past_test",
+                ProficiencyLevel.JLPT_N5,
+                List.of(
+                        new TemplatePart.SlotPart("OBJ", "noun", Set.of(), "VERB", "obj_wo", null, null),
+                        new TemplatePart.LiteralPart("を"),
+                        new TemplatePart.SlotPart(
+                                "VERB",
+                                "verb",
+                                Set.of("desirable_action"),
+                                null,
+                                null,
+                                "obj_wo",
+                                ConjugationForm.DESIRE_TAI,
+                                List.of(ConjugationForm.DESIRE_TAI, ConjugationForm.POLITE_PAST)
+                        ),
+                        new TemplatePart.LiteralPart("。")
+                ),
+                "Tôi đã muốn {VERB} {OBJ}.",
+                "I wanted to {VERB} {OBJ}."
+        );
+
+        // Chuỗi chia thể không hợp lệ (POLITE_PRESENT không thể nối tiếp) phải không khớp ứng viên nào
+        SentenceTemplate invalidChainTemplate = new SentenceTemplate(
+                "ja_invalid_chain",
+                "ja_invalid_chain_point",
+                ProficiencyLevel.JLPT_N5,
+                List.of(
+                        new TemplatePart.SlotPart(
+                                "VERB",
+                                "verb",
+                                Set.of("desirable_action"),
+                                null,
+                                null,
+                                null,
+                                null,
+                                List.of(ConjugationForm.POLITE_PRESENT, ConjugationForm.POLITE_PAST)
+                        )
+                ),
+                null,
+                null
+        );
+
+        SentenceGenerator generator = new SentenceGenerator(
+                conjugator,
+                List.of(chainedNegTemplate, chainedPastTemplate, invalidChainTemplate),
+                sampleLexicon(),
+                Set.of()
+        );
+
+        GeneratedSentence negSentence = assertInstanceOf(
+                GenerationResult.Success.class,
+                generator.generate("ja_n5_tai_desu", ProficiencyLevel.JLPT_N5, new SplittableRandom(1L))
+        ).sentence();
+        assertEquals("ラーメンを食べたくないです。", negSentence.surfaceText());
+        assertEquals("ラーメンをたべたくないです。", negSentence.readingText());
+        assertEquals("食べる", negSentence.tokens().get(2).baseForm());
+        assertEquals("食べたくないです", negSentence.tokens().get(2).surface());
+
+        GeneratedSentence pastSentence = assertInstanceOf(
+                GenerationResult.Success.class,
+                generator.generate("ja_n5_tai_past_test", ProficiencyLevel.JLPT_N5, new SplittableRandom(1L))
+        ).sentence();
+        assertEquals("ラーメンを食べたかったです。", pastSentence.surfaceText());
+        assertEquals("ラーメンをたべたかったです。", pastSentence.readingText());
+
+        GenerationResult invalidChainResult = generator.generate(
+                "ja_invalid_chain_point",
+                ProficiencyLevel.JLPT_N5,
+                new SplittableRandom(1L)
+        );
+        GenerationResult.Unavailable unavailable = assertInstanceOf(
+                GenerationResult.Unavailable.class,
+                invalidChainResult
+        );
+        assertEquals(GenerationResult.UnavailableReason.INSUFFICIENT_VOCABULARY, unavailable.reason());
+    }
+
     private static SentenceTemplate taiDesuTemplate(double subjectProbability) {
         return new SentenceTemplate(
                 "ja_n5_tai_desu_test",

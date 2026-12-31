@@ -106,7 +106,25 @@ public enum ConjugationRule {
     EXCEPTION_II_YO_STEM,
 
     /** Tính từ đuôi な gắn hệ từ だ/です và các dạng chia tương ứng. */
-    NA_ADJECTIVE_COPULA;
+    NA_ADJECTIVE_COPULA,
+
+    /** Giữ nguyên dạng thể từ điển (hoặc gốc từ đối với tính từ đuôi な). */
+    DICTIONARY_BASE,
+
+    /** Động từ Ngũ đoạn chuyển đuôi sang hàng i để tạo gốc thể ます (liên dụng hình). */
+    GODAN_I_STEM_RENYOUKEI,
+
+    /** Tính từ đuôi い đổi đuôi い thành く để tạo thể trạng từ. */
+    I_ADJECTIVE_ADVERBIAL_KU,
+
+    /** Tính từ đuôi な giữ nguyên gốc từ và gắn に để tạo thể trạng từ. */
+    NA_ADJECTIVE_ADVERBIAL_NI,
+
+    /** Tính từ đuôi い giữ nguyên dạng đuôi い khi bổ nghĩa danh từ. */
+    I_ADJECTIVE_PRENOMINAL,
+
+    /** Tính từ đuôi な giữ nguyên gốc từ và gắn な khi bổ nghĩa danh từ. */
+    NA_ADJECTIVE_PRENOMINAL_NA;
 
     /**
      * Trả về khóa bản địa hóa i18n chuẩn dùng cho tầng giao diện.

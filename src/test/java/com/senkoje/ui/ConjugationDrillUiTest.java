@@ -245,10 +245,21 @@ class ConjugationDrillUiTest {
                 assertTrue(eligibility.getText().contains("2"));
 
                 // Chỉ chọn duy nhất thể TE_FORM để có đúng 3 câu hỏi (1 câu cho mỗi từ đủ điều kiện)
-                for (ConjugationForm form : ConjugationForm.values()) {
+                for (ConjugationForm form : ConjugationForm.allDrillForms()) {
                     CheckBox box = (CheckBox) root.lookup("#formCheckBox_" + form.name());
                     assertNotNull(box, "Missing checkbox for form: " + form);
                     box.setSelected(form == ConjugationForm.TE_FORM);
+                }
+                for (ConjugationForm nonDrillForm : List.of(
+                        ConjugationForm.DICTIONARY,
+                        ConjugationForm.MASU_STEM,
+                        ConjugationForm.ADVERBIAL,
+                        ConjugationForm.PRENOMINAL
+                )) {
+                    assertNull(
+                            root.lookup("#formCheckBox_" + nonDrillForm.name()),
+                            "Non-drill form must not appear in Conjugation Drill setup: " + nonDrillForm
+                    );
                 }
 
                 Button startBtn = (Button) root.lookup("#conjugationStartButton");

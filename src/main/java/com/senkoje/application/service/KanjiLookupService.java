@@ -416,6 +416,21 @@ public class KanjiLookupService {
     }
 
     /**
+     * Tra cứu nhanh cấp độ JLPT (5 tương ứng N5 đến 1 tương ứng N1) của một ký tự chữ Hán
+     * thuần túy từ tập dữ liệu Jouyou Kanji ngoại tuyến (không truy vấn SQLite hay mạng).
+     *
+     * @param kanjiChar ký tự chữ Hán cần tra cứu cấp độ JLPT
+     * @return số nguyên cấp độ JLPT nếu tồn tại trong bộ dữ liệu ngoại tuyến
+     */
+    public Optional<Integer> findOfflineJlptLevel(String kanjiChar) {
+        String normalized = normalizeKanji(kanjiChar);
+        if (normalized == null) {
+            return Optional.empty();
+        }
+        return offlineDatasetService.findByKanji(normalized).map(KanjiInfo::jlptLevel);
+    }
+
+    /**
      * Kiểm tra tùy chọn tra cứu Kanji trực tuyến có đang được người dùng bật hay không.
      *
      * @return true nếu được phép gọi API trực tuyến

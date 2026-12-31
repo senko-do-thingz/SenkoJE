@@ -189,6 +189,20 @@ public class DictionaryLookupService {
     }
 
     /**
+     * Tra cứu trực tiếp một mục từ ngoại tuyến theo khóa định danh duy nhất (entryKey).
+     *
+     * @param entryKey khóa định danh mục từ (ví dụ: "ja:taberu", "ja:jm:1311110")
+     * @return mục từ tương ứng nếu tồn tại trong SQLite
+     */
+    public Optional<DictionaryEntry> findByEntryKey(String entryKey) {
+        if (entryKey == null || entryKey.isBlank()) {
+            return Optional.empty();
+        }
+        ensureInitialized();
+        return dictionaryRepository.findByEntryKey(entryKey.trim());
+    }
+
+    /**
      * Tìm các từ vựng tiếng Nhật chứa một chữ Hán (Kanji) cụ thể từ từ điển ngoại tuyến SQLite.
      *
      * @param kanjiChar ký tự chữ Hán cần tìm từ vựng minh họa

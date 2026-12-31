@@ -186,7 +186,18 @@ public class SentenceGenerator {
         List<SentenceToken> tokens = new ArrayList<>(activeFlatParts.size());
         for (TemplatePart part : activeFlatParts) {
             if (part instanceof TemplatePart.LiteralPart literal) {
-                tokens.add(new SentenceToken(literal.text(), literal.text(), null));
+                tokens.add(new SentenceToken(
+                        literal.text(),
+                        literal.text(),
+                        null,
+                        literal.text(),
+                        literal.text(),
+                        null,
+                        null,
+                        null,
+                        null,
+                        true
+                ));
             } else if (part instanceof TemplatePart.SlotPart slot) {
                 LexiconEntry entry = resolvedSlots.get(slot.name());
                 if (entry == null) {
@@ -197,9 +208,31 @@ public class SentenceGenerator {
                             new ConjugationTarget(entry.surface(), entry.reading(), entry.wordClass()),
                             slot.conjugationForm()
                     );
-                    tokens.add(new SentenceToken(conjugated.surface(), conjugated.reading(), entry.entryKey()));
+                    tokens.add(new SentenceToken(
+                            conjugated.surface(),
+                            conjugated.reading(),
+                            entry.entryKey(),
+                            entry.surface(),
+                            entry.reading(),
+                            entry.pos(),
+                            entry.level(),
+                            entry.glossVi(),
+                            entry.glossEn(),
+                            false
+                    ));
                 } else {
-                    tokens.add(new SentenceToken(entry.surface(), entry.reading(), entry.entryKey()));
+                    tokens.add(new SentenceToken(
+                            entry.surface(),
+                            entry.reading(),
+                            entry.entryKey(),
+                            entry.surface(),
+                            entry.reading(),
+                            entry.pos(),
+                            entry.level(),
+                            entry.glossVi(),
+                            entry.glossEn(),
+                            false
+                    ));
                 }
             }
         }

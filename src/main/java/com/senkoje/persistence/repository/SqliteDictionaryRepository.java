@@ -127,6 +127,31 @@ public class SqliteDictionaryRepository implements DictionaryRepository {
     }
 
     @Override
+    public Optional<DictionaryEntry> findByEntryKey(String entryKey) {
+        if (entryKey == null || entryKey.isBlank()) {
+            return Optional.empty();
+        }
+        String normalizedKey = entryKey.trim();
+        String sql = "SELECT " + SELECT_COLUMNS
+                + " FROM dictionary_entries e"
+                + " WHERE e.entry_key = ?"
+                + " LIMIT 1";
+        try (Connection connection = connectionManager.openConnection();
+             PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setString(1, normalizedKey);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return Optional.of(mapRow(rs));
+                }
+                return Optional.empty();
+            }
+        } catch (SQLException exception) {
+            throw new PersistenceException(
+                    "Failed to find dictionary entry by entryKey: " + normalizedKey, exception);
+        }
+    }
+
+    @Override
     public List<DictionaryEntry> findWordsContainingKanji(String kanjiChar, int limit) {
         if (kanjiChar == null || kanjiChar.isBlank() || limit <= 0) {
             return List.of();

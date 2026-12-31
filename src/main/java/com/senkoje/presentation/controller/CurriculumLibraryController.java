@@ -977,16 +977,16 @@ public class CurriculumLibraryController implements RefreshableView {
                     if (generation == ttsPlaybackGeneration.get()) {
                         generatorTtsActive.set(false);
                         if (result != null && !result.succeeded()) {
-                            showGeneratorFeedback("tts.status.playbackFailed", true);
-                            showGrammarActionStatus("tts.status.playbackFailed", true);
+                            showGeneratorFeedback("tts.status.failed", true);
+                            showGrammarActionStatus("tts.status.failed", true);
                         }
                     }
                 },
                 error -> {
                     if (generation == ttsPlaybackGeneration.get()) {
                         generatorTtsActive.set(false);
-                        showGeneratorFeedback("tts.status.playbackFailed", true);
-                        showGrammarActionStatus("tts.status.playbackFailed", true);
+                        showGeneratorFeedback("tts.status.failed", true);
+                        showGrammarActionStatus("tts.status.failed", true);
                     }
                 }
         );
@@ -3205,12 +3205,12 @@ public class CurriculumLibraryController implements RefreshableView {
                 () -> ttsManager.speak(text, language),
                 result -> {
                     if (generation == ttsPlaybackGeneration.get() && result != null && !result.succeeded()) {
-                        showGrammarActionStatus("tts.status.playbackFailed", true);
+                        showGrammarActionStatus("tts.status.failed", true);
                     }
                 },
                 error -> {
                     if (generation == ttsPlaybackGeneration.get()) {
-                        showGrammarActionStatus("tts.status.playbackFailed", true);
+                        showGrammarActionStatus("tts.status.failed", true);
                     }
                 }
         );

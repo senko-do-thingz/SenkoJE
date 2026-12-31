@@ -929,6 +929,7 @@ class CurriculumLibraryUiTest {
             // Nhà cung cấp TTS giả lập cho phép kiểm soát trạng thái có/không giọng đọc và theo dõi speak/stop
             AtomicBoolean jaVoiceEnabled = new AtomicBoolean(false);
             AtomicBoolean speakingInFlight = new AtomicBoolean(false);
+            AtomicBoolean failNextSpeak = new AtomicBoolean(false);
             AtomicInteger stopCalls = new AtomicInteger(0);
             AtomicReference<String> lastSpokenText = new AtomicReference<>();
             AtomicReference<CountDownLatch> speakEnteredLatchRef = new AtomicReference<>();
@@ -972,6 +973,9 @@ class CurriculumLibraryUiTest {
                         }
                     } finally {
                         speakingInFlight.set(false);
+                    }
+                    if (failNextSpeak.getAndSet(false)) {
+                        return new TtsPlaybackResult(false, "system", "tts.status.failed", "stub failure");
                     }
                     return new TtsPlaybackResult(true, "system", "tts.status.ready", "");
                 }
@@ -1431,6 +1435,39 @@ class CurriculumLibraryUiTest {
                         .lookup("#grammarGeneratorFuriganaView");
                 return "本を読んでください。".equals(joinFuriganaSurface(fv));
             }), 10_000);
+
+            // 9. Khi phát âm TTS thất bại -> hiển thị thông báo bản địa hóa (không lộ khóa thô) và cập nhật trực tiếp VI <-> EN
+            speakEnteredLatchRef.set(null);
+            speakReleaseLatchRef.set(null);
+            failNextSpeak.set(true);
+            runOnFxThread(() -> {
+                Button speakBtn = (Button) grammarTabContent(rootRef.get()).lookup("#grammarGeneratorSpeakButton");
+                speakBtn.fire();
+                return null;
+            });
+            waitUntil(() -> runOnFxThread(() -> {
+                Label feedback = (Label) grammarTabContent(rootRef.get()).lookup("#grammarGeneratorFeedbackLabel");
+                return feedback != null && feedback.isVisible() && !feedback.getText().isBlank();
+            }), 10_000);
+
+            runOnFxThread(() -> {
+                Node tabContent = grammarTabContent(rootRef.get());
+                Label feedback = (Label) tabContent.lookup("#grammarGeneratorFeedbackLabel");
+                Label actionStatus = (Label) tabContent.lookup("#grammarActionStatusLabel");
+
+                assertEquals("Phát âm TTS ngoại tuyến thất bại.", feedback.getText());
+                assertEquals("Phát âm TTS ngoại tuyến thất bại.", actionStatus.getText());
+                assertFalse(feedback.getText().contains("tts.status."));
+
+                container.getLocalizationManager().setLanguage("en");
+                assertEquals("Offline TTS playback failed.", feedback.getText());
+                assertEquals("Offline TTS playback failed.", actionStatus.getText());
+                assertFalse(feedback.getText().contains("tts.status."));
+
+                container.getLocalizationManager().setLanguage("vi");
+                assertEquals("Phát âm TTS ngoại tuyến thất bại.", feedback.getText());
+                return null;
+            });
         }
     }
 
@@ -1502,18 +1539,35 @@ class CurriculumLibraryUiTest {
         ScrollPane scrollPane = (ScrollPane) tabContent.lookup("#grammarDetailScrollPane");
         VBox detailContent = (VBox) tabContent.lookup("#grammarDetailContentBox");
         VBox generatorSection = (VBox) tabContent.lookup("#grammarGeneratorSectionBox");
+        VBox outputCard = (VBox) tabContent.lookup("#grammarGeneratorOutputCard");
+        VBox furiganaHost = (VBox) tabContent.lookup("#grammarGeneratorFuriganaHost");
         if (scrollPane == null || detailContent == null || generatorSection == null) {
             return;
         }
-        tabContent.applyCss();
-        if (tabContent instanceof Parent parent) {
-            parent.layout();
+        // Chạy 2 vòng applyCss/layout trên toàn bộ Scene root để kích thước khung tra cứu ổn định trước khi tính vị trí cuộn
+        Parent layoutRoot = scrollPane.getScene() != null
+                ? scrollPane.getScene().getRoot()
+                : (tabContent instanceof Parent parent ? parent : null);
+        for (int pass = 0; pass < 3; pass++) {
+            if (layoutRoot != null) {
+                layoutRoot.applyCss();
+                layoutRoot.layout();
+            } else {
+                tabContent.applyCss();
+            }
         }
         double contentHeight = detailContent.getBoundsInLocal().getHeight();
         double viewportHeight = scrollPane.getViewportBounds().getHeight();
         if (contentHeight > viewportHeight && viewportHeight > 0.0) {
             Bounds sectionBounds = generatorSection.getBoundsInParent();
-            double targetY = Math.max(0.0, sectionBounds.getMaxY() - viewportHeight + 12.0);
+            double outputTopInContent = outputCard != null
+                    ? sectionBounds.getMinY() + outputCard.getBoundsInParent().getMinY()
+                    : sectionBounds.getMinY();
+            double furiganaTopInContent = (outputCard != null && furiganaHost != null)
+                    ? outputTopInContent + furiganaHost.getBoundsInParent().getMinY()
+                    : outputTopInContent;
+            // Căn đỉnh vùng Furigana cách mép trên viewport 6px để hiển thị trọn cả hàng ruby lẫn chip Kanji
+            double targetY = Math.max(0.0, furiganaTopInContent - 6.0);
             double maxScroll = contentHeight - viewportHeight;
             scrollPane.setVvalue(Math.min(1.0, Math.max(0.0, targetY / maxScroll)));
         } else {

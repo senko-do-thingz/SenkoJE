@@ -19,20 +19,22 @@ import java.util.concurrent.ThreadLocalRandom;
 import java.util.random.RandomGenerator;
 
 /**
- * Dịch vụ ứng dụng điều phối bộ sinh câu ví dụ ngoại tuyến và xây dựng phân đoạn Furigana
- * hoàn toàn ở ngoài tầng miền. Dữ liệu sinh câu được nạp lười một lần an toàn đa luồng.
+ * Dịch vụ ứng dụng điều phối bộ sinh câu ví dụ ngoại tuyến đa ngôn ngữ (tiếng Nhật và tiếng Anh)
+ * cùng bước xây dựng phân đoạn Furigana (chỉ áp dụng cho tiếng Nhật) hoàn toàn ở ngoài tầng miền.
+ * Dữ liệu từng ngôn ngữ được nạp lười độc lập một lần và an toàn đa luồng.
  */
 public class SentenceGeneratorService {
 
     private final OfflineSentenceGeneratorDatasetLoader datasetLoader;
     private final FuriganaSegmentBuilder furiganaSegmentBuilder;
-    private volatile SentenceGenerator cachedGenerator;
+    private volatile SentenceGenerator cachedJaGenerator;
+    private volatile SentenceGenerator cachedEnGenerator;
 
     /**
      * Khởi tạo dịch vụ sinh câu với bộ nạp dữ liệu ngoại tuyến và bộ căn chỉnh Furigana.
      *
      * @param datasetLoader bộ nạp dữ liệu từ vựng, mẫu câu và danh sách chặn ngoại tuyến
-     * @param furiganaSegmentBuilder bộ xây dựng phân đoạn Furigana cho từng token
+     * @param furiganaSegmentBuilder bộ xây dựng phân đoạn Furigana cho từng token tiếng Nhật
      */
     public SentenceGeneratorService(
             OfflineSentenceGeneratorDatasetLoader datasetLoader,
@@ -46,10 +48,10 @@ public class SentenceGeneratorService {
 
     /**
      * Bản ghi kết quả trả về cho tầng ứng dụng/giao diện, kết hợp kết quả thuần miền
-     * với danh sách phân đoạn Furigana đã căn chỉnh theo từng token.
+     * với danh sách phân đoạn Furigana đã căn chỉnh theo từng token (rỗng với tiếng Anh).
      *
      * @param result kết quả sinh câu thuần miền (Success hoặc Unavailable)
-     * @param furiganaSegments danh sách phân đoạn Furigana tương ứng khi thành công, hoặc rỗng khi không khả dụng
+     * @param furiganaSegments danh sách phân đoạn Furigana tương ứng khi thành công ở tiếng Nhật, hoặc rỗng
      */
     public record GeneratedSentenceView(
             GenerationResult result,
@@ -75,13 +77,23 @@ public class SentenceGeneratorService {
     }
 
     /**
-     * Kiểm tra điểm ngữ pháp có được bộ sinh câu hỗ trợ hay không.
+     * Kiểm tra điểm ngữ pháp có được bộ sinh câu hỗ trợ hay không (tự định tuyến JA/EN).
      *
      * @param grammarPointId mã điểm ngữ pháp cần kiểm tra
      * @return true nếu đã có mẫu câu hỗ trợ điểm ngữ pháp này
      */
     public boolean hasGeneratorSupport(String grammarPointId) {
-        return getOrLoadGenerator().hasSupport(grammarPointId);
+        if (grammarPointId == null || grammarPointId.isBlank()) {
+            return false;
+        }
+        String trimmed = grammarPointId.trim();
+        if (isEnglishGrammarPoint(trimmed)) {
+            return getOrLoadEnGenerator().hasSupport(trimmed);
+        }
+        if (isJapaneseGrammarPoint(trimmed)) {
+            return getOrLoadJaGenerator().hasSupport(trimmed);
+        }
+        return getOrLoadJaGenerator().hasSupport(trimmed) || getOrLoadEnGenerator().hasSupport(trimmed);
     }
 
     /**
@@ -91,12 +103,23 @@ public class SentenceGeneratorService {
      * @return cấp độ từ vựng tối thiểu nếu tồn tại
      */
     public Optional<ProficiencyLevel> minimumVocabularyLevel(String grammarPointId) {
-        return getOrLoadGenerator().minimumVocabularyLevel(grammarPointId);
+        if (grammarPointId == null || grammarPointId.isBlank()) {
+            return Optional.empty();
+        }
+        String trimmed = grammarPointId.trim();
+        if (isEnglishGrammarPoint(trimmed)) {
+            return getOrLoadEnGenerator().minimumVocabularyLevel(trimmed);
+        }
+        if (isJapaneseGrammarPoint(trimmed)) {
+            return getOrLoadJaGenerator().minimumVocabularyLevel(trimmed);
+        }
+        Optional<ProficiencyLevel> jaLevel = getOrLoadJaGenerator().minimumVocabularyLevel(trimmed);
+        return jaLevel.isPresent() ? jaLevel : getOrLoadEnGenerator().minimumVocabularyLevel(trimmed);
     }
 
     /**
-     * Sinh một câu ví dụ cho điểm ngữ pháp với giới hạn trình độ từ vựng và hạt giống tùy chọn,
-     * đồng thời xây dựng danh sách phân đoạn Furigana từ từng token của câu sinh ra.
+     * Sinh một câu ví dụ cho điểm ngữ pháp với giới hạn trình độ từ vựng và hạt giống tùy chọn.
+     * Chỉ dựng danh sách phân đoạn Furigana cho câu tiếng Nhật; câu tiếng Anh luôn trả về danh sách rỗng.
      *
      * @param grammarPointId mã điểm ngữ pháp cần sinh ví dụ
      * @param maxVocabLevel cấp độ từ vựng tối đa được phép sử dụng
@@ -110,13 +133,50 @@ public class SentenceGeneratorService {
     ) {
         Objects.requireNonNull(maxVocabLevel, "maxVocabLevel must not be null");
         RandomGenerator random = seed != null ? new SplittableRandom(seed) : ThreadLocalRandom.current();
-        GenerationResult result = getOrLoadGenerator().generate(grammarPointId, maxVocabLevel, random);
 
+        if (grammarPointId == null || grammarPointId.isBlank()) {
+            return new GeneratedSentenceView(
+                    new GenerationResult.Unavailable(
+                            GenerationResult.UnavailableReason.UNSUPPORTED_GRAMMAR_POINT,
+                            null
+                    ),
+                    List.of()
+            );
+        }
+
+        String trimmed = grammarPointId.trim();
+        boolean routeJapanese;
+        SentenceGenerator generator;
+        if (isEnglishGrammarPoint(trimmed)) {
+            routeJapanese = false;
+            generator = getOrLoadEnGenerator();
+        } else if (isJapaneseGrammarPoint(trimmed)) {
+            routeJapanese = true;
+            generator = getOrLoadJaGenerator();
+        } else if (getOrLoadJaGenerator().hasSupport(trimmed)) {
+            routeJapanese = true;
+            generator = getOrLoadJaGenerator();
+        } else {
+            routeJapanese = false;
+            generator = getOrLoadEnGenerator();
+        }
+
+        GenerationResult result = generator.generate(trimmed, maxVocabLevel, random);
         if (result instanceof GenerationResult.Success success) {
-            List<FuriganaSegment> segments = buildFuriganaSegments(success.sentence());
+            List<FuriganaSegment> segments = (routeJapanese && maxVocabLevel.isJlpt())
+                    ? buildFuriganaSegments(success.sentence())
+                    : List.of();
             return new GeneratedSentenceView(result, segments);
         }
         return new GeneratedSentenceView(result, List.of());
+    }
+
+    private static boolean isJapaneseGrammarPoint(String grammarPointId) {
+        return grammarPointId.startsWith("ja_");
+    }
+
+    private static boolean isEnglishGrammarPoint(String grammarPointId) {
+        return grammarPointId.startsWith("en_");
     }
 
     private List<FuriganaSegment> buildFuriganaSegments(GeneratedSentence sentence) {
@@ -150,14 +210,28 @@ public class SentenceGeneratorService {
         return List.copyOf(segments);
     }
 
-    private SentenceGenerator getOrLoadGenerator() {
-        SentenceGenerator generator = cachedGenerator;
+    private SentenceGenerator getOrLoadJaGenerator() {
+        SentenceGenerator generator = cachedJaGenerator;
         if (generator == null) {
             synchronized (this) {
-                generator = cachedGenerator;
+                generator = cachedJaGenerator;
                 if (generator == null) {
                     generator = datasetLoader.buildJapaneseGenerator();
-                    cachedGenerator = generator;
+                    cachedJaGenerator = generator;
+                }
+            }
+        }
+        return generator;
+    }
+
+    private SentenceGenerator getOrLoadEnGenerator() {
+        SentenceGenerator generator = cachedEnGenerator;
+        if (generator == null) {
+            synchronized (this) {
+                generator = cachedEnGenerator;
+                if (generator == null) {
+                    generator = datasetLoader.buildEnglishGenerator();
+                    cachedEnGenerator = generator;
                 }
             }
         }

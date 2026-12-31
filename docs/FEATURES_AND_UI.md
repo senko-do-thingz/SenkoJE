@@ -573,10 +573,16 @@ Supported word classes (`WordClass`):
 * `I_ADJECTIVE`: i-adjectives, including the `いい` / `良い` exception switching to the `よ` stem in inflected forms (`よくない`, `よかった`, `よくて`, `よければ`, `よかったら`).
 * `NA_ADJECTIVE`: na-adjective stems (for example `静か`, `元気`).
 
-Supported conjugation forms (`ConjugationForm`, v1 scope):
+Supported conjugation forms (`ConjugationForm`) and drill scope separation:
 
-* Verbs support all 17 forms: `POLITE_PRESENT`, `POLITE_NEGATIVE`, `POLITE_PAST`, `POLITE_PAST_NEGATIVE`, `PLAIN_NEGATIVE`, `PLAIN_PAST`, `PLAIN_PAST_NEGATIVE`, `TE_FORM`, `POTENTIAL`, `PASSIVE`, `CAUSATIVE`, `CAUSATIVE_PASSIVE`, `VOLITIONAL`, `IMPERATIVE`, `CONDITIONAL_BA`, `CONDITIONAL_TARA`, `DESIRE_TAI`.
-* Adjectives (`I_ADJECTIVE` and `NA_ADJECTIVE`) support the 10 applicable forms: `POLITE_PRESENT`, `POLITE_NEGATIVE`, `POLITE_PAST`, `POLITE_PAST_NEGATIVE`, `PLAIN_NEGATIVE`, `PLAIN_PAST`, `PLAIN_PAST_NEGATIVE`, `TE_FORM`, `CONDITIONAL_BA`, `CONDITIONAL_TARA`.
+* Full engine support (`ConjugationForm.supportedForms(WordClass)`):
+  * Verbs support 19 forms: the 17 drill forms (`POLITE_PRESENT`, `POLITE_NEGATIVE`, `POLITE_PAST`, `POLITE_PAST_NEGATIVE`, `PLAIN_NEGATIVE`, `PLAIN_PAST`, `PLAIN_PAST_NEGATIVE`, `TE_FORM`, `POTENTIAL`, `PASSIVE`, `CAUSATIVE`, `CAUSATIVE_PASSIVE`, `VOLITIONAL`, `IMPERATIVE`, `CONDITIONAL_BA`, `CONDITIONAL_TARA`, `DESIRE_TAI`) plus `DICTIONARY` (base dictionary form) and `MASU_STEM` (renyoukei stem, respecting honorific godan `い` stems such as `いらっしゃい` / `ください` and preserving Kanji `来` with reading `き` for `来る`).
+  * Adjectives (`I_ADJECTIVE` and `NA_ADJECTIVE`) support 13 forms: the 10 drill forms (`POLITE_PRESENT`, `POLITE_NEGATIVE`, `POLITE_PAST`, `POLITE_PAST_NEGATIVE`, `PLAIN_NEGATIVE`, `PLAIN_PAST`, `PLAIN_PAST_NEGATIVE`, `TE_FORM`, `CONDITIONAL_BA`, `CONDITIONAL_TARA`) plus `DICTIONARY`, `ADVERBIAL` (`く` with the `いい`/`良い` `よ` stem exception for i-adjectives; `に` for na-adjectives), and `PRENOMINAL` (`い` for i-adjectives; `な` for na-adjectives).
+  * `NA_ADJECTIVE` `DICTIONARY` stem convention: consistent with `ConjugationTarget` storing na-adjective stems without `だ`/`な` (for example `静か`, `元気`), `DICTIONARY` returns the stored stem with `ConjugationRule.DICTIONARY_BASE`.
+* Conjugation Drill v1 scope (`ConjugationForm.drillForms(WordClass)` / `ConjugationForm.allDrillForms()` / `isDrillForm()`):
+  * Preserves the exact 17 verb forms and 10 adjective forms exposed in the Conjugation Drill UI checklist; generator-only forms (`DICTIONARY`, `MASU_STEM`, `ADVERBIAL`, `PRENOMINAL`) are excluded from the drill setup card.
+* Pure-Java chained inflection (`Conjugator.conjugateDesireTai` and `Conjugator.conjugateChained`):
+  * Automatically derives intermediate word classes across multi-step inflections: verb + `DESIRE_TAI` transitions to `I_ADJECTIVE` (for example `食べる` -> `食べたくない`, `食べたかった`, `食べたく`), and verb + `POTENTIAL` / `PASSIVE` / `CAUSATIVE` / `CAUSATIVE_PASSIVE` transitions to `ICHIDAN` (for example `書く` -> `書けます`, `来る` -> `来られない`, `勉強する` -> `勉強させられた`). Invalid or empty chains throw `IllegalArgumentException`.
 
 Canonical outputs and accepted answer alternatives (`ConjugationAnswerChecker`):
 

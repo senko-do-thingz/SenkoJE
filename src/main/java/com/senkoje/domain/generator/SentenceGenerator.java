@@ -1,8 +1,10 @@
 package com.senkoje.domain.generator;
 
+import com.senkoje.domain.conjugation.ConjugationForm;
 import com.senkoje.domain.conjugation.ConjugationResult;
 import com.senkoje.domain.conjugation.ConjugationTarget;
 import com.senkoje.domain.conjugation.Conjugator;
+import com.senkoje.domain.conjugation.WordClass;
 import com.senkoje.domain.model.ProficiencyLevel;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -188,25 +190,27 @@ public class SentenceGenerator {
             if (part instanceof TemplatePart.LiteralPart literal) {
                 tokens.add(new SentenceToken(
                         literal.text(),
-                        literal.text(),
+                        literal.reading(),
                         null,
                         literal.text(),
-                        literal.text(),
+                        literal.reading(),
                         null,
                         null,
                         null,
                         null,
                         true
                 ));
+            } else if (part instanceof TemplatePart.FixedTokenPart fixed) {
+                tokens.add(fixed.token());
             } else if (part instanceof TemplatePart.SlotPart slot) {
                 LexiconEntry entry = resolvedSlots.get(slot.name());
                 if (entry == null) {
                     throw new IllegalStateException("Slot was not resolved: " + slot.name());
                 }
-                if (slot.conjugationForm() != null) {
-                    ConjugationResult conjugated = conjugator.conjugate(
+                if (!slot.conjugationChain().isEmpty()) {
+                    ConjugationResult conjugated = conjugator.conjugateChained(
                             new ConjugationTarget(entry.surface(), entry.reading(), entry.wordClass()),
-                            slot.conjugationForm()
+                            slot.conjugationChain()
                     );
                     tokens.add(new SentenceToken(
                             conjugated.surface(),
@@ -257,7 +261,9 @@ public class SentenceGenerator {
             RandomGenerator random
     ) {
         for (TemplatePart part : parts) {
-            if (part instanceof TemplatePart.LiteralPart || part instanceof TemplatePart.SlotPart) {
+            if (part instanceof TemplatePart.LiteralPart
+                    || part instanceof TemplatePart.SlotPart
+                    || part instanceof TemplatePart.FixedTokenPart) {
                 activeFlatParts.add(part);
             } else if (part instanceof TemplatePart.OptionalGroupPart group) {
                 if (random.nextDouble() >= group.probability()) {
@@ -459,10 +465,44 @@ public class SentenceGenerator {
                 return false;
             }
         }
-        if (slot.conjugationForm() != null) {
-            return entry.wordClass() != null && slot.conjugationForm().isSupportedFor(entry.wordClass());
+        if (!slot.conjugationChain().isEmpty()) {
+            return entry.wordClass() != null
+                    && isConjugationChainSupported(entry.wordClass(), slot.conjugationChain());
         }
         return true;
+    }
+
+    private static boolean isConjugationChainSupported(WordClass initialClass, List<ConjugationForm> chain) {
+        WordClass currentClass = initialClass;
+        for (int i = 0; i < chain.size(); i++) {
+            ConjugationForm form = chain.get(i);
+            if (!form.isSupportedFor(currentClass)) {
+                return false;
+            }
+            if (i + 1 < chain.size()) {
+                WordClass derivedClass = deriveChainedWordClassOrNull(currentClass, form);
+                if (derivedClass == null) {
+                    return false;
+                }
+                currentClass = derivedClass;
+            }
+        }
+        return true;
+    }
+
+    private static WordClass deriveChainedWordClassOrNull(WordClass currentClass, ConjugationForm previousForm) {
+        if (currentClass.isVerb()) {
+            if (previousForm == ConjugationForm.DESIRE_TAI) {
+                return WordClass.I_ADJECTIVE;
+            }
+            if (previousForm == ConjugationForm.POTENTIAL
+                    || previousForm == ConjugationForm.PASSIVE
+                    || previousForm == ConjugationForm.CAUSATIVE
+                    || previousForm == ConjugationForm.CAUSATIVE_PASSIVE) {
+                return WordClass.ICHIDAN;
+            }
+        }
+        return null;
     }
 
     private List<LexiconEntry> filterLexiconAtOrBelow(ProficiencyLevel maxVocabLevel) {

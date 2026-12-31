@@ -13,24 +13,43 @@ import com.senkoje.domain.conjugation.Conjugator;
 import com.senkoje.domain.generator.GeneratedSentence;
 import com.senkoje.domain.generator.GenerationResult;
 import com.senkoje.domain.generator.SentenceToken;
+import com.senkoje.domain.model.Card;
+import com.senkoje.domain.model.CardType;
+import com.senkoje.domain.model.Deck;
+import com.senkoje.domain.model.DefinitionLanguage;
 import com.senkoje.domain.model.ProficiencyLevel;
 import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.infrastructure.config.AppDataPathResolver;
 import com.senkoje.infrastructure.generator.OfflineSentenceGeneratorDatasetLoader;
 import com.senkoje.infrastructure.nlp.FuriganaSegment;
+import com.senkoje.infrastructure.nlp.JapaneseToken;
+import com.senkoje.infrastructure.nlp.KanaConverter;
+import com.senkoje.infrastructure.tts.TtsAvailability;
+import com.senkoje.infrastructure.tts.TtsManager;
+import com.senkoje.infrastructure.tts.TtsPlaybackRequest;
+import com.senkoje.infrastructure.tts.TtsPlaybackResult;
+import com.senkoje.infrastructure.tts.TtsService;
+import com.senkoje.infrastructure.tts.TtsVoice;
 import com.senkoje.presentation.component.FuriganaView;
+import com.senkoje.presentation.component.TtsSpeedDropdownButton;
 import com.senkoje.presentation.component.TtsSpeedSelector;
+import com.senkoje.presentation.controller.CardEditorDialog;
 import com.senkoje.presentation.controller.CurriculumLibraryController;
 import java.awt.image.BufferedImage;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Clock;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.Callable;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.stream.Collectors;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Bounds;
@@ -881,6 +900,627 @@ class CurriculumLibraryUiTest {
         }
     }
 
+    @Test
+    void shouldGateTtsStopOnRegenerateOrSwitchInspectTokensSavePhraseCardAndFilterJlptFurigana(
+            @TempDir Path tempDir
+    ) throws Exception {
+        Path dbPath = tempDir.resolve("library-generator-phase22b-ui-test.db");
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                dbPath,
+                new AppDataPathResolver(),
+                Clock.system(ApplicationContainer.DEFAULT_TIMEZONE)
+        )) {
+            // Tạo cả bộ thẻ JA và EN để xác minh bộ lọc bộ thẻ theo ngôn ngữ đích khi lưu câu
+            Deck jaDeck = container.getDeckService().createDeck(
+                    "JLPT N5 Sentences",
+                    TargetLanguage.JA,
+                    DefinitionLanguage.VI,
+                    ProficiencyLevel.JLPT_N5,
+                    "Deck for generated Japanese sentences"
+            );
+            container.getDeckService().createDeck(
+                    "English A1 Deck",
+                    TargetLanguage.EN,
+                    DefinitionLanguage.VI,
+                    ProficiencyLevel.CEFR_A1,
+                    "Deck for English cards"
+            );
+
+            // Nhà cung cấp TTS giả lập cho phép kiểm soát trạng thái có/không giọng đọc và theo dõi speak/stop
+            AtomicBoolean jaVoiceEnabled = new AtomicBoolean(false);
+            AtomicBoolean speakingInFlight = new AtomicBoolean(false);
+            AtomicInteger stopCalls = new AtomicInteger(0);
+            AtomicReference<String> lastSpokenText = new AtomicReference<>();
+            AtomicReference<CountDownLatch> speakEnteredLatchRef = new AtomicReference<>();
+            AtomicReference<CountDownLatch> speakReleaseLatchRef = new AtomicReference<>();
+
+            TtsService controlledTtsProvider = new TtsService() {
+                @Override
+                public String getProviderId() {
+                    return "system";
+                }
+
+                @Override
+                public TtsAvailability checkAvailability() {
+                    return new TtsAvailability(true, "system", "tts.status.ready", "");
+                }
+
+                @Override
+                public List<TtsVoice> listVoices(TargetLanguage language) {
+                    if (language == TargetLanguage.JA && jaVoiceEnabled.get()) {
+                        return List.of(new TtsVoice("ja-test-voice", "Test Japanese Voice", TargetLanguage.JA));
+                    }
+                    return List.of();
+                }
+
+                @Override
+                public TtsPlaybackResult speak(TtsPlaybackRequest request) {
+                    lastSpokenText.set(request.text());
+                    speakingInFlight.set(true);
+                    try {
+                        CountDownLatch entered = speakEnteredLatchRef.get();
+                        if (entered != null) {
+                            entered.countDown();
+                        }
+                        CountDownLatch release = speakReleaseLatchRef.get();
+                        if (release != null) {
+                            try {
+                                release.await(10, TimeUnit.SECONDS);
+                            } catch (InterruptedException interrupted) {
+                                Thread.currentThread().interrupt();
+                            }
+                        }
+                    } finally {
+                        speakingInFlight.set(false);
+                    }
+                    return new TtsPlaybackResult(true, "system", "tts.status.ready", "");
+                }
+
+                @Override
+                public void stop() {
+                    stopCalls.incrementAndGet();
+                    // Chỉ nhả chốt chờ khi speak() đang thực sự chạy (không nhả do stop() dọn trước khi phát)
+                    if (speakingInFlight.get()) {
+                        CountDownLatch release = speakReleaseLatchRef.get();
+                        if (release != null) {
+                            release.countDown();
+                        }
+                    }
+                }
+            };
+
+            TtsManager controlledTtsManager = new TtsManager(
+                    container.getAppSettingsService(),
+                    controlledTtsProvider,
+                    controlledTtsProvider,
+                    controlledTtsProvider
+            );
+
+            AtomicInteger generationCounter = new AtomicInteger(0);
+            SentenceGeneratorService controlledGenerator = new SentenceGeneratorService(
+                    new OfflineSentenceGeneratorDatasetLoader(
+                            container.getOfflineDictionaryDatasetLoader(),
+                            container.getOfflineCurriculumDatasetLoader(),
+                            new Conjugator()
+                    ),
+                    container.getFuriganaSegmentBuilder()
+            ) {
+                @Override
+                public boolean hasGeneratorSupport(String grammarPointId) {
+                    return "ja_n5_tai_desu".equals(grammarPointId) || "ja_n5_te_kudasai".equals(grammarPointId);
+                }
+
+                @Override
+                public GeneratedSentenceView generateSentence(
+                        String grammarPointId,
+                        ProficiencyLevel maxVocabLevel,
+                        Long seed
+                ) {
+                    if ("ja_n5_tai_desu".equals(grammarPointId)) {
+                        int call = generationCounter.incrementAndGet();
+                        List<SentenceToken> tokens;
+                        String vi;
+                        String en;
+                        if (call == 1) {
+                            // Gồm: từ có entryKey (私 N4), từ Kanji N5 (本), và từ nội tuyến chia thể (勉強したい N4)
+                            tokens = List.of(
+                                    new SentenceToken("私", "わたし", "ja:jm:1311110", "私", "わたし",
+                                            "pronoun", ProficiencyLevel.JLPT_N5, "tôi", "I", false),
+                                    new SentenceToken("は", "は", null, "は", "は",
+                                            null, null, null, null, true),
+                                    new SentenceToken("本", "ほん", null, "本", "ほん",
+                                            "noun", ProficiencyLevel.JLPT_N5, "sách", "book", false),
+                                    new SentenceToken("を", "を", null, "を", "を",
+                                            null, null, null, null, true),
+                                    new SentenceToken("勉強したい", "べんきょうしたい", null, "勉強する", "べんきょうする",
+                                            "verb", ProficiencyLevel.JLPT_N5, "học tập", "study", false),
+                                    new SentenceToken("です。", "です。", null, "です。", "です。",
+                                            null, null, null, null, true)
+                            );
+                            vi = "Tôi muốn học sách.";
+                            en = "I want to study books.";
+                        } else {
+                            tokens = List.of(
+                                    new SentenceToken("水", "みず", null, "水", "みず",
+                                            "noun", ProficiencyLevel.JLPT_N5, "nước", "water", false),
+                                    new SentenceToken("を", "を", null, "を", "を",
+                                            null, null, null, null, true),
+                                    new SentenceToken("飲みたい", "のみたい", null, "飲む", "のむ",
+                                            "verb", ProficiencyLevel.JLPT_N5, "uống", "drink", false),
+                                    new SentenceToken("です。", "です。", null, "です。", "です。",
+                                            null, null, null, null, true)
+                            );
+                            vi = "Tôi muốn uống nước.";
+                            en = "I want to drink water.";
+                        }
+                        GeneratedSentence sentence = new GeneratedSentence(
+                                "ja_n5_tai_desu", "stub_22b_" + call, tokens, vi, en);
+                        return new GeneratedSentenceView(
+                                new GenerationResult.Success(sentence),
+                                buildSyntheticSegments(container, tokens)
+                        );
+                    }
+                    if ("ja_n5_te_kudasai".equals(grammarPointId)) {
+                        List<SentenceToken> tokens = List.of(
+                                new SentenceToken("本", "ほん", null, "本", "ほん",
+                                        "noun", ProficiencyLevel.JLPT_N5, "sách", "book", false),
+                                new SentenceToken("を", "を", null, "を", "を",
+                                        null, null, null, null, true),
+                                new SentenceToken("読んで", "よんで", null, "読む", "よむ",
+                                        "verb", ProficiencyLevel.JLPT_N5, "đọc", "read", false),
+                                new SentenceToken("ください。", "ください。", null, "ください。", "ください。",
+                                        null, null, null, null, true)
+                        );
+                        GeneratedSentence sentence = new GeneratedSentence(
+                                "ja_n5_te_kudasai", "stub_22b_te", tokens, "Xin hãy đọc sách.", "Please read the book.");
+                        return new GeneratedSentenceView(
+                                new GenerationResult.Success(sentence),
+                                buildSyntheticSegments(container, tokens)
+                        );
+                    }
+                    return new GeneratedSentenceView(
+                            new GenerationResult.Unavailable(
+                                    GenerationResult.UnavailableReason.UNSUPPORTED_GRAMMAR_POINT, null),
+                            List.of()
+                    );
+                }
+            };
+
+            AtomicReference<CurriculumLibraryController> controllerRef = new AtomicReference<>();
+            AtomicReference<Parent> rootRef = new AtomicReference<>();
+            AtomicReference<Scene> sceneRef = new AtomicReference<>();
+
+            runOnFxThread(() -> {
+                CurriculumLibraryController controller = new CurriculumLibraryController(
+                        container.getCurriculumLibraryService(),
+                        container.getKanjiLookupService(),
+                        container.getDeckService(),
+                        container.getCardService(),
+                        controlledTtsManager,
+                        container.getLocalizationManager(),
+                        container.getThemeManager(),
+                        container.getBackgroundTaskExecutor(),
+                        deckId -> { }
+                );
+                controller.setDictionaryLookupService(container.getDictionaryLookupService());
+                controller.setSentenceGeneratorService(controlledGenerator);
+
+                FXMLLoader loader = new FXMLLoader(
+                        CurriculumLibraryController.class.getResource("/fxml/curriculum-library-view.fxml"));
+                loader.setControllerFactory(type -> controller);
+                Parent root = loader.load();
+
+                Scene scene = new Scene(root, 1280, 720);
+                container.getThemeManager().registerScene(scene);
+                root.applyCss();
+                root.layout();
+
+                controllerRef.set(controller);
+                rootRef.set(root);
+                sceneRef.set(scene);
+                return null;
+            });
+
+            waitUntil(() -> runOnFxThread(() -> !controllerRef.get().getDisplayedGrammarPoints().isEmpty()), 10_000);
+
+            // 1. Khi chưa có giọng đọc JA: vô hiệu hóa cả nút Nghe lẫn nút tốc độ và hiện lý do bản địa hóa VI/EN
+            runOnFxThread(() -> {
+                controllerRef.get().selectGrammarPointById("ja_n5_tai_desu");
+                return null;
+            });
+            waitUntil(() -> runOnFxThread(() -> {
+                Node tabContent = grammarTabContent(rootRef.get());
+                Label ttsNote = (Label) tabContent.lookup("#grammarGeneratorTtsUnavailableLabel");
+                FuriganaView fv = (FuriganaView) tabContent.lookup("#grammarGeneratorFuriganaView");
+                return fv != null && !fv.getSegments().isEmpty()
+                        && ttsNote != null && ttsNote.isVisible() && !ttsNote.getText().isBlank();
+            }), 10_000);
+
+            runOnFxThread(() -> {
+                Node tabContent = grammarTabContent(rootRef.get());
+                Button speakBtn = (Button) tabContent.lookup("#grammarGeneratorSpeakButton");
+                TtsSpeedDropdownButton speedBtn =
+                        (TtsSpeedDropdownButton) tabContent.lookup("#grammarGeneratorTtsSpeedButton");
+                Label ttsNote = (Label) tabContent.lookup("#grammarGeneratorTtsUnavailableLabel");
+
+                assertTrue(speakBtn.isDisabled());
+                assertTrue(speedBtn.isDisabled());
+                assertTrue(ttsNote.isVisible());
+                assertTrue(ttsNote.getText().contains("TTS"), ttsNote.getText());
+
+                container.getLocalizationManager().setLanguage("en");
+                assertTrue(ttsNote.getText().contains("No offline"), ttsNote.getText());
+                container.getLocalizationManager().setLanguage("vi");
+                return null;
+            });
+
+            // 2. Bật giọng đọc JA và gọi refresh(): mở khóa nút Nghe + nút tốc độ, ẩn thông báo thiếu giọng
+            jaVoiceEnabled.set(true);
+            runOnFxThread(() -> {
+                controllerRef.get().refresh();
+                return null;
+            });
+            waitUntil(() -> runOnFxThread(() -> {
+                Node tabContent = grammarTabContent(rootRef.get());
+                Button speakBtn = (Button) tabContent.lookup("#grammarGeneratorSpeakButton");
+                TtsSpeedDropdownButton speedBtn =
+                        (TtsSpeedDropdownButton) tabContent.lookup("#grammarGeneratorTtsSpeedButton");
+                Label ttsNote = (Label) tabContent.lookup("#grammarGeneratorTtsUnavailableLabel");
+                return !speakBtn.isDisabled() && !speedBtn.isDisabled() && !ttsNote.isVisible();
+            }), 10_000);
+
+            // Đảm bảo câu đầu tiên (私は本を勉強したいです。) đang hiển thị ổn định trước khi kiểm tra lọc và tra cứu
+            waitUntil(() -> runOnFxThread(() -> {
+                FuriganaView fv = (FuriganaView) grammarTabContent(rootRef.get())
+                        .lookup("#grammarGeneratorFuriganaView");
+                return "私は本を勉強したいです。".equals(joinFuriganaSurface(fv));
+            }), 10_000);
+
+            // 3. Bộ lọc Furigana theo JLPT: chọn N5 ẩn ほん (本 là N5) nhưng giữ nguyên わたし (私 N4) và べんきょう (勉強 N4)
+            runOnFxThread(() -> {
+                Node tabContent = grammarTabContent(rootRef.get());
+                FuriganaView fv = (FuriganaView) tabContent.lookup("#grammarGeneratorFuriganaView");
+                Set<String> allRubies = collectVisibleRubyTexts(fv);
+                assertTrue(allRubies.contains("ほん"), "Expected ほん before filter: " + allRubies);
+                assertTrue(allRubies.contains("わたし"), "Expected わたし before filter: " + allRubies);
+                assertTrue(allRubies.contains("べんきょう"), "Expected べんきょう before filter: " + allRubies);
+
+                @SuppressWarnings("unchecked")
+                ComboBox<String> filterCombo =
+                        (ComboBox<String>) tabContent.lookup("#grammarGeneratorFuriganaFilterComboBox");
+                filterCombo.setValue("N5");
+                return null;
+            });
+
+            waitUntil(() -> runOnFxThread(() -> {
+                FuriganaView fv = (FuriganaView) grammarTabContent(rootRef.get())
+                        .lookup("#grammarGeneratorFuriganaView");
+                Set<String> rubies = collectVisibleRubyTexts(fv);
+                return !rubies.contains("ほん") && rubies.contains("わたし") && rubies.contains("べんきょう");
+            }), 10_000);
+
+            // Chọn lại NONE phải khôi phục đủ nhãn Furigana mà không sinh câu mới
+            runOnFxThread(() -> {
+                Node tabContent = grammarTabContent(rootRef.get());
+                @SuppressWarnings("unchecked")
+                ComboBox<String> filterCombo =
+                        (ComboBox<String>) tabContent.lookup("#grammarGeneratorFuriganaFilterComboBox");
+                filterCombo.setValue(CurriculumLibraryController.FURIGANA_HIDE_NONE);
+
+                FuriganaView fv = (FuriganaView) tabContent.lookup("#grammarGeneratorFuriganaView");
+                assertEquals("私は本を勉強したいです。", joinFuriganaSurface(fv));
+                Set<String> restoredRubies = collectVisibleRubyTexts(fv);
+                assertTrue(restoredRubies.contains("ほん"), "Expected ほん restored: " + restoredRubies);
+                assertTrue(restoredRubies.contains("わたし"));
+                assertTrue(restoredRubies.contains("べんきょう"));
+                assertEquals(1, generationCounter.get(), "Furigana filter must never regenerate the sentence");
+                return null;
+            });
+
+            // 4. Lưu câu ví dụ vào bộ thẻ dạng PHRASE: lọc đúng bộ thẻ JA, kiểm tra prefill, lưu SQLite và xác nhận VI/EN
+            AtomicReference<List<Deck>> capturedDecks = new AtomicReference<>();
+            AtomicReference<CardEditorDialog.CardPrefillData> capturedPrefill = new AtomicReference<>();
+            runOnFxThread(() -> {
+                controllerRef.get().setSaveGeneratedSentenceDialogHandler((decks, prefill) -> {
+                    capturedDecks.set(List.copyOf(decks));
+                    capturedPrefill.set(prefill);
+                    return Optional.of(new CardEditorDialog.CardFormData(
+                            jaDeck.id(),
+                            prefill.cardType(),
+                            prefill.term(),
+                            prefill.reading(),
+                            prefill.meaning(),
+                            prefill.partOfSpeech(),
+                            ProficiencyLevel.of(prefill.level()),
+                            null,
+                            prefill.furigana(),
+                            List.of(),
+                            prefill.examples()
+                    ));
+                });
+                Button saveBtn = (Button) grammarTabContent(rootRef.get()).lookup("#grammarGeneratorSaveCardButton");
+                saveBtn.fire();
+                return null;
+            });
+
+            waitUntil(() -> runOnFxThread(() -> {
+                Label feedback = (Label) grammarTabContent(rootRef.get()).lookup("#grammarGeneratorFeedbackLabel");
+                return feedback != null && feedback.isVisible() && feedback.getText().contains("JLPT N5 Sentences");
+            }), 10_000);
+
+            assertEquals(1, capturedDecks.get().size(), "Only JA decks should be passed to Save to Deck dialog");
+            assertEquals(jaDeck.id(), capturedDecks.get().getFirst().id());
+            CardEditorDialog.CardPrefillData prefill = capturedPrefill.get();
+            assertEquals(TargetLanguage.JA, prefill.preferredLanguage());
+            assertEquals(CardType.PHRASE, prefill.cardType());
+            assertEquals("私は本を勉強したいです。", prefill.term());
+            assertEquals("わたしはほんをべんきょうしたいです。", prefill.reading());
+            assertEquals("Tôi muốn học sách.", prefill.meaning());
+            assertTrue(prefill.furigana().contains("私[わたし]"), prefill.furigana());
+            assertTrue(prefill.furigana().contains("本[ほん]"), prefill.furigana());
+            assertTrue(prefill.furigana().contains("勉強[べんきょう]"), prefill.furigana());
+            assertEquals("N5", prefill.level());
+
+            List<Card> savedCards = container.getCardService().listCardsByDeck(jaDeck.id());
+            assertEquals(1, savedCards.size());
+            assertEquals(CardType.PHRASE, savedCards.getFirst().cardType());
+            assertEquals("私は本を勉強したいです。", savedCards.getFirst().term());
+
+            // 5. Nhấp chọn token gắn từ điển (私, entryKey = ja:jm:1311110) -> tra từ điển và hiện chip Kanji 私
+            runOnFxThread(() -> {
+                FuriganaView fv = (FuriganaView) grammarTabContent(rootRef.get())
+                        .lookup("#grammarGeneratorFuriganaView");
+                fv.selectSegment(0);
+                return null;
+            });
+            waitUntil(() -> runOnFxThread(() -> {
+                Node tabContent = grammarTabContent(rootRef.get());
+                VBox inspectorBox = (VBox) tabContent.lookup("#grammarGeneratorInspectorBox");
+                Label termLabel = (Label) tabContent.lookup("#grammarGeneratorInspectorTermLabel");
+                return inspectorBox != null && inspectorBox.isVisible() && "私".equals(termLabel.getText());
+            }), 10_000);
+
+            runOnFxThread(() -> {
+                Node tabContent = grammarTabContent(rootRef.get());
+                Label readingLabel = (Label) tabContent.lookup("#grammarGeneratorInspectorReadingLabel");
+                Label meaningLabel = (Label) tabContent.lookup("#grammarGeneratorInspectorMeaningLabel");
+                FlowPane kanjiPane = (FlowPane) tabContent.lookup("#grammarGeneratorInspectorKanjiPane");
+
+                assertEquals("わたし", readingLabel.getText());
+                assertFalse(meaningLabel.getText().isBlank());
+                List<String> chips = collectKanjiChipTexts(kanjiPane);
+                assertEquals(List.of("私"), chips);
+                return null;
+            });
+
+            // 6. Nhấp chọn token nội tuyến đã chia thể (勉強したい, entryKey == null) -> dự phòng sạch kèm chip 勉, 強 và đổi VI <-> EN trực tiếp
+            runOnFxThread(() -> {
+                FuriganaView fv = (FuriganaView) grammarTabContent(rootRef.get())
+                        .lookup("#grammarGeneratorFuriganaView");
+                fv.selectSegment(4);
+
+                Node tabContent = grammarTabContent(rootRef.get());
+                VBox inspectorBox = (VBox) tabContent.lookup("#grammarGeneratorInspectorBox");
+                Label termLabel = (Label) tabContent.lookup("#grammarGeneratorInspectorTermLabel");
+                Label readingLabel = (Label) tabContent.lookup("#grammarGeneratorInspectorReadingLabel");
+                Label formNoteLabel = (Label) tabContent.lookup("#grammarGeneratorInspectorFormNoteLabel");
+                Label meaningLabel = (Label) tabContent.lookup("#grammarGeneratorInspectorMeaningLabel");
+                FlowPane badgesPane = (FlowPane) tabContent.lookup("#grammarGeneratorInspectorBadgesPane");
+                FlowPane kanjiPane = (FlowPane) tabContent.lookup("#grammarGeneratorInspectorKanjiPane");
+
+                assertTrue(inspectorBox.isVisible());
+                assertEquals("勉強したい", termLabel.getText());
+                assertEquals("べんきょうしたい", readingLabel.getText());
+                assertTrue(formNoteLabel.isVisible());
+                assertTrue(formNoteLabel.getText().contains("勉強する"), formNoteLabel.getText());
+                assertEquals("học tập", meaningLabel.getText());
+                String badgesVi = collectBadgeTexts(badgesPane);
+                assertTrue(badgesVi.contains("Động từ"), badgesVi);
+                assertTrue(badgesVi.contains("N5"), badgesVi);
+                assertTrue(badgesVi.contains("Kho sinh câu"), badgesVi);
+                assertEquals(List.of("勉", "強"), collectKanjiChipTexts(kanjiPane));
+
+                scrollGeneratorWithInspectorIntoView(tabContent);
+                return null;
+            });
+            capturePhase22bScreenshotIfRequested(sceneRef.get(), "phase22b_dark_vi.png");
+
+            // Đổi ngôn ngữ trực tiếp vi -> en: khung tra cứu + thông báo lưu câu + bộ lọc đều cập nhật tức thì
+            runOnFxThread(() -> {
+                container.getLocalizationManager().setLanguage("en");
+                Node tabContent = grammarTabContent(rootRef.get());
+                Label meaningLabel = (Label) tabContent.lookup("#grammarGeneratorInspectorMeaningLabel");
+                Label formNoteLabel = (Label) tabContent.lookup("#grammarGeneratorInspectorFormNoteLabel");
+                FlowPane badgesPane = (FlowPane) tabContent.lookup("#grammarGeneratorInspectorBadgesPane");
+                Label feedback = (Label) tabContent.lookup("#grammarGeneratorFeedbackLabel");
+
+                assertEquals("study", meaningLabel.getText());
+                assertTrue(formNoteLabel.getText().contains("dictionary form: 勉強する"), formNoteLabel.getText());
+                String badgesEn = collectBadgeTexts(badgesPane);
+                assertTrue(badgesEn.contains("Verb"), badgesEn);
+                assertTrue(badgesEn.contains("Generator lexicon"), badgesEn);
+                assertTrue(feedback.getText().contains("Saved example sentence to deck"), feedback.getText());
+
+                scrollGeneratorWithInspectorIntoView(tabContent);
+                return null;
+            });
+            capturePhase22bScreenshotIfRequested(sceneRef.get(), "phase22b_dark_en.png");
+
+            // Chuyển sang chủ đề Sáng cho ảnh chụp kiểm định light_en và light_vi
+            runOnFxThread(() -> {
+                container.getThemeManager().setTheme("light");
+                scrollGeneratorWithInspectorIntoView(grammarTabContent(rootRef.get()));
+                return null;
+            });
+            capturePhase22bScreenshotIfRequested(sceneRef.get(), "phase22b_light_en.png");
+
+            runOnFxThread(() -> {
+                container.getLocalizationManager().setLanguage("vi");
+                scrollGeneratorWithInspectorIntoView(grammarTabContent(rootRef.get()));
+                return null;
+            });
+            capturePhase22bScreenshotIfRequested(sceneRef.get(), "phase22b_light_vi.png");
+
+            // Nút đóng ẩn khung tra cứu
+            runOnFxThread(() -> {
+                Node tabContent = grammarTabContent(rootRef.get());
+                Button closeBtn = (Button) tabContent.lookup("#grammarGeneratorInspectorCloseButton");
+                VBox inspectorBox = (VBox) tabContent.lookup("#grammarGeneratorInspectorBox");
+                closeBtn.fire();
+                assertFalse(inspectorBox.isVisible());
+                assertFalse(inspectorBox.isManaged());
+
+                // Mở lại khung tra cứu để kiểm tra tự đóng khi nhấn Câu ngẫu nhiên
+                FuriganaView fv = (FuriganaView) tabContent.lookup("#grammarGeneratorFuriganaView");
+                fv.selectSegment(4);
+                assertTrue(inspectorBox.isVisible());
+                return null;
+            });
+
+            // 7. Phát âm TTS câu vừa sinh và xác minh stop() được gọi khi nhấn Câu ngẫu nhiên trong lúc đang phát
+            CountDownLatch firstSpeakEntered = new CountDownLatch(1);
+            CountDownLatch firstSpeakRelease = new CountDownLatch(1);
+            speakEnteredLatchRef.set(firstSpeakEntered);
+            speakReleaseLatchRef.set(firstSpeakRelease);
+
+            runOnFxThread(() -> {
+                Button speakBtn = (Button) grammarTabContent(rootRef.get()).lookup("#grammarGeneratorSpeakButton");
+                speakBtn.fire();
+                return null;
+            });
+            assertTrue(firstSpeakEntered.await(10, TimeUnit.SECONDS), "TTS speak was not invoked");
+            assertEquals("私は本を勉強したいです。", lastSpokenText.get());
+
+            int stopsBeforeRegen = stopCalls.get();
+            runOnFxThread(() -> {
+                Button generateBtn = (Button) grammarTabContent(rootRef.get()).lookup("#grammarGeneratorButton");
+                generateBtn.fire();
+                return null;
+            });
+
+            waitUntil(() -> stopCalls.get() > stopsBeforeRegen, 10_000);
+            waitUntil(() -> runOnFxThread(() -> {
+                Node tabContent = grammarTabContent(rootRef.get());
+                FuriganaView fv = (FuriganaView) tabContent.lookup("#grammarGeneratorFuriganaView");
+                VBox inspectorBox = (VBox) tabContent.lookup("#grammarGeneratorInspectorBox");
+                return "水を飲みたいです。".equals(joinFuriganaSurface(fv)) && !inspectorBox.isVisible();
+            }), 10_000);
+
+            // 8. Phát âm câu mới và xác minh stop() được gọi khi chuyển sang điểm ngữ pháp khác
+            CountDownLatch secondSpeakEntered = new CountDownLatch(1);
+            CountDownLatch secondSpeakRelease = new CountDownLatch(1);
+            speakEnteredLatchRef.set(secondSpeakEntered);
+            speakReleaseLatchRef.set(secondSpeakRelease);
+
+            runOnFxThread(() -> {
+                Button speakBtn = (Button) grammarTabContent(rootRef.get()).lookup("#grammarGeneratorSpeakButton");
+                speakBtn.fire();
+                return null;
+            });
+            assertTrue(secondSpeakEntered.await(10, TimeUnit.SECONDS), "Second TTS speak was not invoked");
+            assertEquals("水を飲みたいです。", lastSpokenText.get());
+
+            int stopsBeforeSwitch = stopCalls.get();
+            runOnFxThread(() -> {
+                controllerRef.get().selectGrammarPointById("ja_n5_te_kudasai");
+                return null;
+            });
+            waitUntil(() -> stopCalls.get() > stopsBeforeSwitch, 10_000);
+            waitUntil(() -> runOnFxThread(() -> {
+                FuriganaView fv = (FuriganaView) grammarTabContent(rootRef.get())
+                        .lookup("#grammarGeneratorFuriganaView");
+                return "本を読んでください。".equals(joinFuriganaSurface(fv));
+            }), 10_000);
+        }
+    }
+
+    private static List<FuriganaSegment> buildSyntheticSegments(
+            ApplicationContainer container,
+            List<SentenceToken> tokens
+    ) {
+        List<FuriganaSegment> segments = new ArrayList<>(tokens.size());
+        int offset = 0;
+        for (SentenceToken token : tokens) {
+            int endOffset = offset + token.surface().length();
+            if (token.isInspectable()) {
+                String readingHira = KanaConverter.katakanaToHiragana(token.reading());
+                JapaneseToken synthetic = new JapaneseToken(
+                        token.surface(),
+                        token.baseForm(),
+                        KanaConverter.hiraganaToKatakana(readingHira),
+                        readingHira,
+                        token.partOfSpeech() == null ? "word" : token.partOfSpeech(),
+                        "generator",
+                        "",
+                        offset,
+                        endOffset,
+                        token.entryKey() != null
+                );
+                segments.add(container.getFuriganaSegmentBuilder().buildSegment(synthetic));
+            } else {
+                segments.add(container.getFuriganaSegmentBuilder().buildSegment(token.surface(), token.reading()));
+            }
+            offset = endOffset;
+        }
+        return List.copyOf(segments);
+    }
+
+    private static Set<String> collectVisibleRubyTexts(FuriganaView furiganaView) {
+        return furiganaView.lookupAll(".furigana-ruby").stream()
+                .filter(Label.class::isInstance)
+                .map(Label.class::cast)
+                .filter(Node::isVisible)
+                .map(Label::getText)
+                .collect(Collectors.toSet());
+    }
+
+    private static List<String> collectKanjiChipTexts(FlowPane kanjiPane) {
+        return kanjiPane.getChildren().stream()
+                .filter(Button.class::isInstance)
+                .map(Button.class::cast)
+                .map(Button::getText)
+                .toList();
+    }
+
+    private static String collectBadgeTexts(FlowPane badgesPane) {
+        return badgesPane.getChildren().stream()
+                .filter(Label.class::isInstance)
+                .map(Label.class::cast)
+                .map(Label::getText)
+                .collect(Collectors.joining(" | "));
+    }
+
+    private static void capturePhase22bScreenshotIfRequested(Scene scene, String fileName) throws Exception {
+        String outputDir = System.getProperty("senkoje.libraryGeneratorPhase22bScreenshotDir");
+        if (outputDir == null || outputDir.isBlank()) {
+            return;
+        }
+        captureScreenshotToDirectory(scene, Path.of(outputDir), fileName);
+    }
+
+    private static void scrollGeneratorWithInspectorIntoView(Node tabContent) {
+        ScrollPane scrollPane = (ScrollPane) tabContent.lookup("#grammarDetailScrollPane");
+        VBox detailContent = (VBox) tabContent.lookup("#grammarDetailContentBox");
+        VBox generatorSection = (VBox) tabContent.lookup("#grammarGeneratorSectionBox");
+        if (scrollPane == null || detailContent == null || generatorSection == null) {
+            return;
+        }
+        tabContent.applyCss();
+        if (tabContent instanceof Parent parent) {
+            parent.layout();
+        }
+        double contentHeight = detailContent.getBoundsInLocal().getHeight();
+        double viewportHeight = scrollPane.getViewportBounds().getHeight();
+        if (contentHeight > viewportHeight && viewportHeight > 0.0) {
+            Bounds sectionBounds = generatorSection.getBoundsInParent();
+            double targetY = Math.max(0.0, sectionBounds.getMaxY() - viewportHeight + 12.0);
+            double maxScroll = contentHeight - viewportHeight;
+            scrollPane.setVvalue(Math.min(1.0, Math.max(0.0, targetY / maxScroll)));
+        } else {
+            scrollPane.setVvalue(1.0);
+        }
+    }
+
     private static Node grammarTabContent(Parent root) {
         TabPane tabPane = (TabPane) root.lookup("#libraryTabPane");
         assertNotNull(tabPane);
@@ -923,7 +1563,10 @@ class CurriculumLibraryUiTest {
         if (outputDir == null || outputDir.isBlank()) {
             return;
         }
-        Path dirPath = Path.of(outputDir);
+        captureScreenshotToDirectory(scene, Path.of(outputDir), fileName);
+    }
+
+    private static void captureScreenshotToDirectory(Scene scene, Path dirPath, String fileName) throws Exception {
         Files.createDirectories(dirPath);
         Path target = dirPath.resolve(fileName);
 

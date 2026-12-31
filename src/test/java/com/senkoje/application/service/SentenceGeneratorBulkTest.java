@@ -137,8 +137,23 @@ class SentenceGeneratorBulkTest {
                     assertFalse(sentence.translationEn().contains("{") || sentence.translationEn().contains("}"),
                             "Unresolved placeholder in translationEn: " + sentence.translationEn());
 
-                    // Kiểm tra tính toàn vẹn khứ hồi của FuriganaSegmentBuilder khớp chính xác mặt chữ
+                    // Kiểm tra tính toàn vẹn khứ hồi và cờ isInspectable khớp 1-1 giữa SentenceToken và FuriganaSegment
                     assertEquals(sentence.tokens().size(), view.furiganaSegments().size());
+                    for (int idx = 0; idx < sentence.tokens().size(); idx++) {
+                        SentenceToken token = sentence.tokens().get(idx);
+                        FuriganaSegment segment = view.furiganaSegments().get(idx);
+                        assertEquals(token.isInspectable(), segment.isInspectable(),
+                                "Inspectable mismatch at token " + idx + " (" + token.surface() + ")");
+                        if (token.isInspectable()) {
+                            assertNotNull(token.baseForm());
+                            assertNotNull(token.baseReading());
+                            assertNotNull(token.partOfSpeech());
+                            assertNotNull(token.level());
+                            assertNotNull(segment.token());
+                        } else {
+                            assertTrue(token.literal());
+                        }
+                    }
                     String recombinedFromFurigana = view.furiganaSegments().stream()
                             .flatMap(segment -> segment.parts().stream())
                             .map(FuriganaPart::text)

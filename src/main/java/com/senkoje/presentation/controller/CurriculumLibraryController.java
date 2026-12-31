@@ -11,22 +11,29 @@ import com.senkoje.application.service.DictionaryLookupService;
 import com.senkoje.application.service.KanjiLookupService;
 import com.senkoje.application.service.RadicalService;
 import com.senkoje.application.service.SentenceGeneratorService;
+import com.senkoje.domain.generator.GeneratedSentence;
 import com.senkoje.domain.generator.GenerationResult;
 import com.senkoje.domain.generator.ProficiencyLevelOrder;
+import com.senkoje.domain.generator.SentenceToken;
 import com.senkoje.domain.model.CardExample;
 import com.senkoje.domain.model.CardType;
 import com.senkoje.domain.model.CurriculumPack;
 import com.senkoje.domain.model.Deck;
 import com.senkoje.domain.model.DefinitionLanguage;
+import com.senkoje.domain.model.DictionaryEntry;
 import com.senkoje.domain.model.GrammarExample;
 import com.senkoje.domain.model.GrammarPoint;
 import com.senkoje.domain.model.ProficiencyLevel;
 import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.domain.repository.ReviewStateRepository;
 import com.senkoje.infrastructure.dictionary.OfflineDictionaryDatasetLoader;
+import com.senkoje.infrastructure.nlp.FuriganaSegment;
+import com.senkoje.infrastructure.nlp.JlptFuriganaFilter;
 import com.senkoje.infrastructure.tts.TtsManager;
 import com.senkoje.infrastructure.tts.TtsPlaybackResult;
+import com.senkoje.infrastructure.tts.TtsVoice;
 import com.senkoje.presentation.component.FuriganaView;
+import com.senkoje.presentation.component.TtsSpeedDropdownButton;
 import com.senkoje.presentation.component.TtsSpeedSelector;
 import com.senkoje.presentation.i18n.LocalizationManager;
 import com.senkoje.presentation.navigation.RefreshableView;
@@ -49,8 +56,11 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.function.BiFunction;
 import java.util.function.LongConsumer;
+import java.util.stream.Collectors;
 import javafx.beans.binding.Bindings;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
@@ -65,6 +75,7 @@ import javafx.scene.control.SplitPane;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Tooltip;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -82,13 +93,18 @@ public class CurriculumLibraryController implements RefreshableView {
 
     public static final String LEVEL_ALL = "ALL";
     public static final String LANG_ALL = "ALL";
+    public static final String FURIGANA_HIDE_NONE = "NONE";
 
     private static final List<String> JA_LEVELS = List.of(LEVEL_ALL, "N5", "N4", "N3", "N2", "N1");
     private static final List<String> EN_LEVELS = List.of(LEVEL_ALL, "A1", "A2", "B1", "B2", "C1", "C2");
     private static final List<String> ALL_LEVELS = List.of(
             LEVEL_ALL, "N5", "N4", "N3", "N2", "N1", "A1", "A2", "B1", "B2", "C1", "C2"
     );
+    private static final List<String> GENERATOR_FURIGANA_HIDE_OPTIONS = List.of(
+            FURIGANA_HIDE_NONE, "N5", "N4", "N3", "N2", "N1"
+    );
     private static final int MAX_DUPLICATE_AVOIDANCE_RETRIES = 8;
+    private static final int MAX_INSPECTOR_MEANINGS = 3;
     private static final List<ProficiencyLevel> GENERATOR_JA_LEVELS =
             ProficiencyLevelOrder.orderedScaleLevels(ProficiencyLevel.JLPT_N5);
     private static final List<ProficiencyLevel> GENERATOR_EN_LEVELS =
@@ -113,22 +129,38 @@ public class CurriculumLibraryController implements RefreshableView {
     private final AtomicLong ttsPlaybackGeneration = new AtomicLong(0);
     private final AtomicLong grammarLoadSequence = new AtomicLong(0);
     private final AtomicLong generatorRequestSequence = new AtomicLong(0);
+    private final AtomicLong generatorVoiceProbeSequence = new AtomicLong(0);
+    private final AtomicBoolean generatorTtsActive = new AtomicBoolean(false);
+    private final AtomicLong generatorInspectSequence = new AtomicLong(0);
+    private final AtomicLong generatorFuriganaFilterSequence = new AtomicLong(0);
     private final AtomicLong packLoadSequence = new AtomicLong(0);
     private final AtomicLong packPreviewSequence = new AtomicLong(0);
     private final Set<String> installingPackIds = new LinkedHashSet<>();
+    private final Map<TargetLanguage, Boolean> generatorTtsVoiceAvailability = new HashMap<>();
 
     private boolean updatingSelectors;
     private boolean updatingGeneratorSelectors;
     private GrammarPoint selectedGrammarPoint;
     private FuriganaView grammarGeneratorFuriganaView;
+    private TtsSpeedDropdownButton grammarGeneratorTtsSpeedButton;
+    private Tooltip generatorTtsTooltip;
+    private Tooltip generatorInspectorCloseTooltip;
     private ProficiencyLevel selectedJaGeneratorVocabLevel = ProficiencyLevel.JLPT_N5;
     private ProficiencyLevel selectedEnGeneratorVocabLevel = ProficiencyLevel.CEFR_A1;
+    private String selectedJaFuriganaHideLevel = FURIGANA_HIDE_NONE;
     private String generatorBoundGrammarId;
     private TargetLanguage generatorBoundLanguage;
     private SentenceGeneratorService.GeneratedSentenceView currentGeneratedView;
     private ProficiencyLevel currentGeneratorVocabLevel;
     private boolean currentGeneratorError;
     private String lastGeneratedSurface;
+    private SentenceToken inspectedGeneratorToken;
+    private DictionaryEntry inspectedGeneratorEntry;
+    private String generatorFeedbackKey;
+    private Object[] generatorFeedbackArgs = new Object[0];
+    private boolean generatorFeedbackError;
+    private BiFunction<List<Deck>, CardEditorDialog.CardPrefillData, Optional<CardEditorDialog.CardFormData>>
+            saveGeneratedSentenceDialogHandler;
     private List<CurriculumPackStatus> lastLoadedPacks = List.of();
     private Map<Long, PackDeckProgress> deckProgressById = Map.of();
     private CurriculumPackStatus selectedPackStatus;
@@ -281,6 +313,9 @@ public class CurriculumLibraryController implements RefreshableView {
     private CheckBox grammarGeneratorFuriganaCheckBox;
 
     @FXML
+    private ComboBox<String> grammarGeneratorFuriganaFilterComboBox;
+
+    @FXML
     private VBox grammarGeneratorOutputCard;
 
     @FXML
@@ -291,6 +326,57 @@ public class CurriculumLibraryController implements RefreshableView {
 
     @FXML
     private Label grammarGeneratorTranslationLabel;
+
+    @FXML
+    private FlowPane grammarGeneratorActionsRow;
+
+    @FXML
+    private HBox grammarGeneratorTtsGroup;
+
+    @FXML
+    private Button grammarGeneratorSpeakButton;
+
+    @FXML
+    private Button grammarGeneratorSaveCardButton;
+
+    @FXML
+    private Label grammarGeneratorTtsUnavailableLabel;
+
+    @FXML
+    private Label grammarGeneratorFeedbackLabel;
+
+    @FXML
+    private VBox grammarGeneratorInspectorBox;
+
+    @FXML
+    private FlowPane grammarGeneratorInspectorHeaderFlow;
+
+    @FXML
+    private Label grammarGeneratorInspectorTermLabel;
+
+    @FXML
+    private Label grammarGeneratorInspectorReadingLabel;
+
+    @FXML
+    private FlowPane grammarGeneratorInspectorBadgesPane;
+
+    @FXML
+    private Button grammarGeneratorInspectorCloseButton;
+
+    @FXML
+    private Label grammarGeneratorInspectorFormNoteLabel;
+
+    @FXML
+    private Label grammarGeneratorInspectorMeaningLabel;
+
+    @FXML
+    private VBox grammarGeneratorInspectorKanjiBox;
+
+    @FXML
+    private Label grammarGeneratorInspectorKanjiHeadingLabel;
+
+    @FXML
+    private FlowPane grammarGeneratorInspectorKanjiPane;
 
     @FXML
     private Label grammarGeneratorUnavailableLabel;
@@ -532,6 +618,15 @@ public class CurriculumLibraryController implements RefreshableView {
         if (packTtsSpeedSelector != null) {
             packTtsSpeedSelector.syncFromSettings();
         }
+        if (grammarGeneratorTtsSpeedButton != null) {
+            grammarGeneratorTtsSpeedButton.syncFromSettings();
+        }
+        generatorTtsVoiceAvailability.clear();
+        if (selectedGrammarPoint != null
+                && grammarGeneratorSectionBox != null
+                && grammarGeneratorSectionBox.isVisible()) {
+            probeGeneratorTtsVoiceAsync(selectedGrammarPoint.language());
+        }
         loadGrammarPointsAsync();
         loadPacksAsync();
     }
@@ -632,12 +727,74 @@ public class CurriculumLibraryController implements RefreshableView {
             if (selectedGrammarPoint != null) {
                 refreshGrammarGeneratorForSelection(selectedGrammarPoint);
             } else {
+                cancelGeneratorTtsPlayback();
                 generatorRequestSequence.incrementAndGet();
                 clearGeneratorCachedState();
                 clearGeneratorOutputNodes();
                 setGrammarGeneratorVisible(false);
             }
         }
+    }
+
+    /**
+     * Gắn hàm xử lý hộp thoại tùy chỉnh khi lưu câu ví dụ vừa sinh vào bộ thẻ
+     * (chủ yếu dùng cho kiểm thử tự động không mở hộp thoại chặn).
+     *
+     * @param handler hàm nhận danh sách bộ thẻ đã lọc theo ngôn ngữ đích và dữ liệu điền sẵn
+     */
+    public void setSaveGeneratedSentenceDialogHandler(
+            BiFunction<List<Deck>, CardEditorDialog.CardPrefillData, Optional<CardEditorDialog.CardFormData>> handler
+    ) {
+        this.saveGeneratedSentenceDialogHandler = handler;
+    }
+
+    /**
+     * Xây dựng dữ liệu điền sẵn {@link CardEditorDialog.CardPrefillData} dạng {@link CardType#PHRASE}
+     * cho một câu ví dụ vừa sinh từ điểm ngữ pháp đang xem.
+     *
+     * @param point điểm ngữ pháp hiện tại
+     * @param sentence câu ví dụ vừa sinh thành công
+     * @param rawSegments danh sách phân đoạn Furigana gốc chưa qua bộ lọc JLPT
+     * @return đối tượng dữ liệu điền sẵn để mở hộp thoại tạo thẻ
+     */
+    public CardEditorDialog.CardPrefillData buildGeneratedSentenceCardPrefill(
+            GrammarPoint point,
+            GeneratedSentence sentence,
+            List<FuriganaSegment> rawSegments
+    ) {
+        Objects.requireNonNull(point, "point must not be null");
+        Objects.requireNonNull(sentence, "sentence must not be null");
+        boolean isJapanese = point.language() == TargetLanguage.JA;
+        boolean useEnglish = isEnglishUi();
+
+        String term = sentence.surfaceText();
+        String reading = isJapanese ? sentence.readingText() : "";
+        String preferredTranslation = useEnglish ? sentence.translationEn() : sentence.translationVi();
+        String fallbackTranslation = useEnglish ? sentence.translationVi() : sentence.translationEn();
+        String meaning = firstNonBlank(preferredTranslation, fallbackTranslation);
+        if (meaning == null) {
+            meaning = "";
+        }
+        String partOfSpeech = localizePartOfSpeech("phrase", useEnglish);
+        String furigana = "";
+        if (isJapanese && rawSegments != null && !rawSegments.isEmpty()) {
+            furigana = rawSegments.stream()
+                    .map(FuriganaSegment::toBracketNotation)
+                    .collect(Collectors.joining());
+        }
+        String level = point.level() == null ? "" : point.level().code();
+
+        return new CardEditorDialog.CardPrefillData(
+                point.language(),
+                CardType.PHRASE,
+                term,
+                reading,
+                meaning,
+                partOfSpeech,
+                furigana,
+                level,
+                List.of()
+        );
     }
 
     /**
@@ -796,6 +953,78 @@ public class CurriculumLibraryController implements RefreshableView {
     }
 
     @FXML
+    private void handleSpeakGeneratedSentence() {
+        if (currentGeneratedView == null
+                || !(currentGeneratedView.result() instanceof GenerationResult.Success success)) {
+            return;
+        }
+        TargetLanguage language = resolveCurrentGeneratorLanguage();
+        if (!Boolean.TRUE.equals(generatorTtsVoiceAvailability.get(language))) {
+            return;
+        }
+        String surface = success.sentence().surfaceText();
+        if (surface == null || surface.isBlank()) {
+            return;
+        }
+        generatorTtsActive.set(true);
+        long generation = ttsPlaybackGeneration.incrementAndGet();
+        backgroundTaskExecutor.runAsync(
+                () -> {
+                    ttsManager.stop();
+                    return ttsManager.speak(surface, language);
+                },
+                result -> {
+                    if (generation == ttsPlaybackGeneration.get()) {
+                        generatorTtsActive.set(false);
+                        if (result != null && !result.succeeded()) {
+                            showGeneratorFeedback("tts.status.failed", true);
+                            showGrammarActionStatus("tts.status.failed", true);
+                        }
+                    }
+                },
+                error -> {
+                    if (generation == ttsPlaybackGeneration.get()) {
+                        generatorTtsActive.set(false);
+                        showGeneratorFeedback("tts.status.failed", true);
+                        showGrammarActionStatus("tts.status.failed", true);
+                    }
+                }
+        );
+    }
+
+    @FXML
+    private void handleSaveGeneratedSentenceToDeck() {
+        GrammarPoint point = selectedGrammarPoint;
+        if (point == null
+                || currentGeneratedView == null
+                || !(currentGeneratedView.result() instanceof GenerationResult.Success success)) {
+            return;
+        }
+        CardEditorDialog.CardPrefillData prefill = buildGeneratedSentenceCardPrefill(
+                point,
+                success.sentence(),
+                currentGeneratedView.furiganaSegments()
+        );
+        TargetLanguage targetLanguage = point.language();
+
+        backgroundTaskExecutor.runAsync(
+                () -> deckService.listAllDecks().stream()
+                        .filter(deck -> deck.targetLanguage() == targetLanguage)
+                        .toList(),
+                decks -> openSaveGeneratedSentenceDialog(decks, prefill),
+                error -> {
+                    showGeneratorFeedback("library.grammar.generator.status.sentenceSaveFailed", true);
+                    showGrammarActionStatus("library.grammar.generator.status.sentenceSaveFailed", true);
+                }
+        );
+    }
+
+    @FXML
+    private void handleCloseGeneratorInspector() {
+        clearGeneratorInspector();
+    }
+
+    @FXML
     private void handleClearGrammarFilter() {
         updatingSelectors = true;
         try {
@@ -874,6 +1103,18 @@ public class CurriculumLibraryController implements RefreshableView {
         }
         if (grammarGeneratorFuriganaCheckBox != null) {
             localizationManager.bind(grammarGeneratorFuriganaCheckBox, "library.grammar.generator.showFurigana");
+        }
+        if (grammarGeneratorSpeakButton != null) {
+            localizationManager.bind(grammarGeneratorSpeakButton, "library.grammar.generator.action.listen");
+        }
+        if (grammarGeneratorSaveCardButton != null) {
+            localizationManager.bind(grammarGeneratorSaveCardButton, "library.grammar.generator.action.saveToDeck");
+        }
+        if (grammarGeneratorInspectorKanjiHeadingLabel != null) {
+            localizationManager.bind(
+                    grammarGeneratorInspectorKanjiHeadingLabel,
+                    "library.grammar.generator.inspector.kanjiHeading"
+            );
         }
         localizationManager.bind(grammarKanjiHeadingLabel, "library.grammar.heading.kanji");
         localizationManager.bind(grammarKanjiHintLabel, "library.grammar.kanjiHint");
@@ -1017,14 +1258,49 @@ public class CurriculumLibraryController implements RefreshableView {
         grammarGeneratorButton.setGraphic(VectorIconHelper.createIcon(Icon.SHUFFLE, 14.0, "vector-icon-white"));
         MotionHelper.installTactileFeedback(grammarGeneratorButton);
 
+        if (grammarGeneratorSpeakButton != null) {
+            grammarGeneratorSpeakButton.setGraphic(VectorIconHelper.createIcon(Icon.SPEAKER, 14.0));
+            MotionHelper.installTactileFeedback(grammarGeneratorSpeakButton);
+        }
+        if (grammarGeneratorTtsGroup != null) {
+            grammarGeneratorTtsSpeedButton = new TtsSpeedDropdownButton(
+                    ttsManager, localizationManager, backgroundTaskExecutor, false
+            );
+            grammarGeneratorTtsSpeedButton.setId("grammarGeneratorTtsSpeedButton");
+            grammarGeneratorTtsGroup.getChildren().add(grammarGeneratorTtsSpeedButton);
+
+            generatorTtsTooltip = new Tooltip(localizationManager.get("library.grammar.generator.tts.tooltip"));
+            Tooltip.install(grammarGeneratorTtsGroup, generatorTtsTooltip);
+        }
+        if (grammarGeneratorSaveCardButton != null) {
+            grammarGeneratorSaveCardButton.setGraphic(VectorIconHelper.createIcon(Icon.PLUS, 14.0));
+            MotionHelper.installTactileFeedback(grammarGeneratorSaveCardButton);
+        }
+        if (grammarGeneratorInspectorCloseButton != null) {
+            grammarGeneratorInspectorCloseButton.setGraphic(VectorIconHelper.createIcon(Icon.CLEAR, 13.0));
+            MotionHelper.installTactileFeedback(grammarGeneratorInspectorCloseButton);
+            generatorInspectorCloseTooltip = new Tooltip(
+                    localizationManager.get("library.grammar.generator.inspector.closeTooltip"));
+            grammarGeneratorInspectorCloseButton.setTooltip(generatorInspectorCloseTooltip);
+            grammarGeneratorInspectorCloseButton.setAccessibleText(
+                    localizationManager.get("library.grammar.generator.inspector.closeTooltip"));
+        }
+
         grammarGeneratorFuriganaView = new FuriganaView();
         grammarGeneratorFuriganaView.setId("grammarGeneratorFuriganaView");
         grammarGeneratorFuriganaView.setMinWidth(0.0);
         grammarGeneratorFuriganaView.setMaxWidth(Double.MAX_VALUE);
         grammarGeneratorFuriganaView.showFuriganaProperty().bind(grammarGeneratorFuriganaCheckBox.selectedProperty());
+        grammarGeneratorFuriganaView.setOnSegmentSelected(this::handleGeneratorSegmentSelected);
         grammarGeneratorFuriganaHost.getChildren().setAll(grammarGeneratorFuriganaView);
 
-        SelectableTextHelper.makeSelectable(grammarGeneratorPlainSentenceLabel, grammarGeneratorTranslationLabel);
+        SelectableTextHelper.makeSelectable(
+                grammarGeneratorPlainSentenceLabel,
+                grammarGeneratorTranslationLabel,
+                grammarGeneratorInspectorTermLabel,
+                grammarGeneratorInspectorReadingLabel,
+                grammarGeneratorInspectorMeaningLabel
+        );
 
         grammarGeneratorVocabLevelComboBox.setConverter(new StringConverter<>() {
             @Override
@@ -1040,10 +1316,32 @@ public class CurriculumLibraryController implements RefreshableView {
         grammarGeneratorVocabLevelComboBox.setCellFactory(listView -> createGeneratorVocabLevelCell());
         grammarGeneratorVocabLevelComboBox.setButtonCell(createGeneratorVocabLevelCell());
 
+        if (grammarGeneratorFuriganaFilterComboBox != null) {
+            grammarGeneratorFuriganaFilterComboBox.setConverter(new StringConverter<>() {
+                @Override
+                public String toString(String code) {
+                    return formatGeneratorFuriganaFilter(code);
+                }
+
+                @Override
+                public String fromString(String value) {
+                    return grammarGeneratorFuriganaFilterComboBox.getValue();
+                }
+            });
+            grammarGeneratorFuriganaFilterComboBox.setCellFactory(listView -> createGeneratorFuriganaFilterCell());
+            grammarGeneratorFuriganaFilterComboBox.setButtonCell(createGeneratorFuriganaFilterCell());
+            grammarGeneratorFuriganaFilterComboBox.disableProperty()
+                    .bind(grammarGeneratorFuriganaCheckBox.selectedProperty().not());
+        }
+
         updatingGeneratorSelectors = true;
         try {
             grammarGeneratorVocabLevelComboBox.getItems().setAll(GENERATOR_JA_LEVELS);
             grammarGeneratorVocabLevelComboBox.setValue(selectedJaGeneratorVocabLevel);
+            if (grammarGeneratorFuriganaFilterComboBox != null) {
+                grammarGeneratorFuriganaFilterComboBox.getItems().setAll(GENERATOR_FURIGANA_HIDE_OPTIONS);
+                grammarGeneratorFuriganaFilterComboBox.setValue(selectedJaFuriganaHideLevel);
+            }
         } finally {
             updatingGeneratorSelectors = false;
         }
@@ -1063,6 +1361,16 @@ public class CurriculumLibraryController implements RefreshableView {
             }
             regenerateGrammarSentenceAsync(point, newLevel);
         });
+
+        if (grammarGeneratorFuriganaFilterComboBox != null) {
+            grammarGeneratorFuriganaFilterComboBox.valueProperty().addListener((obs, oldVal, newVal) -> {
+                if (updatingGeneratorSelectors || newVal == null) {
+                    return;
+                }
+                selectedJaFuriganaHideLevel = newVal;
+                applyGeneratorFuriganaDisplay();
+            });
+        }
     }
 
     private ListCell<ProficiencyLevel> createGeneratorVocabLevelCell() {
@@ -1086,8 +1394,30 @@ public class CurriculumLibraryController implements RefreshableView {
         return localizationManager.get("library.grammar.generator.vocabLevelItem", level.code());
     }
 
+    private ListCell<String> createGeneratorFuriganaFilterCell() {
+        return new ListCell<>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                } else {
+                    setText(formatGeneratorFuriganaFilter(item));
+                }
+            }
+        };
+    }
+
+    private String formatGeneratorFuriganaFilter(String code) {
+        if (code == null || FURIGANA_HIDE_NONE.equals(code)) {
+            return localizationManager.get("library.grammar.generator.furiganaFilter.none");
+        }
+        return localizationManager.get("library.grammar.generator.furiganaFilter.hideLevel", code);
+    }
+
     private ProficiencyLevel syncGeneratorControlsForLanguage(TargetLanguage language) {
         boolean isEnglish = language == TargetLanguage.EN;
+        boolean isJapanese = language == TargetLanguage.JA;
         List<ProficiencyLevel> allowedLevels = isEnglish ? GENERATOR_EN_LEVELS : GENERATOR_JA_LEVELS;
         ProficiencyLevel preferred = isEnglish ? selectedEnGeneratorVocabLevel : selectedJaGeneratorVocabLevel;
         ProficiencyLevel resolved = allowedLevels.contains(preferred) ? preferred : allowedLevels.getFirst();
@@ -1097,16 +1427,29 @@ public class CurriculumLibraryController implements RefreshableView {
             try {
                 grammarGeneratorVocabLevelComboBox.getItems().setAll(allowedLevels);
                 grammarGeneratorVocabLevelComboBox.setValue(resolved);
+                if (grammarGeneratorFuriganaFilterComboBox != null) {
+                    grammarGeneratorFuriganaFilterComboBox.setValue(selectedJaFuriganaHideLevel);
+                }
             } finally {
                 updatingGeneratorSelectors = false;
             }
         }
         if (grammarGeneratorFuriganaCheckBox != null) {
-            boolean isJapanese = language == TargetLanguage.JA;
             grammarGeneratorFuriganaCheckBox.setVisible(isJapanese);
             grammarGeneratorFuriganaCheckBox.setManaged(isJapanese);
         }
+        if (grammarGeneratorFuriganaFilterComboBox != null) {
+            grammarGeneratorFuriganaFilterComboBox.setVisible(isJapanese);
+            grammarGeneratorFuriganaFilterComboBox.setManaged(isJapanese);
+        }
         return resolved;
+    }
+
+    private TargetLanguage resolveCurrentGeneratorLanguage() {
+        if (generatorBoundLanguage != null) {
+            return generatorBoundLanguage;
+        }
+        return selectedGrammarPoint != null ? selectedGrammarPoint.language() : TargetLanguage.JA;
     }
 
     private ProficiencyLevel resolveActiveGeneratorVocabLevel(TargetLanguage language) {
@@ -1129,6 +1472,10 @@ public class CurriculumLibraryController implements RefreshableView {
         if (grammarGeneratorSectionBox == null) {
             return;
         }
+        cancelGeneratorTtsPlayback();
+        clearGeneratorInspector();
+        clearGeneratorFeedback(true);
+
         if (point == null || sentenceGeneratorService == null) {
             generatorRequestSequence.incrementAndGet();
             clearGeneratorCachedState();
@@ -1176,6 +1523,7 @@ public class CurriculumLibraryController implements RefreshableView {
                     }
                     setGrammarGeneratorVisible(true);
                     applyGeneratedSentenceView(point, vocabLevel, view);
+                    probeGeneratorTtsVoiceAsync(point.language());
                     SakuraHoverEffectHelper.scheduleScrollPaneMinWidthSync(
                             grammarDetailScrollPane, grammarDetailHost, 380.0);
                 },
@@ -1190,7 +1538,7 @@ public class CurriculumLibraryController implements RefreshableView {
                         currentGeneratedView = null;
                         currentGeneratorVocabLevel = vocabLevel;
                         currentGeneratorError = true;
-                        renderGrammarGeneratorOutput();
+                        renderGrammarGeneratorOutput(true);
                     }
                 }
         );
@@ -1201,6 +1549,10 @@ public class CurriculumLibraryController implements RefreshableView {
                 || sentenceGeneratorService == null || vocabLevel == null) {
             return;
         }
+        cancelGeneratorTtsPlayback();
+        clearGeneratorInspector();
+        clearGeneratorFeedback(true);
+
         long requestId = generatorRequestSequence.incrementAndGet();
         String previousSurface = lastGeneratedSurface;
         grammarGeneratorButton.setDisable(true);
@@ -1221,6 +1573,7 @@ public class CurriculumLibraryController implements RefreshableView {
                     }
                     setGrammarGeneratorVisible(true);
                     applyGeneratedSentenceView(point, vocabLevel, view);
+                    probeGeneratorTtsVoiceAsync(point.language());
                     SakuraHoverEffectHelper.scheduleScrollPaneMinWidthSync(
                             grammarDetailScrollPane, grammarDetailHost, 380.0);
                 },
@@ -1235,7 +1588,7 @@ public class CurriculumLibraryController implements RefreshableView {
                         currentGeneratedView = null;
                         currentGeneratorVocabLevel = vocabLevel;
                         currentGeneratorError = true;
-                        renderGrammarGeneratorOutput();
+                        renderGrammarGeneratorOutput(true);
                     }
                 }
         );
@@ -1282,31 +1635,53 @@ public class CurriculumLibraryController implements RefreshableView {
         if (view.result() instanceof GenerationResult.Success success) {
             lastGeneratedSurface = success.sentence().surfaceText();
         }
-        renderGrammarGeneratorOutput();
+        renderGrammarGeneratorOutput(true);
     }
 
     private void refreshGrammarGeneratorLocalization() {
         if (grammarGeneratorSectionBox == null) {
             return;
         }
-        if (grammarGeneratorVocabLevelComboBox != null) {
-            updatingGeneratorSelectors = true;
-            try {
+        updatingGeneratorSelectors = true;
+        try {
+            if (grammarGeneratorVocabLevelComboBox != null) {
                 ProficiencyLevel current = grammarGeneratorVocabLevelComboBox.getValue();
                 grammarGeneratorVocabLevelComboBox.setButtonCell(createGeneratorVocabLevelCell());
                 grammarGeneratorVocabLevelComboBox.setCellFactory(lv -> createGeneratorVocabLevelCell());
                 grammarGeneratorVocabLevelComboBox.setValue(null);
                 grammarGeneratorVocabLevelComboBox.setValue(current);
-            } finally {
-                updatingGeneratorSelectors = false;
+            }
+            if (grammarGeneratorFuriganaFilterComboBox != null) {
+                String currentFilter = grammarGeneratorFuriganaFilterComboBox.getValue();
+                grammarGeneratorFuriganaFilterComboBox.setButtonCell(createGeneratorFuriganaFilterCell());
+                grammarGeneratorFuriganaFilterComboBox.setCellFactory(lv -> createGeneratorFuriganaFilterCell());
+                grammarGeneratorFuriganaFilterComboBox.setValue(null);
+                grammarGeneratorFuriganaFilterComboBox.setValue(currentFilter);
+            }
+        } finally {
+            updatingGeneratorSelectors = false;
+        }
+        if (generatorInspectorCloseTooltip != null) {
+            String closeTip = localizationManager.get("library.grammar.generator.inspector.closeTooltip");
+            generatorInspectorCloseTooltip.setText(closeTip);
+            if (grammarGeneratorInspectorCloseButton != null) {
+                grammarGeneratorInspectorCloseButton.setAccessibleText(closeTip);
             }
         }
         if (grammarGeneratorSectionBox.isVisible()) {
-            renderGrammarGeneratorOutput();
+            renderGrammarGeneratorOutput(false);
+            updateGeneratorTtsUiState(resolveCurrentGeneratorLanguage());
+            if (generatorFeedbackKey != null) {
+                showGeneratorFeedback(generatorFeedbackKey, generatorFeedbackError, generatorFeedbackArgs);
+                showGrammarActionStatus(generatorFeedbackKey, generatorFeedbackError, generatorFeedbackArgs);
+            }
+            if (inspectedGeneratorToken != null) {
+                renderGeneratorInspectorCard();
+            }
         }
     }
 
-    private void renderGrammarGeneratorOutput() {
+    private void renderGrammarGeneratorOutput(boolean refreshFuriganaSegments) {
         if (grammarGeneratorSectionBox == null) {
             return;
         }
@@ -1328,14 +1703,15 @@ public class CurriculumLibraryController implements RefreshableView {
             grammarGeneratorUnavailableLabel.setVisible(false);
             grammarGeneratorUnavailableLabel.setManaged(false);
 
-            TargetLanguage language = generatorBoundLanguage != null
-                    ? generatorBoundLanguage
-                    : (selectedGrammarPoint != null ? selectedGrammarPoint.language() : TargetLanguage.JA);
+            TargetLanguage language = resolveCurrentGeneratorLanguage();
 
             if (language == TargetLanguage.JA) {
-                grammarGeneratorFuriganaView.setSegments(currentGeneratedView.furiganaSegments());
-                grammarGeneratorFuriganaHost.setVisible(true);
-                grammarGeneratorFuriganaHost.setManaged(true);
+                if (refreshFuriganaSegments) {
+                    applyGeneratorFuriganaDisplay();
+                } else {
+                    grammarGeneratorFuriganaHost.setVisible(true);
+                    grammarGeneratorFuriganaHost.setManaged(true);
+                }
 
                 grammarGeneratorPlainSentenceLabel.setText("");
                 grammarGeneratorPlainSentenceLabel.setVisible(false);
@@ -1367,6 +1743,12 @@ public class CurriculumLibraryController implements RefreshableView {
                 grammarGeneratorTranslationLabel.setVisible(false);
                 grammarGeneratorTranslationLabel.setManaged(false);
             }
+
+            if (grammarGeneratorActionsRow != null) {
+                grammarGeneratorActionsRow.setVisible(true);
+                grammarGeneratorActionsRow.setManaged(true);
+            }
+            updateGeneratorTtsUiState(language);
             return;
         }
 
@@ -1383,6 +1765,467 @@ public class CurriculumLibraryController implements RefreshableView {
             grammarGeneratorUnavailableLabel.setText(message);
             grammarGeneratorUnavailableLabel.setVisible(true);
             grammarGeneratorUnavailableLabel.setManaged(true);
+        }
+    }
+
+    private void applyGeneratorFuriganaDisplay() {
+        if (currentGeneratedView == null
+                || !(currentGeneratedView.result() instanceof GenerationResult.Success)
+                || resolveCurrentGeneratorLanguage() != TargetLanguage.JA) {
+            return;
+        }
+        List<FuriganaSegment> rawSegments = currentGeneratedView.furiganaSegments();
+        String hideCode = selectedJaFuriganaHideLevel == null ? FURIGANA_HIDE_NONE : selectedJaFuriganaHideLevel;
+        long filterSeq = generatorFuriganaFilterSequence.incrementAndGet();
+
+        if (FURIGANA_HIDE_NONE.equals(hideCode) || kanjiLookupService == null) {
+            grammarGeneratorFuriganaView.setSegments(rawSegments);
+            grammarGeneratorFuriganaHost.setVisible(true);
+            grammarGeneratorFuriganaHost.setManaged(true);
+            return;
+        }
+
+        ProficiencyLevel hideLevel = ProficiencyLevel.of(hideCode);
+        SentenceGeneratorService.GeneratedSentenceView targetView = currentGeneratedView;
+        // Thực thi lọc cấp độ JLPT ngoài luồng JavaFX để tránh nạp tập dữ liệu Kanji trên FX Thread
+        backgroundTaskExecutor.runAsync(
+                () -> JlptFuriganaFilter.filterSegments(
+                        rawSegments,
+                        hideLevel,
+                        kanjiLookupService::findOfflineJlptLevel
+                ),
+                filteredSegments -> {
+                    if (filterSeq != generatorFuriganaFilterSequence.get()
+                            || currentGeneratedView != targetView
+                            || resolveCurrentGeneratorLanguage() != TargetLanguage.JA) {
+                        return;
+                    }
+                    grammarGeneratorFuriganaView.setSegments(filteredSegments);
+                    grammarGeneratorFuriganaHost.setVisible(true);
+                    grammarGeneratorFuriganaHost.setManaged(true);
+                },
+                error -> {
+                    if (filterSeq != generatorFuriganaFilterSequence.get()
+                            || currentGeneratedView != targetView
+                            || resolveCurrentGeneratorLanguage() != TargetLanguage.JA) {
+                        return;
+                    }
+                    grammarGeneratorFuriganaView.setSegments(rawSegments);
+                    grammarGeneratorFuriganaHost.setVisible(true);
+                    grammarGeneratorFuriganaHost.setManaged(true);
+                }
+        );
+    }
+
+    private void probeGeneratorTtsVoiceAsync(TargetLanguage language) {
+        if (language == null || grammarGeneratorSpeakButton == null) {
+            return;
+        }
+        Boolean cached = generatorTtsVoiceAvailability.get(language);
+        if (cached != null) {
+            updateGeneratorTtsUiState(language);
+            return;
+        }
+        // Vô hiệu hóa tạm thời trong khi kiểm tra giọng đọc ngoại tuyến trên luồng nền
+        grammarGeneratorSpeakButton.setDisable(true);
+        if (grammarGeneratorTtsSpeedButton != null) {
+            grammarGeneratorTtsSpeedButton.setDisable(true);
+        }
+        if (grammarGeneratorTtsUnavailableLabel != null) {
+            grammarGeneratorTtsUnavailableLabel.setText("");
+            grammarGeneratorTtsUnavailableLabel.setVisible(false);
+            grammarGeneratorTtsUnavailableLabel.setManaged(false);
+        }
+
+        long probeId = generatorVoiceProbeSequence.incrementAndGet();
+        backgroundTaskExecutor.runAsync(
+                () -> {
+                    List<TtsVoice> voices = ttsManager.listActiveVoices(language);
+                    return voices != null && !voices.isEmpty();
+                },
+                available -> {
+                    boolean hasVoice = Boolean.TRUE.equals(available);
+                    generatorTtsVoiceAvailability.put(language, hasVoice);
+                    if (probeId == generatorVoiceProbeSequence.get()
+                            && resolveCurrentGeneratorLanguage() == language) {
+                        updateGeneratorTtsUiState(language);
+                    }
+                },
+                error -> {
+                    generatorTtsVoiceAvailability.put(language, false);
+                    if (probeId == generatorVoiceProbeSequence.get()
+                            && resolveCurrentGeneratorLanguage() == language) {
+                        updateGeneratorTtsUiState(language);
+                    }
+                }
+        );
+    }
+
+    private void updateGeneratorTtsUiState(TargetLanguage language) {
+        if (grammarGeneratorSpeakButton == null) {
+            return;
+        }
+        Boolean availability = language == null ? null : generatorTtsVoiceAvailability.get(language);
+        boolean available = Boolean.TRUE.equals(availability);
+        boolean confirmedUnavailable = Boolean.FALSE.equals(availability);
+
+        grammarGeneratorSpeakButton.setDisable(!available);
+        if (grammarGeneratorTtsSpeedButton != null) {
+            grammarGeneratorTtsSpeedButton.setDisable(!available);
+        }
+
+        if (confirmedUnavailable) {
+            String langName = formatLanguage(language);
+            if (generatorTtsTooltip != null) {
+                generatorTtsTooltip.setText(localizationManager.get(
+                        "library.grammar.generator.tts.unavailableTooltip", langName));
+            }
+            if (grammarGeneratorTtsUnavailableLabel != null) {
+                boolean showNote = grammarGeneratorActionsRow != null && grammarGeneratorActionsRow.isVisible();
+                grammarGeneratorTtsUnavailableLabel.setText(showNote
+                        ? localizationManager.get("library.grammar.generator.tts.unavailableReason", langName)
+                        : "");
+                grammarGeneratorTtsUnavailableLabel.setVisible(showNote);
+                grammarGeneratorTtsUnavailableLabel.setManaged(showNote);
+            }
+        } else {
+            if (generatorTtsTooltip != null) {
+                generatorTtsTooltip.setText(localizationManager.get("library.grammar.generator.tts.tooltip"));
+            }
+            if (grammarGeneratorTtsUnavailableLabel != null) {
+                grammarGeneratorTtsUnavailableLabel.setText("");
+                grammarGeneratorTtsUnavailableLabel.setVisible(false);
+                grammarGeneratorTtsUnavailableLabel.setManaged(false);
+            }
+        }
+    }
+
+    private void cancelGeneratorTtsPlayback() {
+        if (generatorTtsActive.getAndSet(false)) {
+            ttsPlaybackGeneration.incrementAndGet();
+            backgroundTaskExecutor.runAsync(
+                    () -> {
+                        ttsManager.stop();
+                        return null;
+                    },
+                    ignored -> { },
+                    error -> { }
+            );
+        }
+    }
+
+    private void handleGeneratorSegmentSelected(int index, FuriganaSegment segment) {
+        if (currentGeneratedView == null
+                || !(currentGeneratedView.result() instanceof GenerationResult.Success success)) {
+            return;
+        }
+        List<SentenceToken> tokens = success.sentence().tokens();
+        if (index < 0 || index >= tokens.size()) {
+            return;
+        }
+        SentenceToken token = tokens.get(index);
+        if (token.literal()) {
+            return;
+        }
+
+        inspectedGeneratorToken = token;
+        inspectedGeneratorEntry = null;
+        long inspectId = generatorInspectSequence.incrementAndGet();
+
+        if (token.entryKey() != null && dictionaryLookupService != null) {
+            String entryKey = token.entryKey();
+            backgroundTaskExecutor.runAsync(
+                    () -> dictionaryLookupService.findByEntryKey(entryKey),
+                    entryOpt -> {
+                        if (inspectId != generatorInspectSequence.get() || inspectedGeneratorToken != token) {
+                            return;
+                        }
+                        inspectedGeneratorEntry = entryOpt.orElse(null);
+                        renderGeneratorInspectorCard();
+                    },
+                    error -> {
+                        if (inspectId != generatorInspectSequence.get() || inspectedGeneratorToken != token) {
+                            return;
+                        }
+                        inspectedGeneratorEntry = null;
+                        renderGeneratorInspectorCard();
+                    }
+            );
+        } else {
+            renderGeneratorInspectorCard();
+        }
+    }
+
+    private void renderGeneratorInspectorCard() {
+        if (grammarGeneratorInspectorBox == null) {
+            return;
+        }
+        SentenceToken token = inspectedGeneratorToken;
+        if (token == null) {
+            grammarGeneratorInspectorBox.setVisible(false);
+            grammarGeneratorInspectorBox.setManaged(false);
+            return;
+        }
+
+        DictionaryEntry entry = inspectedGeneratorEntry;
+        boolean useEnglish = isEnglishUi();
+        grammarGeneratorInspectorBadgesPane.getChildren().clear();
+        grammarGeneratorInspectorKanjiPane.getChildren().clear();
+
+        String kanjiSource;
+        if (entry != null) {
+            grammarGeneratorInspectorTermLabel.setText(entry.term());
+            String reading = !entry.reading().isBlank() ? entry.reading() : token.baseReading();
+            boolean showReading = reading != null && !reading.isBlank() && !reading.equals(entry.term());
+            grammarGeneratorInspectorReadingLabel.setText(showReading ? reading : "");
+            grammarGeneratorInspectorReadingLabel.setVisible(showReading);
+            grammarGeneratorInspectorReadingLabel.setManaged(showReading);
+
+            if (!token.surface().equals(entry.term())) {
+                grammarGeneratorInspectorFormNoteLabel.setText(localizationManager.get(
+                        "library.grammar.generator.inspector.formNote", token.surface(), entry.term()));
+                grammarGeneratorInspectorFormNoteLabel.setVisible(true);
+                grammarGeneratorInspectorFormNoteLabel.setManaged(true);
+            } else {
+                grammarGeneratorInspectorFormNoteLabel.setText("");
+                grammarGeneratorInspectorFormNoteLabel.setVisible(false);
+                grammarGeneratorInspectorFormNoteLabel.setManaged(false);
+            }
+
+            String rawPos = !entry.partOfSpeech().isBlank() ? entry.partOfSpeech() : token.partOfSpeech();
+            String localizedPos = localizePartOfSpeech(rawPos, useEnglish);
+            if (!localizedPos.isBlank()) {
+                addGeneratorInspectorBadge(localizedPos, "dictionary-pos-badge");
+            }
+
+            String levelCode = token.level() != null ? token.level().code() : entry.level();
+            if (levelCode != null && !levelCode.isBlank()) {
+                addGeneratorInspectorBadge(levelCode, "dictionary-level-badge");
+            }
+
+            if (!useEnglish && !entry.hanViet().isBlank()) {
+                addGeneratorInspectorBadge(
+                        localizationManager.get("dictionary.detail.hanVietPrefix", entry.hanViet()),
+                        "dictionary-hanviet-badge"
+                );
+            }
+
+            String meaningText = resolveDictionaryInspectorMeaning(entry, token, useEnglish);
+            grammarGeneratorInspectorMeaningLabel.setText(meaningText);
+            kanjiSource = token.surface() + entry.term();
+        } else {
+            grammarGeneratorInspectorTermLabel.setText(token.surface());
+            boolean showReading = token.reading() != null
+                    && !token.reading().isBlank()
+                    && !token.reading().equals(token.surface());
+            grammarGeneratorInspectorReadingLabel.setText(showReading ? token.reading() : "");
+            grammarGeneratorInspectorReadingLabel.setVisible(showReading);
+            grammarGeneratorInspectorReadingLabel.setManaged(showReading);
+
+            if (!token.baseForm().equals(token.surface())) {
+                grammarGeneratorInspectorFormNoteLabel.setText(localizationManager.get(
+                        "library.grammar.generator.inspector.formNote", token.surface(), token.baseForm()));
+                grammarGeneratorInspectorFormNoteLabel.setVisible(true);
+                grammarGeneratorInspectorFormNoteLabel.setManaged(true);
+            } else {
+                grammarGeneratorInspectorFormNoteLabel.setText("");
+                grammarGeneratorInspectorFormNoteLabel.setVisible(false);
+                grammarGeneratorInspectorFormNoteLabel.setManaged(false);
+            }
+
+            String localizedPos = localizePartOfSpeech(token.partOfSpeech(), useEnglish);
+            if (!localizedPos.isBlank()) {
+                addGeneratorInspectorBadge(localizedPos, "dictionary-pos-badge");
+            }
+            if (token.level() != null) {
+                addGeneratorInspectorBadge(token.level().code(), "dictionary-level-badge");
+            }
+            addGeneratorInspectorBadge(
+                    localizationManager.get("library.grammar.generator.inspector.inlineBadge"),
+                    "badge",
+                    "library-generator-inline-badge"
+            );
+
+            String gloss = useEnglish
+                    ? firstNonBlank(token.glossEn(), token.glossVi())
+                    : firstNonBlank(token.glossVi(), token.glossEn());
+            grammarGeneratorInspectorMeaningLabel.setText(gloss != null
+                    ? gloss
+                    : localizationManager.get("library.grammar.generator.inspector.noGloss"));
+            kanjiSource = token.surface() + token.baseForm();
+        }
+
+        List<String> kanjiChars = KanjiLookupService.extractUniqueKanji(kanjiSource);
+        if (kanjiLookupService != null && !kanjiChars.isEmpty()) {
+            for (String kanji : kanjiChars) {
+                Button chip = new Button(kanji);
+                chip.getStyleClass().add("kanji-chip");
+                chip.setMinWidth(Region.USE_PREF_SIZE);
+                chip.setOnAction(event -> openKanjiInspector(kanji));
+                MotionHelper.installTactileFeedback(chip);
+                SakuraHoverEffectHelper.installCursorGlow(chip);
+                grammarGeneratorInspectorKanjiPane.getChildren().add(chip);
+            }
+            grammarGeneratorInspectorKanjiBox.setVisible(true);
+            grammarGeneratorInspectorKanjiBox.setManaged(true);
+        } else {
+            grammarGeneratorInspectorKanjiBox.setVisible(false);
+            grammarGeneratorInspectorKanjiBox.setManaged(false);
+        }
+
+        grammarGeneratorInspectorBox.setVisible(true);
+        grammarGeneratorInspectorBox.setManaged(true);
+        SakuraHoverEffectHelper.scheduleScrollPaneMinWidthSync(
+                grammarDetailScrollPane, grammarDetailHost, 380.0);
+    }
+
+    private void addGeneratorInspectorBadge(String text, String... styleClasses) {
+        Label badge = new Label(text);
+        badge.getStyleClass().addAll(styleClasses);
+        badge.setMinWidth(Region.USE_PREF_SIZE);
+        badge.setMinHeight(Region.USE_PREF_SIZE);
+        grammarGeneratorInspectorBadgesPane.getChildren().add(badge);
+    }
+
+    private String resolveDictionaryInspectorMeaning(
+            DictionaryEntry entry,
+            SentenceToken token,
+            boolean useEnglish
+    ) {
+        List<String> preferred = useEnglish ? entry.meaningsEn() : entry.meaningsVi();
+        List<String> fallback = useEnglish ? entry.meaningsVi() : entry.meaningsEn();
+        List<String> chosen = !preferred.isEmpty() ? preferred : fallback;
+        if (!chosen.isEmpty()) {
+            return chosen.stream()
+                    .limit(MAX_INSPECTOR_MEANINGS)
+                    .collect(Collectors.joining("; "));
+        }
+        String tokenGloss = useEnglish
+                ? firstNonBlank(token.glossEn(), token.glossVi())
+                : firstNonBlank(token.glossVi(), token.glossEn());
+        return tokenGloss != null
+                ? tokenGloss
+                : localizationManager.get("library.grammar.generator.inspector.noGloss");
+    }
+
+    private void clearGeneratorInspector() {
+        generatorInspectSequence.incrementAndGet();
+        inspectedGeneratorToken = null;
+        inspectedGeneratorEntry = null;
+        if (grammarGeneratorInspectorBox != null) {
+            grammarGeneratorInspectorBox.setVisible(false);
+            grammarGeneratorInspectorBox.setManaged(false);
+        }
+        if (grammarGeneratorInspectorTermLabel != null) {
+            grammarGeneratorInspectorTermLabel.setText("");
+        }
+        if (grammarGeneratorInspectorReadingLabel != null) {
+            grammarGeneratorInspectorReadingLabel.setText("");
+            grammarGeneratorInspectorReadingLabel.setVisible(false);
+            grammarGeneratorInspectorReadingLabel.setManaged(false);
+        }
+        if (grammarGeneratorInspectorBadgesPane != null) {
+            grammarGeneratorInspectorBadgesPane.getChildren().clear();
+        }
+        if (grammarGeneratorInspectorFormNoteLabel != null) {
+            grammarGeneratorInspectorFormNoteLabel.setText("");
+            grammarGeneratorInspectorFormNoteLabel.setVisible(false);
+            grammarGeneratorInspectorFormNoteLabel.setManaged(false);
+        }
+        if (grammarGeneratorInspectorMeaningLabel != null) {
+            grammarGeneratorInspectorMeaningLabel.setText("");
+        }
+        if (grammarGeneratorInspectorKanjiPane != null) {
+            grammarGeneratorInspectorKanjiPane.getChildren().clear();
+        }
+        if (grammarGeneratorInspectorKanjiBox != null) {
+            grammarGeneratorInspectorKanjiBox.setVisible(false);
+            grammarGeneratorInspectorKanjiBox.setManaged(false);
+        }
+    }
+
+    private void openSaveGeneratedSentenceDialog(
+            List<Deck> availableDecks,
+            CardEditorDialog.CardPrefillData prefill
+    ) {
+        Optional<CardEditorDialog.CardFormData> formResult;
+        if (saveGeneratedSentenceDialogHandler != null) {
+            formResult = saveGeneratedSentenceDialogHandler.apply(availableDecks, prefill);
+        } else {
+            Window owner = rootPane.getScene() == null ? null : rootPane.getScene().getWindow();
+            formResult = CardEditorDialog.showForNewCard(
+                    owner,
+                    availableDecks,
+                    prefill,
+                    () -> createNewDeckOnTheFly(owner),
+                    localizationManager,
+                    themeManager
+            );
+        }
+        formResult.ifPresent(this::saveGeneratedSentenceCard);
+    }
+
+    private void saveGeneratedSentenceCard(CardEditorDialog.CardFormData form) {
+        backgroundTaskExecutor.runAsync(
+                () -> {
+                    cardService.createCard(
+                            form.deckId(),
+                            form.cardType(),
+                            form.term(),
+                            form.reading(),
+                            form.meaning(),
+                            form.partOfSpeech(),
+                            form.level(),
+                            form.extraDataJson(),
+                            form.notes(),
+                            form.meanings(),
+                            form.examples()
+                    );
+                    return deckService.getDeck(form.deckId()).map(Deck::title).orElse("#" + form.deckId());
+                },
+                deckTitle -> {
+                    showGeneratorFeedback("library.grammar.generator.status.sentenceSaved", false, deckTitle);
+                    showGrammarActionStatus("library.grammar.generator.status.sentenceSaved", false, deckTitle);
+                },
+                error -> {
+                    showGeneratorFeedback("library.grammar.generator.status.sentenceSaveFailed", true);
+                    showGrammarActionStatus("library.grammar.generator.status.sentenceSaveFailed", true);
+                }
+        );
+    }
+
+    private void showGeneratorFeedback(String key, boolean isError, Object... args) {
+        generatorFeedbackKey = key;
+        generatorFeedbackArgs = args == null ? new Object[0] : args;
+        generatorFeedbackError = isError;
+        if (grammarGeneratorFeedbackLabel == null) {
+            return;
+        }
+        grammarGeneratorFeedbackLabel.setText(localizationManager.get(key, generatorFeedbackArgs));
+        grammarGeneratorFeedbackLabel.setVisible(true);
+        grammarGeneratorFeedbackLabel.setManaged(true);
+        grammarGeneratorFeedbackLabel.getStyleClass().remove("library-generator-feedback-error");
+        if (isError) {
+            grammarGeneratorFeedbackLabel.getStyleClass().add("library-generator-feedback-error");
+        }
+    }
+
+    private void clearGeneratorFeedback(boolean clearActionStatus) {
+        boolean hadGeneratorFeedback = generatorFeedbackKey != null;
+        generatorFeedbackKey = null;
+        generatorFeedbackArgs = new Object[0];
+        generatorFeedbackError = false;
+        if (grammarGeneratorFeedbackLabel != null) {
+            grammarGeneratorFeedbackLabel.setText("");
+            grammarGeneratorFeedbackLabel.setVisible(false);
+            grammarGeneratorFeedbackLabel.setManaged(false);
+            grammarGeneratorFeedbackLabel.getStyleClass().remove("library-generator-feedback-error");
+        }
+        if (clearActionStatus && hadGeneratorFeedback && grammarActionStatusLabel != null) {
+            grammarActionStatusLabel.setText("");
+            grammarActionStatusLabel.setVisible(false);
+            grammarActionStatusLabel.setManaged(false);
+            grammarActionStatusLabel.getStyleClass().remove("dictionary-status-error");
         }
     }
 
@@ -1409,6 +2252,7 @@ public class CurriculumLibraryController implements RefreshableView {
     }
 
     private void hideGeneratorSentenceNodes() {
+        clearGeneratorInspector();
         if (grammarGeneratorFuriganaView != null) {
             grammarGeneratorFuriganaView.clear();
         }
@@ -1426,10 +2270,20 @@ public class CurriculumLibraryController implements RefreshableView {
             grammarGeneratorTranslationLabel.setVisible(false);
             grammarGeneratorTranslationLabel.setManaged(false);
         }
+        if (grammarGeneratorActionsRow != null) {
+            grammarGeneratorActionsRow.setVisible(false);
+            grammarGeneratorActionsRow.setManaged(false);
+        }
+        if (grammarGeneratorTtsUnavailableLabel != null) {
+            grammarGeneratorTtsUnavailableLabel.setText("");
+            grammarGeneratorTtsUnavailableLabel.setVisible(false);
+            grammarGeneratorTtsUnavailableLabel.setManaged(false);
+        }
     }
 
     private void clearGeneratorOutputNodes() {
         hideGeneratorSentenceNodes();
+        clearGeneratorFeedback(false);
         if (grammarGeneratorUnavailableLabel != null) {
             grammarGeneratorUnavailableLabel.setText("");
             grammarGeneratorUnavailableLabel.setVisible(false);
@@ -1444,6 +2298,7 @@ public class CurriculumLibraryController implements RefreshableView {
         currentGeneratorVocabLevel = null;
         currentGeneratorError = false;
         lastGeneratedSurface = null;
+        clearGeneratorInspector();
     }
 
     private void setGrammarGeneratorVisible(boolean visible) {
@@ -1792,9 +2647,11 @@ public class CurriculumLibraryController implements RefreshableView {
     }
 
     private void showEmptyGrammarDetail() {
+        cancelGeneratorTtsPlayback();
         generatorRequestSequence.incrementAndGet();
         clearGeneratorCachedState();
         clearGeneratorOutputNodes();
+        clearGeneratorFeedback(true);
         setGrammarGeneratorVisible(false);
         if (grammarGeneratorButton != null) {
             grammarGeneratorButton.setDisable(false);
@@ -2348,12 +3205,12 @@ public class CurriculumLibraryController implements RefreshableView {
                 () -> ttsManager.speak(text, language),
                 result -> {
                     if (generation == ttsPlaybackGeneration.get() && result != null && !result.succeeded()) {
-                        showGrammarActionStatus("tts.status.playbackFailed", true);
+                        showGrammarActionStatus("tts.status.failed", true);
                     }
                 },
                 error -> {
                     if (generation == ttsPlaybackGeneration.get()) {
-                        showGrammarActionStatus("tts.status.playbackFailed", true);
+                        showGrammarActionStatus("tts.status.failed", true);
                     }
                 }
         );
@@ -2506,8 +3363,10 @@ public class CurriculumLibraryController implements RefreshableView {
         return switch (normalized) {
             case "danh từ", "noun" -> englishUi ? "Noun" : "Danh từ";
             case "động từ", "verb" -> englishUi ? "Verb" : "Động từ";
-            case "tính từ -i", "tính từ đuôi i", "i-adjective" -> englishUi ? "i-Adjective" : "Tính từ đuôi i";
-            case "tính từ -na", "tính từ đuôi na", "na-adjective" -> englishUi ? "na-Adjective" : "Tính từ đuôi na";
+            case "tính từ -i", "tính từ đuôi i", "i-adjective", "i_adjective" ->
+                    englishUi ? "i-Adjective" : "Tính từ đuôi i";
+            case "tính từ -na", "tính từ đuôi na", "na-adjective", "na_adjective" ->
+                    englishUi ? "na-Adjective" : "Tính từ đuôi na";
             case "tính từ", "adjective" -> englishUi ? "Adjective" : "Tính từ";
             case "phó từ", "trạng từ", "adverb" -> englishUi ? "Adverb" : "Phó từ";
             case "liên từ", "conjunction" -> englishUi ? "Conjunction" : "Liên từ";

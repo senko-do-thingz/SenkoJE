@@ -3563,6 +3563,10 @@
     -fx-font-size: 13px;
 }
 
+.library-generator-furigana-filter-combo {
+    -fx-font-size: 13px;
+}
+
 .library-generator-furigana-toggle {
     -fx-font-size: 13px;
     -fx-text-fill: -senko-text-primary;
@@ -3575,6 +3579,79 @@
     -fx-border-radius: 12;
     -fx-background-radius: 12;
     -fx-padding: 12 16 12 16;
+}
+
+.library-generator-actions-row {
+    -fx-padding: 2 0 0 0;
+}
+
+.library-generator-tts-note {
+    -fx-font-size: 12px;
+    -fx-text-fill: #FDE68A;
+    -fx-background-color: rgba(251, 191, 36, 0.10);
+    -fx-border-color: rgba(251, 191, 36, 0.30);
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 6 10 6 10;
+}
+
+.library-generator-feedback {
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #6EE7B7;
+    -fx-background-color: rgba(16, 185, 129, 0.12);
+    -fx-border-color: rgba(16, 185, 129, 0.34);
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 6 10 6 10;
+}
+
+.library-generator-feedback-error {
+    -fx-text-fill: #FCA5A5;
+    -fx-background-color: rgba(239, 68, 68, 0.12);
+    -fx-border-color: rgba(239, 68, 68, 0.36);
+}
+
+.library-generator-inspector-card {
+    -fx-background-color: -senko-bg-elevated;
+    -fx-border-color: rgba(255, 107, 157, 0.34);
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 10 12 10 12;
+}
+
+.library-generator-inspector-term {
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-smoothing-type: gray;
+    -fx-font-size: 16.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.library-generator-inspector-reading {
+    -fx-font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+    -fx-font-smoothing-type: gray;
+    -fx-font-size: 13.5px;
+    -fx-text-fill: #FF88B1;
+}
+
+.library-generator-inspector-meta {
+    -fx-font-size: 12px;
+    -fx-text-fill: -senko-text-secondary;
+}
+
+.library-generator-inspector-meaning {
+    -fx-font-size: 13.5px;
+    -fx-text-fill: -senko-text-primary;
+}
+
+.library-generator-inline-badge {
+    -fx-background-color: rgba(148, 163, 184, 0.16);
+    -fx-border-color: rgba(148, 163, 184, 0.32);
+    -fx-text-fill: -senko-text-secondary;
 }
 
 .library-generator-furigana-host .furigana-view {

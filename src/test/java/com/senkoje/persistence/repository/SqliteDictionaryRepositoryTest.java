@@ -148,6 +148,29 @@ class SqliteDictionaryRepositoryTest {
         assertTrue(emptyPick.isEmpty());
     }
 
+    @Test
+    void shouldFindEntryByExactEntryKeyAndHandleMissOrBlank() {
+        repository.upsertBatch(List.of(
+                sampleJaEntry("ja:taberu", "食べる", "たべる", "N5", "ăn", "to eat",
+                        "たべる", "たべる", "taberu", List.of("食")),
+                sampleJaEntry("ja:jm:1311110", "私", "わたし", "N5", "tôi", "I",
+                        "わたし", "わたし", "watashi", List.of("私"))
+        ));
+
+        Optional<DictionaryEntry> taberu = repository.findByEntryKey("ja:taberu");
+        assertTrue(taberu.isPresent());
+        assertEquals("食べる", taberu.get().term());
+        assertEquals("たべる", taberu.get().reading());
+
+        Optional<DictionaryEntry> watashi = repository.findByEntryKey("  ja:jm:1311110  ");
+        assertTrue(watashi.isPresent());
+        assertEquals("私", watashi.get().term());
+
+        assertTrue(repository.findByEntryKey("ja:missing").isEmpty());
+        assertTrue(repository.findByEntryKey(null).isEmpty());
+        assertTrue(repository.findByEntryKey("   ").isEmpty());
+    }
+
     private static DictionaryEntry sampleJaEntry(
             String key,
             String term,

@@ -280,6 +280,69 @@ class SentenceGeneratorTest {
         assertTrue(sentence.surfaceText().endsWith("ください。"));
     }
 
+    @Test
+    void generatedTokensCarryEnrichedSlotMetadataAndDistinguishLiterals() {
+        SentenceGenerator generator = new SentenceGenerator(
+                conjugator,
+                List.of(taiDesuTemplate(1.0)),
+                sampleLexicon(),
+                Set.of()
+        );
+
+        GeneratedSentence sentence = assertInstanceOf(
+                GenerationResult.Success.class,
+                generator.generate("ja_n5_tai_desu", ProficiencyLevel.JLPT_N5, new SplittableRandom(7L))
+        ).sentence();
+
+        // Mẫu taiDesuTemplate(1.0): [SUBJ(私), Literal(は), OBJ(ラーメン), Literal(を), VERB(食べたい), Literal(です。)]
+        List<SentenceToken> tokens = sentence.tokens();
+        assertEquals(6, tokens.size());
+
+        SentenceToken subj = tokens.get(0);
+        assertEquals("私", subj.surface());
+        assertEquals("私", subj.baseForm());
+        assertEquals("わたし", subj.reading());
+        assertEquals("わたし", subj.baseReading());
+        assertEquals("ja:jm:1311110", subj.entryKey());
+        assertEquals("pronoun", subj.partOfSpeech());
+        assertEquals(ProficiencyLevel.JLPT_N5, subj.level());
+        assertEquals("tôi", subj.glossVi());
+        assertEquals("I", subj.glossEn());
+        assertFalse(subj.literal());
+        assertTrue(subj.isInspectable());
+
+        SentenceToken literalWa = tokens.get(1);
+        assertEquals("は", literalWa.surface());
+        assertNull(literalWa.entryKey());
+        assertNull(literalWa.partOfSpeech());
+        assertNull(literalWa.level());
+        assertTrue(literalWa.literal());
+        assertFalse(literalWa.isInspectable());
+
+        SentenceToken verb = tokens.get(4);
+        assertEquals("食べたい", verb.surface());
+        assertEquals("たべたい", verb.reading());
+        assertEquals("食べる", verb.baseForm());
+        assertEquals("たべる", verb.baseReading());
+        assertEquals("ja:taberu", verb.entryKey());
+        assertEquals("verb", verb.partOfSpeech());
+        assertEquals(ProficiencyLevel.JLPT_N5, verb.level());
+        assertEquals("ăn", verb.glossVi());
+        assertEquals("eat", verb.glossEn());
+        assertFalse(verb.literal());
+        assertTrue(verb.isInspectable());
+
+        // Kiểm tra hàm khởi tạo tương thích ngược 3 tham số
+        SentenceToken legacyInspectable = new SentenceToken("食べる", "たべる", "ja:taberu");
+        assertTrue(legacyInspectable.isInspectable());
+        assertFalse(legacyInspectable.literal());
+        assertEquals("食べる", legacyInspectable.baseForm());
+
+        SentenceToken legacyLiteral = new SentenceToken("です。", "です。", null);
+        assertTrue(legacyLiteral.literal());
+        assertFalse(legacyLiteral.isInspectable());
+    }
+
     private static SentenceTemplate taiDesuTemplate(double subjectProbability) {
         return new SentenceTemplate(
                 "ja_n5_tai_desu_test",

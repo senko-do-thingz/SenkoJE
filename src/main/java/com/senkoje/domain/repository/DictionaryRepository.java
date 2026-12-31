@@ -31,6 +31,16 @@ public interface DictionaryRepository {
     }
 
     /**
+     * Tra cứu trực tiếp một mục từ duy nhất theo khóa định danh mục từ (entryKey).
+     *
+     * @param entryKey khóa định danh duy nhất của mục từ (ví dụ: "ja:taberu", "ja:jm:1311110")
+     * @return mục từ tương ứng nếu tồn tại trong kho lưu trữ
+     */
+    default Optional<DictionaryEntry> findByEntryKey(String entryKey) {
+        return Optional.empty();
+    }
+
+    /**
      * Tìm các từ vựng tiếng Nhật chứa một chữ Hán (Kanji) cụ thể, ưu tiên khớp đơn âm, có nghĩa tiếng Việt và trình độ phổ thông.
      *
      * @param kanjiChar ký tự chữ Hán cần tìm từ ghép

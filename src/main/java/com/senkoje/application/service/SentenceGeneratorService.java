@@ -8,6 +8,8 @@ import com.senkoje.domain.model.ProficiencyLevel;
 import com.senkoje.infrastructure.generator.OfflineSentenceGeneratorDatasetLoader;
 import com.senkoje.infrastructure.nlp.FuriganaSegment;
 import com.senkoje.infrastructure.nlp.FuriganaSegmentBuilder;
+import com.senkoje.infrastructure.nlp.JapaneseToken;
+import com.senkoje.infrastructure.nlp.KanaConverter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -120,8 +122,30 @@ public class SentenceGeneratorService {
     private List<FuriganaSegment> buildFuriganaSegments(GeneratedSentence sentence) {
         List<SentenceToken> tokens = sentence.tokens();
         List<FuriganaSegment> segments = new ArrayList<>(tokens.size());
+        int offset = 0;
         for (SentenceToken token : tokens) {
-            segments.add(furiganaSegmentBuilder.buildSegment(token.surface(), token.reading()));
+            int endOffset = offset + token.surface().length();
+            if (token.isInspectable()) {
+                // Dựng JapaneseToken tổng hợp trực tiếp từ siêu dữ liệu sinh câu (không gọi Kuromoji)
+                String readingHira = KanaConverter.katakanaToHiragana(token.reading());
+                String readingKata = KanaConverter.hiraganaToKatakana(readingHira);
+                JapaneseToken syntheticToken = new JapaneseToken(
+                        token.surface(),
+                        token.baseForm(),
+                        readingKata,
+                        readingHira,
+                        token.partOfSpeech() == null ? "word" : token.partOfSpeech(),
+                        "generator",
+                        "",
+                        offset,
+                        endOffset,
+                        token.entryKey() != null
+                );
+                segments.add(furiganaSegmentBuilder.buildSegment(syntheticToken));
+            } else {
+                segments.add(furiganaSegmentBuilder.buildSegment(token.surface(), token.reading()));
+            }
+            offset = endOffset;
         }
         return List.copyOf(segments);
     }

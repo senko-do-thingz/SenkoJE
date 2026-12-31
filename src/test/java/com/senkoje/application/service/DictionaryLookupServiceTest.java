@@ -265,6 +265,24 @@ class DictionaryLookupServiceTest {
         assertTrue(lookupService.pickRandomEntry(DictionaryLanguage.EN, "Z9", null).isEmpty());
     }
 
+    @Test
+    void shouldFindExactOfflineEntriesByEntryKeyAndReturnEmptyOnMissOrBlank() {
+        var taberu = lookupService.findByEntryKey("ja:taberu");
+        assertTrue(taberu.isPresent(), "Expected dictionary hit for ja:taberu");
+        assertEquals("ja:taberu", taberu.get().entryKey());
+        assertEquals("食べる", taberu.get().term());
+        assertFalse(taberu.get().meaningsVi().isEmpty());
+
+        var watashi = lookupService.findByEntryKey("  ja:jm:1311110  ");
+        assertTrue(watashi.isPresent(), "Expected dictionary hit for trimmed ja:jm:1311110");
+        assertEquals("ja:jm:1311110", watashi.get().entryKey());
+        assertEquals("私", watashi.get().term());
+
+        assertTrue(lookupService.findByEntryKey("ja:nonexistent_entry_key").isEmpty());
+        assertTrue(lookupService.findByEntryKey(null).isEmpty());
+        assertTrue(lookupService.findByEntryKey("   ").isEmpty());
+    }
+
     private static int indexOfTerm(List<DictionaryEntry> entries, String term) {
         for (int i = 0; i < entries.size(); i++) {
             if (term.equals(entries.get(i).term())) {

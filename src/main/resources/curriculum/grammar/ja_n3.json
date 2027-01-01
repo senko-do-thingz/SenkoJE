@@ -28,6 +28,12 @@
           "reading": "かぞくのために まいにち がんばっています。",
           "meaning_vi": "Tôi cố gắng mỗi ngày vì gia đình.",
           "meaning_en": "I work hard every day for my family."
+        },
+        {
+          "sentence": "大雪のために新幹線が遅れています。",
+          "reading": "おおゆきのために しんかんせんが おくれています。",
+          "meaning_vi": "Vì tuyết rơi dày nên tàu cao tốc Shinkansen đang bị trễ.",
+          "meaning_en": "The Shinkansen is delayed because of heavy snow."
         }
       ]
     },
@@ -55,6 +61,12 @@
           "reading": "たかいからといって、かならず いいわけではない。",
           "meaning_vi": "Không phải cứ đắt là nhất định tốt.",
           "meaning_en": "Just because it is expensive does not necessarily mean it is good."
+        },
+        {
+          "sentence": "時間がないわけではありませんが、今は少し疲れています。",
+          "reading": "じかんがない わけではありませんが、いまは すこし つかれています。",
+          "meaning_vi": "Không phải là tôi không có thời gian, nhưng bây giờ tôi hơi mệt.",
+          "meaning_en": "It is not that I have no time, but I am a little tired right now."
         }
       ]
     },
@@ -82,6 +94,12 @@
           "reading": "けんこうのため、よるは あまいものを たべないことに している。",
           "meaning_vi": "Vì sức khỏe, tôi đặt nguyên tắc không ăn đồ ngọt vào buổi tối.",
           "meaning_en": "For my health, I make it a rule not to eat sweets at night."
+        },
+        {
+          "sentence": "雨が降ってきたので、タクシーで帰ることにした。",
+          "reading": "あめが ふってきたので、たくしーで かえることに した。",
+          "meaning_vi": "Vì trời bắt đầu mưa nên tôi quyết định bắt taxi về nhà.",
+          "meaning_en": "Since it started raining, I decided to go home by taxi."
         }
       ]
     },
@@ -109,6 +127,12 @@
           "reading": "この へやでは くつを ぬぐことに なっています。",
           "meaning_vi": "Quy định là phải cởi giày trong căn phòng này.",
           "meaning_en": "You are supposed to take off your shoes in this room."
+        },
+        {
+          "sentence": "会議は金曜日の午後に開かれることになった。",
+          "reading": "かいぎは きんようびの ごごに ひらかれることに なった。",
+          "meaning_vi": "Cuộc họp đã được quyết định tổ chức vào chiều thứ Sáu.",
+          "meaning_en": "It has been decided that the meeting will be held on Friday afternoon."
         }
       ]
     },
@@ -136,6 +160,12 @@
           "reading": "へやは ひろければ ひろいほど いいです。",
           "meaning_vi": "Phòng càng rộng thì càng tốt.",
           "meaning_en": "The bigger the room, the better."
+        },
+        {
+          "sentence": "この曲は聞けば聞くほど好きになります。",
+          "reading": "この きょくは きけば きくほど すきに なります。",
+          "meaning_vi": "Bài hát này càng nghe lại càng thích.",
+          "meaning_en": "The more I listen to this song, the more I like it."
         }
       ]
     },
@@ -163,6 +193,12 @@
           "reading": "まいにち ふくしゅうした おかげで、たんごを わすれにくくなった。",
           "meaning_vi": "Nhờ ôn tập mỗi ngày mà tôi ít quên từ vựng hơn.",
           "meaning_en": "Thanks to reviewing every day, I forget vocabulary much less."
+        },
+        {
+          "sentence": "友達が手伝ってくれたおかげで、引っ越しが早く終わった。",
+          "reading": "ともだちが てつだってくれた おかげで、ひっこしが はやく おわった。",
+          "meaning_vi": "Nhờ bạn bè giúp đỡ mà việc chuyển nhà đã xong sớm.",
+          "meaning_en": "Thanks to my friends helping me, moving finished early."
         }
       ]
     },
@@ -190,6 +226,12 @@
           "reading": "たいふうが きた せいで、りょこうが ちゅうしに なった。",
           "meaning_vi": "Tại cơn bão kéo đến nên chuyến du lịch đã bị hủy.",
           "meaning_en": "Because a typhoon arrived, the trip was canceled."
+        },
+        {
+          "sentence": "昨日冷たいものを食べすぎたせいで、お腹が痛い。",
+          "reading": "きのう つめたいものを たべすぎた せいで、おなかが いたい。",
+          "meaning_vi": "Tại hôm qua ăn quá nhiều đồ lạnh nên tôi bị đau bụng.",
+          "meaning_en": "Because I ate too much cold food yesterday, my stomach hurts."
         }
       ]
     },
@@ -217,6 +259,12 @@
           "reading": "わたしが いった とおりに やってみましょう。",
           "meaning_vi": "Hãy thử làm theo đúng những gì tôi nói.",
           "meaning_en": "Let's try doing it just as I said."
+        },
+        {
+          "sentence": "天気予報のとおり、夕方から雨が降り始めた。",
+          "reading": "てんきよほうの とおり、ゆうがたから あめが ふりはじめた。",
+          "meaning_vi": "Đúng như dự báo thời tiết, từ chiều tối trời bắt đầu đổ mưa.",
+          "meaning_en": "Just as the weather forecast said, it began raining in the evening."
         }
       ]
     },
@@ -244,6 +292,12 @@
           "reading": "あには しずかなのに たいして、おとうとは とても あかるい。",
           "meaning_vi": "Trái ngược với người anh trầm tính, người em rất hoạt bát.",
           "meaning_en": "In contrast to my quiet older brother, my younger brother is very cheerful."
+        },
+        {
+          "sentence": "この計画に対する意見があれば教えてください。",
+          "reading": "この けいかくに たいする いけんが あれば おしえてください。",
+          "meaning_vi": "Nếu bạn có ý kiến đối với kế hoạch này thì hãy cho tôi biết.",
+          "meaning_en": "Please let me know if you have any opinions regarding this plan."
         }
       ]
     },
@@ -271,6 +325,2982 @@
           "reading": "かれは なんど しっぱいしても あきらめようと しなかった。",
           "meaning_vi": "Dù thất bại bao nhiêu lần anh ấy cũng không chịu bỏ cuộc.",
           "meaning_en": "No matter how many times he failed, he refused to give up."
+        },
+        {
+          "sentence": "電車に乗ろうとした瞬間、ドアが閉まってしまった。",
+          "reading": "でんしゃに のろうとした しゅんかん、どあが しまって しまった。",
+          "meaning_vi": "Ngay khoảnh khắc tôi định bước lên tàu thì cửa đã đóng sầm lại.",
+          "meaning_en": "The moment I tried to board the train, the doors closed."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_uchi_ni",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜うちに",
+      "pattern": "V(từ điển / ない / ている) / Aい / Aな + な / N の + うちに",
+      "summary_vi": "Trong lúc còn ~ / Trước khi trạng thái thay đổi",
+      "summary_en": "While ~ / Before the state changes",
+      "explanation_vi": "Diễn tả việc tranh thủ làm điều gì khi trạng thái thuận lợi vẫn còn duy trì, hoặc một sự biến đổi tự nhiên xảy ra trong suốt quá trình đó.",
+      "explanation_en": "Expresses doing something while a favorable state still lasts, or a gradual change occurring during an ongoing action.",
+      "usage_notes_vi": "Thường đi với dạng phủ định như 忘れないうちに (trước khi quên) hoặc 雨が降らないうちに (trước khi trời mưa).",
+      "usage_notes_en": "Often paired with negative forms such as 忘れないうちに (before forgetting) or 雨が降らないうちに (before it rains).",
+      "examples": [
+        {
+          "sentence": "熱いうちにこのスープを飲んでください。",
+          "reading": "あついうちに この すーぷを のんでください。",
+          "meaning_vi": "Hãy uống món súp này khi còn nóng nhé.",
+          "meaning_en": "Please drink this soup while it is still hot."
+        },
+        {
+          "sentence": "忘れないうちにメモを書いておきます。",
+          "reading": "わすれないうちに めもを かいておきます。",
+          "meaning_vi": "Tôi ghi chú sẵn trước khi quên.",
+          "meaning_en": "I will jot down a note before I forget."
+        },
+        {
+          "sentence": "毎日練習しているうちに、自然に話せるようになった。",
+          "reading": "まいにち れんしゅうしているうちに、しぜんに はなせるように なった。",
+          "meaning_vi": "Trong lúc luyện tập mỗi ngày, tôi đã có thể nói một cách tự nhiên.",
+          "meaning_en": "While practicing every day, I became able to speak naturally."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_tottan_ni",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜とたん(に)",
+      "pattern": "V(thể た) + とたん(に)",
+      "summary_vi": "Ngay vừa lúc ~ thì đột ngột ~",
+      "summary_en": "The moment ~ / Just as ~",
+      "explanation_vi": "Diễn tả một sự việc bất ngờ, nằm ngoài ý muốn xảy ra ngay lập tức sau hành động ở vế trước.",
+      "explanation_en": "Describes a sudden, unexpected event occurring immediately after the action in the first clause.",
+      "usage_notes_vi": "Vế sau thường là hành động không mang ý chí và chia ở quá khứ; không dùng cho mệnh lệnh hay đề nghị.",
+      "usage_notes_en": "The second clause is usually non-volitional and in the past tense; it cannot express commands or requests.",
+      "examples": [
+        {
+          "sentence": "窓を開けたとたん、強い風が入ってきた。",
+          "reading": "まどを あけたとたん、つよい かぜが はいってきた。",
+          "meaning_vi": "Vừa mở cửa sổ ra thì cơn gió mạnh lập tức thổi ùa vào.",
+          "meaning_en": "The moment I opened the window, a strong wind blew in."
+        },
+        {
+          "sentence": "立ち上がったとたんに、めまいがした。",
+          "reading": "たちあがったとたんに、めまいが した。",
+          "meaning_vi": "Vừa mới đứng dậy thì tôi liền bị chóng mặt.",
+          "meaning_en": "Just as I stood up, I felt dizzy."
+        },
+        {
+          "sentence": "外に出たとたん、急に雨が降り出した。",
+          "reading": "そとに でたとたん、きゅうに あめが ふりだした。",
+          "meaning_vi": "Ngay vừa bước ra ngoài thì trời đột nhiên đổ mưa.",
+          "meaning_en": "The instant I stepped outside, it suddenly started raining."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_tabi_ni",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜たびに",
+      "pattern": "V(thể từ điển) / N の + たびに",
+      "summary_vi": "Mỗi lần ~ thì lại ~",
+      "summary_en": "Every time ~ / Whenever ~",
+      "explanation_vi": "Diễn tả sự việc ở vế sau luôn lặp lại đều đặn hoặc tiến triển thêm mỗi khi sự kiện ở vế trước diễn ra.",
+      "explanation_en": "Indicates that the action or change in the second clause happens every single time the first event occurs.",
+      "usage_notes_vi": "Không dùng cho thói quen sinh hoạt xảy ra cố định hằng ngày như thức dậy hay đi ngủ.",
+      "usage_notes_en": "Not used for routine daily occurrences like waking up or going to bed.",
+      "examples": [
+        {
+          "sentence": "この写真を見るたびに、学生時代を思い出す。",
+          "reading": "この しゃしんを みるたびに、がくせいじだいを おもいだす。",
+          "meaning_vi": "Mỗi lần nhìn bức ảnh này, tôi lại nhớ về thời sinh viên.",
+          "meaning_en": "Every time I look at this photo, I remember my student days."
+        },
+        {
+          "sentence": "彼は旅行のたびに、お土産を買ってきてくれる。",
+          "reading": "かれは りょこうのたびに、おみやげを かってきてくれる。",
+          "meaning_vi": "Mỗi lần đi du lịch, anh ấy đều mua quà lưu niệm về cho tôi.",
+          "meaning_en": "Every time he travels, he buys a souvenir for me."
+        },
+        {
+          "sentence": "会うたびに、妹の背が高くなっている気がする。",
+          "reading": "あうたびに、いもうとの せが たかくなっている きがする。",
+          "meaning_vi": "Mỗi lần gặp lại, tôi có cảm giác em gái mình cao hơn trước.",
+          "meaning_en": "Every time I see my younger sister, she seems taller."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_tsui_de_ni",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜ついでに",
+      "pattern": "V(từ điển / thể た) / N の + ついでに",
+      "summary_vi": "Nhân tiện ~ thì làm luôn ~",
+      "summary_en": "While doing ~ / On the way to ~ (conveniently)",
+      "explanation_vi": "Diễn tả việc tranh thủ thực hiện thêm một việc phụ thuận tiện trong lúc đang làm một việc chính.",
+      "explanation_en": "Expresses taking advantage of a main activity to conveniently do a secondary task at the same time.",
+      "usage_notes_vi": "Hành động đứng trước ついでに là mục đích chính, còn hành động đứng sau là việc làm kèm.",
+      "usage_notes_en": "The clause before ついでに is the primary purpose, and the clause after is the secondary task.",
+      "examples": [
+        {
+          "sentence": "銀行へ行くついでに、郵便局にも寄りました。",
+          "reading": "ぎんこうへ いく ついでに、ゆうびんきょくにも よりました。",
+          "meaning_vi": "Nhân tiện đi ngân hàng, tôi đã ghé luôn qua bưu điện.",
+          "meaning_en": "While going to the bank, I also stopped by the post office."
+        },
+        {
+          "sentence": "散歩のついでに、牛乳を買ってきてくれませんか。",
+          "reading": "さんぽの ついでに、ぎゅうにゅうを かってきてくれませんか。",
+          "meaning_vi": "Nhân tiện đi dạo, bạn mua giúp tôi hộp sữa được không?",
+          "meaning_en": "While you are out for a walk, could you buy some milk for me?"
+        },
+        {
+          "sentence": "部屋を掃除したついでに、古い雑誌も整理した。",
+          "reading": "へやを そうじした ついでに、ふるい ざっしも せいりした。",
+          "meaning_vi": "Nhân tiện dọn phòng, tôi cũng sắp xếp lại đống tạp chí cũ luôn.",
+          "meaning_en": "While cleaning my room, I also organized my old magazines."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_te_kara_de_nai_to",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜てからでないと",
+      "pattern": "V(thể て) + からでないと / からでなければ + Phủ định",
+      "summary_vi": "Nếu không làm ~ trước thì không thể ~",
+      "summary_en": "Unless ~ first, cannot ~",
+      "explanation_vi": "Nhấn mạnh rằng hành động ở vế trước là điều kiện tiên quyết bắt buộc phải hoàn thành trước khi hành động ở vế sau có thể diễn ra.",
+      "explanation_en": "Emphasizes that completing the first action is a strict prerequisite before the second action can happen.",
+      "usage_notes_vi": "Vế sau hầu như luôn mang ý phủ định hoặc diễn đạt trạng thái chưa thể thực hiện được.",
+      "usage_notes_en": "The second clause almost always ends in a negative form or expresses inability.",
+      "examples": [
+        {
+          "sentence": "実際に使ってみてからでないと、良さは分かりません。",
+          "reading": "じっさいに つかってみてからでないと、よさは わかりません。",
+          "meaning_vi": "Nếu không thử dùng thực tế trước thì không thể biết được điểm tốt của nó.",
+          "meaning_en": "Unless you actually try using it first, you cannot tell how good it is."
+        },
+        {
+          "sentence": "宿題を終わらせてからでないと、ゲームをしてはいけない。",
+          "reading": "しゅくだいを おわらせてからでないと、げーむを してはいけない。",
+          "meaning_vi": "Nếu chưa làm xong bài tập về nhà thì không được chơi điện tử.",
+          "meaning_en": "You must not play games unless you finish your homework first."
+        },
+        {
+          "sentence": "家族と相談してからでなければ、返事はできません。",
+          "reading": "かぞくと そうだんしてからでなければ、へんじは できません。",
+          "meaning_vi": "Nếu chưa bàn bạc với gia đình trước thì tôi không thể trả lời được.",
+          "meaning_en": "I cannot give an answer unless I consult my family first."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_saichuu_ni",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜最中に",
+      "pattern": "V(ている) / N の + 最中に / 最中だ",
+      "summary_vi": "Đúng lúc đang giữa chừng ~",
+      "summary_en": "Right in the middle of ~",
+      "explanation_vi": "Diễn tả một sự việc bất ngờ hoặc gây gián đoạn xảy ra đúng vào cao điểm khi một hành động khác đang diễn ra.",
+      "explanation_en": "Describes an unexpected or interrupting event happening right at the peak of an ongoing activity.",
+      "usage_notes_vi": "Chỉ đi với danh từ chỉ hành động/sự kiện kéo dài (会議, 食事, 試験) chứ không đi với trạng thái tĩnh.",
+      "usage_notes_en": "Pairs with activity nouns (会議, 食事, 試験) rather than static states.",
+      "examples": [
+        {
+          "sentence": "会議の最中に、携帯電話が鳴ってしまった。",
+          "reading": "かいぎの さいちゅうに、けいたいでんわが なってしまった。",
+          "meaning_vi": "Đúng lúc đang giữa cuộc họp thì điện thoại di động lại đổ chuông.",
+          "meaning_en": "My mobile phone rang right in the middle of the meeting."
+        },
+        {
+          "sentence": "お風呂に入っている最中に、宅配便が来た。",
+          "reading": "おふろに はいっている さいちゅうに、たくはいびんが きた。",
+          "meaning_vi": "Đúng lúc tôi đang tắm thì nhân viên giao hàng tới.",
+          "meaning_en": "A delivery arrived right while I was taking a bath."
+        },
+        {
+          "sentence": "スピーチをしている最中に、マイクの音が消えた。",
+          "reading": "すぴーちを している さいちゅうに、まいくの おとが きえた。",
+          "meaning_vi": "Đúng giữa lúc đang phát biểu thì micro bị mất tiếng.",
+          "meaning_en": "The microphone cut out right in the middle of the speech."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_bakari_de_naku",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜ばかりでなく",
+      "pattern": "Thể thông thường (Aな + な / N) + ばかりでなく〜も",
+      "summary_vi": "Không chỉ ~ mà còn ~",
+      "summary_en": "Not only ~ but also ~",
+      "explanation_vi": "Dùng để bổ sung thêm một sự thật, đặc điểm hoặc mức độ đáng chú ý hơn nữa bên cạnh điều đã nêu ở vế trước.",
+      "explanation_en": "Adds a further, often more notable fact or quality beyond what was mentioned in the first clause.",
+      "usage_notes_vi": "Vế sau thường đi kèm trợ từ も hoặc さえ; sắc thái trang trọng hơn một chút so với 〜だけでなく.",
+      "usage_notes_en": "Often paired with も or さえ in the second clause; slightly more formal than 〜だけでなく.",
+      "examples": [
+        {
+          "sentence": "彼女は英語ばかりでなく、フランス語も話せる。",
+          "reading": "かのじょは えいごばかりでなく、ふらんすごも はなせる。",
+          "meaning_vi": "Cô ấy không chỉ nói được tiếng Anh mà còn nói được cả tiếng Pháp.",
+          "meaning_en": "She can speak not only English, but also French."
+        },
+        {
+          "sentence": "この店は料理がおいしいばかりでなく、値段も安い。",
+          "reading": "この みせは りょうりが おいしいばかりでなく、ねだんも やすい。",
+          "meaning_vi": "Quán này không chỉ có đồ ăn ngon mà giá cả cũng rất rẻ.",
+          "meaning_en": "Not only is the food delicious at this restaurant, the prices are cheap too."
+        },
+        {
+          "sentence": "台風は農作物ばかりでなく、道路にも大きな被害を与えた。",
+          "reading": "たいふうは のうさくぶつばかりでなく、どうろにも おおきな ひがいを あたえた。",
+          "meaning_vi": "Cơn bão không chỉ gây thiệt hại nặng cho hoa màu mà còn cho cả đường sá.",
+          "meaning_en": "The typhoon caused severe damage not only to crops, but also to roads."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_kakeru",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜かける",
+      "pattern": "V(bỏ ます) + かける / かけの + N",
+      "summary_vi": "Đang làm dở ~ / Sắp sửa ~",
+      "summary_en": "Halfway through ~ / About to ~",
+      "explanation_vi": "Gắn sau gốc động từ để diễn tả hành động mới bắt đầu rồi bị bỏ dở chưa xong, hoặc một sự biến đổi sắp sửa xảy ra.",
+      "explanation_en": "Attached to a verb stem to express an action started and left unfinished, or a change on the verge of happening.",
+      "usage_notes_vi": "Khi bổ nghĩa cho danh từ dùng dạng V(bỏ ます) + かけの + N (ví dụ: 読みかけの本 - cuốn sách đang đọc dở).",
+      "usage_notes_en": "Before a noun, use V-stem + かけの + N (e.g., 読みかけの本, a half-read book).",
+      "examples": [
+        {
+          "sentence": "机の上に読みかけの小説が置いてある。",
+          "reading": "つくえの うえに よみかけの しょうせつが おいてある。",
+          "meaning_vi": "Trên bàn có đặt một cuốn tiểu thuyết đang đọc dở.",
+          "meaning_en": "A half-read novel is lying on the desk."
+        },
+        {
+          "sentence": "何か言いかけたのに、急に黙ってしまった。",
+          "reading": "なにか いいかけたのに、きゅうに だまってしまった。",
+          "meaning_vi": "Cậu ấy định nói gì đó giữa chừng rồi đột nhiên lại im bặt.",
+          "meaning_en": "They started to say something, yet suddenly fell silent."
+        },
+        {
+          "sentence": "さっきまで元気だった花が、もう枯れかけている。",
+          "reading": "さっきまで げんきだった はなが、もう かれかけている。",
+          "meaning_vi": "Bông hoa vừa nãy còn tươi mà giờ đã sắp héo rồi.",
+          "meaning_en": "The flower that looked lively a moment ago is already starting to wither."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_kiru",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜きる",
+      "pattern": "V(bỏ ます) + きる / きれる / きれない",
+      "summary_vi": "Làm xong hoàn toàn ~ / Làm hết mức ~",
+      "summary_en": "Do completely / Finish entirely",
+      "explanation_vi": "Diễn tả việc hoàn thành trọn vẹn một hành động đến tận cùng hoặc đạt tới mức độ tối đa của trạng thái nào đó.",
+      "explanation_en": "Expresses completing an action thoroughly to the very end or reaching an extreme state.",
+      "usage_notes_vi": "Dạng phủ định khả năng 〜きれない mang nghĩa 'không thể làm hết nổi' (ví dụ: 食べきれない - không ăn hết nổi).",
+      "usage_notes_en": "The negative potential form 〜きれない means 'cannot finish all of it' (e.g., 食べきれない).",
+      "examples": [
+        {
+          "sentence": "長いマラソンを最後まで走りきった。",
+          "reading": "ながい まらそんを さいごまで はしりきった。",
+          "meaning_vi": "Tôi đã chạy trọn vẹn chặng marathon dài đến tận đích.",
+          "meaning_en": "I ran the long marathon completely to the finish line."
+        },
+        {
+          "sentence": "一日中歩いて、すっかり疲れきってしまった。",
+          "reading": "いちにちじゅう あるいて、すっかり つかれきってしまった。",
+          "meaning_vi": "Đi bộ suốt cả ngày khiến tôi mệt lả rã rời.",
+          "meaning_en": "Walking all day left me completely exhausted."
+        },
+        {
+          "sentence": "料理が多すぎて、一人では食べきれない。",
+          "reading": "りょうりが おおすぎて、ひとりでは たべきれない。",
+          "meaning_vi": "Thức ăn nhiều quá, một mình tôi không ăn hết nổi.",
+          "meaning_en": "There is too much food for me to finish alone."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_ppanashi",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜っぱなし",
+      "pattern": "V(bỏ ます) + っぱなし (だ / で / にする)",
+      "summary_vi": "Cứ để nguyên ~ (không dọn, không tắt) / Cứ ~ suốt",
+      "summary_en": "Leave something as is / Keep doing ~ continuously",
+      "explanation_vi": "Diễn tả việc làm xong một hành động rồi bỏ mặc nguyên trạng thái đó mà không xử lý tiếp, thường mang sắc thái phàn nàn hoặc bất cẩn.",
+      "explanation_en": "Expresses leaving something in a resulting state without following up, often with a nuance of carelessness or complaint.",
+      "usage_notes_vi": "Thường dùng với các động từ như 開ける, つける, 立つ, 座る (ví dụ: 電気をつけっぱなしにする).",
+      "usage_notes_en": "Commonly used with verbs like 開ける, つける, 立つ, and 座る (e.g., leaving the light on).",
+      "examples": [
+        {
+          "sentence": "エアコンをつけっぱなしで寝てしまった。",
+          "reading": "えあこんを つけっぱなしで ねてしまった。",
+          "meaning_vi": "Tôi đã lỡ để nguyên máy điều hòa bật mà đi ngủ mất.",
+          "meaning_en": "I fell asleep leaving the air conditioner running."
+        },
+        {
+          "sentence": "満員電車で一時間ずっと立ちっぱなしだった。",
+          "reading": "まんいんでんしゃで いちじかん ずっと たちっぱなしだった。",
+          "meaning_vi": "Tôi đã phải đứng suốt một tiếng đồng hồ trên chuyến tàu đông nghịt.",
+          "meaning_en": "I was left standing for a whole hour on the crowded train."
+        },
+        {
+          "sentence": "本を机に出しっぱなしにしないでください。",
+          "reading": "ほんを つくえに だしっぱなしに しないでください。",
+          "meaning_vi": "Đừng để sách vương vãi trên bàn mãi như thế nhé.",
+          "meaning_en": "Please do not leave your books lying out on the desk."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_te_hajimete",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜てはじめて",
+      "pattern": "V(thể て) + はじめて",
+      "summary_vi": "Chỉ sau khi ~ mới lần đầu nhận ra / hiểu được ~",
+      "summary_en": "Not until ~ did I realize / For the first time after ~",
+      "explanation_vi": "Diễn tả việc chỉ khi trực tiếp trải qua sự việc ở vế trước thì người nói mới lần đầu tiên thấu hiểu hoặc nhận ra giá trị của một điều gì đó.",
+      "explanation_en": "Expresses that only after experiencing the first event did the speaker realize or understand something for the first time.",
+      "usage_notes_vi": "Vế sau thường đi với các động từ nhận thức như 分かる, 知る, 気づく, 感じる.",
+      "usage_notes_en": "The second clause commonly features realization verbs such as 分かる, 知る, 気づく, or 感じる.",
+      "examples": [
+        {
+          "sentence": "病気になってはじめて、健康の大切さが分かった。",
+          "reading": "びょうきに なってはじめて、けんこうの たいせつさが わかった。",
+          "meaning_vi": "Chỉ sau khi bị ốm tôi mới lần đầu hiểu được tầm quan trọng của sức khỏe.",
+          "meaning_en": "It was not until I fell ill that I realized the importance of health."
+        },
+        {
+          "sentence": "一人暮らしを始めてはじめて、親のありがたみを知った。",
+          "reading": "ひとりぐらしを はじめてはじめて、おやの ありがたみを しった。",
+          "meaning_vi": "Chỉ khi bắt đầu sống tự lập tôi mới biết ơn sự chăm sóc của cha mẹ.",
+          "meaning_en": "Only after starting to live alone did I appreciate my parents."
+        },
+        {
+          "sentence": "日本へ来てはじめて、四季の美しさを実感した。",
+          "reading": "にほんへ きてはじめて、しきの うつくしさを じっかんした。",
+          "meaning_vi": "Chỉ sau khi đến Nhật tôi mới thực sự cảm nhận được vẻ đẹp bốn mùa.",
+          "meaning_en": "Not until I came to Japan did I truly feel the beauty of the four seasons."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_tokoro_datta",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜ところだった",
+      "pattern": "V(thể từ điển / thể ない) + ところだった",
+      "summary_vi": "Suýt nữa thì đã ~ (may mà không xảy ra)",
+      "summary_en": "Almost ~ / Nearly ~ (narrow escape)",
+      "explanation_vi": "Diễn tả một tình huống nguy hiểm hoặc không mong muốn suýt chút nữa đã xảy ra nhưng cuối cùng đã tránh được trong gang tấc.",
+      "explanation_en": "Expresses that an undesirable or dangerous event almost happened, but was narrowly avoided.",
+      "usage_notes_vi": "Thường đi cùng các phó từ như もう少しで, あぶなく, ちょっとのところで.",
+      "usage_notes_en": "Often paired with adverbs like もう少しで or あぶなく (narrowly/nearly).",
+      "examples": [
+        {
+          "sentence": "もう少しで終電に乗り遅れるところだった。",
+          "reading": "もうすこしで しゅうでんに のりおくれる ところだった。",
+          "meaning_vi": "Suýt chút nữa thì tôi đã lỡ chuyến tàu cuối cùng rồi.",
+          "meaning_en": "I almost missed the last train."
+        },
+        {
+          "sentence": "道が凍っていて、あぶなく転ぶところだった。",
+          "reading": "みちが こおっていて、あぶなく ころぶ ところだった。",
+          "meaning_vi": "Đường đóng băng nên tôi suýt nữa đã trượt ngã.",
+          "meaning_en": "The road was icy and I nearly slipped and fell."
+        },
+        {
+          "sentence": "メモを見ていなかったら、約束を忘れるところだった。",
+          "reading": "めもを みていなかったら、やくそくを わすれる ところだった。",
+          "meaning_vi": "Nếu không xem ghi chú thì tôi đã suýt quên mất cuộc hẹn rồi.",
+          "meaning_en": "If I had not checked my note, I would have almost forgotten the appointment."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_koto_da_kara",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜ことだから",
+      "pattern": "N の + ことだから",
+      "summary_vi": "Vì vốn dĩ là ~ nên chắc chắn ~",
+      "summary_en": "Because it is ~ (knowing their usual character)",
+      "explanation_vi": "Dựa vào tính cách hoặc đặc điểm quen thuộc vốn có của ai đó (hoặc sự vật) để suy đoán điều gì đó chắc hẳn sẽ xảy ra.",
+      "explanation_en": "Makes a confident guess based on the well-known personality or usual nature of a person or thing.",
+      "usage_notes_vi": "Thường đi với danh từ chỉ người ở vế trước và dạng suy đoán (きっと〜だろう, 〜に違いない) ở vế sau.",
+      "usage_notes_en": "Usually follows a person's name or noun and pairs with conjecture expressions like きっと〜だろう.",
+      "examples": [
+        {
+          "sentence": "真面目な田中さんのことだから、きっと時間どおりに来るだろう。",
+          "reading": "まじめな たなかさんの ことだから、きっと じかんどおりに くるだろう。",
+          "meaning_vi": "Vì vốn dĩ là anh Tanaka nghiêm túc nên chắc chắn anh ấy sẽ đến đúng giờ thôi.",
+          "meaning_en": "Knowing how serious Tanaka is, he will surely arrive on time."
+        },
+        {
+          "sentence": "忘れっぽい弟のことだから、また傘をなくしたに違いない。",
+          "reading": "わすれっぽい おとうとの ことだから、また かさを なくしたに ちがいない。",
+          "meaning_vi": "Vì em trai tôi vốn hay quên nên chắc chắn nó lại làm mất ô rồi.",
+          "meaning_en": "Knowing my forgetful younger brother, he must have lost his umbrella again."
+        },
+        {
+          "sentence": "料理が好きな母のことだから、今夜もごちそうを作って待っているはずだ。",
+          "reading": "りょうりが すきな ははの ことだから、こんやも ごちそうを つくって まっている はずだ。",
+          "meaning_vi": "Vì mẹ tôi vốn thích nấu ăn nên tối nay chắc hẳn mẹ cũng nấu tiệc chờ sẵn rồi.",
+          "meaning_en": "Knowing how much my mother loves cooking, she must have prepared a feast tonight too."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_mono_da_kara",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜ものだから",
+      "pattern": "Thể thông thường (Aな + な / N な) + ものだから",
+      "summary_vi": "Tại vì ~ nên ~ (giải thích lý do, biện minh nhẹ)",
+      "summary_en": "Because ~ (giving an excuse or personal explanation)",
+      "explanation_vi": "Dùng để giải thích nguyên nhân cho một sự việc không mong muốn hoặc biện minh một cách mềm mỏng rằng việc đó xảy ra là bất đắc dĩ.",
+      "explanation_en": "Gives a soft explanation or excuse for an unintended result, implying it could not be helped.",
+      "usage_notes_vi": "Trong văn nói thân mật thường rút gọn thành 〜もんだから; không dùng với câu mệnh lệnh hay rủ rê ở vế sau.",
+      "usage_notes_en": "Often shortened to 〜もんだから in casual speech; not used with commands or invitations.",
+      "examples": [
+        {
+          "sentence": "道が込んでいたものだから、少し遅れてしまいました。",
+          "reading": "みちが こんでいた ものだから、すこし おくれて しまいました。",
+          "meaning_vi": "Tại vì đường đông quá nên tôi bị đến trễ một chút.",
+          "meaning_en": "Because the roads were congested, I ended up arriving a little late."
+        },
+        {
+          "sentence": "あまりにも安かったものだから、つい三着も買ってしまった。",
+          "reading": "あまりにも やすかった ものだから、つい さんちゃくも かってしまった。",
+          "meaning_vi": "Tại vì rẻ quá nên tôi đã lỡ mua liền ba bộ quần áo.",
+          "meaning_en": "Because it was so cheap, I ended up buying three outfits."
+        },
+        {
+          "sentence": "初めてのことなものですから、よく分からなくてすみません。",
+          "reading": "はじめての ことな ものですから、よく わからなくて すみません。",
+          "meaning_vi": "Vì đây là lần đầu tiên nên tôi chưa rõ lắm, mong anh thông cảm.",
+          "meaning_en": "Since this is my first time, I am sorry I do not understand well."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_amari",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜あまり",
+      "pattern": "V(từ điển / た) / Aい / Aな + な / N の + あまり(に)",
+      "summary_vi": "Vì quá ~ nên dẫn đến ~",
+      "summary_en": "So ~ that ~ / Out of excessive ~",
+      "explanation_vi": "Diễn tả cảm xúc hoặc mức độ nào đó vượt quá giới hạn thông thường, dẫn đến một hành động hoặc kết quả ngoài kiểm soát ở vế sau.",
+      "explanation_en": "Expresses an emotion or state going to an extreme, leading to an uncontrollable action or unexpected outcome.",
+      "usage_notes_vi": "Thường đi với các từ chỉ cảm xúc mạnh như 驚き, 喜び, 緊張, 悲しみ, 怒り.",
+      "usage_notes_en": "Often follows strong emotion words such as 驚き, 喜び, 緊張, 悲しみ, or 怒り.",
+      "examples": [
+        {
+          "sentence": "緊張のあまり、用意した言葉を忘れてしまった。",
+          "reading": "きんちょうの あまり、よういした ことばを わすれてしまった。",
+          "meaning_vi": "Vì quá căng thẳng nên tôi đã quên sạch những lời chuẩn bị sẵn.",
+          "meaning_en": "Out of extreme nervousness, I forgot the words I had prepared."
+        },
+        {
+          "sentence": "嬉しさのあまり、涙が出てきた。",
+          "reading": "うれしさの あまり、なみだが でてきた。",
+          "meaning_vi": "Vì quá vui mừng nên nước mắt tôi trào ra.",
+          "meaning_en": "I was so overjoyed that tears came to my eyes."
+        },
+        {
+          "sentence": "仕事を頑張りすぎたあまり、体調を崩してしまった。",
+          "reading": "しごとを がんばりすぎた あまり、たいちょうを くずしてしまった。",
+          "meaning_vi": "Vì cố gắng làm việc quá sức nên tôi đã bị suy sụp sức khỏe.",
+          "meaning_en": "Having worked too hard, I ended up ruining my health."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_kekka",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜結果",
+      "pattern": "V(thể た) / N の + 結果(として)",
+      "summary_vi": "Kết quả của ~ là ~",
+      "summary_en": "As a result of ~",
+      "explanation_vi": "Trình bày kết quả khách quan thu được sau một quá trình nghiên cứu, thảo luận, điều tra hoặc hành động cụ thể.",
+      "explanation_en": "States the objective outcome reached after a process of research, discussion, investigation, or effort.",
+      "usage_notes_vi": "Thường dùng trong báo cáo, tin tức hoặc tường thuật sự kiện đã kết thúc ở quá khứ.",
+      "usage_notes_en": "Commonly used in reports, news, or accounts of completed events.",
+      "examples": [
+        {
+          "sentence": "家族で話し合った結果、今の家に住み続けることにした。",
+          "reading": "かぞくで はなしあった けっか、いまの いえに すみつづけることに した。",
+          "meaning_vi": "Kết quả sau khi cả gia đình bàn bạc là quyết định tiếp tục sống ở ngôi nhà hiện tại.",
+          "meaning_en": "As a result of discussing it as a family, we decided to keep living in our current house."
+        },
+        {
+          "sentence": "調査の結果、新しい原因が明らかになった。",
+          "reading": "ちょうさの けっか、あたらしい げんいんが あきらかに なった。",
+          "meaning_vi": "Kết quả điều tra đã làm sáng tỏ một nguyên nhân mới.",
+          "meaning_en": "As a result of the investigation, a new cause became clear."
+        },
+        {
+          "sentence": "毎日練習を続けた結果、大会で優勝できた。",
+          "reading": "まいにち れんしゅうを つづけた けっか、たいかいで ゆうしょうできた。",
+          "meaning_vi": "Kết quả của việc kiên trì luyện tập mỗi ngày là tôi đã vô địch giải đấu.",
+          "meaning_en": "As a result of practicing every day, I was able to win the tournament."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_sue_ni",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜末に",
+      "pattern": "V(thể た) / N の + 末(に)",
+      "summary_vi": "Sau bao ~ thì cuối cùng ~",
+      "summary_en": "After much ~ / In the end after ~",
+      "explanation_vi": "Diễn tả một kết quả cuối cùng đạt được sau một quá trình rất dài, nhiều khó khăn, trăn trở hoặc nỗ lực vất vả.",
+      "explanation_en": "Indicates a final outcome reached only after a long, arduous process of struggle, deliberation, or effort.",
+      "usage_notes_vi": "So với 〜結果, 〜末に nhấn mạnh cảm giác thời gian kéo dài và quá trình gian nan hơn.",
+      "usage_notes_en": "Compared to 〜結果, 〜末に emphasizes a long duration and considerable hardship or deliberation.",
+      "examples": [
+        {
+          "sentence": "長い間悩んだ末に、転職を決意した。",
+          "reading": "ながいあいだ なやんだ すえに、てんしょくを けついした。",
+          "meaning_vi": "Sau thời gian dài trăn trở, cuối cùng tôi đã quyết tâm chuyển việc.",
+          "meaning_en": "After agonizing over it for a long time, I finally decided to change jobs."
+        },
+        {
+          "sentence": "激しい議論の末、新しい計画が承認された。",
+          "reading": "はげしい ぎろんの すえ、あたらしい けいかくが しょうにんされた。",
+          "meaning_vi": "Sau cuộc tranh luận gay gắt, cuối cùng kế hoạch mới đã được thông qua.",
+          "meaning_en": "After intense debate, the new plan was finally approved."
+        },
+        {
+          "sentence": "何度も実験を繰り返した末に、ようやく成功した。",
+          "reading": "なんども じっけんを くりかえした すえに、ようやく せいこうした。",
+          "meaning_vi": "Sau bao lần lặp đi lặp lại thí nghiệm, cuối cùng họ đã thành công.",
+          "meaning_en": "After repeating the experiment many times, they finally succeeded."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_wake_da",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜わけだ",
+      "pattern": "Thể thông thường (Aな + な / N の) + わけだ",
+      "summary_vi": "Thảo nào / Suy ra là / Đương nhiên là ~",
+      "summary_en": "No wonder ~ / That means ~ / Naturally ~",
+      "explanation_vi": "Diễn tả sự đồng tình, vỡ lẽ trước một kết luận hoàn toàn hợp lý từ những dữ kiện vừa biết, hoặc diễn đạt lại một sự thật theo cách tính toán rõ ràng.",
+      "explanation_en": "Expresses realization that something is a logical conclusion from known facts, or restates a fact as a natural consequence.",
+      "usage_notes_vi": "Thường đi với なるほど (ra là vậy) hoặc それで (vì thế nên) khi tỏ ý vỡ lẽ.",
+      "usage_notes_en": "Often used with なるほど (I see) or それで (so that is why) when expressing realization.",
+      "examples": [
+        {
+          "sentence": "雪が降っているのだから、こんなに寒いわけだ。",
+          "reading": "ゆきが ふっているのだから、こんなに さむい わけだ。",
+          "meaning_vi": "Trời đang có tuyết rơi mà, thảo nào lạnh đến thế này.",
+          "meaning_en": "Since it is snowing, no wonder it is this cold."
+        },
+        {
+          "sentence": "彼は十年も日本に住んでいたから、日本語が上手なわけだ。",
+          "reading": "かれは じゅうねんも にほんに すんでいたから、にほんごが じょうずな わけだ。",
+          "meaning_vi": "Anh ấy đã sống ở Nhật tận mười năm nên thảo nào tiếng Nhật giỏi thế.",
+          "meaning_en": "He lived in Japan for ten years, so no wonder his Japanese is so good."
+        },
+        {
+          "sentence": "一日に十個覚えれば、一か月で三百個覚えられるわけだ。",
+          "reading": "いちにちに じゅっこ おぼえれば、いっかげつで さんびゃっこ おぼえられる わけだ。",
+          "meaning_vi": "Nếu mỗi ngày nhớ mười từ thì tính ra một tháng nhớ được ba trăm từ.",
+          "meaning_en": "If you memorize ten words a day, that means you can learn three hundred in a month."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_wake_ga_nai",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜わけがない",
+      "pattern": "Thể thông thường (Aな + な / N の) + わけがない",
+      "summary_vi": "Không đời nào ~ / Không thể nào có chuyện ~",
+      "summary_en": "There is no way that ~ / It is impossible that ~",
+      "explanation_vi": "Diễn tả sự phủ định mạnh mẽ dựa trên phán đoán logic hoặc sự hiểu biết chắc chắn của người nói về đối tượng.",
+      "explanation_en": "Expresses strong negation based on the speaker's logical judgment or firm conviction.",
+      "usage_notes_vi": "Gần nghĩa với 〜はずがない nhưng 〜わけがない mang sắc thái chủ quan và cảm xúc phủ nhận mạnh hơn một chút.",
+      "usage_notes_en": "Similar to 〜はずがない, though 〜わけがない carries a slightly stronger subjective conviction.",
+      "examples": [
+        {
+          "sentence": "あんなに練習したのだから、失敗するわけがない。",
+          "reading": "あんなに れんしゅうしたのだから、しっぱいする わけがない。",
+          "meaning_vi": "Đã luyện tập nhiều đến thế rồi thì không đời nào thất bại được.",
+          "meaning_en": "Having practiced that much, there is no way you will fail."
+        },
+        {
+          "sentence": "そんな難しい漢字が小学生に読めるわけがない。",
+          "reading": "そんな むずかしい かんじが しょうがくせいに よめる わけがない。",
+          "meaning_vi": "Chữ Hán khó như thế làm sao học sinh tiểu học đọc nổi.",
+          "meaning_en": "There is no way an elementary school student can read such a difficult Kanji."
+        },
+        {
+          "sentence": "優しい佐藤さんが嘘をつくわけがありません。",
+          "reading": "やさしい さとうさんが うそを つく わけが ありません。",
+          "meaning_vi": "Anh Sato tốt bụng như vậy không thể nào nói dối được.",
+          "meaning_en": "Kind Mr. Sato would never tell a lie."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_wake_ni_wa_ikanai",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜わけにはいかない",
+      "pattern": "V(thể từ điển / thể ない) + わけにはいかない",
+      "summary_vi": "Không thể làm ~ được (do trách nhiệm, đạo đức, hoàn cảnh)",
+      "summary_en": "Cannot possibly do ~ (due to duty, ethics, or circumstances)",
+      "explanation_vi": "Diễn tả việc dù muốn hay có khả năng về mặt thể chất nhưng không thể làm (hoặc không thể không làm) vì ràng buộc xã hội, trách nhiệm hay tâm lý.",
+      "explanation_en": "Expresses being unable to do something (or unable not to do it) due to social obligation, responsibility, or conscience.",
+      "usage_notes_vi": "Dạng 〜ないわけにはいかない mang nghĩa 'không thể không làm ~' (bắt buộc phải làm).",
+      "usage_notes_en": "The form 〜ないわけにはいかない means 'cannot help but do ~' or 'have no choice but to do ~'.",
+      "examples": [
+        {
+          "sentence": "明日は大事な試験があるので、今日は休むわけにはいかない。",
+          "reading": "あしたは だいじな しけんが あるので、きょうは やすむ わけにはいかない。",
+          "meaning_vi": "Vì ngày mai có kỳ thi quan trọng nên hôm nay tôi không thể nghỉ ngơi được.",
+          "meaning_en": "Since there is an important exam tomorrow, I cannot afford to rest today."
+        },
+        {
+          "sentence": "秘密にすると約束したから、誰にも話すわけにはいかない。",
+          "reading": "ひみつに すると やくそくしたから、だれにも はなす わけにはいかない。",
+          "meaning_vi": "Vì đã hứa giữ bí mật nên tôi không thể nói cho ai biết được.",
+          "meaning_en": "Because I promised to keep it secret, I cannot tell anyone."
+        },
+        {
+          "sentence": "せっかく招待されたのだから、行かないわけにはいかない。",
+          "reading": "せっかく しょうたいされたのだから、いかない わけにはいかない。",
+          "meaning_vi": "Người ta đã cất công mời rồi nên tôi không thể không đi được.",
+          "meaning_en": "Since I was kindly invited, I cannot very well not go."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_ni_yoru_to",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜によると",
+      "pattern": "N + によると / によれば + 〜そうだ / 〜とのことだ",
+      "summary_vi": "Theo như ~ (nguồn thông tin)",
+      "summary_en": "According to ~",
+      "explanation_vi": "Nêu rõ nguồn gốc thông tin truyền đạt (báo chí, dự báo thời tiết, lời kể của ai đó) trước khi trích dẫn nội dung nghe được.",
+      "explanation_en": "Cites the source of secondhand information (news, weather forecast, someone's words) before reporting what was heard.",
+      "usage_notes_vi": "Cuối câu luôn phải đi kèm biểu hiện truyền đạt như 〜そうだ, 〜ということだ, 〜らしい.",
+      "usage_notes_en": "Must pair with a hearsay expression at the end of the sentence, such as 〜そうだ or 〜ということだ.",
+      "examples": [
+        {
+          "sentence": "今朝のニュースによると、午後は大雨になるそうだ。",
+          "reading": "けさの にゅーすに よると、ごごは おおあめに なるそうだ。",
+          "meaning_vi": "Theo bản tin sáng nay, nghe nói buổi chiều sẽ có mưa lớn.",
+          "meaning_en": "According to this morning's news, there will be heavy rain this afternoon."
+        },
+        {
+          "sentence": "先輩の話によれば、この授業はとても面白いらしい。",
+          "reading": "せんぱいの はなしに よれば、この じゅぎょうは とても おもしろいらしい。",
+          "meaning_vi": "Theo lời anh chị khóa trên thì lớp học này có vẻ rất thú vị.",
+          "meaning_en": "According to my senior, this class seems to be very interesting."
+        },
+        {
+          "sentence": "調査によると、若い人の読書時間が減っているという。",
+          "reading": "ちょうさに よると、わかい ひとの どくしょじかんが へっているという。",
+          "meaning_vi": "Theo khảo sát, người ta nói thời gian đọc sách của giới trẻ đang giảm.",
+          "meaning_en": "According to the survey, young people's reading time is decreasing."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_kara_ni_wa",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜からには",
+      "pattern": "V(từ điển / thể た) / N である + からには",
+      "summary_vi": "Một khi đã ~ thì đương nhiên phải ~",
+      "summary_en": "Now that ~ / Since ~ (determination or obligation)",
+      "explanation_vi": "Nhấn mạnh quyết tâm, nghĩa vụ hoặc kết luận tất yếu xuất phát từ một sự thật hoặc quyết định đã chắc chắn ở vế trước.",
+      "explanation_en": "Emphasizes strong resolve, obligation, or an inevitable expectation following a firm decision or established fact.",
+      "usage_notes_vi": "Vế sau thường đi với biểu hiện ý chí, nghĩa vụ hoặc khuyên nhủ (〜つもりだ, 〜なければならない, 〜べきだ).",
+      "usage_notes_en": "The second clause typically ends with volition, obligation, or advice (〜つもりだ, 〜なければならない, 〜べきだ).",
+      "examples": [
+        {
+          "sentence": "試合に出るからには、絶対に勝ちたい。",
+          "reading": "しあいに でるからには、ぜったいに かちたい。",
+          "meaning_vi": "Một khi đã tham gia trận đấu thì tôi nhất định muốn giành chiến thắng.",
+          "meaning_en": "Now that I am entering the match, I definitely want to win."
+        },
+        {
+          "sentence": "約束したからには、最後まで守らなければならない。",
+          "reading": "やくそくしたからには、さいごまで まもらなければならない。",
+          "meaning_vi": "Một khi đã hứa thì phải giữ lời cho đến cùng.",
+          "meaning_en": "Since you made a promise, you must keep it to the end."
+        },
+        {
+          "sentence": "プロであるからには、常に高い品質を保つべきだ。",
+          "reading": "ぷろであるからには、つねに たかい ひんしつを たもつべきだ。",
+          "meaning_vi": "Một khi đã là người chuyên nghiệp thì luôn phải duy trì chất lượng cao.",
+          "meaning_en": "Since you are a professional, you should always maintain high quality."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_tatoe_te_mo",
+      "language": "JA",
+      "level": "N3",
+      "title": "たとえ〜ても",
+      "pattern": "たとえ + V(て) / Aい(くて) / Aな・N(で) + も",
+      "summary_vi": "Cho dù giả sử có ~ đi nữa thì cũng ~",
+      "summary_en": "Even if ~ (hypothetical concession)",
+      "explanation_vi": "Đặt ra một giả thiết cực đoan hoặc chưa xảy ra để nhấn mạnh rằng kết quả hay ý chí ở vế sau hoàn toàn không thay đổi.",
+      "explanation_en": "Sets up a hypothetical or extreme condition to emphasize that the outcome or resolve in the main clause will not change.",
+      "usage_notes_vi": "Khác với 〜ても thông thường, thêm たとえ ở đầu câu nhấn mạnh tính giả định và quyết tâm mạnh mẽ hơn.",
+      "usage_notes_en": "Adding たとえ strengthens the hypothetical nature and resolve compared to plain 〜ても.",
+      "examples": [
+        {
+          "sentence": "たとえ雨が降っても、予定どおり出発します。",
+          "reading": "たとえ あめが ふっても、よていどおり しゅっぱつします。",
+          "meaning_vi": "Cho dù trời có mưa đi nữa, chúng tôi vẫn khởi hành đúng kế hoạch.",
+          "meaning_en": "Even if it rains, we will depart as scheduled."
+        },
+        {
+          "sentence": "たとえ時間がかかっても、自分の力でやり遂げたい。",
+          "reading": "たとえ じかんが かかっても、じぶんの ちからで やりとげたい。",
+          "meaning_vi": "Cho dù có tốn thời gian đi nữa, tôi vẫn muốn tự sức mình hoàn thành.",
+          "meaning_en": "Even if it takes time, I want to accomplish it on my own."
+        },
+        {
+          "sentence": "たとえ反対されても、この夢は諦めない。",
+          "reading": "たとえ はんたいされても、この ゆめは あきらめない。",
+          "meaning_vi": "Cho dù có bị phản đối đi nữa, tôi cũng sẽ không từ bỏ ước mơ này.",
+          "meaning_en": "Even if people oppose me, I will not give up on this dream."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_ikura_te_mo",
+      "language": "JA",
+      "level": "N3",
+      "title": "いくら〜ても",
+      "pattern": "いくら + V(て) / Aい(くて) / Aな・N(で) + も",
+      "summary_vi": "Dù có ~ bao nhiêu đi nữa thì cũng ~",
+      "summary_en": "No matter how much ~",
+      "explanation_vi": "Nhấn mạnh rằng dù mức độ, số lượng hay nỗ lực ở vế trước có lớn đến đâu thì kết quả ở vế sau vẫn không thay đổi.",
+      "explanation_en": "Emphasizes that regardless of how high the degree, frequency, or effort is, the result remains unchanged.",
+      "usage_notes_vi": "Gần nghĩa với どんなに〜ても; có thể dùng cho cả mức độ và tần suất lặp lại.",
+      "usage_notes_en": "Similar to どんなに〜ても; applies to degree, amount, or repeated effort.",
+      "examples": [
+        {
+          "sentence": "いくら説明しても、彼は納得してくれなかった。",
+          "reading": "いくら せつめいしても、かれは なっとくして くれなかった。",
+          "meaning_vi": "Dù tôi có giải thích bao nhiêu lần đi nữa, anh ấy vẫn không chịu đồng ý.",
+          "meaning_en": "No matter how much I explained, he would not be convinced."
+        },
+        {
+          "sentence": "いくら安くても、必要のないものは買いません。",
+          "reading": "いくら やすくても、ひつようのない ものは かいません。",
+          "meaning_vi": "Dù có rẻ đến mấy thì tôi cũng không mua những thứ không cần thiết.",
+          "meaning_en": "No matter how cheap it is, I do not buy things I do not need."
+        },
+        {
+          "sentence": "いくら待ってもバスが来ないので、歩いて帰った。",
+          "reading": "いくら まっても ばすが こないので、あるいて かえった。",
+          "meaning_vi": "Chờ mãi bao lâu xe buýt cũng không tới nên tôi đã đi bộ về.",
+          "meaning_en": "No matter how long I waited, the bus did not come, so I walked home."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_sae_ba",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜さえ〜ば",
+      "pattern": "N + さえ + V(ば) / V(bỏ ます) + さえすれば / Aい(く) + さえあれば",
+      "summary_vi": "Chỉ cần ~ thì ~ (điều kiện tối thiểu duy nhất)",
+      "summary_en": "As long as ~ / If only ~",
+      "explanation_vi": "Nhấn mạnh rằng chỉ cần thỏa mãn duy nhất một điều kiện tối thiểu ở vế trước là đủ để đạt được kết quả ở vế sau, các điều kiện khác không quan trọng.",
+      "explanation_en": "States that satisfying one single minimum condition is completely sufficient to achieve the result in the main clause.",
+      "usage_notes_vi": "Có thể kết hợp với thể たら thay cho ば trong văn nói tự nhiên (ví dụ: お金さえあったら).",
+      "usage_notes_en": "Can also pair with たら instead of ば in natural speech (e.g., お金さえあったら).",
+      "examples": [
+        {
+          "sentence": "家族が元気でさえあれば、他に何もいらない。",
+          "reading": "かぞくが げんきでさえあれば、ほかに なにも いらない。",
+          "meaning_vi": "Chỉ cần gia đình mạnh khỏe là đủ, tôi chẳng cần gì thêm nữa.",
+          "meaning_en": "As long as my family is healthy, I need nothing else."
+        },
+        {
+          "sentence": "毎日少しずつ復習しさえすれば、必ず上達する。",
+          "reading": "まいにち すこしずつ ふくしゅうしさえすれば、かならず じょうたつする。",
+          "meaning_vi": "Chỉ cần ôn tập từng chút một mỗi ngày thì chắc chắn sẽ tiến bộ.",
+          "meaning_en": "As long as you review a little every day, you will surely improve."
+        },
+        {
+          "sentence": "このボタンを押しさえすれば、自動で録画が始まります。",
+          "reading": "この ぼたんを おしさえすれば、じどうで ろくがが はじまります。",
+          "meaning_vi": "Chỉ cần nhấn nút này là việc ghi hình sẽ tự động bắt đầu.",
+          "meaning_en": "If you just press this button, recording starts automatically."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_ippou_de",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜一方で",
+      "pattern": "Thể thông thường (Aな + な / N である) + 一方(で)",
+      "summary_vi": "Một mặt thì ~, mặt khác lại ~",
+      "summary_en": "On the one hand ~, on the other hand ~",
+      "explanation_vi": "Dùng để nêu hai mặt song song của cùng một đối tượng hoặc đối chiếu hai xu hướng trái ngược nhau đang đồng thời tồn tại.",
+      "explanation_en": "Presents two coexisting aspects of the same subject or contrasts two opposing trends happening at the same time.",
+      "usage_notes_vi": "Phân biệt với 〜一方だ (càng ngày càng theo một chiều hướng duy nhất, thường ở trình độ N2).",
+      "usage_notes_en": "Distinguish from 〜一方だ (continuing increasingly in one direction, typically N2).",
+      "examples": [
+        {
+          "sentence": "都会の生活は便利な一方で、物価が高い。",
+          "reading": "とかいの せいかつは べんりな いっぽうで、ぶっかが たかい。",
+          "meaning_vi": "Cuộc sống ở thành phố một mặt tiện lợi, nhưng mặt khác vật giá lại cao.",
+          "meaning_en": "City life is convenient on the one hand, while prices are high on the other."
+        },
+        {
+          "sentence": "彼は会社員として働く一方で、小説も書いている。",
+          "reading": "かれは かいしゃいんとして はたらく いっぽうで、しょうせつも かいている。",
+          "meaning_vi": "Anh ấy vừa làm nhân viên công ty, mặt khác lại viết cả tiểu thuyết.",
+          "meaning_en": "While working as an office worker, he also writes novels."
+        },
+        {
+          "sentence": "ネット通販の利用者が増える一方で、商店街の客は減っている。",
+          "reading": "ねっとつうはんの りようしゃが ふえる いっぽうで、しょうてんがいの きゃくは へっている。",
+          "meaning_vi": "Trong khi người mua sắm trực tuyến tăng lên thì khách ở khu phố thương mại lại giảm đi.",
+          "meaning_en": "While online shopping users are increasing, customers in shopping streets are decreasing."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_kawari_ni",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜かわりに",
+      "pattern": "V(thể thông thường) / Aい / Aな + な / N の + かわりに",
+      "summary_vi": "Thay cho ~ / Đổi lại, bù lại thì ~",
+      "summary_en": "Instead of ~ / In exchange for ~ / In return ~",
+      "explanation_vi": "Có ba cách dùng chính: làm thay cho ai/vật gì, chọn làm việc này thay vì việc khác, hoặc nêu ưu/nhược điểm bù trừ lẫn nhau.",
+      "explanation_en": "Has three main uses: acting on behalf of someone, doing one thing instead of another, or balancing a trade-off.",
+      "usage_notes_vi": "Khi nêu sự bù trừ giữa ưu và nhược điểm, hai vế thường có tính đối lập rõ ràng.",
+      "usage_notes_en": "When expressing a trade-off, the two clauses clearly balance a positive and a negative aspect.",
+      "examples": [
+        {
+          "sentence": "今日は砂糖のかわりに、はちみつを使いました。",
+          "reading": "きょうは さとうの かわりに、はちみつを つかいました。",
+          "meaning_vi": "Hôm nay tôi đã dùng mật ong thay cho đường.",
+          "meaning_en": "Today I used honey instead of sugar."
+        },
+        {
+          "sentence": "英語を教えてあげるかわりに、日本語を教えてください。",
+          "reading": "えいごを おしえてあげる かわりに、にほんごを おしえてください。",
+          "meaning_vi": "Đổi lại việc tôi dạy bạn tiếng Anh, bạn hãy dạy tôi tiếng Nhật nhé.",
+          "meaning_en": "In exchange for me teaching you English, please teach me Japanese."
+        },
+        {
+          "sentence": "このアパートは駅から遠いかわりに、家賃がとても安い。",
+          "reading": "この あぱーとは えきから とおい かわりに、やちんが とても やすい。",
+          "meaning_vi": "Căn hộ này xa nhà ga nhưng bù lại tiền thuê rất rẻ.",
+          "meaning_en": "This apartment is far from the station, but in return the rent is very cheap."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_wari_ni",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜わりに(は)",
+      "pattern": "Thể thông thường (Aな + な / N の) + わりに(は)",
+      "summary_vi": "So với ~ thì lại khá là ~ (ngoài dự đoán)",
+      "summary_en": "Considering ~ / Relatively ~ for ~",
+      "explanation_vi": "Đưa ra nhận xét rằng thực tế ở vế sau khác hẳn với tiêu chuẩn thông thường mà ta vốn kỳ vọng dựa trên thông tin ở vế trước.",
+      "explanation_en": "Indicates that the actual result differs noticeably from what one would normally expect given the standard in the first clause.",
+      "usage_notes_vi": "Có thể dùng cho cả đánh giá tốt bất ngờ lẫn đánh giá kém hơn mong đợi.",
+      "usage_notes_en": "Can express either a pleasantly surprising evaluation or a disappointing one.",
+      "examples": [
+        {
+          "sentence": "このレストランは値段のわりに、料理の量が多い。",
+          "reading": "この れすとらんは ねだんの わりに、りょうりの りょうが おおい。",
+          "meaning_vi": "Nhà hàng này so với mức giá thì phần ăn khá nhiều.",
+          "meaning_en": "Considering the price, the portions at this restaurant are generous."
+        },
+        {
+          "sentence": "あまり勉強しなかったわりには、テストの点が良かった。",
+          "reading": "あまり べんきょうしなかった わりには、てすとの てんが よかった。",
+          "meaning_vi": "So với việc chẳng học mấy thì điểm bài kiểm tra lại khá cao.",
+          "meaning_en": "Considering how little I studied, my test score was good."
+        },
+        {
+          "sentence": "彼女は年齢のわりに、とても落ち着いている。",
+          "reading": "かのじょは ねんれいの わりに、とても おちついている。",
+          "meaning_vi": "So với độ tuổi thì cô ấy rất điềm đạm.",
+          "meaning_en": "She is very calm and mature for her age."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_kuse_ni",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜くせに",
+      "pattern": "Thể thông thường (Aな + な / N の) + くせに",
+      "summary_vi": "Mặc dù ~ thế mà lại ~ (chê trách, mỉa mai)",
+      "summary_en": "Even though ~ / Despite ~ (critical or annoyed tone)",
+      "explanation_vi": "Diễn tả sự bất mãn, chê trách hoặc coi thường đối với hành động mâu thuẫn với thân phận, khả năng hay lời nói của người khác.",
+      "explanation_en": "Expresses criticism, annoyance, or disapproval when someone's behavior contradicts their status, ability, or words.",
+      "usage_notes_vi": "Hai vế phải cùng chủ ngữ là người và không dùng mẫu này để nói với cấp trên hoặc trong tình huống trang trọng.",
+      "usage_notes_en": "Both clauses share the same human subject; avoid using it toward superiors or in formal settings.",
+      "examples": [
+        {
+          "sentence": "自分で何も手伝わないくせに、文句ばかり言う。",
+          "reading": "じぶんで なにも てつだわない くせに、もんくばかり いう。",
+          "meaning_vi": "Bản thân chẳng chịu giúp gì thế mà cứ suốt ngày phàn nàn.",
+          "meaning_en": "Even though they never help at all, they do nothing but complain."
+        },
+        {
+          "sentence": "知っているくせに、知らないふりをしないでください。",
+          "reading": "しっている くせに、しらない ふりを しないでください。",
+          "meaning_vi": "Biết rõ thế mà đừng có giả vờ không biết nhé.",
+          "meaning_en": "Do not pretend not to know when you clearly know."
+        },
+        {
+          "sentence": "彼はまだ子供のくせに、大人みたいな話し方をする。",
+          "reading": "かれは まだ こどもの くせに、おとなみたいな はなしかたを する。",
+          "meaning_vi": "Cậu bé mới là trẻ con mà lại nói chuyện như người lớn vậy.",
+          "meaning_en": "Even though he is still a child, he talks like an adult."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_mo_kamawazu",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜もかまわず",
+      "pattern": "N + (に)もかまわず",
+      "summary_vi": "Chẳng màng đến ~ / Bất chấp ~",
+      "summary_en": "Without caring about ~ / Regardless of ~",
+      "explanation_vi": "Diễn tả hành động tiến hành một cách dứt khoát hoặc thiếu để ý mà hoàn toàn không quan tâm đến hoàn cảnh, ánh nhìn xung quanh hay bất lợi.",
+      "explanation_en": "Describes doing something without paying any attention to surroundings, others' gaze, or inconvenience.",
+      "usage_notes_vi": "Thường đi với các danh từ như 人目 (ánh mắt người khác), 雨, 危険, 時間.",
+      "usage_notes_en": "Often paired with nouns such as 人目 (others' eyes), 雨, 危険, or 時間.",
+      "examples": [
+        {
+          "sentence": "彼女は人目もかまわず、駅の前で泣き出した。",
+          "reading": "かのじょは ひとめも かまわず、えきの まえで なきだした。",
+          "meaning_vi": "Cô ấy chẳng màng ánh mắt người xung quanh mà òa khóc ngay trước nhà ga.",
+          "meaning_en": "Without caring who was watching, she burst into tears in front of the station."
+        },
+        {
+          "sentence": "子供たちは雨に濡れるのもかまわず、公園で遊んでいる。",
+          "reading": "こどもたちは あめに ぬれるのも かまわず、こうえんで あそんでいる。",
+          "meaning_vi": "Bọn trẻ chẳng màng bị ướt mưa mà vẫn mải mê chơi ngoài công viên.",
+          "meaning_en": "The children are playing in the park without caring about getting wet in the rain."
+        },
+        {
+          "sentence": "彼は遅い時間にもかまわず、大声で電話をしていた。",
+          "reading": "かれは おそい じかんにも かまわず、おおごえで でんわを していた。",
+          "meaning_vi": "Anh ấy chẳng màng đã khuya rồi mà vẫn nói chuyện điện thoại oang oang.",
+          "meaning_en": "Regardless of the late hour, he was talking loudly on the phone."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_ni_mo_kakawarazu",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜にもかかわらず",
+      "pattern": "Thể thông thường (Aな + な / N) + にもかかわらず",
+      "summary_vi": "Mặc dù ~ / Bất chấp ~ (trang trọng)",
+      "summary_en": "Despite ~ / In spite of ~ (formal)",
+      "explanation_vi": "Diễn tả kết quả ở vế sau hoàn toàn trái ngược với điều thường được dự đoán từ sự thật ở vế trước, dùng phổ biến trong văn viết và phát biểu trang trọng.",
+      "explanation_en": "Expresses a result contrary to what is normally expected from the preceding fact; widely used in writing and formal speech.",
+      "usage_notes_vi": "Khác với 〜のに ở sắc thái khách quan và trang trọng hơn; sau danh từ và tính từ đuôi な có thể bỏ な/である.",
+      "usage_notes_en": "More objective and formal than 〜のに; な or である can be omitted after nouns and na-adjectives.",
+      "examples": [
+        {
+          "sentence": "強い雨が降っているにもかかわらず、大勢の観客が集まった。",
+          "reading": "つよい あめが ふっているにもかかわらず、おおぜいの かんきゃくが あつまった。",
+          "meaning_vi": "Mặc dù trời đang mưa to, đông đảo khán giả vẫn tập trung tới xem.",
+          "meaning_en": "Despite the heavy rain, a large crowd of spectators gathered."
+        },
+        {
+          "sentence": "何度も注意したにもかかわらず、同じ間違いが繰り返された。",
+          "reading": "なんども ちゅういしたにもかかわらず、おなじ まちがいが くりかえされた。",
+          "meaning_vi": "Mặc dù đã nhắc nhở nhiều lần nhưng lỗi sai tương tự vẫn lặp lại.",
+          "meaning_en": "In spite of repeated warnings, the same mistake was made again."
+        },
+        {
+          "sentence": "休日にもかかわらず、担当者がすぐに対応してくれた。",
+          "reading": "きゅうじつにもかかわらず、たんとうしゃが すぐに たいおうしてくれた。",
+          "meaning_vi": "Bất chấp là ngày nghỉ, người phụ trách vẫn lập tức xử lý giúp chúng tôi.",
+          "meaning_en": "Despite it being a holiday, the person in charge responded immediately."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_to_shite_mo",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜としても",
+      "pattern": "Thể thông thường + としても",
+      "summary_vi": "Giả sử là ~ đi nữa thì cũng ~",
+      "summary_en": "Even supposing that ~ / Even if ~",
+      "explanation_vi": "Đặt giả định tạm thời chấp nhận một khả năng hoặc điều kiện nào đó ở vế trước để khẳng định đánh giá hoặc kết quả ở vế sau không thay đổi.",
+      "explanation_en": "Temporarily assumes a situation or condition in the first clause to show that the evaluation or result in the main clause still holds.",
+      "usage_notes_vi": "Thường đi với các cụm mở đầu như 仮に (giả sử), たとえ (cho dù).",
+      "usage_notes_en": "Frequently paired with introductory adverbs like 仮に (supposing) or たとえ (even if).",
+      "examples": [
+        {
+          "sentence": "今からタクシーで行ったとしても、開始時間には間に合わない。",
+          "reading": "いまから たくしーで いったとしても、かいしじかんには まにあわない。",
+          "meaning_vi": "Giả sử bây giờ có bắt taxi đi nữa thì cũng không kịp giờ bắt đầu.",
+          "meaning_en": "Even if we took a taxi right now, we would not make it in time for the start."
+        },
+        {
+          "sentence": "仮にその噂が本当だとしても、私には関係がない。",
+          "reading": "かりに その うわさが ほんとうだとしても、わたしには かんけいがない。",
+          "meaning_vi": "Giả sử tin đồn đó là thật đi nữa thì cũng chẳng liên quan đến tôi.",
+          "meaning_en": "Even supposing that rumor is true, it has nothing to do with me."
+        },
+        {
+          "sentence": "少し値段が高いとしても、長く使えるものを選びたい。",
+          "reading": "すこし ねだんが たかいとしても、ながく つかえるものを えらびたい。",
+          "meaning_vi": "Cho dù giá có hơi cao một chút thì tôi vẫn muốn chọn thứ dùng được lâu bền.",
+          "meaning_en": "Even if the price is a little high, I want to choose something that lasts long."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_nagara_mo",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜ながらも",
+      "pattern": "V(bỏ ます) / Aい / Aな / N + ながらも",
+      "summary_vi": "Tuy ~ nhưng vẫn ~ (nhượng bộ)",
+      "summary_en": "Although ~ / Even while ~ (concession)",
+      "explanation_vi": "Diễn tả sự tương phản giữa hai trạng thái cùng tồn tại ở một chủ thể: tuy có đặc điểm hoặc hạn chế ở vế trước nhưng vẫn đạt được điều ở vế sau.",
+      "explanation_en": "Expresses a contrast between two coexisting facts about the same subject: despite the first condition, the second still holds.",
+      "usage_notes_vi": "Khác với 〜ながら chỉ hai hành động đồng thời ở N4, thêm も tạo sắc thái nhượng bộ rõ ràng và trang nhã.",
+      "usage_notes_en": "Unlike N4 〜ながら for simultaneous actions, adding も gives a clear, refined concessive nuance.",
+      "examples": [
+        {
+          "sentence": "この部屋は狭いながらも、日当たりが良くて快適だ。",
+          "reading": "この へやは せまいながらも、ひあたりが よくて かいてきだ。",
+          "meaning_vi": "Căn phòng này tuy nhỏ nhưng có nắng chiếu tốt và rất dễ chịu.",
+          "meaning_en": "Although this room is small, it gets good sunlight and is comfortable."
+        },
+        {
+          "sentence": "体に悪いと知りながらも、つい夜更かしをしてしまう。",
+          "reading": "からだに わるいと しりながらも、つい よふかしを してしまう。",
+          "meaning_vi": "Tuy biết là có hại cho sức khỏe nhưng tôi vẫn cứ lỡ thức khuya.",
+          "meaning_en": "Even while knowing it is bad for my health, I end up staying up late."
+        },
+        {
+          "sentence": "残念ながらも、今回の企画は延期することになりました。",
+          "reading": "ざんねんながらも、こんかいの きかくは えんきすることに なりました。",
+          "meaning_vi": "Tuy rất đáng tiếc nhưng dự án lần này đành phải tạm hoãn lại.",
+          "meaning_en": "Although it is regrettable, it has been decided to postpone this project."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_dake_atte",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜だけあって",
+      "pattern": "Thể thông thường (Aな + な / N) + だけあって",
+      "summary_vi": "Quả không hổ danh là ~ / Xứng đáng với ~",
+      "summary_en": "As expected of ~ / True to being ~",
+      "explanation_vi": "Bày tỏ sự tán thưởng hoặc đồng tình rằng kết quả xuất sắc ở vế sau hoàn toàn tương xứng với địa vị, kinh nghiệm hay nỗ lực đã nêu ở vế trước.",
+      "explanation_en": "Expresses admiration or agreement that the impressive outcome fully lives up to the status, effort, or reputation mentioned.",
+      "usage_notes_vi": "Chủ yếu dùng để khen ngợi kết quả tích cực; có dạng tương đương là 〜だけのことはある.",
+      "usage_notes_en": "Primarily used to praise positive results; closely related to 〜だけのことはある.",
+      "examples": [
+        {
+          "sentence": "さすが五つ星ホテルだけあって、サービスが素晴らしい。",
+          "reading": "さすが いつつぼし ほてるだけあって、さーびすが すばらしい。",
+          "meaning_vi": "Quả không hổ danh khách sạn năm sao, dịch vụ thật tuyệt vời.",
+          "meaning_en": "True to being a five-star hotel, the service is wonderful."
+        },
+        {
+          "sentence": "彼は長く練習しただけあって、ピアノがとても上手だ。",
+          "reading": "かれは ながく れんしゅうしただけあって、ぴあのが とても じょうずだ。",
+          "meaning_vi": "Quả xứng với thời gian luyện tập lâu dài, anh ấy chơi đàn piano rất giỏi.",
+          "meaning_en": "As expected after practicing for so long, he plays the piano very well."
+        },
+        {
+          "sentence": "人気のお店だけあって、開店前から長い列ができている。",
+          "reading": "にんきの おみせだけあって、かいてんまえから ながい れつが できている。",
+          "meaning_vi": "Đúng là quán ăn nổi tiếng, mới trước giờ mở cửa mà đã có hàng dài xếp chờ.",
+          "meaning_en": "As expected of a popular shop, a long line has formed even before opening."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_dake_de_naku",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜だけでなく",
+      "pattern": "Thể thông thường (Aな + な / N) + だけでなく〜も",
+      "summary_vi": "Không chỉ ~ mà còn ~",
+      "summary_en": "Not only ~ but also ~",
+      "explanation_vi": "Diễn tả phạm vi không dừng lại ở đối tượng hay đặc điểm đầu tiên mà còn mở rộng thêm sang đối tượng thứ hai.",
+      "explanation_en": "Shows that a statement is not limited to the first item or quality, extending to another as well.",
+      "usage_notes_vi": "Thường dùng trong cả văn nói lẫn văn viết; lịch sự có thể nói 〜だけではなく.",
+      "usage_notes_en": "Common in both spoken and written Japanese; can also appear as 〜だけではなく.",
+      "examples": [
+        {
+          "sentence": "このアプリは単語だけでなく、文法も学べます。",
+          "reading": "この あぷりは たんごだけでなく、ぶんぽうも まなべます。",
+          "meaning_vi": "Ứng dụng này không chỉ học được từ vựng mà còn học được cả ngữ pháp.",
+          "meaning_en": "With this app, you can study not only vocabulary, but also grammar."
+        },
+        {
+          "sentence": "彼は頭がいいだけでなく、スポーツも得意だ。",
+          "reading": "かれは あたまがいいだけでなく、すぽーつも とくいだ。",
+          "meaning_vi": "Anh ấy không chỉ thông minh mà còn giỏi cả thể thao.",
+          "meaning_en": "He is not only smart, but also good at sports."
+        },
+        {
+          "sentence": "週末は休むだけでなく、来週の準備もしておきたい。",
+          "reading": "しゅうまつは やすむだけでなく、らいしゅうの じゅんびも しておきたい。",
+          "meaning_vi": "Cuối tuần tôi không chỉ muốn nghỉ ngơi mà còn muốn chuẩn bị sẵn cho tuần tới.",
+          "meaning_en": "On the weekend, I want not only to rest, but also to prepare for next week."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_kagiri",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜かぎり",
+      "pattern": "V(từ điển / ている / ない) / Aい / Aな + な / N の + かぎり(は)",
+      "summary_vi": "Chừng nào còn ~ / Trong phạm vi ~",
+      "summary_en": "As long as ~ / To the extent of ~",
+      "explanation_vi": "Đặt giới hạn điều kiện hoặc phạm vi tri thức: chừng nào trạng thái ở vế trước còn tiếp tục thì vế sau vẫn đúng, hoặc giới hạn trong phạm vi người nói biết/nhìn thấy.",
+      "explanation_en": "Sets a conditional boundary or limit of knowledge: as long as a condition holds, or as far as the speaker knows or can see.",
+      "usage_notes_vi": "Rất hay dùng trong các cụm cố định như 私が知るかぎり (trong phạm vi tôi biết), できるかぎり (hết sức có thể).",
+      "usage_notes_en": "Frequently appears in fixed phrases like 私が知るかぎり (as far as I know) and できるかぎり (as much as possible).",
+      "examples": [
+        {
+          "sentence": "私が知るかぎり、彼は一度も遅刻したことがない。",
+          "reading": "わたしが しるかぎり、かれは いちども ちこくしたことがない。",
+          "meaning_vi": "Trong phạm vi tôi biết, anh ấy chưa từng đi muộn lần nào.",
+          "meaning_en": "As far as I know, he has never been late even once."
+        },
+        {
+          "sentence": "体が元気なかぎり、この仕事を続けたいと思っています。",
+          "reading": "からだが げんきなかぎり、この しごとを つづけたいと おもっています。",
+          "meaning_vi": "Chừng nào cơ thể còn khỏe mạnh, tôi vẫn muốn tiếp tục công việc này.",
+          "meaning_en": "As long as I stay healthy, I want to continue this work."
+        },
+        {
+          "sentence": "できるかぎり早くお返事いたします。",
+          "reading": "できるかぎり はやく おへんじいたします。",
+          "meaning_vi": "Tôi sẽ hồi âm sớm nhất trong khả năng có thể.",
+          "meaning_en": "I will reply as soon as I possibly can."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_kiri",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜きり",
+      "pattern": "V(thể た) + きり / N + きり",
+      "summary_vi": "Kể từ sau khi ~ thì mãi không ~ / Chỉ còn duy nhất ~",
+      "summary_en": "Since doing ~ (nothing further happened) / Only ~",
+      "explanation_vi": "Khi đi với động từ thể た, diễn tả kể từ lần cuối xảy ra hành động đó đến nay không có diễn biến nào tiếp theo. Khi đi với danh từ/số lượng, mang nghĩa chỉ có bấy nhiêu.",
+      "explanation_en": "With V-ta, indicates nothing else has happened since that last event. With nouns or numbers, means 'only that much'.",
+      "usage_notes_vi": "Trong hội thoại thường phát âm nhấn mạnh thành 〜っきり (ví dụ: 二人っきり - chỉ có hai người).",
+      "usage_notes_en": "Often pronounced 〜っきり in speech (e.g., 二人っきり, just the two of us).",
+      "examples": [
+        {
+          "sentence": "彼とは卒業式の日に会ったきり、一度も連絡していない。",
+          "reading": "かれとは そつぎょうしきの ひに あったきり、いちども れんらくしていない。",
+          "meaning_vi": "Kể từ sau khi gặp anh ấy vào ngày lễ tốt nghiệp, tôi chưa liên lạc lại lần nào.",
+          "meaning_en": "Since meeting him on graduation day, I have not been in touch once."
+        },
+        {
+          "sentence": "母は出かけたきり、まだ帰ってこない。",
+          "reading": "ははは でかけたきり、まだ かえってこない。",
+          "meaning_vi": "Mẹ đi ra ngoài từ lúc đó đến giờ vẫn chưa thấy về.",
+          "meaning_en": "My mother went out and still has not come back."
+        },
+        {
+          "sentence": "今日は二人きりでゆっくり話しましょう。",
+          "reading": "きょうは ふたりきりで ゆっくり はなしましょう。",
+          "meaning_vi": "Hôm nay chúng ta hãy chỉ có hai người ngồi trò chuyện thong thả nhé.",
+          "meaning_en": "Let's have a quiet talk just the two of us today."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_kurai_gurai",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜くらい / 〜ぐらい",
+      "pattern": "Thể thông thường / N + くらい / ぐらい",
+      "summary_vi": "Đến mức ~ / Ít nhất cỡ ~ (đánh giá mức độ nhẹ)",
+      "summary_en": "To the extent that ~ / At least ~ (minimizing degree)",
+      "explanation_vi": "Ngoài nghĩa ước lượng số lượng ở sơ cấp, ở N3 〜くらい diễn tả mức độ bằng cách nêu một ví dụ cực điểm, hoặc hàm ý mức tối thiểu rất đơn giản ai cũng làm được.",
+      "explanation_en": "Beyond basic approximation, at N3 〜くらい expresses degree through vivid comparison or indicates a trivial minimum anyone can manage.",
+      "usage_notes_vi": "Khi nêu mức tối thiểu (ví dụ: 名前くらい書ける), thường đi kèm sắc thái nhấn mạnh điều đó rất dễ.",
+      "usage_notes_en": "When expressing a trivial minimum (e.g., 名前くらい書ける), it implies the task is very basic.",
+      "examples": [
+        {
+          "sentence": "昨日は歩けないくらい疲れていた。",
+          "reading": "きのうは あるけないくらい つかれていた。",
+          "meaning_vi": "Hôm qua tôi mệt đến mức không đi nổi nữa.",
+          "meaning_en": "Yesterday I was so tired that I could barely walk."
+        },
+        {
+          "sentence": "自分の部屋くらい、自分で片付けなさい。",
+          "reading": "じぶんの へやくらい、じぶんで かたづけなさい。",
+          "meaning_vi": "Ít nhất thì phòng của mình phải tự dọn dẹp đi chứ.",
+          "meaning_en": "At least tidy up your own room by yourself."
+        },
+        {
+          "sentence": "涙が出るくらい、その映画は感動的だった。",
+          "reading": "なみだが でるくらい、その えいがは かんどうてきだった。",
+          "meaning_vi": "Bộ phim đó cảm động đến mức muốn rơi nước mắt.",
+          "meaning_en": "That movie was so moving that it brought tears to my eyes."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_hodo_extent",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜ほど (Mức độ cực đại)",
+      "pattern": "V(từ điển / ない) / Aい / N + ほど",
+      "summary_vi": "Đến mức ~ (nhấn mạnh mức độ rất cao)",
+      "summary_en": "So much that ~ / To the extent of ~",
+      "explanation_vi": "Dùng một hình ảnh so sánh hoặc kết quả ấn tượng ở vế trước để nhấn mạnh mức độ rất cao của trạng thái ở vế sau.",
+      "explanation_en": "Uses a vivid example or consequence to emphasize the high degree of the state described in the main clause.",
+      "usage_notes_vi": "Thường trang trọng hơn và nhấn mạnh mức độ cao hơn so với 〜くらい.",
+      "usage_notes_en": "Generally slightly more formal and emphatic regarding high degree than 〜くらい.",
+      "examples": [
+        {
+          "sentence": "飛び上がるほど嬉しい知らせが届いた。",
+          "reading": "とびあがるほど うれしい しらせが とどいた。",
+          "meaning_vi": "Một tin vui đến mức muốn nhảy cẫng lên vừa tới.",
+          "meaning_en": "News arrived that made me happy enough to jump for joy."
+        },
+        {
+          "sentence": "言葉では表せないほど感謝しています。",
+          "reading": "ことばでは あらわせないほど かんしゃしています。",
+          "meaning_vi": "Tôi biết ơn đến mức không lời nào diễn tả hết được.",
+          "meaning_en": "I am grateful beyond what words can express."
+        },
+        {
+          "sentence": "その日は息が白くなるほど寒かった。",
+          "reading": "その ひは いきが しろくなるほど さむかった。",
+          "meaning_vi": "Hôm đó trời lạnh đến mức hơi thở hóa thành khói trắng.",
+          "meaning_en": "That day was so cold that my breath turned white."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_sae",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜さえ",
+      "pattern": "N (+ trợ từ) + さえ / V(thể て) + さえ",
+      "summary_vi": "Ngay cả ~ cũng ~ (ví dụ cực đoan)",
+      "summary_en": "Even ~ (extreme example)",
+      "explanation_vi": "Đưa ra một ví dụ cực đoan hoặc cơ bản nhất để nhấn mạnh rằng ngay cả trường hợp đó còn như vậy thì những trường hợp khác đương nhiên cũng thế.",
+      "explanation_en": "Highlights an extreme or most basic example to imply that everything else is naturally even more so.",
+      "usage_notes_vi": "Thay thế trực tiếp trợ từ は, が, を; các trợ từ khác như に, で, から đứng trước さえ (ví dụ: でさえ).",
+      "usage_notes_en": "Replaces は, が, and を directly; other particles like に, で, and から precede さえ (e.g., でさえ).",
+      "examples": [
+        {
+          "sentence": "忙しすぎて、昼ご飯を食べる時間さえない。",
+          "reading": "いそがしすぎて、ひるごはんを たべる じかんさえない。",
+          "meaning_vi": "Bận rộn quá mức đến nỗi ngay cả thời gian ăn trưa cũng không có.",
+          "meaning_en": "I am so busy that I do not even have time to eat lunch."
+        },
+        {
+          "sentence": "その問題は大人でさえ解くのが難しい。",
+          "reading": "その もんだいは おとなでさえ とくのが むずかしい。",
+          "meaning_vi": "Bài toán đó ngay cả người lớn cũng thấy khó giải.",
+          "meaning_en": "Even adults find that problem difficult to solve."
+        },
+        {
+          "sentence": "彼女は自分の名前さえ漢字で書けるようになった。",
+          "reading": "かのじょは じぶんの なまえさえ かんじで かけるように なった。",
+          "meaning_vi": "Cô ấy đã có thể viết ngay cả tên của mình bằng chữ Hán rồi.",
+          "meaning_en": "She has become able to write even her own name in Kanji."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_koso",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜こそ",
+      "pattern": "N + こそ / V(thể て) + こそ / 〜からこそ",
+      "summary_vi": "Chính ~ mới là ~ (nhấn mạnh đặc biệt)",
+      "summary_en": "Precisely ~ / Especially ~ (strong emphasis)",
+      "explanation_vi": "Nhấn mạnh mạnh mẽ vào một đối tượng, thời điểm hoặc lý do duy nhất nổi bật hơn tất cả các khả năng khác.",
+      "explanation_en": "Places strong, exclusive emphasis on a particular person, time, or reason above all others.",
+      "usage_notes_vi": "Thường gặp trong các cụm cố định như こちらこそ (chính tôi mới phải...), 〜からこそ (chính bởi vì...).",
+      "usage_notes_en": "Commonly found in expressions like こちらこそ (likewise, it is I who...) and 〜からこそ (precisely because...).",
+      "examples": [
+        {
+          "sentence": "今年こそ、日本語能力試験に合格したい。",
+          "reading": "ことしこそ、にほんごのうりょくしけんに ごうかくしたい。",
+          "meaning_vi": "Chính năm nay tôi nhất định muốn đỗ kỳ thi năng lực tiếng Nhật.",
+          "meaning_en": "This year for sure, I want to pass the JLPT."
+        },
+        {
+          "sentence": "難しいからこそ、挑戦する価値がある。",
+          "reading": "むずかしいからこそ、ちょうせんする かちが ある。",
+          "meaning_vi": "Chính vì khó khăn nên mới đáng để thử thách.",
+          "meaning_en": "Precisely because it is difficult, it is worth challenging."
+        },
+        {
+          "sentence": "いつも助けてくれてありがとう。いいえ、こちらこそ感謝しています。",
+          "reading": "いつも たすけてくれて ありがとう。いいえ、こちらこそ かんしゃしています。",
+          "meaning_vi": "Cảm ơn bạn luôn giúp đỡ mình. Không đâu, chính mình mới là người biết ơn bạn.",
+          "meaning_en": "Thank you for always helping me. No, it is I who am grateful."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_nanka_nante",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜なんか / 〜なんて",
+      "pattern": "N + なんか / Thể thông thường / N + なんて",
+      "summary_vi": "Cỡ như ~ / Chuyện như ~ (bất ngờ, khiêm tốn hoặc coi nhẹ)",
+      "summary_en": "Things like ~ / Such a thing as ~",
+      "explanation_vi": "Dùng trong hội thoại để nêu ví dụ nhẹ nhàng, bày tỏ sự bất ngờ trước một sự việc khó tin, hoặc tự khiêm tốn/hạ thấp giá trị của đối tượng.",
+      "explanation_en": "Used in speech to give casual examples, express surprise at an unexpected fact, or downplay/humble something.",
+      "usage_notes_vi": "〜なんて có thể đứng sau cả mệnh đề trích dẫn (ví dụ: 優勝できるなんて思わなかった).",
+      "usage_notes_en": "〜なんて can follow entire clauses (e.g., 優勝できるなんて思わなかった).",
+      "examples": [
+        {
+          "sentence": "私なんかまだまだ勉強が足りません。",
+          "reading": "わたしなんか まだまだ べんきょうが たりません。",
+          "meaning_vi": "Cỡ như tôi thì học hành vẫn còn kém lắm.",
+          "meaning_en": "Someone like me still has a long way to go in studying."
+        },
+        {
+          "sentence": "こんな所で高校の友達に会えるなんて思わなかった。",
+          "reading": "こんな ところで こうこうの ともだちに あえるなんて おもわなかった。",
+          "meaning_vi": "Tôi chẳng ngờ lại có thể gặp bạn cấp ba ở một nơi thế này.",
+          "meaning_en": "I never imagined I would meet a high school friend in a place like this."
+        },
+        {
+          "sentence": "休みの日は映画なんかを見て過ごします。",
+          "reading": "やすみの ひは えいがなんかを みて すごします。",
+          "meaning_vi": "Ngày nghỉ tôi thường xem phim hay làm mấy việc nhẹ nhàng đại loại thế.",
+          "meaning_en": "On days off, I spend time watching movies and things like that."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_demo_example",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜でも (Gợi ý ví dụ nhẹ nhàng)",
+      "pattern": "N (+ trợ từ) + でも",
+      "summary_vi": "Chẳng hạn như ~ nhé / Ví dụ như ~",
+      "summary_en": "Something like ~ / How about ~ (casual suggestion)",
+      "explanation_vi": "Nêu ra một ví dụ tiêu biểu một cách nhẹ nhàng, không ép buộc khi rủ rê, đề xuất hoặc đưa ra lựa chọn tham khảo.",
+      "explanation_en": "Offers one representative example lightly without pressure when making an invitation or suggestion.",
+      "usage_notes_vi": "Khác với 〜でも mang nghĩa 'ngay cả', cách dùng này thường đi cùng thể rủ rê 〜ませんか, 〜ましょう hoặc 〜たらどうですか.",
+      "usage_notes_en": "Unlike 〜でも meaning 'even', this usage usually pairs with suggestions like 〜ませんか or 〜ましょう.",
+      "examples": [
+        {
+          "sentence": "少し疲れたから、コーヒーでも飲みませんか。",
+          "reading": "すこし つかれたから、こーひーでも のみませんか。",
+          "meaning_vi": "Hơi mệt rồi, chúng ta uống chút cà phê hay gì đó nhé?",
+          "meaning_en": "Since we are a bit tired, how about grabbing some coffee or something?"
+        },
+        {
+          "sentence": "週末は近くの温泉にでも行こうと思っている。",
+          "reading": "しゅうまつは ちかくの おんせんにでも いこうと おもっている。",
+          "meaning_vi": "Cuối tuần tôi định đi suối nước nóng gần đây hay chỗ nào đó.",
+          "meaning_en": "I am thinking of going to a nearby hot spring or somewhere this weekend."
+        },
+        {
+          "sentence": "暇なときに、この小説でも読んでみてください。",
+          "reading": "ひまな ときに、この しょうせつでも よんでみてください。",
+          "meaning_vi": "Lúc nào rảnh bạn thử đọc cuốn tiểu thuyết này xem sao nhé.",
+          "meaning_en": "When you have free time, try reading this novel or something."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_to_shite",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜として",
+      "pattern": "N + として / としては / としての + N",
+      "summary_vi": "Với tư cách là ~ / Như là ~",
+      "summary_en": "As ~ / In the capacity of ~",
+      "explanation_vi": "Xác định rõ lập trường, vai trò, tư cách, nghề nghiệp hoặc danh nghĩa của đối tượng trong câu.",
+      "explanation_en": "Specifies the role, capacity, status, or standpoint of a person or thing.",
+      "usage_notes_vi": "Dạng 〜としては dùng để nêu quan điểm cá nhân theo cương vị nào đó; dạng 〜としての + N bổ nghĩa cho danh từ.",
+      "usage_notes_en": "Use 〜としては to state a personal viewpoint from that role, and 〜としての + N to modify a noun.",
+      "examples": [
+        {
+          "sentence": "彼は留学生として日本へやって来た。",
+          "reading": "かれは りゅうがくせいとして にほんへ やってきた。",
+          "meaning_vi": "Anh ấy đến Nhật Bản với tư cách là du học sinh.",
+          "meaning_en": "He came to Japan as an exchange student."
+        },
+        {
+          "sentence": "京都は観光地として世界中で知られている。",
+          "reading": "きょうとは かんこうちとして せかいじゅうで しられている。",
+          "meaning_vi": "Kyoto được biết đến khắp thế giới như một điểm du lịch.",
+          "meaning_en": "Kyoto is known around the world as a tourist destination."
+        },
+        {
+          "sentence": "私としては、もう少し時間をかけて検討したい。",
+          "reading": "わたしとしては、もうすこし じかんを かけて けんとうしたい。",
+          "meaning_vi": "Về phía cá nhân tôi, tôi muốn dành thêm chút thời gian để xem xét.",
+          "meaning_en": "For my part, I would like to spend a bit more time considering it."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_ni_totte",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜にとって",
+      "pattern": "N + にとって(は / も) / にとっての + N",
+      "summary_vi": "Đối với ~ (theo lập trường, đánh giá của ~)",
+      "summary_en": "For ~ / To ~ (from the perspective of ~)",
+      "explanation_vi": "Nêu đối tượng mà từ góc nhìn hay hoàn cảnh của họ, sự việc phía sau mang một giá trị hoặc ý nghĩa đánh giá nhất định.",
+      "explanation_en": "Marks the person or group from whose standpoint the following evaluation or significance holds true.",
+      "usage_notes_vi": "Vế sau thường là tính từ hoặc cụm đánh giá như 大切だ, 難しい, 必要だ, いい経験だ.",
+      "usage_notes_en": "Typically followed by evaluative predicates such as 大切だ, 難しい, 必要だ, or いい経験だ.",
+      "examples": [
+        {
+          "sentence": "私にとって、家族が一番大切な存在です。",
+          "reading": "わたしにとって、かぞくが いちばん たいせつな そんざいです。",
+          "meaning_vi": "Đối với tôi, gia đình là điều quan trọng nhất.",
+          "meaning_en": "To me, family is the most important thing."
+        },
+        {
+          "sentence": "外国人にとって、敬語を使い分けるのは簡単ではない。",
+          "reading": "がいこくじんにとって、けいごを つかいわけるのは かんたんではない。",
+          "meaning_vi": "Đối với người nước ngoài, việc phân biệt sử dụng kính ngữ không hề đơn giản.",
+          "meaning_en": "For foreigners, using honorific language appropriately is not easy."
+        },
+        {
+          "sentence": "この失敗はチームにとって貴重な経験になった。",
+          "reading": "この しっぱいは ちーむにとって きちょうな けいけんに なった。",
+          "meaning_vi": "Thất bại này đã trở thành kinh nghiệm quý giá đối với cả nhóm.",
+          "meaning_en": "This failure became a valuable experience for the team."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_ni_kanshite",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜に関して",
+      "pattern": "N + に関して(は / も) / に関する + N",
+      "summary_vi": "Liên quan đến ~ / Về vấn đề ~ (trang trọng)",
+      "summary_en": "Regarding ~ / Concerning ~ (formal)",
+      "explanation_vi": "Nêu chủ đề hoặc phạm vi liên quan rộng hơn so với 〜について, thường dùng trong bài viết học thuật, thông báo, kinh doanh và báo chí.",
+      "explanation_en": "Introduces a broader topic or related field than 〜について; frequently used in academic, business, and formal notices.",
+      "usage_notes_vi": "Khi bổ nghĩa cho danh từ phía sau, chuyển thành 〜に関する + N (ví dụ: 環境に関する資料).",
+      "usage_notes_en": "Before a noun, use 〜に関する + N (e.g., 環境に関する資料).",
+      "examples": [
+        {
+          "sentence": "新しい規則に関して、何か質問はありますか。",
+          "reading": "あたらしい きそくに かんして、なにか しつもんは ありますか。",
+          "meaning_vi": "Liên quan đến quy định mới, mọi người có câu hỏi nào không?",
+          "meaning_en": "Are there any questions regarding the new rules?"
+        },
+        {
+          "sentence": "日本の歴史に関する本を何冊か読んだ。",
+          "reading": "にほんの れきしに かんする ほんを なんさつか よんだ。",
+          "meaning_vi": "Tôi đã đọc vài cuốn sách liên quan đến lịch sử Nhật Bản.",
+          "meaning_en": "I read several books concerning Japanese history."
+        },
+        {
+          "sentence": "この件に関しては、担当者から改めてご連絡いたします。",
+          "reading": "この けんに かんしては、たんとうしゃから あらためて ごれんらくいたします。",
+          "meaning_vi": "Về vấn đề này, người phụ trách sẽ liên hệ lại với quý vị sau.",
+          "meaning_en": "Regarding this matter, the person in charge will contact you again."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_ni_kurabete",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜に比べて",
+      "pattern": "N + に比べて / に比べ",
+      "summary_vi": "So với ~",
+      "summary_en": "Compared to ~ / In comparison with ~",
+      "explanation_vi": "Dùng để so sánh rõ ràng sự khác biệt về mức độ, tính chất hoặc số lượng giữa hai đối tượng hoặc hai thời điểm.",
+      "explanation_en": "Explicitly compares differences in degree, quality, or quantity between two items or periods.",
+      "usage_notes_vi": "Trong văn viết trang trọng có thể lược て thành 〜に比べ.",
+      "usage_notes_en": "In formal writing, て can be omitted to form 〜に比べ.",
+      "examples": [
+        {
+          "sentence": "去年に比べて、今年の夏はずっと涼しい。",
+          "reading": "きょねんに くらべて、ことしの なつは ずっと すずしい。",
+          "meaning_vi": "So với năm ngoái, mùa hè năm nay mát mẻ hơn nhiều.",
+          "meaning_en": "Compared to last year, this summer is much cooler."
+        },
+        {
+          "sentence": "兄に比べて、弟のほうが背が高い。",
+          "reading": "あにに くらべて、おとうとのほうが せが たかい。",
+          "meaning_vi": "So với anh trai thì em trai cao hơn.",
+          "meaning_en": "Compared to his older brother, the younger brother is taller."
+        },
+        {
+          "sentence": "十年前と比べ、スマートフォンの性能は大きく進歩した。",
+          "reading": "じゅうねんまえと くらべ、すまーとふぉんの せいのうは おおきく しんぽした。",
+          "meaning_vi": "So với mười năm trước, hiệu năng điện thoại thông minh đã tiến bộ vượt bậc.",
+          "meaning_en": "Compared with ten years ago, smartphone performance has advanced greatly."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_ni_kawatte",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜にかわって",
+      "pattern": "N + にかわって / にかわり",
+      "summary_vi": "Thay mặt cho ~ / Thay thế vị trí của ~",
+      "summary_en": "On behalf of ~ / Replacing ~",
+      "explanation_vi": "Diễn tả một người đảm nhận vai trò thay mặt người khác, hoặc một sự vật mới dần thay thế vai trò vốn có của sự vật cũ.",
+      "explanation_en": "Indicates acting on behalf of someone else, or a new thing replacing an older one in its role.",
+      "usage_notes_vi": "Khác với 〜のかわりに (dùng rộng rãi cả bù trừ), 〜にかわって chuyên dùng cho đại diện hoặc sự thay thế chính thức.",
+      "usage_notes_en": "Unlike 〜のかわりに, 〜にかわって focuses specifically on representing someone or formally replacing something.",
+      "examples": [
+        {
+          "sentence": "部長にかわって、私が本日の会議を進行します。",
+          "reading": "ぶちょうに かわって、わたしが ほんじつの かいぎを しんこうします。",
+          "meaning_vi": "Thay mặt trưởng phòng, hôm nay tôi sẽ điều hành cuộc họp.",
+          "meaning_en": "On behalf of the department manager, I will lead today's meeting."
+        },
+        {
+          "sentence": "手紙にかわって、メールで連絡する人が増えた。",
+          "reading": "てがみに かわって、めーるで れんらくする ひとが ふえた。",
+          "meaning_vi": "Thay cho thư tay, số người liên lạc qua email ngày càng tăng.",
+          "meaning_en": "Replacing letters, more people now communicate by email."
+        },
+        {
+          "sentence": "病気の鈴木選手にかわり、新人の選手が試合に出た。",
+          "reading": "びょうきの すずきせんしゅに かわり、しんじんの せんしゅが しあいに でた。",
+          "meaning_vi": "Thay cho vận động viên Suzuki bị ốm, một cầu thủ mới đã ra sân thi đấu.",
+          "meaning_en": "Replacing the ill player Suzuki, a rookie entered the game."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_ni_kagitte",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜にかぎって",
+      "pattern": "N + にかぎって",
+      "summary_vi": "Đúng riêng lúc ~ thì lại (xui xẻo) / Riêng ~ thì chắc chắn không",
+      "summary_en": "Of all times, specifically when ~ / Of all people, ~ would never",
+      "explanation_vi": "Có hai sắc thái chính: phàn nàn rằng chuyện không may lại cứ nhằm đúng lúc nhất định mới xảy ra, hoặc khẳng định niềm tin rằng riêng người nào đó chắc chắn không làm chuyện xấu.",
+      "explanation_en": "Has two main uses: complaining that misfortune strikes at the worst specific moment, or asserting trust that a specific person would never do something bad.",
+      "usage_notes_vi": "Khi chỉ sự tin tưởng vào ai đó, vế sau thường là phủ định mạnh (〜はずがない, 〜ない).",
+      "usage_notes_en": "When expressing trust in someone, the predicate is usually a strong negative such as 〜はずがない.",
+      "examples": [
+        {
+          "sentence": "傘を持っていない日にかぎって、急に雨が降る。",
+          "reading": "かさを もっていない ひにかぎって、きゅうに あめが ふる。",
+          "meaning_vi": "Cứ đúng hôm không mang ô thì trời lại đột nhiên đổ mưa.",
+          "meaning_en": "Of all days, it suddenly rains on the very day I do not have an umbrella."
+        },
+        {
+          "sentence": "急いでいるときにかぎって、信号が全部赤になる。",
+          "reading": "いそいでいる ときにかぎって、しんごうが ぜんぶ あかに なる。",
+          "meaning_vi": "Cứ nhằm đúng lúc đang vội thì đèn giao thông nào cũng chuyển đỏ.",
+          "meaning_en": "Of all times, every traffic light turns red right when I am in a hurry."
+        },
+        {
+          "sentence": "真面目な彼女にかぎって、そんなミスをするはずがない。",
+          "reading": "まじめな かのじょにかぎって、そんな みすを するはずがない。",
+          "meaning_vi": "Riêng cô ấy vốn cẩn thận như vậy thì không đời nào mắc lỗi đó được.",
+          "meaning_en": "Someone as diligent as her would never make such a mistake."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_wo_chuushin_ni",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜を中心に",
+      "pattern": "N + を中心に(して) / を中心とした + N",
+      "summary_vi": "Lấy ~ làm trung tâm / Tập trung chủ yếu vào ~",
+      "summary_en": "Centered around ~ / Focusing mainly on ~",
+      "explanation_vi": "Diễn tả một đối tượng, địa điểm, nhóm người hoặc chủ đề đóng vai trò trọng tâm trong một hoạt động hay hiện tượng.",
+      "explanation_en": "Indicates that a person, place, group, or topic serves as the central focus of an activity or trend.",
+      "usage_notes_vi": "Dạng 〜を中心として thường dùng trong văn viết trang trọng hơn so với 〜を中心に.",
+      "usage_notes_en": "The fuller form 〜を中心として is slightly more formal in written Japanese.",
+      "examples": [
+        {
+          "sentence": "このカフェは若い女性を中心に人気がある。",
+          "reading": "この かふぇは わかい じょせいを ちゅうしんに にんきが ある。",
+          "meaning_vi": "Quán cà phê này rất được ưa chuộng, tập trung chủ yếu ở các bạn nữ trẻ.",
+          "meaning_en": "This cafe is popular mainly among young women."
+        },
+        {
+          "sentence": "今度の授業では、会話練習を中心に勉強します。",
+          "reading": "こんどの じゅぎょうでは、かいわれんしゅうを ちゅうしんに べんきょうします。",
+          "meaning_vi": "Trong buổi học tới, chúng ta sẽ học lấy luyện hội thoại làm trọng tâm.",
+          "meaning_en": "In the upcoming class, we will study with a focus on conversation practice."
+        },
+        {
+          "sentence": "駅を中心に新しい商店街が広がっている。",
+          "reading": "えきを ちゅうしんに あたらしい しょうてんがいが ひろがっている。",
+          "meaning_vi": "Một khu phố mua sắm mới đang mở rộng lấy nhà ga làm trung tâm.",
+          "meaning_en": "A new shopping district spreads out centered around the station."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_wo_tooshite",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜を通して / 〜を通じて",
+      "pattern": "N + を通して / を通じて",
+      "summary_vi": "Thông qua ~ / Xuyên suốt (khoảng thời gian)",
+      "summary_en": "Through ~ / Throughout ~",
+      "explanation_vi": "Có hai nghĩa chính: chỉ phương tiện, con người hoặc trải nghiệm làm cầu nối để đạt điều gì, và chỉ sự việc diễn ra đều đặn xuyên suốt một khoảng thời gian.",
+      "explanation_en": "Expresses either using a person, medium, or experience as a bridge, or something happening continuously throughout a time span.",
+      "usage_notes_vi": "Khi chỉ suốt cả năm hay bốn mùa (一年を通して / 四季を通じて), hai cách nói gần như tương đương nhau.",
+      "usage_notes_en": "When describing an entire time period (一年を通して / 四季を通じて), both forms are largely interchangeable.",
+      "examples": [
+        {
+          "sentence": "共通の趣味を通して、たくさんの友達ができた。",
+          "reading": "きょうつうの しゅみを とおして、たくさんの ともだちが できた。",
+          "meaning_vi": "Thông qua sở thích chung, tôi đã kết thêm được rất nhiều bạn bè.",
+          "meaning_en": "Through our shared hobby, I made many friends."
+        },
+        {
+          "sentence": "沖縄は一年を通じて温暖な気候です。",
+          "reading": "おきなわは いちねんを つうじて おんだんな きこうです。",
+          "meaning_vi": "Okinawa có khí hậu ấm áp xuyên suốt cả năm.",
+          "meaning_en": "Okinawa has a warm climate throughout the year."
+        },
+        {
+          "sentence": "ボランティア活動を通じて、地域の課題を学んだ。",
+          "reading": "ぼらんてぃあ かつどうを つうじて、ちいきの かだいを まなんだ。",
+          "meaning_vi": "Thông qua hoạt động tình nguyện, tôi đã hiểu thêm về các vấn đề địa phương.",
+          "meaning_en": "Through volunteer activities, I learned about local community issues."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_wo_hajime",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜をはじめ",
+      "pattern": "N + をはじめ(として) / をはじめとする + N",
+      "summary_vi": "Trước hết phải kể đến ~ / Tiêu biểu là ~",
+      "summary_en": "Starting with ~ / Including ~ (chief example)",
+      "explanation_vi": "Nêu ra một đối tượng tiêu biểu, quan trọng nhất làm ví dụ đại diện, ngụ ý rằng ngoài đối tượng đó ra còn nhiều đối tượng tương tự khác.",
+      "explanation_en": "Cites the most representative or prominent example first, implying that many other similar items are included.",
+      "usage_notes_vi": "Khác với 〜や〜など ở chỗ 〜をはじめ trang trọng hơn và luôn đặt ví dụ nổi bật nhất lên đầu.",
+      "usage_notes_en": "More formal than 〜や〜など and specifically highlights the foremost example first.",
+      "examples": [
+        {
+          "sentence": "東京をはじめ、日本の大都市では電車がとても発達している。",
+          "reading": "とうきょうを はじめ、にほんの だいとしでは でんしゃが とても はったつしている。",
+          "meaning_vi": "Tiêu biểu là Tokyo, tại các thành phố lớn ở Nhật hệ thống tàu điện rất phát triển.",
+          "meaning_en": "Starting with Tokyo, train systems are highly developed in Japan's major cities."
+        },
+        {
+          "sentence": "社長をはじめ、全社員が新しい方針に賛成した。",
+          "reading": "しゃちょうを はじめ、ぜんしゃいんが あたらしい ほうしんに さんせいした。",
+          "meaning_vi": "Trước hết là giám đốc và toàn thể nhân viên đều tán thành phương châm mới.",
+          "meaning_en": "Starting with the president, all employees agreed with the new policy."
+        },
+        {
+          "sentence": "この博物館には絵画をはじめとする貴重な作品が展示されている。",
+          "reading": "この はくぶつかんには かいがを はじめとする きちょうな さくひんが てんじされている。",
+          "meaning_vi": "Bảo tàng này trưng bày nhiều tác phẩm quý giá, tiêu biểu là hội họa.",
+          "meaning_en": "This museum exhibits valuable works starting with paintings."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_ni_shitagatte",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜にしたがって",
+      "pattern": "V(thể từ điển) / N + にしたがって / にしたがい",
+      "summary_vi": "Cùng với sự thay đổi của ~ thì ~ / Tuân theo ~",
+      "summary_en": "As ~ changes, ~ / In accordance with ~",
+      "explanation_vi": "Diễn tả hai nghĩa: khi vế trước biến đổi dần theo một chiều thì vế sau cũng biến đổi theo tương ứng, hoặc làm việc tuân theo quy tắc, chỉ thị.",
+      "explanation_en": "Has two meanings: one gradual change accompanying another, or acting in accordance with rules or instructions.",
+      "usage_notes_vi": "Trong nghĩa biến đổi tỉ lệ, đi với động từ chỉ sự thay đổi (増える, 近づく, 上がる).",
+      "usage_notes_en": "In the proportional change sense, pairs with change verbs such as 増える, 近づく, or 上がる.",
+      "examples": [
+        {
+          "sentence": "春が近づくにしたがって、少しずつ暖かくなってきた。",
+          "reading": "はるが ちかづくにしたがって、すこしずつ あたたかくなってきた。",
+          "meaning_vi": "Càng gần tới mùa xuân, trời dần dần trở nên ấm áp hơn.",
+          "meaning_en": "As spring approaches, it has gradually become warmer."
+        },
+        {
+          "sentence": "係員の指示にしたがって、落ち着いて避難してください。",
+          "reading": "かかりいんの しじにしたがって、おちついて ひなんしてください。",
+          "meaning_vi": "Hãy bình tĩnh sơ tán tuân theo sự chỉ dẫn của nhân viên phụ trách.",
+          "meaning_en": "Please evacuate calmly in accordance with the staff's instructions."
+        },
+        {
+          "sentence": "山を登るにしたがって、空気が冷たくなった。",
+          "reading": "やまを のぼるにしたがって、くうきが つめたくなった。",
+          "meaning_vi": "Càng leo lên cao trên núi, không khí càng trở nên lạnh hơn.",
+          "meaning_en": "As we climbed higher up the mountain, the air grew colder."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_to_tomo_ni",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜とともに",
+      "pattern": "V(thể từ điển) / N + とともに",
+      "summary_vi": "Cùng với ~ / Đồng thời với sự biến đổi của ~",
+      "summary_en": "Together with ~ / Along with ~",
+      "explanation_vi": "Diễn tả hành động thực hiện cùng ai đó một cách trang trọng, hai đặc điểm cùng tồn tại, hoặc một sự thay đổi kéo theo sự thay đổi khác.",
+      "explanation_en": "Expresses doing something together with someone (formal), two qualities coexisting, or one change occurring alongside another.",
+      "usage_notes_vi": "Khi chỉ sự thay đổi đồng hành, thường dùng trong bài báo và văn thuyết minh (ví dụ: 時代とともに変わる).",
+      "usage_notes_en": "In the accompanying-change sense, frequently used in articles and essays (e.g., 時代とともに変わる).",
+      "examples": [
+        {
+          "sentence": "時代の変化とともに、働き方も多様になってきた。",
+          "reading": "じだいの へんかとともに、はたらきかたも たように なってきた。",
+          "meaning_vi": "Cùng với sự thay đổi của thời đại, cách thức làm việc cũng trở nên đa dạng hơn.",
+          "meaning_en": "Along with the changing times, ways of working have become more diverse."
+        },
+        {
+          "sentence": "試験に合格して、嬉しいとともにほっとした。",
+          "reading": "しけんに ごうかくして、うれしいとともに ほっとした。",
+          "meaning_vi": "Đỗ kỳ thi rồi, tôi vừa vui mừng đồng thời cũng thở phào nhẹ nhõm.",
+          "meaning_en": "Passing the exam made me feel both happy and relieved."
+        },
+        {
+          "sentence": "これからも家族とともに穏やかな毎日を過ごしたい。",
+          "reading": "これからも かぞくとともに おだやかな まいにちを すごしたい。",
+          "meaning_vi": "Từ nay về sau tôi cũng muốn trải qua những ngày bình yên cùng gia đình.",
+          "meaning_en": "I want to continue spending peaceful days together with my family."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_ni_tsuke_te",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜につけて",
+      "pattern": "V(thể từ điển) / N + につけて(は / も)",
+      "summary_vi": "Mỗi khi ~ lại tự nhiên cảm thấy / nhớ đến ~",
+      "summary_en": "Whenever ~ (evokes a natural feeling or memory)",
+      "explanation_vi": "Diễn tả mỗi lần nhìn thấy, nghe thấy hoặc nghĩ tới điều gì đó thì một cảm xúc hay hồi ức lại tự nhiên dâng lên trong lòng.",
+      "explanation_en": "Expresses that every time one sees, hears, or thinks of something, a certain emotion or memory naturally arises.",
+      "usage_notes_vi": "Thường đi với các động từ cảm giác (見る, 聞く, 考える) và cụm cố định 何かにつけて (hễ có chuyện gì là...).",
+      "usage_notes_en": "Often follows sensory verbs (見る, 聞く, 考える) and appears in the idiom 何かにつけて (on every occasion).",
+      "examples": [
+        {
+          "sentence": "この歌を聞くにつけて、故郷の夏を思い出す。",
+          "reading": "この うたを きくにつけて、こきょうの なつを おもいだす。",
+          "meaning_vi": "Mỗi lần nghe bài hát này, tôi lại nhớ về mùa hè ở quê nhà.",
+          "meaning_en": "Whenever I hear this song, I remember summer in my hometown."
+        },
+        {
+          "sentence": "桜の花を見るにつけて、入学した日を懐かしく感じる。",
+          "reading": "さくらの はなを みるにつけて、にゅうがくした ひを なつかしく かんじる。",
+          "meaning_vi": "Mỗi lần ngắm hoa anh đào, tôi lại thấy hoài niệm ngày nhập học.",
+          "meaning_en": "Whenever I see cherry blossoms, I feel nostalgic for my entrance day."
+        },
+        {
+          "sentence": "祖母は何かにつけて私の体調を気遣ってくれる。",
+          "reading": "そぼは なにかにつけて わたしの たいちょうを きづかってくれる。",
+          "meaning_vi": "Bà nội lúc nào có dịp cũng ân cần hỏi han sức khỏe của tôi.",
+          "meaning_en": "My grandmother looks out for my health on every occasion."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_ni_wa",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜には (Để đạt mục đích ~ thì cần ~)",
+      "pattern": "V(thể từ điển) / N + には",
+      "summary_vi": "Để làm ~ thì cần phải ~",
+      "summary_en": "In order to ~, it takes ~ / To do ~, you need ~",
+      "explanation_vi": "Nêu mục đích ở vế trước và chỉ rõ điều kiện, thời gian, chi phí hay phương pháp cần thiết để đạt được mục đích đó ở vế sau.",
+      "explanation_en": "States a goal in the first clause and specifies the requirement, time, cost, or method needed to achieve it.",
+      "usage_notes_vi": "Vế sau thường chứa các biểu hiện cần thiết như 必要だ, 〜なければならない, 〜かかる, 〜がいい.",
+      "usage_notes_en": "The second clause typically contains expressions of necessity or cost like 必要だ, 〜なければならない, or 〜かかる.",
+      "examples": [
+        {
+          "sentence": "外国語を身につけるには、毎日の積み重ねが必要だ。",
+          "reading": "がいこくごを みにつけるには、まいにちの つみかさねが ひつようだ。",
+          "meaning_vi": "Để thành thạo ngoại ngữ, cần phải tích lũy mỗi ngày.",
+          "meaning_en": "To master a foreign language, daily accumulation is necessary."
+        },
+        {
+          "sentence": "ここから空港へ行くには、電車が一番早いです。",
+          "reading": "ここから くうこうへ いくには、でんしゃが いちばん はやいです。",
+          "meaning_vi": "Để đi từ đây ra sân bay thì tàu điện là nhanh nhất.",
+          "meaning_en": "To get to the airport from here, the train is the fastest way."
+        },
+        {
+          "sentence": "この部屋を借りるには、事前の予約がいります。",
+          "reading": "この へやを かりるには、じぜんの よやくが いります。",
+          "meaning_vi": "Để mượn căn phòng này thì cần phải đặt trước.",
+          "meaning_en": "To reserve this room, an advance booking is required."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_no_moto_de",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜のもとで",
+      "pattern": "N + のもとで / のもとに",
+      "summary_vi": "Dưới sự hướng dẫn của ~ / Trong điều kiện ~",
+      "summary_en": "Under the guidance of ~ / Under the condition of ~",
+      "explanation_vi": "Diễn tả một hoạt động diễn ra dưới sự dẫn dắt, ảnh hưởng của một người hay trong một điều kiện, hoàn cảnh nhất định.",
+      "explanation_en": "Indicates that an activity takes place under someone's supervision or influence, or under specific conditions.",
+      "usage_notes_vi": "Dạng 〜のもとで nhấn mạnh môi trường/quá trình kéo dài, còn 〜のもとに thường dùng với hành động nhất thời hoặc điều kiện.",
+      "usage_notes_en": "〜のもとで emphasizes an ongoing environment or mentorship, while 〜のもとに often marks a specific condition.",
+      "examples": [
+        {
+          "sentence": "有名な教授のもとで、三年間研究を続けた。",
+          "reading": "ゆうめいな きょうじゅの もとで、さんねんかん けんきゅうを つづけた。",
+          "meaning_vi": "Tôi đã tiếp tục nghiên cứu suốt ba năm dưới sự hướng dẫn của một giáo sư nổi tiếng.",
+          "meaning_en": "I continued my research for three years under a famous professor."
+        },
+        {
+          "sentence": "厳しいルールのもとで、試合は公平に行われた。",
+          "reading": "きびしい るーるの もとで、しあいは こうへいに おこなわれた。",
+          "meaning_vi": "Dưới những quy định nghiêm ngặt, trận đấu đã diễn ra công bằng.",
+          "meaning_en": "Under strict rules, the match was conducted fairly."
+        },
+        {
+          "sentence": "暖かい家族のもとで、彼は伸び伸びと育った。",
+          "reading": "あたたかい かぞくの もとで、かれは のびのびと そだった。",
+          "meaning_vi": "Trong vòng tay gia đình ấm áp, cậu ấy đã lớn lên thoải mái và tự do.",
+          "meaning_en": "He grew up freely under the care of a warm family."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_ni_kuwaete",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜に加えて",
+      "pattern": "N + に加えて / に加え",
+      "summary_vi": "Thêm vào đó, bên cạnh ~",
+      "summary_en": "In addition to ~ / Besides ~",
+      "explanation_vi": "Bổ sung thêm một yếu tố, tình huống hay đặc điểm cùng chiều (cùng tốt hoặc cùng bất lợi) vào điều đã nêu trước đó.",
+      "explanation_en": "Adds another factor or condition of the same polarity (either additional advantages or compounding difficulties).",
+      "usage_notes_vi": "Thường dùng trong báo chí, thuyết trình và văn viết trang trọng.",
+      "usage_notes_en": "Commonly used in news reports, presentations, and formal writing.",
+      "examples": [
+        {
+          "sentence": "強い風に加えて、激しい雨まで降ってきた。",
+          "reading": "つよい かぜにくわえて、はげしい あめまで ふってきた。",
+          "meaning_vi": "Đã có gió mạnh rồi, thêm vào đó trời còn đổ mưa như trút.",
+          "meaning_en": "In addition to the strong wind, heavy rain also began to fall."
+        },
+        {
+          "sentence": "基本給に加えて、交通費も全額支給される。",
+          "reading": "きほんきゅうにくわえて、こうつうひも ぜんがく しきゅうされる。",
+          "meaning_vi": "Bên cạnh lương cơ bản, chi phí đi lại cũng được chi trả toàn bộ.",
+          "meaning_en": "In addition to base salary, commuting expenses are fully covered."
+        },
+        {
+          "sentence": "豊富な経験に加え、高い語学力も求められている。",
+          "reading": "ほうふな けいけんにくわえ、たかい ごがくりょくも もとめられている。",
+          "meaning_vi": "Thêm vào kinh nghiệm phong phú, năng lực ngoại ngữ cao cũng được yêu cầu.",
+          "meaning_en": "In addition to rich experience, strong language skills are also required."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_ni_chigainai",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜にちがいない",
+      "pattern": "Thể thông thường (Aな / N) + にちがいない",
+      "summary_vi": "Chắc chắn là ~ / Không sai vào đâu được",
+      "summary_en": "Must be ~ / No doubt that ~",
+      "explanation_vi": "Bày tỏ sự suy đoán với mức độ tin chắc rất cao của người nói dựa trên căn cứ, trực giác hoặc dấu hiệu rõ rệt.",
+      "explanation_en": "Expresses the speaker's strong conviction or near-certain deduction based on evidence or intuition.",
+      "usage_notes_vi": "Sau danh từ và tính từ đuôi な nối trực tiếp không thêm だ (ví dụ: 彼の傘にちがいない).",
+      "usage_notes_en": "Attaches directly to nouns and na-adjectives without だ (e.g., 彼の傘にちがいない).",
+      "examples": [
+        {
+          "sentence": "部屋の電気がついているから、彼はもう帰っているにちがいない。",
+          "reading": "へやの でんきが ついているから、かれは もう かえっているにちがいない。",
+          "meaning_vi": "Đèn phòng đang sáng nên chắc chắn anh ấy đã về nhà rồi.",
+          "meaning_en": "Since the room light is on, he must have already come home."
+        },
+        {
+          "sentence": "そんなに毎日練習しているなら、きっと上手になるにちがいない。",
+          "reading": "そんなに まいにち れんしゅうしているなら、きっと じょうずに なるにちがいない。",
+          "meaning_vi": "Nếu luyện tập mỗi ngày như thế thì chắc chắn sẽ giỏi lên thôi.",
+          "meaning_en": "If you practice every day like that, you are bound to become good."
+        },
+        {
+          "sentence": "この手紙を書いたのは山田さんにちがいありません。",
+          "reading": "この てがみを かいたのは やまださんにちがいありません。",
+          "meaning_vi": "Người viết bức thư này chắc chắn là anh Yamada không sai vào đâu được.",
+          "meaning_en": "There is no doubt that Mr. Yamada wrote this letter."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_hazu_ga_nai",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜はずがない",
+      "pattern": "V(từ điển / ない / ている) / Aい / Aな + な / N の + はずがない",
+      "summary_vi": "Không thể nào có chuyện ~ (suy luận phủ định)",
+      "summary_en": "Cannot possibly be ~ / There is no reason to expect ~",
+      "explanation_vi": "Bày tỏ niềm tin chắc chắn rằng một sự việc không thể xảy ra dựa trên căn cứ khách quan, kiến thức hoặc quy luật thông thường.",
+      "explanation_en": "Expresses firm belief that something cannot be true based on objective grounds, knowledge, or common sense.",
+      "usage_notes_vi": "Là dạng phủ định mạnh của 〜はずだ; có thể dùng dạng lịch sự 〜はずがありません.",
+      "usage_notes_en": "Serves as the strong negative counterpart to 〜はずだ; polite form is 〜はずがありません.",
+      "examples": [
+        {
+          "sentence": "鍵を閉めたばかりだから、泥棒が入れるはずがない。",
+          "reading": "かぎを しめたばかりだから、どろぼうが はいれるはずがない。",
+          "meaning_vi": "Tôi vừa mới khóa cửa xong nên không thể nào có trộm vào được.",
+          "meaning_en": "Since I just locked the door, a burglar could not possibly get in."
+        },
+        {
+          "sentence": "彼はまだ日本へ来たばかりだから、そんなに詳しいはずがない。",
+          "reading": "かれは まだ にほんへ きたばかりだから、そんなに くわしいはずがない。",
+          "meaning_vi": "Anh ấy mới đến Nhật thôi nên không thể nào am hiểu tường tận đến thế được.",
+          "meaning_en": "Since he only just arrived in Japan, he cannot possibly know that much detail."
+        },
+        {
+          "sentence": "あんなに丁寧に確認したのだから、間違いがあるはずがありません。",
+          "reading": "あんなに ていねいに かくにんしたのだから、まちがいが あるはずがありません。",
+          "meaning_vi": "Đã kiểm tra cẩn thận đến vậy rồi thì không thể nào có sai sót được.",
+          "meaning_en": "Having checked so carefully, there cannot possibly be any mistake."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_koto_ga_aru_sometimes",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜ことがある (Thỉnh thoảng có lúc ~)",
+      "pattern": "V(thể từ điển / thể ない) + ことがある",
+      "summary_vi": "Thỉnh thoảng có lúc ~",
+      "summary_en": "Sometimes ~ / There are times when ~",
+      "explanation_vi": "Diễn tả một hành động hoặc tình huống không xảy ra thường xuyên nhưng thỉnh thoảng vẫn diễn ra.",
+      "explanation_en": "Expresses that an action or situation does not happen regularly, but occurs on occasion.",
+      "usage_notes_vi": "Phân biệt rõ với V(thể た) + ことがある (đã từng có kinh nghiệm làm gì trong quá khứ ở N4).",
+      "usage_notes_en": "Distinguish clearly from V-ta + ことがある (N4 past life experience).",
+      "examples": [
+        {
+          "sentence": "忙しいときは、朝ご飯を食べないことがあります。",
+          "reading": "いそがしい ときは、あさごはんを たべないことが あります。",
+          "meaning_vi": "Những lúc bận rộn, thỉnh thoảng tôi bỏ bữa sáng.",
+          "meaning_en": "When I am busy, there are times when I skip breakfast."
+        },
+        {
+          "sentence": "休みの日には、図書館で一日中本を読むことがある。",
+          "reading": "やすみの ひには、としょかんで いちにちじゅう ほんを よむことが ある。",
+          "meaning_vi": "Vào ngày nghỉ, thỉnh thoảng tôi ngồi đọc sách cả ngày ở thư viện.",
+          "meaning_en": "On days off, I sometimes spend the whole day reading at the library."
+        },
+        {
+          "sentence": "パソコンを使っていると、急に画面が止まることがある。",
+          "reading": "ぱそこんを つかっていると、きゅうに がめんが とまることが ある。",
+          "meaning_vi": "Khi đang dùng máy tính, thỉnh thoảng màn hình đột nhiên bị đứng.",
+          "meaning_en": "When using the computer, the screen sometimes freezes suddenly."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_gachi",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜がち",
+      "pattern": "V(bỏ ます) / N + がち(だ / な / に)",
+      "summary_vi": "Hay bị ~ / Có khuynh hướng dễ ~ (thường tiêu cực)",
+      "summary_en": "Tend to ~ / Prone to ~ (usually negative)",
+      "explanation_vi": "Diễn tả một xu hướng dễ xảy ra hoặc lặp đi lặp lại nhiều lần, đa phần mang sắc thái tiêu cực hoặc ngoài mong muốn.",
+      "explanation_en": "Expresses a tendency or susceptibility to happen frequently, mostly with an undesirable nuance.",
+      "usage_notes_vi": "Thường đi với các từ như 病気, 留守, 忘れ, 遅れ, 曇り (ví dụ: 曇りがちの天気).",
+      "usage_notes_en": "Frequently pairs with words like 病気, 留守, 忘れ, 遅れ, and 曇り (e.g., 曇りがちの天気).",
+      "examples": [
+        {
+          "sentence": "冬は寒いので、運動不足になりがちだ。",
+          "reading": "ふゆは さむいので、うんどうぶそくに なりがちだ。",
+          "meaning_vi": "Mùa đông trời lạnh nên rất dễ bị thiếu vận động.",
+          "meaning_en": "Because winter is cold, people tend to lack exercise."
+        },
+        {
+          "sentence": "一人暮らしをしていると、野菜が不足しがちになる。",
+          "reading": "ひとりぐらしを していると、やさいが ふそくしがちに なる。",
+          "meaning_vi": "Sống một mình thì rất hay bị thiếu rau xanh trong bữa ăn.",
+          "meaning_en": "When living alone, one tends to fall short on vegetables."
+        },
+        {
+          "sentence": "今週は曇りがちの天気が続いています。",
+          "reading": "こんしゅうは くもりがちの てんきが つづいています。",
+          "meaning_vi": "Tuần này thời tiết cứ hay nhiều mây âm u liên tục.",
+          "meaning_en": "Overcast weather has been continuing this week."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_gimi",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜ぎみ",
+      "pattern": "V(bỏ ます) / N + ぎみ(だ / な / に)",
+      "summary_vi": "Hơi có vẻ ~ / Có chút dấu hiệu ~",
+      "summary_en": "Slightly ~ / Showing signs of ~",
+      "explanation_vi": "Diễn tả cảm giác bắt đầu xuất hiện một chút triệu chứng, trạng thái hoặc xu hướng nào đó (thường là trạng thái cơ thể hay tình huống hơi bất lợi).",
+      "explanation_en": "Indicates a slight touch or early signs of a state or trend, often relating to physical condition or a mild problem.",
+      "usage_notes_vi": "So với 〜がち (xu hướng lặp lại thường xuyên), 〜ぎみ chỉ trạng thái nhẹ đang diễn ra ở thời điểm hiện tại.",
+      "usage_notes_en": "Unlike 〜がち (recurring tendency), 〜ぎみ describes a mild current state or symptom.",
+      "examples": [
+        {
+          "sentence": "昨日から少し風邪ぎみなので、早く寝ます。",
+          "reading": "きのうから すこし かぜぎみなので、はやく ねます。",
+          "meaning_vi": "Từ hôm qua tôi hơi có dấu hiệu bị cảm nên tối nay đi ngủ sớm.",
+          "meaning_en": "I have had a slight touch of a cold since yesterday, so I will go to bed early."
+        },
+        {
+          "sentence": "最近残業が多くて、疲れぎみです。",
+          "reading": "さいきん ざんぎょうが おおくて、つかれぎみです。",
+          "meaning_vi": "Gần đây làm thêm giờ nhiều nên tôi hơi có vẻ mệt mỏi.",
+          "meaning_en": "With lots of overtime lately, I am feeling a bit worn out."
+        },
+        {
+          "sentence": "計画より作業が少し遅れぎみになっている。",
+          "reading": "けいかくより さぎょうが すこし おくれぎみに なっている。",
+          "meaning_vi": "Công việc đang có dấu hiệu hơi chậm hơn kế hoạch một chút.",
+          "meaning_en": "The work is falling slightly behind schedule."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_ppoi",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜っぽい",
+      "pattern": "N / V(bỏ ます) / Aい(bỏ い) + っぽい",
+      "summary_vi": "Trông giống như ~ / Có tính chất ~ / Hay dễ ~",
+      "summary_en": "-ish / Seeming like ~ / Easily ~",
+      "explanation_vi": "Biến đổi từ thành tính từ đuôi い để diễn tả cảm giác giống với đối tượng nào đó, pha sắc màu/mùi vị, hoặc tính cách dễ rơi vào hành động gì.",
+      "explanation_en": "Forms an i-adjective meaning 'resembling ~', 'having a tinge of ~', or 'easily prone to ~'.",
+      "usage_notes_vi": "Chia theo quy tắc tính từ đuôi い (ví dụ: 子供っぽい - trẻ con, 忘れっぽい - hay quên, 怒りっぽい - dễ nổi nóng).",
+      "usage_notes_en": "Conjugates as an i-adjective (e.g., 子供っぽい childish, 忘れっぽい forgetful, 怒りっぽい quick-tempered).",
+      "examples": [
+        {
+          "sentence": "このスープは少し水っぽくて、味が薄い。",
+          "reading": "この すーぷは すこし みずっぽくて、あじが うすい。",
+          "meaning_vi": "Món súp này hơi loãng nước nên vị khá nhạt.",
+          "meaning_en": "This soup is a bit watery and lacks flavor."
+        },
+        {
+          "sentence": "最近忘れっぽくなって、メモが手放せない。",
+          "reading": "さいきん わすれっぽくなって、めもが てばなせない。",
+          "meaning_vi": "Gần đây tôi trở nên hay quên nên không thể rời cuốn sổ ghi chú.",
+          "meaning_en": "I have become forgetful lately, so I cannot be without my notebook."
+        },
+        {
+          "sentence": "彼女は大人っぽい服装がよく似合う。",
+          "reading": "かのじょは おとなっぽい ふくそうが よく にあう。",
+          "meaning_vi": "Cô ấy rất hợp với phong cách ăn mặc chững chạc như người lớn.",
+          "meaning_en": "Mature-looking outfits suit her very well."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_darake",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜だらけ",
+      "pattern": "N + だらけ(だ / の + N)",
+      "summary_vi": "Đầy rẫy ~ / Toàn là ~ (sắc thái tiêu cực, bừa bộn)",
+      "summary_en": "Covered in ~ / Full of ~ (negative or messy nuance)",
+      "explanation_vi": "Diễn tả tình trạng có quá nhiều thứ không mong muốn, vết bẩn hoặc sai sót bám đầy hay rải rác khắp nơi.",
+      "explanation_en": "Describes something covered with or full of undesirable things, dirt, wounds, or errors.",
+      "usage_notes_vi": "Không dùng cho những thứ tích cực như hoa đẹp hay quà tặng; thường đi với 間違い, 泥, ほこり, 傷.",
+      "usage_notes_en": "Not used for pleasant things; typically pairs with 間違い, 泥, ほこり, or 傷.",
+      "examples": [
+        {
+          "sentence": "急いで書いたレポートは間違いだらけだった。",
+          "reading": "いそいで かいた れぽーとは まちがいだらけだった。",
+          "meaning_vi": "Bản báo cáo viết vội đầy rẫy lỗi sai.",
+          "meaning_en": "The report I wrote in a hurry was full of mistakes."
+        },
+        {
+          "sentence": "雨の中でサッカーをして、服が泥だらけになった。",
+          "reading": "あめの なかで さっかーを して、ふくが どろだらけに なった。",
+          "meaning_vi": "Chơi bóng đá dưới mưa nên quần áo lấm lem đầy bùn đất.",
+          "meaning_en": "After playing soccer in the rain, my clothes were covered in mud."
+        },
+        {
+          "sentence": "長い間使っていない部屋はほこりだらけだ。",
+          "reading": "ながいあいだ つかっていない へやは ほこりだらけだ。",
+          "meaning_vi": "Căn phòng lâu ngày không sử dụng phủ đầy bụi bặm.",
+          "meaning_en": "The room that has not been used for a long time is covered in dust."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_muke",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜向け",
+      "pattern": "N + 向け(だ / の + N / に)",
+      "summary_vi": "Dành riêng cho đối tượng ~",
+      "summary_en": "Intended for ~ / Designed for ~",
+      "explanation_vi": "Chỉ rõ sản phẩm, dịch vụ hoặc nội dung được thiết kế có chủ đích nhằm phục vụ riêng cho một nhóm đối tượng cụ thể.",
+      "explanation_en": "Specifies that a product, service, or content was intentionally created to target a specific audience.",
+      "usage_notes_vi": "Phân biệt với 〜向き (tự nhiên phù hợp với đối tượng nào đó, không nhất thiết được tạo ra riêng cho họ).",
+      "usage_notes_en": "Contrast with 〜向き, which means naturally suited for someone regardless of original intent.",
+      "examples": [
+        {
+          "sentence": "これは初心者向けに作られた日本語の教科書です。",
+          "reading": "これは しょしんしゃむけに つくられた にほんごの きょうかしょです。",
+          "meaning_vi": "Đây là sách giáo khoa tiếng Nhật được biên soạn dành riêng cho người mới bắt đầu.",
+          "meaning_en": "This is a Japanese textbook made specifically for beginners."
+        },
+        {
+          "sentence": "この映画は子供向けの内容だが、大人も楽しめる。",
+          "reading": "この えいがは こどもむけの ないようだが、おとなも たのしめる。",
+          "meaning_vi": "Bộ phim này có nội dung dành cho trẻ em nhưng người lớn cũng xem rất thích.",
+          "meaning_en": "This movie is aimed at children, yet adults can enjoy it too."
+        },
+        {
+          "sentence": "駅の近くに一人暮らし向けのマンションが増えている。",
+          "reading": "えきの ちかくに ひとりぐらしむけの まんしょんが ふえている。",
+          "meaning_vi": "Gần nhà ga ngày càng có nhiều chung cư thiết kế dành cho người sống một mình.",
+          "meaning_en": "Apartments designed for single residents are increasing near the station."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_muki",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜向き",
+      "pattern": "N + 向き(だ / の + N / に)",
+      "summary_vi": "Phù hợp với ~ / Hợp với ~",
+      "summary_en": "Suitable for ~ / Well-suited to ~",
+      "explanation_vi": "Đánh giá tính chất vốn có của sự vật là phù hợp và thích hợp với một đối tượng, mùa hoặc mục đích sử dụng nào đó.",
+      "explanation_en": "Evaluates something as naturally suited or appropriate for a certain group, season, or purpose.",
+      "usage_notes_vi": "Dạng phủ định là 〜向きではない hoặc 〜不向きだ (không phù hợp với...).",
+      "usage_notes_en": "Negated as 〜向きではない or 〜不向きだ (unsuitable for...).",
+      "examples": [
+        {
+          "sentence": "この静かな町は子育て向きの環境だと思う。",
+          "reading": "この しずかな まちは こそだてむきの かんきょうだと おもう。",
+          "meaning_vi": "Tôi nghĩ thị trấn yên bình này là môi trường rất phù hợp để nuôi dạy con cái.",
+          "meaning_en": "I think this quiet town is an environment well-suited for raising children."
+        },
+        {
+          "sentence": "この料理は辛すぎるので、小さな子供向きではない。",
+          "reading": "この りょうりは からすぎるので、ちいさな こどもむきではない。",
+          "meaning_vi": "Món ăn này cay quá nên không phù hợp với trẻ nhỏ.",
+          "meaning_en": "This dish is too spicy, so it is not suitable for young children."
+        },
+        {
+          "sentence": "薄くて軽いこの上着は、春先向きだ。",
+          "reading": "うすくて かるい この うわぎは、はるさきむきだ。",
+          "meaning_vi": "Chiếc áo khoác mỏng nhẹ này rất hợp để mặc vào đầu mùa xuân.",
+          "meaning_en": "This thin, light jacket is well-suited for early spring."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_you_ga_nai",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜ようがない",
+      "pattern": "V(bỏ ます) + ようがない",
+      "summary_vi": "Không có cách nào để ~",
+      "summary_en": "There is no way to ~",
+      "explanation_vi": "Diễn tả sự bất lực hoàn toàn vì thiếu phương tiện, thông tin hoặc điều kiện cần thiết nên không có bất kỳ cách nào để thực hiện hành động.",
+      "explanation_en": "Expresses complete inability to perform an action because no method, means, or information is available.",
+      "usage_notes_vi": "Với động từ nhóm III する, đổi thành しようがない (ví dụ: 連絡のしようがない - không có cách nào liên lạc).",
+      "usage_notes_en": "For する verbs, use しようがない (e.g., 連絡のしようがない, no way to get in touch).",
+      "examples": [
+        {
+          "sentence": "住所も電話番号も知らないから、連絡のしようがない。",
+          "reading": "じゅうしょも でんわばんごうも しらないから、れんらくの しようがない。",
+          "meaning_vi": "Vì chẳng biết địa chỉ lẫn số điện thoại nên không có cách nào liên lạc được.",
+          "meaning_en": "Since I know neither the address nor phone number, there is no way to contact them."
+        },
+        {
+          "sentence": "ここまで壊れてしまうと、もう直しようがない。",
+          "reading": "ここまで こわれてしまうと、もう なおしようがない。",
+          "meaning_vi": "Hỏng nặng đến mức này rồi thì không còn cách nào sửa chữa nữa.",
+          "meaning_en": "Once it is broken this badly, there is no way to fix it."
+        },
+        {
+          "sentence": "証拠がないので、本当のことは調べようがない。",
+          "reading": "しょうこが ないので、ほんとうの ことは しらべようがない。",
+          "meaning_vi": "Vì không có bằng chứng nên chẳng có cách nào kiểm chứng sự thật.",
+          "meaning_en": "Without evidence, there is no way to verify the truth."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_osore_ga_aru",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜おそれがある",
+      "pattern": "V(thể từ điển) / N の + おそれがある",
+      "summary_vi": "Có nguy cơ ~ / E rằng sẽ ~",
+      "summary_en": "There is a risk of ~ / In danger of ~",
+      "explanation_vi": "Cảnh báo về khả năng xảy ra một sự việc tiêu cực, nguy hiểm hoặc gây thiệt hại; thường gặp trong bản tin thời tiết, y tế và thông báo chính thức.",
+      "explanation_en": "Warns of the possibility of a negative, dangerous, or damaging event; common in weather alerts, health notices, and news.",
+      "usage_notes_vi": "Không dùng cho kết quả tốt đẹp và hiếm dùng cho chuyện vặt vãnh cá nhân trong giao tiếp hằng ngày.",
+      "usage_notes_en": "Never used for positive outcomes and rarely used for minor everyday personal matters.",
+      "examples": [
+        {
+          "sentence": "台風の影響で、今夜は大雨になるおそれがある。",
+          "reading": "たいふうの えいきょうで、こんやは おおあめに なる おそれが ある。",
+          "meaning_vi": "Do ảnh hưởng của bão, tối nay có nguy cơ xảy ra mưa lớn.",
+          "meaning_en": "Due to the typhoon, there is a risk of heavy rain tonight."
+        },
+        {
+          "sentence": "このまま対策をとらなければ、被害が広がるおそれがある。",
+          "reading": "このまま たいさくを とらなければ、ひがいが ひろがる おそれが ある。",
+          "meaning_vi": "Nếu không có biện pháp đối phó ngay thì có nguy cơ thiệt hại sẽ lan rộng.",
+          "meaning_en": "If we do not take measures as things stand, the damage is in danger of spreading."
+        },
+        {
+          "sentence": "強い地震の後には、余震が発生するおそれがあります。",
+          "reading": "つよい じしんの あとには、よしんが はっせいする おそれが あります。",
+          "meaning_vi": "Sau trận động đất mạnh, có nguy cơ xảy ra các đợt dư chấn.",
+          "meaning_en": "After a strong earthquake, there is a risk of aftershocks occurring."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_to_wa_kagiranai",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜とはかぎらない",
+      "pattern": "Thể thông thường (Aな / N) + とはかぎらない",
+      "summary_vi": "Chưa chắc đã ~ / Không phải lúc nào cũng ~",
+      "summary_en": "Not necessarily ~ / Does not always mean ~",
+      "explanation_vi": "Phủ định tính tuyệt đối của một nhận định phổ biến, nhấn mạnh rằng vẫn có những ngoại lệ nhất định.",
+      "explanation_en": "Denies that a general belief or assumption always holds true, pointing out that exceptions exist.",
+      "usage_notes_vi": "Thường đi cùng các phó từ như 必ずしも (không nhất thiết), いつも (luôn luôn), みんな (tất cả).",
+      "usage_notes_en": "Frequently paired with adverbs like 必ずしも (not necessarily), いつも, or みんな.",
+      "examples": [
+        {
+          "sentence": "高い物が必ずしも長持ちするとはかぎらない。",
+          "reading": "たかい ものが かならずしも ながもちするとは かぎらない。",
+          "meaning_vi": "Đồ đắt tiền chưa chắc đã luôn bền lâu.",
+          "meaning_en": "Expensive items do not necessarily last long."
+        },
+        {
+          "sentence": "有名な店だからといって、おいしいとはかぎらない。",
+          "reading": "ゆうめいな みせだからといって、おいしいとは かぎらない。",
+          "meaning_vi": "Không phải cứ là quán nổi tiếng thì chắc chắn sẽ ngon.",
+          "meaning_en": "Just because a shop is famous does not necessarily mean it is delicious."
+        },
+        {
+          "sentence": "天気予報がいつも当たるとはかぎりません。",
+          "reading": "てんきよほうが いつも あたるとは かぎりません。",
+          "meaning_vi": "Dự báo thời tiết không phải lúc nào cũng chính xác.",
+          "meaning_en": "The weather forecast is not always right."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_te_tamaranai",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜てたまらない",
+      "pattern": "V(thể て) / Aい(くて) / Aな(で) + たまらない",
+      "summary_vi": "Quá đỗi ~ không chịu nổi",
+      "summary_en": "Unbearably ~ / Extremely ~",
+      "explanation_vi": "Diễn tả một cảm xúc, cảm giác thể chất hay mong muốn dâng trào dữ dội đến mức người nói không thể kiềm chế nổi.",
+      "explanation_en": "Expresses an overwhelming physical sensation, emotion, or desire that the speaker can scarcely bear.",
+      "usage_notes_vi": "Chủ yếu diễn tả cảm giác tự nhiên của bản thân người nói (ví dụ: 暑くてたまらない, 会いたくてたまらない).",
+      "usage_notes_en": "Mainly expresses the speaker's own spontaneous feelings or sensations (e.g., 暑くてたまらない, 会いたくてたまらない).",
+      "examples": [
+        {
+          "sentence": "久しぶりに故郷の家族に会いたくてたまらない。",
+          "reading": "ひさしぶりに こきょうの かぞくに あいたくて たまらない。",
+          "meaning_vi": "Lâu rồi tôi nhớ và muốn gặp gia đình ở quê đến không chịu nổi.",
+          "meaning_en": "I miss my family back home terribly and cannot wait to see them."
+        },
+        {
+          "sentence": "今日は蒸し暑くてたまらないので、冷たいお茶が飲みたい。",
+          "reading": "きょうは むしあつくて たまらないので、つめたい おちゃが のみたい。",
+          "meaning_vi": "Hôm nay trời oi bức quá không chịu nổi nên tôi muốn uống trà lạnh.",
+          "meaning_en": "It is unbearably humid today, so I want to drink cold tea."
+        },
+        {
+          "sentence": "テストの結果が気になってたまらない。",
+          "reading": "てすとの けっかが きになって たまらない。",
+          "meaning_vi": "Tôi lo lắng, tò mò về kết quả bài kiểm tra đến đứng ngồi không yên.",
+          "meaning_en": "I am unbearably anxious about the test results."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_te_shikataganai",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜てしかたがない",
+      "pattern": "V(thể て) / Aい(くて) / Aな(で) + しかたがない",
+      "summary_vi": "Rất ~ không làm sao được",
+      "summary_en": "Cannot help feeling ~ / Extremely ~",
+      "explanation_vi": "Nhấn mạnh cảm xúc hoặc cảm giác mạnh mẽ xuất hiện một cách tự nhiên khiến người nói không sao kìm lại được.",
+      "explanation_en": "Emphasizes a strong spontaneous emotion or sensation that the speaker cannot control.",
+      "usage_notes_vi": "Trong hội thoại thân mật thường biến âm thành 〜てしょうがない.",
+      "usage_notes_en": "In casual conversation, frequently contracted to 〜てしょうがない.",
+      "examples": [
+        {
+          "sentence": "一人で暗い道を歩くのは怖くてしかたがない。",
+          "reading": "ひとりで くらい みちを あるくのは こわくて しかたがない。",
+          "meaning_vi": "Đi bộ một mình trên con đường tối khiến tôi sợ hết sức.",
+          "meaning_en": "Walking down a dark street alone makes me terribly scared."
+        },
+        {
+          "sentence": "明日の遠足が楽しみでしかたがない。",
+          "reading": "あしたの えんそくが たのしみで しかたがない。",
+          "meaning_vi": "Tôi háo hức mong chờ chuyến dã ngoại ngày mai không tả xiết.",
+          "meaning_en": "I cannot help looking forward to tomorrow's excursion."
+        },
+        {
+          "sentence": "前の席の人の話し声がうるさくてしかたがなかった。",
+          "reading": "まえの せきの ひとの はなしごえが うるさくて しかたがなかった。",
+          "meaning_vi": "Tiếng nói chuyện của người ngồi hàng ghế trước ồn ào chịu không nổi.",
+          "meaning_en": "The talking from the seat in front was unbearably noisy."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_te_wa_irarenai",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜てはいられない",
+      "pattern": "V(thể て) + はいられない",
+      "summary_vi": "Không thể cứ mãi ~ được nữa",
+      "summary_en": "Cannot afford to keep ~ / Cannot stay ~",
+      "explanation_vi": "Diễn tả tâm trạng cấp bách rằng tình hình không cho phép tiếp tục giữ nguyên trạng thái hay hành động hiện tại mà phải lập tức hành động khác.",
+      "explanation_en": "Expresses urgency: the situation does not allow continuing the current state, so immediate action is needed.",
+      "usage_notes_vi": "Trong văn nói thường rút gọn thành 〜ちゃいられない.",
+      "usage_notes_en": "Often contracted to 〜ちゃいられない in spoken Japanese.",
+      "examples": [
+        {
+          "sentence": "締切が明日に迫っているので、のんびりしてはいられない。",
+          "reading": "しめきりが あしたに せまっているので、のんびりしてはいられない。",
+          "meaning_vi": "Hạn chót đã cận kề ngày mai rồi nên không thể cứ thong thả mãi được.",
+          "meaning_en": "With the deadline tomorrow, I cannot afford to take it easy."
+        },
+        {
+          "sentence": "失敗をいつまでも悔やんでいてはいられない。",
+          "reading": "しっぱいを いつまでも くやんでいてはいられない。",
+          "meaning_vi": "Không thể cứ mãi hối tiếc về thất bại được nữa.",
+          "meaning_en": "We cannot keep regretting our failure forever."
+        },
+        {
+          "sentence": "困っている人を見たら、黙って見てはいられない。",
+          "reading": "こまっている ひとを みたら、だまって みてはいられない。",
+          "meaning_vi": "Thấy người gặp khó khăn thì tôi không thể đứng yên nhìn mãi được.",
+          "meaning_en": "When I see someone in trouble, I cannot just stand by and watch."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_te_goran",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜てごらん",
+      "pattern": "V(thể て) + ごらん(なさい)",
+      "summary_vi": "Thử làm ~ xem sao (thân mật / bề trên nói với bề dưới)",
+      "summary_en": "Try doing ~ (gentle suggestion to a junior or child)",
+      "explanation_vi": "Là cách nói mềm mỏng của 〜てみなさい, dùng để khuyến khích nhẹ nhàng ai đó thử làm việc gì.",
+      "explanation_en": "A gentle form of 〜てみなさい used to warmly encourage someone to try doing something.",
+      "usage_notes_vi": "Chỉ dùng với người nhỏ tuổi hơn, học sinh, trẻ em hoặc bạn bè rất thân; không dùng với cấp trên.",
+      "usage_notes_en": "Used only toward children, students, juniors, or very close friends; never toward superiors.",
+      "examples": [
+        {
+          "sentence": "分からないことがあったら、まず辞書で調べてごらん。",
+          "reading": "わからないことが あったら、まず じしょで しらべてごらん。",
+          "meaning_vi": "Nếu có chỗ nào không hiểu, trước hết em thử tra từ điển xem sao.",
+          "meaning_en": "If there is something you do not know, try looking it up in a dictionary first."
+        },
+        {
+          "sentence": "このお菓子、とてもおいしいから食べてごらん。",
+          "reading": "この おかし、とても おいしいから たべてごらん。",
+          "meaning_vi": "Món bánh này ngon lắm đấy, ăn thử xem nào.",
+          "meaning_en": "This snack is really delicious, so go ahead and try it."
+        },
+        {
+          "sentence": "落ち着いてもう一度よく考えてごらんなさい。",
+          "reading": "おちついて もういちど よく かんがえてごらんなさい。",
+          "meaning_vi": "Hãy bình tĩnh suy nghĩ kỹ lại một lần nữa xem sao nhé.",
+          "meaning_en": "Calm down and try thinking it over carefully once more."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_te_mo_shikata_ga_nai",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜てもしかたがない",
+      "pattern": "V(thể て) / Aい(くて) / Aな・N(で) + もしかたがない",
+      "summary_vi": "Dù có ~ thì cũng vô ích / chẳng ích gì",
+      "summary_en": "It is no use ~ / There is no point in ~",
+      "explanation_vi": "Diễn tả rằng việc làm hành động ở vế trước không mang lại thay đổi hay kết quả nào cả, nên tốt hơn là bỏ qua hoặc làm việc khác.",
+      "explanation_en": "States that doing the action in the first clause will not improve or change anything, so it is pointless.",
+      "usage_notes_vi": "Tương đương với 〜てもしょうがない trong hội thoại thân mật.",
+      "usage_notes_en": "Equivalent to 〜てもしょうがない in casual conversation.",
+      "examples": [
+        {
+          "sentence": "終わってしまったことを後悔してもしかたがない。",
+          "reading": "おわってしまったことを こうかいしても しかたがない。",
+          "meaning_vi": "Hối hận về chuyện đã qua rồi thì cũng chẳng ích gì.",
+          "meaning_en": "There is no point in regretting what is already over."
+        },
+        {
+          "sentence": "天気のことで文句を言ってもしかたがない。",
+          "reading": "てんきの ことで もんくを いっても しかたがない。",
+          "meaning_vi": "Phàn nàn về chuyện thời tiết thì cũng vô ích thôi.",
+          "meaning_en": "It is no use complaining about the weather."
+        },
+        {
+          "sentence": "今さら慌ててもしかたがないから、落ち着いて対応しよう。",
+          "reading": "いまさら あわてても しかたがないから、おちついて たいおうしよう。",
+          "meaning_vi": "Bây giờ có cuống lên cũng chẳng giải quyết được gì, hãy bình tĩnh xử lý thôi.",
+          "meaning_en": "There is no use panicking now, so let's handle it calmly."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_nai_koto_wa_nai",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜ないことはない",
+      "pattern": "V(thể ない) / Aい(くない) / Aな・N(ではない) + ことはない",
+      "summary_vi": "Không phải là không ~ (khẳng định dè dặt)",
+      "summary_en": "It is not that ~ not / Somewhat ~ (mild affirmation)",
+      "explanation_vi": "Dùng phủ định kép để thừa nhận một phần hoặc đồng ý một cách dè dặt, không hoàn toàn nhiệt tình.",
+      "explanation_en": "Uses a double negative to give a reluctant, partial, or understated affirmation.",
+      "usage_notes_vi": "Thường theo sau bởi vế giải thích điều kiện hoặc giới hạn với が hay けれど.",
+      "usage_notes_en": "Often followed by a qualifying clause introduced by が or けれど.",
+      "examples": [
+        {
+          "sentence": "辛い料理も食べられないことはないが、あまり得意ではない。",
+          "reading": "からい りょうりも たべられないことはないが、あまり とくいではない。",
+          "meaning_vi": "Đồ ăn cay thì không phải là tôi không ăn được, nhưng tôi không giỏi ăn lắm.",
+          "meaning_en": "It is not that I cannot eat spicy food, though I am not very good with it."
+        },
+        {
+          "sentence": "頑張れば今日中に終わらないこともない。",
+          "reading": "がんばれば きょうじゅうに おわらないこともない。",
+          "meaning_vi": "Nếu cố gắng thì cũng không phải là không thể xong trong hôm nay.",
+          "meaning_en": "If we push hard, it is not impossible to finish within today."
+        },
+        {
+          "sentence": "その説明は少し分かりにくいが、理解できないことはない。",
+          "reading": "その せつめいは すこし わかりにくいが、りかいできないことはない。",
+          "meaning_vi": "Lời giải thích đó hơi khó hiểu một chút nhưng không phải là không hiểu được.",
+          "meaning_en": "That explanation is a bit hard to follow, but it is not impossible to understand."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_zuni_wa_irarenai",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜ずにはいられない",
+      "pattern": "V(thể ない bỏ ない) + ずにはいられない (する -> せずにはいられない)",
+      "summary_vi": "Không thể kìm nén không làm ~",
+      "summary_en": "Cannot help doing ~ / Cannot refrain from ~",
+      "explanation_vi": "Diễn tả cảm xúc tự nhiên hoặc thôi thúc nội tâm mạnh mẽ đến mức không thể kìm chế mà nhất định phải thực hiện hành động đó.",
+      "explanation_en": "Expresses a strong natural impulse or emotional urge that makes it impossible to stop oneself from acting.",
+      "usage_notes_vi": "Trong văn nói thân mật có thể dùng 〜ないではいられない; không dùng cho hành động theo quy định bên ngoài.",
+      "usage_notes_en": "Can also appear as 〜ないではいられない in speech; reflects inner urge rather than external obligation.",
+      "examples": [
+        {
+          "sentence": "彼の面白い話を聞いて、笑わずにはいられなかった。",
+          "reading": "かれの おもしろい はなしを きいて、わらわずには いられなかった。",
+          "meaning_vi": "Nghe câu chuyện hài hước của anh ấy, tôi không thể nhịn cười được.",
+          "meaning_en": "Hearing his funny story, I could not help laughing."
+        },
+        {
+          "sentence": "あの映画の最後の場面では、泣かずにはいられない。",
+          "reading": "あの えいがの さいごの ばめんでは、なかずには いられない。",
+          "meaning_vi": "Ở cảnh cuối của bộ phim đó, ai xem cũng không thể kìm được nước mắt.",
+          "meaning_en": "In the final scene of that movie, you cannot help crying."
+        },
+        {
+          "sentence": "大きなニュースを知って、すぐ友達に連絡せずにはいられなかった。",
+          "reading": "おおきな にゅーすを しって、すぐ ともだちに れんらくせずには いられなかった。",
+          "meaning_vi": "Biết được tin lớn đó, tôi không thể kìm được mà phải gọi ngay cho bạn.",
+          "meaning_en": "Upon hearing the big news, I could not help contacting my friend right away."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_beki_da",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜べきだ",
+      "pattern": "V(thể từ điển) + べきだ / べきではない (する -> すべきだ)",
+      "summary_vi": "Nên làm ~ (nghĩa vụ, đạo lý, khuyên nhủ mạnh)",
+      "summary_en": "Should ~ / Ought to ~ (duty or strong advice)",
+      "explanation_vi": "Đưa ra lời khuyên mạnh mẽ hoặc khẳng định điều đúng đắn cần phải làm xét theo đạo đức, quy chuẩn xã hội hay lợi ích hợp lý.",
+      "explanation_en": "Expresses strong advice, moral duty, or what ought to be done according to reason or social standards.",
+      "usage_notes_vi": "Dạng phủ định là 〜べきではない (không nên làm); tránh dùng trực tiếp để ra lệnh cho cấp trên.",
+      "usage_notes_en": "Negative form is 〜べきではない (should not); avoid using directly to instruct superiors.",
+      "examples": [
+        {
+          "sentence": "約束の時間はきちんと守るべきだ。",
+          "reading": "やくそくの じかんは きちんと まもるべきだ。",
+          "meaning_vi": "Đã hẹn thì nên tuân thủ giờ giấc nghiêm chỉnh.",
+          "meaning_en": "You ought to keep appointment times properly."
+        },
+        {
+          "sentence": "自分の意見ははっきり伝えるべきだと思う。",
+          "reading": "じぶんの いけんは はっきり つたえるべきだと おもう。",
+          "meaning_vi": "Tôi nghĩ mình nên truyền đạt ý kiến của bản thân một cách rõ ràng.",
+          "meaning_en": "I think you should express your own opinion clearly."
+        },
+        {
+          "sentence": "人の悪口は言うべきではない。",
+          "reading": "ひとの わるぐちは いうべきではない。",
+          "meaning_vi": "Không nên nói xấu người khác.",
+          "meaning_en": "You should not speak ill of others."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_furi_wo_suru",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜ふりをする",
+      "pattern": "V(thể thông thường) / Aい / Aな + な / N の + ふりをする",
+      "summary_vi": "Giả vờ ~ / Làm bộ như là ~",
+      "summary_en": "Pretend to ~ / Act as if ~",
+      "explanation_vi": "Diễn tả hành động cố tình làm ra vẻ bên ngoài khác với sự thật hoặc cảm xúc thực sự bên trong.",
+      "explanation_en": "Describes deliberately acting or appearing in a way that differs from the truth or one's real feelings.",
+      "usage_notes_vi": "Thường đi với các động từ thể ている hoặc ない (ví dụ: 寝ているふりをする, 気づかないふりをする).",
+      "usage_notes_en": "Often pairs with ている or negative verbs (e.g., pretending to be asleep or pretending not to notice).",
+      "examples": [
+        {
+          "sentence": "本当は起きていたのに、寝ているふりをした。",
+          "reading": "ほんとうは おきていたのに、ねている ふりを した。",
+          "meaning_vi": "Thật ra tôi đang thức nhưng lại giả vờ như đang ngủ.",
+          "meaning_en": "Even though I was actually awake, I pretended to be asleep."
+        },
+        {
+          "sentence": "恥ずかしかったので、気づかないふりをして通り過ぎた。",
+          "reading": "はずかしかったので、きづかない ふりをして とおりすぎた。",
+          "meaning_vi": "Vì xấu hổ nên tôi giả vờ không nhận ra rồi bước qua luôn.",
+          "meaning_en": "Because I was embarrassed, I pretended not to notice and walked past."
+        },
+        {
+          "sentence": "彼は平気なふりをしているが、本当は少し落ち込んでいる。",
+          "reading": "かれは へいきな ふりを しているが、ほんとうは すこし おちこんでいる。",
+          "meaning_vi": "Anh ấy làm bộ như không sao cả nhưng thực ra đang hơi buồn.",
+          "meaning_en": "He pretends to be fine, though he is actually feeling a bit down."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_koto_da_advice",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜ことだ (Lời khuyên nhấn mạnh)",
+      "pattern": "V(thể từ điển / thể ない) + ことだ",
+      "summary_vi": "Điều quan trọng là phải ~ (khuyên nhủ)",
+      "summary_en": "The best thing is to ~ / You should ~",
+      "explanation_vi": "Dùng để đưa ra lời khuyên mang tính đúc kết kinh nghiệm hoặc nêu bí quyết quan trọng nhất để giải quyết vấn đề.",
+      "explanation_en": "Gives succinct advice based on experience or highlights the key thing one should do to achieve a goal.",
+      "usage_notes_vi": "Thường dùng với mệnh đề điều kiện mở đầu bằng 〜なら hoặc 〜ためには.",
+      "usage_notes_en": "Often paired with a goal clause introduced by 〜なら or 〜ためには.",
+      "examples": [
+        {
+          "sentence": "健康になりたければ、毎日よく寝て適度に運動することだ。",
+          "reading": "けんこうに なりたければ、まいにち よく ねて てきどに うんどうすることだ。",
+          "meaning_vi": "Nếu muốn khỏe mạnh thì điều quan trọng là ngủ đủ giấc và vận động vừa phải mỗi ngày.",
+          "meaning_en": "If you want to stay healthy, the key is to sleep well and exercise moderately every day."
+        },
+        {
+          "sentence": "語学を上達させるには、間違いを恐れずに話すことだ。",
+          "reading": "ごがくを じょうたつさせるには、まちがいを おそれずに はなすことだ。",
+          "meaning_vi": "Để tiến bộ ngoại ngữ thì điều quan trọng nhất là cứ nói mà đừng sợ sai.",
+          "meaning_en": "To improve a language, the important thing is to speak without fearing mistakes."
+        },
+        {
+          "sentence": "風邪をひいたときは、無理をしないでゆっくり休むことだ。",
+          "reading": "かぜを ひいた ときは、むりを しないで ゆっくり やすむことだ。",
+          "meaning_vi": "Lúc bị cảm thì tốt nhất là đừng cố sức mà hãy nghỉ ngơi cho khỏe.",
+          "meaning_en": "When you catch a cold, the best thing is not to overdo it and to get plenty of rest."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_you_ni_request",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜ように (Lời nhắn / Cầu chúc)",
+      "pattern": "V(thể từ điển / thể ない) + ように言う・頼む / V(thể ます) + ますように",
+      "summary_vi": "Nhắn nhủ ai làm ~ / Cầu chúc cho ~",
+      "summary_en": "Tell someone to ~ / May ~ (wish or prayer)",
+      "explanation_vi": "Dùng để thuật lại lời yêu cầu, khuyên nhủ, dặn dò một cách gián tiếp (〜ように言う/注意する), hoặc bày tỏ lời cầu chúc ở cuối câu (〜ますように).",
+      "explanation_en": "Reports indirect requests, advice, or instructions (〜ように言う/注意する), or expresses a heartfelt wish at the end of a sentence (〜ますように).",
+      "usage_notes_vi": "Trong lời cầu nguyện, hay đi với dạng lịch sự thể khả năng hoặc tự động từ (ví dụ: 合格しますように).",
+      "usage_notes_en": "In prayers or wishes, commonly ends politely with 〜ますように (e.g., 合格しますように).",
+      "examples": [
+        {
+          "sentence": "医者に毎日水をたくさん飲むように言われた。",
+          "reading": "いしゃに まいにち みずを たくさん のむように いわれた。",
+          "meaning_vi": "Tôi được bác sĩ dặn là mỗi ngày phải uống thật nhiều nước.",
+          "meaning_en": "The doctor told me to drink plenty of water every day."
+        },
+        {
+          "sentence": "遅刻しないように、あらかじめ後輩に注意しておいた。",
+          "reading": "ちこくしないように、あらかじめ こうはいに ちゅういしておいた。",
+          "meaning_vi": "Tôi đã nhắc nhở trước đàn em để đừng đi muộn.",
+          "meaning_en": "I warned my junior ahead of time not to be late."
+        },
+        {
+          "sentence": "明日の運動会が晴れますように。",
+          "reading": "あしたの うんどうかいが はれますように。",
+          "meaning_vi": "Cầu mong hội thao ngày mai trời sẽ nắng đẹp.",
+          "meaning_en": "I hope it is sunny for tomorrow's sports day."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_ba_yokatta",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜ばよかった",
+      "pattern": "V(thể điều kiện ば / なければ) + よかった",
+      "summary_vi": "Giá mà đã ~ thì tốt biết mấy (hối tiếc)",
+      "summary_en": "I wish I had ~ / Should have ~ (regret)",
+      "explanation_vi": "Bày tỏ sự hối tiếc về việc đã không làm (hoặc đã lỡ làm) trong quá khứ mà giờ nhìn lại thấy lẽ ra nên làm ngược lại.",
+      "explanation_en": "Expresses regret over not having done something (or having done something) in the past.",
+      "usage_notes_vi": "Trong hội thoại thường thêm のに ở cuối câu (〜ばよかったのに) để tăng sắc thái tiếc nuối.",
+      "usage_notes_en": "Adding のに at the end (〜ばよかったのに) deepens the feeling of regret.",
+      "examples": [
+        {
+          "sentence": "雨が降ってきた。傘を持ってくればよかった。",
+          "reading": "あめが ふってきた。かさを もってくればよかった。",
+          "meaning_vi": "Trời mưa mất rồi. Giá mà lúc nãy tôi mang theo ô thì tốt biết mấy.",
+          "meaning_en": "It started raining. I wish I had brought an umbrella."
+        },
+        {
+          "sentence": "もっと早く予約しておけばよかったのに。",
+          "reading": "もっと はやく よやくしておけばよかったのに。",
+          "meaning_vi": "Giá mà mình đặt chỗ trước sớm hơn thì tốt rồi.",
+          "meaning_en": "I really should have made a reservation earlier."
+        },
+        {
+          "sentence": "あんなことを言わなければよかったと後悔している。",
+          "reading": "あんなことを いわなければよかったと こうかいしている。",
+          "meaning_vi": "Tôi đang hối hận giá mà mình đã không nói những lời như thế.",
+          "meaning_en": "I regret saying such a thing and wish I had not."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_to_iu_koto_da",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜ということだ",
+      "pattern": "Thể thông thường + ということだ",
+      "summary_vi": "Nghe nói rằng ~ / Có nghĩa là ~",
+      "summary_en": "I heard that ~ / It means that ~",
+      "explanation_vi": "Có hai cách dùng: truyền đạt lại thông tin nghe được từ người khác hoặc nguồn tin một cách trang trọng, và diễn giải lại ý nghĩa của điều vừa nói.",
+      "explanation_en": "Used either to formally report secondhand information or to paraphrase and summarize what something means.",
+      "usage_notes_vi": "Trong văn nói thân mật có thể rút thành 〜ってことだ.",
+      "usage_notes_en": "In casual speech, often shortened to 〜ってことだ.",
+      "examples": [
+        {
+          "sentence": "天気予報によると、週末は暖かくなるということだ。",
+          "reading": "てんきよほうに よると、しゅうまつは あたたかくなるということだ。",
+          "meaning_vi": "Theo dự báo thời tiết thì nghe nói cuối tuần trời sẽ ấm lên.",
+          "meaning_en": "According to the weather forecast, it is going to get warm this weekend."
+        },
+        {
+          "sentence": "会議が中止になったということは、今日は早く帰れるということだ。",
+          "reading": "かいぎが ちゅうしに なったということは、きょうは はやく かえれるということだ。",
+          "meaning_vi": "Cuộc họp bị hủy có nghĩa là hôm nay chúng ta có thể về sớm.",
+          "meaning_en": "The meeting being canceled means we can go home early today."
+        },
+        {
+          "sentence": "田中さんから、少し遅れるという連絡があったということだ。",
+          "reading": "たなかさんから、すこし おくれるという れんらくが あったということだ。",
+          "meaning_vi": "Nghe nói anh Tanaka có nhắn lại là sẽ đến muộn một chút.",
+          "meaning_en": "I heard that Mr. Tanaka sent word he would be a little late."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_to_iu_yori",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜というより",
+      "pattern": "Thể thông thường / N + というより(は)",
+      "summary_vi": "Đúng hơn là ~ thay vì gọi là ~",
+      "summary_en": "Rather than ~, more accurately ~",
+      "explanation_vi": "Đưa ra một cách diễn đạt hoặc phân loại chính xác hơn ở vế sau so với cách gọi chưa hoàn toàn sát nghĩa ở vế trước.",
+      "explanation_en": "Proposes a more accurate description in the second clause compared to the less fitting one in the first.",
+      "usage_notes_vi": "Thường đi cùng むしろ (đúng hơn là) ở đầu vế sau để tăng độ rõ ràng.",
+      "usage_notes_en": "Often paired with むしろ (rather) in the second clause for clarity.",
+      "examples": [
+        {
+          "sentence": "今日は寒いというより、むしろ涼しいと感じる。",
+          "reading": "きょうは さむいというより、むしろ すずしいと かんじる。",
+          "meaning_vi": "Hôm nay đúng hơn là thấy mát mẻ chứ không hẳn là lạnh.",
+          "meaning_en": "Rather than cold, today feels more cool."
+        },
+        {
+          "sentence": "彼は上司というより、頼れる兄のような存在だ。",
+          "reading": "かれは じょうしというより、たよれる あにのような そんざいだ。",
+          "meaning_vi": "Anh ấy giống như một người anh đáng tin cậy hơn là cấp trên.",
+          "meaning_en": "Rather than a boss, he is more like a dependable older brother."
+        },
+        {
+          "sentence": "歩いたというより、ほとんど走って駅まで行った。",
+          "reading": "あるいたというより、ほとんど はしって えきまで いった。",
+          "meaning_vi": "Nói là đi bộ thì không đúng, gần như tôi đã chạy tới nhà ga.",
+          "meaning_en": "Rather than walking, I practically ran all the way to the station."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_to_wa",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜とは (Định nghĩa / Cảm thán ngạc nhiên)",
+      "pattern": "N + とは + Định nghĩa / Thể thông thường + とは",
+      "summary_vi": "Cái gọi là ~ nghĩa là ~ / Thật bất ngờ khi ~",
+      "summary_en": "What is called ~ means ~ / To think that ~ (surprise)",
+      "explanation_vi": "Dùng để định nghĩa rõ một thuật ngữ, khái niệm trong văn giải thích, hoặc bày tỏ cảm giác ngạc nhiên trước một sự thật bất ngờ.",
+      "explanation_en": "Used either to define a term formally or to express surprise at an unexpected fact.",
+      "usage_notes_vi": "Khi định nghĩa, cuối câu thường kết thúc bằng 〜のことだ hoặc 〜という意味だ.",
+      "usage_notes_en": "When defining terms, sentences commonly end with 〜のことだ or 〜という意味だ.",
+      "examples": [
+        {
+          "sentence": "「おもてなし」とは、心を込めて相手を迎えることだ。",
+          "reading": "おもてなしとは、こころを こめて あいてを むかえることだ。",
+          "meaning_vi": "Omotenashi có nghĩa là tiếp đón khách bằng cả tấm lòng.",
+          "meaning_en": "Omotenashi means welcoming guests wholeheartedly."
+        },
+        {
+          "sentence": "この記号とは、どのような意味を表していますか。",
+          "reading": "この きごうとは、どのような いみを あらわしていますか。",
+          "meaning_vi": "Ký hiệu này biểu thị ý nghĩa gì vậy?",
+          "meaning_en": "What meaning does this symbol represent?"
+        },
+        {
+          "sentence": "彼がそんな才能を持っていたとは、今まで知らなかった。",
+          "reading": "かれが そんな さいのうを もっていたとは、いままで しらなかった。",
+          "meaning_vi": "Thật bất ngờ khi anh ấy có tài năng như thế, từ trước đến nay tôi chẳng hề biết.",
+          "meaning_en": "I never knew until now that he possessed such a talent."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_koto_wa_koto_da_ga",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜ことは〜が",
+      "pattern": "V / Aい / Aな + ことは + (lặp lại) V / Aい / Aな + が",
+      "summary_vi": "Đúng là ~ thật nhưng mà ~",
+      "summary_en": "It is true that ~, but ~",
+      "explanation_vi": "Lặp lại động từ hoặc tính từ ở hai bên ことは để thừa nhận một sự thật ở vế trước, rồi ngay lập tức đưa ra điều kiện hạn chế hoặc nhược điểm ở vế sau.",
+      "explanation_en": "Repeats the same verb or adjective around ことは to concede a point first, then introduce a drawback or caveat.",
+      "usage_notes_vi": "Chủ yếu dùng trong hội thoại tự nhiên khi muốn đánh giá khách quan hai mặt.",
+      "usage_notes_en": "Common in natural conversation when giving a balanced, qualified assessment.",
+      "examples": [
+        {
+          "sentence": "この靴は安いことは安いが、少し歩きにくい。",
+          "reading": "この くつは やすいことは やすいが、すこし あるきにくい。",
+          "meaning_vi": "Đôi giày này đúng là rẻ thật nhưng đi lại hơi khó chịu một chút.",
+          "meaning_en": "These shoes are indeed cheap, but they are a bit hard to walk in."
+        },
+        {
+          "sentence": "その本を読んだことは読んだが、内容はあまり覚えていない。",
+          "reading": "その ほんを よんだことは よんだが、ないようは あまり おぼえていない。",
+          "meaning_vi": "Cuốn sách đó đúng là tôi có đọc rồi, nhưng nội dung thì không nhớ mấy.",
+          "meaning_en": "I did read that book, though I do not remember much of its content."
+        },
+        {
+          "sentence": "便利なことは便利だが、操作に慣れるまで時間がかかる。",
+          "reading": "べんりなことは べんりだが、そうさに なれるまで じかんが かかる。",
+          "meaning_vi": "Đúng là tiện lợi thật đấy, nhưng cần thời gian mới quen được cách thao tác.",
+          "meaning_en": "It is certainly convenient, but it takes time to get used to operating it."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_n_ja_nai_ka",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜んじゃないか",
+      "pattern": "Thể thông thường (Aな + な / N な) + んじゃないか",
+      "summary_vi": "Chẳng phải là ~ sao? / Có lẽ nào ~ không?",
+      "summary_en": "Isn't it ~? / I wonder if ~ (soft opinion or guess)",
+      "explanation_vi": "Dùng trong hội thoại để nêu ý kiến, suy đoán hoặc lời đề nghị một cách mềm mỏng, không áp đặt lên người nghe.",
+      "explanation_en": "Used in speech to offer an opinion, guess, or gentle suggestion without sounding overly assertive.",
+      "usage_notes_vi": "Là dạng rút gọn tự nhiên của 〜のではないか; dạng lịch sự là 〜のではないでしょうか.",
+      "usage_notes_en": "Conversational contraction of 〜のではないか; polite form is 〜のではないでしょうか.",
+      "examples": [
+        {
+          "sentence": "空が暗くなってきたから、もうすぐ雨が降るんじゃないか。",
+          "reading": "そらが くらくなってきたから、もうすぐ あめが ふるんじゃないか。",
+          "meaning_vi": "Trời tối sầm lại rồi, chẳng phải sắp mưa rồi sao?",
+          "meaning_en": "The sky is getting dark, so isn't it about to rain soon?"
+        },
+        {
+          "sentence": "もう少し休んでから出かけたほうがいいんじゃないですか。",
+          "reading": "もうすこし やすんでから でかけたほうが いいんじゃないですか。",
+          "meaning_vi": "Chẳng phải nghỉ thêm một chút rồi hãy ra ngoài sẽ tốt hơn sao?",
+          "meaning_en": "Wouldn't it be better to rest a bit more before going out?"
+        },
+        {
+          "sentence": "この問題は別の方法で解けるんじゃないかな。",
+          "reading": "この もんだいは べつの ほうほうで とけるんじゃないかな。",
+          "meaning_vi": "Mình nghĩ bài toán này có lẽ giải bằng cách khác được đấy nhỉ.",
+          "meaning_en": "I wonder if this problem can be solved another way."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_koto_ka",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜ことか",
+      "pattern": "どんなに / どれほど / 何度 + Thể thông thường (Aな + な) + ことか",
+      "summary_vi": "Biết bao nhiêu là ~ / Thật ~ biết chừng nào",
+      "summary_en": "How very ~! / What a ~! (exclamation)",
+      "explanation_vi": "Diễn tả cảm xúc sâu sắc, ngạc nhiên hoặc mức độ to lớn không kể xiết của người nói; thường kết hợp với từ nghi vấn nhấn mạnh ở đầu câu.",
+      "explanation_en": "Expresses deep emotion, amazement, or an extraordinary degree, usually paired with an intensifier like どんなに or どれほど.",
+      "usage_notes_vi": "Thường dùng trong văn viết, diễn văn hoặc lời cảm ơn trang trọng.",
+      "usage_notes_en": "Commonly found in written essays, speeches, and formal expressions of gratitude.",
+      "examples": [
+        {
+          "sentence": "合格の知らせを聞いたとき、どんなに嬉しかったことか。",
+          "reading": "ごうかくの しらせを きいた とき、どんなに うれしかったことか。",
+          "meaning_vi": "Lúc nghe tin đỗ kỳ thi, tôi đã vui mừng biết bao nhiêu.",
+          "meaning_en": "How happy I was when I heard the news that I had passed!"
+        },
+        {
+          "sentence": "これまで何度彼に助けられたことか分かりません。",
+          "reading": "これまで なんど かれに たすけられたことか わかりません。",
+          "meaning_vi": "Tôi chẳng đếm xuể từ trước tới giờ mình đã được anh ấy giúp đỡ bao nhiêu lần.",
+          "meaning_en": "I cannot even count how many times he has helped me so far."
+        },
+        {
+          "sentence": "一人で異国に暮らすのがどれほど大変だったことか。",
+          "reading": "ひとりで いこくに くらすのが どれほど たいへんだったことか。",
+          "meaning_vi": "Sống một mình nơi đất khách quê người đã vất vả biết chừng nào.",
+          "meaning_en": "How hard it must have been to live alone in a foreign country!"
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_ni_suginai",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜にすぎない",
+      "pattern": "V(thể thông thường) / N + にすぎない",
+      "summary_vi": "Chẳng qua chỉ là ~ mà thôi",
+      "summary_en": "No more than ~ / Merely ~",
+      "explanation_vi": "Nhấn mạnh rằng quy mô, giá trị hoặc ý nghĩa của một sự vật chỉ ở mức nhỏ bé, không lớn lao như người khác tưởng.",
+      "explanation_en": "Emphasizes that something is merely at a modest level and nothing more significant than that.",
+      "usage_notes_vi": "Sắc thái trang trọng hơn 〜だけだ; thường đi với ただ hoặc 単なる ở phía trước.",
+      "usage_notes_en": "More formal than 〜だけだ; frequently preceded by ただ or 単なる (merely).",
+      "examples": [
+        {
+          "sentence": "それはまだ噂にすぎないので、確認が必要だ。",
+          "reading": "それは まだ うわさに すぎないので、かくにんが ひつようだ。",
+          "meaning_vi": "Chuyện đó chẳng qua mới chỉ là tin đồn thôi nên cần phải xác minh lại.",
+          "meaning_en": "That is merely a rumor so far, so verification is needed."
+        },
+        {
+          "sentence": "私は自分の役割を果たしたにすぎません。",
+          "reading": "わたしは じぶんの やくわりを はたしたに すぎません。",
+          "meaning_vi": "Tôi chẳng qua chỉ làm tròn trách nhiệm của mình mà thôi.",
+          "meaning_en": "I merely fulfilled my own role."
+        },
+        {
+          "sentence": "参加者のうち、合格したのは全体の二割にすぎなかった。",
+          "reading": "さんかしゃの うち、ごうかくしたのは ぜんたいの にわりに すぎなかった。",
+          "meaning_vi": "Trong số người tham dự, số người đỗ chẳng qua chỉ chiếm hai mươi phần trăm tổng số.",
+          "meaning_en": "Among the participants, those who passed were no more than twenty percent of the total."
+        }
+      ]
+    },
+    {
+      "id": "ja_n3_tsumori_de",
+      "language": "JA",
+      "level": "N3",
+      "title": "〜つもりで",
+      "pattern": "V(thể từ điển / thể た) / N の + つもりで",
+      "summary_vi": "Với tâm thế coi như ~ / Tưởng như là ~",
+      "summary_en": "With the intention of ~ / Acting as if ~",
+      "explanation_vi": "Diễn tả thái độ làm việc với tâm niệm giả định mình đang ở trong một tình huống hoặc vai trò nào đó (dù thực tế không phải vậy).",
+      "explanation_en": "Describes doing something with the mindset of imagining oneself in a certain situation or role.",
+      "usage_notes_vi": "Khi đi với V(thể た) + つもりで (ví dụ: 死んだつもりで - với quyết tâm coi như đã chết), thường mang ý nhấn mạnh quyết tâm rất lớn.",
+      "usage_notes_en": "With V-ta + つもりで, it often conveys strong determination by treating a hypothetical state as real.",
+      "examples": [
+        {
+          "sentence": "自分の家だと思って、遠慮せず旅行に来たつもりでくつろいでください。",
+          "reading": "じぶんの いえだと おもって、えんりょせず りょこうに きたつもりで くつろいでください。",
+          "meaning_vi": "Hãy coi như nhà mình, đừng khách sáo mà cứ thư giãn như đi du lịch nhé.",
+          "meaning_en": "Please feel at home and relax without hesitation as if you were on vacation."
+        },
+        {
+          "sentence": "本番のつもりで、最初から最後まで通して練習した。",
+          "reading": "ほんばんの つもりで、さいしょから さいごまで とおして れんしゅうした。",
+          "meaning_vi": "Tôi đã luyện tập liền mạch từ đầu đến cuối với tâm thế như đang thi thật.",
+          "meaning_en": "I practiced straight through from start to finish as if it were the real performance."
+        },
+        {
+          "sentence": "だまされたつもりで、一度この方法を試してみてください。",
+          "reading": "だまされた つもりで、いちど この ほうほうを ためしてみてください。",
+          "meaning_vi": "Cứ coi như thử tin một lần đi, bạn hãy áp dụng thử phương pháp này xem sao.",
+          "meaning_en": "Just humor me and try this method once."
         }
       ]
     }

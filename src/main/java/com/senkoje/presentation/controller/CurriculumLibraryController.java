@@ -1295,6 +1295,8 @@ public class CurriculumLibraryController implements RefreshableView {
             );
             grammarGeneratorTtsSpeedButton.setId("grammarGeneratorTtsSpeedButton");
             grammarGeneratorTtsGroup.getChildren().add(grammarGeneratorTtsSpeedButton);
+            TtsSpeedDropdownButton.configureSplitGroup(
+                    grammarGeneratorTtsGroup, grammarGeneratorSpeakButton, grammarGeneratorTtsSpeedButton);
 
             generatorTtsTooltip = new Tooltip(localizationManager.get("library.grammar.generator.tts.tooltip"));
             Tooltip.install(grammarGeneratorTtsGroup, generatorTtsTooltip);

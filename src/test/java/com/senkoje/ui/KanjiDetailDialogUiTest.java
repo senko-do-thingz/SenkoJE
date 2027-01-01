@@ -588,6 +588,38 @@ class KanjiDetailDialogUiTest {
                 com.senkoje.presentation.component.TtsSpeedDropdownButton speedBtn = speedButtons.getFirst();
                 assertEquals(speakButtons.getFirst().getParent(), speedBtn.getParent(),
                         "Example word speaker and speed dropdown must share the split-group container");
+                javafx.scene.layout.HBox splitGroup = (javafx.scene.layout.HBox) speedBtn.getParent();
+                splitGroup.applyCss();
+                speedBtn.applyCss();
+                assertEquals(-1.0, splitGroup.getSpacing(), 0.001,
+                        "Kanji example split TTS group must overlap shared 1px center border");
+                assertNotNull(speedBtn.getBorder());
+                assertFalse(speedBtn.getBorder().getStrokes().isEmpty());
+                assertEquals(1.0, speedBtn.getBorder().getStrokes().getFirst().getWidths().getLeft(), 0.001,
+                        "Kanji compact speed dropdown must preserve full 1px left border");
+                assertEquals(speakButtons.getFirst(), splitGroup.getChildren().get(0));
+                assertEquals(speedBtn, splitGroup.getChildren().get(1));
+
+                javafx.stage.Stage probeStage = new javafx.stage.Stage();
+                probeStage.setOpacity(0.0);
+                probeStage.setX(-10_000);
+                probeStage.setY(-10_000);
+                probeStage.setScene(content.root().getScene());
+                try {
+                    probeStage.show();
+                    speedBtn.getSpeedMenu().show(speedBtn, javafx.geometry.Side.BOTTOM, 0, 4);
+                    assertTrue(speedBtn.getSpeedMenu().isShowing());
+                    assertTrue(speedBtn.getStyleClass().contains("tts-speed-dropdown-btn-open"));
+                    assertTrue(speedBtn.getViewOrder() < speakButtons.getFirst().getViewOrder(),
+                            "Opening speed dropdown must elevate speedBtn above speakBtn via viewOrder");
+                    assertEquals(speakButtons.getFirst(), splitGroup.getChildren().get(0));
+                    assertEquals(speedBtn, splitGroup.getChildren().get(1));
+                } finally {
+                    speedBtn.getSpeedMenu().hide();
+                    probeStage.hide();
+                    probeStage.setScene(null);
+                }
+                assertFalse(speedBtn.getStyleClass().contains("tts-speed-dropdown-btn-open"));
                 assertNotNull(speedBtn.getGraphic());
                 assertFalse(speedBtn.getGraphic().lookupAll(".vector-icon-solid").isEmpty());
                 speedBtn.selectRate(1.25);

@@ -771,6 +771,38 @@ class RadicalsViewUiTest {
                 assertFalse(speedBtn.isDisabled(), "studySpeakSpeedButton must be enabled when TtsManager is set");
                 assertEquals(speakBtn.getParent(), speedBtn.getParent(),
                         "Speaker button and speed dropdown must share the split-group container");
+                HBox splitGroup = (HBox) speedBtn.getParent();
+                splitGroup.applyCss();
+                speedBtn.applyCss();
+                assertEquals(-1.0, splitGroup.getSpacing(), 0.001,
+                        "Split TTS button group must overlap shared 1px center border via CSS -fx-spacing: -1");
+                assertNotNull(speedBtn.getBorder(), "Speed dropdown must render full 4-sided border");
+                assertFalse(speedBtn.getBorder().getStrokes().isEmpty());
+                assertEquals(1.0, speedBtn.getBorder().getStrokes().getFirst().getWidths().getLeft(), 0.001,
+                        "Speed dropdown must keep 1px left border for hover/press/open states");
+
+                // Xác minh nâng chiều sâu bằng viewOrder khi mở menu mà không làm đảo vị trí nút con trong HBox
+                javafx.stage.Stage probeStage = new javafx.stage.Stage();
+                probeStage.setOpacity(0.0);
+                probeStage.setX(-10_000);
+                probeStage.setY(-10_000);
+                probeStage.setScene(rootRef.get().getScene());
+                try {
+                    probeStage.show();
+                    speedBtn.getSpeedMenu().show(speedBtn, javafx.geometry.Side.BOTTOM, 0, 4);
+                    assertTrue(speedBtn.getSpeedMenu().isShowing());
+                    assertTrue(speedBtn.getStyleClass().contains("tts-speed-dropdown-btn-open"));
+                    assertTrue(speedBtn.getViewOrder() < speakBtn.getViewOrder(),
+                            "Opening speed dropdown must elevate speedBtn above speakBtn via viewOrder");
+                    assertSame(speakBtn, splitGroup.getChildren().get(0));
+                    assertSame(speedBtn, splitGroup.getChildren().get(1));
+                } finally {
+                    speedBtn.getSpeedMenu().hide();
+                    probeStage.hide();
+                    probeStage.setScene(null);
+                }
+                assertFalse(speedBtn.getStyleClass().contains("tts-speed-dropdown-btn-open"));
+
                 assertNotNull(speedBtn.getGraphic());
                 assertFalse(speedBtn.getGraphic().lookupAll(".vector-icon-solid").isEmpty(),
                         "Speed dropdown must render solid downward triangle vector icon");

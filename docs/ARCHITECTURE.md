@@ -216,7 +216,7 @@ Responsible for:
 * Review state transitions.
 * Pure FSRS-6 statistics records and calculators (`com.senkoje.domain.statistics`: due forecast, true retention summary, stability/difficulty/retrievability histograms, maturity breakdown, and review activity).
 * Japanese verb and adjective conjugation rules (`com.senkoje.domain.conjugation`, pure JDK with a `WordClassResolver` port).
-* Vocabulary-level-aware multi-language grammar sentence generation (`com.senkoje.domain.generator`, pure JDK domain model, `SentenceGenerator`, and `EnglishInflector` / `EnglishInflectionForm` for English inflection and subject-verb agreement).
+* Vocabulary-level-aware multi-language grammar sentence generation (`com.senkoje.domain.generator`, pure JDK domain model supporting productive slot templates and fixed-sentence pools, `SentenceGenerator`, and `EnglishInflector` / `EnglishInflectionForm` for English inflection and subject-verb agreement).
 * Card validation.
 * Deck configuration rules.
 * Offline Kanji stroke evaluation and handwriting recognition (`com.senkoje.domain.kanji`).
@@ -229,7 +229,7 @@ Responsible for:
 
 * Japanese NLP (Kuromoji tokenization, Furigana alignment, and `KuromojiWordClassResolver` adapting IPADIC morphological features to `WordClassResolver`).
 * Offline Kanji and radical datasets (`com.senkoje.infrastructure.kanji`).
-* Offline sentence generator dataset loader and validation (`com.senkoje.infrastructure.generator`, Jackson-backed loader reading curated Japanese and English lexicon, template, and blocklist resources with full JLPT `N5` and CEFR `A1` grammar coverage).
+* Offline sentence generator dataset loader and validation (`com.senkoje.infrastructure.generator`, Jackson-backed `OfflineSentenceGeneratorDatasetLoader` aggregating multi-level template and curated fixed-sentence resources: `ja_templates.json`, `ja_templates_n4.json`, `ja_templates_n3.json`, `ja_fixed_n2.json`, `ja_fixed_n1.json`, `en_templates.json`, `en_templates_a2.json`, `en_templates_b1.json`, `en_fixed_b2.json`, `en_fixed_c1.json`, `en_fixed_c2.json`, alongside curated lexicons and blocklists, achieving 100% coverage across all 430 JLPT `N5`-`N1` and 166 CEFR `A1`-`C2` grammar points with bracketed Japanese Furigana parsing and read-only dictionary token enrichment).
 * Text-to-Speech providers.
 * File import and export.
 * Database backup utilities.

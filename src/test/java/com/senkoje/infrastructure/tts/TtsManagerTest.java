@@ -156,6 +156,11 @@ class TtsManagerTest {
             }
 
             @Override
+            public boolean supportsBackgroundPreparation() {
+                return true;
+            }
+
+            @Override
             public void warmUp() {
                 warmUpCalls.incrementAndGet();
             }
@@ -224,6 +229,78 @@ class TtsManagerTest {
             manager.prefetch("disabled", TargetLanguage.EN);
             assertEquals(warmBefore, warmUpCalls.get());
             assertEquals(prefetchedBefore, prefetched.size());
+        }
+    }
+
+    @Test
+    void shouldSkipAsyncWarmUpAndPrefetchWhenNoProviderSupportsBackgroundPreparation(@TempDir Path tempDir)
+            throws Exception {
+        SqliteConnectionManager connectionManager = new SqliteConnectionManager(tempDir.resolve("tts-noop-bg.db"));
+        new DatabaseMigrator(connectionManager).migrate();
+        AtomicInteger settingsReadCount = new AtomicInteger(0);
+        AppSettingsService countingSettingsService =
+                new AppSettingsService(new SqliteAppSettingRepository(connectionManager)) {
+                    @Override
+                    public TtsPreferences getTtsPreferences() {
+                        settingsReadCount.incrementAndGet();
+                        return super.getTtsPreferences();
+                    }
+                };
+
+        AtomicInteger warmUpCalls = new AtomicInteger(0);
+        AtomicInteger prefetchCalls = new AtomicInteger(0);
+        TtsService noOpBgProvider = new TtsService() {
+            @Override
+            public String getProviderId() {
+                return SystemTtsProvider.PROVIDER_ID;
+            }
+
+            @Override
+            public TtsAvailability checkAvailability() {
+                return new TtsAvailability(true, SystemTtsProvider.PROVIDER_ID, "tts.status.ready", "");
+            }
+
+            @Override
+            public List<TtsVoice> listVoices(TargetLanguage language) {
+                return List.of();
+            }
+
+            @Override
+            public void warmUp() {
+                warmUpCalls.incrementAndGet();
+            }
+
+            @Override
+            public void prefetch(TtsPlaybackRequest request) {
+                prefetchCalls.incrementAndGet();
+            }
+
+            @Override
+            public TtsPlaybackResult speak(TtsPlaybackRequest request) {
+                return new TtsPlaybackResult(true, SystemTtsProvider.PROVIDER_ID, "tts.status.played", "");
+            }
+
+            @Override
+            public void stop() {
+            }
+        };
+
+        try (TtsManager manager = new TtsManager(
+                countingSettingsService,
+                noOpBgProvider,
+                new StubTtsService(BundledOfflineTtsProvider.PROVIDER_ID, false),
+                new UnsupportedTtsProvider()
+        )) {
+            assertFalse(noOpBgProvider.supportsBackgroundPreparation());
+            manager.warmUpAsync();
+            manager.prefetchAsync("こんにちは", TargetLanguage.JA);
+            manager.prefetchAsync("Hello", TargetLanguage.EN, 0.75);
+            Thread.sleep(60);
+
+            assertEquals(0, warmUpCalls.get(), "No-op background provider must never receive warmUpAsync()");
+            assertEquals(0, prefetchCalls.get(), "No-op background provider must never receive prefetchAsync()");
+            assertEquals(0, settingsReadCount.get(),
+                    "No-op background provider must not spawn SQLite reads on prefetch thread");
         }
     }
 

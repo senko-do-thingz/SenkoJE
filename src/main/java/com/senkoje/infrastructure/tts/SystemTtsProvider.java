@@ -166,6 +166,11 @@ public class SystemTtsProvider implements TtsService {
     }
 
     @Override
+    public boolean supportsBackgroundPreparation() {
+        return osFamily == OsFamily.WINDOWS && windowsWorker != null;
+    }
+
+    @Override
     public void warmUp() {
         if (osFamily == OsFamily.WINDOWS && windowsWorker != null) {
             windowsWorker.warmUp();

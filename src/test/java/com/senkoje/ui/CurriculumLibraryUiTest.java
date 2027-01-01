@@ -1837,15 +1837,15 @@ class CurriculumLibraryUiTest {
                 return null;
             });
 
-            // 1. Đợi danh sách 250 điểm JA nạp xong kèm số lượng từng trình độ và huy hiệu hỗ trợ sinh câu
+            // 1. Đợi danh sách 340 điểm JA nạp xong kèm số lượng từng trình độ và huy hiệu hỗ trợ sinh câu
             waitUntil(() -> runOnFxThread(() -> {
                 Node tabContent = grammarTabContent(rootRef.get());
                 @SuppressWarnings("unchecked")
                 ComboBox<String> levelCombo = (ComboBox<String>) tabContent.lookup("#grammarLevelComboBox");
-                return controllerRef.get().getDisplayedGrammarPoints().size() == 250
+                return controllerRef.get().getDisplayedGrammarPoints().size() == 340
                         && levelCombo != null
                         && levelCombo.getButtonCell() != null
-                        && "Tất cả (250)".equals(levelCombo.getButtonCell().getText());
+                        && "Tất cả (340)".equals(levelCombo.getButtonCell().getText());
             }), 15_000);
 
             runOnFxThread(() -> {
@@ -1855,11 +1855,11 @@ class CurriculumLibraryUiTest {
                 Node tabContent = grammarTabContent(root);
                 @SuppressWarnings("unchecked")
                 ComboBox<String> levelCombo = (ComboBox<String>) tabContent.lookup("#grammarLevelComboBox");
-                assertEquals("Tất cả (250)", levelCombo.getButtonCell().getText());
+                assertEquals("Tất cả (340)", levelCombo.getButtonCell().getText());
                 assertEquals("N5 (55)", levelCombo.getConverter().toString("N5"));
                 assertEquals("N4 (75)", levelCombo.getConverter().toString("N4"));
                 assertEquals("N3 (100)", levelCombo.getConverter().toString("N3"));
-                assertEquals("N2 (10)", levelCombo.getConverter().toString("N2"));
+                assertEquals("N2 (100)", levelCombo.getConverter().toString("N2"));
                 assertEquals("N1 (10)", levelCombo.getConverter().toString("N1"));
 
                 // Huy hiệu Tạo câu phải xuất hiện trong danh sách điểm ngữ pháp được hỗ trợ
@@ -1906,7 +1906,7 @@ class CurriculumLibraryUiTest {
                 @SuppressWarnings("unchecked")
                 ComboBox<String> levelCombo = (ComboBox<String>) tabContent.lookup("#grammarLevelComboBox");
                 assertEquals("N3 (100)", levelCombo.getButtonCell().getText());
-                assertEquals("All (250)", levelCombo.getConverter().toString(CurriculumLibraryController.LEVEL_ALL));
+                assertEquals("All (340)", levelCombo.getConverter().toString(CurriculumLibraryController.LEVEL_ALL));
                 assertEquals("N5 (55)", levelCombo.getConverter().toString("N5"));
 
                 Set<Node> badgesEn = tabContent.lookupAll(".library-generator-supported-badge");
@@ -1934,7 +1934,7 @@ class CurriculumLibraryUiTest {
                 Node tabContent = grammarTabContent(root);
                 @SuppressWarnings("unchecked")
                 ComboBox<String> levelCombo = (ComboBox<String>) tabContent.lookup("#grammarLevelComboBox");
-                assertEquals("Tất cả (250)", levelCombo.getConverter().toString(CurriculumLibraryController.LEVEL_ALL));
+                assertEquals("Tất cả (340)", levelCombo.getConverter().toString(CurriculumLibraryController.LEVEL_ALL));
                 Set<Node> badgesBackVi = tabContent.lookupAll(".library-generator-supported-badge");
                 assertFalse(badgesBackVi.isEmpty());
                 for (Node badgeNode : badgesBackVi) {
@@ -1993,7 +1993,7 @@ class CurriculumLibraryUiTest {
                 root.applyCss();
                 root.layout();
                 Node tabContent = grammarTabContent(root);
-                return controllerRef.get().getDisplayedGrammarPoints().size() == 10
+                return controllerRef.get().getDisplayedGrammarPoints().size() == 100
                         && tabContent.lookupAll(".library-generator-supported-badge").isEmpty();
             }), 10_000);
         }

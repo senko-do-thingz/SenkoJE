@@ -801,7 +801,7 @@ public class RadicalsController implements RefreshableView {
                 result -> handleRadicalTtsResult(generation, result),
                 error -> {
                     if (generation == ttsPlaybackGeneration.get()) {
-                        showLocalizedStatus("tts.status.playbackFailed", true);
+                        showLocalizedStatus("tts.status.failed", true);
                     }
                 }
         );
@@ -1598,6 +1598,12 @@ public class RadicalsController implements RefreshableView {
         }
         ttsPlaybackGeneration.incrementAndGet();
         radicalDetailPane.bindItem(item);
+        if (ttsManager != null) {
+            String kana = item.radical().primaryJapaneseKanaReading();
+            if (kana != null && !kana.isBlank()) {
+                ttsManager.prefetchAsync(kana, TargetLanguage.JA);
+            }
+        }
         SakuraHoverEffectHelper.scheduleScrollPaneMinWidthSync(
                 studyDetailScrollPane, studyDetailBox, DETAIL_PANE_FLOOR_MIN_WIDTH);
     }

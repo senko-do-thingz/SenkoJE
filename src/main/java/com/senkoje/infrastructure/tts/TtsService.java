@@ -38,6 +38,22 @@ public interface TtsService extends AutoCloseable {
     }
 
     /**
+     * Khởi động sẵn tài nguyên nền (nếu có) để rút ngắn độ trễ ở lượt phát âm đầu tiên.
+     */
+    default void warmUp() {
+        // Mặc định không làm gì đối với các nhà cung cấp không có tiến trình nền ấm
+    }
+
+    /**
+     * Tổng hợp trước âm thanh cho một mục trọng tâm vào bộ nhớ đệm (nếu hỗ trợ) mà không phát ra loa.
+     *
+     * @param request yêu cầu cần tổng hợp trước
+     */
+    default void prefetch(TtsPlaybackRequest request) {
+        // Mặc định không làm gì đối với các nhà cung cấp không hỗ trợ tổng hợp đệm
+    }
+
+    /**
      * Thực hiện phát âm văn bản ngoại tuyến theo yêu cầu.
      *
      * @param request yêu cầu phát âm gồm nội dung, ngôn ngữ, tốc độ và giọng ưu tiên

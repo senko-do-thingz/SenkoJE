@@ -1297,6 +1297,16 @@ public class CurriculumLibraryController implements RefreshableView {
             grammarGeneratorTtsGroup.getChildren().add(grammarGeneratorTtsSpeedButton);
             TtsSpeedDropdownButton.configureSplitGroup(
                     grammarGeneratorTtsGroup, grammarGeneratorSpeakButton, grammarGeneratorTtsSpeedButton);
+            grammarGeneratorTtsSpeedButton.setOnRateChanged(rate -> {
+                TargetLanguage lang = resolveCurrentGeneratorLanguage();
+                if (ttsManager != null
+                        && lang != null
+                        && !Boolean.FALSE.equals(generatorTtsVoiceAvailability.get(lang))
+                        && currentGeneratedView != null
+                        && currentGeneratedView.result() instanceof GenerationResult.Success success) {
+                    ttsManager.prefetchAsync(success.sentence().surfaceText(), lang, rate);
+                }
+            });
 
             generatorTtsTooltip = new Tooltip(localizationManager.get("library.grammar.generator.tts.tooltip"));
             Tooltip.install(grammarGeneratorTtsGroup, generatorTtsTooltip);
@@ -1663,6 +1673,9 @@ public class CurriculumLibraryController implements RefreshableView {
         currentGeneratorError = false;
         if (view.result() instanceof GenerationResult.Success success) {
             lastGeneratedSurface = success.sentence().surfaceText();
+            if (ttsManager != null && !Boolean.FALSE.equals(generatorTtsVoiceAvailability.get(point.language()))) {
+                ttsManager.prefetchAsync(success.sentence().surfaceText(), point.language());
+            }
         }
         renderGrammarGeneratorOutput(true);
     }
@@ -1878,6 +1891,12 @@ public class CurriculumLibraryController implements RefreshableView {
                     if (probeId == generatorVoiceProbeSequence.get()
                             && resolveCurrentGeneratorLanguage() == language) {
                         updateGeneratorTtsUiState(language);
+                        if (hasVoice
+                                && ttsManager != null
+                                && currentGeneratedView != null
+                                && currentGeneratedView.result() instanceof GenerationResult.Success success) {
+                            ttsManager.prefetchAsync(success.sentence().surfaceText(), language);
+                        }
                     }
                 },
                 error -> {

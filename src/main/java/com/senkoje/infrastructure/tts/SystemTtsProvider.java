@@ -165,21 +165,14 @@ public class SystemTtsProvider implements TtsService {
         }
     }
 
-    /**
-     * Khởi động sẵn worker TTS nền trên Windows để giảm tối đa độ trễ ở lượt phát âm đầu tiên.
-     */
+    @Override
     public void warmUp() {
         if (osFamily == OsFamily.WINDOWS && windowsWorker != null) {
             windowsWorker.warmUp();
         }
     }
 
-    /**
-     * Tổng hợp âm thầm dữ liệu WAV của một mục trọng tâm vào bộ nhớ đệm LRU trên Windows
-     * mà không phát ra loa, giúp bấm Nghe phản hồi gần như tức thì.
-     *
-     * @param request yêu cầu cần tổng hợp trước
-     */
+    @Override
     public void prefetch(TtsPlaybackRequest request) {
         if (request == null || request.text().isBlank()) {
             return;

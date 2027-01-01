@@ -286,6 +286,11 @@ public class MainShellController {
         if (view.controller() instanceof RefreshableView refreshable) {
             refreshable.refresh();
         }
+        switch (section) {
+            case STUDY, LIBRARY, DICTIONARY, RADICALS, READING_SANDBOX, SETTINGS, DECKS ->
+                    container.getTtsManager().warmUpAsync();
+            default -> { }
+        }
     }
 
     /**

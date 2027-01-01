@@ -807,7 +807,7 @@ class RadicalsViewUiTest {
                 assertFalse(speedBtn.getGraphic().lookupAll(".vector-icon-solid").isEmpty(),
                         "Speed dropdown must render solid downward triangle vector icon");
                 assertEquals(
-                        java.util.List.of("0.5x", "0.75x", "1.0x", "1.25x", "1.5x", "2.0x"),
+                        java.util.List.of("0.5x", "0.6x", "0.75x", "0.85x", "1.0x", "1.25x", "1.5x", "2.0x"),
                         speedBtn.getSpeedMenu().getItems().stream()
                                 .map(javafx.scene.control.MenuItem::getText)
                                 .toList()

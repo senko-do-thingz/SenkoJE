@@ -120,7 +120,7 @@ class SentenceListeningUiTest {
             );
 
             RecordingTtsService fakeTts = new RecordingTtsService(Set.of(TargetLanguage.JA));
-            TtsManager ttsManager = createTtsManager(container, fakeTts);
+            try (TtsManager ttsManager = createTtsManager(container, fakeTts)) {
 
             StudyWorkspaceController router = new StudyWorkspaceController(
                     container.getStudySessionService(),
@@ -313,6 +313,7 @@ class SentenceListeningUiTest {
                 router.requestCloseActiveSession();
                 return null;
             });
+            }
         }
     }
 
@@ -349,7 +350,7 @@ class SentenceListeningUiTest {
             }
 
             RecordingTtsService fakeTts = new RecordingTtsService(Set.of(TargetLanguage.EN));
-            TtsManager ttsManager = createTtsManager(container, fakeTts);
+            try (TtsManager ttsManager = createTtsManager(container, fakeTts)) {
 
             SentenceListeningController ctrl = new SentenceListeningController(
                     container.getPracticeSessionService(),
@@ -474,6 +475,7 @@ class SentenceListeningUiTest {
             assertEquals(100.0, sessions.get(0).scorePercent(), 0.1);
             assertEquals(0, container.getReviewLogRepository()
                     .findByReviewedAtBetween(Instant.EPOCH, Instant.now().plusSeconds(3600)).size());
+            }
         }
     }
 
@@ -497,7 +499,7 @@ class SentenceListeningUiTest {
 
             // Nhà cung cấp TTS giả không có giọng đọc nào
             RecordingTtsService noVoiceTts = new RecordingTtsService(Set.of());
-            TtsManager ttsManager = createTtsManager(container, noVoiceTts);
+            try (TtsManager ttsManager = createTtsManager(container, noVoiceTts)) {
 
             AtomicInteger settingsClicks = new AtomicInteger(0);
             DeckDetailController detailController = new DeckDetailController(
@@ -659,6 +661,7 @@ class SentenceListeningUiTest {
                 assertEquals(3, settingsClicks.get());
                 return null;
             });
+            }
         }
     }
 

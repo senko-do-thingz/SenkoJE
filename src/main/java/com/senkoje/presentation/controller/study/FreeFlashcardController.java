@@ -1098,6 +1098,9 @@ public class FreeFlashcardController implements StudyModePane {
         renderCardFront(card);
         renderCardBack(card);
         applyFlipVisibility();
+        if (ttsManager != null && !autoPlayEnabled) {
+            ttsManager.prefetchAsync(card.term(), card.targetLanguage());
+        }
 
         if (animateAdvance && freeFlashcardPanel != null && freeFlashcardPanel.getScene() != null) {
             MotionHelper.animateCardAdvance(freeFlashcardPanel);

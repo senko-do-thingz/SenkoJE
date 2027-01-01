@@ -1053,6 +1053,9 @@ public class SentenceListeningController implements StudyModePane {
         // Tự động phát câu mới ngay khi chuyển câu mà không bị chặn bởi debounce của câu trước
         lastReplayNanos = 0L;
         startPlayback(prompt.sentence(), normalRate, false);
+        if (ttsManager != null) {
+            ttsManager.prefetchAsync(prompt.sentence(), activeLanguage, SLOW_REPLAY_RATE);
+        }
     }
 
     private void gradeDictationAsync(ListeningPrompt prompt, String userInput, boolean skipped) {
@@ -1096,6 +1099,7 @@ public class SentenceListeningController implements StudyModePane {
             sessionResults.add(result);
             updateActiveChromeTexts();
             renderFeedbackForResult(result);
+            prefetchNextPromptIfPresent();
             listeningNextButton.requestFocus();
         }, error -> {
             if (gen != gradingGeneration) {
@@ -1146,7 +1150,20 @@ public class SentenceListeningController implements StudyModePane {
         sessionResults.add(result);
         updateActiveChromeTexts();
         renderFeedbackForResult(result);
+        prefetchNextPromptIfPresent();
         listeningNextButton.requestFocus();
+    }
+
+    private void prefetchNextPromptIfPresent() {
+        if (ttsManager == null || currentIndex + 1 >= sessionPrompts.size()) {
+            return;
+        }
+        ListeningPrompt nextPrompt = sessionPrompts.get(currentIndex + 1);
+        if (ttsSpeedSelector != null && ttsSpeedSelector.getValue() != null) {
+            ttsManager.prefetchAsync(nextPrompt.sentence(), activeLanguage, ttsSpeedSelector.getValue());
+        } else {
+            ttsManager.prefetchAsync(nextPrompt.sentence(), activeLanguage);
+        }
     }
 
     private void renderFeedbackForResult(SentenceResult result) {

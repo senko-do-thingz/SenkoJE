@@ -265,9 +265,8 @@ public class RadicalDetailPane extends VBox {
         speakSpeedButton.setId(embedded ? "studySpeakSpeedButton" : "detachedSpeakSpeedButton");
         speakSpeedButton.setDisable(onSpeakReading == null);
 
-        HBox speakControlGroup = new HBox(0, speakReadingButton, speakSpeedButton);
-        speakControlGroup.getStyleClass().add("tts-speak-split-group");
-        speakControlGroup.setAlignment(Pos.CENTER_LEFT);
+        HBox speakControlGroup = new HBox(speakReadingButton, speakSpeedButton);
+        TtsSpeedDropdownButton.configureSplitGroup(speakControlGroup, speakReadingButton, speakSpeedButton);
 
         HBox readingRow = new HBox(8, readingPrefixLabel, readingValueLabel, speakControlGroup);
         readingRow.setAlignment(Pos.CENTER_LEFT);

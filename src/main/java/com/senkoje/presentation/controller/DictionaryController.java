@@ -1701,6 +1701,7 @@ public class DictionaryController implements RefreshableView {
         detailContentBox.setManaged(true);
 
         detailTermLabel.setText(entry.term());
+        ttsManager.prefetchAsync(entry.term(), toTargetLanguage(entry.language()));
 
         // Hiển thị cách đọc / Furigana cho tiếng Nhật hoặc phiên âm IPA cho tiếng Anh
         String readingLine = formatReadingLine(entry);
@@ -2318,7 +2319,7 @@ public class DictionaryController implements RefreshableView {
                 result -> handleTtsResult(generation, result),
                 error -> {
                     if (generation == ttsPlaybackGeneration.get()) {
-                        showLocalizedStatus("tts.status.playbackFailed", true);
+                        showLocalizedStatus("tts.status.failed", true);
                     }
                 }
         );

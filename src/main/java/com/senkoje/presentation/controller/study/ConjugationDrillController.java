@@ -1000,6 +1000,9 @@ public class ConjugationDrillController implements StudyModePane {
         conjugationSpeakAnswerButton.setDisable(ttsPlaying);
         conjugationSpeakAnswerButton.setTooltip(new Tooltip(
                 localizationManager.get("conjugation.question.speakTooltip")));
+        if (showSpeakButton) {
+            ttsManager.prefetchAsync(canonical.surface(), TargetLanguage.JA);
+        }
 
         boolean showOverride = !attempt.effectiveCorrect();
         conjugationOverrideButton.setVisible(showOverride);

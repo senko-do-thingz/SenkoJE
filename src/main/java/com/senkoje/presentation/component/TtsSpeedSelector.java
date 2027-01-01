@@ -22,7 +22,7 @@ import org.slf4j.LoggerFactory;
 public class TtsSpeedSelector extends ComboBox<Double> {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(TtsSpeedSelector.class);
-    public static final List<Double> PRESET_RATES = List.of(0.5, 0.75, 1.0, 1.25, 1.5, 2.0);
+    public static final List<Double> PRESET_RATES = List.of(0.5, 0.6, 0.75, 0.85, 1.0, 1.25, 1.5, 2.0);
     private static final double EPSILON = 0.005;
 
     private final TtsManager ttsManager;

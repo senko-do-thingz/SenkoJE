@@ -1,5 +1,6 @@
 package com.senkoje.infrastructure.tts;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -11,6 +12,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.util.Base64;
 import java.util.List;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.CompletableFuture;
@@ -110,18 +112,163 @@ class WindowsPersistentTtsWorkerTest {
             String[] parts = firstFrame.split(" ", 5);
             assertEquals(5, parts.length);
             assertEquals("SPEAK", parts[0]);
-            assertEquals("3", parts[1]);
+            assertEquals("2", parts[1]);
             assertEquals("ja", parts[2]);
             assertEquals(voiceName, WindowsPersistentTtsWorker.decodeBase64Utf8(parts[3]));
             assertEquals(trickyText, WindowsPersistentTtsWorker.decodeBase64Utf8(parts[4]));
 
-            // Giọng đọc trống phải được biểu diễn bằng dấu '-' rõ ràng
+            // Giọng đọc trống phải được biểu diễn bằng dấu '-' rõ ràng và tốc độ 1.0x JA hiệu chỉnh -2
             String[] secondParts = speakLines.get(1).split(" ", 5);
-            assertEquals("0", secondParts[1]);
+            assertEquals("-2", secondParts[1]);
             assertEquals("ja", secondParts[2]);
             assertEquals(WindowsPersistentTtsWorker.EMPTY_FIELD_TOKEN, secondParts[3]);
             assertEquals("図書館", WindowsPersistentTtsWorker.decodeBase64Utf8(secondParts[4]));
         }
+    }
+
+    @Test
+    void shouldMapAllPresetRatesLogarithmicallyWithJapaneseCalibration() {
+        double[] presets = {0.5, 0.6, 0.75, 0.85, 1.0, 1.25, 1.5, 2.0};
+        int[] expectedJa = {-8, -7, -5, -3, -2, 0, 2, 4};
+        int[] expectedEn = {-6, -5, -3, -1, 0, 2, 4, 6};
+
+        for (int i = 0; i < presets.length; i++) {
+            assertEquals(
+                    expectedJa[i],
+                    WindowsPersistentTtsWorker.toSapiRate(presets[i], TargetLanguage.JA),
+                    "Unexpected JA SAPI rate for " + presets[i]
+            );
+            assertEquals(
+                    expectedEn[i],
+                    WindowsPersistentTtsWorker.toSapiRate(presets[i], TargetLanguage.EN),
+                    "Unexpected EN SAPI rate for " + presets[i]
+            );
+            assertEquals(expectedEn[i], WindowsPersistentTtsWorker.toSapiRate(presets[i]));
+        }
+    }
+
+    @Test
+    void shouldWarmUpAndSynthesizeWavWithSsmlRecoveryAndNonAbortingStop() throws Exception {
+        byte[] fakeWav = new byte[]{'R', 'I', 'F', 'F', 1, 2, 3, 4};
+        String encodedWav = Base64.getEncoder().encodeToString(fakeWav);
+        AtomicInteger startCount = new AtomicInteger(0);
+        CountDownLatch synthStarted = new CountDownLatch(1);
+        CountDownLatch releaseSynth = new CountDownLatch(1);
+        List<FakeWorkerTransport> createdTransports = new CopyOnWriteArrayList<>();
+
+        try (WindowsPersistentTtsWorker worker = new WindowsPersistentTtsWorker(
+                command -> {
+                    int index = startCount.incrementAndGet();
+                    FakeWorkerTransport transport;
+                    if (index == 1) {
+                        AtomicInteger synthCalls = new AtomicInteger(0);
+                        transport = new FakeWorkerTransport((line, self) -> {
+                            if (line.startsWith("SYNTH ")) {
+                                int call = synthCalls.incrementAndGet();
+                                if (call == 1) {
+                                    // Lượt 1 giữ lại chờ để kiểm tra stop() KHÔNG được giết lệnh SYNTH nền
+                                    synthStarted.countDown();
+                                    Thread.ofVirtual().start(() -> {
+                                        try {
+                                            releaseSynth.await(3, TimeUnit.SECONDS);
+                                        } catch (InterruptedException ignored) {
+                                            Thread.currentThread().interrupt();
+                                        }
+                                        self.emitStdoutLine("WAV " + encodedWav);
+                                    });
+                                } else {
+                                    // Lượt 2 mô phỏng worker sập bất ngờ -> phải tự phục hồi bằng phiên #2
+                                    self.simulateCrash();
+                                }
+                            }
+                        }, true);
+                    } else {
+                        transport = FakeWorkerTransport.standardAutoWav(fakeWav);
+                    }
+                    createdTransports.add(transport);
+                    return transport;
+                },
+                TEST_STARTUP_TIMEOUT,
+                TEST_SPEAK_TIMEOUT,
+                TEST_SHUTDOWN_GRACE
+        )) {
+            assertTrue(worker.warmUp());
+            assertTrue(worker.hasLiveSession());
+            assertEquals(1, startCount.get());
+
+            CompletableFuture<WindowsPersistentTtsWorker.WorkerSynthResult> inFlightSynth =
+                    CompletableFuture.supplyAsync(() -> worker.synthesizeWav(
+                            new TtsPlaybackRequest("東京、大阪。", TargetLanguage.JA, 1.0, "Microsoft Haruka"),
+                            TEST_SPEAK_TIMEOUT
+                    ));
+
+            assertTrue(synthStarted.await(3, TimeUnit.SECONDS));
+            // stop() chỉ hủy phát âm trực tiếp, tuyệt đối không giết tiến trình nền đang SYNTH
+            worker.stop();
+            assertFalse(createdTransports.getFirst().wasDestroyedForcibly());
+            releaseSynth.countDown();
+
+            WindowsPersistentTtsWorker.WorkerSynthResult first = inFlightSynth.get(3, TimeUnit.SECONDS);
+            assertTrue(first.isSuccess());
+            assertTrue(worker.hasLiveSession());
+            assertArrayEquals(fakeWav, first.wavBytes());
+            assertEquals(1, startCount.get());
+
+            List<String> synthLines = createdTransports.getFirst().receivedSynthLines();
+            assertEquals(1, synthLines.size());
+            String[] parts = synthLines.getFirst().split(" ", 6);
+            assertEquals(6, parts.length);
+            assertEquals("SYNTH", parts[0]);
+            assertEquals("-2", parts[1]);
+            assertEquals("ja", parts[2]);
+            assertEquals("Microsoft Haruka", WindowsPersistentTtsWorker.decodeBase64Utf8(parts[3]));
+            String decodedSsml = WindowsPersistentTtsWorker.decodeBase64Utf8(parts[4]);
+            assertTrue(decodedSsml.contains("<break time=\"60ms\"/>"));
+            assertTrue(decodedSsml.contains("<break time=\"170ms\"/>"));
+            assertEquals("東京、大阪。", WindowsPersistentTtsWorker.decodeBase64Utf8(parts[5]));
+
+            // Lượt 2 gặp crash trên phiên #1 -> tự phục hồi sang phiên #2
+            WindowsPersistentTtsWorker.WorkerSynthResult recovered = worker.synthesizeWav(
+                    new TtsPlaybackRequest("学校", TargetLanguage.JA, 0.85, ""),
+                    TEST_SPEAK_TIMEOUT
+            );
+            assertTrue(recovered.isSuccess());
+            assertArrayEquals(fakeWav, recovered.wavBytes());
+            assertEquals(2, startCount.get());
+        }
+    }
+
+    @Test
+    void shouldAbortInFlightSynthesizeImmediatelyOnClose() throws Exception {
+        CountDownLatch synthEntered = new CountDownLatch(1);
+        List<FakeWorkerTransport> transports = new CopyOnWriteArrayList<>();
+
+        WindowsPersistentTtsWorker worker = new WindowsPersistentTtsWorker(
+                command -> {
+                    FakeWorkerTransport transport = new FakeWorkerTransport((line, self) -> {
+                        if (line.startsWith("SYNTH ")) {
+                            synthEntered.countDown();
+                        }
+                    }, true);
+                    transports.add(transport);
+                    return transport;
+                },
+                TEST_STARTUP_TIMEOUT,
+                Duration.ofSeconds(10),
+                TEST_SHUTDOWN_GRACE
+        );
+
+        CompletableFuture<WindowsPersistentTtsWorker.WorkerSynthResult> synthFuture =
+                CompletableFuture.supplyAsync(() -> worker.synthesizeWav(
+                        new TtsPlaybackRequest("hello", TargetLanguage.EN, 1.0, ""),
+                        Duration.ofSeconds(10)
+                ));
+        assertTrue(synthEntered.await(3, TimeUnit.SECONDS));
+        worker.close();
+
+        WindowsPersistentTtsWorker.WorkerSynthResult result = synthFuture.get(3, TimeUnit.SECONDS);
+        assertEquals(WindowsPersistentTtsWorker.Status.CLOSED, result.status());
+        assertTrue(transports.getFirst().wasDestroyedForcibly());
     }
 
     @Test
@@ -414,6 +561,17 @@ class WindowsPersistentTtsWorkerTest {
             }, true);
         }
 
+        static FakeWorkerTransport standardAutoWav(byte[] wavBytes) {
+            String encoded = Base64.getEncoder().encodeToString(wavBytes);
+            return new FakeWorkerTransport((line, self) -> {
+                if (line.startsWith("SYNTH ")) {
+                    self.emitStdoutLine(WindowsPersistentTtsWorker.WAV_PREFIX + " " + encoded);
+                } else if (line.startsWith("SPEAK ") || WindowsPersistentTtsWorker.STOP_COMMAND.equals(line)) {
+                    self.emitStdoutLine(WindowsPersistentTtsWorker.OK_TOKEN);
+                }
+            }, true);
+        }
+
         void emitStdoutLine(String line) {
             stdout.pushUtf8(line + "\n");
         }
@@ -440,6 +598,10 @@ class WindowsPersistentTtsWorkerTest {
 
         List<String> receivedSpeakLines() {
             return receivedLines.stream().filter(line -> line.startsWith("SPEAK ")).toList();
+        }
+
+        List<String> receivedSynthLines() {
+            return receivedLines.stream().filter(line -> line.startsWith("SYNTH ")).toList();
         }
 
         boolean wasDestroyedForcibly() {

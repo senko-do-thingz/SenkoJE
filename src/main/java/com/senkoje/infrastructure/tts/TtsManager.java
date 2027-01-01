@@ -6,6 +6,14 @@ import com.senkoje.domain.model.TargetLanguage;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Trình điều phối TTS ngoại tuyến chọn đúng nhà cung cấp (System, Bundled hoặc Unsupported)
@@ -13,10 +21,18 @@ import java.util.Objects;
  */
 public class TtsManager implements AutoCloseable {
 
+    private static final Logger LOGGER = LoggerFactory.getLogger(TtsManager.class);
+
     private final AppSettingsService appSettingsService;
     private final TtsService systemProvider;
     private final TtsService bundledProvider;
     private final TtsService unsupportedProvider;
+    private final Object prefetchExecutorLock = new Object();
+    private volatile ExecutorService prefetchExecutor;
+    private final AtomicReference<PendingPrefetch> pendingPrefetch = new AtomicReference<>();
+    private final AtomicBoolean warmUpRequested = new AtomicBoolean(false);
+    private final AtomicBoolean prefetchDrainScheduled = new AtomicBoolean(false);
+    private final AtomicBoolean closed = new AtomicBoolean(false);
 
     /**
      * Khởi tạo trình điều phối TTS với đầy đủ ba nhà cung cấp theo kiến trúc ứng dụng.
@@ -46,7 +62,10 @@ public class TtsManager implements AutoCloseable {
      * @return nhà cung cấp TTS đang hoạt động (luôn trả về UnsupportedTtsProvider nếu TTS bị tắt)
      */
     public TtsService resolveActiveProvider() {
-        TtsPreferences prefs = appSettingsService.getTtsPreferences();
+        return resolveProvider(appSettingsService.getTtsPreferences());
+    }
+
+    private TtsService resolveProvider(TtsPreferences prefs) {
         if (!prefs.enabled()) {
             return unsupportedProvider;
         }
@@ -121,14 +140,201 @@ public class TtsManager implements AutoCloseable {
      */
     public TtsPlaybackResult speak(String text, TargetLanguage language, double speechRate) {
         Objects.requireNonNull(language, "language must not be null");
+        pendingPrefetch.set(null);
         TtsPreferences prefs = appSettingsService.getTtsPreferences();
         double clampedRate = clampSpeechRate(speechRate);
         if (!prefs.enabled()) {
             return unsupportedProvider.speak(new TtsPlaybackRequest(text, language, clampedRate, ""));
         }
         String preferredVoice = language == TargetLanguage.JA ? prefs.japaneseVoice() : prefs.englishVoice();
-        TtsService provider = resolveActiveProvider();
+        TtsService provider = resolveProvider(prefs);
         return provider.speak(new TtsPlaybackRequest(text, language, clampedRate, preferredVoice));
+    }
+
+    /**
+     * Khởi động sẵn nhà cung cấp TTS đang bật (đồng bộ, nên gọi trên luồng nền).
+     */
+    public void warmUp() {
+        if (closed.get()) {
+            return;
+        }
+        TtsPreferences prefs = appSettingsService.getTtsPreferences();
+        if (!prefs.enabled()) {
+            return;
+        }
+        resolveProvider(prefs).warmUp();
+    }
+
+    /**
+     * Tổng hợp đệm trước một đoạn văn bản trọng tâm theo tốc độ mặc định trong cấu hình (đồng bộ).
+     *
+     * @param text nội dung văn bản cần tổng hợp trước
+     * @param language ngôn ngữ đích của văn bản
+     */
+    public void prefetch(String text, TargetLanguage language) {
+        if (closed.get() || text == null || text.isBlank() || language == null) {
+            return;
+        }
+        TtsPreferences prefs = appSettingsService.getTtsPreferences();
+        if (!prefs.enabled()) {
+            return;
+        }
+        prefetchWithPreferences(prefs, text, language, prefs.speechRate());
+    }
+
+    /**
+     * Tổng hợp đệm trước một đoạn văn bản trọng tâm theo tốc độ ghi đè tạm thời (đồng bộ).
+     *
+     * @param text nội dung văn bản cần tổng hợp trước
+     * @param language ngôn ngữ đích của văn bản
+     * @param speechRate tốc độ đọc mong muốn
+     */
+    public void prefetch(String text, TargetLanguage language, double speechRate) {
+        if (closed.get() || text == null || text.isBlank() || language == null) {
+            return;
+        }
+        TtsPreferences prefs = appSettingsService.getTtsPreferences();
+        if (!prefs.enabled()) {
+            return;
+        }
+        prefetchWithPreferences(prefs, text, language, speechRate);
+    }
+
+    /**
+     * Lên lịch khởi động sẵn nhà cung cấp TTS trên luồng nền daemon không chặn luồng JavaFX.
+     * Tự động bỏ qua tức thì nếu không có nhà cung cấp nào hỗ trợ chuẩn bị nền.
+     */
+    public void warmUpAsync() {
+        if (closed.get() || !hasAnyBackgroundPreparationProvider()) {
+            return;
+        }
+        warmUpRequested.set(true);
+        schedulePrefetchDrain();
+    }
+
+    /**
+     * Lên lịch tổng hợp đệm trước mục trọng tâm mới nhất trên luồng nền daemon (không chặn FX Thread).
+     * Các yêu cầu liên tiếp tự động gộp chỉ giữ mục mới nhất để tránh dồn hàng đợi khi người dùng lướt nhanh.
+     * Tự động bỏ qua tức thì nếu không có nhà cung cấp nào hỗ trợ chuẩn bị nền.
+     *
+     * @param text nội dung văn bản cần tổng hợp trước
+     * @param language ngôn ngữ đích
+     */
+    public void prefetchAsync(String text, TargetLanguage language) {
+        if (closed.get() || !hasAnyBackgroundPreparationProvider()
+                || text == null || text.isBlank() || language == null) {
+            return;
+        }
+        pendingPrefetch.set(new PendingPrefetch(text, language, null));
+        schedulePrefetchDrain();
+    }
+
+    /**
+     * Lên lịch tổng hợp đệm trước mục trọng tâm mới nhất với tốc độ ghi đè trên luồng nền daemon.
+     * Tự động bỏ qua tức thì nếu không có nhà cung cấp nào hỗ trợ chuẩn bị nền.
+     *
+     * @param text nội dung văn bản cần tổng hợp trước
+     * @param language ngôn ngữ đích
+     * @param speechRate tốc độ đọc mong muốn
+     */
+    public void prefetchAsync(String text, TargetLanguage language, double speechRate) {
+        if (closed.get() || !hasAnyBackgroundPreparationProvider()
+                || text == null || text.isBlank() || language == null) {
+            return;
+        }
+        pendingPrefetch.set(new PendingPrefetch(text, language, speechRate));
+        schedulePrefetchDrain();
+    }
+
+    private boolean hasAnyBackgroundPreparationProvider() {
+        return systemProvider.supportsBackgroundPreparation()
+                || bundledProvider.supportsBackgroundPreparation()
+                || unsupportedProvider.supportsBackgroundPreparation();
+    }
+
+    private void prefetchWithPreferences(
+            TtsPreferences prefs,
+            String text,
+            TargetLanguage language,
+            double speechRate
+    ) {
+        double clampedRate = clampSpeechRate(speechRate);
+        String preferredVoice = language == TargetLanguage.JA ? prefs.japaneseVoice() : prefs.englishVoice();
+        resolveProvider(prefs).prefetch(new TtsPlaybackRequest(text, language, clampedRate, preferredVoice));
+    }
+
+    private void schedulePrefetchDrain() {
+        if (closed.get() || !prefetchDrainScheduled.compareAndSet(false, true)) {
+            return;
+        }
+        ExecutorService executor = getOrCreatePrefetchExecutor();
+        if (executor == null || closed.get()) {
+            prefetchDrainScheduled.set(false);
+            return;
+        }
+        try {
+            executor.execute(this::drainPrefetchQueue);
+        } catch (RejectedExecutionException ignored) {
+            prefetchDrainScheduled.set(false);
+        }
+    }
+
+    private void drainPrefetchQueue() {
+        try {
+            while (!closed.get() && !Thread.currentThread().isInterrupted()) {
+                PendingPrefetch next = pendingPrefetch.getAndSet(null);
+                if (next != null) {
+                    // Tổng hợp đệm tự làm ấm worker nên xóa cờ warmUp chờ để tránh đọc SQLite hai lần
+                    warmUpRequested.set(false);
+                    try {
+                        if (next.speechRateOverride() == null) {
+                            prefetch(next.text(), next.language());
+                        } else {
+                            prefetch(next.text(), next.language(), next.speechRateOverride());
+                        }
+                    } catch (RuntimeException error) {
+                        LOGGER.debug("Background TTS prefetch failed", error);
+                    }
+                    continue;
+                }
+                if (warmUpRequested.getAndSet(false)) {
+                    try {
+                        warmUp();
+                    } catch (RuntimeException error) {
+                        LOGGER.debug("Background TTS warm-up failed", error);
+                    }
+                    continue;
+                }
+                break;
+            }
+        } finally {
+            prefetchDrainScheduled.set(false);
+            if (!closed.get() && !Thread.currentThread().isInterrupted()
+                    && (warmUpRequested.get() || pendingPrefetch.get() != null)) {
+                schedulePrefetchDrain();
+            }
+        }
+    }
+
+    private ExecutorService getOrCreatePrefetchExecutor() {
+        ExecutorService existing = prefetchExecutor;
+        if (existing != null) {
+            return existing;
+        }
+        synchronized (prefetchExecutorLock) {
+            if (closed.get()) {
+                return null;
+            }
+            if (prefetchExecutor == null) {
+                prefetchExecutor = Executors.newSingleThreadExecutor(runnable -> {
+                    Thread thread = new Thread(runnable, "senkoje-tts-prefetch");
+                    thread.setDaemon(true);
+                    thread.setPriority(Math.max(Thread.MIN_PRIORITY, Thread.NORM_PRIORITY - 1));
+                    return thread;
+                });
+            }
+            return prefetchExecutor;
+        }
     }
 
     /**
@@ -150,6 +356,7 @@ public class TtsManager implements AutoCloseable {
             String voiceId
     ) {
         Objects.requireNonNull(language, "language must not be null");
+        pendingPrefetch.set(null);
         stop();
         String normalized = providerId == null ? "" : providerId.trim().toLowerCase(Locale.ROOT);
         TtsService provider = switch (normalized) {
@@ -228,9 +435,30 @@ public class TtsManager implements AutoCloseable {
      */
     @Override
     public void close() {
+        closed.set(true);
+        warmUpRequested.set(false);
+        pendingPrefetch.set(null);
+        ExecutorService executorToStop;
+        synchronized (prefetchExecutorLock) {
+            executorToStop = prefetchExecutor;
+            prefetchExecutor = null;
+        }
+        if (executorToStop != null) {
+            executorToStop.shutdownNow();
+        }
         closeProviderQuietly(systemProvider);
         closeProviderQuietly(bundledProvider);
         closeProviderQuietly(unsupportedProvider);
+        if (executorToStop != null) {
+            try {
+                executorToStop.awaitTermination(2_000L, TimeUnit.MILLISECONDS);
+            } catch (InterruptedException interrupted) {
+                Thread.currentThread().interrupt();
+            }
+        }
+    }
+
+    private record PendingPrefetch(String text, TargetLanguage language, Double speechRateOverride) {
     }
 
     private static void closeProviderQuietly(TtsService provider) {

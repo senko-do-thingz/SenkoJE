@@ -87,6 +87,7 @@ class CurriculumLibraryUiTest {
             latch.countDown();
         }
         assertTrue(latch.await(15, TimeUnit.SECONDS), "JavaFX toolkit failed to start");
+        Platform.setImplicitExit(false);
     }
 
     @Test
@@ -1214,6 +1215,41 @@ class CurriculumLibraryUiTest {
             // 3. Bộ lọc Furigana theo JLPT: chọn N5 ẩn ほん (本 là N5) nhưng giữ nguyên わたし (私 N4) và べんきょう (勉強 N4)
             runOnFxThread(() -> {
                 Node tabContent = grammarTabContent(rootRef.get());
+                Button speakBtn = (Button) tabContent.lookup("#grammarGeneratorSpeakButton");
+                TtsSpeedDropdownButton speedBtn =
+                        (TtsSpeedDropdownButton) tabContent.lookup("#grammarGeneratorTtsSpeedButton");
+                javafx.scene.layout.HBox splitGroup =
+                        (javafx.scene.layout.HBox) tabContent.lookup("#grammarGeneratorTtsGroup");
+                splitGroup.applyCss();
+                speedBtn.applyCss();
+                assertEquals(-1.0, splitGroup.getSpacing(), 0.001,
+                        "Grammar generator split TTS group must use CSS -fx-spacing: -1");
+                assertNotNull(speedBtn.getBorder());
+                assertFalse(speedBtn.getBorder().getStrokes().isEmpty());
+                assertEquals(1.0, speedBtn.getBorder().getStrokes().getFirst().getWidths().getLeft(), 0.001,
+                        "Grammar generator regular speed dropdown must preserve 1px left border");
+
+                javafx.stage.Stage probeStage = new javafx.stage.Stage();
+                probeStage.setOpacity(0.0);
+                probeStage.setX(-10_000);
+                probeStage.setY(-10_000);
+                probeStage.setScene(sceneRef.get());
+                try {
+                    probeStage.show();
+                    speedBtn.getSpeedMenu().show(speedBtn, javafx.geometry.Side.BOTTOM, 0, 4);
+                    assertTrue(speedBtn.getSpeedMenu().isShowing());
+                    assertTrue(speedBtn.getStyleClass().contains("tts-speed-dropdown-btn-open"));
+                    assertTrue(speedBtn.getViewOrder() < speakBtn.getViewOrder(),
+                            "Opening speed dropdown must elevate speedBtn above speakBtn via viewOrder");
+                    assertEquals(speakBtn, splitGroup.getChildren().get(0));
+                    assertEquals(speedBtn, splitGroup.getChildren().get(1));
+                } finally {
+                    speedBtn.getSpeedMenu().hide();
+                    probeStage.hide();
+                    probeStage.setScene(null);
+                }
+                assertFalse(speedBtn.getStyleClass().contains("tts-speed-dropdown-btn-open"));
+
                 FuriganaView fv = (FuriganaView) tabContent.lookup("#grammarGeneratorFuriganaView");
                 Set<String> allRubies = collectVisibleRubyTexts(fv);
                 assertTrue(allRubies.contains("ほん"), "Expected ほん before filter: " + allRubies);

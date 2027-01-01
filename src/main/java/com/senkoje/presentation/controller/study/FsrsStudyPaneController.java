@@ -1160,6 +1160,9 @@ public class FsrsStudyPaneController implements StudyModePane {
         renderDictationSection(item, paused);
         updateRatingButtonLabels(item.ratingPreviews());
         updateRevealStateUi();
+        if (ttsManager != null && !(dictationMode && audioFirstDictation)) {
+            ttsManager.prefetchAsync(card.term(), deck.targetLanguage());
+        }
     }
 
     private void renderCardFront(StudyCardItem item) {

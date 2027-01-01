@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.function.Consumer;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.WeakChangeListener;
 import javafx.geometry.Pos;
@@ -23,6 +24,7 @@ import javafx.scene.control.RadioMenuItem;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.control.Tooltip;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.HBox;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -35,6 +37,8 @@ public class TtsSpeedDropdownButton extends Button {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(TtsSpeedDropdownButton.class);
     private static final double EPSILON = 0.005;
+    private static final String OPEN_STYLE_CLASS = "tts-speed-dropdown-btn-open";
+    private static final String SPLIT_ELEVATION_INSTALLED_KEY = "senko.tts.splitElevationInstalled";
 
     private final LocalizationManager localizationManager;
     private final BackgroundTaskExecutor backgroundTaskExecutor;
@@ -47,6 +51,7 @@ public class TtsSpeedDropdownButton extends Button {
             (obs, oldLocale, newLocale) -> updateTooltipAndAccessibleText();
 
     private TtsManager ttsManager;
+    private Consumer<Double> onRateChanged;
     private double currentRate = 1.0;
 
     /**
@@ -80,6 +85,15 @@ public class TtsSpeedDropdownButton extends Button {
 
         speedMenu = new ContextMenu();
         MotionHelper.installSmoothContextMenu(speedMenu);
+        speedMenu.showingProperty().addListener((obs, wasShowing, isShowing) -> {
+            if (Boolean.TRUE.equals(isShowing)) {
+                if (!getStyleClass().contains(OPEN_STYLE_CLASS)) {
+                    getStyleClass().add(OPEN_STYLE_CLASS);
+                }
+            } else {
+                getStyleClass().remove(OPEN_STYLE_CLASS);
+            }
+        });
 
         speedTooltip = new Tooltip();
         setTooltip(speedTooltip);
@@ -101,6 +115,56 @@ public class TtsSpeedDropdownButton extends Button {
     }
 
     /**
+     * Cấu hình nhóm nút tách đôi loa phát âm và mũi tên tốc độ để dùng chung viền giữa 1px
+     * mà vẫn nâng đúng nửa đang di chuột, nhấn giữ, tiêu điểm hoặc đang mở trình đơn lên trên
+     * bằng viewOrder mà không làm đảo vị trí trái-phải của các nút con trong HBox.
+     *
+     * @param splitGroup hộp HBox chứa nút loa và nút tốc độ
+     * @param speakButton nút loa phát âm bên trái
+     * @param speedButton nút mũi tên chọn tốc độ bên phải
+     */
+    public static void configureSplitGroup(
+            HBox splitGroup,
+            Button speakButton,
+            TtsSpeedDropdownButton speedButton
+    ) {
+        if (splitGroup == null || speakButton == null || speedButton == null) {
+            return;
+        }
+        if (!splitGroup.getStyleClass().contains("tts-speak-split-group")) {
+            splitGroup.getStyleClass().add("tts-speak-split-group");
+        }
+        splitGroup.setAlignment(Pos.CENTER_LEFT);
+        if (splitGroup.getProperties().putIfAbsent(SPLIT_ELEVATION_INSTALLED_KEY, Boolean.TRUE) != null) {
+            return;
+        }
+
+        Runnable updateElevation = () -> {
+            speakButton.setViewOrder(
+                    (speakButton.isPressed() || speakButton.isHover())
+                            ? -2.0
+                            : (speakButton.isFocused() ? -1.0 : 0.0)
+            );
+            speedButton.setViewOrder(
+                    (speedButton.getSpeedMenu().isShowing() || speedButton.isPressed() || speedButton.isHover())
+                            ? -2.0
+                            : (speedButton.isFocused() ? -1.0 : 0.0)
+            );
+        };
+
+        speakButton.hoverProperty().addListener((obs, oldVal, newVal) -> updateElevation.run());
+        speakButton.pressedProperty().addListener((obs, oldVal, newVal) -> updateElevation.run());
+        speakButton.focusedProperty().addListener((obs, oldVal, newVal) -> updateElevation.run());
+
+        speedButton.hoverProperty().addListener((obs, oldVal, newVal) -> updateElevation.run());
+        speedButton.pressedProperty().addListener((obs, oldVal, newVal) -> updateElevation.run());
+        speedButton.focusedProperty().addListener((obs, oldVal, newVal) -> updateElevation.run());
+        speedButton.getSpeedMenu().showingProperty().addListener((obs, oldVal, newVal) -> updateElevation.run());
+
+        updateElevation.run();
+    }
+
+    /**
      * Gắn hoặc cập nhật trình điều phối TTS sau khi khởi tạo và đồng bộ lại tốc độ đang lưu trên luồng nền.
      *
      * @param ttsManager trình điều phối TTS (có thể null)
@@ -110,6 +174,15 @@ public class TtsSpeedDropdownButton extends Button {
         if (ttsManager != null) {
             syncFromSettings();
         }
+    }
+
+    /**
+     * Đăng ký hàm gọi lại tùy chọn mỗi khi người dùng chọn tốc độ mới từ trình đơn thả xuống.
+     *
+     * @param onRateChanged hàm nhận giá trị tốc độ vừa chọn (có thể null)
+     */
+    public void setOnRateChanged(Consumer<Double> onRateChanged) {
+        this.onRateChanged = onRateChanged;
     }
 
     /**
@@ -149,6 +222,9 @@ public class TtsSpeedDropdownButton extends Button {
                     savedRate -> { },
                     error -> LOGGER.warn("Failed to persist TTS speech rate {}", rounded, error)
             );
+        }
+        if (onRateChanged != null) {
+            onRateChanged.accept(rounded);
         }
     }
 

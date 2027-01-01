@@ -1132,9 +1132,8 @@ public class KanjiDetailPane extends VBox {
                             backgroundTaskExecutor,
                             dialogMode
                     );
-                    HBox speakGroup = new HBox(0, speakBtn, speedBtn);
-                    speakGroup.getStyleClass().add("tts-speak-split-group");
-                    speakGroup.setAlignment(Pos.CENTER_LEFT);
+                    HBox speakGroup = new HBox(speakBtn, speedBtn);
+                    TtsSpeedDropdownButton.configureSplitGroup(speakGroup, speakBtn, speedBtn);
                     rowActions.getChildren().add(speakGroup);
                 } else {
                     rowActions.getChildren().add(speakBtn);

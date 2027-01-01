@@ -227,7 +227,7 @@
                                                                   alignment="CENTER_LEFT"
                                                                   styleClass="library-generator-actions-row"
                                                                   visible="false" managed="false">
-                                                            <HBox fx:id="grammarGeneratorTtsGroup" spacing="0"
+                                                            <HBox fx:id="grammarGeneratorTtsGroup"
                                                                   alignment="CENTER_LEFT"
                                                                   styleClass="tts-speak-split-group">
                                                                 <Button fx:id="grammarGeneratorSpeakButton"

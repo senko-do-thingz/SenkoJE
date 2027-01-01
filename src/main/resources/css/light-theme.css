@@ -3255,6 +3255,7 @@
 /* Nhóm nút tách đôi loa phát âm + mũi tên nhỏ chọn tốc độ đọc TTS (Chế độ sáng) */
 .tts-speak-split-group {
     -fx-alignment: center-left;
+    -fx-spacing: -1;
 }
 
 .radical-speak-button.tts-split-speak-btn {
@@ -3282,7 +3283,7 @@
 .tts-speed-dropdown-btn-compact {
     -fx-background-color: #F8FAFC;
     -fx-border-color: -senko-border;
-    -fx-border-width: 1 1 1 0;
+    -fx-border-width: 1;
     -fx-background-radius: 0 8 8 0;
     -fx-border-radius: 0 8 8 0;
     -fx-min-width: 20;
@@ -3296,7 +3297,7 @@
 .tts-speed-dropdown-btn-regular {
     -fx-background-color: #FFFFFF;
     -fx-border-color: -senko-border-strong;
-    -fx-border-width: 1 1 1 0;
+    -fx-border-width: 1;
     -fx-background-radius: 0 10 10 0;
     -fx-border-radius: 0 10 10 0;
     -fx-min-width: 26;
@@ -3318,6 +3319,11 @@
 }
 
 .tts-speed-dropdown-btn:pressed {
+    -fx-background-color: #FCE7F3;
+    -fx-border-color: #EC4899;
+}
+
+.tts-speed-dropdown-btn-open {
     -fx-background-color: #FCE7F3;
     -fx-border-color: #EC4899;
 }

@@ -38,6 +38,32 @@ public interface TtsService extends AutoCloseable {
     }
 
     /**
+     * Cho biết nhà cung cấp này có thực sự hỗ trợ khởi động sẵn nền (warmUp) hoặc tổng hợp đệm (prefetch) hay không.
+     * Mặc định trả về false để TtsManager bỏ qua luồng nền và truy vấn SQLite không cần thiết.
+     *
+     * @return true nếu nhà cung cấp có thao tác chuẩn bị nền thực tế
+     */
+    default boolean supportsBackgroundPreparation() {
+        return false;
+    }
+
+    /**
+     * Khởi động sẵn tài nguyên nền (nếu có) để rút ngắn độ trễ ở lượt phát âm đầu tiên.
+     */
+    default void warmUp() {
+        // Mặc định không làm gì đối với các nhà cung cấp không có tiến trình nền ấm
+    }
+
+    /**
+     * Tổng hợp trước âm thanh cho một mục trọng tâm vào bộ nhớ đệm (nếu hỗ trợ) mà không phát ra loa.
+     *
+     * @param request yêu cầu cần tổng hợp trước
+     */
+    default void prefetch(TtsPlaybackRequest request) {
+        // Mặc định không làm gì đối với các nhà cung cấp không hỗ trợ tổng hợp đệm
+    }
+
+    /**
      * Thực hiện phát âm văn bản ngoại tuyến theo yêu cầu.
      *
      * @param request yêu cầu phát âm gồm nội dung, ngôn ngữ, tốc độ và giọng ưu tiên

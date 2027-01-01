@@ -1,0 +1,1126 @@
+{
+  "version": "1.0.0",
+  "language": "EN",
+  "templates": [
+    {
+      "id": "en_c1_negative_inversion_c1",
+      "grammar_point_id": "en_c1_negative_inversion",
+      "min_vocab_level": "B2",
+      "sentence": "Never before have local schools hosted such a diverse international science fair.",
+      "translation_vi": "Chưa từng có tiền lệ nào mà các trường địa phương tổ chức một hội chợ khoa học quốc tế đa dạng đến thế.",
+      "translation_en": "Never before have local schools hosted such a diverse international science fair."
+    },
+    {
+      "id": "en_c1_negative_inversion_c2",
+      "grammar_point_id": "en_c1_negative_inversion",
+      "min_vocab_level": "B2",
+      "sentence": "Seldom does a small coastal town attract visitors throughout the entire winter season.",
+      "translation_vi": "Hiếm khi một thị trấn ven biển nhỏ lại thu hút du khách suốt cả mùa đông.",
+      "translation_en": "Seldom does a small coastal town attract visitors throughout the entire winter season."
+    },
+    {
+      "id": "en_c1_negative_inversion_c3",
+      "grammar_point_id": "en_c1_negative_inversion",
+      "min_vocab_level": "C1",
+      "sentence": "Not only did the restoration preserve the frescoes, but it also revealed hidden inscriptions beneath them.",
+      "translation_vi": "Đợt phục chế không chỉ bảo tồn các bức bích họa mà còn hé lộ những dòng khắc ẩn giấu bên dưới.",
+      "translation_en": "Not only did the restoration preserve the frescoes, but it also revealed hidden inscriptions beneath them."
+    },
+    {
+      "id": "en_c1_negative_inversion_c4",
+      "grammar_point_id": "en_c1_negative_inversion",
+      "min_vocab_level": "C1",
+      "sentence": "Little did the negotiators anticipate how swiftly public opinion would turn against the draft treaty.",
+      "translation_vi": "Các nhà đàm phán đâu có ngờ dư luận lại xoay chiều phản đối bản dự thảo hiệp ước nhanh đến vậy.",
+      "translation_en": "Little did the negotiators anticipate how swiftly public opinion would turn against the draft treaty."
+    },
+    {
+      "id": "en_c1_negative_inversion_c5",
+      "grammar_point_id": "en_c1_negative_inversion",
+      "min_vocab_level": "C1",
+      "sentence": "At no point during the inquiry did the witness contradict her original written deposition.",
+      "translation_vi": "Không có thời điểm nào trong suốt cuộc điều tra mà nhân chứng tự mâu thuẫn với bản khai bằng văn bản ban đầu.",
+      "translation_en": "At no point during the inquiry did the witness contradict her original written deposition."
+    },
+    {
+      "id": "en_c1_cleft_sentences_c1",
+      "grammar_point_id": "en_c1_cleft_sentences",
+      "min_vocab_level": "B2",
+      "sentence": "It was the quiet library upstairs that helped me stay focused during exam week.",
+      "translation_vi": "Chính phòng thư viện yên tĩnh trên lầu đã giúp tôi giữ tập trung trong suốt tuần thi.",
+      "translation_en": "It was the quiet library upstairs that helped me stay focused during exam week."
+    },
+    {
+      "id": "en_c1_cleft_sentences_c2",
+      "grammar_point_id": "en_c1_cleft_sentences",
+      "min_vocab_level": "B2",
+      "sentence": "What impressed the judges most was the clarity of her spoken explanation.",
+      "translation_vi": "Điều gây ấn tượng mạnh nhất với ban giám khảo là sự mạch lạc trong phần thuyết minh của cô ấy.",
+      "translation_en": "What impressed the judges most was the clarity of her spoken explanation."
+    },
+    {
+      "id": "en_c1_cleft_sentences_c3",
+      "grammar_point_id": "en_c1_cleft_sentences",
+      "min_vocab_level": "C1",
+      "sentence": "It is disciplined editing, rather than initial inspiration, that turns a rough draft into lucid prose.",
+      "translation_vi": "Chính khâu biên tập kỷ luật, chứ không phải cảm hứng ban đầu, mới biến bản nháp thô thành văn chương sáng rõ.",
+      "translation_en": "It is disciplined editing, rather than initial inspiration, that turns a rough draft into lucid prose."
+    },
+    {
+      "id": "en_c1_cleft_sentences_c4",
+      "grammar_point_id": "en_c1_cleft_sentences",
+      "min_vocab_level": "C1",
+      "sentence": "What distinguishes this archival collection is its uninterrupted ledger of maritime trade.",
+      "translation_vi": "Điều làm nên nét khác biệt cho bộ sưu tập lưu trữ này là chuỗi sổ sách thương mại hàng hải không hề gián đoạn.",
+      "translation_en": "What distinguishes this archival collection is its uninterrupted ledger of maritime trade."
+    },
+    {
+      "id": "en_c1_cleft_sentences_c5",
+      "grammar_point_id": "en_c1_cleft_sentences",
+      "min_vocab_level": "C1",
+      "sentence": "It was only through tireless community advocacy that the wetlands escaped commercial zoning.",
+      "translation_vi": "Chính nhờ sự vận động không mệt mỏi của cộng đồng mà vùng đất ngập nước mới tránh khỏi quy hoạch thương mại.",
+      "translation_en": "It was only through tireless community advocacy that the wetlands escaped commercial zoning."
+    },
+    {
+      "id": "en_c1_subjunctive_mood_c1",
+      "grammar_point_id": "en_c1_subjunctive_mood",
+      "min_vocab_level": "B2",
+      "sentence": "The coach insisted that every player arrive twenty minutes before kickoff.",
+      "translation_vi": "Huấn luyện viên yêu cầu mọi cầu thủ đều phải có mặt sớm hai mươi phút trước giờ giao bóng.",
+      "translation_en": "The coach insisted that every player arrive twenty minutes before kickoff."
+    },
+    {
+      "id": "en_c1_subjunctive_mood_c2",
+      "grammar_point_id": "en_c1_subjunctive_mood",
+      "min_vocab_level": "B2",
+      "sentence": "It is vital that the emergency exit remain unlocked whenever the hall is occupied.",
+      "translation_vi": "Điều tối quan trọng là lối thoát hiểm phải luôn mở khóa mỗi khi trong hội trường có người.",
+      "translation_en": "It is vital that the emergency exit remain unlocked whenever the hall is occupied."
+    },
+    {
+      "id": "en_c1_subjunctive_mood_c3",
+      "grammar_point_id": "en_c1_subjunctive_mood",
+      "min_vocab_level": "C1",
+      "sentence": "The ethics panel demanded that the researcher disclose every potential conflict of interest.",
+      "translation_vi": "Hội đồng đạo đức yêu cầu nhà nghiên cứu phải công khai mọi xung đột lợi ích tiềm ẩn.",
+      "translation_en": "The ethics panel demanded that the researcher disclose every potential conflict of interest."
+    },
+    {
+      "id": "en_c1_subjunctive_mood_c4",
+      "grammar_point_id": "en_c1_subjunctive_mood",
+      "min_vocab_level": "C1",
+      "sentence": "The mediator proposed that neither party release unilateral statements during the truce.",
+      "translation_vi": "Người hòa giải đề xuất rằng không bên nào đưa ra tuyên bố đơn phương trong thời gian đình chiến.",
+      "translation_en": "The mediator proposed that neither party release unilateral statements during the truce."
+    },
+    {
+      "id": "en_c1_subjunctive_mood_c5",
+      "grammar_point_id": "en_c1_subjunctive_mood",
+      "min_vocab_level": "C1",
+      "sentence": "It is imperative that archival reels be stored at a strictly regulated humidity level.",
+      "translation_vi": "Điều cấp thiết là các cuộn phim lưu trữ phải được bảo quản ở mức độ ẩm kiểm soát nghiêm ngặt.",
+      "translation_en": "It is imperative that archival reels be stored at a strictly regulated humidity level."
+    },
+    {
+      "id": "en_c1_inverted_conditionals_c1",
+      "grammar_point_id": "en_c1_inverted_conditionals",
+      "min_vocab_level": "B2",
+      "sentence": "Should the train arrive behind schedule, our shuttle driver will wait outside the north gate.",
+      "translation_vi": "Nếu chuyến tàu đến muộn hơn lịch trình, tài xế xe trung chuyển sẽ chờ bên ngoài cổng bắc.",
+      "translation_en": "Should the train arrive behind schedule, our shuttle driver will wait outside the north gate."
+    },
+    {
+      "id": "en_c1_inverted_conditionals_c2",
+      "grammar_point_id": "en_c1_inverted_conditionals",
+      "min_vocab_level": "B2",
+      "sentence": "Had she checked the weather alert earlier, she would have postponed the coastal drive.",
+      "translation_vi": "Nếu cô ấy xem cảnh báo thời tiết sớm hơn, cô ấy đã hoãn chuyến lái xe ven biển lại.",
+      "translation_en": "Had she checked the weather alert earlier, she would have postponed the coastal drive."
+    },
+    {
+      "id": "en_c1_inverted_conditionals_c3",
+      "grammar_point_id": "en_c1_inverted_conditionals",
+      "min_vocab_level": "C1",
+      "sentence": "Were the municipality to pedestrianize the old square, local cafes would likely flourish.",
+      "translation_vi": "Nếu chính quyền thành phố biến quảng trường cổ thành phố đi bộ, các quán cà phê địa phương hẳn sẽ khởi sắc.",
+      "translation_en": "Were the municipality to pedestrianize the old square, local cafes would likely flourish."
+    },
+    {
+      "id": "en_c1_inverted_conditionals_c4",
+      "grammar_point_id": "en_c1_inverted_conditionals",
+      "min_vocab_level": "C1",
+      "sentence": "Had the auditors not scrutinized the subsidiary ledger, the discrepancy would have gone undetected.",
+      "translation_vi": "Nếu các kiểm toán viên không rà soát kỹ sổ cái công ty con, khoản chênh lệch đó đã không bị phát hiện.",
+      "translation_en": "Had the auditors not scrutinized the subsidiary ledger, the discrepancy would have gone undetected."
+    },
+    {
+      "id": "en_c1_inverted_conditionals_c5",
+      "grammar_point_id": "en_c1_inverted_conditionals",
+      "min_vocab_level": "C1",
+      "sentence": "Should any discrepancy arise during reconciliation, notify the compliance officer immediately.",
+      "translation_vi": "Nếu phát sinh bất kỳ sai lệch nào trong quá trình đối chiếu, hãy báo ngay cho cán bộ tuân thủ.",
+      "translation_en": "Should any discrepancy arise during reconciliation, notify the compliance officer immediately."
+    },
+    {
+      "id": "en_c1_future_perfect_continuous_c1",
+      "grammar_point_id": "en_c1_future_perfect_continuous",
+      "min_vocab_level": "B2",
+      "sentence": "By Friday evening, the students will have completed every listening drill in the workbook.",
+      "translation_vi": "Tính đến tối thứ Sáu, các học viên sẽ đã hoàn thành toàn bộ bài luyện nghe trong sách bài tập.",
+      "translation_en": "By Friday evening, the students will have completed every listening drill in the workbook."
+    },
+    {
+      "id": "en_c1_future_perfect_continuous_c2",
+      "grammar_point_id": "en_c1_future_perfect_continuous",
+      "min_vocab_level": "B2",
+      "sentence": "In October, my parents will have been running their neighborhood bakery for thirty years.",
+      "translation_vi": "Vào tháng Mười này, bố mẹ tôi sẽ đã điều hành tiệm bánh khu phố được tròn ba mươi năm.",
+      "translation_en": "In October, my parents will have been running their neighborhood bakery for thirty years."
+    },
+    {
+      "id": "en_c1_future_perfect_continuous_c3",
+      "grammar_point_id": "en_c1_future_perfect_continuous",
+      "min_vocab_level": "C1",
+      "sentence": "By the close of the fiscal quarter, the consortium will have deployed forty solar microgrids.",
+      "translation_vi": "Đến cuối quý tài chính, liên danh sẽ đã triển khai xong bốn mươi lưới điện mặt trời quy mô nhỏ.",
+      "translation_en": "By the close of the fiscal quarter, the consortium will have deployed forty solar microgrids."
+    },
+    {
+      "id": "en_c1_future_perfect_continuous_c4",
+      "grammar_point_id": "en_c1_future_perfect_continuous",
+      "min_vocab_level": "C1",
+      "sentence": "By next spring, the botanical team will have been monitoring alpine wildflowers for a full decade.",
+      "translation_vi": "Đến mùa xuân tới, nhóm thực vật học sẽ đã theo dõi hoa dại núi cao liên tục trọn một thập kỷ.",
+      "translation_en": "By next spring, the botanical team will have been monitoring alpine wildflowers for a full decade."
+    },
+    {
+      "id": "en_c1_future_perfect_continuous_c5",
+      "grammar_point_id": "en_c1_future_perfect_continuous",
+      "min_vocab_level": "C1",
+      "sentence": "Will the contractors have finished reinforcing the seawall before the autumn high tides arrive?",
+      "translation_vi": "Liệu các nhà thầu sẽ đã gia cố xong đê chắn sóng trước khi triều cường mùa thu tràn về không?",
+      "translation_en": "Will the contractors have finished reinforcing the seawall before the autumn high tides arrive?"
+    },
+    {
+      "id": "en_c1_complex_passive_reporting_c1",
+      "grammar_point_id": "en_c1_complex_passive_reporting",
+      "min_vocab_level": "B2",
+      "sentence": "Regular outdoor exercise is widely thought to improve sleep quality across all age groups.",
+      "translation_vi": "Việc vận động ngoài trời đều đặn được cho là giúp cải thiện chất lượng giấc ngủ ở mọi lứa tuổi.",
+      "translation_en": "Regular outdoor exercise is widely thought to improve sleep quality across all age groups."
+    },
+    {
+      "id": "en_c1_complex_passive_reporting_c2",
+      "grammar_point_id": "en_c1_complex_passive_reporting",
+      "min_vocab_level": "B2",
+      "sentence": "It is expected that the new ferry terminal will cut commuting times in half.",
+      "translation_vi": "Người ta kỳ vọng rằng bến phà mới sẽ rút ngắn một nửa thời gian đi làm hằng ngày.",
+      "translation_en": "It is expected that the new ferry terminal will cut commuting times in half."
+    },
+    {
+      "id": "en_c1_complex_passive_reporting_c3",
+      "grammar_point_id": "en_c1_complex_passive_reporting",
+      "min_vocab_level": "C1",
+      "sentence": "The sunken merchant vessel is thought to have carried spices from ports across the Indian Ocean.",
+      "translation_vi": "Con tàu buôn bị đắm được cho là từng chở gia vị từ các thương cảng khắp Ấn Độ Dương.",
+      "translation_en": "The sunken merchant vessel is thought to have carried spices from ports across the Indian Ocean."
+    },
+    {
+      "id": "en_c1_complex_passive_reporting_c4",
+      "grammar_point_id": "en_c1_complex_passive_reporting",
+      "min_vocab_level": "C1",
+      "sentence": "The composer is alleged to have revised the finale overnight before the premiere.",
+      "translation_vi": "Nhà soạn nhạc được cho là đã chỉnh sửa chương kết suốt đêm trước buổi công diễn đầu tiên.",
+      "translation_en": "The composer is alleged to have revised the finale overnight before the premiere."
+    },
+    {
+      "id": "en_c1_complex_passive_reporting_c5",
+      "grammar_point_id": "en_c1_complex_passive_reporting",
+      "min_vocab_level": "C1",
+      "sentence": "Several rare dialects are reported to be vanishing faster than linguists can transcribe them.",
+      "translation_vi": "Một số phương ngữ hiếm được báo cáo là đang biến mất nhanh hơn tốc độ các nhà ngôn ngữ học kịp ghi chép.",
+      "translation_en": "Several rare dialects are reported to be vanishing faster than linguists can transcribe them."
+    },
+    {
+      "id": "en_c1_ellipsis_substitution_c1",
+      "grammar_point_id": "en_c1_ellipsis_substitution",
+      "min_vocab_level": "B2",
+      "sentence": "He promised to send the revised slides before noon, and he did so with ten minutes to spare.",
+      "translation_vi": "Anh ấy hứa gửi bộ trang trình bày sửa đổi trước trưa, và anh ấy đã làm vậy sớm hơn mười phút.",
+      "translation_en": "He promised to send the revised slides before noon, and he did so with ten minutes to spare."
+    },
+    {
+      "id": "en_c1_ellipsis_substitution_c2",
+      "grammar_point_id": "en_c1_ellipsis_substitution",
+      "min_vocab_level": "B2",
+      "sentence": "Do you think the storm will delay our morning flight? I sincerely hope not.",
+      "translation_vi": "Bạn có nghĩ cơn bão sẽ làm trễ chuyến bay sáng của chúng ta không? Tôi chân thành hy vọng là không.",
+      "translation_en": "Do you think the storm will delay our morning flight? I sincerely hope not."
+    },
+    {
+      "id": "en_c1_ellipsis_substitution_c3",
+      "grammar_point_id": "en_c1_ellipsis_substitution",
+      "min_vocab_level": "C1",
+      "sentence": "Applicants seeking expedited review must submit certified transcripts; those failing to do so will be deferred.",
+      "translation_vi": "Ứng viên muốn xét duyệt nhanh phải nộp bảng điểm chứng thực; ai không làm vậy sẽ bị chuyển sang đợt sau.",
+      "translation_en": "Applicants seeking expedited review must submit certified transcripts; those failing to do so will be deferred."
+    },
+    {
+      "id": "en_c1_ellipsis_substitution_c4",
+      "grammar_point_id": "en_c1_ellipsis_substitution",
+      "min_vocab_level": "C1",
+      "sentence": "The first edition lacked an analytical index, whereas the annotated one includes a comprehensive concordance.",
+      "translation_vi": "Ấn bản đầu thiếu mục lục phân tích, trong khi bản có chú giải lại kèm bảng tra cứu thuật ngữ toàn diện.",
+      "translation_en": "The first edition lacked an analytical index, whereas the annotated one includes a comprehensive concordance."
+    },
+    {
+      "id": "en_c1_ellipsis_substitution_c5",
+      "grammar_point_id": "en_c1_ellipsis_substitution",
+      "min_vocab_level": "C1",
+      "sentence": "We invited every regional delegate to comment on the charter, yet fewer than half chose to.",
+      "translation_vi": "Chúng tôi mời tất cả đại biểu khu vực góp ý cho bản hiến chương, nhưng chưa đến một nửa lựa chọn tham gia.",
+      "translation_en": "We invited every regional delegate to comment on the charter, yet fewer than half chose to."
+    },
+    {
+      "id": "en_c1_participle_preposition_fronting_c1",
+      "grammar_point_id": "en_c1_participle_preposition_fronting",
+      "min_vocab_level": "B2",
+      "sentence": "The neighborhood in which I grew up has transformed into a lively arts district.",
+      "translation_vi": "Khu phố nơi tôi lớn lên đã chuyển mình thành một khu nghệ thuật sôi động.",
+      "translation_en": "The neighborhood in which I grew up has transformed into a lively arts district."
+    },
+    {
+      "id": "en_c1_participle_preposition_fronting_c2",
+      "grammar_point_id": "en_c1_participle_preposition_fronting",
+      "min_vocab_level": "B2",
+      "sentence": "The mentor to whom she dedicated her thesis attended the graduation ceremony in person.",
+      "translation_vi": "Người thầy mà cô ấy đề tặng luận văn đã trực tiếp tới dự lễ tốt nghiệp.",
+      "translation_en": "The mentor to whom she dedicated her thesis attended the graduation ceremony in person."
+    },
+    {
+      "id": "en_c1_participle_preposition_fronting_c3",
+      "grammar_point_id": "en_c1_participle_preposition_fronting",
+      "min_vocab_level": "C1",
+      "sentence": "The precision with which the clockmaker aligned each gear amazed every visitor in the gallery.",
+      "translation_vi": "Độ chính xác mà nghệ nhân đồng hồ căn chỉnh từng bánh răng khiến mọi khách tham quan phòng trưng bày kinh ngạc.",
+      "translation_en": "The precision with which the clockmaker aligned each gear amazed every visitor in the gallery."
+    },
+    {
+      "id": "en_c1_participle_preposition_fronting_c4",
+      "grammar_point_id": "en_c1_participle_preposition_fronting",
+      "min_vocab_level": "C1",
+      "sentence": "The extent to which sleep deprivation impairs verbal recall has been thoroughly documented.",
+      "translation_vi": "Mức độ mà tình trạng thiếu ngủ làm suy giảm khả năng nhớ từ vựng đã được ghi nhận kỹ lưỡng.",
+      "translation_en": "The extent to which sleep deprivation impairs verbal recall has been thoroughly documented."
+    },
+    {
+      "id": "en_c1_participle_preposition_fronting_c5",
+      "grammar_point_id": "en_c1_participle_preposition_fronting",
+      "min_vocab_level": "C1",
+      "sentence": "The foundation from which the expedition received its grant stipulated open-access data publication.",
+      "translation_vi": "Quỹ tài trợ mà đoàn thám hiểm nhận kinh phí đã quy định phải công bố dữ liệu theo dạng truy cập mở.",
+      "translation_en": "The foundation from which the expedition received its grant stipulated open-access data publication."
+    },
+    {
+      "id": "en_c1_perfect_participle_clauses_c1",
+      "grammar_point_id": "en_c1_perfect_participle_clauses",
+      "min_vocab_level": "B2",
+      "sentence": "Having packed all his camping gear the night before, he set off comfortably at sunrise.",
+      "translation_vi": "Sau khi xếp xong toàn bộ đồ cắm trại từ tối hôm trước, anh ấy thong thả xuất phát lúc bình minh.",
+      "translation_en": "Having packed all his camping gear the night before, he set off comfortably at sunrise."
+    },
+    {
+      "id": "en_c1_perfect_participle_clauses_c2",
+      "grammar_point_id": "en_c1_perfect_participle_clauses",
+      "min_vocab_level": "B2",
+      "sentence": "Having lived in Kyoto for five years, she spoke the local dialect effortlessly.",
+      "translation_vi": "Từng sống tại Kyoto suốt năm năm, cô ấy nói phương ngữ địa phương một cách nhẹ nhàng tự nhiên.",
+      "translation_en": "Having lived in Kyoto for five years, she spoke the local dialect effortlessly."
+    },
+    {
+      "id": "en_c1_perfect_participle_clauses_c3",
+      "grammar_point_id": "en_c1_perfect_participle_clauses",
+      "min_vocab_level": "C1",
+      "sentence": "Having been vetted by three independent climatologists, the dataset was published in the journal.",
+      "translation_vi": "Sau khi được ba nhà khí hậu học độc lập thẩm định, bộ dữ liệu đã được công bố trên tạp chí chuyên ngành.",
+      "translation_en": "Having been vetted by three independent climatologists, the dataset was published in the journal."
+    },
+    {
+      "id": "en_c1_perfect_participle_clauses_c4",
+      "grammar_point_id": "en_c1_perfect_participle_clauses",
+      "min_vocab_level": "C1",
+      "sentence": "Having exhausted every diplomatic avenue, the envoy reluctantly recommended economic sanctions.",
+      "translation_vi": "Sau khi đã thử hết mọi kênh ngoại giao, vị đặc phái viên đành miễn cưỡng kiến nghị các biện pháp trừng phạt kinh tế.",
+      "translation_en": "Having exhausted every diplomatic avenue, the envoy reluctantly recommended economic sanctions."
+    },
+    {
+      "id": "en_c1_perfect_participle_clauses_c5",
+      "grammar_point_id": "en_c1_perfect_participle_clauses",
+      "min_vocab_level": "C1",
+      "sentence": "Not having anticipated such an abrupt frost, vineyard owners scrambled to protect the young vines.",
+      "translation_vi": "Vì không lường trước đợt sương giá đột ngột đến vậy, các chủ vườn nho cuống cuồng che chắn những gốc nho non.",
+      "translation_en": "Not having anticipated such an abrupt frost, vineyard owners scrambled to protect the young vines."
+    },
+    {
+      "id": "en_c1_nominalization_academic_c1",
+      "grammar_point_id": "en_c1_nominalization_academic",
+      "min_vocab_level": "B2",
+      "sentence": "The introduction of flexible work hours resulted in a noticeable rise in staff satisfaction.",
+      "translation_vi": "Việc áp dụng giờ làm việc linh hoạt đã mang lại mức tăng rõ rệt về sự hài lòng của nhân viên.",
+      "translation_en": "The introduction of flexible work hours resulted in a noticeable rise in staff satisfaction."
+    },
+    {
+      "id": "en_c1_nominalization_academic_c2",
+      "grammar_point_id": "en_c1_nominalization_academic",
+      "min_vocab_level": "B2",
+      "sentence": "A careful comparison of both proposals revealed significant savings in maintenance costs.",
+      "translation_vi": "Sự đối chiếu kỹ lưỡng hai đề xuất đã cho thấy khoản tiết kiệm đáng kể chi phí bảo trì.",
+      "translation_en": "A careful comparison of both proposals revealed significant savings in maintenance costs."
+    },
+    {
+      "id": "en_c1_nominalization_academic_c3",
+      "grammar_point_id": "en_c1_nominalization_academic",
+      "min_vocab_level": "C1",
+      "sentence": "Prolonged reliance on a single supplier heightened the manufacturer's vulnerability to shipping bottlenecks.",
+      "translation_vi": "Sự phụ thuộc kéo dài vào một nhà cung cấp duy nhất làm gia tăng tính dễ tổn thương trước điểm nghẽn vận tải.",
+      "translation_en": "Prolonged reliance on a single supplier heightened the manufacturer's vulnerability to shipping bottlenecks."
+    },
+    {
+      "id": "en_c1_nominalization_academic_c4",
+      "grammar_point_id": "en_c1_nominalization_academic",
+      "min_vocab_level": "C1",
+      "sentence": "The gradual deterioration of coastal aquifers prompted stricter oversight of industrial extraction.",
+      "translation_vi": "Sự suy thoái dần của các tầng nước ngầm ven biển đã thúc đẩy việc giám sát chặt hơn hoạt động khai thác công nghiệp.",
+      "translation_en": "The gradual deterioration of coastal aquifers prompted stricter oversight of industrial extraction."
+    },
+    {
+      "id": "en_c1_nominalization_academic_c5",
+      "grammar_point_id": "en_c1_nominalization_academic",
+      "min_vocab_level": "C1",
+      "sentence": "Timely verification of archival provenance ensures the integrity of historical exhibitions.",
+      "translation_vi": "Việc xác minh kịp thời nguồn gốc tư liệu lưu trữ bảo đảm tính toàn vẹn cho các cuộc triển lãm lịch sử.",
+      "translation_en": "Timely verification of archival provenance ensures the integrity of historical exhibitions."
+    },
+    {
+      "id": "en_c1_only_inversion_c1",
+      "grammar_point_id": "en_c1_only_inversion",
+      "min_vocab_level": "B2",
+      "sentence": "Only by practicing aloud every evening did he overcome his fear of public speaking.",
+      "translation_vi": "Chỉ nhờ luyện nói thành tiếng mỗi tối, anh ấy mới vượt qua nỗi sợ phát biểu trước đám đông.",
+      "translation_en": "Only by practicing aloud every evening did he overcome his fear of public speaking."
+    },
+    {
+      "id": "en_c1_only_inversion_c2",
+      "grammar_point_id": "en_c1_only_inversion",
+      "min_vocab_level": "B2",
+      "sentence": "Only after the rain cleared did we realize how close we were to the mountain summit.",
+      "translation_vi": "Chỉ sau khi cơn mưa tạnh, chúng tôi mới nhận ra mình đã ở sát đỉnh núi đến nhường nào.",
+      "translation_en": "Only after the rain cleared did we realize how close we were to the mountain summit."
+    },
+    {
+      "id": "en_c1_only_inversion_c3",
+      "grammar_point_id": "en_c1_only_inversion",
+      "min_vocab_level": "C1",
+      "sentence": "Only if both chambers ratify the amendment can the new environmental standard take effect.",
+      "translation_vi": "Chỉ khi cả hai viện phê chuẩn bản sửa đổi thì tiêu chuẩn môi trường mới có thể đi vào hiệu lực.",
+      "translation_en": "Only if both chambers ratify the amendment can the new environmental standard take effect."
+    },
+    {
+      "id": "en_c1_only_inversion_c4",
+      "grammar_point_id": "en_c1_only_inversion",
+      "min_vocab_level": "C1",
+      "sentence": "Only then did the curators notice the faint watermark pressed into the parchment corner.",
+      "translation_vi": "Chỉ đến lúc ấy các giám tuyển mới phát hiện hình chìm mờ in ở góc trang giấy da.",
+      "translation_en": "Only then did the curators notice the faint watermark pressed into the parchment corner."
+    },
+    {
+      "id": "en_c1_only_inversion_c5",
+      "grammar_point_id": "en_c1_only_inversion",
+      "min_vocab_level": "C1",
+      "sentence": "Only by auditing the raw telemetry logs were the engineers able to isolate the memory leak.",
+      "translation_vi": "Chỉ bằng cách rà soát nhật ký đo đạc thô, các kỹ sư mới cô lập được lỗi rò rỉ bộ nhớ.",
+      "translation_en": "Only by auditing the raw telemetry logs were the engineers able to isolate the memory leak."
+    },
+    {
+      "id": "en_c1_so_such_inversion_c1",
+      "grammar_point_id": "en_c1_so_such_inversion",
+      "min_vocab_level": "B2",
+      "sentence": "So crowded was the concert hall that latecomers had to stand along the back aisle.",
+      "translation_vi": "Phòng hòa nhạc đông kín đến mức những người đến muộn phải đứng dọc lối đi phía sau.",
+      "translation_en": "So crowded was the concert hall that latecomers had to stand along the back aisle."
+    },
+    {
+      "id": "en_c1_so_such_inversion_c2",
+      "grammar_point_id": "en_c1_so_such_inversion",
+      "min_vocab_level": "B2",
+      "sentence": "Such was her enthusiasm for astronomy that she built a wooden telescope mount from scratch.",
+      "translation_vi": "Niềm đam mê thiên văn của cô lớn đến mức cô tự tay đóng hẳn một giá đỡ kính thiên văn bằng gỗ.",
+      "translation_en": "Such was her enthusiasm for astronomy that she built a wooden telescope mount from scratch."
+    },
+    {
+      "id": "en_c1_so_such_inversion_c3",
+      "grammar_point_id": "en_c1_so_such_inversion",
+      "min_vocab_level": "C1",
+      "sentence": "So intricate was the medieval lock mechanism that two locksmiths spent a week studying it.",
+      "translation_vi": "Cơ cấu ổ khóa thời trung cổ tinh vi đến nỗi hai người thợ khóa phải mất cả tuần nghiên cứu.",
+      "translation_en": "So intricate was the medieval lock mechanism that two locksmiths spent a week studying it."
+    },
+    {
+      "id": "en_c1_so_such_inversion_c4",
+      "grammar_point_id": "en_c1_so_such_inversion",
+      "min_vocab_level": "C1",
+      "sentence": "Such were the logistical hurdles of the polar trek that the crew revised its route twice.",
+      "translation_vi": "Những trở ngại hậu cần của chuyến đi vùng cực lớn đến mức cả đoàn phải điều chỉnh lộ trình hai lần.",
+      "translation_en": "Such were the logistical hurdles of the polar trek that the crew revised its route twice."
+    },
+    {
+      "id": "en_c1_so_such_inversion_c5",
+      "grammar_point_id": "en_c1_so_such_inversion",
+      "min_vocab_level": "C1",
+      "sentence": "So meticulously did she annotate every margin that later scholars could trace each source effortlessly.",
+      "translation_vi": "Bà chú giải lề sách tỉ mỉ đến mức các học giả đời sau có thể truy nguyên từng nguồn tư liệu thật dễ dàng.",
+      "translation_en": "So meticulously did she annotate every margin that later scholars could trace each source effortlessly."
+    },
+    {
+      "id": "en_c1_as_inversion_comparison_c1",
+      "grammar_point_id": "en_c1_as_inversion_comparison",
+      "min_vocab_level": "B2",
+      "sentence": "Our library offers free evening language workshops, as do several community centers nearby.",
+      "translation_vi": "Thư viện chúng tôi mở các lớp ngoại ngữ buổi tối miễn phí, cũng giống như nhiều trung tâm cộng đồng gần đây.",
+      "translation_en": "Our library offers free evening language workshops, as do several community centers nearby."
+    },
+    {
+      "id": "en_c1_as_inversion_comparison_c2",
+      "grammar_point_id": "en_c1_as_inversion_comparison",
+      "min_vocab_level": "B2",
+      "sentence": "The summer festival attracted far more cyclists this year than did last autumn's charity race.",
+      "translation_vi": "Lễ hội mùa hè năm nay thu hút đông người đạp xe hơn hẳn giải đua từ thiện mùa thu năm ngoái.",
+      "translation_en": "The summer festival attracted far more cyclists this year than did last autumn's charity race."
+    },
+    {
+      "id": "en_c1_as_inversion_comparison_c3",
+      "grammar_point_id": "en_c1_as_inversion_comparison",
+      "min_vocab_level": "C1",
+      "sentence": "Coastal fisheries depend heavily on stable currents, as do migratory seabirds along the shelf.",
+      "translation_vi": "Nghề cá ven bờ phụ thuộc lớn vào hải lưu ổn định, cũng như các loài chim biển di cư dọc thềm lục địa.",
+      "translation_en": "Coastal fisheries depend heavily on stable currents, as do migratory seabirds along the shelf."
+    },
+    {
+      "id": "en_c1_as_inversion_comparison_c4",
+      "grammar_point_id": "en_c1_as_inversion_comparison",
+      "min_vocab_level": "C1",
+      "sentence": "The revised syllabus places greater emphasis on acoustic phonetics than had its predecessor.",
+      "translation_vi": "Chương trình giảng dạy sửa đổi chú trọng ngữ âm học âm thanh hơn hẳn phiên bản trước đó.",
+      "translation_en": "The revised syllabus places greater emphasis on acoustic phonetics than had its predecessor."
+    },
+    {
+      "id": "en_c1_as_inversion_comparison_c5",
+      "grammar_point_id": "en_c1_as_inversion_comparison",
+      "min_vocab_level": "C1",
+      "sentence": "Botanical gardens safeguard endangered flora, as have regional seed vaults across northern Europe.",
+      "translation_vi": "Các vườn thực vật bảo vệ hệ thực vật nguy cấp, tương tự như các ngân hàng hạt giống khắp Bắc Âu.",
+      "translation_en": "Botanical gardens safeguard endangered flora, as have regional seed vaults across northern Europe."
+    },
+    {
+      "id": "en_c1_it_extraposition_c1",
+      "grammar_point_id": "en_c1_it_extraposition",
+      "min_vocab_level": "B2",
+      "sentence": "I find it refreshing to walk through the quiet park before checking my morning messages.",
+      "translation_vi": "Tôi thấy thật sảng khoái khi tản bộ qua công viên yên tĩnh trước khi kiểm tra tin nhắn buổi sáng.",
+      "translation_en": "I find it refreshing to walk through the quiet park before checking my morning messages."
+    },
+    {
+      "id": "en_c1_it_extraposition_c2",
+      "grammar_point_id": "en_c1_it_extraposition",
+      "min_vocab_level": "B2",
+      "sentence": "She made it clear that late revisions would delay the entire printing schedule.",
+      "translation_vi": "Cô ấy nói rõ rằng những chỉnh sửa muộn sẽ làm chậm toàn bộ lịch in ấn.",
+      "translation_en": "She made it clear that late revisions would delay the entire printing schedule."
+    },
+    {
+      "id": "en_c1_it_extraposition_c3",
+      "grammar_point_id": "en_c1_it_extraposition",
+      "min_vocab_level": "C1",
+      "sentence": "The commission deemed it prudent to solicit independent audits prior to disbursing the funds.",
+      "translation_vi": "Ủy ban nhận định việc trưng cầu kiểm toán độc lập trước khi giải ngân là hoàn toàn thận trọng.",
+      "translation_en": "The commission deemed it prudent to solicit independent audits prior to disbursing the funds."
+    },
+    {
+      "id": "en_c1_it_extraposition_c4",
+      "grammar_point_id": "en_c1_it_extraposition",
+      "min_vocab_level": "C1",
+      "sentence": "It struck the archivist as peculiar that three consecutive years of correspondence were missing.",
+      "translation_vi": "Vị lưu trữ viên thấy thật kỳ lạ khi ba năm thư từ liên tiếp hoàn toàn biến mất.",
+      "translation_en": "It struck the archivist as peculiar that three consecutive years of correspondence were missing."
+    },
+    {
+      "id": "en_c1_it_extraposition_c5",
+      "grammar_point_id": "en_c1_it_extraposition",
+      "min_vocab_level": "C1",
+      "sentence": "We owe it to future maintainers to keep every architectural boundary explicit and tested.",
+      "translation_vi": "Chúng ta có trách nhiệm với những người bảo trì tương lai trong việc giữ mọi ranh giới kiến trúc rõ ràng và được kiểm thử.",
+      "translation_en": "We owe it to future maintainers to keep every architectural boundary explicit and tested."
+    },
+    {
+      "id": "en_c1_all_cleft_and_reverse_cleft_c1",
+      "grammar_point_id": "en_c1_all_cleft_and_reverse_cleft",
+      "min_vocab_level": "B2",
+      "sentence": "All I wanted after the long hike was a hot shower and a bowl of warm soup.",
+      "translation_vi": "Tất cả những gì tôi mong muốn sau chuyến đi bộ đường dài chỉ là tắm nước nóng và một bát súp ấm.",
+      "translation_en": "All I wanted after the long hike was a hot shower and a bowl of warm soup."
+    },
+    {
+      "id": "en_c1_all_cleft_and_reverse_cleft_c2",
+      "grammar_point_id": "en_c1_all_cleft_and_reverse_cleft",
+      "min_vocab_level": "B2",
+      "sentence": "Consistent listening practice is what finally unlocked natural reading speed for me.",
+      "translation_vi": "Luyện nghe đều đặn chính là điều cuối cùng đã giúp tôi đạt tốc độ đọc tự nhiên.",
+      "translation_en": "Consistent listening practice is what finally unlocked natural reading speed for me."
+    },
+    {
+      "id": "en_c1_all_cleft_and_reverse_cleft_c3",
+      "grammar_point_id": "en_c1_all_cleft_and_reverse_cleft",
+      "min_vocab_level": "C1",
+      "sentence": "All the arbitrator sought was a transparent ledger of the disputed royalties.",
+      "translation_vi": "Tất cả những gì trọng tài viên yêu cầu chỉ là một bảng kê minh bạch khoản tiền bản quyền đang tranh chấp.",
+      "translation_en": "All the arbitrator sought was a transparent ledger of the disputed royalties."
+    },
+    {
+      "id": "en_c1_all_cleft_and_reverse_cleft_c4",
+      "grammar_point_id": "en_c1_all_cleft_and_reverse_cleft",
+      "min_vocab_level": "C1",
+      "sentence": "Protecting the watershed is why the council rejected the highway bypass proposal.",
+      "translation_vi": "Bảo vệ lưu vực nguồn nước chính là lý do hội đồng bác bỏ đề xuất làm đường tránh cao tốc.",
+      "translation_en": "Protecting the watershed is why the council rejected the highway bypass proposal."
+    },
+    {
+      "id": "en_c1_all_cleft_and_reverse_cleft_c5",
+      "grammar_point_id": "en_c1_all_cleft_and_reverse_cleft",
+      "min_vocab_level": "C1",
+      "sentence": "All she did was point to the footnote, and the entire room fell silent.",
+      "translation_vi": "Tất cả những gì bà làm chỉ là chỉ tay vào dòng chú thích cuối trang, và cả căn phòng lập tức im bặt.",
+      "translation_en": "All she did was point to the footnote, and the entire room fell silent."
+    },
+    {
+      "id": "en_c1_would_for_typical_behavior_c1",
+      "grammar_point_id": "en_c1_would_for_typical_behavior",
+      "min_vocab_level": "B2",
+      "sentence": "My old bicycle chain will sometimes slip when I climb the steepest hill in town.",
+      "translation_vi": "Xích chiếc xe đạp cũ của tôi đôi lúc hay bị trượt mỗi khi tôi leo con dốc cao nhất thị trấn.",
+      "translation_en": "My old bicycle chain will sometimes slip when I climb the steepest hill in town."
+    },
+    {
+      "id": "en_c1_would_for_typical_behavior_c2",
+      "grammar_point_id": "en_c1_would_for_typical_behavior",
+      "min_vocab_level": "B2",
+      "sentence": "No matter how gently I tapped the keyboard, the frozen laptop simply wouldn't respond.",
+      "translation_vi": "Dù tôi có gõ nhẹ phím đến thế nào, chiếc máy tính bị treo vẫn nhất quyết không phản hồi.",
+      "translation_en": "No matter how gently I tapped the keyboard, the frozen laptop simply wouldn't respond."
+    },
+    {
+      "id": "en_c1_would_for_typical_behavior_c3",
+      "grammar_point_id": "en_c1_would_for_typical_behavior",
+      "min_vocab_level": "C1",
+      "sentence": "Seasoned translators will instinctively pause whenever an idiom carries a subtle regional register.",
+      "translation_vi": "Các dịch giả lão luyện thường theo bản năng dừng lại cân nhắc mỗi khi thành ngữ mang sắc thái vùng miền tinh tế.",
+      "translation_en": "Seasoned translators will instinctively pause whenever an idiom carries a subtle regional register."
+    },
+    {
+      "id": "en_c1_would_for_typical_behavior_c4",
+      "grammar_point_id": "en_c1_would_for_typical_behavior",
+      "min_vocab_level": "C1",
+      "sentence": "He will insist on rewriting the opening paragraph ten minutes before every press deadline.",
+      "translation_vi": "Anh ấy lúc nào cũng khăng khăng viết lại đoạn mở đầu đúng mười phút trước mỗi hạn chốt in.",
+      "translation_en": "He will insist on rewriting the opening paragraph ten minutes before every press deadline."
+    },
+    {
+      "id": "en_c1_would_for_typical_behavior_c5",
+      "grammar_point_id": "en_c1_would_for_typical_behavior",
+      "min_vocab_level": "C1",
+      "sentence": "The stubborn oak shutter wouldn't latch properly whenever autumn humidity swelled the wood.",
+      "translation_vi": "Cánh cửa chớp gỗ sồi cứng đầu ấy nhất định không chịu cài chốt mỗi khi độ ẩm mùa thu làm gỗ nở ra.",
+      "translation_en": "The stubborn oak shutter wouldn't latch properly whenever autumn humidity swelled the wood."
+    },
+    {
+      "id": "en_c1_may_might_concession_c1",
+      "grammar_point_id": "en_c1_may_might_concession",
+      "min_vocab_level": "B2",
+      "sentence": "The mountain trail may be steep at first, but the panoramic view at the ridge is unforgettable.",
+      "translation_vi": "Đường mòn leo núi đoạn đầu có thể khá dốc, nhưng khung cảnh toàn cảnh trên sống núi thì khó quên.",
+      "translation_en": "The mountain trail may be steep at first, but the panoramic view at the ridge is unforgettable."
+    },
+    {
+      "id": "en_c1_may_might_concession_c2",
+      "grammar_point_id": "en_c1_may_might_concession",
+      "min_vocab_level": "B2",
+      "sentence": "She might be new to the orchestra, yet her timing is already remarkably steady.",
+      "translation_vi": "Cô ấy có thể mới gia nhập dàn nhạc, nhưng nhịp phách của cô ấy đã vững vàng đáng kinh ngạc.",
+      "translation_en": "She might be new to the orchestra, yet her timing is already remarkably steady."
+    },
+    {
+      "id": "en_c1_may_might_concession_c3",
+      "grammar_point_id": "en_c1_may_might_concession",
+      "min_vocab_level": "C1",
+      "sentence": "The proposal may look economical on paper, yet it overlooks recurring maintenance liabilities.",
+      "translation_vi": "Đề xuất này trên giấy có vẻ tiết kiệm, nhưng nó lại bỏ sót các khoản chi phí bảo trì phát sinh dài hạn.",
+      "translation_en": "The proposal may look economical on paper, yet it overlooks recurring maintenance liabilities."
+    },
+    {
+      "id": "en_c1_may_might_concession_c4",
+      "grammar_point_id": "en_c1_may_might_concession",
+      "min_vocab_level": "C1",
+      "sentence": "They may have lost the preliminary vote, but they reshaped the entire legislative agenda.",
+      "translation_vi": "Họ có thể đã thua trong vòng bỏ phiếu sơ bộ, nhưng họ đã định hình lại toàn bộ chương trình nghị sự.",
+      "translation_en": "They may have lost the preliminary vote, but they reshaped the entire legislative agenda."
+    },
+    {
+      "id": "en_c1_may_might_concession_c5",
+      "grammar_point_id": "en_c1_may_might_concession",
+      "min_vocab_level": "C1",
+      "sentence": "Manual indexing might seem painstaking, yet it prevents the subtle errors automated scrapers introduce.",
+      "translation_vi": "Việc lập chỉ mục thủ công có vẻ tốn công sức, nhưng nó ngăn chặn những lỗi tinh vi mà công cụ tự động hay gây ra.",
+      "translation_en": "Manual indexing might seem painstaking, yet it prevents the subtle errors automated scrapers introduce."
+    },
+    {
+      "id": "en_c1_should_evaluation_clauses_c1",
+      "grammar_point_id": "en_c1_should_evaluation_clauses",
+      "min_vocab_level": "B2",
+      "sentence": "It is surprising that such a busy harbor should feel so peaceful at dawn.",
+      "translation_vi": "Thật bất ngờ khi một bến cảng sầm uất như vậy lại mang cảm giác bình yên đến thế lúc bình minh.",
+      "translation_en": "It is surprising that such a busy harbor should feel so peaceful at dawn."
+    },
+    {
+      "id": "en_c1_should_evaluation_clauses_c2",
+      "grammar_point_id": "en_c1_should_evaluation_clauses",
+      "min_vocab_level": "B2",
+      "sentence": "It is only natural that first-year students should feel nervous before their first oral exam.",
+      "translation_vi": "Chuyện sinh viên năm nhất thấy hồi hộp trước kỳ thi vấn đáp đầu tiên là điều hoàn toàn tự nhiên.",
+      "translation_en": "It is only natural that first-year students should feel nervous before their first oral exam."
+    },
+    {
+      "id": "en_c1_should_evaluation_clauses_c3",
+      "grammar_point_id": "en_c1_should_evaluation_clauses",
+      "min_vocab_level": "C1",
+      "sentence": "It seems remarkable that a wooden pagoda should have withstood five centuries of earthquakes.",
+      "translation_vi": "Thật đáng kinh ngạc khi một ngôi chùa gỗ lại đứng vững suốt năm thế kỷ động đất.",
+      "translation_en": "It seems remarkable that a wooden pagoda should have withstood five centuries of earthquakes."
+    },
+    {
+      "id": "en_c1_should_evaluation_clauses_c4",
+      "grammar_point_id": "en_c1_should_evaluation_clauses",
+      "min_vocab_level": "C1",
+      "sentence": "It is unfortunate that the archival grant should expire just as restoration enters its final phase.",
+      "translation_vi": "Thật không may khi khoản tài trợ lưu trữ lại hết hạn đúng lúc công tác phục chế bước vào giai đoạn cuối.",
+      "translation_en": "It is unfortunate that the archival grant should expire just as restoration enters its final phase."
+    },
+    {
+      "id": "en_c1_should_evaluation_clauses_c5",
+      "grammar_point_id": "en_c1_should_evaluation_clauses",
+      "min_vocab_level": "C1",
+      "sentence": "How odd that both witnesses should recall the exact same melody playing in the courtyard.",
+      "translation_vi": "Thật kỳ lạ khi cả hai nhân chứng đều nhớ chính xác cùng một giai điệu vang lên ngoài sân.",
+      "translation_en": "How odd that both witnesses should recall the exact same melody playing in the courtyard."
+    },
+    {
+      "id": "en_c1_reduced_adverbial_clauses_c1",
+      "grammar_point_id": "en_c1_reduced_adverbial_clauses",
+      "min_vocab_level": "B2",
+      "sentence": "When stored in a cool pantry, these roasted beans stay aromatic for several weeks.",
+      "translation_vi": "Khi bảo quản trong tủ mát, những hạt cà phê rang này giữ hương thơm suốt nhiều tuần.",
+      "translation_en": "When stored in a cool pantry, these roasted beans stay aromatic for several weeks."
+    },
+    {
+      "id": "en_c1_reduced_adverbial_clauses_c2",
+      "grammar_point_id": "en_c1_reduced_adverbial_clauses",
+      "min_vocab_level": "B2",
+      "sentence": "If left unattended near the stove, the simmering sauce can quickly scorch the pan.",
+      "translation_vi": "Nếu để mặc không trông coi cạnh bếp, nồi nước sốt đang đun liu riu có thể nhanh chóng cháy khét.",
+      "translation_en": "If left unattended near the stove, the simmering sauce can quickly scorch the pan."
+    },
+    {
+      "id": "en_c1_reduced_adverbial_clauses_c3",
+      "grammar_point_id": "en_c1_reduced_adverbial_clauses",
+      "min_vocab_level": "C1",
+      "sentence": "Though reluctant at first, the board eventually endorsed the phased decentralization plan.",
+      "translation_vi": "Dù ban đầu còn e ngại, hội đồng cuối cùng đã phê duyệt kế hoạch phân quyền theo từng giai đoạn.",
+      "translation_en": "Though reluctant at first, the board eventually endorsed the phased decentralization plan."
+    },
+    {
+      "id": "en_c1_reduced_adverbial_clauses_c4",
+      "grammar_point_id": "en_c1_reduced_adverbial_clauses",
+      "min_vocab_level": "C1",
+      "sentence": "Once ratified by the member states, the maritime accord will bind all coastal fleets.",
+      "translation_vi": "Một khi được các quốc gia thành viên phê chuẩn, hiệp định hàng hải sẽ ràng buộc mọi đội tàu ven biển.",
+      "translation_en": "Once ratified by the member states, the maritime accord will bind all coastal fleets."
+    },
+    {
+      "id": "en_c1_reduced_adverbial_clauses_c5",
+      "grammar_point_id": "en_c1_reduced_adverbial_clauses",
+      "min_vocab_level": "C1",
+      "sentence": "While impressive in theoretical scope, the framework requires empirical validation in classrooms.",
+      "translation_vi": "Dù ấn tượng về phạm vi lý thuyết, khung phương pháp này vẫn cần kiểm chứng thực nghiệm tại lớp học.",
+      "translation_en": "While impressive in theoretical scope, the framework requires empirical validation in classrooms."
+    },
+    {
+      "id": "en_c1_complex_prepositions_c1",
+      "grammar_point_id": "en_c1_complex_prepositions",
+      "min_vocab_level": "B2",
+      "sentence": "On behalf of the entire library staff, I thank you for donating these classic volumes.",
+      "translation_vi": "Thay mặt toàn thể nhân viên thư viện, tôi cảm ơn bạn đã trao tặng những cuốn sách kinh điển này.",
+      "translation_en": "On behalf of the entire library staff, I thank you for donating these classic volumes."
+    },
+    {
+      "id": "en_c1_complex_prepositions_c2",
+      "grammar_point_id": "en_c1_complex_prepositions",
+      "min_vocab_level": "B2",
+      "sentence": "With regard to next week's seminar, we have moved the opening session to Room 204.",
+      "translation_vi": "Liên quan đến buổi hội thảo tuần tới, chúng tôi đã chuyển phiên khai mạc sang Phòng 204.",
+      "translation_en": "With regard to next week's seminar, we have moved the opening session to Room 204."
+    },
+    {
+      "id": "en_c1_complex_prepositions_c3",
+      "grammar_point_id": "en_c1_complex_prepositions",
+      "min_vocab_level": "C1",
+      "sentence": "In view of the dwindling snowpack, water authorities issued early conservation advisories.",
+      "translation_vi": "Xét đến lớp tuyết phủ đang mỏng dần, cơ quan thủy lợi đã sớm ban hành khuyến cáo tiết kiệm nước.",
+      "translation_en": "In view of the dwindling snowpack, water authorities issued early conservation advisories."
+    },
+    {
+      "id": "en_c1_complex_prepositions_c4",
+      "grammar_point_id": "en_c1_complex_prepositions",
+      "min_vocab_level": "C1",
+      "sentence": "The treaty entered into force by virtue of the unanimous ratification of all twelve signatories.",
+      "translation_vi": "Hiệp ước chính thức có hiệu lực nhờ sự phê chuẩn đồng thuận của toàn bộ mười hai nước ký kết.",
+      "translation_en": "The treaty entered into force by virtue of the unanimous ratification of all twelve signatories."
+    },
+    {
+      "id": "en_c1_complex_prepositions_c5",
+      "grammar_point_id": "en_c1_complex_prepositions",
+      "min_vocab_level": "C1",
+      "sentence": "Pursuant to the updated charter, committee minutes must be published within ten working days.",
+      "translation_vi": "Chiếu theo bản điều lệ cập nhật, biên bản họp ủy ban phải được công bố trong vòng mười ngày làm việc.",
+      "translation_en": "Pursuant to the updated charter, committee minutes must be published within ten working days."
+    },
+    {
+      "id": "en_c1_passive_infinitive_after_nouns_c1",
+      "grammar_point_id": "en_c1_passive_infinitive_after_nouns",
+      "min_vocab_level": "B2",
+      "sentence": "There are still three chapters to be proofread before we send the manuscript to print.",
+      "translation_vi": "Vẫn còn ba chương cần được hiệu đính trước khi chúng ta gửi bản thảo đi in.",
+      "translation_en": "There are still three chapters to be proofread before we send the manuscript to print."
+    },
+    {
+      "id": "en_c1_passive_infinitive_after_nouns_c2",
+      "grammar_point_id": "en_c1_passive_infinitive_after_nouns",
+      "min_vocab_level": "B2",
+      "sentence": "Visitors are to leave large backpacks in the ground-floor lockers before entering the gallery.",
+      "translation_vi": "Khách tham quan phải gửi ba lô cỡ lớn ở tủ khóa tầng trệt trước khi bước vào phòng trưng bày.",
+      "translation_en": "Visitors are to leave large backpacks in the ground-floor lockers before entering the gallery."
+    },
+    {
+      "id": "en_c1_passive_infinitive_after_nouns_c3",
+      "grammar_point_id": "en_c1_passive_infinitive_after_nouns",
+      "min_vocab_level": "C1",
+      "sentence": "The municipal observatory is to be inaugurated next month following a two-year refurbishment.",
+      "translation_vi": "Đài thiên văn thành phố dự kiến khánh thành vào tháng tới sau hai năm đại tu.",
+      "translation_en": "The municipal observatory is to be inaugurated next month following a two-year refurbishment."
+    },
+    {
+      "id": "en_c1_passive_infinitive_after_nouns_c4",
+      "grammar_point_id": "en_c1_passive_infinitive_after_nouns",
+      "min_vocab_level": "C1",
+      "sentence": "The bridge was to have opened in September, yet foundation reinforcements extended the timeline.",
+      "translation_vi": "Cây cầu vốn dự kiến thông xe vào tháng Chín, nhưng công tác gia cố móng đã kéo dài tiến độ.",
+      "translation_en": "The bridge was to have opened in September, yet foundation reinforcements extended the timeline."
+    },
+    {
+      "id": "en_c1_passive_infinitive_after_nouns_c5",
+      "grammar_point_id": "en_c1_passive_infinitive_after_nouns",
+      "min_vocab_level": "C1",
+      "sentence": "No confidential specimen is to be removed from the vault without written authorization.",
+      "translation_vi": "Không mẫu vật bảo mật nào được phép mang khỏi kho lưu trữ khi chưa có văn bản cho phép.",
+      "translation_en": "No confidential specimen is to be removed from the vault without written authorization."
+    },
+    {
+      "id": "en_c1_there_existential_verbs_c1",
+      "grammar_point_id": "en_c1_there_existential_verbs",
+      "min_vocab_level": "B2",
+      "sentence": "There remains only one minor formatting bug to resolve before tomorrow's demo.",
+      "translation_vi": "Chỉ còn duy nhất một lỗi định dạng nhỏ cần xử lý trước buổi trình diễn ngày mai.",
+      "translation_en": "There remains only one minor formatting bug to resolve before tomorrow's demo."
+    },
+    {
+      "id": "en_c1_there_existential_verbs_c2",
+      "grammar_point_id": "en_c1_there_existential_verbs",
+      "min_vocab_level": "B2",
+      "sentence": "There seems to be a growing appetite for quiet, offline study tools among university students.",
+      "translation_vi": "Dường như đang có nhu cầu ngày càng lớn đối với các công cụ học tập ngoại tuyến yên tĩnh trong giới sinh viên.",
+      "translation_en": "There seems to be a growing appetite for quiet, offline study tools among university students."
+    },
+    {
+      "id": "en_c1_there_existential_verbs_c3",
+      "grammar_point_id": "en_c1_there_existential_verbs",
+      "min_vocab_level": "C1",
+      "sentence": "There arose a lively debate over how best to preserve endangered maritime ballads.",
+      "translation_vi": "Đã nổ ra một cuộc tranh luận sôi nổi về cách tốt nhất để bảo tồn những khúc hát đi biển có nguy cơ thất truyền.",
+      "translation_en": "There arose a lively debate over how best to preserve endangered maritime ballads."
+    },
+    {
+      "id": "en_c1_there_existential_verbs_c4",
+      "grammar_point_id": "en_c1_there_existential_verbs",
+      "min_vocab_level": "C1",
+      "sentence": "There exist compelling archaeological parallels between the two bronze-age settlements.",
+      "translation_vi": "Tồn tại những điểm tương đồng khảo cổ đầy thuyết phục giữa hai khu định cư thời đồ đồng đó.",
+      "translation_en": "There exist compelling archaeological parallels between the two bronze-age settlements."
+    },
+    {
+      "id": "en_c1_there_existential_verbs_c5",
+      "grammar_point_id": "en_c1_there_existential_verbs",
+      "min_vocab_level": "C1",
+      "sentence": "There followed a prolonged silence as the jurors weighed the newly submitted affidavit.",
+      "translation_vi": "Tiếp theo đó là một khoảng im lặng kéo dài khi bồi thẩm đoàn cân nhắc bản tuyên thệ mới nộp.",
+      "translation_en": "There followed a prolonged silence as the jurors weighed the newly submitted affidavit."
+    },
+    {
+      "id": "en_c1_non_finite_relative_clauses_c1",
+      "grammar_point_id": "en_c1_non_finite_relative_clauses",
+      "min_vocab_level": "B2",
+      "sentence": "He was the only volunteer to stay behind and help pack up the sound equipment.",
+      "translation_vi": "Anh ấy là tình nguyện viên duy nhất ở lại cuối cùng để phụ thu dọn thiết bị âm thanh.",
+      "translation_en": "He was the only volunteer to stay behind and help pack up the sound equipment."
+    },
+    {
+      "id": "en_c1_non_finite_relative_clauses_c2",
+      "grammar_point_id": "en_c1_non_finite_relative_clauses",
+      "min_vocab_level": "B2",
+      "sentence": "What is the quickest route to reach the botanical garden during rush hour?",
+      "translation_vi": "Đâu là tuyến đường nhanh nhất để tới vườn thực vật vào giờ cao điểm?",
+      "translation_en": "What is the quickest route to reach the botanical garden during rush hour?"
+    },
+    {
+      "id": "en_c1_non_finite_relative_clauses_c3",
+      "grammar_point_id": "en_c1_non_finite_relative_clauses",
+      "min_vocab_level": "C1",
+      "sentence": "She became the youngest oceanographer to lead a winter survey across the southern trench.",
+      "translation_vi": "Cô trở thành nhà hải dương học trẻ tuổi nhất dẫn đầu đợt khảo sát mùa đông qua rãnh biển phía nam.",
+      "translation_en": "She became the youngest oceanographer to lead a winter survey across the southern trench."
+    },
+    {
+      "id": "en_c1_non_finite_relative_clauses_c4",
+      "grammar_point_id": "en_c1_non_finite_relative_clauses",
+      "min_vocab_level": "C1",
+      "sentence": "That treatise was the first work in the collection to be digitized at archival resolution.",
+      "translation_vi": "Chuyên luận đó là tác phẩm đầu tiên trong bộ sưu tập được số hóa ở độ phân giải lưu trữ.",
+      "translation_en": "That treatise was the first work in the collection to be digitized at archival resolution."
+    },
+    {
+      "id": "en_c1_non_finite_relative_clauses_c5",
+      "grammar_point_id": "en_c1_non_finite_relative_clauses",
+      "min_vocab_level": "C1",
+      "sentence": "The second proposal to be tabled this afternoon focuses on cross-border rail freight.",
+      "translation_vi": "Đề xuất thứ hai được trình lên chiều nay tập trung vào vận tải hàng hóa đường sắt xuyên biên giới.",
+      "translation_en": "The second proposal to be tabled this afternoon focuses on cross-border rail freight."
+    },
+    {
+      "id": "en_c1_appositive_clauses_c1",
+      "grammar_point_id": "en_c1_appositive_clauses",
+      "min_vocab_level": "B2",
+      "sentence": "The fact that every lesson works offline made the tool indispensable during my flights.",
+      "translation_vi": "Thực tế là mọi bài học đều chạy ngoại tuyến khiến công cụ này trở nên không thể thiếu trong các chuyến bay.",
+      "translation_en": "The fact that every lesson works offline made the tool indispensable during my flights."
+    },
+    {
+      "id": "en_c1_appositive_clauses_c2",
+      "grammar_point_id": "en_c1_appositive_clauses",
+      "min_vocab_level": "B2",
+      "sentence": "We welcomed the news that the neighborhood cinema would reopen after renovations.",
+      "translation_vi": "Chúng tôi vui mừng đón tin rạp chiếu phim khu phố sẽ mở cửa trở lại sau đợt tu sửa.",
+      "translation_en": "We welcomed the news that the neighborhood cinema would reopen after renovations."
+    },
+    {
+      "id": "en_c1_appositive_clauses_c3",
+      "grammar_point_id": "en_c1_appositive_clauses",
+      "min_vocab_level": "C1",
+      "sentence": "The widespread belief that sleep debt can be repaid in a single weekend lacks empirical backing.",
+      "translation_vi": "Niềm tin phổ biến rằng có thể ngủ bù cho cả tuần thiếu ngủ chỉ trong một dịp cuối tuần không có cơ sở thực nghiệm.",
+      "translation_en": "The widespread belief that sleep debt can be repaid in a single weekend lacks empirical backing."
+    },
+    {
+      "id": "en_c1_appositive_clauses_c4",
+      "grammar_point_id": "en_c1_appositive_clauses",
+      "min_vocab_level": "C1",
+      "sentence": "Historians scrutinized the claim that the map predated early Portuguese voyages.",
+      "translation_vi": "Các nhà sử học thẩm tra kỹ tuyên bố cho rằng tấm bản đồ có trước những chuyến hải hành sơ khai của Bồ Đào Nha.",
+      "translation_en": "Historians scrutinized the claim that the map predated early Portuguese voyages."
+    },
+    {
+      "id": "en_c1_appositive_clauses_c5",
+      "grammar_point_id": "en_c1_appositive_clauses",
+      "min_vocab_level": "C1",
+      "sentence": "The prospect that coastal storms may intensify has reshaped municipal drainage standards.",
+      "translation_vi": "Viễn cảnh các cơn bão ven biển có thể mạnh thêm đã định hình lại tiêu chuẩn thoát nước đô thị.",
+      "translation_en": "The prospect that coastal storms may intensify has reshaped municipal drainage standards."
+    },
+    {
+      "id": "en_c1_distancing_passive_seem_appear_c1",
+      "grammar_point_id": "en_c1_distancing_passive_seem_appear",
+      "min_vocab_level": "B2",
+      "sentence": "The hikers appear to have taken the lower forest path to avoid the gusty ridge.",
+      "translation_vi": "Nhóm leo núi có vẻ đã chọn con đường rừng bên dưới để tránh gió giật trên sống núi.",
+      "translation_en": "The hikers appear to have taken the lower forest path to avoid the gusty ridge."
+    },
+    {
+      "id": "en_c1_distancing_passive_seem_appear_c2",
+      "grammar_point_id": "en_c1_distancing_passive_seem_appear",
+      "min_vocab_level": "B2",
+      "sentence": "Attendance at local evening lectures seems to be rising steadily this semester.",
+      "translation_vi": "Lượng người tham dự các buổi diễn thuyết buổi tối tại địa phương dường như đang tăng đều trong học kỳ này.",
+      "translation_en": "Attendance at local evening lectures seems to be rising steadily this semester."
+    },
+    {
+      "id": "en_c1_distancing_passive_seem_appear_c3",
+      "grammar_point_id": "en_c1_distancing_passive_seem_appear",
+      "min_vocab_level": "C1",
+      "sentence": "The bronze compass turned out to have been crafted in Antwerp during the late sixteenth century.",
+      "translation_vi": "Chiếc la bàn đồng hóa ra được chế tác tại Antwerp vào cuối thế kỷ mười sáu.",
+      "translation_en": "The bronze compass turned out to have been crafted in Antwerp during the late sixteenth century."
+    },
+    {
+      "id": "en_c1_distancing_passive_seem_appear_c4",
+      "grammar_point_id": "en_c1_distancing_passive_seem_appear",
+      "min_vocab_level": "C1",
+      "sentence": "Several migratory flocks happen to be nesting nearly two weeks earlier than usual.",
+      "translation_vi": "Một vài đàn chim di cư tình cờ làm tổ sớm hơn thường lệ gần hai tuần.",
+      "translation_en": "Several migratory flocks happen to be nesting nearly two weeks earlier than usual."
+    },
+    {
+      "id": "en_c1_distancing_passive_seem_appear_c5",
+      "grammar_point_id": "en_c1_distancing_passive_seem_appear",
+      "min_vocab_level": "C1",
+      "sentence": "The subtle pigment shift appears to have resulted from decades of unshielded ultraviolet exposure.",
+      "translation_vi": "Sự biến đổi sắc tố tinh vi dường như bắt nguồn từ hàng thập kỷ phơi sáng tia cực tím không được che chắn.",
+      "translation_en": "The subtle pigment shift appears to have resulted from decades of unshielded ultraviolet exposure."
+    },
+    {
+      "id": "en_c1_but_for_conditionals_c1",
+      "grammar_point_id": "en_c1_but_for_conditionals",
+      "min_vocab_level": "B2",
+      "sentence": "But for the quick action of our neighbor, the leaking pipe would have flooded the hallway.",
+      "translation_vi": "Nếu không có phản ứng nhanh nhạy của người hàng xóm, đường ống rò rỉ hẳn đã làm ngập hành lang.",
+      "translation_en": "But for the quick action of our neighbor, the leaking pipe would have flooded the hallway."
+    },
+    {
+      "id": "en_c1_but_for_conditionals_c2",
+      "grammar_point_id": "en_c1_but_for_conditionals",
+      "min_vocab_level": "B2",
+      "sentence": "But for this lingering ankle sprain, I would happily sign up for Sunday's trail run.",
+      "translation_vi": "Nếu không vì chấn thương bong gân mắt cá dai dẳng này, tôi đã vui vẻ đăng ký giải chạy địa hình Chủ nhật.",
+      "translation_en": "But for this lingering ankle sprain, I would happily sign up for Sunday's trail run."
+    },
+    {
+      "id": "en_c1_but_for_conditionals_c3",
+      "grammar_point_id": "en_c1_but_for_conditionals",
+      "min_vocab_level": "C1",
+      "sentence": "But for the philanthropic endowment, the small coastal observatory would have closed its doors.",
+      "translation_vi": "Nếu không có quỹ hiến tặng từ thiện, đài quan sát ven biển nhỏ bé đó hẳn đã phải đóng cửa.",
+      "translation_en": "But for the philanthropic endowment, the small coastal observatory would have closed its doors."
+    },
+    {
+      "id": "en_c1_but_for_conditionals_c4",
+      "grammar_point_id": "en_c1_but_for_conditionals",
+      "min_vocab_level": "C1",
+      "sentence": "But for a last-minute revision to the tariff schedule, agricultural exports would have stalled.",
+      "translation_vi": "Nếu không có điều chỉnh biểu thuế vào phút chót, xuất khẩu nông sản hẳn đã đình trệ.",
+      "translation_en": "But for a last-minute revision to the tariff schedule, agricultural exports would have stalled."
+    },
+    {
+      "id": "en_c1_but_for_conditionals_c5",
+      "grammar_point_id": "en_c1_but_for_conditionals",
+      "min_vocab_level": "C1",
+      "sentence": "But for the meticulous field notebooks left behind, the expedition's botanical specimens would lack provenance.",
+      "translation_vi": "Nếu không có những cuốn sổ tay thực địa tỉ mỉ để lại, các mẫu thực vật của đoàn thám hiểm đã mất dấu xuất xứ.",
+      "translation_en": "But for the meticulous field notebooks left behind, the expedition's botanical specimens would lack provenance."
+    },
+    {
+      "id": "en_c1_not_until_inversion_c1",
+      "grammar_point_id": "en_c1_not_until_inversion",
+      "min_vocab_level": "B2",
+      "sentence": "Not until I unpacked my suitcase at the hotel did I notice I had forgotten my charger.",
+      "translation_vi": "Mãi đến khi mở vali ở khách sạn tôi mới phát hiện mình đã quên bộ sạc.",
+      "translation_en": "Not until I unpacked my suitcase at the hotel did I notice I had forgotten my charger."
+    },
+    {
+      "id": "en_c1_not_until_inversion_c2",
+      "grammar_point_id": "en_c1_not_until_inversion",
+      "min_vocab_level": "B2",
+      "sentence": "Not until the following Tuesday did the postal office locate the misrouted parcel.",
+      "translation_vi": "Mãi đến thứ Ba tuần sau bưu cục mới tìm thấy bưu kiện bị chuyển nhầm tuyến.",
+      "translation_en": "Not until the following Tuesday did the postal office locate the misrouted parcel."
+    },
+    {
+      "id": "en_c1_not_until_inversion_c3",
+      "grammar_point_id": "en_c1_not_until_inversion",
+      "min_vocab_level": "C1",
+      "sentence": "Not until infrared imaging penetrated the varnish did conservators spot the underlying sketch.",
+      "translation_vi": "Mãi khi hình ảnh hồng ngoại xuyên qua lớp sơn bóng, các nhà bảo tồn mới thấy bản phác thảo ẩn bên dưới.",
+      "translation_en": "Not until infrared imaging penetrated the varnish did conservators spot the underlying sketch."
+    },
+    {
+      "id": "en_c1_not_until_inversion_c4",
+      "grammar_point_id": "en_c1_not_until_inversion",
+      "min_vocab_level": "C1",
+      "sentence": "Not until the final quarter of the fiscal year did revenue outpace initial projections.",
+      "translation_vi": "Mãi đến quý cuối cùng của năm tài chính, doanh thu mới vượt qua mức dự báo ban đầu.",
+      "translation_en": "Not until the final quarter of the fiscal year did revenue outpace initial projections."
+    },
+    {
+      "id": "en_c1_not_until_inversion_c5",
+      "grammar_point_id": "en_c1_not_until_inversion",
+      "min_vocab_level": "C1",
+      "sentence": "Not until every dependency was pinned did the build pipeline produce identical binaries.",
+      "translation_vi": "Mãi đến khi mọi thư viện phụ thuộc được cố định phiên bản, dây chuyền biên dịch mới tạo ra tệp thực thi giống hệt nhau.",
+      "translation_en": "Not until every dependency was pinned did the build pipeline produce identical binaries."
+    },
+    {
+      "id": "en_c1_subjunctive_lest_in_order_that_c1",
+      "grammar_point_id": "en_c1_subjunctive_lest_in_order_that",
+      "min_vocab_level": "B2",
+      "sentence": "She wrote down the exact address immediately lest she forget the side street later.",
+      "translation_vi": "Cô ấy ghi lại ngay địa chỉ chính xác kẻo lát nữa quên mất tên con phố nhỏ.",
+      "translation_en": "She wrote down the exact address immediately lest she forget the side street later."
+    },
+    {
+      "id": "en_c1_subjunctive_lest_in_order_that_c2",
+      "grammar_point_id": "en_c1_subjunctive_lest_in_order_that",
+      "min_vocab_level": "B2",
+      "sentence": "They packed extra blankets in the trunk lest the mountain road close overnight.",
+      "translation_vi": "Họ xếp thêm chăn trong cốp xe phòng khi con đường núi bị phong tỏa qua đêm.",
+      "translation_en": "They packed extra blankets in the trunk lest the mountain road close overnight."
+    },
+    {
+      "id": "en_c1_subjunctive_lest_in_order_that_c3",
+      "grammar_point_id": "en_c1_subjunctive_lest_in_order_that",
+      "min_vocab_level": "C1",
+      "sentence": "The committee drafted clear archival rules lest fragile oral histories be lost to neglect.",
+      "translation_vi": "Ủy ban soạn thảo quy tắc lưu trữ rõ ràng kẻo các tư liệu lịch sử truyền miệng mong manh bị mai một do lãng quên.",
+      "translation_en": "The committee drafted clear archival rules lest fragile oral histories be lost to neglect."
+    },
+    {
+      "id": "en_c1_subjunctive_lest_in_order_that_c4",
+      "grammar_point_id": "en_c1_subjunctive_lest_in_order_that",
+      "min_vocab_level": "C1",
+      "sentence": "He refrained from commenting publicly lest his remarks prejudice the ongoing arbitration.",
+      "translation_vi": "Ông kiềm chế không bình luận công khai kẻo phát ngôn của mình gây định kiến cho quá trình trọng tài đang diễn ra.",
+      "translation_en": "He refrained from commenting publicly lest his remarks prejudice the ongoing arbitration."
+    },
+    {
+      "id": "en_c1_subjunctive_lest_in_order_that_c5",
+      "grammar_point_id": "en_c1_subjunctive_lest_in_order_that",
+      "min_vocab_level": "C1",
+      "sentence": "Every release note is cross-checked against the changelog lest an undocumented change ship unnoticed.",
+      "translation_vi": "Mọi ghi chú phát hành đều được đối chiếu với nhật ký thay đổi kẻo một sửa đổi chưa ghi tài liệu lọt ra ngoài.",
+      "translation_en": "Every release note is cross-checked against the changelog lest an undocumented change ship unnoticed."
+    }
+  ]
+}

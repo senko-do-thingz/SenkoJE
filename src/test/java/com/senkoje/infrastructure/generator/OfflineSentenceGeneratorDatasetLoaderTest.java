@@ -412,6 +412,145 @@ class OfflineSentenceGeneratorDatasetLoaderTest {
         }
     }
 
+    @Test
+    void bundledEnglishDatasetLoadsCleanlyAndCoversAll24A1GrammarPoints() {
+        SentenceGeneratorDataset dataset = loader.loadEnglishDataset();
+        OfflineCurriculumDatasetLoader curriculumLoader = new OfflineCurriculumDatasetLoader();
+
+        assertTrue(dataset.lexicon().size() >= 130, "Expected at least 130 curated EN lexicon entries");
+        assertTrue(dataset.templates().size() >= 48, "Expected at least 48 EN A1 templates");
+
+        Set<ProficiencyLevel> levelsPresent = dataset.lexicon().stream()
+                .map(LexiconEntry::level)
+                .collect(Collectors.toSet());
+        assertTrue(levelsPresent.contains(ProficiencyLevel.CEFR_A1));
+        assertTrue(levelsPresent.contains(ProficiencyLevel.CEFR_A2));
+        assertTrue(levelsPresent.contains(ProficiencyLevel.CEFR_B1));
+
+        Set<String> allA1Ids = curriculumLoader.loadEnglishGrammarPoints().stream()
+                .filter(point -> ProficiencyLevel.CEFR_A1.equals(point.level()))
+                .map(GrammarPoint::id)
+                .collect(Collectors.toSet());
+        assertEquals(24, allA1Ids.size(), "Expected exactly 24 A1 grammar points in en_a1.json");
+
+        Set<String> coveredIds = dataset.templates().stream()
+                .map(SentenceTemplate::grammarPointId)
+                .collect(Collectors.toSet());
+        assertTrue(coveredIds.containsAll(allA1Ids),
+                "Missing EN A1 grammar point coverage: " + allA1Ids.stream()
+                        .filter(id -> !coveredIds.contains(id))
+                        .collect(Collectors.toList()));
+    }
+
+    @Test
+    void failsFastOnInvalidEnglishDatasetInputsAndParsesCuratedSentenceShorthand() {
+        String validEnLexicon = """
+                {
+                  "version": "1.0.0",
+                  "language": "EN",
+                  "entries": [
+                    {
+                      "id": "en_she",
+                      "entry_key": null,
+                      "surface": "she",
+                      "level": "A1",
+                      "pos": "pronoun",
+                      "tags": ["subj", "third_person_singular"],
+                      "gloss_vi": "cô ấy",
+                      "gloss_en": "she"
+                    },
+                    {
+                      "id": "en_read",
+                      "entry_key": "en:read",
+                      "tags": ["action"],
+                      "gloss_vi": "đọc",
+                      "gloss_en": "read"
+                    }
+                  ]
+                }
+                """;
+        String validEnTemplates = """
+                {
+                  "version": "1.0.0",
+                  "language": "EN",
+                  "templates": [
+                    {
+                      "id": "en_tpl_curated_fixed",
+                      "grammar_point_id": "en_a1_present_simple",
+                      "min_vocab_level": "A1",
+                      "sentence": "She reads a quiet book every evening.",
+                      "translation_vi": "Cô ấy đọc một cuốn sách yên tĩnh mỗi tối.",
+                      "translation_en": "She reads a quiet book every evening."
+                    }
+                  ]
+                }
+                """;
+        String validEnBlocklist = """
+                {
+                  "version": "1.0.0",
+                  "language": "EN",
+                  "blocked_sentences": []
+                }
+                """;
+
+        // Kiểm tra cú pháp câu cố định tiếng Anh ("sentence")
+        SentenceGeneratorDataset parsed = loader.parseAndValidateEnglishDataset(
+                validEnLexicon, validEnTemplates, validEnBlocklist
+        );
+        assertEquals(1, parsed.templates().size());
+        TemplatePart.LiteralPart fixedPart = (TemplatePart.LiteralPart) parsed.templates().getFirst().parts().getFirst();
+        assertEquals("She reads a quiet book every evening.", fixedPart.text());
+
+        // Khóa từ điển tiếng Anh không tồn tại -> lỗi ngay
+        String badEntryKey = validEnLexicon.replace("en:read", "en:nonexistent_word_999");
+        IllegalStateException keyEx = assertThrows(IllegalStateException.class, () ->
+                loader.parseAndValidateEnglishDataset(badEntryKey, validEnTemplates, validEnBlocklist));
+        assertTrue(keyEx.getMessage().contains("Unknown English dictionary entry_key"));
+
+        // Cấp độ không phải CEFR (N5) trong kho từ vựng hoặc mẫu câu tiếng Anh -> lỗi ngay
+        String nonCefrLexicon = validEnLexicon.replace("\"level\": \"A1\"", "\"level\": \"N5\"");
+        IllegalStateException levelEx = assertThrows(IllegalStateException.class, () ->
+                loader.parseAndValidateEnglishDataset(nonCefrLexicon, validEnTemplates, validEnBlocklist));
+        assertTrue(levelEx.getMessage().contains("CEFR"));
+
+        String nonCefrTemplate = validEnTemplates.replace("\"min_vocab_level\": \"A1\"", "\"min_vocab_level\": \"N5\"");
+        IllegalStateException tplLevelEx = assertThrows(IllegalStateException.class, () ->
+                loader.parseAndValidateEnglishDataset(validEnLexicon, nonCefrTemplate, validEnBlocklist));
+        assertTrue(tplLevelEx.getMessage().contains("CEFR"));
+
+        // agree_with_slot tham chiếu tới ô không tồn tại -> lỗi ngay
+        String undeclaredAgree = """
+                {
+                  "version": "1.0.0",
+                  "language": "EN",
+                  "templates": [
+                    {
+                      "id": "en_tpl_bad_agree",
+                      "grammar_point_id": "en_a1_present_simple",
+                      "min_vocab_level": "A1",
+                      "parts": [
+                        {
+                          "type": "slot",
+                          "name": "VERB",
+                          "pos": "verb",
+                          "english_form": "PRESENT_AGREE",
+                          "agree_with_slot": "MISSING_SUBJ"
+                        }
+                      ]
+                    }
+                  ]
+                }
+                """;
+        IllegalStateException agreeEx = assertThrows(IllegalStateException.class, () ->
+                loader.parseAndValidateEnglishDataset(validEnLexicon, undeclaredAgree, validEnBlocklist));
+        assertTrue(agreeEx.getMessage().contains("undeclared agree_with_slot"));
+
+        // Cấm gạch dài U+2014 và emoji trong dữ liệu EN
+        String emDashEn = validEnTemplates.replace("quiet book", "quiet \u2014 book");
+        assertThrows(IllegalStateException.class, () ->
+                loader.parseAndValidateEnglishDataset(validEnLexicon, emDashEn, validEnBlocklist));
+    }
+
     private static void assertLiteralPartsAlignRoundTrip(
             String templateId,
             List<TemplatePart> parts,

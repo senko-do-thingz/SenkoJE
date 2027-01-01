@@ -7,6 +7,8 @@ import com.senkoje.domain.conjugation.ConjugationForm;
 import com.senkoje.domain.conjugation.ConjugationTarget;
 import com.senkoje.domain.conjugation.Conjugator;
 import com.senkoje.domain.conjugation.WordClass;
+import com.senkoje.domain.generator.EnglishInflectionForm;
+import com.senkoje.domain.generator.EnglishInflector;
 import com.senkoje.domain.generator.LexiconEntry;
 import com.senkoje.domain.generator.SentenceGenerator;
 import com.senkoje.domain.generator.SentenceTemplate;
@@ -48,6 +50,11 @@ public class OfflineSentenceGeneratorDatasetLoader {
     public static final List<String> DEFAULT_JA_TEMPLATE_RESOURCES = List.of(DEFAULT_JA_TEMPLATES_RESOURCE);
     public static final String DEFAULT_JA_BLOCKLIST_RESOURCE = "/generator/ja_blocklist.json";
 
+    public static final String DEFAULT_EN_LEXICON_RESOURCE = "/generator/en_lexicon.json";
+    public static final String DEFAULT_EN_TEMPLATES_RESOURCE = "/generator/en_templates.json";
+    public static final List<String> DEFAULT_EN_TEMPLATE_RESOURCES = List.of(DEFAULT_EN_TEMPLATES_RESOURCE);
+    public static final String DEFAULT_EN_BLOCKLIST_RESOURCE = "/generator/en_blocklist.json";
+
     private static final Set<String> INFLECTABLE_JA_POS = Set.of("verb", "i_adjective", "na_adjective");
     private static final Pattern PLACEHOLDER_PATTERN = Pattern.compile("\\{([A-Za-z0-9_]+)(?:\\|([^}]*))?\\}");
     private static final Pattern FORBIDDEN_EMOJI_PATTERN = Pattern.compile(
@@ -57,9 +64,13 @@ public class OfflineSentenceGeneratorDatasetLoader {
     private final OfflineDictionaryDatasetLoader dictionaryDatasetLoader;
     private final OfflineCurriculumDatasetLoader curriculumDatasetLoader;
     private final Conjugator conjugator;
+    private final EnglishInflector englishInflector;
     private final String jaLexiconResourcePath;
     private final List<String> jaTemplateResourcePaths;
     private final String jaBlocklistResourcePath;
+    private final String enLexiconResourcePath;
+    private final List<String> enTemplateResourcePaths;
+    private final String enBlocklistResourcePath;
     private final ObjectMapper objectMapper;
 
     /**
@@ -113,7 +124,8 @@ public class OfflineSentenceGeneratorDatasetLoader {
     }
 
     /**
-     * Khởi tạo bộ nạp với danh sách nhiều tệp mẫu câu/câu cố định tiếng Nhật theo từng cấp độ.
+     * Khởi tạo bộ nạp với danh sách nhiều tệp mẫu câu/câu cố định tiếng Nhật theo từng cấp độ,
+     * sử dụng đường dẫn mặc định cho tài nguyên tiếng Anh.
      *
      * @param dictionaryDatasetLoader bộ nạp từ điển ngoại tuyến (chỉ đọc)
      * @param curriculumDatasetLoader bộ nạp thư viện ngữ pháp ngoại tuyến (chỉ đọc)
@@ -130,6 +142,43 @@ public class OfflineSentenceGeneratorDatasetLoader {
             List<String> jaTemplateResourcePaths,
             String jaBlocklistResourcePath
     ) {
+        this(
+                dictionaryDatasetLoader,
+                curriculumDatasetLoader,
+                conjugator,
+                jaLexiconResourcePath,
+                jaTemplateResourcePaths,
+                jaBlocklistResourcePath,
+                DEFAULT_EN_LEXICON_RESOURCE,
+                DEFAULT_EN_TEMPLATE_RESOURCES,
+                DEFAULT_EN_BLOCKLIST_RESOURCE
+        );
+    }
+
+    /**
+     * Khởi tạo bộ nạp đầy đủ cho cả tài nguyên sinh câu tiếng Nhật và tiếng Anh.
+     *
+     * @param dictionaryDatasetLoader bộ nạp từ điển ngoại tuyến (chỉ đọc)
+     * @param curriculumDatasetLoader bộ nạp thư viện ngữ pháp ngoại tuyến (chỉ đọc)
+     * @param conjugator bộ máy chia thể tiếng Nhật thuần miền
+     * @param jaLexiconResourcePath đường dẫn tệp kho từ vựng tiếng Nhật
+     * @param jaTemplateResourcePaths danh sách đường dẫn các tệp mẫu câu tiếng Nhật
+     * @param jaBlocklistResourcePath đường dẫn tệp danh sách chặn tiếng Nhật
+     * @param enLexiconResourcePath đường dẫn tệp kho từ vựng tiếng Anh
+     * @param enTemplateResourcePaths danh sách đường dẫn các tệp mẫu câu tiếng Anh
+     * @param enBlocklistResourcePath đường dẫn tệp danh sách chặn tiếng Anh
+     */
+    public OfflineSentenceGeneratorDatasetLoader(
+            OfflineDictionaryDatasetLoader dictionaryDatasetLoader,
+            OfflineCurriculumDatasetLoader curriculumDatasetLoader,
+            Conjugator conjugator,
+            String jaLexiconResourcePath,
+            List<String> jaTemplateResourcePaths,
+            String jaBlocklistResourcePath,
+            String enLexiconResourcePath,
+            List<String> enTemplateResourcePaths,
+            String enBlocklistResourcePath
+    ) {
         this.dictionaryDatasetLoader = Objects.requireNonNull(
                 dictionaryDatasetLoader, "dictionaryDatasetLoader must not be null"
         );
@@ -137,25 +186,37 @@ public class OfflineSentenceGeneratorDatasetLoader {
                 curriculumDatasetLoader, "curriculumDatasetLoader must not be null"
         );
         this.conjugator = Objects.requireNonNull(conjugator, "conjugator must not be null");
+        this.englishInflector = new EnglishInflector();
         this.jaLexiconResourcePath = Objects.requireNonNull(
                 jaLexiconResourcePath, "jaLexiconResourcePath must not be null"
         );
-        Objects.requireNonNull(jaTemplateResourcePaths, "jaTemplateResourcePaths must not be null");
-        if (jaTemplateResourcePaths.isEmpty()) {
-            throw new IllegalArgumentException("jaTemplateResourcePaths must not be empty");
-        }
-        List<String> validatedPaths = new ArrayList<>(jaTemplateResourcePaths.size());
-        for (String path : jaTemplateResourcePaths) {
-            if (path == null || path.isBlank()) {
-                throw new IllegalArgumentException("jaTemplateResourcePaths must not contain null or blank paths");
-            }
-            validatedPaths.add(path.trim());
-        }
-        this.jaTemplateResourcePaths = List.copyOf(validatedPaths);
+        this.jaTemplateResourcePaths = validateResourcePathList(jaTemplateResourcePaths, "jaTemplateResourcePaths");
         this.jaBlocklistResourcePath = Objects.requireNonNull(
                 jaBlocklistResourcePath, "jaBlocklistResourcePath must not be null"
         );
+        this.enLexiconResourcePath = Objects.requireNonNull(
+                enLexiconResourcePath, "enLexiconResourcePath must not be null"
+        );
+        this.enTemplateResourcePaths = validateResourcePathList(enTemplateResourcePaths, "enTemplateResourcePaths");
+        this.enBlocklistResourcePath = Objects.requireNonNull(
+                enBlocklistResourcePath, "enBlocklistResourcePath must not be null"
+        );
         this.objectMapper = new ObjectMapper();
+    }
+
+    private static List<String> validateResourcePathList(List<String> paths, String fieldName) {
+        Objects.requireNonNull(paths, fieldName + " must not be null");
+        if (paths.isEmpty()) {
+            throw new IllegalArgumentException(fieldName + " must not be empty");
+        }
+        List<String> validatedPaths = new ArrayList<>(paths.size());
+        for (String path : paths) {
+            if (path == null || path.isBlank()) {
+                throw new IllegalArgumentException(fieldName + " must not contain null or blank paths");
+            }
+            validatedPaths.add(path.trim());
+        }
+        return List.copyOf(validatedPaths);
     }
 
     /**
@@ -185,15 +246,123 @@ public class OfflineSentenceGeneratorDatasetLoader {
     /**
      * Nạp dữ liệu tiếng Nhật đã xác thực và khởi tạo ngay bộ máy {@link SentenceGenerator}.
      *
-     * @return bộ máy sinh câu bất biến sẵn sàng phục vụ
+     * @return bộ máy sinh câu tiếng Nhật bất biến sẵn sàng phục vụ
      */
     public SentenceGenerator buildJapaneseGenerator() {
         SentenceGeneratorDataset dataset = loadJapaneseDataset();
         return new SentenceGenerator(
                 conjugator,
+                englishInflector,
                 dataset.templates(),
                 dataset.lexicon(),
                 dataset.blocklist()
+        );
+    }
+
+    /**
+     * Nạp và xác thực toàn bộ dữ liệu sinh câu tiếng Anh từ các tài nguyên trong classpath.
+     *
+     * @return gói dữ liệu sinh câu tiếng Anh đã xác thực đầy đủ
+     */
+    public SentenceGeneratorDataset loadEnglishDataset() {
+        String lexiconJson = readClasspathUtf8(enLexiconResourcePath);
+        List<String> templateJsons = new ArrayList<>(enTemplateResourcePaths.size());
+        for (String path : enTemplateResourcePaths) {
+            templateJsons.add(readClasspathUtf8(path));
+        }
+        String blocklistJson = readClasspathUtf8(enBlocklistResourcePath);
+
+        SentenceGeneratorDataset dataset = parseAndValidateEnglishDataset(lexiconJson, templateJsons, blocklistJson);
+        LOGGER.info(
+                "Loaded sentence generator EN dataset (version {}): {} lexicon entries, {} templates, {} blocked sentences",
+                dataset.version(),
+                dataset.lexicon().size(),
+                dataset.templates().size(),
+                dataset.blocklist().size()
+        );
+        return dataset;
+    }
+
+    /**
+     * Nạp dữ liệu tiếng Anh đã xác thực và khởi tạo ngay bộ máy {@link SentenceGenerator}.
+     *
+     * @return bộ máy sinh câu tiếng Anh bất biến sẵn sàng phục vụ
+     */
+    public SentenceGenerator buildEnglishGenerator() {
+        SentenceGeneratorDataset dataset = loadEnglishDataset();
+        return new SentenceGenerator(
+                conjugator,
+                englishInflector,
+                dataset.templates(),
+                dataset.lexicon(),
+                dataset.blocklist()
+        );
+    }
+
+    /**
+     * Phân tích và kiểm tra nghiêm ngặt ba chuỗi JSON kho từ vựng, mẫu câu và danh sách chặn tiếng Anh.
+     *
+     * @param lexiconJson nội dung JSON của kho từ vựng tiếng Anh
+     * @param templatesJson nội dung JSON của danh sách mẫu câu tiếng Anh
+     * @param blocklistJson nội dung JSON của danh sách chặn tiếng Anh
+     * @return gói dữ liệu sinh câu tiếng Anh đã xác thực
+     */
+    public SentenceGeneratorDataset parseAndValidateEnglishDataset(
+            String lexiconJson,
+            String templatesJson,
+            String blocklistJson
+    ) {
+        Objects.requireNonNull(templatesJson, "templatesJson must not be null");
+        return parseAndValidateEnglishDataset(lexiconJson, List.of(templatesJson), blocklistJson);
+    }
+
+    /**
+     * Phân tích và kiểm tra nghiêm ngặt kho từ vựng, danh sách nhiều tệp mẫu câu và danh sách chặn tiếng Anh.
+     *
+     * @param lexiconJson nội dung JSON của kho từ vựng tiếng Anh
+     * @param templateJsons danh sách nội dung JSON các tệp mẫu câu tiếng Anh
+     * @param blocklistJson nội dung JSON của danh sách chặn tiếng Anh
+     * @return gói dữ liệu sinh câu tiếng Anh đã xác thực
+     */
+    public SentenceGeneratorDataset parseAndValidateEnglishDataset(
+            String lexiconJson,
+            List<String> templateJsons,
+            String blocklistJson
+    ) {
+        Objects.requireNonNull(lexiconJson, "lexiconJson must not be null");
+        Objects.requireNonNull(templateJsons, "templateJsons must not be null");
+        Objects.requireNonNull(blocklistJson, "blocklistJson must not be null");
+        if (templateJsons.isEmpty()) {
+            throw new IllegalStateException("At least one EN template JSON payload is required");
+        }
+
+        validateNoForbiddenTypography(lexiconJson, "en_lexicon");
+        validateNoForbiddenTypography(blocklistJson, "en_blocklist");
+
+        RawLexiconPayload lexiconPayload = readJson(lexiconJson, RawLexiconPayload.class, "en_lexicon");
+        List<RawTemplatesPayload> templatePayloads = new ArrayList<>(templateJsons.size());
+        for (int i = 0; i < templateJsons.size(); i++) {
+            String json = Objects.requireNonNull(templateJsons.get(i), "templateJson must not be null");
+            String sourceLabel = templateJsons.size() == 1 ? "en_templates" : "en_templates[" + i + "]";
+            validateNoForbiddenTypography(json, sourceLabel);
+            templatePayloads.add(readJson(json, RawTemplatesPayload.class, sourceLabel));
+        }
+        RawBlocklistPayload blocklistPayload = readJson(blocklistJson, RawBlocklistPayload.class, "en_blocklist");
+
+        Map<String, DictionaryEntry> dictionaryByKey = indexEnglishDictionary();
+        Set<String> knownGrammarPointIds = indexEnglishGrammarPointIds();
+
+        List<LexiconEntry> lexiconEntries = validateAndMapEnglishLexicon(lexiconPayload, dictionaryByKey);
+        List<SentenceTemplate> templates = validateAndMapEnglishTemplates(templatePayloads, knownGrammarPointIds);
+        Set<String> blocklist = validateAndMapBlocklist(blocklistPayload, "EN");
+
+        validateParsedTypography(lexiconEntries, templates, blocklist);
+
+        return new SentenceGeneratorDataset(
+                templatePayloads.getFirst().version(),
+                lexiconEntries,
+                templates,
+                blocklist
         );
     }
 
@@ -257,7 +426,7 @@ public class OfflineSentenceGeneratorDatasetLoader {
                 knownGrammarPointIds,
                 dictionaryIndex.byTermAndReading()
         );
-        Set<String> blocklist = validateAndMapBlocklist(blocklistPayload);
+        Set<String> blocklist = validateAndMapBlocklist(blocklistPayload, "JA");
 
         // Quét lại toàn bộ văn bản sau giải mã JSON để chặn cả chuỗi thoát Unicode (\u2014, \uD83D\uDE00...)
         validateParsedTypography(lexiconEntries, templates, blocklist);
@@ -321,6 +490,216 @@ public class OfflineSentenceGeneratorDatasetLoader {
             ids.add(point.id());
         }
         return ids;
+    }
+
+    private Map<String, DictionaryEntry> indexEnglishDictionary() {
+        OfflineDictionaryDataset dataset = dictionaryDatasetLoader.loadEnglishDataset();
+        Map<String, DictionaryEntry> byKey = new LinkedHashMap<>(dataset.entries().size());
+        for (DictionaryEntry entry : dataset.entries()) {
+            byKey.put(entry.entryKey(), entry);
+        }
+        return byKey;
+    }
+
+    private Set<String> indexEnglishGrammarPointIds() {
+        List<GrammarPoint> points = curriculumDatasetLoader.loadEnglishGrammarPoints();
+        Set<String> ids = new LinkedHashSet<>(points.size());
+        for (GrammarPoint point : points) {
+            ids.add(point.id());
+        }
+        return ids;
+    }
+
+    private List<LexiconEntry> validateAndMapEnglishLexicon(
+            RawLexiconPayload payload,
+            Map<String, DictionaryEntry> dictionaryByKey
+    ) {
+        if (payload.entries() == null || payload.entries().isEmpty()) {
+            throw new IllegalStateException("English sentence generator lexicon must contain at least one entry");
+        }
+        if (!"EN".equalsIgnoreCase(safeTrim(payload.language()))) {
+            throw new IllegalStateException("Expected EN lexicon language but found: " + payload.language());
+        }
+
+        List<LexiconEntry> result = new ArrayList<>(payload.entries().size());
+        Set<String> seenIds = new LinkedHashSet<>(payload.entries().size());
+
+        for (RawLexiconEntry raw : payload.entries()) {
+            if (raw == null) {
+                throw new IllegalStateException("Null entry encountered in English sentence generator lexicon");
+            }
+            String id = requireNonBlank(raw.id(), "lexicon.id");
+            if (!seenIds.add(id)) {
+                throw new IllegalStateException("Duplicate lexicon entry id detected: " + id);
+            }
+
+            String entryKey = trimToNull(raw.entryKey());
+            String surface;
+            String reading;
+            String levelCode;
+            String pos;
+
+            if (entryKey != null) {
+                DictionaryEntry dictEntry = dictionaryByKey.get(entryKey);
+                if (dictEntry == null) {
+                    throw new IllegalStateException(
+                            "Unknown English dictionary entry_key referenced by lexicon entry " + id + ": " + entryKey
+                    );
+                }
+                surface = firstNonBlank(raw.surface(), dictEntry.term());
+                reading = firstNonBlank(raw.reading(), surface);
+                levelCode = firstNonBlank(raw.levelOverride(), firstNonBlank(raw.level(), dictEntry.level()));
+                pos = normalizePartOfSpeech(firstNonBlank(raw.posOverride(), firstNonBlank(raw.pos(), dictEntry.partOfSpeech())));
+            } else {
+                // Mục từ tiếng Anh nội tuyến tự khai báo surface, level, pos; reading mặc định bằng surface
+                surface = requireNonBlank(raw.surface(), "inline EN lexicon surface for " + id);
+                reading = firstNonBlank(raw.reading(), surface);
+                levelCode = requireNonBlank(firstNonBlank(raw.levelOverride(), raw.level()), "inline EN lexicon level for " + id);
+                pos = normalizePartOfSpeech(requireNonBlank(firstNonBlank(raw.posOverride(), raw.pos()), "inline EN lexicon pos for " + id));
+            }
+
+            ProficiencyLevel level = ProficiencyLevel.of(levelCode);
+            if (!level.isCefr()) {
+                throw new IllegalStateException(
+                        "English lexicon entry " + id + " must use a valid CEFR level, found: " + levelCode
+                );
+            }
+
+            Set<String> tags = raw.tags() == null ? Set.of() : new LinkedHashSet<>(raw.tags());
+            Map<String, Set<String>> frames = convertFrames(raw.frames());
+
+            result.add(new LexiconEntry(
+                    id,
+                    entryKey,
+                    surface,
+                    reading,
+                    level,
+                    pos,
+                    null,
+                    tags,
+                    frames,
+                    raw.glossVi(),
+                    raw.glossEn()
+            ));
+        }
+
+        return List.copyOf(result);
+    }
+
+    private List<SentenceTemplate> validateAndMapEnglishTemplates(
+            List<RawTemplatesPayload> payloads,
+            Set<String> knownGrammarPointIds
+    ) {
+        List<SentenceTemplate> templates = new ArrayList<>();
+        Set<String> seenTemplateIds = new LinkedHashSet<>();
+
+        for (RawTemplatesPayload payload : payloads) {
+            if (payload.templates() == null || payload.templates().isEmpty()) {
+                throw new IllegalStateException("English sentence generator templates must contain at least one template");
+            }
+            if (!"EN".equalsIgnoreCase(safeTrim(payload.language()))) {
+                throw new IllegalStateException("Expected EN templates language but found: " + payload.language());
+            }
+
+            for (RawTemplate raw : payload.templates()) {
+                if (raw == null) {
+                    throw new IllegalStateException("Null template encountered in English sentence generator templates");
+                }
+                String templateId = requireNonBlank(raw.id(), "template.id");
+                if (!seenTemplateIds.add(templateId)) {
+                    throw new IllegalStateException("Duplicate template id detected: " + templateId);
+                }
+
+                String grammarPointId = requireNonBlank(
+                        raw.grammarPointId(), "template.grammar_point_id for " + templateId
+                );
+                if (!knownGrammarPointIds.contains(grammarPointId)) {
+                    throw new IllegalStateException(
+                            "Template " + templateId + " references unknown English grammar_point_id: " + grammarPointId
+                    );
+                }
+
+                ProficiencyLevel minVocabLevel = ProficiencyLevel.of(
+                        requireNonBlank(raw.minVocabLevel(), "template.min_vocab_level for " + templateId)
+                );
+                if (!minVocabLevel.isCefr()) {
+                    throw new IllegalStateException(
+                            "English template " + templateId + " must declare a CEFR min_vocab_level, found: "
+                                    + minVocabLevel.code()
+                    );
+                }
+
+                boolean hasParts = raw.parts() != null && !raw.parts().isEmpty();
+                boolean hasSentence = raw.sentence() != null && !raw.sentence().isBlank();
+                if (hasParts && hasSentence) {
+                    throw new IllegalStateException(
+                            "English template " + templateId + " must not declare both parts and sentence"
+                    );
+                }
+                if (!hasParts && !hasSentence) {
+                    throw new IllegalStateException(
+                            "English template " + templateId + " must declare non-empty parts or sentence"
+                    );
+                }
+
+                Set<String> declaredSlotNames = new LinkedHashSet<>();
+                List<TemplatePart.SlotPart> allSlots = new ArrayList<>();
+                List<TemplatePart> mappedParts;
+                if (hasParts) {
+                    mappedParts = mapTemplateParts(templateId, raw.parts(), declaredSlotNames, allSlots);
+                } else {
+                    String fixedSentence = raw.sentence().trim();
+                    mappedParts = List.of(new TemplatePart.LiteralPart(fixedSentence, fixedSentence));
+                }
+
+                Set<String> requiredSlotNames = new LinkedHashSet<>();
+                for (TemplatePart part : mappedParts) {
+                    if (part instanceof TemplatePart.SlotPart slot) {
+                        requiredSlotNames.add(slot.name());
+                    }
+                }
+
+                for (TemplatePart.SlotPart slot : allSlots) {
+                    if (slot.isFrameDependent() && !declaredSlotNames.contains(slot.fromFrameOf())) {
+                        throw new IllegalStateException(
+                                "Template " + templateId + " slot " + slot.name()
+                                        + " references undeclared anchor slot: " + slot.fromFrameOf()
+                        );
+                    }
+                    if (slot.agreeWithSlot() != null) {
+                        if (!declaredSlotNames.contains(slot.agreeWithSlot())) {
+                            throw new IllegalStateException(
+                                    "Template " + templateId + " slot " + slot.name()
+                                            + " references undeclared agree_with_slot: " + slot.agreeWithSlot()
+                            );
+                        }
+                        if (requiredSlotNames.contains(slot.name()) && !requiredSlotNames.contains(slot.agreeWithSlot())) {
+                            throw new IllegalStateException(
+                                    "Template " + templateId + " required slot " + slot.name()
+                                            + " cannot agree with optional slot: " + slot.agreeWithSlot()
+                            );
+                        }
+                    }
+                }
+
+                validatePlaceholders(templateId, "translation_vi", raw.translationVi(), declaredSlotNames);
+                validatePlaceholders(templateId, "translation_en", raw.translationEn(), declaredSlotNames);
+
+                templates.add(new SentenceTemplate(
+                        templateId,
+                        grammarPointId,
+                        minVocabLevel,
+                        mappedParts,
+                        raw.translationVi(),
+                        raw.translationEn()
+                ));
+            }
+        }
+
+        if (templates.isEmpty()) {
+            throw new IllegalStateException("English sentence generator templates must contain at least one template");
+        }
+        return List.copyOf(templates);
     }
 
     private List<LexiconEntry> validateAndMapLexicon(
@@ -694,32 +1073,34 @@ public class OfflineSentenceGeneratorDatasetLoader {
                     List<ConjugationForm> chain = parseOptionalConjugationChain(
                             raw.conjugationChain(), templateId, slotName
                     );
+                    EnglishInflectionForm englishForm = parseOptionalEnglishForm(raw.englishForm(), templateId, slotName);
+                    String agreeWithSlot = trimToNull(raw.agreeWithSlot());
                     if (form != null && !chain.isEmpty() && !chain.getFirst().equals(form)) {
                         throw new IllegalStateException(
                                 "Conflicting conjugation_form (" + form + ") and conjugation_chain (" + chain
                                         + ") for slot " + slotName + " in template " + templateId
                         );
                     }
-                    TemplatePart.SlotPart slot = chain.isEmpty()
-                            ? new TemplatePart.SlotPart(
-                                    slotName,
-                                    pos,
-                                    requiredTags,
-                                    raw.fromFrameOf(),
-                                    raw.frameRole(),
-                                    raw.requiresFrameRole(),
-                                    form
-                            )
-                            : new TemplatePart.SlotPart(
-                                    slotName,
-                                    pos,
-                                    requiredTags,
-                                    raw.fromFrameOf(),
-                                    raw.frameRole(),
-                                    raw.requiresFrameRole(),
-                                    form,
-                                    chain
-                            );
+                    TemplatePart.SlotPart slot;
+                    try {
+                        slot = new TemplatePart.SlotPart(
+                                slotName,
+                                pos,
+                                requiredTags,
+                                raw.fromFrameOf(),
+                                raw.frameRole(),
+                                raw.requiresFrameRole(),
+                                form,
+                                chain,
+                                englishForm,
+                                agreeWithSlot
+                        );
+                    } catch (IllegalArgumentException exception) {
+                        throw new IllegalStateException(
+                                "Invalid slot " + slotName + " in template " + templateId + ": " + exception.getMessage(),
+                                exception
+                        );
+                    }
                     allSlots.add(slot);
                     mapped.add(slot);
                 }
@@ -773,9 +1154,11 @@ public class OfflineSentenceGeneratorDatasetLoader {
         }
     }
 
-    private Set<String> validateAndMapBlocklist(RawBlocklistPayload payload) {
-        if (!"JA".equalsIgnoreCase(safeTrim(payload.language()))) {
-            throw new IllegalStateException("Expected JA blocklist language but found: " + payload.language());
+    private Set<String> validateAndMapBlocklist(RawBlocklistPayload payload, String expectedLanguage) {
+        if (!expectedLanguage.equalsIgnoreCase(safeTrim(payload.language()))) {
+            throw new IllegalStateException(
+                    "Expected " + expectedLanguage + " blocklist language but found: " + payload.language()
+            );
         }
         if (payload.blockedSentences() == null || payload.blockedSentences().isEmpty()) {
             return Set.of();
@@ -901,6 +1284,25 @@ public class OfflineSentenceGeneratorDatasetLoader {
         }
     }
 
+    private static EnglishInflectionForm parseOptionalEnglishForm(
+            String rawForm,
+            String templateId,
+            String slotName
+    ) {
+        String trimmed = trimToNull(rawForm);
+        if (trimmed == null) {
+            return null;
+        }
+        try {
+            return EnglishInflectionForm.valueOf(trimmed.toUpperCase(Locale.ROOT));
+        } catch (IllegalArgumentException exception) {
+            throw new IllegalStateException(
+                    "Invalid english_form '" + trimmed + "' for slot " + slotName + " in template " + templateId,
+                    exception
+            );
+        }
+    }
+
     private static List<ConjugationForm> parseOptionalConjugationChain(
             List<String> rawChain,
             String templateId,
@@ -1013,6 +1415,7 @@ public class OfflineSentenceGeneratorDatasetLoader {
             @JsonProperty("min_vocab_level") String minVocabLevel,
             List<RawTemplatePart> parts,
             String furigana,
+            String sentence,
             @JsonProperty("translation_vi") String translationVi,
             @JsonProperty("translation_en") String translationEn
     ) {
@@ -1031,6 +1434,8 @@ public class OfflineSentenceGeneratorDatasetLoader {
             @JsonProperty("requires_frame_role") String requiresFrameRole,
             @JsonProperty("conjugation_form") String conjugationForm,
             @JsonProperty("conjugation_chain") List<String> conjugationChain,
+            @JsonProperty("english_form") String englishForm,
+            @JsonProperty("agree_with_slot") String agreeWithSlot,
             @JsonProperty("group_id") String groupId,
             Double probability,
             List<RawTemplatePart> parts

@@ -80,8 +80,8 @@ public sealed interface TemplatePart
     }
 
     /**
-     * Thành phần ô điền từ vựng hỗ trợ lọc từ loại, nhãn ngữ nghĩa, ràng buộc khung động từ
-     * và chia thể đơn hoặc chia thể theo chuỗi.
+     * Thành phần ô điền từ vựng hỗ trợ lọc từ loại, nhãn ngữ nghĩa, ràng buộc khung động từ,
+     * chia thể tiếng Nhật (đơn hoặc theo chuỗi) và biến đổi hình thái tiếng Anh.
      *
      * @param name tên duy nhất của ô trong mẫu câu (ví dụ: SUBJ, OBJ, VERB)
      * @param pos từ loại yêu cầu đã chuẩn hóa (ví dụ: noun, verb, pronoun)
@@ -89,8 +89,10 @@ public sealed interface TemplatePart
      * @param fromFrameOf tên ô neo mà ô này phụ thuộc khung ngữ nghĩa (có thể null)
      * @param frameRole vai trò trong khung ngữ nghĩa của ô neo, ví dụ obj_wo (bắt buộc khi có fromFrameOf)
      * @param requiresFrameRole vai trò khung mà mục từ ở ô này bắt buộc phải khai báo (có thể null)
-     * @param conjugationForm thể chia ngữ pháp đầu tiên cần áp dụng (có thể null nếu giữ nguyên dạng)
-     * @param conjugationChain chuỗi thể chia ngữ pháp áp dụng tuần tự (rỗng nếu giữ nguyên dạng)
+     * @param conjugationForm thể chia ngữ pháp tiếng Nhật đầu tiên cần áp dụng (có thể null nếu giữ nguyên dạng)
+     * @param conjugationChain chuỗi thể chia ngữ pháp tiếng Nhật áp dụng tuần tự (rỗng nếu giữ nguyên dạng)
+     * @param englishForm dạng biến đổi hình thái tiếng Anh cần áp dụng (có thể null)
+     * @param agreeWithSlot tên ô chủ ngữ để chia hòa hợp động từ tiếng Anh (bắt buộc với PRESENT_AGREE / PAST_BE_AGREE)
      */
     record SlotPart(
             String name,
@@ -100,11 +102,13 @@ public sealed interface TemplatePart
             String frameRole,
             String requiresFrameRole,
             ConjugationForm conjugationForm,
-            List<ConjugationForm> conjugationChain
+            List<ConjugationForm> conjugationChain,
+            EnglishInflectionForm englishForm,
+            String agreeWithSlot
     ) implements TemplatePart {
 
         /**
-         * Hàm khởi tạo tương thích ngược chỉ định một thể chia đơn (hoặc null).
+         * Hàm khởi tạo tương thích ngược chỉ định một thể chia tiếng Nhật đơn (hoặc null).
          *
          * @param name tên duy nhất của ô trong mẫu câu
          * @param pos từ loại yêu cầu đã chuẩn hóa
@@ -131,13 +135,52 @@ public sealed interface TemplatePart
                     frameRole,
                     requiresFrameRole,
                     conjugationForm,
-                    conjugationForm == null ? List.of() : List.of(conjugationForm)
+                    conjugationForm == null ? List.of() : List.of(conjugationForm),
+                    null,
+                    null
+            );
+        }
+
+        /**
+         * Hàm khởi tạo tương thích ngược 8 tham số cho mẫu câu tiếng Nhật có chuỗi chia thể.
+         *
+         * @param name tên duy nhất của ô trong mẫu câu
+         * @param pos từ loại yêu cầu đã chuẩn hóa
+         * @param requiredTags tập nhãn ngữ nghĩa bắt buộc
+         * @param fromFrameOf tên ô neo phụ thuộc khung (có thể null)
+         * @param frameRole vai trò trong khung ngữ nghĩa (có thể null)
+         * @param requiresFrameRole vai trò khung bắt buộc khai báo ở mục từ này (có thể null)
+         * @param conjugationForm thể chia ngữ pháp đầu tiên (có thể null)
+         * @param conjugationChain chuỗi thể chia ngữ pháp tuần tự (có thể rỗng)
+         */
+        public SlotPart(
+                String name,
+                String pos,
+                Set<String> requiredTags,
+                String fromFrameOf,
+                String frameRole,
+                String requiresFrameRole,
+                ConjugationForm conjugationForm,
+                List<ConjugationForm> conjugationChain
+        ) {
+            this(
+                    name,
+                    pos,
+                    requiredTags,
+                    fromFrameOf,
+                    frameRole,
+                    requiresFrameRole,
+                    conjugationForm,
+                    conjugationChain,
+                    null,
+                    null
             );
         }
 
         /**
          * Chuẩn hóa và kiểm tra các điều kiện bất biến của ô từ vựng,
-         * đồng bộ nhất quán giữa {@code conjugationForm} và {@code conjugationChain}.
+         * đồng bộ nhất quán giữa {@code conjugationForm}, {@code conjugationChain},
+         * {@code englishForm} và {@code agreeWithSlot}.
          */
         public SlotPart {
             name = requireNonBlank(name, "name");
@@ -146,6 +189,7 @@ public sealed interface TemplatePart
             fromFrameOf = trimToNull(fromFrameOf);
             frameRole = trimToNull(frameRole);
             requiresFrameRole = trimToNull(requiresFrameRole);
+            agreeWithSlot = trimToNull(agreeWithSlot);
 
             if ((fromFrameOf == null) != (frameRole == null)) {
                 throw new IllegalArgumentException(
@@ -175,6 +219,29 @@ public sealed interface TemplatePart
                 throw new IllegalArgumentException(
                         "SlotPart " + name + " has conflicting conjugationForm (" + conjugationForm
                                 + ") and conjugationChain (" + conjugationChain + ")"
+                );
+            }
+
+            if (englishForm != null && !conjugationChain.isEmpty()) {
+                throw new IllegalArgumentException(
+                        "SlotPart " + name + " cannot combine Japanese conjugationChain and English englishForm"
+                );
+            }
+            if (agreeWithSlot != null && agreeWithSlot.equals(name)) {
+                throw new IllegalArgumentException(
+                        "SlotPart " + name + " cannot agree with itself"
+                );
+            }
+            if ((englishForm == EnglishInflectionForm.PRESENT_AGREE
+                    || englishForm == EnglishInflectionForm.PAST_BE_AGREE)
+                    && agreeWithSlot == null) {
+                throw new IllegalArgumentException(
+                        "SlotPart " + name + " with " + englishForm + " must specify agreeWithSlot"
+                );
+            }
+            if (agreeWithSlot != null && englishForm == null) {
+                throw new IllegalArgumentException(
+                        "SlotPart " + name + " specifying agreeWithSlot must also specify englishForm"
                 );
             }
         }

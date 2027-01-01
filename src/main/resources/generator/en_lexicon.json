@@ -1,0 +1,1692 @@
+{
+  "version": "1.0.0",
+  "language": "EN",
+  "entries": [
+    {
+      "id": "en_pron_i",
+      "entry_key": null,
+      "surface": "I",
+      "level": "A1",
+      "pos": "pronoun",
+      "tags": ["subj_pronoun", "first_person_singular", "subj_1p", "desire_subj"],
+      "gloss_vi": "tôi",
+      "gloss_en": "I"
+    },
+    {
+      "id": "en_pron_you",
+      "entry_key": null,
+      "surface": "you",
+      "level": "A1",
+      "pos": "pronoun",
+      "tags": ["subj_pronoun", "second_person", "subj_2p", "question_subj"],
+      "gloss_vi": "bạn",
+      "gloss_en": "you"
+    },
+    {
+      "id": "en_pron_he",
+      "entry_key": null,
+      "surface": "he",
+      "level": "A1",
+      "pos": "pronoun",
+      "tags": ["subj_pronoun", "third_person_singular", "subj_3p", "question_subj", "desire_subj"],
+      "gloss_vi": "anh ấy",
+      "gloss_en": "he"
+    },
+    {
+      "id": "en_pron_she",
+      "entry_key": null,
+      "surface": "she",
+      "level": "A1",
+      "pos": "pronoun",
+      "tags": ["subj_pronoun", "third_person_singular", "subj_3p", "question_subj", "desire_subj"],
+      "gloss_vi": "cô ấy",
+      "gloss_en": "she"
+    },
+    {
+      "id": "en_pron_we",
+      "entry_key": null,
+      "surface": "we",
+      "level": "A1",
+      "pos": "pronoun",
+      "tags": ["subj_pronoun", "plural_subject", "subj_1p", "desire_subj"],
+      "gloss_vi": "chúng tôi",
+      "gloss_en": "we"
+    },
+    {
+      "id": "en_pron_they",
+      "entry_key": null,
+      "surface": "they",
+      "level": "A1",
+      "pos": "pronoun",
+      "tags": ["subj_pronoun", "plural_subject", "subj_3p", "question_subj", "desire_subj"],
+      "gloss_vi": "họ",
+      "gloss_en": "they"
+    },
+    {
+      "id": "en_obj_me",
+      "entry_key": null,
+      "surface": "me",
+      "level": "A1",
+      "pos": "pronoun",
+      "tags": ["obj_pronoun", "obj_1p"],
+      "gloss_vi": "tôi",
+      "gloss_en": "me"
+    },
+    {
+      "id": "en_obj_us",
+      "entry_key": null,
+      "surface": "us",
+      "level": "A1",
+      "pos": "pronoun",
+      "tags": ["obj_pronoun", "obj_1p"],
+      "gloss_vi": "chúng tôi",
+      "gloss_en": "us"
+    },
+    {
+      "id": "en_obj_him",
+      "entry_key": null,
+      "surface": "him",
+      "level": "A1",
+      "pos": "pronoun",
+      "tags": ["obj_pronoun", "obj_3p"],
+      "gloss_vi": "anh ấy",
+      "gloss_en": "him"
+    },
+    {
+      "id": "en_obj_her",
+      "entry_key": null,
+      "surface": "her",
+      "level": "A1",
+      "pos": "pronoun",
+      "tags": ["obj_pronoun", "obj_3p"],
+      "gloss_vi": "cô ấy",
+      "gloss_en": "her"
+    },
+    {
+      "id": "en_obj_them",
+      "entry_key": null,
+      "surface": "them",
+      "level": "A1",
+      "pos": "pronoun",
+      "tags": ["obj_pronoun", "obj_3p"],
+      "gloss_vi": "họ",
+      "gloss_en": "them"
+    },
+    {
+      "id": "en_poss_my",
+      "entry_key": null,
+      "surface": "my",
+      "level": "A1",
+      "pos": "determiner",
+      "tags": ["poss_adj"],
+      "gloss_vi": "của tôi",
+      "gloss_en": "my"
+    },
+    {
+      "id": "en_poss_your",
+      "entry_key": null,
+      "surface": "your",
+      "level": "A1",
+      "pos": "determiner",
+      "tags": ["poss_adj"],
+      "gloss_vi": "của bạn",
+      "gloss_en": "your"
+    },
+    {
+      "id": "en_poss_his",
+      "entry_key": null,
+      "surface": "his",
+      "level": "A1",
+      "pos": "determiner",
+      "tags": ["poss_adj"],
+      "gloss_vi": "của anh ấy",
+      "gloss_en": "his"
+    },
+    {
+      "id": "en_poss_her",
+      "entry_key": null,
+      "surface": "her",
+      "level": "A1",
+      "pos": "determiner",
+      "tags": ["poss_adj"],
+      "gloss_vi": "của cô ấy",
+      "gloss_en": "her"
+    },
+    {
+      "id": "en_poss_our",
+      "entry_key": null,
+      "surface": "our",
+      "level": "A1",
+      "pos": "determiner",
+      "tags": ["poss_adj"],
+      "gloss_vi": "của chúng tôi",
+      "gloss_en": "our"
+    },
+    {
+      "id": "en_poss_their",
+      "entry_key": null,
+      "surface": "their",
+      "level": "A1",
+      "pos": "determiner",
+      "tags": ["poss_adj"],
+      "gloss_vi": "của họ",
+      "gloss_en": "their"
+    },
+    {
+      "id": "en_dem_this",
+      "entry_key": null,
+      "surface": "this",
+      "level": "A1",
+      "pos": "determiner",
+      "tags": ["dem_sg"],
+      "gloss_vi": "này",
+      "gloss_en": "this"
+    },
+    {
+      "id": "en_dem_that",
+      "entry_key": null,
+      "surface": "that",
+      "level": "A1",
+      "pos": "determiner",
+      "tags": ["dem_sg"],
+      "gloss_vi": "kia",
+      "gloss_en": "that"
+    },
+    {
+      "id": "en_dem_these",
+      "entry_key": null,
+      "surface": "these",
+      "level": "A1",
+      "pos": "determiner",
+      "tags": ["dem_pl"],
+      "gloss_vi": "này",
+      "gloss_en": "these"
+    },
+    {
+      "id": "en_dem_those",
+      "entry_key": null,
+      "surface": "those",
+      "level": "A1",
+      "pos": "determiner",
+      "tags": ["dem_pl"],
+      "gloss_vi": "kia",
+      "gloss_en": "those"
+    },
+    {
+      "id": "en_aux_be",
+      "entry_key": null,
+      "surface": "be",
+      "level": "A1",
+      "pos": "auxiliary",
+      "tags": ["aux_be"],
+      "gloss_vi": "là",
+      "gloss_en": "be"
+    },
+    {
+      "id": "en_aux_do",
+      "entry_key": null,
+      "surface": "do",
+      "level": "A1",
+      "pos": "auxiliary",
+      "tags": ["aux_do"],
+      "gloss_vi": "làm",
+      "gloss_en": "do"
+    },
+    {
+      "id": "en_aux_have",
+      "entry_key": null,
+      "surface": "have",
+      "level": "A1",
+      "pos": "auxiliary",
+      "tags": ["aux_have"],
+      "gloss_vi": "có",
+      "gloss_en": "have"
+    },
+    {
+      "id": "en_adv_always",
+      "entry_key": "en:pack:en_a1:12",
+      "tags": ["freq_adv"],
+      "gloss_vi": "luôn luôn",
+      "gloss_en": "always"
+    },
+    {
+      "id": "en_adv_usually",
+      "entry_key": null,
+      "surface": "usually",
+      "level": "A1",
+      "pos": "adverb",
+      "tags": ["freq_adv"],
+      "gloss_vi": "thường",
+      "gloss_en": "usually"
+    },
+    {
+      "id": "en_adv_often",
+      "entry_key": null,
+      "surface": "often",
+      "level": "A1",
+      "pos": "adverb",
+      "tags": ["freq_adv"],
+      "gloss_vi": "thường xuyên",
+      "gloss_en": "often"
+    },
+    {
+      "id": "en_adv_sometimes",
+      "entry_key": null,
+      "surface": "sometimes",
+      "level": "A1",
+      "pos": "adverb",
+      "tags": ["freq_adv"],
+      "gloss_vi": "thỉnh thoảng",
+      "gloss_en": "sometimes"
+    },
+    {
+      "id": "en_adv_never",
+      "entry_key": null,
+      "surface": "never",
+      "level": "A1",
+      "pos": "adverb",
+      "tags": ["freq_adv"],
+      "gloss_vi": "không bao giờ",
+      "gloss_en": "never"
+    },
+    {
+      "id": "en_prep_on",
+      "entry_key": null,
+      "surface": "on",
+      "level": "A1",
+      "pos": "preposition",
+      "tags": ["prep_place_surface"],
+      "gloss_vi": "ở trên",
+      "gloss_en": "on"
+    },
+    {
+      "id": "en_prep_under",
+      "entry_key": null,
+      "surface": "under",
+      "level": "A1",
+      "pos": "preposition",
+      "tags": ["prep_place_surface", "prep_place_pet"],
+      "gloss_vi": "ở dưới",
+      "gloss_en": "under"
+    },
+    {
+      "id": "en_prep_next_to",
+      "entry_key": null,
+      "surface": "next to",
+      "level": "A1",
+      "pos": "preposition",
+      "tags": ["prep_place_surface", "prep_place_pet"],
+      "gloss_vi": "ở bên cạnh",
+      "gloss_en": "next to"
+    },
+    {
+      "id": "en_prep_behind",
+      "entry_key": null,
+      "surface": "behind",
+      "level": "A1",
+      "pos": "preposition",
+      "tags": ["prep_place_surface", "prep_place_pet"],
+      "gloss_vi": "ở phía sau",
+      "gloss_en": "behind"
+    },
+    {
+      "id": "en_time_every_morning",
+      "entry_key": null,
+      "surface": "every morning",
+      "level": "A1",
+      "pos": "time_phrase",
+      "tags": ["habit_time"],
+      "gloss_vi": "mỗi sáng",
+      "gloss_en": "every morning"
+    },
+    {
+      "id": "en_time_every_day",
+      "entry_key": null,
+      "surface": "every day",
+      "level": "A1",
+      "pos": "time_phrase",
+      "tags": ["habit_time"],
+      "gloss_vi": "mỗi ngày",
+      "gloss_en": "every day"
+    },
+    {
+      "id": "en_time_every_evening",
+      "entry_key": null,
+      "surface": "every evening",
+      "level": "A1",
+      "pos": "time_phrase",
+      "tags": ["habit_time"],
+      "gloss_vi": "mỗi tối",
+      "gloss_en": "every evening"
+    },
+    {
+      "id": "en_time_on_weekends",
+      "entry_key": null,
+      "surface": "on weekends",
+      "level": "A1",
+      "pos": "time_phrase",
+      "tags": ["habit_time"],
+      "gloss_vi": "vào cuối tuần",
+      "gloss_en": "on weekends"
+    },
+    {
+      "id": "en_clock_7am",
+      "entry_key": null,
+      "surface": "7:00 AM",
+      "level": "A1",
+      "pos": "time_phrase",
+      "tags": ["clock_time"],
+      "gloss_vi": "7 giờ sáng",
+      "gloss_en": "7:00 AM"
+    },
+    {
+      "id": "en_clock_830am",
+      "entry_key": null,
+      "surface": "8:30 AM",
+      "level": "A1",
+      "pos": "time_phrase",
+      "tags": ["clock_time"],
+      "gloss_vi": "8 giờ 30 sáng",
+      "gloss_en": "8:30 AM"
+    },
+    {
+      "id": "en_clock_9am",
+      "entry_key": null,
+      "surface": "9:00 AM",
+      "level": "A1",
+      "pos": "time_phrase",
+      "tags": ["clock_time"],
+      "gloss_vi": "9 giờ sáng",
+      "gloss_en": "9:00 AM"
+    },
+    {
+      "id": "en_clock_6pm",
+      "entry_key": null,
+      "surface": "6:00 PM",
+      "level": "A1",
+      "pos": "time_phrase",
+      "tags": ["clock_time"],
+      "gloss_vi": "6 giờ tối",
+      "gloss_en": "6:00 PM"
+    },
+    {
+      "id": "en_day_monday",
+      "entry_key": null,
+      "surface": "Monday",
+      "level": "A1",
+      "pos": "time_phrase",
+      "tags": ["weekday"],
+      "gloss_vi": "thứ Hai",
+      "gloss_en": "Monday"
+    },
+    {
+      "id": "en_day_tuesday",
+      "entry_key": null,
+      "surface": "Tuesday",
+      "level": "A1",
+      "pos": "time_phrase",
+      "tags": ["weekday"],
+      "gloss_vi": "thứ Ba",
+      "gloss_en": "Tuesday"
+    },
+    {
+      "id": "en_day_wednesday",
+      "entry_key": null,
+      "surface": "Wednesday",
+      "level": "A1",
+      "pos": "time_phrase",
+      "tags": ["weekday"],
+      "gloss_vi": "thứ Tư",
+      "gloss_en": "Wednesday"
+    },
+    {
+      "id": "en_day_friday",
+      "entry_key": null,
+      "surface": "Friday",
+      "level": "A1",
+      "pos": "time_phrase",
+      "tags": ["weekday"],
+      "gloss_vi": "thứ Sáu",
+      "gloss_en": "Friday"
+    },
+    {
+      "id": "en_day_saturday",
+      "entry_key": null,
+      "surface": "Saturday",
+      "level": "A1",
+      "pos": "time_phrase",
+      "tags": ["weekday"],
+      "gloss_vi": "thứ Bảy",
+      "gloss_en": "Saturday"
+    },
+    {
+      "id": "en_day_sunday",
+      "entry_key": null,
+      "surface": "Sunday",
+      "level": "A1",
+      "pos": "time_phrase",
+      "tags": ["weekday"],
+      "gloss_vi": "Chủ nhật",
+      "gloss_en": "Sunday"
+    },
+    {
+      "id": "en_in_morning",
+      "entry_key": null,
+      "surface": "the morning",
+      "level": "A1",
+      "pos": "time_phrase",
+      "tags": ["in_time"],
+      "gloss_vi": "buổi sáng",
+      "gloss_en": "the morning"
+    },
+    {
+      "id": "en_in_afternoon",
+      "entry_key": null,
+      "surface": "the afternoon",
+      "level": "A1",
+      "pos": "time_phrase",
+      "tags": ["in_time"],
+      "gloss_vi": "buổi chiều",
+      "gloss_en": "the afternoon"
+    },
+    {
+      "id": "en_in_evening",
+      "entry_key": null,
+      "surface": "the evening",
+      "level": "A1",
+      "pos": "time_phrase",
+      "tags": ["in_time"],
+      "gloss_vi": "buổi tối",
+      "gloss_en": "the evening"
+    },
+    {
+      "id": "en_in_spring",
+      "entry_key": null,
+      "surface": "spring",
+      "level": "A1",
+      "pos": "time_phrase",
+      "tags": ["in_time"],
+      "gloss_vi": "mùa xuân",
+      "gloss_en": "spring"
+    },
+    {
+      "id": "en_in_autumn",
+      "entry_key": null,
+      "surface": "autumn",
+      "level": "A1",
+      "pos": "time_phrase",
+      "tags": ["in_time"],
+      "gloss_vi": "mùa thu",
+      "gloss_en": "autumn"
+    },
+    {
+      "id": "en_noun_book",
+      "entry_key": "en:book",
+      "tags": ["countable", "readable_count", "tabletop_item", "bag_item", "owned_item", "item_group_a", "doc_item", "buyable", "openable", "countable_many"],
+      "gloss_vi": "cuốn sách",
+      "gloss_en": "book"
+    },
+    {
+      "id": "en_noun_notebook",
+      "entry_key": "en:pack:en_a1:3",
+      "tags": ["countable", "readable_count", "writable_count", "tabletop_item", "bag_item", "owned_item", "item_group_a", "doc_item", "buyable", "openable", "orderable_countable", "countable_many"],
+      "gloss_vi": "cuốn sổ tay",
+      "gloss_en": "notebook"
+    },
+    {
+      "id": "en_noun_dictionary",
+      "entry_key": "en:dictionary",
+      "tags": ["countable", "readable_count", "tabletop_item", "bag_item", "owned_item", "item_group_a", "buyable", "countable_many"],
+      "gloss_vi": "cuốn từ điển",
+      "gloss_en": "dictionary"
+    },
+    {
+      "id": "en_noun_question",
+      "entry_key": "en:pack:en_a1:13",
+      "tags": ["countable", "readable_count", "writable_count", "doc_item", "countable_many"],
+      "gloss_vi": "câu hỏi",
+      "gloss_en": "question"
+    },
+    {
+      "id": "en_noun_answer",
+      "entry_key": "en:pack:en_a1:14",
+      "tags": ["countable", "readable_count", "writable_count", "doc_item"],
+      "gloss_vi": "câu trả lời",
+      "gloss_en": "answer"
+    },
+    {
+      "id": "en_noun_bag",
+      "entry_key": "en:fvdp:bag",
+      "tags": ["countable", "owned_item", "item_group_a", "buyable", "countable_many"],
+      "gloss_vi": "chiếc túi",
+      "gloss_en": "bag"
+    },
+    {
+      "id": "en_noun_desk",
+      "entry_key": "en:fvdp:desk",
+      "tags": ["countable", "furniture", "cleanable", "owned_item"],
+      "gloss_vi": "bàn làm việc",
+      "gloss_en": "desk"
+    },
+    {
+      "id": "en_noun_door",
+      "entry_key": "en:fvdp:door",
+      "tags": ["countable", "openable"],
+      "gloss_vi": "cánh cửa",
+      "gloss_en": "door"
+    },
+    {
+      "id": "en_noun_car",
+      "entry_key": "en:fvdp:car",
+      "tags": ["countable", "vehicle", "owned_item", "drivable", "cleanable", "place_owned"],
+      "gloss_vi": "chiếc ô tô",
+      "gloss_en": "car"
+    },
+    {
+      "id": "en_noun_bus",
+      "entry_key": "en:fvdp:bus",
+      "tags": ["countable", "vehicle", "drivable"],
+      "gloss_vi": "chiếc xe buýt",
+      "gloss_en": "bus"
+    },
+    {
+      "id": "en_noun_box",
+      "entry_key": "en:fvdp:box",
+      "tags": ["countable", "tabletop_item", "buyable"],
+      "gloss_vi": "chiếc hộp",
+      "gloss_en": "box"
+    },
+    {
+      "id": "en_noun_dish",
+      "entry_key": "en:fvdp:dish",
+      "tags": ["countable", "tabletop_item"],
+      "gloss_vi": "chiếc đĩa",
+      "gloss_en": "dish"
+    },
+    {
+      "id": "en_noun_cup",
+      "entry_key": "en:fvdp:cup",
+      "tags": ["countable", "tabletop_item", "item_group_b", "buyable", "countable_many"],
+      "gloss_vi": "chiếc cốc",
+      "gloss_en": "cup"
+    },
+    {
+      "id": "en_noun_cake",
+      "entry_key": "en:fvdp:cake",
+      "tags": ["countable", "countable_food", "buyable", "orderable_countable"],
+      "gloss_vi": "chiếc bánh ngọt",
+      "gloss_en": "cake"
+    },
+    {
+      "id": "en_noun_egg",
+      "entry_key": "en:fvdp:egg",
+      "tags": ["countable", "countable_food", "tabletop_item", "orderable_countable"],
+      "gloss_vi": "quả trứng",
+      "gloss_en": "egg"
+    },
+    {
+      "id": "en_noun_dog",
+      "entry_key": "en:fvdp:dog",
+      "tags": ["countable", "pet", "drawable"],
+      "gloss_vi": "chú chó",
+      "gloss_en": "dog"
+    },
+    {
+      "id": "en_noun_bird",
+      "entry_key": "en:fvdp:bird",
+      "tags": ["countable", "drawable"],
+      "gloss_vi": "con chim",
+      "gloss_en": "bird"
+    },
+    {
+      "id": "en_noun_coffee",
+      "entry_key": "en:coffee",
+      "tags": ["uncountable", "uncountable_drink", "uncountable_food_drink", "uncountable_all", "drink_a"],
+      "gloss_vi": "cà phê",
+      "gloss_en": "coffee"
+    },
+    {
+      "id": "en_noun_water",
+      "entry_key": "en:water",
+      "tags": ["uncountable", "uncountable_drink", "uncountable_food_drink", "uncountable_all", "drink_b"],
+      "gloss_vi": "nước",
+      "gloss_en": "water"
+    },
+    {
+      "id": "en_noun_tea",
+      "entry_key": null,
+      "surface": "tea",
+      "level": "A1",
+      "pos": "noun",
+      "tags": ["uncountable", "uncountable_drink", "uncountable_food_drink", "uncountable_all", "drink_a"],
+      "gloss_vi": "trà",
+      "gloss_en": "tea"
+    },
+    {
+      "id": "en_noun_milk",
+      "entry_key": null,
+      "surface": "milk",
+      "level": "A1",
+      "pos": "noun",
+      "tags": ["uncountable", "uncountable_drink", "uncountable_food_drink", "uncountable_all", "drink_b"],
+      "gloss_vi": "sữa",
+      "gloss_en": "milk"
+    },
+    {
+      "id": "en_noun_rice",
+      "entry_key": null,
+      "surface": "rice",
+      "level": "A1",
+      "pos": "noun",
+      "tags": ["uncountable", "uncountable_food", "uncountable_food_drink", "uncountable_all"],
+      "gloss_vi": "cơm",
+      "gloss_en": "rice"
+    },
+    {
+      "id": "en_noun_time",
+      "entry_key": null,
+      "surface": "time",
+      "level": "A1",
+      "pos": "noun",
+      "tags": ["uncountable", "uncountable_all"],
+      "gloss_vi": "thời gian",
+      "gloss_en": "time"
+    },
+    {
+      "id": "en_noun_money",
+      "entry_key": null,
+      "surface": "money",
+      "level": "A1",
+      "pos": "noun",
+      "tags": ["uncountable", "uncountable_all"],
+      "gloss_vi": "tiền",
+      "gloss_en": "money"
+    },
+    {
+      "id": "en_noun_english",
+      "entry_key": null,
+      "surface": "English",
+      "level": "A1",
+      "pos": "noun",
+      "tags": ["uncountable", "language_study", "speakable_lang"],
+      "gloss_vi": "tiếng Anh",
+      "gloss_en": "English"
+    },
+    {
+      "id": "en_noun_japanese",
+      "entry_key": null,
+      "surface": "Japanese",
+      "level": "A1",
+      "pos": "noun",
+      "tags": ["uncountable", "language_study", "speakable_lang"],
+      "gloss_vi": "tiếng Nhật",
+      "gloss_en": "Japanese"
+    },
+    {
+      "id": "en_noun_apple",
+      "entry_key": null,
+      "surface": "apple",
+      "level": "A1",
+      "pos": "noun",
+      "tags": ["countable", "countable_food", "tabletop_item", "bag_item", "item_group_b", "orderable_countable", "countable_many"],
+      "gloss_vi": "quả táo",
+      "gloss_en": "apple"
+    },
+    {
+      "id": "en_noun_orange",
+      "entry_key": null,
+      "surface": "orange",
+      "level": "A1",
+      "pos": "noun",
+      "tags": ["countable", "countable_food", "tabletop_item", "bag_item", "item_group_b", "orderable_countable"],
+      "gloss_vi": "quả cam",
+      "gloss_en": "orange"
+    },
+    {
+      "id": "en_noun_umbrella",
+      "entry_key": null,
+      "surface": "umbrella",
+      "level": "A1",
+      "pos": "noun",
+      "tags": ["countable", "tabletop_item", "bag_item", "owned_item", "item_group_a", "buyable", "orderable_countable"],
+      "gloss_vi": "chiếc ô",
+      "gloss_en": "umbrella"
+    },
+    {
+      "id": "en_noun_hour",
+      "entry_key": null,
+      "surface": "hour",
+      "level": "A1",
+      "pos": "noun",
+      "tags": ["countable", "duration_hour"],
+      "gloss_vi": "giờ",
+      "gloss_en": "hour"
+    },
+    {
+      "id": "en_noun_pen",
+      "entry_key": null,
+      "surface": "pen",
+      "level": "A1",
+      "pos": "noun",
+      "tags": ["countable", "tabletop_item", "bag_item", "item_group_b", "buyable"],
+      "gloss_vi": "cây bút",
+      "gloss_en": "pen"
+    },
+    {
+      "id": "en_noun_watch",
+      "entry_key": null,
+      "surface": "watch",
+      "level": "A1",
+      "pos": "noun",
+      "tags": ["countable", "tabletop_item", "bag_item", "owned_item", "item_group_b", "buyable"],
+      "gloss_vi": "chiếc đồng hồ đeo tay",
+      "gloss_en": "watch"
+    },
+    {
+      "id": "en_noun_shirt",
+      "entry_key": null,
+      "surface": "shirt",
+      "level": "A1",
+      "pos": "noun",
+      "tags": ["countable", "owned_item", "buyable"],
+      "gloss_vi": "chiếc áo sơ mi",
+      "gloss_en": "shirt"
+    },
+    {
+      "id": "en_noun_jacket",
+      "entry_key": null,
+      "surface": "jacket",
+      "level": "A1",
+      "pos": "noun",
+      "tags": ["countable", "owned_item", "item_group_b", "buyable"],
+      "gloss_vi": "chiếc áo khoác",
+      "gloss_en": "jacket"
+    },
+    {
+      "id": "en_noun_bicycle",
+      "entry_key": null,
+      "surface": "bicycle",
+      "level": "A1",
+      "pos": "noun",
+      "tags": ["countable", "vehicle", "owned_item"],
+      "gloss_vi": "chiếc xe đạp",
+      "gloss_en": "bicycle"
+    },
+    {
+      "id": "en_noun_table",
+      "entry_key": null,
+      "surface": "table",
+      "level": "A1",
+      "pos": "noun",
+      "tags": ["countable", "furniture", "cleanable"],
+      "gloss_vi": "chiếc bàn",
+      "gloss_en": "table"
+    },
+    {
+      "id": "en_noun_window",
+      "entry_key": null,
+      "surface": "window",
+      "level": "A1",
+      "pos": "noun",
+      "tags": ["countable", "openable"],
+      "gloss_vi": "cửa sổ",
+      "gloss_en": "window"
+    },
+    {
+      "id": "en_noun_cat",
+      "entry_key": null,
+      "surface": "cat",
+      "level": "A1",
+      "pos": "noun",
+      "tags": ["countable", "pet", "drawable"],
+      "gloss_vi": "con mèo",
+      "gloss_en": "cat"
+    },
+    {
+      "id": "en_noun_library",
+      "entry_key": "en:library",
+      "tags": ["countable", "place_indef", "indoor_place", "workplace", "place_group_a", "geo_plural"],
+      "gloss_vi": "thư viện",
+      "gloss_en": "library"
+    },
+    {
+      "id": "en_noun_school",
+      "entry_key": "en:school",
+      "tags": ["countable", "place_indef", "indoor_place", "workplace", "place_group_a"],
+      "gloss_vi": "trường học",
+      "gloss_en": "school"
+    },
+    {
+      "id": "en_noun_cafe",
+      "entry_key": "en:fvdp:cafe",
+      "tags": ["countable", "place_indef", "indoor_place", "workplace", "place_group_b"],
+      "gloss_vi": "quán cà phê",
+      "gloss_en": "cafe"
+    },
+    {
+      "id": "en_noun_bank",
+      "entry_key": "en:fvdp:bank",
+      "tags": ["countable", "place_indef", "indoor_place", "workplace", "place_group_b"],
+      "gloss_vi": "ngân hàng",
+      "gloss_en": "bank"
+    },
+    {
+      "id": "en_noun_park",
+      "entry_key": null,
+      "surface": "park",
+      "level": "A1",
+      "pos": "noun",
+      "tags": ["countable", "place_indef", "place_group_a", "geo_plural"],
+      "gloss_vi": "công viên",
+      "gloss_en": "park"
+    },
+    {
+      "id": "en_noun_station",
+      "entry_key": null,
+      "surface": "station",
+      "level": "A1",
+      "pos": "noun",
+      "tags": ["countable", "place_indef", "indoor_place", "workplace", "place_group_b"],
+      "gloss_vi": "nhà ga",
+      "gloss_en": "station"
+    },
+    {
+      "id": "en_noun_university",
+      "entry_key": null,
+      "surface": "university",
+      "level": "A1",
+      "pos": "noun",
+      "tags": ["countable", "place_indef", "indoor_place", "workplace", "place_group_a", "geo_plural"],
+      "gloss_vi": "trường đại học",
+      "gloss_en": "university"
+    },
+    {
+      "id": "en_noun_city",
+      "entry_key": null,
+      "surface": "city",
+      "level": "A1",
+      "pos": "noun",
+      "tags": ["countable", "geo_plural"],
+      "gloss_vi": "thành phố",
+      "gloss_en": "city"
+    },
+    {
+      "id": "en_noun_house",
+      "entry_key": null,
+      "surface": "house",
+      "level": "A1",
+      "pos": "noun",
+      "tags": ["countable", "place_owned", "drawable"],
+      "gloss_vi": "ngôi nhà",
+      "gloss_en": "house"
+    },
+    {
+      "id": "en_noun_room",
+      "entry_key": null,
+      "surface": "room",
+      "level": "A1",
+      "pos": "noun",
+      "tags": ["countable", "place_owned", "cleanable"],
+      "gloss_vi": "căn phòng",
+      "gloss_en": "room"
+    },
+    {
+      "id": "en_noun_student",
+      "entry_key": "en:student",
+      "tags": ["countable", "occupation", "person_owner", "people_plural"],
+      "gloss_vi": "học sinh",
+      "gloss_en": "student"
+    },
+    {
+      "id": "en_noun_teacher",
+      "entry_key": "en:teacher",
+      "tags": ["countable", "occupation", "person_owner", "people_plural"],
+      "gloss_vi": "giáo viên",
+      "gloss_en": "teacher"
+    },
+    {
+      "id": "en_noun_friend",
+      "entry_key": "en:friend",
+      "tags": ["countable", "person_owner", "family_member", "people_plural", "countable_many"],
+      "gloss_vi": "người bạn",
+      "gloss_en": "friend"
+    },
+    {
+      "id": "en_noun_family",
+      "entry_key": "en:family",
+      "tags": ["countable", "people_plural"],
+      "gloss_vi": "gia đình",
+      "gloss_en": "family"
+    },
+    {
+      "id": "en_noun_engineer",
+      "entry_key": null,
+      "surface": "engineer",
+      "level": "A1",
+      "pos": "noun",
+      "tags": ["countable", "occupation"],
+      "gloss_vi": "kỹ sư",
+      "gloss_en": "engineer"
+    },
+    {
+      "id": "en_noun_chef",
+      "entry_key": null,
+      "surface": "chef",
+      "level": "A1",
+      "pos": "noun",
+      "tags": ["countable", "occupation"],
+      "gloss_vi": "đầu bếp",
+      "gloss_en": "chef"
+    },
+    {
+      "id": "en_noun_sister",
+      "entry_key": null,
+      "surface": "sister",
+      "level": "A1",
+      "pos": "noun",
+      "tags": ["countable", "person_owner", "family_member"],
+      "gloss_vi": "chị gái",
+      "gloss_en": "sister"
+    },
+    {
+      "id": "en_noun_mother",
+      "entry_key": null,
+      "surface": "mother",
+      "level": "A1",
+      "pos": "noun",
+      "tags": ["countable", "person_owner", "family_member"],
+      "gloss_vi": "mẹ",
+      "gloss_en": "mother"
+    },
+    {
+      "id": "en_noun_man",
+      "entry_key": null,
+      "surface": "man",
+      "level": "A1",
+      "pos": "noun",
+      "tags": ["countable", "people_plural"],
+      "gloss_vi": "người đàn ông",
+      "gloss_en": "man"
+    },
+    {
+      "id": "en_noun_woman",
+      "entry_key": null,
+      "surface": "woman",
+      "level": "A1",
+      "pos": "noun",
+      "tags": ["countable", "people_plural"],
+      "gloss_vi": "người phụ nữ",
+      "gloss_en": "woman"
+    },
+    {
+      "id": "en_noun_person",
+      "entry_key": null,
+      "surface": "person",
+      "level": "A1",
+      "pos": "noun",
+      "tags": ["countable", "people_plural"],
+      "gloss_vi": "người",
+      "gloss_en": "person"
+    },
+    {
+      "id": "en_noun_child",
+      "entry_key": "en:fvdp:child",
+      "tags": ["countable", "people_plural"],
+      "gloss_vi": "đứa trẻ",
+      "gloss_en": "child"
+    },
+    {
+      "id": "en_noun_bread",
+      "entry_key": "en:fvdp:bread",
+      "tags": ["uncountable", "uncountable_food", "uncountable_food_drink", "uncountable_all"],
+      "gloss_vi": "bánh mì",
+      "gloss_en": "bread"
+    },
+    {
+      "id": "en_noun_chair",
+      "entry_key": "en:fvdp:chair",
+      "tags": ["countable", "furniture", "cleanable", "owned_item", "buyable"],
+      "gloss_vi": "chiếc ghế",
+      "gloss_en": "chair"
+    },
+    {
+      "id": "en_noun_class",
+      "entry_key": "en:fvdp:class",
+      "tags": ["countable", "countable_many"],
+      "gloss_vi": "lớp học",
+      "gloss_en": "class"
+    },
+    {
+      "id": "en_noun_schedule",
+      "entry_key": "en:schedule",
+      "tags": ["countable", "readable_count", "writable_count", "doc_item"],
+      "gloss_vi": "lịch trình",
+      "gloss_en": "schedule"
+    },
+    {
+      "id": "en_noun_hobby",
+      "entry_key": "en:hobby",
+      "tags": ["countable", "countable_many"],
+      "gloss_vi": "sở thích",
+      "gloss_en": "hobby"
+    },
+    {
+      "id": "en_noun_grammar",
+      "entry_key": "en:grammar",
+      "tags": ["uncountable", "language_study"],
+      "gloss_vi": "ngữ pháp",
+      "gloss_en": "grammar"
+    },
+    {
+      "id": "en_noun_vocabulary",
+      "entry_key": "en:vocabulary",
+      "tags": ["uncountable", "language_study"],
+      "gloss_vi": "từ vựng",
+      "gloss_en": "vocabulary"
+    },
+    {
+      "id": "en_noun_pronunciation",
+      "entry_key": "en:pronunciation",
+      "tags": ["uncountable", "language_study"],
+      "gloss_vi": "cách phát âm",
+      "gloss_en": "pronunciation"
+    },
+    {
+      "id": "en_noun_advice",
+      "entry_key": "en:pack:en_a2:12",
+      "tags": ["uncountable", "uncountable_all"],
+      "gloss_vi": "lời khuyên",
+      "gloss_en": "advice"
+    },
+    {
+      "id": "en_noun_doctor",
+      "entry_key": "en:fvdp:doctor",
+      "tags": ["countable", "occupation", "person_owner", "people_plural"],
+      "gloss_vi": "bác sĩ",
+      "gloss_en": "doctor"
+    },
+    {
+      "id": "en_noun_brother",
+      "entry_key": "en:fvdp:brother",
+      "tags": ["countable", "person_owner", "family_member"],
+      "gloss_vi": "anh trai",
+      "gloss_en": "brother"
+    },
+    {
+      "id": "en_noun_father",
+      "entry_key": "en:fvdp:father",
+      "tags": ["countable", "person_owner", "family_member"],
+      "gloss_vi": "bố",
+      "gloss_en": "father"
+    },
+    {
+      "id": "en_noun_artist",
+      "entry_key": "en:fvdp:artist",
+      "tags": ["countable", "occupation", "people_plural"],
+      "gloss_vi": "họa sĩ",
+      "gloss_en": "artist"
+    },
+    {
+      "id": "en_noun_country",
+      "entry_key": "en:fvdp:country",
+      "tags": ["countable", "geo_plural"],
+      "gloss_vi": "quốc gia",
+      "gloss_en": "country"
+    },
+    {
+      "id": "en_noun_banana",
+      "entry_key": "en:fvdp:banana",
+      "tags": ["countable", "countable_food", "orderable_countable"],
+      "gloss_vi": "quả chuối",
+      "gloss_en": "banana"
+    },
+    {
+      "id": "en_noun_cheese",
+      "entry_key": "en:fvdp:cheese",
+      "tags": ["uncountable", "uncountable_food", "uncountable_food_drink", "uncountable_all"],
+      "gloss_vi": "phô mai",
+      "gloss_en": "cheese"
+    },
+    {
+      "id": "en_noun_bottle",
+      "entry_key": "en:fvdp:bottle",
+      "tags": ["countable", "tabletop_item", "bag_item", "owned_item", "item_group_a", "buyable", "countable_many"],
+      "gloss_vi": "chai nước",
+      "gloss_en": "bottle"
+    },
+    {
+      "id": "en_noun_article",
+      "entry_key": "en:fvdp:article",
+      "tags": ["countable", "readable_count", "writable_count", "doc_item"],
+      "gloss_vi": "bài báo",
+      "gloss_en": "article"
+    },
+    {
+      "id": "en_noun_habit",
+      "entry_key": "en:habit",
+      "tags": ["countable", "countable_many"],
+      "gloss_vi": "thói quen",
+      "gloss_en": "habit"
+    },
+    {
+      "id": "en_verb_study",
+      "entry_key": "en:study",
+      "tags": ["trans_bare", "in_place_verb", "wh_bare_verb", "desire_bare", "gerund_intrans", "study_duration_verb"],
+      "frames": { "obj_bare": ["language_study"] },
+      "gloss_vi": "học",
+      "gloss_en": "study"
+    },
+    {
+      "id": "en_verb_learn",
+      "entry_key": "en:learn",
+      "tags": ["trans_bare", "desire_bare"],
+      "frames": { "obj_bare": ["language_study"] },
+      "gloss_vi": "học",
+      "gloss_en": "learn"
+    },
+    {
+      "id": "en_verb_speak",
+      "entry_key": "en:speak",
+      "tags": ["trans_bare", "ability_bare"],
+      "frames": { "obj_bare": ["speakable_lang"] },
+      "gloss_vi": "nói",
+      "gloss_en": "speak"
+    },
+    {
+      "id": "en_verb_eat",
+      "entry_key": "en:fvdp:eat",
+      "tags": ["trans_bare", "trans_count", "wh_bare_verb", "desire_bare"],
+      "frames": { "obj_bare": ["uncountable_food"], "obj_count": ["countable_food"] },
+      "gloss_vi": "ăn",
+      "gloss_en": "eat"
+    },
+    {
+      "id": "en_verb_drink",
+      "entry_key": "en:fvdp:drink",
+      "level_override": "A1",
+      "pos_override": "verb",
+      "tags": ["trans_bare", "wh_bare_verb", "desire_bare"],
+      "frames": { "obj_bare": ["uncountable_drink"] },
+      "gloss_vi": "uống",
+      "gloss_en": "drink"
+    },
+    {
+      "id": "en_verb_read",
+      "entry_key": "en:read",
+      "tags": ["trans_count", "in_place_verb", "ability_count", "desire_count", "imp_count", "wh_bare_verb", "gerund_intrans", "study_duration_verb"],
+      "frames": { "obj_count": ["readable_count"] },
+      "gloss_vi": "đọc",
+      "gloss_en": "read"
+    },
+    {
+      "id": "en_verb_write",
+      "entry_key": "en:write",
+      "tags": ["trans_count", "in_place_verb", "ability_count", "desire_count", "gerund_intrans"],
+      "frames": { "obj_count": ["writable_count"] },
+      "gloss_vi": "viết",
+      "gloss_en": "write"
+    },
+    {
+      "id": "en_verb_buy",
+      "entry_key": "en:fvdp:buy",
+      "pos_override": "verb",
+      "tags": ["trans_count", "desire_count"],
+      "frames": { "obj_count": ["buyable"] },
+      "gloss_vi": "mua",
+      "gloss_en": "buy"
+    },
+    {
+      "id": "en_verb_draw",
+      "entry_key": "en:fvdp:draw",
+      "pos_override": "verb",
+      "tags": ["ability_count", "gerund_intrans"],
+      "frames": { "obj_count": ["drawable"] },
+      "gloss_vi": "vẽ",
+      "gloss_en": "draw"
+    },
+    {
+      "id": "en_verb_call",
+      "entry_key": "en:fvdp:call",
+      "pos_override": "verb",
+      "tags": ["interact_verb"],
+      "gloss_vi": "gọi điện cho",
+      "gloss_en": "call"
+    },
+    {
+      "id": "en_verb_listen",
+      "entry_key": "en:listen",
+      "tags": ["in_place_verb"],
+      "gloss_vi": "lắng nghe",
+      "gloss_en": "listen"
+    },
+    {
+      "id": "en_verb_travel",
+      "entry_key": "en:travel",
+      "tags": ["gerund_intrans"],
+      "gloss_vi": "đi du lịch",
+      "gloss_en": "travel"
+    },
+    {
+      "id": "en_verb_open",
+      "entry_key": null,
+      "surface": "open",
+      "level": "A1",
+      "pos": "verb",
+      "tags": ["req_count", "imp_count"],
+      "frames": { "obj_count": ["openable"] },
+      "gloss_vi": "mở",
+      "gloss_en": "open"
+    },
+    {
+      "id": "en_verb_help",
+      "entry_key": null,
+      "surface": "help",
+      "level": "A1",
+      "pos": "verb",
+      "tags": ["interact_verb"],
+      "gloss_vi": "giúp đỡ",
+      "gloss_en": "help"
+    },
+    {
+      "id": "en_verb_meet",
+      "entry_key": null,
+      "surface": "meet",
+      "level": "A1",
+      "pos": "verb",
+      "tags": ["interact_verb"],
+      "gloss_vi": "gặp",
+      "gloss_en": "meet"
+    },
+    {
+      "id": "en_verb_visit",
+      "entry_key": null,
+      "surface": "visit",
+      "level": "A1",
+      "pos": "verb",
+      "tags": ["interact_verb", "visit_verb"],
+      "gloss_vi": "ghé thăm",
+      "gloss_en": "visit"
+    },
+    {
+      "id": "en_verb_work",
+      "entry_key": null,
+      "surface": "work",
+      "level": "A1",
+      "pos": "verb",
+      "tags": ["in_place_verb", "where_verb"],
+      "gloss_vi": "làm việc",
+      "gloss_en": "work"
+    },
+    {
+      "id": "en_verb_walk",
+      "entry_key": null,
+      "surface": "walk",
+      "level": "A1",
+      "pos": "verb",
+      "tags": ["gerund_intrans", "where_verb"],
+      "gloss_vi": "đi bộ",
+      "gloss_en": "walk"
+    },
+    {
+      "id": "en_verb_run",
+      "entry_key": null,
+      "surface": "run",
+      "level": "A1",
+      "pos": "verb",
+      "tags": ["gerund_intrans", "where_verb"],
+      "gloss_vi": "chạy bộ",
+      "gloss_en": "run"
+    },
+    {
+      "id": "en_verb_swim",
+      "entry_key": null,
+      "surface": "swim",
+      "level": "A1",
+      "pos": "verb",
+      "tags": ["gerund_intrans"],
+      "gloss_vi": "bơi lội",
+      "gloss_en": "swim"
+    },
+    {
+      "id": "en_verb_cook",
+      "entry_key": null,
+      "surface": "cook",
+      "level": "A1",
+      "pos": "verb",
+      "tags": ["gerund_intrans"],
+      "gloss_vi": "nấu ăn",
+      "gloss_en": "cook"
+    },
+    {
+      "id": "en_verb_like",
+      "entry_key": null,
+      "surface": "like",
+      "level": "A1",
+      "pos": "verb",
+      "tags": ["pref_verb"],
+      "gloss_vi": "thích",
+      "gloss_en": "like"
+    },
+    {
+      "id": "en_verb_love",
+      "entry_key": null,
+      "surface": "love",
+      "level": "A1",
+      "pos": "verb",
+      "tags": ["pref_verb"],
+      "gloss_vi": "rất thích",
+      "gloss_en": "love"
+    },
+    {
+      "id": "en_verb_hate",
+      "entry_key": null,
+      "surface": "hate",
+      "level": "A1",
+      "pos": "verb",
+      "tags": ["pref_verb"],
+      "gloss_vi": "ghét",
+      "gloss_en": "hate"
+    },
+    {
+      "id": "en_verb_enjoy",
+      "entry_key": "en:fvdp:enjoy",
+      "tags": ["pref_verb"],
+      "gloss_vi": "tận hưởng việc",
+      "gloss_en": "enjoy"
+    },
+    {
+      "id": "en_verb_close",
+      "entry_key": "en:fvdp:close",
+      "pos_override": "verb",
+      "tags": ["req_count", "imp_count"],
+      "frames": { "obj_count": ["openable"] },
+      "gloss_vi": "đóng",
+      "gloss_en": "close"
+    },
+    {
+      "id": "en_verb_clean",
+      "entry_key": "en:fvdp:clean",
+      "pos_override": "verb",
+      "tags": ["imp_count"],
+      "frames": { "obj_count": ["cleanable"] },
+      "gloss_vi": "dọn sạch",
+      "gloss_en": "clean"
+    },
+    {
+      "id": "en_verb_check",
+      "entry_key": "en:fvdp:check",
+      "pos_override": "verb",
+      "tags": ["imp_count", "ability_count"],
+      "frames": { "obj_count": ["doc_item"] },
+      "gloss_vi": "kiểm tra",
+      "gloss_en": "check"
+    },
+    {
+      "id": "en_verb_drive",
+      "entry_key": "en:fvdp:drive",
+      "pos_override": "verb",
+      "tags": ["ability_count"],
+      "frames": { "obj_count": ["drivable"] },
+      "gloss_vi": "lái",
+      "gloss_en": "drive"
+    },
+    {
+      "id": "en_verb_improve",
+      "entry_key": "en:improve",
+      "tags": ["trans_bare", "desire_bare"],
+      "frames": { "obj_bare": ["language_study"] },
+      "gloss_vi": "cải thiện",
+      "gloss_en": "improve"
+    },
+    {
+      "id": "en_verb_explain",
+      "entry_key": "en:explain",
+      "tags": ["ability_count", "imp_count"],
+      "frames": { "obj_count": ["doc_item"] },
+      "gloss_vi": "giải thích",
+      "gloss_en": "explain"
+    },
+    {
+      "id": "en_verb_bring",
+      "entry_key": "en:fvdp:bring",
+      "tags": ["imp_count", "desire_count"],
+      "frames": { "obj_count": ["bag_item"] },
+      "gloss_vi": "mang theo",
+      "gloss_en": "bring"
+    },
+    {
+      "id": "en_verb_review",
+      "entry_key": "en:pack:en_b1:10",
+      "tags": ["trans_count", "imp_count", "desire_count"],
+      "frames": { "obj_count": ["doc_item"] },
+      "gloss_vi": "ôn tập",
+      "gloss_en": "review"
+    },
+    {
+      "id": "en_verb_borrow",
+      "entry_key": "en:fvdp:borrow",
+      "tags": ["req_count", "desire_count"],
+      "frames": { "obj_count": ["bag_item"] },
+      "gloss_vi": "mượn",
+      "gloss_en": "borrow"
+    },
+    {
+      "id": "en_verb_choose",
+      "entry_key": "en:fvdp:choose",
+      "tags": ["desire_count"],
+      "frames": { "obj_count": ["buyable"] },
+      "gloss_vi": "chọn",
+      "gloss_en": "choose"
+    },
+    {
+      "id": "en_verb_encourage",
+      "entry_key": "en:encourage",
+      "tags": ["interact_verb"],
+      "gloss_vi": "động viên",
+      "gloss_en": "encourage"
+    },
+    {
+      "id": "en_adj_happy",
+      "entry_key": "en:happy",
+      "tags": ["person_adj"],
+      "gloss_vi": "vui vẻ",
+      "gloss_en": "happy"
+    },
+    {
+      "id": "en_adj_quiet",
+      "entry_key": "en:quiet",
+      "tags": ["person_adj", "place_pos_adj"],
+      "gloss_vi": "yên tĩnh",
+      "gloss_en": "quiet"
+    },
+    {
+      "id": "en_adj_big",
+      "entry_key": "en:fvdp:big",
+      "tags": ["thing_adj"],
+      "gloss_vi": "lớn",
+      "gloss_en": "big"
+    },
+    {
+      "id": "en_adj_easy",
+      "entry_key": "en:fvdp:easy",
+      "pos_override": "adjective",
+      "tags": ["readable_adj"],
+      "gloss_vi": "dễ hiểu",
+      "gloss_en": "easy"
+    },
+    {
+      "id": "en_adj_cold",
+      "entry_key": "en:fvdp:cold",
+      "pos_override": "adjective",
+      "tags": ["weather_adj"],
+      "gloss_vi": "lạnh",
+      "gloss_en": "cold"
+    },
+    {
+      "id": "en_adj_cool",
+      "entry_key": "en:fvdp:cool",
+      "pos_override": "adjective",
+      "tags": ["weather_adj"],
+      "gloss_vi": "mát mẻ",
+      "gloss_en": "cool"
+    },
+    {
+      "id": "en_adj_bad",
+      "entry_key": "en:fvdp:bad",
+      "pos_override": "adjective",
+      "tags": ["weather_adj"],
+      "gloss_vi": "xấu",
+      "gloss_en": "bad"
+    },
+    {
+      "id": "en_adj_fast",
+      "entry_key": "en:fvdp:fast",
+      "pos_override": "adjective",
+      "tags": ["vehicle_adj"],
+      "gloss_vi": "nhanh",
+      "gloss_en": "fast"
+    },
+    {
+      "id": "en_adj_new",
+      "entry_key": null,
+      "surface": "new",
+      "level": "A1",
+      "pos": "adjective",
+      "tags": ["thing_adj"],
+      "gloss_vi": "mới",
+      "gloss_en": "new"
+    },
+    {
+      "id": "en_adj_old",
+      "entry_key": null,
+      "surface": "old",
+      "level": "A1",
+      "pos": "adjective",
+      "tags": ["thing_adj", "place_contrast_a"],
+      "gloss_vi": "cũ",
+      "gloss_en": "old"
+    },
+    {
+      "id": "en_adj_small",
+      "entry_key": null,
+      "surface": "small",
+      "level": "A1",
+      "pos": "adjective",
+      "tags": ["thing_adj", "place_contrast_a"],
+      "gloss_vi": "nhỏ",
+      "gloss_en": "small"
+    },
+    {
+      "id": "en_adj_nice",
+      "entry_key": null,
+      "surface": "nice",
+      "level": "A1",
+      "pos": "adjective",
+      "tags": ["thing_adj", "place_pos_adj", "person_adj"],
+      "gloss_vi": "đẹp và dễ chịu",
+      "gloss_en": "nice"
+    },
+    {
+      "id": "en_adj_kind",
+      "entry_key": null,
+      "surface": "kind",
+      "level": "A1",
+      "pos": "adjective",
+      "tags": ["person_adj"],
+      "gloss_vi": "tốt bụng",
+      "gloss_en": "kind"
+    },
+    {
+      "id": "en_adj_busy",
+      "entry_key": null,
+      "surface": "busy",
+      "level": "A1",
+      "pos": "adjective",
+      "tags": ["person_adj"],
+      "gloss_vi": "bận rộn",
+      "gloss_en": "busy"
+    },
+    {
+      "id": "en_adj_friendly",
+      "entry_key": null,
+      "surface": "friendly",
+      "level": "A1",
+      "pos": "adjective",
+      "tags": ["person_adj"],
+      "gloss_vi": "thân thiện",
+      "gloss_en": "friendly"
+    },
+    {
+      "id": "en_adj_hot",
+      "entry_key": null,
+      "surface": "hot",
+      "level": "A1",
+      "pos": "adjective",
+      "tags": ["weather_adj"],
+      "gloss_vi": "nóng",
+      "gloss_en": "hot"
+    },
+    {
+      "id": "en_adj_clean",
+      "entry_key": null,
+      "surface": "clean",
+      "level": "A1",
+      "pos": "adjective",
+      "tags": ["thing_adj", "place_pos_adj"],
+      "gloss_vi": "sạch sẽ",
+      "gloss_en": "clean"
+    },
+    {
+      "id": "en_adj_interesting",
+      "entry_key": null,
+      "surface": "interesting",
+      "level": "A1",
+      "pos": "adjective",
+      "tags": ["readable_adj"],
+      "gloss_vi": "thú vị",
+      "gloss_en": "interesting"
+    },
+    {
+      "id": "en_adj_useful",
+      "entry_key": "en:useful",
+      "tags": ["thing_adj", "readable_adj"],
+      "gloss_vi": "hữu ích",
+      "gloss_en": "useful"
+    },
+    {
+      "id": "en_adj_simple",
+      "entry_key": "en:simple",
+      "tags": ["thing_adj", "readable_adj", "place_contrast_a"],
+      "gloss_vi": "đơn giản",
+      "gloss_en": "simple"
+    },
+    {
+      "id": "en_adj_careful",
+      "entry_key": "en:pack:en_a2:8",
+      "tags": ["person_adj"],
+      "gloss_vi": "cẩn thận",
+      "gloss_en": "careful"
+    },
+    {
+      "id": "en_adj_comfortable",
+      "entry_key": "en:pack:en_a2:9",
+      "tags": ["place_pos_adj"],
+      "gloss_vi": "thoải mái",
+      "gloss_en": "comfortable"
+    },
+    {
+      "id": "en_adj_confident",
+      "entry_key": "en:confident",
+      "tags": ["person_adj"],
+      "gloss_vi": "tự tin",
+      "gloss_en": "confident"
+    },
+    {
+      "id": "en_adj_bright",
+      "entry_key": "en:fvdp:bright",
+      "tags": ["thing_adj", "place_pos_adj"],
+      "gloss_vi": "sáng sủa",
+      "gloss_en": "bright"
+    }
+  ]
+}

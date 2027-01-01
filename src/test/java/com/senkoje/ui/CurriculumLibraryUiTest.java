@@ -1499,6 +1499,155 @@ class CurriculumLibraryUiTest {
         }
     }
 
+    @Test
+    void shouldDisplayBundledEnglishGeneratorWithCefrScaleHiddenFuriganaAndLiveLocalization(
+            @TempDir Path tempDir
+    ) throws Exception {
+        Path dbPath = tempDir.resolve("library-en-generator-ui-test.db");
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                dbPath,
+                new AppDataPathResolver(),
+                Clock.system(ApplicationContainer.DEFAULT_TIMEZONE)
+        )) {
+            AtomicReference<CurriculumLibraryController> controllerRef = new AtomicReference<>();
+            AtomicReference<Parent> rootRef = new AtomicReference<>();
+
+            runOnFxThread(() -> {
+                CurriculumLibraryController controller = new CurriculumLibraryController(
+                        container.getCurriculumLibraryService(),
+                        container.getKanjiLookupService(),
+                        container.getDeckService(),
+                        container.getCardService(),
+                        container.getTtsManager(),
+                        container.getLocalizationManager(),
+                        container.getThemeManager(),
+                        container.getBackgroundTaskExecutor(),
+                        deckId -> { }
+                );
+                controller.setSentenceGeneratorService(container.getSentenceGeneratorService());
+                FXMLLoader loader = new FXMLLoader(
+                        CurriculumLibraryController.class.getResource("/fxml/curriculum-library-view.fxml"));
+                loader.setControllerFactory(type -> controller);
+                Parent root = loader.load();
+
+                Scene scene = new Scene(root, 1280, 720);
+                container.getThemeManager().registerScene(scene);
+                root.applyCss();
+                root.layout();
+
+                controllerRef.set(controller);
+                rootRef.set(root);
+                return null;
+            });
+
+            waitUntil(() -> runOnFxThread(() -> !controllerRef.get().getDisplayedGrammarPoints().isEmpty()), 10_000);
+
+            // 1. Chuyển sang ngôn ngữ đích EN và chọn điểm ngữ pháp thực tế en_a1_present_simple
+            runOnFxThread(() -> {
+                controllerRef.get().selectGrammarLanguage(TargetLanguage.EN);
+                return null;
+            });
+            waitUntil(() -> runOnFxThread(() -> controllerRef.get().getDisplayedGrammarPoints().stream()
+                    .anyMatch(p -> "en_a1_present_simple".equals(p.id()))), 10_000);
+
+            runOnFxThread(() -> {
+                controllerRef.get().selectGrammarPointById("en_a1_present_simple");
+                return null;
+            });
+            waitUntil(() -> runOnFxThread(() -> {
+                Node tabContent = grammarTabContent(rootRef.get());
+                VBox generatorBox = (VBox) tabContent.lookup("#grammarGeneratorSectionBox");
+                Label plainSentence = (Label) tabContent.lookup("#grammarGeneratorPlainSentenceLabel");
+                Button generateBtn = (Button) tabContent.lookup("#grammarGeneratorButton");
+                return generatorBox != null && generatorBox.isVisible() && generatorBox.isManaged()
+                        && plainSentence != null && plainSentence.isVisible() && !plainSentence.getText().isBlank()
+                        && generateBtn != null && !generateBtn.isDisabled();
+            }), 15_000);
+
+            String presentSimpleSurface = runOnFxThread(() -> {
+                Node tabContent = grammarTabContent(rootRef.get());
+                @SuppressWarnings("unchecked")
+                ComboBox<ProficiencyLevel> vocabCombo =
+                        (ComboBox<ProficiencyLevel>) tabContent.lookup("#grammarGeneratorVocabLevelComboBox");
+                CheckBox furiganaCheckBox = (CheckBox) tabContent.lookup("#grammarGeneratorFuriganaCheckBox");
+                @SuppressWarnings("unchecked")
+                ComboBox<String> furiganaFilterCombo =
+                        (ComboBox<String>) tabContent.lookup("#grammarGeneratorFuriganaFilterComboBox");
+                VBox furiganaHost = (VBox) tabContent.lookup("#grammarGeneratorFuriganaHost");
+                Label plainSentence = (Label) tabContent.lookup("#grammarGeneratorPlainSentenceLabel");
+                Label translationLabel = (Label) tabContent.lookup("#grammarGeneratorTranslationLabel");
+
+                assertEquals(
+                        List.of(
+                                ProficiencyLevel.CEFR_A1,
+                                ProficiencyLevel.CEFR_A2,
+                                ProficiencyLevel.CEFR_B1,
+                                ProficiencyLevel.CEFR_B2,
+                                ProficiencyLevel.CEFR_C1,
+                                ProficiencyLevel.CEFR_C2
+                        ),
+                        List.copyOf(vocabCombo.getItems())
+                );
+                assertEquals(ProficiencyLevel.CEFR_A1, vocabCombo.getValue());
+                assertFalse(furiganaCheckBox.isVisible());
+                assertFalse(furiganaCheckBox.isManaged());
+                assertFalse(furiganaFilterCombo.isVisible());
+                assertFalse(furiganaFilterCombo.isManaged());
+                assertFalse(furiganaHost.isVisible());
+                assertFalse(furiganaHost.isManaged());
+                assertTrue(plainSentence.isVisible());
+                assertFalse(plainSentence.getText().isBlank());
+                assertTrue(translationLabel.isVisible());
+                assertFalse(translationLabel.getText().isBlank());
+                return plainSentence.getText();
+            });
+
+            String viTranslation = runOnFxThread(() ->
+                    ((Label) grammarTabContent(rootRef.get()).lookup("#grammarGeneratorTranslationLabel")).getText()
+            );
+
+            // 2. Đổi ngôn ngữ giao diện trực tiếp vi <-> en phải cập nhật bản dịch mà không sinh lại câu
+            runOnFxThread(() -> {
+                container.getLocalizationManager().setLanguage("en");
+                Node tabContent = grammarTabContent(rootRef.get());
+                Label plainSentence = (Label) tabContent.lookup("#grammarGeneratorPlainSentenceLabel");
+                Label translationLabel = (Label) tabContent.lookup("#grammarGeneratorTranslationLabel");
+                assertEquals(presentSimpleSurface, plainSentence.getText());
+                assertNotEquals(viTranslation, translationLabel.getText());
+                assertFalse(translationLabel.getText().isBlank());
+
+                container.getLocalizationManager().setLanguage("vi");
+                assertEquals(presentSimpleSurface, plainSentence.getText());
+                assertEquals(viTranslation, translationLabel.getText());
+                return null;
+            });
+
+            // 3. Chuyển sang en_a1_verb_to_be cũng sinh câu thực tế sạch từ bộ dữ liệu tiếng Anh tích hợp
+            runOnFxThread(() -> {
+                controllerRef.get().selectGrammarPointById("en_a1_verb_to_be");
+                return null;
+            });
+            waitUntil(() -> runOnFxThread(() -> {
+                Node tabContent = grammarTabContent(rootRef.get());
+                Label plainSentence = (Label) tabContent.lookup("#grammarGeneratorPlainSentenceLabel");
+                Button generateBtn = (Button) tabContent.lookup("#grammarGeneratorButton");
+                return plainSentence != null && plainSentence.isVisible()
+                        && !plainSentence.getText().isBlank()
+                        && !presentSimpleSurface.equals(plainSentence.getText())
+                        && generateBtn != null && !generateBtn.isDisabled();
+            }), 15_000);
+
+            runOnFxThread(() -> {
+                Node tabContent = grammarTabContent(rootRef.get());
+                Label plainSentence = (Label) tabContent.lookup("#grammarGeneratorPlainSentenceLabel");
+                Label translationLabel = (Label) tabContent.lookup("#grammarGeneratorTranslationLabel");
+                assertTrue(Character.isUpperCase(plainSentence.getText().codePointAt(0)));
+                assertFalse(translationLabel.getText().isBlank());
+                return null;
+            });
+        }
+    }
+
     private static List<FuriganaSegment> buildSyntheticSegments(
             ApplicationContainer container,
             List<SentenceToken> tokens

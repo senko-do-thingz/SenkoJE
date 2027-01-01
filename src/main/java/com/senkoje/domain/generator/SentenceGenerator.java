@@ -30,13 +30,15 @@ public class SentenceGenerator {
     private static final Pattern PLACEHOLDER_PATTERN = Pattern.compile("\\{([A-Za-z0-9_]+)(?:\\|([^}]*))?\\}");
 
     private final Conjugator conjugator;
+    private final EnglishInflector englishInflector;
     private final List<SentenceTemplate> templates;
     private final Map<String, List<SentenceTemplate>> templatesByGrammarPoint;
     private final List<LexiconEntry> lexicon;
     private final Set<String> blocklist;
 
     /**
-     * Khởi tạo bộ sinh câu bất biến với bộ chia thể, danh sách mẫu câu, kho từ vựng và danh sách chặn.
+     * Khởi tạo bộ sinh câu bất biến với bộ chia thể tiếng Nhật, danh sách mẫu câu,
+     * kho từ vựng và danh sách chặn (tự khởi tạo {@link EnglishInflector} mặc định).
      *
      * @param conjugator bộ máy chia thể động từ và tính từ thuần miền
      * @param templates danh sách mẫu câu đã xác thực
@@ -49,7 +51,27 @@ public class SentenceGenerator {
             List<LexiconEntry> lexicon,
             Set<String> blocklist
     ) {
+        this(conjugator, new EnglishInflector(), templates, lexicon, blocklist);
+    }
+
+    /**
+     * Khởi tạo bộ sinh câu bất biến với cả bộ chia thể tiếng Nhật và bộ biến đổi hình thái tiếng Anh.
+     *
+     * @param conjugator bộ máy chia thể tiếng Nhật thuần miền
+     * @param englishInflector bộ biến đổi hình thái tiếng Anh thuần miền
+     * @param templates danh sách mẫu câu đã xác thực
+     * @param lexicon danh sách mục từ vựng đã xác thực
+     * @param blocklist tập các chuỗi câu hoàn chỉnh bị chặn (có thể rỗng)
+     */
+    public SentenceGenerator(
+            Conjugator conjugator,
+            EnglishInflector englishInflector,
+            List<SentenceTemplate> templates,
+            List<LexiconEntry> lexicon,
+            Set<String> blocklist
+    ) {
         this.conjugator = Objects.requireNonNull(conjugator, "conjugator must not be null");
+        this.englishInflector = Objects.requireNonNull(englishInflector, "englishInflector must not be null");
         Objects.requireNonNull(templates, "templates must not be null");
         Objects.requireNonNull(lexicon, "lexicon must not be null");
         Objects.requireNonNull(blocklist, "blocklist must not be null");
@@ -186,6 +208,7 @@ public class SentenceGenerator {
 
         // Phát sinh danh sách token theo đúng thứ tự xuất hiện trong mẫu câu
         List<SentenceToken> tokens = new ArrayList<>(activeFlatParts.size());
+        Map<String, String> realizedSlotSurfaces = new LinkedHashMap<>(resolvedSlots.size());
         for (TemplatePart part : activeFlatParts) {
             if (part instanceof TemplatePart.LiteralPart literal) {
                 tokens.add(new SentenceToken(
@@ -207,11 +230,43 @@ public class SentenceGenerator {
                 if (entry == null) {
                     throw new IllegalStateException("Slot was not resolved: " + slot.name());
                 }
-                if (!slot.conjugationChain().isEmpty()) {
+                if (slot.englishForm() != null) {
+                    Set<String> agreementTags = Set.of();
+                    if (slot.agreeWithSlot() != null) {
+                        LexiconEntry subjectEntry = resolvedSlots.get(slot.agreeWithSlot());
+                        if (subjectEntry == null) {
+                            throw new IllegalStateException(
+                                    "Agreement slot " + slot.agreeWithSlot()
+                                            + " was not resolved for slot " + slot.name()
+                            );
+                        }
+                        agreementTags = subjectEntry.tags();
+                    }
+                    String inflected = englishInflector.inflect(
+                            entry.surface(),
+                            slot.englishForm(),
+                            entry.tags(),
+                            agreementTags
+                    );
+                    realizedSlotSurfaces.put(slot.name(), inflected);
+                    tokens.add(new SentenceToken(
+                            inflected,
+                            inflected,
+                            entry.entryKey(),
+                            entry.surface(),
+                            entry.reading(),
+                            entry.pos(),
+                            entry.level(),
+                            entry.glossVi(),
+                            entry.glossEn(),
+                            false
+                    ));
+                } else if (!slot.conjugationChain().isEmpty()) {
                     ConjugationResult conjugated = conjugator.conjugateChained(
                             new ConjugationTarget(entry.surface(), entry.reading(), entry.wordClass()),
                             slot.conjugationChain()
                     );
+                    realizedSlotSurfaces.put(slot.name(), conjugated.surface());
                     tokens.add(new SentenceToken(
                             conjugated.surface(),
                             conjugated.reading(),
@@ -225,6 +280,7 @@ public class SentenceGenerator {
                             false
                     ));
                 } else {
+                    realizedSlotSurfaces.put(slot.name(), entry.surface());
                     tokens.add(new SentenceToken(
                             entry.surface(),
                             entry.reading(),
@@ -241,8 +297,29 @@ public class SentenceGenerator {
             }
         }
 
-        String translationVi = renderTranslation(template.translationVi(), resolvedSlots, true);
-        String translationEn = renderTranslation(template.translationEn(), resolvedSlots, false);
+        boolean isEnglishTemplate = !template.minVocabLevel().isJlpt();
+        if (isEnglishTemplate && !tokens.isEmpty()) {
+            SentenceToken first = tokens.getFirst();
+            String capitalizedSurface = EnglishInflector.capitalizeSentence(first.surface());
+            String capitalizedReading = EnglishInflector.capitalizeSentence(first.reading());
+            if (!capitalizedSurface.equals(first.surface()) || !capitalizedReading.equals(first.reading())) {
+                tokens.set(0, new SentenceToken(
+                        capitalizedSurface,
+                        capitalizedReading,
+                        first.entryKey(),
+                        first.baseForm(),
+                        first.baseReading(),
+                        first.partOfSpeech(),
+                        first.level(),
+                        first.glossVi(),
+                        first.glossEn(),
+                        first.literal()
+                ));
+            }
+        }
+
+        String translationVi = renderTranslation(template.translationVi(), resolvedSlots, realizedSlotSurfaces, true, isEnglishTemplate);
+        String translationEn = renderTranslation(template.translationEn(), resolvedSlots, realizedSlotSurfaces, false, isEnglishTemplate);
 
         return new GeneratedSentence(
                 template.grammarPointId(),
@@ -377,7 +454,12 @@ public class SentenceGenerator {
             }
         }
 
-        // Mỗi ô phụ thuộc phải có ô neo hiện diện trong cùng tập ô đang xét
+        // Mỗi ô phụ thuộc khung hoặc hòa hợp chủ ngữ phải có ô neo hiện diện trong cùng tập ô đang xét
+        for (TemplatePart.SlotPart slot : slots) {
+            if (slot.agreeWithSlot() != null && !slotsByName.containsKey(slot.agreeWithSlot())) {
+                return false;
+            }
+        }
         for (String anchorName : dependentsByAnchor.keySet()) {
             TemplatePart.SlotPart anchorSlot = slotsByName.get(anchorName);
             if (anchorSlot == null) {
@@ -529,7 +611,9 @@ public class SentenceGenerator {
     private static String renderTranslation(
             String templateTranslation,
             Map<String, LexiconEntry> resolvedSlots,
-            boolean vietnamese
+            Map<String, String> realizedSlotSurfaces,
+            boolean vietnamese,
+            boolean isEnglishTemplate
     ) {
         if (templateTranslation == null) {
             return null;
@@ -543,13 +627,18 @@ public class SentenceGenerator {
 
             String replacement;
             if (resolved != null) {
-                String gloss = vietnamese ? resolved.glossVi() : resolved.glossEn();
-                if (gloss != null) {
-                    replacement = gloss;
-                } else if (fallbackValue != null) {
-                    replacement = fallbackValue;
+                if (!vietnamese && isEnglishTemplate) {
+                    String realized = realizedSlotSurfaces.get(slotName);
+                    replacement = realized != null ? realized : resolved.surface();
                 } else {
-                    replacement = resolved.surface();
+                    String gloss = vietnamese ? resolved.glossVi() : resolved.glossEn();
+                    if (gloss != null) {
+                        replacement = gloss;
+                    } else if (fallbackValue != null) {
+                        replacement = fallbackValue;
+                    } else {
+                        replacement = resolved.surface();
+                    }
                 }
             } else {
                 replacement = fallbackValue != null ? fallbackValue : "";

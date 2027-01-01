@@ -13,8 +13,12 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -46,9 +50,12 @@ class SystemTtsProviderTest {
         // Xác minh nội dung thẻ không bao giờ bị nối trực tiếp vào chuỗi lệnh PowerShell
         assertFalse(speakCall.command().stream().anyMatch(arg -> arg.contains("Remove-Item")));
         assertEquals(dangerousText, speakCall.environment().get("SENKOJE_TTS_TEXT"));
+        String ssmlEnv = speakCall.environment().get("SENKOJE_TTS_SSML");
+        assertTrue(ssmlEnv != null && ssmlEnv.contains("<speak") && ssmlEnv.contains("ja-JP")
+                && ssmlEnv.contains("<break time=\"60ms\"/>"));
         assertEquals("Microsoft Haruka Desktop", speakCall.environment().get("SENKOJE_TTS_VOICE"));
         assertEquals("ja", speakCall.environment().get("SENKOJE_TTS_LANG"));
-        assertEquals("3", speakCall.environment().get("SENKOJE_TTS_RATE"));
+        assertEquals("2", speakCall.environment().get("SENKOJE_TTS_RATE"));
     }
 
     @Test
@@ -75,7 +82,12 @@ class SystemTtsProviderTest {
         TtsPlaybackResult result = provider.speak(new TtsPlaybackRequest("ありがとう", TargetLanguage.JA, 1.0, "Kyoko"));
         assertTrue(result.succeeded());
         RecordedCall speakCall = runner.calls.getLast();
-        assertEquals(List.of("say", "-r", "180", "-v", "Kyoko", "--", "ありがとう"), speakCall.command());
+        assertEquals(List.of("say", "-r", "150", "-v", "Kyoko", "--", "ありがとう"), speakCall.command());
+
+        TtsPlaybackResult enResult = provider.speak(new TtsPlaybackRequest("Hello", TargetLanguage.EN, 1.0, "Samantha"));
+        assertTrue(enResult.succeeded());
+        RecordedCall enCall = runner.calls.getLast();
+        assertEquals(List.of("say", "-r", "180", "-v", "Samantha", "--", "Hello"), enCall.command());
     }
 
     @Test
@@ -298,6 +310,145 @@ class SystemTtsProviderTest {
         // Dù nhà cung cấp đầu tiên ném ngoại lệ khi đóng, các nhà cung cấp còn lại vẫn phải được đóng sạch sẽ
         manager.close();
         assertEquals(2, closedCount.get());
+    }
+
+    @Test
+    void shouldWarmUpPrefetchHitCacheDeduplicateInFlightAndPreserveWorkerOnStop() throws Exception {
+        byte[] fakeWav = new byte[]{'R', 'I', 'F', 'F', 10, 20, 30, 40};
+        String encodedWav = Base64.getEncoder().encodeToString(fakeWav);
+        AtomicInteger workerStarts = new AtomicInteger(0);
+        AtomicInteger synthCount = new AtomicInteger(0);
+        CountDownLatch slowSynthEntered = new CountDownLatch(1);
+        CountDownLatch releaseSlowSynth = new CountDownLatch(1);
+
+        WindowsPersistentTtsWorker worker = new WindowsPersistentTtsWorker(
+                command -> {
+                    workerStarts.incrementAndGet();
+                    return new WindowsPersistentTtsWorkerTest.FakeWorkerTransport((line, self) -> {
+                        if (line.startsWith("SYNTH ")) {
+                            int n = synthCount.incrementAndGet();
+                            if (n == 2) {
+                                // Lượt tổng hợp thứ 2 giữ lại để kiểm tra khử trùng lặp in-flight giữa prefetch và speak
+                                slowSynthEntered.countDown();
+                                Thread.ofVirtual().start(() -> {
+                                    try {
+                                        releaseSlowSynth.await(3, TimeUnit.SECONDS);
+                                    } catch (InterruptedException ignored) {
+                                        Thread.currentThread().interrupt();
+                                    }
+                                    self.emitStdoutLine("WAV " + encodedWav);
+                                });
+                            } else {
+                                self.emitStdoutLine("WAV " + encodedWav);
+                            }
+                        } else if (line.startsWith("SPEAK ")) {
+                            self.emitStdoutLine("OK");
+                        }
+                    }, true);
+                },
+                Duration.ofSeconds(2),
+                Duration.ofSeconds(2),
+                Duration.ofMillis(120)
+        );
+        AtomicInteger wavePlays = new AtomicInteger(0);
+        AtomicInteger waveStops = new AtomicInteger(0);
+        WaveAudioPlayer fakePlayer = new WaveAudioPlayer() {
+            @Override
+            public WavePlayResult play(byte[] wavBytes) {
+                wavePlays.incrementAndGet();
+                return new WavePlayResult(Outcome.PLAYED, "");
+            }
+
+            @Override
+            public void stop() {
+                waveStops.incrementAndGet();
+            }
+        };
+        RecordingProcessRunner runner = new RecordingProcessRunner(
+                (cmd, env) -> new ProcessExecutionResult(0, "", "", false, false));
+
+        try (SystemTtsProvider provider = new SystemTtsProvider("Windows 11", runner, worker, fakePlayer)) {
+            provider.warmUp();
+            assertEquals(1, workerStarts.get());
+            assertEquals(0, synthCount.get());
+
+            // Prefetch rồi speak phải trúng đệm WAV và không tổng hợp lại
+            TtsPlaybackRequest req1 = new TtsPlaybackRequest("図書館", TargetLanguage.JA, 1.0, "");
+            provider.prefetch(req1);
+            assertEquals(1, synthCount.get());
+            assertEquals(0, wavePlays.get());
+
+            TtsPlaybackResult r1 = provider.speak(req1);
+            assertTrue(r1.succeeded());
+            assertEquals(1, synthCount.get(), "Cache hit after prefetch must issue 0 extra SYNTH calls");
+            assertEquals(1, wavePlays.get());
+
+            // Khử trùng lặp song song: prefetch và speak cùng một câu chỉ gọi SYNTH đúng 1 lần
+            TtsPlaybackRequest req2 = new TtsPlaybackRequest("おはようございます", TargetLanguage.JA, 1.0, "");
+            CompletableFuture<Void> prefetchFuture = CompletableFuture.runAsync(() -> provider.prefetch(req2));
+            assertTrue(slowSynthEntered.await(3, TimeUnit.SECONDS));
+            CompletableFuture<TtsPlaybackResult> speakFuture = CompletableFuture.supplyAsync(() -> provider.speak(req2));
+            Thread.sleep(40);
+            releaseSlowSynth.countDown();
+
+            prefetchFuture.get(3, TimeUnit.SECONDS);
+            TtsPlaybackResult r2 = speakFuture.get(3, TimeUnit.SECONDS);
+            assertTrue(r2.succeeded());
+            assertEquals(2, synthCount.get(), "Concurrent prefetch + speak for same key must deduplicate SYNTH");
+
+            // stop() hủy phát WAV nhưng giữ nguyên worker nền ấm không phải khởi động lại
+            int stopsBefore = waveStops.get();
+            provider.stop();
+            assertEquals(stopsBefore + 1, waveStops.get());
+            assertTrue(worker.hasLiveSession());
+            assertEquals(1, workerStarts.get());
+
+            // invalidateVoiceCache() xóa sạch bộ nhớ đệm WAV -> lần phát kế tiếp phải tổng hợp lại
+            provider.invalidateVoiceCache();
+            TtsPlaybackResult r3 = provider.speak(req1);
+            assertTrue(r3.succeeded());
+            assertEquals(3, synthCount.get());
+            assertEquals(2, workerStarts.get());
+        }
+    }
+
+    @Test
+    void shouldFallbackToDirectWorkerSpeakWhenWaveAudioDeviceUnavailable() {
+        byte[] fakeWav = new byte[]{'R', 'I', 'F', 'F', 1, 2, 3, 4};
+        AtomicInteger directSpeakCount = new AtomicInteger(0);
+        WindowsPersistentTtsWorker worker = new WindowsPersistentTtsWorker(
+                command -> new WindowsPersistentTtsWorkerTest.FakeWorkerTransport((line, self) -> {
+                    if (line.startsWith("SYNTH ")) {
+                        self.emitStdoutLine("WAV " + Base64.getEncoder().encodeToString(fakeWav));
+                    } else if (line.startsWith("SPEAK ")) {
+                        directSpeakCount.incrementAndGet();
+                        self.emitStdoutLine("OK");
+                    }
+                }, true),
+                Duration.ofSeconds(2),
+                Duration.ofSeconds(2),
+                Duration.ofMillis(120)
+        );
+        WaveAudioPlayer unavailablePlayer = new WaveAudioPlayer() {
+            @Override
+            public WavePlayResult play(byte[] wavBytes) {
+                return new WavePlayResult(Outcome.AUDIO_DEVICE_UNAVAILABLE, "No audio line");
+            }
+
+            @Override
+            public void stop() {
+            }
+        };
+        RecordingProcessRunner runner = new RecordingProcessRunner(
+                (cmd, env) -> new ProcessExecutionResult(0, "", "", false, false));
+
+        try (SystemTtsProvider provider = new SystemTtsProvider("Windows 11", runner, worker, unavailablePlayer)) {
+            TtsPlaybackResult result = provider.speak(new TtsPlaybackRequest("Hello", TargetLanguage.EN, 1.0, ""));
+            assertTrue(result.succeeded());
+            assertEquals(1, directSpeakCount.get(),
+                    "AUDIO_DEVICE_UNAVAILABLE must transparently fall back to direct SPEAK on warm worker");
+            assertTrue(runner.calls.isEmpty());
+        }
     }
 
     private record RecordedCall(List<String> command, Map<String, String> environment, Duration timeout) {

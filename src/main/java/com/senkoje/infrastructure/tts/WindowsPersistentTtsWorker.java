@@ -34,7 +34,9 @@ public class WindowsPersistentTtsWorker implements AutoCloseable {
 
     static final String READY_TOKEN = "READY";
     static final String OK_TOKEN = "OK";
+    static final String WAV_PREFIX = "WAV";
     static final String ERR_PREFIX = "ERR";
+    static final String SYNTH_COMMAND_PREFIX = "SYNTH ";
     static final String QUIT_COMMAND = "QUIT";
     static final String STOP_COMMAND = "STOP";
     static final String EMPTY_FIELD_TOKEN = "-";
@@ -48,12 +50,40 @@ public class WindowsPersistentTtsWorker implements AutoCloseable {
                     + "[Console]::InputEncoding = $utf8NoBom; "
                     + "[Console]::OutputEncoding = $utf8NoBom; "
                     + "Add-Type -AssemblyName System.Speech; "
-                    + "$s = $null; "
+                    + "$script:s = $null; "
+                    + "$script:defaultVoice = ''; "
+                    + "$script:currentVoice = ''; "
+                    + "$script:installedVoices = @(); "
+                    + "function Select-SenkoVoice($voice, $lang) { "
+                    + "$targetVoice = ''; "
+                    + "if (-not [string]::IsNullOrWhiteSpace($voice)) { "
+                    + "$targetVoice = $voice; "
+                    + "} elseif (-not [string]::IsNullOrWhiteSpace($lang)) { "
+                    + "$match = $script:installedVoices | Where-Object { $_.VoiceInfo.Culture.Name -like ($lang + '*') } | Select-Object -First 1; "
+                    + "if ($null -ne $match) { $targetVoice = $match.VoiceInfo.Name } "
+                    + "} "
+                    + "if ([string]::IsNullOrWhiteSpace($targetVoice)) { $targetVoice = $script:defaultVoice } "
+                    + "if (-not [string]::IsNullOrWhiteSpace($targetVoice) -and $targetVoice -ne $script:currentVoice) { "
                     + "try { "
-                    + "$s = New-Object System.Speech.Synthesis.SpeechSynthesizer; "
-                    + "$defaultVoice = if ($null -ne $s.Voice) { $s.Voice.Name } else { '' }; "
-                    + "$currentVoice = $defaultVoice; "
-                    + "$installedVoices = @($s.GetInstalledVoices()); "
+                    + "$script:s.SelectVoice($targetVoice); "
+                    + "$script:currentVoice = $targetVoice; "
+                    + "} catch { "
+                    + "$fallback = $script:defaultVoice; "
+                    + "if (-not [string]::IsNullOrWhiteSpace($lang)) { "
+                    + "$match = $script:installedVoices | Where-Object { $_.VoiceInfo.Culture.Name -like ($lang + '*') } | Select-Object -First 1; "
+                    + "if ($null -ne $match) { $fallback = $match.VoiceInfo.Name } "
+                    + "} "
+                    + "if (-not [string]::IsNullOrWhiteSpace($fallback) -and $fallback -ne $script:currentVoice) { "
+                    + "try { $script:s.SelectVoice($fallback); $script:currentVoice = $fallback } catch { } "
+                    + "} "
+                    + "} "
+                    + "} "
+                    + "}; "
+                    + "try { "
+                    + "$script:s = New-Object System.Speech.Synthesis.SpeechSynthesizer; "
+                    + "$script:defaultVoice = if ($null -ne $script:s.Voice) { $script:s.Voice.Name } else { '' }; "
+                    + "$script:currentVoice = $script:defaultVoice; "
+                    + "$script:installedVoices = @($script:s.GetInstalledVoices()); "
                     + "[Console]::Out.WriteLine('READY'); "
                     + "[Console]::Out.Flush(); "
                     + "while ($null -ne ($line = [Console]::In.ReadLine())) { "
@@ -61,7 +91,7 @@ public class WindowsPersistentTtsWorker implements AutoCloseable {
                     + "if ($trimmed.Length -eq 0) { continue } "
                     + "if ($trimmed -eq 'QUIT') { break } "
                     + "if ($trimmed -eq 'STOP') { "
-                    + "$s.SpeakAsyncCancelAll(); "
+                    + "$script:s.SpeakAsyncCancelAll(); "
                     + "[Console]::Out.WriteLine('OK'); "
                     + "[Console]::Out.Flush(); "
                     + "continue "
@@ -69,6 +99,51 @@ public class WindowsPersistentTtsWorker implements AutoCloseable {
                     + "if ($trimmed -eq 'PING') { "
                     + "[Console]::Out.WriteLine('PONG'); "
                     + "[Console]::Out.Flush(); "
+                    + "continue "
+                    + "} "
+                    + "if ($trimmed.StartsWith('SYNTH ')) { "
+                    + "$parts = $trimmed.Split([char[]]@(' '), 6); "
+                    + "if ($parts.Length -lt 6) { "
+                    + "[Console]::Out.WriteLine('ERR ' + [Convert]::ToBase64String($utf8NoBom.GetBytes('Invalid SYNTH frame'))); "
+                    + "[Console]::Out.Flush(); "
+                    + "continue "
+                    + "} "
+                    + "$ms = $null; "
+                    + "try { "
+                    + "$rate = 0; "
+                    + "[int]::TryParse($parts[1], [ref]$rate) | Out-Null; "
+                    + "$script:s.Rate = [Math]::Max(-10, [Math]::Min(10, $rate)); "
+                    + "$lang = if ($parts[2] -eq '-') { '' } else { $parts[2] }; "
+                    + "$voice = if ($parts[3] -eq '-') { '' } else { $utf8NoBom.GetString([Convert]::FromBase64String($parts[3])) }; "
+                    + "$ssml = $utf8NoBom.GetString([Convert]::FromBase64String($parts[4])); "
+                    + "$plainText = $utf8NoBom.GetString([Convert]::FromBase64String($parts[5])); "
+                    + "Select-SenkoVoice $voice $lang; "
+                    + "$ms = New-Object System.IO.MemoryStream; "
+                    + "$wavBytes = $null; "
+                    + "try { "
+                    + "$script:s.SetOutputToWaveStream($ms); "
+                    + "$script:s.SpeakSsml($ssml); "
+                    + "$script:s.SetOutputToNull(); "
+                    + "$wavBytes = $ms.ToArray(); "
+                    + "} catch { "
+                    + "$script:s.SetOutputToNull(); "
+                    + "$ms.Dispose(); "
+                    + "$ms = New-Object System.IO.MemoryStream; "
+                    + "$script:s.SetOutputToWaveStream($ms); "
+                    + "$script:s.Speak($plainText); "
+                    + "$script:s.SetOutputToNull(); "
+                    + "$wavBytes = $ms.ToArray(); "
+                    + "} "
+                    + "[Console]::Out.WriteLine('WAV ' + [Convert]::ToBase64String($wavBytes)); "
+                    + "[Console]::Out.Flush(); "
+                    + "} catch { "
+                    + "$errMsg = if ($null -ne $_.Exception) { $_.Exception.Message } else { 'Speech synthesis failed' }; "
+                    + "[Console]::Out.WriteLine('ERR ' + [Convert]::ToBase64String($utf8NoBom.GetBytes($errMsg))); "
+                    + "[Console]::Out.Flush(); "
+                    + "} finally { "
+                    + "try { $script:s.SetOutputToNull() } catch { }; "
+                    + "if ($null -ne $ms) { $ms.Dispose() } "
+                    + "} "
                     + "continue "
                     + "} "
                     + "if ($trimmed.StartsWith('SPEAK ')) { "
@@ -81,34 +156,13 @@ public class WindowsPersistentTtsWorker implements AutoCloseable {
                     + "try { "
                     + "$rate = 0; "
                     + "[int]::TryParse($parts[1], [ref]$rate) | Out-Null; "
-                    + "$s.Rate = [Math]::Max(-10, [Math]::Min(10, $rate)); "
+                    + "$script:s.Rate = [Math]::Max(-10, [Math]::Min(10, $rate)); "
                     + "$lang = if ($parts[2] -eq '-') { '' } else { $parts[2] }; "
                     + "$voice = if ($parts[3] -eq '-') { '' } else { $utf8NoBom.GetString([Convert]::FromBase64String($parts[3])) }; "
                     + "$text = $utf8NoBom.GetString([Convert]::FromBase64String($parts[4])); "
-                    + "$targetVoice = ''; "
-                    + "if (-not [string]::IsNullOrWhiteSpace($voice)) { "
-                    + "$targetVoice = $voice; "
-                    + "} elseif (-not [string]::IsNullOrWhiteSpace($lang)) { "
-                    + "$match = $installedVoices | Where-Object { $_.VoiceInfo.Culture.Name -like ($lang + '*') } | Select-Object -First 1; "
-                    + "if ($null -ne $match) { $targetVoice = $match.VoiceInfo.Name } "
-                    + "} "
-                    + "if ([string]::IsNullOrWhiteSpace($targetVoice)) { $targetVoice = $defaultVoice } "
-                    + "if (-not [string]::IsNullOrWhiteSpace($targetVoice) -and $targetVoice -ne $currentVoice) { "
-                    + "try { "
-                    + "$s.SelectVoice($targetVoice); "
-                    + "$currentVoice = $targetVoice; "
-                    + "} catch { "
-                    + "$fallback = $defaultVoice; "
-                    + "if (-not [string]::IsNullOrWhiteSpace($lang)) { "
-                    + "$match = $installedVoices | Where-Object { $_.VoiceInfo.Culture.Name -like ($lang + '*') } | Select-Object -First 1; "
-                    + "if ($null -ne $match) { $fallback = $match.VoiceInfo.Name } "
-                    + "} "
-                    + "if (-not [string]::IsNullOrWhiteSpace($fallback) -and $fallback -ne $currentVoice) { "
-                    + "try { $s.SelectVoice($fallback); $currentVoice = $fallback } catch { } "
-                    + "} "
-                    + "} "
-                    + "} "
-                    + "$s.Speak($text); "
+                    + "Select-SenkoVoice $voice $lang; "
+                    + "$script:s.SetOutputToDefaultAudioDevice(); "
+                    + "$script:s.Speak($text); "
                     + "[Console]::Out.WriteLine('OK'); "
                     + "[Console]::Out.Flush(); "
                     + "} catch { "
@@ -119,7 +173,7 @@ public class WindowsPersistentTtsWorker implements AutoCloseable {
                     + "} "
                     + "} "
                     + "} finally { "
-                    + "if ($null -ne $s) { $s.Dispose() } "
+                    + "if ($null -ne $script:s) { $script:s.Dispose() } "
                     + "}";
 
     private static final List<String> WORKER_COMMAND = List.of(
@@ -174,6 +228,187 @@ public class WindowsPersistentTtsWorker implements AutoCloseable {
     }
 
     /**
+     * Khởi động sẵn tiến trình PowerShell nền và chờ tín hiệu READY nếu chưa có phiên đang sống.
+     * Thao tác này không bị hủy bởi stop() thông thường mà chỉ bị ngắt khi đóng worker (close()).
+     *
+     * @return true nếu worker nền đã sẵn sàng nhận lệnh
+     */
+    public boolean warmUp() {
+        if (closed.get()) {
+            return false;
+        }
+        synchronized (speakLock) {
+            if (closed.get()) {
+                return false;
+            }
+            if (currentSession != null && currentSession.isUsable()) {
+                return true;
+            }
+            if (currentSession != null) {
+                discardSession(currentSession);
+                currentSession = null;
+            }
+            ActiveOperation operation = new ActiveOperation(false);
+            activeOperation.set(operation);
+            try {
+                StartSessionResult started = startNewSession(operation);
+                if (started.cancelled() || operation.isCancelled() || closed.get()) {
+                    if (started.session() != null) {
+                        discardSession(started.session());
+                    }
+                    return false;
+                }
+                if (!started.succeeded()) {
+                    return false;
+                }
+                currentSession = started.session();
+                return true;
+            } finally {
+                activeOperation.compareAndSet(operation, null);
+                if ((operation.isCancelled() || closed.get()) && currentSession != null) {
+                    discardSession(currentSession);
+                    currentSession = null;
+                }
+            }
+        }
+    }
+
+    /**
+     * Tổng hợp yêu cầu TTS thành dữ liệu WAV trong bộ nhớ bằng SSML kèm nhịp ngắt dấu câu
+     * (tự động dự phòng về văn bản thuần trong PowerShell nếu SpeakSsml gặp lỗi).
+     * Lệnh tổng hợp không bị hủy bởi stop() để không làm chết worker nền ấm khi người dùng dừng phát âm.
+     *
+     * @param request yêu cầu phát âm cần tổng hợp thành WAV
+     * @param timeoutOverride thời gian chờ tối đa (null hoặc không dương sẽ dùng mặc định)
+     * @return kết quả tổng hợp kèm mảng byte WAV nếu thành công
+     */
+    public WorkerSynthResult synthesizeWav(TtsPlaybackRequest request, Duration timeoutOverride) {
+        Objects.requireNonNull(request, "request must not be null");
+        if (request.text().isBlank()) {
+            return new WorkerSynthResult(Status.SYNTHESIS_ERROR, null, "Text must not be blank");
+        }
+        if (closed.get()) {
+            return new WorkerSynthResult(Status.CLOSED, null, "Worker is closed");
+        }
+
+        Duration effectiveTimeout = normalizePositiveDuration(timeoutOverride, speakTimeout);
+        int sapiRate = toSapiRate(request.speechRate(), request.language());
+        String langCode = request.language() == TargetLanguage.JA ? "ja" : "en";
+        String ssml = TtsSsmlBuilder.buildSsml(request.text(), request.language());
+        String synthCommand = buildSynthCommand(sapiRate, langCode, request.preferredVoice(), ssml, request.text());
+
+        synchronized (speakLock) {
+            if (closed.get()) {
+                return new WorkerSynthResult(Status.CLOSED, null, "Worker is closed");
+            }
+
+            ActiveOperation operation = new ActiveOperation(false);
+            activeOperation.set(operation);
+            try {
+                for (int attempt = 0; attempt < 2; attempt++) {
+                    if (operation.isCancelled() || closed.get()) {
+                        return cancelledOrClosedSynthResult();
+                    }
+
+                    if (currentSession != null && !currentSession.isUsable()) {
+                        discardSession(currentSession);
+                        currentSession = null;
+                    }
+
+                    if (currentSession == null) {
+                        StartSessionResult started = startNewSession(operation);
+                        if (started.cancelled() || operation.isCancelled() || closed.get()) {
+                            if (started.session() != null) {
+                                discardSession(started.session());
+                            }
+                            return cancelledOrClosedSynthResult();
+                        }
+                        if (!started.succeeded()) {
+                            return new WorkerSynthResult(Status.WORKER_UNAVAILABLE, null, started.errorMessage());
+                        }
+                        currentSession = started.session();
+                    }
+
+                    WorkerSession session = currentSession;
+                    operation.bindSession(session);
+                    if (operation.isCancelled() || closed.get()) {
+                        discardSession(session);
+                        currentSession = null;
+                        return cancelledOrClosedSynthResult();
+                    }
+
+                    try {
+                        session.sendLine(synthCommand);
+                    } catch (IOException writeException) {
+                        String detail = buildFailureDetail(writeException.getMessage(), session.recentStderr());
+                        discardSession(session);
+                        currentSession = null;
+                        if (operation.isCancelled() || closed.get()) {
+                            return cancelledOrClosedSynthResult();
+                        }
+                        if (attempt == 0) {
+                            continue;
+                        }
+                        return new WorkerSynthResult(Status.WORKER_UNAVAILABLE, null, detail);
+                    }
+
+                    ResponseOutcome response = session.awaitSynthResponse(effectiveTimeout, operation);
+                    if (operation.isCancelled() || closed.get() || response.type() == ResponseType.ABORTED) {
+                        discardSession(session);
+                        currentSession = null;
+                        return cancelledOrClosedSynthResult();
+                    }
+
+                    switch (response.type()) {
+                        case OK -> {
+                            byte[] wavBytes = response.wavBytes();
+                            if (wavBytes == null || wavBytes.length == 0) {
+                                return new WorkerSynthResult(
+                                        Status.SYNTHESIS_ERROR, null, "Windows TTS worker returned empty WAV data");
+                            }
+                            return new WorkerSynthResult(Status.SUCCEEDED, wavBytes, "");
+                        }
+                        case ERROR -> {
+                            if (!session.isUsable()) {
+                                discardSession(session);
+                                currentSession = null;
+                            }
+                            return new WorkerSynthResult(Status.SYNTHESIS_ERROR, null, response.message());
+                        }
+                        case TIMED_OUT -> {
+                            String detail = buildFailureDetail("Windows TTS worker timed out", session.recentStderr());
+                            discardSession(session);
+                            currentSession = null;
+                            return new WorkerSynthResult(Status.TIMED_OUT, null, detail);
+                        }
+                        case CRASHED -> {
+                            String detail = buildFailureDetail(response.message(), session.recentStderr());
+                            discardSession(session);
+                            currentSession = null;
+                            if (attempt == 0) {
+                                continue;
+                            }
+                            return new WorkerSynthResult(Status.WORKER_UNAVAILABLE, null, detail);
+                        }
+                        case ABORTED -> {
+                            discardSession(session);
+                            currentSession = null;
+                            return cancelledOrClosedSynthResult();
+                        }
+                    }
+                }
+                return new WorkerSynthResult(Status.WORKER_UNAVAILABLE, null, "Windows TTS worker recovery exhausted");
+            } finally {
+                activeOperation.compareAndSet(operation, null);
+                if ((operation.isCancelled() || closed.get()) && currentSession != null) {
+                    discardSession(currentSession);
+                    currentSession = null;
+                }
+            }
+        }
+    }
+
+    /**
      * Phát âm một yêu cầu TTS trên worker nền Windows sử dụng thời gian chờ mặc định.
      *
      * @param request yêu cầu phát âm
@@ -201,7 +436,7 @@ public class WindowsPersistentTtsWorker implements AutoCloseable {
         }
 
         Duration effectiveTimeout = normalizePositiveDuration(timeoutOverride, speakTimeout);
-        int sapiRate = toSapiRate(request.speechRate());
+        int sapiRate = toSapiRate(request.speechRate(), request.language());
         String langCode = request.language() == TargetLanguage.JA ? "ja" : "en";
         String speakCommand = buildSpeakCommand(sapiRate, langCode, request.preferredVoice(), request.text());
 
@@ -210,7 +445,7 @@ public class WindowsPersistentTtsWorker implements AutoCloseable {
                 return new WorkerSpeakResult(Status.CLOSED, "Worker is closed");
             }
 
-            ActiveOperation operation = new ActiveOperation();
+            ActiveOperation operation = new ActiveOperation(true);
             activeOperation.set(operation);
             try {
                 for (int attempt = 0; attempt < 2; attempt++) {
@@ -316,11 +551,17 @@ public class WindowsPersistentTtsWorker implements AutoCloseable {
     }
 
     /**
-     * Hủy ngay lượt phát âm đang chạy nếu có mà không phá hủy worker đang nhàn rỗi.
-     * Khi đang có âm thanh phát dở, tiến trình nền sẽ bị ngắt ngay lập tức để dừng âm thanh tức thì
-     * và tự động khởi tạo lại ở lần gọi phát âm tiếp theo.
+     * Hủy ngay lượt phát âm trực tiếp (SPEAK) đang chạy nếu có mà không phá hủy worker đang nhàn rỗi
+     * hoặc đang tổng hợp WAV nền (warmUp / synthesizeWav).
      */
     public void stop() {
+        ActiveOperation active = activeOperation.get();
+        if (active != null && active.isCancellableByStop() && activeOperation.compareAndSet(active, null)) {
+            active.cancel();
+        }
+    }
+
+    private void abortActiveOperationForClose() {
         ActiveOperation active = activeOperation.getAndSet(null);
         if (active != null) {
             active.cancel();
@@ -351,12 +592,12 @@ public class WindowsPersistentTtsWorker implements AutoCloseable {
 
     /**
      * Đóng vĩnh viễn worker nền một cách xác định và lũy đẳng:
-     * hủy lượt phát âm đang chạy, gửi QUIT để thoát êm, chờ ngắn rồi ép dừng toàn bộ cây tiến trình.
+     * hủy mọi tác vụ đang chạy (kể cả warmUp/synthesizeWav), gửi QUIT để thoát êm, chờ ngắn rồi ép dừng.
      */
     @Override
     public void close() {
         closed.set(true);
-        stop();
+        abortActiveOperationForClose();
         WorkerSession sessionToClose;
         synchronized (speakLock) {
             sessionToClose = currentSession;
@@ -388,16 +629,62 @@ public class WindowsPersistentTtsWorker implements AutoCloseable {
     }
 
     /**
-     * Chuyển đổi tốc độ đọc chuẩn hóa [0.5, 2.0] sang thang tốc độ SAPI [-10, 10] của Windows.
+     * Chuyển đổi tốc độ đọc chuẩn hóa [0.5, 2.0] sang thang tốc độ SAPI5 [-10, 10] theo đường cong logarit 3^(Rate/10),
+     * giữ mặc định tiếng Anh (không dịch nhịp).
      *
      * @param speechRate tốc độ đọc người dùng chọn
      * @return giá trị tốc độ nguyên nằm trong [-10, 10]
      */
     static int toSapiRate(double speechRate) {
+        return toSapiRate(speechRate, TargetLanguage.EN);
+    }
+
+    /**
+     * Chuyển đổi tốc độ đọc chuẩn hóa [0.5, 2.0] sang thang tốc độ SAPI5 [-10, 10] theo đường cong logarit 3^(Rate/10),
+     * hiệu chỉnh riêng cho tiếng Nhật (-2 bậc) để nhịp đọc Haruka/Ayumi rõ ràng, tự nhiên hơn cho người học.
+     *
+     * @param speechRate tốc độ đọc người dùng chọn
+     * @param language ngôn ngữ mục tiêu (JA hoặc EN)
+     * @return giá trị tốc độ nguyên nằm trong [-10, 10]
+     */
+    static int toSapiRate(double speechRate, TargetLanguage language) {
+        int offset = language == TargetLanguage.JA ? -2 : 0;
         if (!Double.isFinite(speechRate)) {
-            return 0;
+            return offset;
         }
-        return (int) Math.max(-10, Math.min(10, Math.round((speechRate - 1.0) * 6.0)));
+        double clamped = Math.max(0.5, Math.min(2.0, speechRate));
+        int baseStep = (int) Math.round(10.0 * Math.log(clamped) / Math.log(3.0));
+        return Math.max(-10, Math.min(10, baseStep + offset));
+    }
+
+    /**
+     * Xây dựng khung lệnh SYNTH 6 trường thuần ASCII gồm tốc độ SAPI, ngôn ngữ, giọng đọc, SSML và văn bản dự phòng.
+     *
+     * @param sapiRate tốc độ đọc SAPI trong khoảng [-10, 10]
+     * @param languageCode mã ngôn ngữ đích ("ja", "en" hoặc rỗng)
+     * @param preferredVoice tên giọng đọc ưu tiên (có thể null hoặc rỗng)
+     * @param ssml tài liệu SSML 1.0 đã dựng sẵn
+     * @param plainText văn bản thuần dự phòng khi SpeakSsml thất bại
+     * @return dòng lệnh khung giao thức hoàn chỉnh (không chứa ký tự xuống dòng)
+     */
+    static String buildSynthCommand(
+            int sapiRate,
+            String languageCode,
+            String preferredVoice,
+            String ssml,
+            String plainText
+    ) {
+        Objects.requireNonNull(ssml, "ssml must not be null");
+        Objects.requireNonNull(plainText, "plainText must not be null");
+        int clampedRate = Math.max(-10, Math.min(10, sapiRate));
+        String safeLang = sanitizeAsciiToken(languageCode);
+        String encodedVoice = (preferredVoice == null || preferredVoice.isBlank())
+                ? EMPTY_FIELD_TOKEN
+                : encodeBase64Utf8(preferredVoice.trim());
+        String encodedSsml = encodeBase64Utf8(ssml);
+        String encodedPlain = encodeBase64Utf8(plainText);
+        return SYNTH_COMMAND_PREFIX + clampedRate + " " + safeLang + " " + encodedVoice
+                + " " + encodedSsml + " " + encodedPlain;
     }
 
     /**
@@ -485,6 +772,13 @@ public class WindowsPersistentTtsWorker implements AutoCloseable {
             return new WorkerSpeakResult(Status.CLOSED, "Worker is closed");
         }
         return new WorkerSpeakResult(Status.CANCELLED, "");
+    }
+
+    private WorkerSynthResult cancelledOrClosedSynthResult() {
+        if (closed.get()) {
+            return new WorkerSynthResult(Status.CLOSED, null, "Worker is closed");
+        }
+        return new WorkerSynthResult(Status.CANCELLED, null, "");
     }
 
     private void shutdownSessionGracefully(WorkerSession session) {
@@ -584,6 +878,33 @@ public class WindowsPersistentTtsWorker implements AutoCloseable {
     }
 
     /**
+     * Kết quả có cấu trúc trả về từ WindowsPersistentTtsWorker cho lệnh tổng hợp WAV nền (SYNTH).
+     *
+     * @param status trạng thái thực thi của worker
+     * @param wavBytes mảng byte WAV đã tổng hợp (null khi không thành công)
+     * @param detailMessage thông tin chẩn đoán bổ sung nếu có lỗi
+     */
+    public record WorkerSynthResult(Status status, byte[] wavBytes, String detailMessage) {
+
+        public WorkerSynthResult {
+            Objects.requireNonNull(status, "status must not be null");
+            detailMessage = detailMessage == null ? "" : detailMessage;
+        }
+
+        public boolean isSuccess() {
+            return status == Status.SUCCEEDED;
+        }
+
+        public boolean isCancelled() {
+            return status == Status.CANCELLED || status == Status.CLOSED;
+        }
+
+        public boolean shouldFallbackToOneShot() {
+            return status == Status.WORKER_UNAVAILABLE;
+        }
+    }
+
+    /**
      * Lớp truyền tải đầu vào/đầu ra cho tiến trình worker nền, cho phép tiêm bản giả đa nền tảng khi kiểm thử.
      */
     interface WorkerTransport {
@@ -637,7 +958,10 @@ public class WindowsPersistentTtsWorker implements AutoCloseable {
         ABORTED
     }
 
-    private record ResponseOutcome(ResponseType type, String message) {
+    private record ResponseOutcome(ResponseType type, String message, byte[] wavBytes) {
+        private ResponseOutcome(ResponseType type, String message) {
+            this(type, message, null);
+        }
     }
 
     private record StartSessionResult(boolean succeeded, boolean cancelled, WorkerSession session, String errorMessage) {
@@ -655,13 +979,22 @@ public class WindowsPersistentTtsWorker implements AutoCloseable {
     }
 
     private static final class ActiveOperation {
+        private final boolean cancellableByStop;
         private final AtomicBoolean cancelled = new AtomicBoolean(false);
         private final AtomicReference<WorkerSession> sessionRef = new AtomicReference<>();
+
+        private ActiveOperation(boolean cancellableByStop) {
+            this.cancellableByStop = cancellableByStop;
+        }
+
+        boolean isCancellableByStop() {
+            return cancellableByStop;
+        }
 
         void bindSession(WorkerSession session) {
             sessionRef.set(session);
             if (cancelled.get() && session != null) {
-                // Đảm bảo ngắt ngay cả khi stop() vừa gọi trong tích tắc trước khi gán phiên
+                // Đảm bảo ngắt ngay cả khi stop() hoặc close() vừa gọi trong tích tắc trước khi gán phiên
                 session.forceAbort();
             }
         }
@@ -837,6 +1170,57 @@ public class WindowsPersistentTtsWorker implements AutoCloseable {
                 }
                 return new ResponseOutcome(
                         ResponseType.CRASHED, "Malformed response from Windows TTS worker: " + cleaned);
+            }
+        }
+
+        ResponseOutcome awaitSynthResponse(Duration timeout, ActiveOperation operation) {
+            long deadlineNanos = System.nanoTime() + timeout.toNanos();
+            while (true) {
+                if (operation.isCancelled() || aborted.get()) {
+                    return new ResponseOutcome(ResponseType.ABORTED, "");
+                }
+                long remainingNanos = deadlineNanos - System.nanoTime();
+                if (remainingNanos <= 0L) {
+                    return new ResponseOutcome(ResponseType.TIMED_OUT, "Windows TTS worker timed out");
+                }
+                LineEvent event = pollLine(remainingNanos);
+                if (event == null) {
+                    return new ResponseOutcome(ResponseType.TIMED_OUT, "Windows TTS worker timed out");
+                }
+                if (event.type() == LineEventType.ABORTED) {
+                    return new ResponseOutcome(ResponseType.ABORTED, "");
+                }
+                if (event.type() == LineEventType.EOF) {
+                    return new ResponseOutcome(
+                            ResponseType.CRASHED,
+                            event.payload().isEmpty() ? "Windows TTS worker terminated unexpectedly" : event.payload());
+                }
+                String cleaned = stripLeadingBom(event.payload()).trim();
+                if (cleaned.isEmpty()) {
+                    continue;
+                }
+                if (cleaned.startsWith(WAV_PREFIX + " ")) {
+                    String payload = cleaned.substring(WAV_PREFIX.length() + 1).trim();
+                    try {
+                        byte[] wavBytes = Base64.getDecoder().decode(payload);
+                        if (wavBytes.length == 0) {
+                            return new ResponseOutcome(ResponseType.ERROR, "Empty WAV payload from Windows TTS worker");
+                        }
+                        return new ResponseOutcome(ResponseType.OK, "", wavBytes);
+                    } catch (IllegalArgumentException invalidBase64) {
+                        return new ResponseOutcome(ResponseType.ERROR, "Invalid WAV Base64 payload");
+                    }
+                }
+                if (ERR_PREFIX.equals(cleaned)) {
+                    return new ResponseOutcome(ResponseType.ERROR, "Speech synthesis failed");
+                }
+                if (cleaned.startsWith(ERR_PREFIX + " ")) {
+                    String decoded = decodeBase64Utf8(cleaned.substring(ERR_PREFIX.length() + 1));
+                    return new ResponseOutcome(
+                            ResponseType.ERROR, decoded.isEmpty() ? "Speech synthesis failed" : decoded);
+                }
+                return new ResponseOutcome(
+                        ResponseType.CRASHED, "Malformed SYNTH response from Windows TTS worker: " + cleaned);
             }
         }
 

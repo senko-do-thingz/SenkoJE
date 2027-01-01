@@ -8,7 +8,11 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicLong;
 
 /**
  * Nhà cung cấp TTS sử dụng bộ tổng hợp giọng nói sẵn có của hệ điều hành thông qua ProcessBuilder:
@@ -47,18 +51,31 @@ public class SystemTtsProvider implements TtsService {
                     + "  } | Select-Object -First 1; "
                     + "  if ($null -ne $match) { $s.SelectVoice($match.VoiceInfo.Name) } "
                     + "}; "
-                    + "$s.Speak($env:SENKOJE_TTS_TEXT)";
+                    + "if (-not [string]::IsNullOrWhiteSpace($env:SENKOJE_TTS_SSML)) { "
+                    + "  try { $s.SpeakSsml($env:SENKOJE_TTS_SSML) } catch { $s.Speak($env:SENKOJE_TTS_TEXT) } "
+                    + "} else { "
+                    + "  $s.Speak($env:SENKOJE_TTS_TEXT) "
+                    + "}";
 
     private final OsFamily osFamily;
     private final ProcessRunner processRunner;
     // Worker PowerShell tái sử dụng riêng cho Windows (luôn là null trên macOS, Linux hoặc chế độ test ProcessRunner)
     private final WindowsPersistentTtsWorker windowsWorker;
+    // Trình phát WAV trong bộ nhớ riêng cho Windows khi dùng luồng tổng hợp nền + bộ nhớ đệm LRU
+    private final WaveAudioPlayer waveAudioPlayer;
     // Bộ nhớ đệm an toàn đa luồng lưu danh sách giọng đọc theo từng ngôn ngữ để tránh gọi PowerShell lặp lại
     private final Map<TargetLanguage, List<TtsVoice>> voiceCache = new ConcurrentHashMap<>();
+    // Bộ nhớ đệm LRU lưu WAV đã tổng hợp sẵn cho phát tức thì khi trúng đệm
+    private final TtsAudioCache audioCache = new TtsAudioCache();
+    // Khử trùng lặp các lượt tổng hợp WAV song song cho cùng một khóa (ví dụ: prefetch trùng lúc bấm Nghe)
+    private final ConcurrentHashMap<TtsAudioCache.CacheKey, CompletableFuture<SynthOutcome>> inFlightSyntheses =
+            new ConcurrentHashMap<>();
+    private final AtomicLong playbackSequence = new AtomicLong(0L);
+    private final AtomicBoolean directWindowsSpeakActive = new AtomicBoolean(false);
 
     /**
-     * Khởi tạo nhà cung cấp SystemTtsProvider với hệ điều hành hiện tại, DefaultProcessRunner
-     * và worker nền Windows khởi tạo lười khi chạy trên Windows.
+     * Khởi tạo nhà cung cấp SystemTtsProvider với hệ điều hành hiện tại, DefaultProcessRunner,
+     * worker nền Windows khởi tạo lười và trình phát WAV trong bộ nhớ khi chạy trên Windows.
      */
     public SystemTtsProvider() {
         this(
@@ -66,6 +83,9 @@ public class SystemTtsProvider implements TtsService {
                 new DefaultProcessRunner(),
                 detectOsFamily(System.getProperty("os.name", "")) == OsFamily.WINDOWS
                         ? new WindowsPersistentTtsWorker()
+                        : null,
+                detectOsFamily(System.getProperty("os.name", "")) == OsFamily.WINDOWS
+                        ? new JavaxSoundWavePlayer()
                         : null
         );
     }
@@ -77,7 +97,7 @@ public class SystemTtsProvider implements TtsService {
      * @param processRunner bộ thực thi tiến trình
      */
     public SystemTtsProvider(String osName, ProcessRunner processRunner) {
-        this(osName, processRunner, null);
+        this(osName, processRunner, null, null);
     }
 
     /**
@@ -89,9 +109,28 @@ public class SystemTtsProvider implements TtsService {
      * @param windowsWorker worker PowerShell nền cho Windows (có thể null)
      */
     SystemTtsProvider(String osName, ProcessRunner processRunner, WindowsPersistentTtsWorker windowsWorker) {
+        this(osName, processRunner, windowsWorker, null);
+    }
+
+    /**
+     * Khởi tạo nhà cung cấp SystemTtsProvider đầy đủ với worker nền và trình phát WAV tiêm vào phục vụ kiểm thử.
+     * Cả worker nền và trình phát WAV chỉ được kích hoạt trên Windows.
+     *
+     * @param osName tên hệ điều hành
+     * @param processRunner bộ thực thi tiến trình cho lệnh thăm dò và dự phòng chạy một lần
+     * @param windowsWorker worker PowerShell nền cho Windows (có thể null)
+     * @param waveAudioPlayer trình phát WAV trong bộ nhớ cho Windows (có thể null để phát trực tiếp qua worker)
+     */
+    SystemTtsProvider(
+            String osName,
+            ProcessRunner processRunner,
+            WindowsPersistentTtsWorker windowsWorker,
+            WaveAudioPlayer waveAudioPlayer
+    ) {
         this.osFamily = detectOsFamily(osName);
         this.processRunner = Objects.requireNonNull(processRunner, "processRunner must not be null");
         this.windowsWorker = this.osFamily == OsFamily.WINDOWS ? windowsWorker : null;
+        this.waveAudioPlayer = this.osFamily == OsFamily.WINDOWS ? waveAudioPlayer : null;
     }
 
     @Override
@@ -119,9 +158,34 @@ public class SystemTtsProvider implements TtsService {
     @Override
     public void invalidateVoiceCache() {
         voiceCache.clear();
+        audioCache.clear();
         if (windowsWorker != null) {
             // Làm mới worker nền để nhận các giọng đọc Windows vừa được người dùng cài đặt thêm
             windowsWorker.reset();
+        }
+    }
+
+    /**
+     * Khởi động sẵn worker TTS nền trên Windows để giảm tối đa độ trễ ở lượt phát âm đầu tiên.
+     */
+    public void warmUp() {
+        if (osFamily == OsFamily.WINDOWS && windowsWorker != null) {
+            windowsWorker.warmUp();
+        }
+    }
+
+    /**
+     * Tổng hợp âm thầm dữ liệu WAV của một mục trọng tâm vào bộ nhớ đệm LRU trên Windows
+     * mà không phát ra loa, giúp bấm Nghe phản hồi gần như tức thì.
+     *
+     * @param request yêu cầu cần tổng hợp trước
+     */
+    public void prefetch(TtsPlaybackRequest request) {
+        if (request == null || request.text().isBlank()) {
+            return;
+        }
+        if (osFamily == OsFamily.WINDOWS && windowsWorker != null && waveAudioPlayer != null) {
+            getOrSynthesizeWindowsWav(request);
         }
     }
 
@@ -141,14 +205,12 @@ public class SystemTtsProvider implements TtsService {
             return new TtsPlaybackResult(false, PROVIDER_ID, "tts.status.emptyText", "");
         }
 
-        // Hủy âm thanh đang phát dở trước khi phát đoạn mới
-        processRunner.cancelActive();
-        if (windowsWorker != null) {
-            windowsWorker.stop();
-        }
+        // Tăng số thứ tự phát để vô hiệu hóa các lượt đang chờ trước đó và chỉ dừng âm thanh đang phát
+        long mySeq = playbackSequence.incrementAndGet();
+        stopActiveAudioOnly();
 
         return switch (osFamily) {
-            case WINDOWS -> speakWindows(request);
+            case WINDOWS -> speakWindows(request, mySeq);
             case MACOS -> speakMac(request);
             case LINUX -> speakLinux(request);
             case OTHER -> new TtsPlaybackResult(
@@ -158,17 +220,31 @@ public class SystemTtsProvider implements TtsService {
 
     @Override
     public void stop() {
-        processRunner.cancelActive();
-        if (windowsWorker != null) {
-            windowsWorker.stop();
-        }
+        playbackSequence.incrementAndGet();
+        stopActiveAudioOnly();
     }
 
     @Override
     public void close() {
+        playbackSequence.incrementAndGet();
+        if (waveAudioPlayer != null) {
+            waveAudioPlayer.stop();
+        }
+        audioCache.clear();
         processRunner.cancelActive();
         if (windowsWorker != null) {
             windowsWorker.close();
+        }
+    }
+
+    private void stopActiveAudioOnly() {
+        if (waveAudioPlayer != null) {
+            waveAudioPlayer.stop();
+        }
+        processRunner.cancelActive();
+        // Chỉ dừng worker nền khi đang phát trực tiếp bằng SPEAK để không làm chết tiến trình PowerShell ấm
+        if (windowsWorker != null && (waveAudioPlayer == null || directWindowsSpeakActive.get())) {
+            windowsWorker.stop();
         }
     }
 
@@ -286,21 +362,126 @@ public class SystemTtsProvider implements TtsService {
         return List.copyOf(voices);
     }
 
-    private TtsPlaybackResult speakWindows(TtsPlaybackRequest request) {
-        if (windowsWorker != null) {
-            WindowsPersistentTtsWorker.WorkerSpeakResult workerResult = windowsWorker.speak(request, SPEAK_TIMEOUT);
-            if (!workerResult.shouldFallbackToOneShot()) {
-                return toPlaybackResult(workerResult);
+    private TtsPlaybackResult speakWindows(TtsPlaybackRequest request, long mySeq) {
+        if (windowsWorker != null && waveAudioPlayer != null) {
+            SynthOutcome synth = getOrSynthesizeWindowsWav(request);
+            if (mySeq != playbackSequence.get()) {
+                return cancelledResult();
             }
-            // Dự phòng trong suốt sang lệnh PowerShell chạy một lần nếu worker nền không thể khởi động hoặc phục hồi
+            return switch (synth.status()) {
+                case SUCCEEDED -> {
+                    WaveAudioPlayer.WavePlayResult playResult = waveAudioPlayer.play(synth.wavBytes());
+                    yield switch (playResult.outcome()) {
+                        case PLAYED -> new TtsPlaybackResult(true, PROVIDER_ID, "tts.status.played", "", false);
+                        case CANCELLED -> cancelledResult();
+                        case AUDIO_DEVICE_UNAVAILABLE -> speakWindowsDirect(request, mySeq);
+                        case FAILED -> new TtsPlaybackResult(
+                                false, PROVIDER_ID, "tts.status.failed", playResult.detailMessage(), false);
+                    };
+                }
+                case WORKER_UNAVAILABLE -> speakWindowsOneShot(request);
+                case CANCELLED, CLOSED -> cancelledResult();
+                case TIMED_OUT -> new TtsPlaybackResult(
+                        false, PROVIDER_ID, "tts.status.timeout", synth.detailMessage(), false);
+                case SYNTHESIS_ERROR -> new TtsPlaybackResult(
+                        false, PROVIDER_ID, "tts.status.failed", synth.detailMessage(), false);
+            };
+        }
+        if (windowsWorker != null) {
+            return speakWindowsDirect(request, mySeq);
         }
         return speakWindowsOneShot(request);
     }
 
+    private TtsPlaybackResult speakWindowsDirect(TtsPlaybackRequest request, long mySeq) {
+        if (mySeq != playbackSequence.get()) {
+            return cancelledResult();
+        }
+        directWindowsSpeakActive.set(true);
+        try {
+            WindowsPersistentTtsWorker.WorkerSpeakResult workerResult = windowsWorker.speak(request, SPEAK_TIMEOUT);
+            if (!workerResult.shouldFallbackToOneShot()) {
+                return toPlaybackResult(workerResult);
+            }
+        } finally {
+            directWindowsSpeakActive.set(false);
+        }
+        // Dự phòng trong suốt sang lệnh PowerShell chạy một lần nếu worker nền không thể khởi động hoặc phục hồi
+        return speakWindowsOneShot(request);
+    }
+
+    private SynthOutcome getOrSynthesizeWindowsWav(TtsPlaybackRequest request) {
+        int effectiveRate = WindowsPersistentTtsWorker.toSapiRate(request.speechRate(), request.language());
+        TtsAudioCache.CacheKey key = new TtsAudioCache.CacheKey(
+                request.text(),
+                request.language(),
+                request.preferredVoice(),
+                effectiveRate
+        );
+        byte[] cached = audioCache.get(key);
+        if (cached != null) {
+            return SynthOutcome.succeeded(cached);
+        }
+
+        CompletableFuture<SynthOutcome> newFuture = new CompletableFuture<>();
+        CompletableFuture<SynthOutcome> existing = inFlightSyntheses.putIfAbsent(key, newFuture);
+        if (existing != null) {
+            try {
+                return existing.get();
+            } catch (InterruptedException interrupted) {
+                Thread.currentThread().interrupt();
+                return new SynthOutcome(WindowsPersistentTtsWorker.Status.CANCELLED, null, "");
+            } catch (ExecutionException executionException) {
+                Throwable cause = executionException.getCause();
+                return new SynthOutcome(
+                        WindowsPersistentTtsWorker.Status.SYNTHESIS_ERROR,
+                        null,
+                        cause == null ? "Speech synthesis failed" : cause.getMessage()
+                );
+            }
+        }
+
+        try {
+            byte[] cachedAfterLock = audioCache.get(key);
+            if (cachedAfterLock != null) {
+                SynthOutcome hit = SynthOutcome.succeeded(cachedAfterLock);
+                newFuture.complete(hit);
+                return hit;
+            }
+            WindowsPersistentTtsWorker.WorkerSynthResult synthResult =
+                    windowsWorker.synthesizeWav(request, SPEAK_TIMEOUT);
+            SynthOutcome outcome = new SynthOutcome(
+                    synthResult.status(),
+                    synthResult.wavBytes(),
+                    synthResult.detailMessage()
+            );
+            if (synthResult.isSuccess() && synthResult.wavBytes() != null && synthResult.wavBytes().length > 0) {
+                audioCache.put(key, synthResult.wavBytes());
+            }
+            newFuture.complete(outcome);
+            return outcome;
+        } catch (RuntimeException exception) {
+            SynthOutcome failed = new SynthOutcome(
+                    WindowsPersistentTtsWorker.Status.SYNTHESIS_ERROR,
+                    null,
+                    exception.getMessage() == null ? "Speech synthesis failed" : exception.getMessage()
+            );
+            newFuture.complete(failed);
+            return failed;
+        } finally {
+            inFlightSyntheses.remove(key, newFuture);
+        }
+    }
+
+    private TtsPlaybackResult cancelledResult() {
+        return new TtsPlaybackResult(false, PROVIDER_ID, "tts.status.cancelled", "", true);
+    }
+
     private TtsPlaybackResult speakWindowsOneShot(TtsPlaybackRequest request) {
-        int sapiRate = WindowsPersistentTtsWorker.toSapiRate(request.speechRate());
+        int sapiRate = WindowsPersistentTtsWorker.toSapiRate(request.speechRate(), request.language());
         Map<String, String> env = new HashMap<>();
         env.put("SENKOJE_TTS_TEXT", request.text());
+        env.put("SENKOJE_TTS_SSML", TtsSsmlBuilder.buildSsml(request.text(), request.language()));
         env.put("SENKOJE_TTS_VOICE", request.preferredVoice());
         env.put("SENKOJE_TTS_RATE", Integer.toString(sapiRate));
         env.put("SENKOJE_TTS_LANG", request.language() == TargetLanguage.JA ? "ja" : "en");
@@ -314,7 +495,8 @@ public class SystemTtsProvider implements TtsService {
     }
 
     private TtsPlaybackResult speakMac(TtsPlaybackRequest request) {
-        int wordsPerMinute = (int) Math.max(90, Math.min(360, Math.round(180.0 * request.speechRate())));
+        double baseWpm = request.language() == TargetLanguage.JA ? 150.0 : 180.0;
+        int wordsPerMinute = (int) Math.max(75, Math.min(360, Math.round(baseWpm * request.speechRate())));
         List<String> command = new ArrayList<>();
         command.add("say");
         command.add("-r");
@@ -331,7 +513,8 @@ public class SystemTtsProvider implements TtsService {
     }
 
     private TtsPlaybackResult speakLinux(TtsPlaybackRequest request) {
-        int wordsPerMinute = (int) Math.max(80, Math.min(350, Math.round(170.0 * request.speechRate())));
+        double baseWpm = request.language() == TargetLanguage.JA ? 145.0 : 170.0;
+        int wordsPerMinute = (int) Math.max(75, Math.min(350, Math.round(baseWpm * request.speechRate())));
         String defaultVoice = request.language() == TargetLanguage.JA ? "ja" : "en";
         String voice = request.preferredVoice().isBlank() ? defaultVoice : request.preferredVoice();
 
@@ -406,6 +589,16 @@ public class SystemTtsProvider implements TtsService {
             return OsFamily.LINUX;
         }
         return OsFamily.OTHER;
+    }
+
+    private record SynthOutcome(
+            WindowsPersistentTtsWorker.Status status,
+            byte[] wavBytes,
+            String detailMessage
+    ) {
+        private static SynthOutcome succeeded(byte[] wavBytes) {
+            return new SynthOutcome(WindowsPersistentTtsWorker.Status.SUCCEEDED, wavBytes, "");
+        }
     }
 
     private enum OsFamily {

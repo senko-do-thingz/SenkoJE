@@ -2531,6 +2531,18 @@
     -fx-padding: 3 10 3 10;
 }
 
+.library-generator-supported-badge {
+    -fx-background-color: rgba(16, 185, 129, 0.16);
+    -fx-text-fill: #6EE7B7;
+    -fx-border-color: rgba(110, 231, 183, 0.30);
+    -fx-border-width: 1;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: 700;
+    -fx-padding: 2 7 2 7;
+}
+
 .dictionary-pos-badge {
     -fx-background-color: #2A2146;
     -fx-text-fill: #C4B5FD;

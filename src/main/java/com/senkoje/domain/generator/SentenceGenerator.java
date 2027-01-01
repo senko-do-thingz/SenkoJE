@@ -96,6 +96,15 @@ public class SentenceGenerator {
     }
 
     /**
+     * Trả về tập hợp bất biến toàn bộ mã điểm ngữ pháp được bộ máy sinh câu này hỗ trợ.
+     *
+     * @return tập bất biến các mã điểm ngữ pháp có ít nhất một mẫu câu
+     */
+    public Set<String> supportedGrammarPointIds() {
+        return Set.copyOf(templatesByGrammarPoint.keySet());
+    }
+
+    /**
      * Tính cấp độ từ vựng thấp nhất mà tại đó có ít nhất một mẫu câu của điểm ngữ pháp
      * thỏa mãn được toàn bộ các ô bắt buộc (bao gồm cặp neo - phụ thuộc khung ngữ nghĩa).
      *

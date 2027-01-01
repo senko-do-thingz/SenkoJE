@@ -140,6 +140,8 @@ public class CurriculumLibraryController implements RefreshableView {
 
     private boolean updatingSelectors;
     private boolean updatingGeneratorSelectors;
+    private Map<String, Integer> grammarLevelCounts = Map.of();
+    private Set<String> generatorSupportedGrammarIds = Set.of();
     private GrammarPoint selectedGrammarPoint;
     private FuriganaView grammarGeneratorFuriganaView;
     private TtsSpeedDropdownButton grammarGeneratorTtsSpeedButton;
@@ -170,6 +172,13 @@ public class CurriculumLibraryController implements RefreshableView {
     private boolean packStatusError;
 
     private record PackDeckProgress(int totalCards, int studiedCards, boolean hasStudyTracking) {
+    }
+
+    private record LoadedGrammarPayload(
+            List<GrammarPoint> points,
+            Map<String, Integer> levelCounts,
+            Set<String> generatorSupportedIds
+    ) {
     }
 
     private record LoadedPacksPayload(
@@ -723,6 +732,9 @@ public class CurriculumLibraryController implements RefreshableView {
      */
     public void setSentenceGeneratorService(SentenceGeneratorService sentenceGeneratorService) {
         this.sentenceGeneratorService = sentenceGeneratorService;
+        if (grammarListView != null) {
+            loadGrammarPointsAsync();
+        }
         if (grammarGeneratorSectionBox != null) {
             if (selectedGrammarPoint != null) {
                 refreshGrammarGeneratorForSelection(selectedGrammarPoint);
@@ -1159,7 +1171,9 @@ public class CurriculumLibraryController implements RefreshableView {
         grammarLanguageComboBox.getItems().setAll(TargetLanguage.JA, TargetLanguage.EN);
         grammarLanguageComboBox.setValue(TargetLanguage.JA);
 
-        grammarLevelComboBox.setConverter(createLevelConverter());
+        grammarLevelComboBox.setConverter(createGrammarLevelConverter());
+        grammarLevelComboBox.setCellFactory(listView -> createGrammarLevelCell());
+        grammarLevelComboBox.setButtonCell(createGrammarLevelCell());
         grammarLevelComboBox.getItems().setAll(JA_LEVELS);
         grammarLevelComboBox.setValue(LEVEL_ALL);
 
@@ -1169,9 +1183,12 @@ public class CurriculumLibraryController implements RefreshableView {
             }
             updatingSelectors = true;
             try {
+                grammarLevelCounts = Map.of();
+                generatorSupportedGrammarIds = Set.of();
                 List<String> levels = newLang == TargetLanguage.JA ? JA_LEVELS : EN_LEVELS;
                 grammarLevelComboBox.getItems().setAll(levels);
                 grammarLevelComboBox.setValue(LEVEL_ALL);
+                refreshGrammarLevelComboBoxRendering();
             } finally {
                 updatingSelectors = false;
             }
@@ -1220,7 +1237,17 @@ public class CurriculumLibraryController implements RefreshableView {
                 levelBadge.getStyleClass().add("dictionary-level-badge");
                 levelBadge.setMinWidth(Region.USE_PREF_SIZE);
                 levelBadge.setMinHeight(Region.USE_PREF_SIZE);
-                topRow.getChildren().addAll(title, levelBadge);
+                if (generatorSupportedGrammarIds.contains(item.id())) {
+                    Label generatorBadge = new Label(localizationManager.get("library.grammar.badge.generator"));
+                    generatorBadge.getStyleClass().add("library-generator-supported-badge");
+                    generatorBadge.setMinWidth(Region.USE_PREF_SIZE);
+                    generatorBadge.setMinHeight(Region.USE_PREF_SIZE);
+                    generatorBadge.setTooltip(new Tooltip(
+                            localizationManager.get("library.grammar.badge.generatorTooltip")));
+                    topRow.getChildren().addAll(title, generatorBadge, levelBadge);
+                } else {
+                    topRow.getChildren().addAll(title, levelBadge);
+                }
 
                 Label pattern = new Label(item.pattern());
                 pattern.getStyleClass().add("dictionary-cell-reading");
@@ -2471,14 +2498,27 @@ public class CurriculumLibraryController implements RefreshableView {
         String query = grammarSearchField.getText();
         long requestId = grammarLoadSequence.incrementAndGet();
 
-        // Nạp và lọc tập dữ liệu ngữ pháp JSON trên luồng nền để không chặn luồng JavaFX
+        // Nạp tập dữ liệu ngữ pháp, số lượng theo trình độ và tập hỗ trợ sinh câu ngoài luồng JavaFX
         backgroundTaskExecutor.runAsync(
-                () -> curriculumLibraryService.listGrammarPoints(language, levelFilter, query),
-                points -> {
+                () -> {
+                    List<GrammarPoint> points = curriculumLibraryService.listGrammarPoints(language, levelFilter, query);
+                    Map<String, Integer> levelCounts = curriculumLibraryService.countGrammarPointsByLevel(language);
+                    Set<String> supportedIds = sentenceGeneratorService != null
+                            ? sentenceGeneratorService.supportedGrammarPointIds(language)
+                            : Set.of();
+                    return new LoadedGrammarPayload(points, levelCounts, supportedIds);
+                },
+                payload -> {
                     if (requestId != grammarLoadSequence.get()) {
                         return;
                     }
+                    grammarLevelCounts = payload.levelCounts();
+                    generatorSupportedGrammarIds = payload.generatorSupportedIds();
+                    refreshGrammarLevelComboBoxRendering();
+
+                    List<GrammarPoint> points = payload.points();
                     grammarListView.getItems().setAll(points);
+                    grammarListView.refresh();
                     grammarCountLabel.setText(localizationManager.get("library.grammar.count", points.size()));
                     updateGrammarListPlaceholder();
 
@@ -2493,6 +2533,9 @@ public class CurriculumLibraryController implements RefreshableView {
                 },
                 error -> {
                     if (requestId == grammarLoadSequence.get()) {
+                        grammarLevelCounts = Map.of();
+                        generatorSupportedGrammarIds = Set.of();
+                        refreshGrammarLevelComboBoxRendering();
                         grammarListView.getItems().clear();
                         grammarCountLabel.setText(localizationManager.get("library.grammar.count", 0));
                         selectedGrammarPoint = null;
@@ -3266,6 +3309,7 @@ public class CurriculumLibraryController implements RefreshableView {
 
         updateGrammarSearchPrompt();
         updateGrammarListPlaceholder();
+        refreshGrammarLevelComboBoxRendering();
         grammarCountLabel.setText(localizationManager.get("library.grammar.count", grammarListView.getItems().size()));
         grammarListView.refresh();
         if (selectedGrammarPoint != null) {
@@ -3322,6 +3366,73 @@ public class CurriculumLibraryController implements RefreshableView {
         packsStatusLabel.getStyleClass().remove("dictionary-status-error");
         if (isError) {
             packsStatusLabel.getStyleClass().add("dictionary-status-error");
+        }
+    }
+
+    private String formatGrammarLevelLabel(String code) {
+        if (code == null || LEVEL_ALL.equals(code)) {
+            int total = 0;
+            for (Integer count : grammarLevelCounts.values()) {
+                if (count != null) {
+                    total += count;
+                }
+            }
+            String allLabel = localizationManager.get("common.all");
+            if (total > 0) {
+                return localizationManager.get("library.grammar.levelWithCount", allLabel, total);
+            }
+            return allLabel;
+        }
+        Integer count = grammarLevelCounts.get(code);
+        if (count != null) {
+            return localizationManager.get("library.grammar.levelWithCount", code, count);
+        }
+        return code;
+    }
+
+    private ListCell<String> createGrammarLevelCell() {
+        return new ListCell<>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null : formatGrammarLevelLabel(item));
+            }
+        };
+    }
+
+    private StringConverter<String> createGrammarLevelConverter() {
+        return new StringConverter<>() {
+            @Override
+            public String toString(String code) {
+                return formatGrammarLevelLabel(code);
+            }
+
+            @Override
+            public String fromString(String value) {
+                return LEVEL_ALL;
+            }
+        };
+    }
+
+    // Làm mới nhãn hiển thị (kèm số lượng từng trình độ) trên hộp chọn trình độ mà không kích hoạt nạp lại bất đồng bộ
+    private void refreshGrammarLevelComboBoxRendering() {
+        if (grammarLevelComboBox == null) {
+            return;
+        }
+        boolean previousUpdating = updatingSelectors;
+        updatingSelectors = true;
+        try {
+            String selected = grammarLevelComboBox.getValue();
+            grammarLevelComboBox.setCellFactory(listView -> createGrammarLevelCell());
+            ListCell<String> buttonCell = createGrammarLevelCell();
+            grammarLevelComboBox.setButtonCell(buttonCell);
+            grammarLevelComboBox.setValue(null);
+            grammarLevelComboBox.setValue(selected);
+            if (selected != null) {
+                buttonCell.setText(formatGrammarLevelLabel(selected));
+            }
+        } finally {
+            updatingSelectors = previousUpdating;
         }
     }
 

@@ -1,0 +1,1333 @@
+{
+  "version": "1.0.0",
+  "language": "EN",
+  "templates": [
+    {
+      "id": "en_b1_ppc_p1",
+      "grammar_point_id": "en_b1_present_perfect_continuous",
+      "min_vocab_level": "A2",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "HAVE", "pos": "auxiliary", "required_tags": ["aux_have"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " been " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["trans_bare"], "requires_frame_role": "obj_bare", "english_form": "PRESENT_PARTICIPLE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_bare" },
+        { "type": "literal", "text": " all afternoon." }
+      ],
+      "translation_vi": "{SUBJ} đã và đang {VERB} {OBJ} suốt cả buổi chiều.",
+      "translation_en": "{SUBJ} {HAVE} been {VERB} {OBJ} all afternoon."
+    },
+    {
+      "id": "en_b1_ppc_p2",
+      "grammar_point_id": "en_b1_present_perfect_continuous",
+      "min_vocab_level": "A2",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "HAVE", "pos": "auxiliary", "required_tags": ["aux_have"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " been " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["trans_bare"], "requires_frame_role": "obj_bare", "english_form": "PRESENT_PARTICIPLE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_bare" },
+        { "type": "literal", "text": " since early morning." }
+      ],
+      "translation_vi": "{SUBJ} đã liên tục {VERB} {OBJ} từ sáng sớm.",
+      "translation_en": "{SUBJ} {HAVE} been {VERB} {OBJ} since early morning."
+    },
+    {
+      "id": "en_b1_ppc_c3",
+      "grammar_point_id": "en_b1_present_perfect_continuous",
+      "min_vocab_level": "B1",
+      "sentence": "Our team has been refining the layout for nearly three weeks.",
+      "translation_vi": "Nhóm chúng tôi đã liên tục tinh chỉnh bố cục suốt gần ba tuần qua.",
+      "translation_en": "Our team has been refining the layout for nearly three weeks."
+    },
+    {
+      "id": "en_b1_ppc_c4",
+      "grammar_point_id": "en_b1_present_perfect_continuous",
+      "min_vocab_level": "B1",
+      "sentence": "It has been snowing steadily in the northern mountains since midnight.",
+      "translation_vi": "Tuyết đã rơi đều đặn ở vùng núi phía bắc từ nửa đêm đến giờ.",
+      "translation_en": "It has been snowing steadily in the northern mountains since midnight."
+    },
+    {
+      "id": "en_b1_ppc_c5",
+      "grammar_point_id": "en_b1_present_perfect_continuous",
+      "min_vocab_level": "B1",
+      "sentence": "Have you been practicing your pronunciation with the audio recordings?",
+      "translation_vi": "Gần đây bạn có luyện phát âm thường xuyên với các bản ghi âm không?",
+      "translation_en": "Have you been practicing your pronunciation with the audio recordings?"
+    },
+    {
+      "id": "en_b1_second_cond_c1",
+      "grammar_point_id": "en_b1_second_conditional",
+      "min_vocab_level": "A2",
+      "sentence": "If I had a larger balcony, I would grow fresh herbs.",
+      "translation_vi": "Nếu tôi có ban công rộng hơn, tôi sẽ trồng các loại rau thơm tươi.",
+      "translation_en": "If I had a larger balcony, I would grow fresh herbs."
+    },
+    {
+      "id": "en_b1_second_cond_c2",
+      "grammar_point_id": "en_b1_second_conditional",
+      "min_vocab_level": "A2",
+      "sentence": "If she lived closer to work, she would cycle there every morning.",
+      "translation_vi": "Nếu cô ấy sống gần chỗ làm hơn, cô ấy sẽ đạp xe đi làm mỗi sáng.",
+      "translation_en": "If she lived closer to work, she would cycle there every morning."
+    },
+    {
+      "id": "en_b1_second_cond_c3",
+      "grammar_point_id": "en_b1_second_conditional",
+      "min_vocab_level": "B1",
+      "sentence": "If I were in your position, I would negotiate a clearer timeline.",
+      "translation_vi": "Nếu tôi ở vị trí của bạn, tôi sẽ thương lượng một lộ trình rõ ràng hơn.",
+      "translation_en": "If I were in your position, I would negotiate a clearer timeline."
+    },
+    {
+      "id": "en_b1_second_cond_c4",
+      "grammar_point_id": "en_b1_second_conditional",
+      "min_vocab_level": "B1",
+      "sentence": "What would you build if you won a community design grant?",
+      "translation_vi": "Bạn sẽ xây dựng điều gì nếu giành được khoản tài trợ thiết kế cộng đồng?",
+      "translation_en": "What would you build if you won a community design grant?"
+    },
+    {
+      "id": "en_b1_second_cond_c5",
+      "grammar_point_id": "en_b1_second_conditional",
+      "min_vocab_level": "B1",
+      "sentence": "If this bridge were open to bicycles, the commute would be much quieter.",
+      "translation_vi": "Nếu cây cầu này mở cho xe đạp đi qua, chặng đường đi làm sẽ yên tĩnh hơn nhiều.",
+      "translation_en": "If this bridge were open to bicycles, the commute would be much quieter."
+    },
+    {
+      "id": "en_b1_passive_c1",
+      "grammar_point_id": "en_b1_passive_voice",
+      "min_vocab_level": "A2",
+      "sentence": "The city park is cleaned by volunteers every Sunday morning.",
+      "translation_vi": "Công viên thành phố được các tình nguyện viên dọn dẹp vào mỗi sáng Chủ nhật.",
+      "translation_en": "The city park is cleaned by volunteers every Sunday morning."
+    },
+    {
+      "id": "en_b1_passive_c2",
+      "grammar_point_id": "en_b1_passive_voice",
+      "min_vocab_level": "A2",
+      "sentence": "This wooden theater was built over eighty years ago.",
+      "translation_vi": "Nhà hát bằng gỗ này được xây dựng cách đây hơn tám mươi năm.",
+      "translation_en": "This wooden theater was built over eighty years ago."
+    },
+    {
+      "id": "en_b1_passive_c3",
+      "grammar_point_id": "en_b1_passive_voice",
+      "min_vocab_level": "B1",
+      "sentence": "Over two thousand handmade lanterns were displayed along the riverbank.",
+      "translation_vi": "Hơn hai nghìn chiếc đèn lồng thủ công đã được trưng bày dọc bờ sông.",
+      "translation_en": "Over two thousand handmade lanterns were displayed along the riverbank."
+    },
+    {
+      "id": "en_b1_passive_c4",
+      "grammar_point_id": "en_b1_passive_voice",
+      "min_vocab_level": "B1",
+      "sentence": "The scholarship results will be announced on the university website.",
+      "translation_vi": "Kết quả học bổng sẽ được công bố trên trang web của trường đại học.",
+      "translation_en": "The scholarship results will be announced on the university website."
+    },
+    {
+      "id": "en_b1_passive_c5",
+      "grammar_point_id": "en_b1_passive_voice",
+      "min_vocab_level": "B1",
+      "sentence": "All customer requests are reviewed carefully before any changes are made.",
+      "translation_vi": "Mọi yêu cầu của khách hàng đều được xem xét cẩn thận trước khi thực hiện thay đổi.",
+      "translation_en": "All customer requests are reviewed carefully before any changes are made."
+    },
+    {
+      "id": "en_b1_def_rel_c1",
+      "grammar_point_id": "en_b1_defining_relative_clauses",
+      "min_vocab_level": "A2",
+      "sentence": "The friend who lent me this dictionary lives near the river.",
+      "translation_vi": "Người bạn đã cho tôi mượn cuốn từ điển này sống gần con sông.",
+      "translation_en": "The friend who lent me this dictionary lives near the river."
+    },
+    {
+      "id": "en_b1_def_rel_c2",
+      "grammar_point_id": "en_b1_defining_relative_clauses",
+      "min_vocab_level": "A2",
+      "sentence": "I found a bakery that sells warm cinnamon rolls after noon.",
+      "translation_vi": "Tôi đã tìm thấy một tiệm bánh bán bánh cuộn quế nóng sau buổi trưa.",
+      "translation_en": "I found a bakery that sells warm cinnamon rolls after noon."
+    },
+    {
+      "id": "en_b1_def_rel_c3",
+      "grammar_point_id": "en_b1_defining_relative_clauses",
+      "min_vocab_level": "B1",
+      "sentence": "She is the architect whose design won the national library competition.",
+      "translation_vi": "Cô ấy là kiến trúc sư có bản thiết kế giành chiến thắng cuộc thi thư viện quốc gia.",
+      "translation_en": "She is the architect whose design won the national library competition."
+    },
+    {
+      "id": "en_b1_def_rel_c4",
+      "grammar_point_id": "en_b1_defining_relative_clauses",
+      "min_vocab_level": "B1",
+      "sentence": "The coastal village where my parents grew up has changed dramatically.",
+      "translation_vi": "Ngôi làng ven biển nơi bố mẹ tôi lớn lên đã thay đổi rất nhiều.",
+      "translation_en": "The coastal village where my parents grew up has changed dramatically."
+    },
+    {
+      "id": "en_b1_def_rel_c5",
+      "grammar_point_id": "en_b1_defining_relative_clauses",
+      "min_vocab_level": "B1",
+      "sentence": "The summary which you shared yesterday clarified every complicated step.",
+      "translation_vi": "Bản tóm tắt mà bạn chia sẻ hôm qua đã làm sáng tỏ mọi bước phức tạp.",
+      "translation_en": "The summary which you shared yesterday clarified every complicated step."
+    },
+    {
+      "id": "en_b1_used_to_p1",
+      "grammar_point_id": "en_b1_used_to",
+      "min_vocab_level": "A2",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " used to " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["trans_bare"], "requires_frame_role": "obj_bare", "english_form": "BASE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_bare" },
+        { "type": "literal", "text": " every weekend." }
+      ],
+      "translation_vi": "{SUBJ} từng hay {VERB} {OBJ} vào mỗi cuối tuần.",
+      "translation_en": "{SUBJ} used to {VERB} {OBJ} every weekend."
+    },
+    {
+      "id": "en_b1_used_to_p2",
+      "grammar_point_id": "en_b1_used_to",
+      "min_vocab_level": "A2",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " did not use to " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["trans_bare"], "requires_frame_role": "obj_bare", "english_form": "BASE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_bare" },
+        { "type": "literal", "text": " before." }
+      ],
+      "translation_vi": "Trước đây {SUBJ} không hay {VERB} {OBJ}.",
+      "translation_en": "{SUBJ} did not use to {VERB} {OBJ} before."
+    },
+    {
+      "id": "en_b1_used_to_c3",
+      "grammar_point_id": "en_b1_used_to",
+      "min_vocab_level": "B1",
+      "sentence": "There used to be an old bookshop right across from the town hall.",
+      "translation_vi": "Trước đây từng có một hiệu sách cũ ngay đối diện tòa thị chính.",
+      "translation_en": "There used to be an old bookshop right across from the town hall."
+    },
+    {
+      "id": "en_b1_used_to_c4",
+      "grammar_point_id": "en_b1_used_to",
+      "min_vocab_level": "B1",
+      "sentence": "My cousin used to commute ninety minutes each way before working remotely.",
+      "translation_vi": "Anh họ tôi từng đi làm mất chín mươi phút mỗi chiều trước khi chuyển sang làm việc từ xa.",
+      "translation_en": "My cousin used to commute ninety minutes each way before working remotely."
+    },
+    {
+      "id": "en_b1_used_to_c5",
+      "grammar_point_id": "en_b1_used_to",
+      "min_vocab_level": "B1",
+      "sentence": "We did not use to worry about screen time when we were kids.",
+      "translation_vi": "Hồi còn nhỏ chúng tôi chẳng từng lo lắng về thời gian nhìn màn hình.",
+      "translation_en": "We did not use to worry about screen time when we were kids."
+    },
+    {
+      "id": "en_b1_reported_sp_c1",
+      "grammar_point_id": "en_b1_reported_speech",
+      "min_vocab_level": "A2",
+      "sentence": "She said that she was feeling much better after resting.",
+      "translation_vi": "Cô ấy nói rằng cô ấy cảm thấy khỏe hơn nhiều sau khi nghỉ ngơi.",
+      "translation_en": "She said that she was feeling much better after resting."
+    },
+    {
+      "id": "en_b1_reported_sp_c2",
+      "grammar_point_id": "en_b1_reported_speech",
+      "min_vocab_level": "A2",
+      "sentence": "He told us that the library opened at eight on Saturdays.",
+      "translation_vi": "Anh ấy bảo chúng tôi rằng thư viện mở cửa lúc tám giờ vào các ngày thứ Bảy.",
+      "translation_en": "He told us that the library opened at eight on Saturdays."
+    },
+    {
+      "id": "en_b1_reported_sp_c3",
+      "grammar_point_id": "en_b1_reported_speech",
+      "min_vocab_level": "B1",
+      "sentence": "The coordinator mentioned that the workshop slides had been uploaded.",
+      "translation_vi": "Điều phối viên cho biết tài liệu hội thảo đã được tải lên rồi.",
+      "translation_en": "The coordinator mentioned that the workshop slides had been uploaded."
+    },
+    {
+      "id": "en_b1_reported_sp_c4",
+      "grammar_point_id": "en_b1_reported_speech",
+      "min_vocab_level": "B1",
+      "sentence": "My neighbor promised that he would return the ladder before Sunday.",
+      "translation_vi": "Người hàng xóm hứa rằng ông ấy sẽ trả lại chiếc thang trước Chủ nhật.",
+      "translation_en": "My neighbor promised that he would return the ladder before Sunday."
+    },
+    {
+      "id": "en_b1_reported_sp_c5",
+      "grammar_point_id": "en_b1_reported_speech",
+      "min_vocab_level": "B1",
+      "sentence": "They admitted that they had underestimated the travel distance.",
+      "translation_vi": "Họ thừa nhận rằng họ đã đánh giá thấp quãng đường di chuyển.",
+      "translation_en": "They admitted that they had underestimated the travel distance."
+    },
+    {
+      "id": "en_b1_gerund_inf_c1",
+      "grammar_point_id": "en_b1_gerund_vs_infinitive",
+      "min_vocab_level": "A2",
+      "sentence": "He promised to return all the borrowed books before Friday.",
+      "translation_vi": "Anh ấy hứa sẽ trả lại toàn bộ số sách đã mượn trước thứ Sáu.",
+      "translation_en": "He promised to return all the borrowed books before Friday."
+    },
+    {
+      "id": "en_b1_gerund_inf_c2",
+      "grammar_point_id": "en_b1_gerund_vs_infinitive",
+      "min_vocab_level": "A2",
+      "sentence": "She avoids drinking iced beverages during cold winter mornings.",
+      "translation_vi": "Cô ấy tránh uống đồ uống đá vào những buổi sáng mùa đông lạnh giá.",
+      "translation_en": "She avoids drinking iced beverages during cold winter mornings."
+    },
+    {
+      "id": "en_b1_gerund_inf_c3",
+      "grammar_point_id": "en_b1_gerund_vs_infinitive",
+      "min_vocab_level": "B1",
+      "sentence": "I clearly remember locking the office door before heading downstairs.",
+      "translation_vi": "Tôi nhớ rất rõ mình đã khóa cửa văn phòng trước khi đi xuống lầu.",
+      "translation_en": "I clearly remember locking the office door before heading downstairs."
+    },
+    {
+      "id": "en_b1_gerund_inf_c4",
+      "grammar_point_id": "en_b1_gerund_vs_infinitive",
+      "min_vocab_level": "B1",
+      "sentence": "Please remember to attach the invoice before sending the message.",
+      "translation_vi": "Xin hãy nhớ đính kèm hóa đơn trước khi gửi tin nhắn.",
+      "translation_en": "Please remember to attach the invoice before sending the message."
+    },
+    {
+      "id": "en_b1_gerund_inf_c5",
+      "grammar_point_id": "en_b1_gerund_vs_infinitive",
+      "min_vocab_level": "B1",
+      "sentence": "They suggested meeting at the riverside pavilion instead of the crowded mall.",
+      "translation_vi": "Họ đề xuất gặp nhau tại nhà vọng cảnh ven sông thay vì trung tâm thương mại đông đúc.",
+      "translation_en": "They suggested meeting at the riverside pavilion instead of the crowded mall."
+    },
+    {
+      "id": "en_b1_past_perf_p1",
+      "grammar_point_id": "en_b1_past_perfect",
+      "min_vocab_level": "A2",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " had already " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["trans_bare"], "requires_frame_role": "obj_bare", "english_form": "PAST_PARTICIPLE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_bare" },
+        { "type": "literal", "text": " before dinner." }
+      ],
+      "translation_vi": "{SUBJ} đã {VERB} {OBJ} xong trước bữa tối.",
+      "translation_en": "{SUBJ} had already {VERB} {OBJ} before dinner."
+    },
+    {
+      "id": "en_b1_past_perf_c2",
+      "grammar_point_id": "en_b1_past_perfect",
+      "min_vocab_level": "A2",
+      "sentence": "When we reached the cinema, the opening trailers had already begun.",
+      "translation_vi": "Khi chúng tôi đến rạp chiếu phim thì các đoạn giới thiệu mở đầu đã bắt đầu rồi.",
+      "translation_en": "When we reached the cinema, the opening trailers had already begun."
+    },
+    {
+      "id": "en_b1_past_perf_c3",
+      "grammar_point_id": "en_b1_past_perfect",
+      "min_vocab_level": "B1",
+      "sentence": "She had never seen real snowfall until she visited Hokkaido.",
+      "translation_vi": "Cô ấy chưa từng thấy tuyết rơi thật cho đến khi đến thăm Hokkaido.",
+      "translation_en": "She had never seen real snowfall until she visited Hokkaido."
+    },
+    {
+      "id": "en_b1_past_perf_c4",
+      "grammar_point_id": "en_b1_past_perfect",
+      "min_vocab_level": "B1",
+      "sentence": "The streets were gleaming because it had rained heavily overnight.",
+      "translation_vi": "Đường phố ướt lấp lánh bởi vì đêm qua trời đã mưa rất to.",
+      "translation_en": "The streets were gleaming because it had rained heavily overnight."
+    },
+    {
+      "id": "en_b1_past_perf_c5",
+      "grammar_point_id": "en_b1_past_perfect",
+      "min_vocab_level": "B1",
+      "sentence": "Once all passengers had boarded the ferry, the crew raised the ramp.",
+      "translation_vi": "Ngay sau khi toàn bộ hành khách đã lên phà, thủy thủ đoàn kéo cầu dẫn lên.",
+      "translation_en": "Once all passengers had boarded the ferry, the crew raised the ramp."
+    },
+    {
+      "id": "en_b1_pp_vs_ps_c1",
+      "grammar_point_id": "en_b1_present_perfect_vs_past_simple",
+      "min_vocab_level": "A2",
+      "sentence": "I have read three novels this month, and I finished a short play last night.",
+      "translation_vi": "Tháng này tôi đã đọc ba cuốn tiểu thuyết, và tối qua tôi vừa đọc xong một vở kịch ngắn.",
+      "translation_en": "I have read three novels this month, and I finished a short play last night."
+    },
+    {
+      "id": "en_b1_pp_vs_ps_c2",
+      "grammar_point_id": "en_b1_present_perfect_vs_past_simple",
+      "min_vocab_level": "A2",
+      "sentence": "He has worked at this hospital since 2020 after he graduated in 2019.",
+      "translation_vi": "Anh ấy làm việc ở bệnh viện này từ năm 2020 sau khi tốt nghiệp vào năm 2019.",
+      "translation_en": "He has worked at this hospital since 2020 after he graduated in 2019."
+    },
+    {
+      "id": "en_b1_pp_vs_ps_c3",
+      "grammar_point_id": "en_b1_present_perfect_vs_past_simple",
+      "min_vocab_level": "B1",
+      "sentence": "Have you ever tried pottery, or did you take a painting class last summer?",
+      "translation_vi": "Bạn đã bao giờ thử làm gốm chưa, hay mùa hè năm ngoái bạn đã học lớp vẽ tranh?",
+      "translation_en": "Have you ever tried pottery, or did you take a painting class last summer?"
+    },
+    {
+      "id": "en_b1_pp_vs_ps_c4",
+      "grammar_point_id": "en_b1_present_perfect_vs_past_simple",
+      "min_vocab_level": "B1",
+      "sentence": "Our town has opened two bike lanes recently; the first one opened in March.",
+      "translation_vi": "Thị trấn chúng tôi gần đây đã mở thêm hai làn xe đạp; làn đầu tiên khai trương hồi tháng Ba.",
+      "translation_en": "Our town has opened two bike lanes recently; the first one opened in March."
+    },
+    {
+      "id": "en_b1_pp_vs_ps_c5",
+      "grammar_point_id": "en_b1_present_perfect_vs_past_simple",
+      "min_vocab_level": "B1",
+      "sentence": "She has misplaced her keys again, even though she found them under the sofa yesterday.",
+      "translation_vi": "Cô ấy lại để quên chìa khóa nữa rồi, dù hôm qua vừa tìm thấy chúng dưới ghế sô pha.",
+      "translation_en": "She has misplaced her keys again, even though she found them under the sofa yesterday."
+    },
+    {
+      "id": "en_b1_fut_cont_p1",
+      "grammar_point_id": "en_b1_future_continuous",
+      "min_vocab_level": "A2",
+      "parts": [
+        { "type": "literal", "text": "At this time tomorrow, " },
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " will be " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["trans_bare"], "requires_frame_role": "obj_bare", "english_form": "PRESENT_PARTICIPLE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_bare" },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "Vào giờ này ngày mai, {SUBJ} sẽ đang {VERB} {OBJ}.",
+      "translation_en": "At this time tomorrow, {SUBJ} will be {VERB} {OBJ}."
+    },
+    {
+      "id": "en_b1_fut_cont_c2",
+      "grammar_point_id": "en_b1_future_continuous",
+      "min_vocab_level": "A2",
+      "sentence": "At eight tonight, I will be cooking soup for my family.",
+      "translation_vi": "Vào lúc tám giờ tối nay, tôi sẽ đang nấu súp cho gia đình.",
+      "translation_en": "At eight tonight, I will be cooking soup for my family."
+    },
+    {
+      "id": "en_b1_fut_cont_c3",
+      "grammar_point_id": "en_b1_future_continuous",
+      "min_vocab_level": "B1",
+      "sentence": "This time next week, our class will be touring the botanical garden.",
+      "translation_vi": "Vào giờ này tuần tới, lớp chúng tôi sẽ đang tham quan vườn bách thảo.",
+      "translation_en": "This time next week, our class will be touring the botanical garden."
+    },
+    {
+      "id": "en_b1_fut_cont_c4",
+      "grammar_point_id": "en_b1_future_continuous",
+      "min_vocab_level": "B1",
+      "sentence": "Don't phone him at noon because he will be interviewing a candidate.",
+      "translation_vi": "Đừng gọi cho anh ấy vào buổi trưa vì lúc đó anh ấy sẽ đang phỏng vấn ứng viên.",
+      "translation_en": "Don't phone him at noon because he will be interviewing a candidate."
+    },
+    {
+      "id": "en_b1_fut_cont_c5",
+      "grammar_point_id": "en_b1_future_continuous",
+      "min_vocab_level": "B1",
+      "sentence": "Will you be using the shared projector during the afternoon workshop?",
+      "translation_vi": "Bạn có dùng chiếc máy chiếu dùng chung trong buổi hội thảo chiều nay không?",
+      "translation_en": "Will you be using the shared projector during the afternoon workshop?"
+    },
+    {
+      "id": "en_b1_be_used_to_c1",
+      "grammar_point_id": "en_b1_be_used_to_get_used_to",
+      "min_vocab_level": "A2",
+      "sentence": "She is used to walking twenty minutes to school every day.",
+      "translation_vi": "Cô ấy đã quen với việc đi bộ hai mươi phút tới trường mỗi ngày.",
+      "translation_en": "She is used to walking twenty minutes to school every day."
+    },
+    {
+      "id": "en_b1_be_used_to_c2",
+      "grammar_point_id": "en_b1_be_used_to_get_used_to",
+      "min_vocab_level": "A2",
+      "sentence": "We are slowly getting used to the early sunrise in summer.",
+      "translation_vi": "Chúng tôi đang dần quen với việc mặt trời mọc sớm vào mùa hè.",
+      "translation_en": "We are slowly getting used to the early sunrise in summer."
+    },
+    {
+      "id": "en_b1_be_used_to_c3",
+      "grammar_point_id": "en_b1_be_used_to_get_used_to",
+      "min_vocab_level": "B1",
+      "sentence": "After moving downtown, it took him a month to get used to the traffic noise.",
+      "translation_vi": "Sau khi chuyển vào trung tâm, anh ấy mất một tháng để quen với tiếng ồn giao thông.",
+      "translation_en": "After moving downtown, it took him a month to get used to the traffic noise."
+    },
+    {
+      "id": "en_b1_be_used_to_c4",
+      "grammar_point_id": "en_b1_be_used_to_get_used_to",
+      "min_vocab_level": "B1",
+      "sentence": "As a veteran guide, she is completely used to speaking in front of large crowds.",
+      "translation_vi": "Là một hướng dẫn viên kỳ cựu, cô ấy hoàn toàn quen với việc nói trước đám đông lớn.",
+      "translation_en": "As a veteran guide, she is completely used to speaking in front of large crowds."
+    },
+    {
+      "id": "en_b1_be_used_to_c5",
+      "grammar_point_id": "en_b1_be_used_to_get_used_to",
+      "min_vocab_level": "B1",
+      "sentence": "I am still not used to driving on the left side of the road.",
+      "translation_vi": "Tôi vẫn chưa quen với việc lái xe ở làn đường bên trái.",
+      "translation_en": "I am still not used to driving on the left side of the road."
+    },
+    {
+      "id": "en_b1_would_past_c1",
+      "grammar_point_id": "en_b1_would_past_habits",
+      "min_vocab_level": "A2",
+      "sentence": "Every Sunday morning, my father would bake pancakes for the whole family.",
+      "translation_vi": "Mỗi sáng Chủ nhật, bố tôi lại thường làm bánh kếp cho cả gia đình.",
+      "translation_en": "Every Sunday morning, my father would bake pancakes for the whole family."
+    },
+    {
+      "id": "en_b1_would_past_c2",
+      "grammar_point_id": "en_b1_would_past_habits",
+      "min_vocab_level": "A2",
+      "sentence": "In primary school, we would walk home together along the canal.",
+      "translation_vi": "Hồi tiểu học, chúng tôi thường cùng nhau đi bộ về nhà dọc theo con kênh.",
+      "translation_en": "In primary school, we would walk home together along the canal."
+    },
+    {
+      "id": "en_b1_would_past_c3",
+      "grammar_point_id": "en_b1_would_past_habits",
+      "min_vocab_level": "B1",
+      "sentence": "During autumn evenings, our neighbors would gather around a warm courtyard fire.",
+      "translation_vi": "Vào những buổi tối mùa thu, hàng xóm chúng tôi thường quây quần quanh bếp lửa ấm ngoài sân.",
+      "translation_en": "During autumn evenings, our neighbors would gather around a warm courtyard fire."
+    },
+    {
+      "id": "en_b1_would_past_c4",
+      "grammar_point_id": "en_b1_would_past_habits",
+      "min_vocab_level": "B1",
+      "sentence": "Whenever rain kept us indoors, my grandmother would teach us paper folding.",
+      "translation_vi": "Mỗi khi trời mưa phải ở trong nhà, bà tôi lại thường dạy chúng tôi gấp giấy.",
+      "translation_en": "Whenever rain kept us indoors, my grandmother would teach us paper folding."
+    },
+    {
+      "id": "en_b1_would_past_c5",
+      "grammar_point_id": "en_b1_would_past_habits",
+      "min_vocab_level": "B1",
+      "sentence": "Before smartphones existed, travelers would carry folded paper maps everywhere.",
+      "translation_vi": "Trước khi điện thoại thông minh xuất hiện, du khách thường mang theo bản đồ giấy gấp khắp nơi.",
+      "translation_en": "Before smartphones existed, travelers would carry folded paper maps everywhere."
+    },
+    {
+      "id": "en_b1_had_better_c1",
+      "grammar_point_id": "en_b1_had_better_ought_to",
+      "min_vocab_level": "A2",
+      "sentence": "You had better leave now if you want to catch the early bus.",
+      "translation_vi": "Bạn nên rời đi ngay bây giờ nếu muốn kịp chuyến xe buýt sớm.",
+      "translation_en": "You had better leave now if you want to catch the early bus."
+    },
+    {
+      "id": "en_b1_had_better_c2",
+      "grammar_point_id": "en_b1_had_better_ought_to",
+      "min_vocab_level": "A2",
+      "sentence": "You ought to drink plenty of water after exercising outdoors.",
+      "translation_vi": "Bạn nên uống nhiều nước sau khi tập thể dục ngoài trời.",
+      "translation_en": "You ought to drink plenty of water after exercising outdoors."
+    },
+    {
+      "id": "en_b1_had_better_c3",
+      "grammar_point_id": "en_b1_had_better_ought_to",
+      "min_vocab_level": "B1",
+      "sentence": "We had better not forget our passports at the hotel reception.",
+      "translation_vi": "Chúng ta tốt nhất đừng quên hộ chiếu ở quầy lễ tân khách sạn.",
+      "translation_en": "We had better not forget our passports at the hotel reception."
+    },
+    {
+      "id": "en_b1_had_better_c4",
+      "grammar_point_id": "en_b1_had_better_ought_to",
+      "min_vocab_level": "B1",
+      "sentence": "They ought to apologize for delaying the community announcement.",
+      "translation_vi": "Họ nên xin lỗi vì đã làm chậm trễ thông báo của cộng đồng.",
+      "translation_en": "They ought to apologize for delaying the community announcement."
+    },
+    {
+      "id": "en_b1_had_better_c5",
+      "grammar_point_id": "en_b1_had_better_ought_to",
+      "min_vocab_level": "B1",
+      "sentence": "He had better back up his thesis files before updating the laptop.",
+      "translation_vi": "Anh ấy tốt hơn hết nên sao lưu tệp luận văn trước khi cập nhật máy tính xách tay.",
+      "translation_en": "He had better back up his thesis files before updating the laptop."
+    },
+    {
+      "id": "en_b1_neednt_c1",
+      "grammar_point_id": "en_b1_need_neednt_have",
+      "min_vocab_level": "A2",
+      "sentence": "You don't have to wear a formal suit to the casual Friday lunch.",
+      "translation_vi": "Bạn không cần mặc vest trang trọng tới bữa trưa thứ Sáu thoải mái đâu.",
+      "translation_en": "You don't have to wear a formal suit to the casual Friday lunch."
+    },
+    {
+      "id": "en_b1_neednt_c2",
+      "grammar_point_id": "en_b1_need_neednt_have",
+      "min_vocab_level": "A2",
+      "sentence": "Passengers mustn't lean against the train doors while moving.",
+      "translation_vi": "Hành khách tuyệt đối không được tựa vào cửa tàu khi tàu đang chạy.",
+      "translation_en": "Passengers mustn't lean against the train doors while moving."
+    },
+    {
+      "id": "en_b1_neednt_c3",
+      "grammar_point_id": "en_b1_need_neednt_have",
+      "min_vocab_level": "B1",
+      "sentence": "You needn't bring any extra chairs because the hall is already set up.",
+      "translation_vi": "Bạn không cần mang thêm ghế đâu vì hội trường đã được sắp xếp sẵn rồi.",
+      "translation_en": "You needn't bring any extra chairs because the hall is already set up."
+    },
+    {
+      "id": "en_b1_neednt_c4",
+      "grammar_point_id": "en_b1_need_neednt_have",
+      "min_vocab_level": "B1",
+      "sentence": "Staff members mustn't share confidential client records on public networks.",
+      "translation_vi": "Nhân viên tuyệt đối không được chia sẻ hồ sơ mật của khách hàng trên mạng công cộng.",
+      "translation_en": "Staff members mustn't share confidential client records on public networks."
+    },
+    {
+      "id": "en_b1_neednt_c5",
+      "grammar_point_id": "en_b1_need_neednt_have",
+      "min_vocab_level": "B1",
+      "sentence": "We don't have to reserve tickets in advance for the weekday afternoon tour.",
+      "translation_vi": "Chúng ta không bắt buộc phải đặt vé trước cho chuyến tham quan chiều ngày thường.",
+      "translation_en": "We don't have to reserve tickets in advance for the weekday afternoon tour."
+    },
+    {
+      "id": "en_b1_able_manage_c1",
+      "grammar_point_id": "en_b1_be_able_to_manage_to",
+      "min_vocab_level": "A2",
+      "sentence": "I hope I will be able to visit my grandparents next holiday.",
+      "translation_vi": "Tôi hy vọng kỳ nghỉ tới tôi sẽ có thể về thăm ông bà.",
+      "translation_en": "I hope I will be able to visit my grandparents next holiday."
+    },
+    {
+      "id": "en_b1_able_manage_c2",
+      "grammar_point_id": "en_b1_be_able_to_manage_to",
+      "min_vocab_level": "A2",
+      "sentence": "We managed to find two seats together on the busy morning train.",
+      "translation_vi": "Chúng tôi đã xoay xở tìm được hai ghế cạnh nhau trên chuyến tàu sáng đông đúc.",
+      "translation_en": "We managed to find two seats together on the busy morning train."
+    },
+    {
+      "id": "en_b1_able_manage_c3",
+      "grammar_point_id": "en_b1_be_able_to_manage_to",
+      "min_vocab_level": "B1",
+      "sentence": "Although the suitcase was heavy, he was able to carry it up the stairs.",
+      "translation_vi": "Mặc dù chiếc vali rất nặng, anh ấy vẫn mang được nó lên cầu thang.",
+      "translation_en": "Although the suitcase was heavy, he was able to carry it up the stairs."
+    },
+    {
+      "id": "en_b1_able_manage_c4",
+      "grammar_point_id": "en_b1_be_able_to_manage_to",
+      "min_vocab_level": "B1",
+      "sentence": "Since installing the offline dictionary, I have been able to read articles much faster.",
+      "translation_vi": "Từ khi cài từ điển ngoại tuyến, tôi đã có thể đọc các bài báo nhanh hơn nhiều.",
+      "translation_en": "Since installing the offline dictionary, I have been able to read articles much faster."
+    },
+    {
+      "id": "en_b1_able_manage_c5",
+      "grammar_point_id": "en_b1_be_able_to_manage_to",
+      "min_vocab_level": "B1",
+      "sentence": "Despite the sudden power cut, the engineers managed to restore service within minutes.",
+      "translation_vi": "Bất chấp sự cố mất điện đột ngột, các kỹ sư đã xoay xở khôi phục dịch vụ chỉ trong vài phút.",
+      "translation_en": "Despite the sudden power cut, the engineers managed to restore service within minutes."
+    },
+    {
+      "id": "en_b1_rep_q_c1",
+      "grammar_point_id": "en_b1_reported_questions",
+      "min_vocab_level": "A2",
+      "sentence": "She asked me if I wanted another cup of green tea.",
+      "translation_vi": "Cô ấy hỏi tôi xem tôi có muốn thêm một tách trà xanh không.",
+      "translation_en": "She asked me if I wanted another cup of green tea."
+    },
+    {
+      "id": "en_b1_rep_q_c2",
+      "grammar_point_id": "en_b1_reported_questions",
+      "min_vocab_level": "A2",
+      "sentence": "The tourist asked where the main bus terminal was located.",
+      "translation_vi": "Người du khách hỏi bến xe buýt chính nằm ở đâu.",
+      "translation_en": "The tourist asked where the main bus terminal was located."
+    },
+    {
+      "id": "en_b1_rep_q_c3",
+      "grammar_point_id": "en_b1_reported_questions",
+      "min_vocab_level": "B1",
+      "sentence": "Our instructor asked whether everyone had understood the new grammar rule.",
+      "translation_vi": "Giảng viên của chúng tôi hỏi xem mọi người đã hiểu quy tắc ngữ pháp mới chưa.",
+      "translation_en": "Our instructor asked whether everyone had understood the new grammar rule."
+    },
+    {
+      "id": "en_b1_rep_q_c4",
+      "grammar_point_id": "en_b1_reported_questions",
+      "min_vocab_level": "B1",
+      "sentence": "He wanted to know how long the renovation project would take.",
+      "translation_vi": "Anh ấy muốn biết dự án cải tạo sẽ kéo dài trong bao lâu.",
+      "translation_en": "He wanted to know how long the renovation project would take."
+    },
+    {
+      "id": "en_b1_rep_q_c5",
+      "grammar_point_id": "en_b1_reported_questions",
+      "min_vocab_level": "B1",
+      "sentence": "My colleague asked me why the printer was making a strange clicking sound.",
+      "translation_vi": "Đồng nghiệp hỏi tôi tại sao chiếc máy in lại phát ra tiếng lạch cạch lạ.",
+      "translation_en": "My colleague asked me why the printer was making a strange clicking sound."
+    },
+    {
+      "id": "en_b1_rep_cmd_c1",
+      "grammar_point_id": "en_b1_reported_commands_requests",
+      "min_vocab_level": "A2",
+      "sentence": "The teacher asked us to open our notebooks to page twelve.",
+      "translation_vi": "Cô giáo yêu cầu chúng tôi mở vở ra trang mười hai.",
+      "translation_en": "The teacher asked us to open our notebooks to page twelve."
+    },
+    {
+      "id": "en_b1_rep_cmd_c2",
+      "grammar_point_id": "en_b1_reported_commands_requests",
+      "min_vocab_level": "A2",
+      "sentence": "My mother told me not to leave the kitchen window open overnight.",
+      "translation_vi": "Mẹ dặn tôi không được để cửa sổ nhà bếp mở qua đêm.",
+      "translation_en": "My mother told me not to leave the kitchen window open overnight."
+    },
+    {
+      "id": "en_b1_rep_cmd_c3",
+      "grammar_point_id": "en_b1_reported_commands_requests",
+      "min_vocab_level": "B1",
+      "sentence": "The guide warned hikers not to wander off the marked trail.",
+      "translation_vi": "Người hướng dẫn cảnh báo du khách leo núi không được đi chệch khỏi lối mòn đánh dấu.",
+      "translation_en": "The guide warned hikers not to wander off the marked trail."
+    },
+    {
+      "id": "en_b1_rep_cmd_c4",
+      "grammar_point_id": "en_b1_reported_commands_requests",
+      "min_vocab_level": "B1",
+      "sentence": "Our manager reminded the interns to proofread every email carefully.",
+      "translation_vi": "Quản lý nhắc nhở các thực tập sinh kiểm tra kỹ lỗi chính tả mọi bức thư điện tử.",
+      "translation_en": "Our manager reminded the interns to proofread every email carefully."
+    },
+    {
+      "id": "en_b1_rep_cmd_c5",
+      "grammar_point_id": "en_b1_reported_commands_requests",
+      "min_vocab_level": "B1",
+      "sentence": "She advised her friend to compare prices before booking the flight.",
+      "translation_vi": "Cô ấy khuyên bạn mình nên so sánh giá trước khi đặt vé máy bay.",
+      "translation_en": "She advised her friend to compare prices before booking the flight."
+    },
+    {
+      "id": "en_b1_indirect_q_c1",
+      "grammar_point_id": "en_b1_indirect_questions",
+      "min_vocab_level": "A2",
+      "sentence": "Do you know where the nearest post office is?",
+      "translation_vi": "Bạn có biết bưu điện gần nhất ở đâu không?",
+      "translation_en": "Do you know where the nearest post office is?"
+    },
+    {
+      "id": "en_b1_indirect_q_c2",
+      "grammar_point_id": "en_b1_indirect_questions",
+      "min_vocab_level": "A2",
+      "sentence": "Could you tell me how much a round-trip ticket costs?",
+      "translation_vi": "Bạn có thể cho tôi biết vé khứ hồi giá bao nhiêu không?",
+      "translation_en": "Could you tell me how much a round-trip ticket costs?"
+    },
+    {
+      "id": "en_b1_indirect_q_c3",
+      "grammar_point_id": "en_b1_indirect_questions",
+      "min_vocab_level": "B1",
+      "sentence": "I wonder if the local bookstore carries bilingual poetry collections.",
+      "translation_vi": "Tôi tự hỏi liệu hiệu sách địa phương có bán tuyển tập thơ song ngữ không.",
+      "translation_en": "I wonder if the local bookstore carries bilingual poetry collections."
+    },
+    {
+      "id": "en_b1_indirect_q_c4",
+      "grammar_point_id": "en_b1_indirect_questions",
+      "min_vocab_level": "B1",
+      "sentence": "Would you mind telling me when the next orientation session begins?",
+      "translation_vi": "Bạn có phiền cho tôi biết buổi định hướng tiếp theo bắt đầu khi nào không?",
+      "translation_en": "Would you mind telling me when the next orientation session begins?"
+    },
+    {
+      "id": "en_b1_indirect_q_c5",
+      "grammar_point_id": "en_b1_indirect_questions",
+      "min_vocab_level": "B1",
+      "sentence": "Can you explain why this shortcut only works on the desktop version?",
+      "translation_vi": "Bạn có thể giải thích tại sao phím tắt này chỉ hoạt động trên phiên bản máy tính không?",
+      "translation_en": "Can you explain why this shortcut only works on the desktop version?"
+    },
+    {
+      "id": "en_b1_unless_c1",
+      "grammar_point_id": "en_b1_unless_as_long_as",
+      "min_vocab_level": "A2",
+      "sentence": "You will miss the opening speech unless you hurry.",
+      "translation_vi": "Bạn sẽ bỏ lỡ bài phát biểu khai mạc trừ khi bạn nhanh chân lên.",
+      "translation_en": "You will miss the opening speech unless you hurry."
+    },
+    {
+      "id": "en_b1_unless_c2",
+      "grammar_point_id": "en_b1_unless_as_long_as",
+      "min_vocab_level": "A2",
+      "sentence": "I don't mind where we eat as long as the cafe is quiet.",
+      "translation_vi": "Tôi không ngại ăn ở đâu miễn là quán yên tĩnh.",
+      "translation_en": "I don't mind where we eat as long as the cafe is quiet."
+    },
+    {
+      "id": "en_b1_unless_c3",
+      "grammar_point_id": "en_b1_unless_as_long_as",
+      "min_vocab_level": "B1",
+      "sentence": "The plants will not thrive unless they receive enough indirect sunlight.",
+      "translation_vi": "Cây cối sẽ không phát triển tốt trừ khi chúng nhận đủ ánh sáng gián tiếp.",
+      "translation_en": "The plants will not thrive unless they receive enough indirect sunlight."
+    },
+    {
+      "id": "en_b1_unless_c4",
+      "grammar_point_id": "en_b1_unless_as_long_as",
+      "min_vocab_level": "B1",
+      "sentence": "Provided that everyone submits their section on time, we can publish on Friday.",
+      "translation_vi": "Miễn là mọi người nộp phần của mình đúng hạn, chúng ta có thể xuất bản vào thứ Sáu.",
+      "translation_en": "Provided that everyone submits their section on time, we can publish on Friday."
+    },
+    {
+      "id": "en_b1_unless_c5",
+      "grammar_point_id": "en_b1_unless_as_long_as",
+      "min_vocab_level": "B1",
+      "sentence": "You may use the studio room as long as you tidy up before leaving.",
+      "translation_vi": "Bạn có thể sử dụng phòng tập miễn là dọn dẹp gọn gàng trước khi rời đi.",
+      "translation_en": "You may use the studio room as long as you tidy up before leaving."
+    },
+    {
+      "id": "en_b1_in_case_c1",
+      "grammar_point_id": "en_b1_in_case",
+      "min_vocab_level": "A2",
+      "sentence": "Take a spare bottle of water in case you get thirsty on the trail.",
+      "translation_vi": "Hãy mang theo một chai nước dự phòng phòng khi bạn khát trên đường đi bộ.",
+      "translation_en": "Take a spare bottle of water in case you get thirsty on the trail."
+    },
+    {
+      "id": "en_b1_in_case_c2",
+      "grammar_point_id": "en_b1_in_case",
+      "min_vocab_level": "A2",
+      "sentence": "I always keep some coins in my bag in case the machine does not take cards.",
+      "translation_vi": "Tôi luôn để ít tiền xu trong túi phòng khi máy bán hàng không nhận thẻ.",
+      "translation_en": "I always keep some coins in my bag in case the machine does not take cards."
+    },
+    {
+      "id": "en_b1_in_case_c3",
+      "grammar_point_id": "en_b1_in_case",
+      "min_vocab_level": "B1",
+      "sentence": "We printed two backup copies of the slides in case the projector fails.",
+      "translation_vi": "Chúng tôi đã in hai bản dự phòng của bài trình chiếu phòng khi máy chiếu gặp sự cố.",
+      "translation_en": "We printed two backup copies of the slides in case the projector fails."
+    },
+    {
+      "id": "en_b1_in_case_c4",
+      "grammar_point_id": "en_b1_in_case",
+      "min_vocab_level": "B1",
+      "sentence": "She left her phone number with the host in case the delivery arrived early.",
+      "translation_vi": "Cô ấy để lại số điện thoại cho chủ nhà phòng khi kiện hàng được giao tới sớm.",
+      "translation_en": "She left her phone number with the host in case the delivery arrived early."
+    },
+    {
+      "id": "en_b1_in_case_c5",
+      "grammar_point_id": "en_b1_in_case",
+      "min_vocab_level": "B1",
+      "sentence": "Save your progress every ten minutes in case the power flickers.",
+      "translation_vi": "Hãy lưu bài làm cứ mỗi mười phút phòng khi điện chập chờn.",
+      "translation_en": "Save your progress every ten minutes in case the power flickers."
+    },
+    {
+      "id": "en_b1_so_such_c1",
+      "grammar_point_id": "en_b1_so_such_that",
+      "min_vocab_level": "A2",
+      "sentence": "The ramen was so hot that I had to wait five minutes to eat it.",
+      "translation_vi": "Bát mì ramen nóng đến nỗi tôi phải đợi năm phút mới ăn được.",
+      "translation_en": "The ramen was so hot that I had to wait five minutes to eat it."
+    },
+    {
+      "id": "en_b1_so_such_c2",
+      "grammar_point_id": "en_b1_so_such_that",
+      "min_vocab_level": "A2",
+      "sentence": "It was such a sunny morning that everyone walked to the park.",
+      "translation_vi": "Đó là một buổi sáng nắng đẹp đến mức mọi người đều đi bộ ra công viên.",
+      "translation_en": "It was such a sunny morning that everyone walked to the park."
+    },
+    {
+      "id": "en_b1_so_such_c3",
+      "grammar_point_id": "en_b1_so_such_that",
+      "min_vocab_level": "B1",
+      "sentence": "The pianist played so gracefully that the entire hall fell silent.",
+      "translation_vi": "Nghệ sĩ dương cầm chơi nhạc uyển chuyển đến mức cả khán phòng lặng đi.",
+      "translation_en": "The pianist played so gracefully that the entire hall fell silent."
+    },
+    {
+      "id": "en_b1_so_such_c4",
+      "grammar_point_id": "en_b1_so_such_that",
+      "min_vocab_level": "B1",
+      "sentence": "They gave us such helpful advice that we solved the issue in one hour.",
+      "translation_vi": "Họ đã cho chúng tôi những lời khuyên hữu ích đến nỗi chúng tôi giải quyết vấn đề trong một giờ.",
+      "translation_en": "They gave us such helpful advice that we solved the issue in one hour."
+    },
+    {
+      "id": "en_b1_so_such_c5",
+      "grammar_point_id": "en_b1_so_such_that",
+      "min_vocab_level": "B1",
+      "sentence": "There were so many visitors at the cherry blossom park that every bench was full.",
+      "translation_vi": "Có quá nhiều khách tham quan tại công viên hoa anh đào đến nỗi ghế đá nào cũng kín chỗ.",
+      "translation_en": "There were so many visitors at the cherry blossom park that every bench was full."
+    },
+    {
+      "id": "en_b1_purpose_c1",
+      "grammar_point_id": "en_b1_purpose_in_order_to_so_that",
+      "min_vocab_level": "A2",
+      "sentence": "He wakes up at six in order to jog before breakfast.",
+      "translation_vi": "Anh ấy thức dậy lúc sáu giờ để chạy bộ trước bữa sáng.",
+      "translation_en": "He wakes up at six in order to jog before breakfast."
+    },
+    {
+      "id": "en_b1_purpose_c2",
+      "grammar_point_id": "en_b1_purpose_in_order_to_so_that",
+      "min_vocab_level": "A2",
+      "sentence": "I opened the blinds so that natural light could fill the study room.",
+      "translation_vi": "Tôi kéo rèm cửa lên để ánh sáng tự nhiên tràn vào phòng học.",
+      "translation_en": "I opened the blinds so that natural light could fill the study room."
+    },
+    {
+      "id": "en_b1_purpose_c3",
+      "grammar_point_id": "en_b1_purpose_in_order_to_so_that",
+      "min_vocab_level": "B1",
+      "sentence": "We labeled every cable carefully so as not to mix them up during setup.",
+      "translation_vi": "Chúng tôi dán nhãn cẩn thận mọi sợi dây cáp để không bị nhầm lẫn khi lắp đặt.",
+      "translation_en": "We labeled every cable carefully so as not to mix them up during setup."
+    },
+    {
+      "id": "en_b1_purpose_c4",
+      "grammar_point_id": "en_b1_purpose_in_order_to_so_that",
+      "min_vocab_level": "B1",
+      "sentence": "She shared the outline early so that everyone would have time to prepare questions.",
+      "translation_vi": "Cô ấy gửi dàn ý từ sớm để mọi người đều có thời gian chuẩn bị câu hỏi.",
+      "translation_en": "She shared the outline early so that everyone would have time to prepare questions."
+    },
+    {
+      "id": "en_b1_purpose_c5",
+      "grammar_point_id": "en_b1_purpose_in_order_to_so_that",
+      "min_vocab_level": "B1",
+      "sentence": "They redesigned the checkout form in order to reduce typing errors.",
+      "translation_vi": "Họ thiết kế lại biểu mẫu thanh toán nhằm giảm thiểu lỗi gõ nhầm.",
+      "translation_en": "They redesigned the checkout form in order to reduce typing errors."
+    },
+    {
+      "id": "en_b1_contrast_c1",
+      "grammar_point_id": "en_b1_contrast_however_while_whereas",
+      "min_vocab_level": "A2",
+      "sentence": "Tea is my favorite morning drink, whereas my brother always chooses coffee.",
+      "translation_vi": "Trà là thức uống buổi sáng yêu thích của tôi, trong khi anh trai tôi luôn chọn cà phê.",
+      "translation_en": "Tea is my favorite morning drink, whereas my brother always chooses coffee."
+    },
+    {
+      "id": "en_b1_contrast_c2",
+      "grammar_point_id": "en_b1_contrast_however_while_whereas",
+      "min_vocab_level": "A2",
+      "sentence": "The hotel was simple; however, the staff treated every guest warmly.",
+      "translation_vi": "Khách sạn khá giản dị; tuy nhiên, nhân viên tiếp đón mọi vị khách rất nồng hậu.",
+      "translation_en": "The hotel was simple; however, the staff treated every guest warmly."
+    },
+    {
+      "id": "en_b1_contrast_c3",
+      "grammar_point_id": "en_b1_contrast_however_while_whereas",
+      "min_vocab_level": "B1",
+      "sentence": "While printed books feel comforting to hold, digital notes are easier to search.",
+      "translation_vi": "Trong khi sách in mang lại cảm giác dễ chịu khi cầm, ghi chú số lại dễ tìm kiếm hơn.",
+      "translation_en": "While printed books feel comforting to hold, digital notes are easier to search."
+    },
+    {
+      "id": "en_b1_contrast_c4",
+      "grammar_point_id": "en_b1_contrast_however_while_whereas",
+      "min_vocab_level": "B1",
+      "sentence": "Northern towns receive heavy snow in January, whereas coastal areas stay mild.",
+      "translation_vi": "Các thị trấn phía bắc đón tuyết dày vào tháng Một, trong khi vùng ven biển vẫn ôn hòa.",
+      "translation_en": "Northern towns receive heavy snow in January, whereas coastal areas stay mild."
+    },
+    {
+      "id": "en_b1_contrast_c5",
+      "grammar_point_id": "en_b1_contrast_however_while_whereas",
+      "min_vocab_level": "B1",
+      "sentence": "The route looked steep on the map. However, the steady climb felt quite manageable.",
+      "translation_vi": "Con đường trông rất dốc trên bản đồ. Tuy nhiên, đoạn leo đều đặn lại khá vừa sức.",
+      "translation_en": "The route looked steep on the map. However, the steady climb felt quite manageable."
+    },
+    {
+      "id": "en_b1_reason_res_c1",
+      "grammar_point_id": "en_b1_reason_result_connectors",
+      "min_vocab_level": "A2",
+      "sentence": "The ferry departure was delayed due to strong coastal winds.",
+      "translation_vi": "Chuyến phà khởi hành bị trễ do gió ven biển thổi mạnh.",
+      "translation_en": "The ferry departure was delayed due to strong coastal winds."
+    },
+    {
+      "id": "en_b1_reason_res_c2",
+      "grammar_point_id": "en_b1_reason_result_connectors",
+      "min_vocab_level": "A2",
+      "sentence": "He forgot his wallet at home; therefore, he had to walk back.",
+      "translation_vi": "Anh ấy để quên ví ở nhà; vì vậy, anh ấy phải đi bộ quay về.",
+      "translation_en": "He forgot his wallet at home; therefore, he had to walk back."
+    },
+    {
+      "id": "en_b1_reason_res_c3",
+      "grammar_point_id": "en_b1_reason_result_connectors",
+      "min_vocab_level": "B1",
+      "sentence": "The shop switched to local suppliers; as a result, ingredient freshness improved.",
+      "translation_vi": "Cửa hàng chuyển sang nhà cung cấp địa phương; kết quả là độ tươi của nguyên liệu được cải thiện.",
+      "translation_en": "The shop switched to local suppliers; as a result, ingredient freshness improved."
+    },
+    {
+      "id": "en_b1_reason_res_c4",
+      "grammar_point_id": "en_b1_reason_result_connectors",
+      "min_vocab_level": "B1",
+      "sentence": "Several rural stations closed due to declining passenger numbers.",
+      "translation_vi": "Một số nhà ga nông thôn đã đóng cửa do lượng hành khách sụt giảm.",
+      "translation_en": "Several rural stations closed due to declining passenger numbers."
+    },
+    {
+      "id": "en_b1_reason_res_c5",
+      "grammar_point_id": "en_b1_reason_result_connectors",
+      "min_vocab_level": "B1",
+      "sentence": "The software runs completely offline. Therefore, learners can review anywhere.",
+      "translation_vi": "Phần mềm hoạt động hoàn toàn ngoại tuyến. Do đó, người học có thể ôn tập ở bất cứ đâu.",
+      "translation_en": "The software runs completely offline. Therefore, learners can review anywhere."
+    },
+    {
+      "id": "en_b1_pass_modal_c1",
+      "grammar_point_id": "en_b1_passive_modals",
+      "min_vocab_level": "A2",
+      "sentence": "Bicycles must be parked in the designated area behind the gate.",
+      "translation_vi": "Xe đạp phải được đỗ tại khu vực quy định phía sau cổng.",
+      "translation_en": "Bicycles must be parked in the designated area behind the gate."
+    },
+    {
+      "id": "en_b1_pass_modal_c2",
+      "grammar_point_id": "en_b1_passive_modals",
+      "min_vocab_level": "A2",
+      "sentence": "Fresh fruit should be washed thoroughly before eating.",
+      "translation_vi": "Trái cây tươi nên được rửa thật sạch trước khi ăn.",
+      "translation_en": "Fresh fruit should be washed thoroughly before eating."
+    },
+    {
+      "id": "en_b1_pass_modal_c3",
+      "grammar_point_id": "en_b1_passive_modals",
+      "min_vocab_level": "B1",
+      "sentence": "The application form can be submitted online or at the municipal desk.",
+      "translation_vi": "Đơn đăng ký có thể được nộp trực tuyến hoặc tại quầy hành chính thành phố.",
+      "translation_en": "The application form can be submitted online or at the municipal desk."
+    },
+    {
+      "id": "en_b1_pass_modal_c4",
+      "grammar_point_id": "en_b1_passive_modals",
+      "min_vocab_level": "B1",
+      "sentence": "A small repair might be needed before the autumn rains arrive.",
+      "translation_vi": "Có thể sẽ cần một đợt sửa chữa nhỏ trước khi những cơn mưa mùa thu tới.",
+      "translation_en": "A small repair might be needed before the autumn rains arrive."
+    },
+    {
+      "id": "en_b1_pass_modal_c5",
+      "grammar_point_id": "en_b1_passive_modals",
+      "min_vocab_level": "B1",
+      "sentence": "Backup copies ought to be stored on a separate drive for safety.",
+      "translation_vi": "Các bản sao lưu nên được lưu trữ trên một ổ đĩa riêng để đảm bảo an toàn.",
+      "translation_en": "Backup copies ought to be stored on a separate drive for safety."
+    },
+    {
+      "id": "en_b1_v_obj_inf_c1",
+      "grammar_point_id": "en_b1_verb_object_to_infinitive",
+      "min_vocab_level": "A2",
+      "sentence": "My friends invited me to join their weekend picnic by the lake.",
+      "translation_vi": "Bạn bè mời tôi tham gia buổi dã ngoại cuối tuần bên bờ hồ.",
+      "translation_en": "My friends invited me to join their weekend picnic by the lake."
+    },
+    {
+      "id": "en_b1_v_obj_inf_c2",
+      "grammar_point_id": "en_b1_verb_object_to_infinitive",
+      "min_vocab_level": "A2",
+      "sentence": "The teacher expects every student to bring a clean notebook.",
+      "translation_vi": "Giáo viên kỳ vọng mỗi học sinh mang theo một cuốn vở sạch đẹp.",
+      "translation_en": "The teacher expects every student to bring a clean notebook."
+    },
+    {
+      "id": "en_b1_v_obj_inf_c3",
+      "grammar_point_id": "en_b1_verb_object_to_infinitive",
+      "min_vocab_level": "B1",
+      "sentence": "Reading graded stories encouraged him to tackle his first full novel.",
+      "translation_vi": "Đọc các truyện phân cấp đã khích lệ anh ấy thử sức với cuốn tiểu thuyết trọn vẹn đầu tiên.",
+      "translation_en": "Reading graded stories encouraged him to tackle his first full novel."
+    },
+    {
+      "id": "en_b1_v_obj_inf_c4",
+      "grammar_point_id": "en_b1_verb_object_to_infinitive",
+      "min_vocab_level": "B1",
+      "sentence": "The new policy allows employees to choose flexible morning hours.",
+      "translation_vi": "Chính sách mới cho phép nhân viên lựa chọn khung giờ làm việc buổi sáng linh hoạt.",
+      "translation_en": "The new policy allows employees to choose flexible morning hours."
+    },
+    {
+      "id": "en_b1_v_obj_inf_c5",
+      "grammar_point_id": "en_b1_verb_object_to_infinitive",
+      "min_vocab_level": "B1",
+      "sentence": "We persuaded the organizer to add a short question session at the end.",
+      "translation_vi": "Chúng tôi đã thuyết phục ban tổ chức thêm một phần hỏi đáp ngắn ở cuối buổi.",
+      "translation_en": "We persuaded the organizer to add a short question session at the end."
+    },
+    {
+      "id": "en_b1_make_let_c1",
+      "grammar_point_id": "en_b1_make_let_bare_infinitive",
+      "min_vocab_level": "A2",
+      "sentence": "My older sister lets me borrow her bicycle whenever I need it.",
+      "translation_vi": "Chị gái tôi cho phép tôi mượn chiếc xe đạp của chị mỗi khi tôi cần.",
+      "translation_en": "My older sister lets me borrow her bicycle whenever I need it."
+    },
+    {
+      "id": "en_b1_make_let_c2",
+      "grammar_point_id": "en_b1_make_let_bare_infinitive",
+      "min_vocab_level": "A2",
+      "sentence": "That sad movie made half the audience wipe away tears.",
+      "translation_vi": "Bộ phim buồn đó khiến một nửa khán giả phải lau nước mắt.",
+      "translation_en": "That sad movie made half the audience wipe away tears."
+    },
+    {
+      "id": "en_b1_make_let_c3",
+      "grammar_point_id": "en_b1_make_let_bare_infinitive",
+      "min_vocab_level": "B1",
+      "sentence": "The gentle jazz music made the quiet cafe feel even more welcoming.",
+      "translation_vi": "Bản nhạc jazz êm dịu khiến quán cà phê yên tĩnh trở nên ấm cúng hơn nữa.",
+      "translation_en": "The gentle jazz music made the quiet cafe feel even more welcoming."
+    },
+    {
+      "id": "en_b1_make_let_c4",
+      "grammar_point_id": "en_b1_make_let_bare_infinitive",
+      "min_vocab_level": "B1",
+      "sentence": "Our supervisor let the entire design team leave an hour early on Friday.",
+      "translation_vi": "Người giám sát cho phép cả nhóm thiết kế về sớm một tiếng vào thứ Sáu.",
+      "translation_en": "Our supervisor let the entire design team leave an hour early on Friday."
+    },
+    {
+      "id": "en_b1_make_let_c5",
+      "grammar_point_id": "en_b1_make_let_bare_infinitive",
+      "min_vocab_level": "B1",
+      "sentence": "The strict schedule made us prioritize the most essential features first.",
+      "translation_vi": "Lịch trình chặt chẽ buộc chúng tôi phải ưu tiên các tính năng thiết yếu nhất trước.",
+      "translation_en": "The strict schedule made us prioritize the most essential features first."
+    },
+    {
+      "id": "en_b1_ed_ing_c1",
+      "grammar_point_id": "en_b1_ed_vs_ing_adjectives",
+      "min_vocab_level": "A2",
+      "sentence": "The children were excited to see the brightly lit festival parade.",
+      "translation_vi": "Lũ trẻ vô cùng hào hứng khi xem đoàn diễu hành lễ hội rực rỡ ánh đèn.",
+      "translation_en": "The children were excited to see the brightly lit festival parade."
+    },
+    {
+      "id": "en_b1_ed_ing_c2",
+      "grammar_point_id": "en_b1_ed_vs_ing_adjectives",
+      "min_vocab_level": "A2",
+      "sentence": "This history documentary was so interesting that I watched it twice.",
+      "translation_vi": "Bộ phim tài liệu lịch sử này thú vị đến nỗi tôi đã xem liền hai lần.",
+      "translation_en": "This history documentary was so interesting that I watched it twice."
+    },
+    {
+      "id": "en_b1_ed_ing_c3",
+      "grammar_point_id": "en_b1_ed_vs_ing_adjectives",
+      "min_vocab_level": "B1",
+      "sentence": "She felt disappointed when the outdoor pottery workshop was canceled.",
+      "translation_vi": "Cô ấy cảm thấy thất vọng khi buổi làm gốm ngoài trời bị hủy.",
+      "translation_en": "She felt disappointed when the outdoor pottery workshop was canceled."
+    },
+    {
+      "id": "en_b1_ed_ing_c4",
+      "grammar_point_id": "en_b1_ed_vs_ing_adjectives",
+      "min_vocab_level": "B1",
+      "sentence": "Learning a completely new alphabet can feel overwhelming at first, yet deeply rewarding.",
+      "translation_vi": "Học một bảng chữ cái hoàn toàn mới ban đầu có thể thấy choáng ngợp nhưng lại rất xứng đáng.",
+      "translation_en": "Learning a completely new alphabet can feel overwhelming at first, yet deeply rewarding."
+    },
+    {
+      "id": "en_b1_ed_ing_c5",
+      "grammar_point_id": "en_b1_ed_vs_ing_adjectives",
+      "min_vocab_level": "B1",
+      "sentence": "The hikers were surprised to discover a peaceful wooden shrine hidden in the cedar forest.",
+      "translation_vi": "Những người leo núi ngạc nhiên khi phát hiện một ngôi đền gỗ yên bình ẩn trong rừng tuyết tùng.",
+      "translation_en": "The hikers were surprised to discover a peaceful wooden shrine hidden in the cedar forest."
+    },
+    {
+      "id": "en_b1_comp_mod_c1",
+      "grammar_point_id": "en_b1_comparative_modifiers",
+      "min_vocab_level": "A2",
+      "sentence": "Taking the express train is far quicker than driving through city traffic.",
+      "translation_vi": "Đi tàu tốc hành nhanh hơn rất nhiều so với lái xe qua dòng giao thông nội đô.",
+      "translation_en": "Taking the express train is far quicker than driving through city traffic."
+    },
+    {
+      "id": "en_b1_comp_mod_c2",
+      "grammar_point_id": "en_b1_comparative_modifiers",
+      "min_vocab_level": "A2",
+      "sentence": "The earlier we arrive at the market, the fresher the vegetables will be.",
+      "translation_vi": "Chúng ta đến chợ càng sớm thì rau củ sẽ càng tươi ngon hơn.",
+      "translation_en": "The earlier we arrive at the market, the fresher the vegetables will be."
+    },
+    {
+      "id": "en_b1_comp_mod_c3",
+      "grammar_point_id": "en_b1_comparative_modifiers",
+      "min_vocab_level": "B1",
+      "sentence": "This updated edition is a lot easier to navigate than the previous manual.",
+      "translation_vi": "Phiên bản cập nhật này dễ tra cứu hơn nhiều so với cuốn hướng dẫn trước.",
+      "translation_en": "This updated edition is a lot easier to navigate than the previous manual."
+    },
+    {
+      "id": "en_b1_comp_mod_c4",
+      "grammar_point_id": "en_b1_comparative_modifiers",
+      "min_vocab_level": "B1",
+      "sentence": "The more carefully you organize your notes, the faster you will review before exams.",
+      "translation_vi": "Bạn sắp xếp ghi chú càng cẩn thận thì bạn sẽ ôn tập trước kỳ thi càng nhanh.",
+      "translation_en": "The more carefully you organize your notes, the faster you will review before exams."
+    },
+    {
+      "id": "en_b1_comp_mod_c5",
+      "grammar_point_id": "en_b1_comparative_modifiers",
+      "min_vocab_level": "B1",
+      "sentence": "Our new office is slightly farther from the river, yet much quieter inside.",
+      "translation_vi": "Văn phòng mới của chúng tôi xa sông hơn một chút, nhưng bên trong yên tĩnh hơn nhiều.",
+      "translation_en": "Our new office is slightly farther from the river, yet much quieter inside."
+    },
+    {
+      "id": "en_b1_quant_c1",
+      "grammar_point_id": "en_b1_quantifiers_few_little_plenty",
+      "min_vocab_level": "A2",
+      "sentence": "I only need a little sugar in my afternoon coffee.",
+      "translation_vi": "Tôi chỉ cần một chút đường trong tách cà phê buổi chiều thôi.",
+      "translation_en": "I only need a little sugar in my afternoon coffee."
+    },
+    {
+      "id": "en_b1_quant_c2",
+      "grammar_point_id": "en_b1_quantifiers_few_little_plenty",
+      "min_vocab_level": "A2",
+      "sentence": "We took a few photographs from the observation deck before sunset.",
+      "translation_vi": "Chúng tôi đã chụp vài bức ảnh từ đài quan sát trước lúc hoàng hôn.",
+      "translation_en": "We took a few photographs from the observation deck before sunset."
+    },
+    {
+      "id": "en_b1_quant_c3",
+      "grammar_point_id": "en_b1_quantifiers_few_little_plenty",
+      "min_vocab_level": "B1",
+      "sentence": "Very few residents remember when the old stone bridge was originally built.",
+      "translation_vi": "Rất ít cư dân còn nhớ cây cầu đá cũ ban đầu được xây vào lúc nào.",
+      "translation_en": "Very few residents remember when the old stone bridge was originally built."
+    },
+    {
+      "id": "en_b1_quant_c4",
+      "grammar_point_id": "en_b1_quantifiers_few_little_plenty",
+      "min_vocab_level": "B1",
+      "sentence": "Because we had little experience with camping, we checked every item twice.",
+      "translation_vi": "Vì có rất ít kinh nghiệm cắm trại nên chúng tôi kiểm tra từng món đồ hai lần.",
+      "translation_en": "Because we had little experience with camping, we checked every item twice."
+    },
+    {
+      "id": "en_b1_quant_c5",
+      "grammar_point_id": "en_b1_quantifiers_few_little_plenty",
+      "min_vocab_level": "B1",
+      "sentence": "There is plenty of storage space in the hallway closet for winter coats.",
+      "translation_vi": "Có dư dả không gian chứa đồ trong tủ hành lang để cất áo khoác mùa đông.",
+      "translation_en": "There is plenty of storage space in the hallway closet for winter coats."
+    },
+    {
+      "id": "en_b1_sep_pv_c1",
+      "grammar_point_id": "en_b1_separable_phrasal_verbs",
+      "min_vocab_level": "A2",
+      "sentence": "Please turn the porch light off before going upstairs to sleep.",
+      "translation_vi": "Xin hãy tắt đèn hiên nhà trước khi lên lầu đi ngủ.",
+      "translation_en": "Please turn the porch light off before going upstairs to sleep."
+    },
+    {
+      "id": "en_b1_sep_pv_c2",
+      "grammar_point_id": "en_b1_separable_phrasal_verbs",
+      "min_vocab_level": "A2",
+      "sentence": "I picked them up from the train station right after work.",
+      "translation_vi": "Tôi đã đón họ từ nhà ga ngay sau giờ tan làm.",
+      "translation_en": "I picked them up from the train station right after work."
+    },
+    {
+      "id": "en_b1_sep_pv_c3",
+      "grammar_point_id": "en_b1_separable_phrasal_verbs",
+      "min_vocab_level": "B1",
+      "sentence": "Don't forget to fill the registration form out and hand it in at the desk.",
+      "translation_vi": "Đừng quên điền đầy đủ phiếu đăng ký và nộp nó lại tại quầy.",
+      "translation_en": "Don't forget to fill the registration form out and hand it in at the desk."
+    },
+    {
+      "id": "en_b1_sep_pv_c4",
+      "grammar_point_id": "en_b1_separable_phrasal_verbs",
+      "min_vocab_level": "B1",
+      "sentence": "I unexpectedly ran into my former professor at the downtown book fair.",
+      "translation_vi": "Tôi tình cờ gặp lại vị giáo sư cũ tại hội sách trung tâm thành phố.",
+      "translation_en": "I unexpectedly ran into my former professor at the downtown book fair."
+    },
+    {
+      "id": "en_b1_sep_pv_c5",
+      "grammar_point_id": "en_b1_separable_phrasal_verbs",
+      "min_vocab_level": "B1",
+      "sentence": "It took her a few days to get over the jet lag after returning from Europe.",
+      "translation_vi": "Cô ấy mất vài ngày để vượt qua tình trạng lệch múi giờ sau khi trở về từ châu Âu.",
+      "translation_en": "It took her a few days to get over the jet lag after returning from Europe."
+    },
+    {
+      "id": "en_b1_noun_cl_c1",
+      "grammar_point_id": "en_b1_noun_clauses_that_what",
+      "min_vocab_level": "A2",
+      "sentence": "What I enjoy most about autumn is the crisp morning air.",
+      "translation_vi": "Điều tôi thích nhất ở mùa thu là bầu không khí buổi sáng trong lành se lạnh.",
+      "translation_en": "What I enjoy most about autumn is the crisp morning air."
+    },
+    {
+      "id": "en_b1_noun_cl_c2",
+      "grammar_point_id": "en_b1_noun_clauses_that_what",
+      "min_vocab_level": "A2",
+      "sentence": "She realized that she had left her umbrella on the bus.",
+      "translation_vi": "Cô ấy nhận ra rằng mình đã để quên ô trên xe buýt.",
+      "translation_en": "She realized that she had left her umbrella on the bus."
+    },
+    {
+      "id": "en_b1_noun_cl_c3",
+      "grammar_point_id": "en_b1_noun_clauses_that_what",
+      "min_vocab_level": "B1",
+      "sentence": "What surprised the visitors most was how quietly the electric tram moved.",
+      "translation_vi": "Điều khiến du khách ngạc nhiên nhất là chiếc tàu điện chạy êm ái đến nhường nào.",
+      "translation_en": "What surprised the visitors most was how quietly the electric tram moved."
+    },
+    {
+      "id": "en_b1_noun_cl_c4",
+      "grammar_point_id": "en_b1_noun_clauses_that_what",
+      "min_vocab_level": "B1",
+      "sentence": "We believe that clear feedback helps every learner build lasting habits.",
+      "translation_vi": "Chúng tôi tin rằng phản hồi rõ ràng giúp mọi người học xây dựng thói quen bền vững.",
+      "translation_en": "We believe that clear feedback helps every learner build lasting habits."
+    },
+    {
+      "id": "en_b1_noun_cl_c5",
+      "grammar_point_id": "en_b1_noun_clauses_that_what",
+      "min_vocab_level": "B1",
+      "sentence": "Could you repeat what the announcer just said about platform four?",
+      "translation_vi": "Bạn có thể nhắc lại điều phát thanh viên vừa nói về sân ga số bốn không?",
+      "translation_en": "Could you repeat what the announcer just said about platform four?"
+    }
+  ]
+}

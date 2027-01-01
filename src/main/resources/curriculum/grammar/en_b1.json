@@ -28,6 +28,12 @@
           "reading": "",
           "meaning_vi": "Cô ấy đã làm việc liên tục cho dự án này từ tháng Một.",
           "meaning_en": "She has been working on this project since January."
+        },
+        {
+          "sentence": "They have been waiting at the bus stop for twenty minutes.",
+          "reading": "",
+          "meaning_vi": "Họ đã đứng đợi ở trạm xe buýt suốt hai mươi phút rồi.",
+          "meaning_en": "They have been waiting at the bus stop for twenty minutes."
         }
       ]
     },
@@ -55,6 +61,12 @@
           "reading": "",
           "meaning_vi": "Nếu tôi là bạn, tôi sẽ sao lưu cơ sở dữ liệu trước.",
           "meaning_en": "If I were you, I would back up the database first."
+        },
+        {
+          "sentence": "If we had more free time, we could travel across northern Japan.",
+          "reading": "",
+          "meaning_vi": "Nếu chúng tôi có nhiều thời gian rảnh hơn, chúng tôi có thể du lịch khắp miền bắc Nhật Bản.",
+          "meaning_en": "If we had more free time, we could travel across northern Japan."
         }
       ]
     },
@@ -82,6 +94,12 @@
           "reading": "",
           "meaning_vi": "Bản phát hành mới đã được kiểm thử trên ba hệ điều hành.",
           "meaning_en": "The new release was tested on three operating systems."
+        },
+        {
+          "sentence": "Fresh pastries are baked in this shop every morning.",
+          "reading": "",
+          "meaning_vi": "Bánh ngọt tươi được nướng tại cửa hàng này mỗi sáng.",
+          "meaning_en": "Fresh pastries are baked in this shop every morning."
         }
       ]
     },
@@ -109,6 +127,12 @@
           "reading": "",
           "meaning_vi": "Giáo viên người giải thích quy tắc này nói rất rõ ràng.",
           "meaning_en": "The teacher who explained this rule speaks clearly."
+        },
+        {
+          "sentence": "This is the quiet cafe where I usually prepare for exams.",
+          "reading": "",
+          "meaning_vi": "Đây là quán cà phê yên tĩnh nơi tôi thường ôn thi.",
+          "meaning_en": "This is the quiet cafe where I usually prepare for exams."
         }
       ]
     },
@@ -136,6 +160,12 @@
           "reading": "",
           "meaning_vi": "Trước đây cô ấy không thích đọc các bài luận dài.",
           "meaning_en": "She didn't use to enjoy reading long essays."
+        },
+        {
+          "sentence": "Did you use to play soccer after school when you lived here?",
+          "reading": "",
+          "meaning_vi": "Trước đây khi sống ở đây bạn có hay chơi bóng đá sau giờ học không?",
+          "meaning_en": "Did you use to play soccer after school when you lived here?"
         }
       ]
     },
@@ -163,6 +193,12 @@
           "reading": "",
           "meaning_vi": "Cô ấy bảo tôi rằng cô ấy sẽ tham gia nhóm học vào ngày hôm sau.",
           "meaning_en": "She told me that she would join the study group the next day."
+        },
+        {
+          "sentence": "They explained that the train schedule had changed for the holiday.",
+          "reading": "",
+          "meaning_vi": "Họ giải thích rằng lịch trình tàu đã thay đổi nhân dịp ngày lễ.",
+          "meaning_en": "They explained that the train schedule had changed for the holiday."
         }
       ]
     },
@@ -190,6 +226,12 @@
           "reading": "",
           "meaning_vi": "Họ đã quyết định sắp xếp thẻ theo trình độ.",
           "meaning_en": "They decided to organize their cards by proficiency level."
+        },
+        {
+          "sentence": "She stopped to buy a bottle of water during her morning run.",
+          "reading": "",
+          "meaning_vi": "Cô ấy dừng lại để mua một chai nước trong lúc chạy bộ buổi sáng.",
+          "meaning_en": "She stopped to buy a bottle of water during her morning run."
         }
       ]
     },
@@ -217,6 +259,804 @@
           "reading": "",
           "meaning_vi": "Cô ấy nhận ra mình đã quên sổ ghi chép ở nhà.",
           "meaning_en": "She realized she had forgotten her notes at home."
+        },
+        {
+          "sentence": "After he had checked every figure twice, he sent the final report.",
+          "reading": "",
+          "meaning_vi": "Sau khi kiểm tra kỹ mọi con số hai lần, anh ấy mới gửi báo cáo cuối cùng.",
+          "meaning_en": "After he had checked every figure twice, he sent the final report."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_present_perfect_vs_past_simple",
+      "language": "EN",
+      "level": "B1",
+      "title": "Present Perfect vs Past Simple (Hiện tại hoàn thành và Quá khứ đơn)",
+      "pattern": "S + have/has + V3 (chưa rõ mốc thời gian / còn liên hệ) vs S + V2/V-ed (mốc thời gian đã kết thúc)",
+      "summary_vi": "Phân biệt hành động còn gắn với hiện tại và hành động đã khép lại trong quá khứ",
+      "summary_en": "Distinguishing unfinished or present-linked actions from finished past events",
+      "explanation_vi": "Dùng quá khứ đơn khi có mốc thời gian cụ thể đã kết thúc (yesterday, last year, in 2022). Dùng hiện tại hoàn thành khi thời điểm không xác định hoặc khoảng thời gian vẫn tiếp diễn đến hiện tại.",
+      "explanation_en": "Use the past simple with finished time expressions (yesterday, last year, in 2022). Use the present perfect for unspecified time or periods continuing up to the present.",
+      "usage_notes_vi": "Không dùng hiện tại hoàn thành kèm với trạng từ thời gian quá khứ xác định như yesterday hay two days ago.",
+      "usage_notes_en": "Never combine the present perfect with finished past time markers like yesterday or two days ago.",
+      "examples": [
+        {
+          "sentence": "I have visited Kyoto three times, and I first went there in 2021.",
+          "reading": "",
+          "meaning_vi": "Tôi đã thăm Kyoto ba lần, và lần đầu tôi đến đó là vào năm 2021.",
+          "meaning_en": "I have visited Kyoto three times, and I first went there in 2021."
+        },
+        {
+          "sentence": "She lost her umbrella yesterday, so she has bought a new one today.",
+          "reading": "",
+          "meaning_vi": "Hôm qua cô ấy bị mất ô nên hôm nay cô ấy đã mua một chiếc mới.",
+          "meaning_en": "She lost her umbrella yesterday, so she has bought a new one today."
+        },
+        {
+          "sentence": "We have finished four chapters this week, whereas we completed only two last week.",
+          "reading": "",
+          "meaning_vi": "Tuần này chúng tôi đã học xong bốn chương, trong khi tuần trước chỉ xong hai chương.",
+          "meaning_en": "We have finished four chapters this week, whereas we completed only two last week."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_future_continuous",
+      "language": "EN",
+      "level": "B1",
+      "title": "Future Continuous (Thì tương lai tiếp diễn)",
+      "pattern": "S + will be + V-ing",
+      "summary_vi": "Hành động sẽ đang diễn ra tại một thời điểm xác định trong tương lai",
+      "summary_en": "An action that will be in progress at a specific moment in the future",
+      "explanation_vi": "Dùng để mô tả hoạt động sẽ đang diễn ra vào một mốc thời gian cụ thể trong tương lai, hoặc hỏi lịch sự về kế hoạch của người khác.",
+      "explanation_en": "Describes an activity that will be underway at a definite future point, or politely asks about someone's plans.",
+      "usage_notes_vi": "Thường đi kèm các cụm thời gian cụ thể như at this time tomorrow, at 8 p.m. tonight, next Monday morning.",
+      "usage_notes_en": "Commonly used with specific future time frames like at this time tomorrow or at 8 p.m. tonight.",
+      "examples": [
+        {
+          "sentence": "At this time tomorrow, we will be flying over the ocean.",
+          "reading": "",
+          "meaning_vi": "Vào giờ này ngày mai, chúng tôi sẽ đang bay qua đại dương.",
+          "meaning_en": "At this time tomorrow, we will be flying over the ocean."
+        },
+        {
+          "sentence": "She will be presenting her research at ten o'clock on Friday.",
+          "reading": "",
+          "meaning_vi": "Vào lúc mười giờ thứ Sáu, cô ấy sẽ đang thuyết trình nghiên cứu của mình.",
+          "meaning_en": "She will be presenting her research at ten o'clock on Friday."
+        },
+        {
+          "sentence": "Will you be passing by the post office on your way home?",
+          "reading": "",
+          "meaning_vi": "Trên đường về nhà bạn có đi ngang qua bưu điện không?",
+          "meaning_en": "Will you be passing by the post office on your way home?"
+        }
+      ]
+    },
+    {
+      "id": "en_b1_be_used_to_get_used_to",
+      "language": "EN",
+      "level": "B1",
+      "title": "Be used to / Get used to (Quen với / Dần quen với)",
+      "pattern": "S + be / get + used to + N / V-ing",
+      "summary_vi": "Đã quen thuộc với hoặc đang dần thích nghi với một điều mới",
+      "summary_en": "Being accustomed to or becoming accustomed to something",
+      "explanation_vi": "Be used to diễn tả trạng thái hiện tại đã quen thuộc và thấy bình thường; get used to nhấn mạnh quá trình thích nghi dần theo thời gian.",
+      "explanation_en": "Be used to describes a current state of familiarity; get used to emphasizes the gradual process of adapting.",
+      "usage_notes_vi": "Ở đây to là giới từ nên động từ theo sau bắt buộc chia dạng V-ing (không dùng động từ nguyên mẫu).",
+      "usage_notes_en": "Here to is a preposition, so any following verb must take the -ing form rather than the base infinitive.",
+      "examples": [
+        {
+          "sentence": "He is used to waking up early for his morning train.",
+          "reading": "",
+          "meaning_vi": "Anh ấy đã quen với việc dậy sớm để kịp chuyến tàu sáng.",
+          "meaning_en": "He is used to waking up early for his morning train."
+        },
+        {
+          "sentence": "It took me a few weeks to get used to living in a colder climate.",
+          "reading": "",
+          "meaning_vi": "Tôi mất vài tuần để dần quen với việc sống ở vùng khí hậu lạnh hơn.",
+          "meaning_en": "It took me a few weeks to get used to living in a colder climate."
+        },
+        {
+          "sentence": "Are you getting used to the new keyboard layout yet?",
+          "reading": "",
+          "meaning_vi": "Bạn đã dần quen với bố cục bàn phím mới chưa?",
+          "meaning_en": "Are you getting used to the new keyboard layout yet?"
+        }
+      ]
+    },
+    {
+      "id": "en_b1_would_past_habits",
+      "language": "EN",
+      "level": "B1",
+      "title": "Would for Past Habits (Thói quen quá khứ với would)",
+      "pattern": "S + would + V (động từ chỉ hành động lặp lại trong quá khứ)",
+      "summary_vi": "Diễn tả hành động thường lặp đi lặp lại khi hồi tưởng về quá khứ",
+      "summary_en": "Repeated past actions recalled nostalgically in storytelling",
+      "explanation_vi": "Dùng would + động từ nguyên mẫu để kể lại những hành động diễn ra đều đặn trong quá khứ sau khi đã thiết lập rõ bối cảnh thời gian.",
+      "explanation_en": "Uses would + base verb to recount repeated actions in the past once the past time frame has been established.",
+      "usage_notes_vi": "Khác với used to, would không dùng cho động từ chỉ trạng thái tĩnh như live, be, know, have.",
+      "usage_notes_en": "Unlike used to, would cannot be used with stative verbs like live, be, know, or own.",
+      "examples": [
+        {
+          "sentence": "Every summer, my grandfather would take us fishing by the river.",
+          "reading": "",
+          "meaning_vi": "Mỗi mùa hè, ông nội tôi lại thường dẫn chúng tôi ra sông câu cá.",
+          "meaning_en": "Every summer, my grandfather would take us fishing by the river."
+        },
+        {
+          "sentence": "When we were children, we would sit on the porch and tell stories.",
+          "reading": "",
+          "meaning_vi": "Khi còn nhỏ, chúng tôi thường ngồi ngoài hiên và kể chuyện cho nhau nghe.",
+          "meaning_en": "When we were children, we would sit on the porch and tell stories."
+        },
+        {
+          "sentence": "After dinner, she would always brew green tea and read for an hour.",
+          "reading": "",
+          "meaning_vi": "Sau bữa tối, bà ấy lúc nào cũng pha trà xanh và đọc sách một tiếng đồng hồ.",
+          "meaning_en": "After dinner, she would always brew green tea and read for an hour."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_had_better_ought_to",
+      "language": "EN",
+      "level": "B1",
+      "title": "Had better & Ought to (Lời khuyên mạnh và bổn phận)",
+      "pattern": "S + had better (not) + V | S + ought (not) to + V",
+      "summary_vi": "Nên làm gì ngay kẻo có hậu quả không hay (had better) / Nên theo lẽ phải (ought to)",
+      "summary_en": "Strong urgent advice (had better) and moral duty or recommendation (ought to)",
+      "explanation_vi": "Had better dùng cho tình huống cụ thể mang hàm ý cảnh báo nhẹ nếu không làm sẽ gặp bất lợi. Ought to tương đương should nhưng trang trọng hơn, nhấn mạnh điều đúng đắn nên làm.",
+      "explanation_en": "Had better gives strong advice for a specific situation implying a negative consequence if ignored. Ought to is similar to should, emphasizing duty or what is right.",
+      "usage_notes_vi": "Dạng phủ định là had better not + V (không dùng hadn't better) và viết tắt phổ biến là 'd better.",
+      "usage_notes_en": "The negative form is had better not + V (not hadn't better), commonly contracted to 'd better.",
+      "examples": [
+        {
+          "sentence": "You had better take an umbrella before the storm starts.",
+          "reading": "",
+          "meaning_vi": "Bạn nên mang theo ô đi kẻo lát nữa bão kéo đến đấy.",
+          "meaning_en": "You had better take an umbrella before the storm starts."
+        },
+        {
+          "sentence": "We had better not miss the last express bus back to town.",
+          "reading": "",
+          "meaning_vi": "Chúng ta tốt nhất đừng lỡ chuyến xe buýt nhanh cuối cùng về thị trấn.",
+          "meaning_en": "We had better not miss the last express bus back to town."
+        },
+        {
+          "sentence": "You ought to thank your mentor for reviewing your draft so carefully.",
+          "reading": "",
+          "meaning_vi": "Bạn nên cảm ơn người hướng dẫn vì đã xem xét bản nháp của bạn rất cẩn thận.",
+          "meaning_en": "You ought to thank your mentor for reviewing your draft so carefully."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_need_neednt_have",
+      "language": "EN",
+      "level": "B1",
+      "title": "Don't have to / Needn't / Mustn't (Không cần thiết và Cấm đoán)",
+      "pattern": "S + don't have to / needn't + V | S + mustn't + V",
+      "summary_vi": "Phân biệt rõ giữa không bắt buộc phải làm và bị nghiêm cấm không được làm",
+      "summary_en": "Contrasting lack of necessity with strict prohibition",
+      "explanation_vi": "Don't have to và needn't cho biết một việc là không cần thiết (bạn có quyền chọn làm hay không). Ngược lại, mustn't diễn tả sự cấm đoán nghiêm ngặt.",
+      "explanation_en": "Don't have to and needn't indicate that something is optional and not necessary. In contrast, mustn't expresses strong prohibition.",
+      "usage_notes_vi": "Needn't đi trực tiếp với động từ nguyên mẫu không to (needn't worry), còn don't need to cần có to.",
+      "usage_notes_en": "Needn't takes a bare infinitive (needn't worry), whereas don't need to requires to.",
+      "examples": [
+        {
+          "sentence": "You don't have to print the ticket because a digital copy is accepted.",
+          "reading": "",
+          "meaning_vi": "Bạn không cần in vé vì bản điện tử vẫn được chấp nhận.",
+          "meaning_en": "You don't have to print the ticket because a digital copy is accepted."
+        },
+        {
+          "sentence": "Visitors mustn't touch the fragile paintings in the gallery.",
+          "reading": "",
+          "meaning_vi": "Khách tham quan tuyệt đối không được chạm vào các bức tranh dễ hỏng trong phòng trưng bày.",
+          "meaning_en": "Visitors mustn't touch the fragile paintings in the gallery."
+        },
+        {
+          "sentence": "You needn't hurry; the workshop does not begin until two o'clock.",
+          "reading": "",
+          "meaning_vi": "Bạn không cần vội đâu, buổi hội thảo phải tới hai giờ mới bắt đầu.",
+          "meaning_en": "You needn't hurry; the workshop does not begin until two o'clock."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_be_able_to_manage_to",
+      "language": "EN",
+      "level": "B1",
+      "title": "Be able to & Manage to (Khả năng cụ thể và xoay xở thành công)",
+      "pattern": "S + be able to + V | S + manage to + V",
+      "summary_vi": "Diễn tả khả năng ở mọi thì và việc xoay xở làm được việc khó trong một dịp cụ thể",
+      "summary_en": "Expressing ability across all tenses and succeeding in a specific difficult task",
+      "explanation_vi": "Be able to thay thế cho can ở các thì mà can không có (tương lai, hiện tại hoàn thành). Trong quá khứ, was/were able to và managed to diễn tả việc vượt khó thành công trong một lần cụ thể (khác với could chỉ khả năng chung).",
+      "explanation_en": "Be able to supplies tenses that can lacks (future, present perfect). In the past, was/were able to and managed to express succeeding on a specific difficult occasion, unlike general ability with could.",
+      "usage_notes_vi": "Trong câu phủ định quá khứ, couldn't dùng được cho cả khả năng chung lẫn một dịp cụ thể.",
+      "usage_notes_en": "In negative past sentences, couldn't works for both general ability and single occasions.",
+      "examples": [
+        {
+          "sentence": "After three tries, she managed to fix the broken hinge by herself.",
+          "reading": "",
+          "meaning_vi": "Sau ba lần thử, cô ấy đã xoay xở tự sửa được chiếc bản lề bị hỏng.",
+          "meaning_en": "After three tries, she managed to fix the broken hinge by herself."
+        },
+        {
+          "sentence": "Will you be able to join the review session tomorrow evening?",
+          "reading": "",
+          "meaning_vi": "Tối mai bạn có thể tham gia buổi ôn tập được không?",
+          "meaning_en": "Will you be able to join the review session tomorrow evening?"
+        },
+        {
+          "sentence": "Despite the heavy fog, the ferry was able to reach the harbor safely.",
+          "reading": "",
+          "meaning_vi": "Bất chấp sương mù dày đặc, chuyến phà vẫn cập bến an toàn.",
+          "meaning_en": "Despite the heavy fog, the ferry was able to reach the harbor safely."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_reported_questions",
+      "language": "EN",
+      "level": "B1",
+      "title": "Reported Questions (Câu hỏi tường thuật)",
+      "pattern": "S + asked (O) + if / whether / Wh-word + S + V (trật tự câu trần thuật)",
+      "summary_vi": "Thuật lại câu hỏi Có/Không hoặc câu hỏi có từ để hỏi ở dạng gián tiếp",
+      "summary_en": "Reporting yes/no and wh- questions using statement word order",
+      "explanation_vi": "Khi chuyển câu hỏi sang gián tiếp, không đảo trợ động từ lên trước chủ ngữ, bỏ do/does/did và giữ nguyên trật tự chủ ngữ + động từ như câu trần thuật, đồng thời lùi thì khi động từ tường thuật ở quá khứ.",
+      "explanation_en": "When reporting a question, use statement word order (subject before verb), drop auxiliary do/does/did, use if/whether for yes/no questions, and backshift tenses after a past reporting verb.",
+      "usage_notes_vi": "Cuối câu hỏi tường thuật dùng dấu chấm câu bình thường, không dùng dấu chấm hỏi.",
+      "usage_notes_en": "End a reported question with a period, not a question mark.",
+      "examples": [
+        {
+          "sentence": "He asked me if I had read the latest announcement.",
+          "reading": "",
+          "meaning_vi": "Anh ấy hỏi tôi xem tôi đã đọc thông báo mới nhất chưa.",
+          "meaning_en": "He asked me if I had read the latest announcement."
+        },
+        {
+          "sentence": "She wanted to know where the nearest subway exit was.",
+          "reading": "",
+          "meaning_vi": "Cô ấy muốn biết lối ra tàu điện ngầm gần nhất nằm ở đâu.",
+          "meaning_en": "She wanted to know where the nearest subway exit was."
+        },
+        {
+          "sentence": "The clerk asked whether we preferred a window seat or an aisle seat.",
+          "reading": "",
+          "meaning_vi": "Nhân viên hỏi chúng tôi thích ghế gần cửa sổ hay ghế gần lối đi hơn.",
+          "meaning_en": "The clerk asked whether we preferred a window seat or an aisle seat."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_reported_commands_requests",
+      "language": "EN",
+      "level": "B1",
+      "title": "Reported Commands & Requests (Tường thuật mệnh lệnh và yêu cầu)",
+      "pattern": "S + told / asked / advised / reminded + O + (not) to + V",
+      "summary_vi": "Thuật lại lời yêu cầu, chỉ dẫn, khuyên nhủ hoặc cảnh báo bằng động từ + tân ngữ + to-V",
+      "summary_en": "Reporting orders, requests, and advice with verb + object + (not) to-infinitive",
+      "explanation_vi": "Dùng told/ordered cho mệnh lệnh, asked cho lời nhờ vả, advised/reminded/warned cho lời khuyên và nhắc nhở; phủ định đặt not ngay trước to.",
+      "explanation_en": "Use told or ordered for commands, asked for polite requests, and advised, reminded, or warned for guidance; place not directly before to for negative commands.",
+      "usage_notes_vi": "Luôn cần tân ngữ chỉ người nhận lệnh ngay sau các động từ told, asked, advised, reminded.",
+      "usage_notes_en": "Always include the person addressed as an object immediately after told, asked, advised, or reminded.",
+      "examples": [
+        {
+          "sentence": "The librarian asked the students to lower their voices.",
+          "reading": "",
+          "meaning_vi": "Cô thủ thư yêu cầu các sinh viên nói nhỏ tiếng lại.",
+          "meaning_en": "The librarian asked the students to lower their voices."
+        },
+        {
+          "sentence": "My doctor advised me not to drink coffee late at night.",
+          "reading": "",
+          "meaning_vi": "Bác sĩ khuyên tôi không nên uống cà phê vào đêm muộn.",
+          "meaning_en": "My doctor advised me not to drink coffee late at night."
+        },
+        {
+          "sentence": "She reminded her brother to lock the back gate before leaving.",
+          "reading": "",
+          "meaning_vi": "Cô ấy nhắc em trai khóa cổng sau trước khi ra ngoài.",
+          "meaning_en": "She reminded her brother to lock the back gate before leaving."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_indirect_questions",
+      "language": "EN",
+      "level": "B1",
+      "title": "Indirect Questions (Câu hỏi gián tiếp lịch sự)",
+      "pattern": "Could you tell me / Do you know / I wonder + if / Wh-word + S + V",
+      "summary_vi": "Hỏi thông tin một cách lịch sự, nhã nhặn hơn câu hỏi trực tiếp",
+      "summary_en": "Asking for information politely using an introductory clause",
+      "explanation_vi": "Đặt một cụm mở đầu lịch sự như Could you tell me, Do you know hoặc I was wondering rồi nối với mệnh đề câu hỏi theo trật tự chủ ngữ + động từ (không đảo ngữ).",
+      "explanation_en": "Opens with a polite frame such as Could you tell me, Do you know, or I wonder, followed by statement word order (subject + verb) without auxiliary inversion.",
+      "usage_notes_vi": "Chỉ dùng dấu chấm hỏi khi phần mở đầu là câu hỏi (Do you know...?); với I wonder..., dùng dấu chấm.",
+      "usage_notes_en": "Use a question mark only when the opening frame is a question (Do you know...?); use a period after I wonder.",
+      "examples": [
+        {
+          "sentence": "Could you tell me what time the museum closes today?",
+          "reading": "",
+          "meaning_vi": "Bạn có thể cho tôi biết hôm nay bảo tàng đóng cửa lúc mấy giờ không?",
+          "meaning_en": "Could you tell me what time the museum closes today?"
+        },
+        {
+          "sentence": "Do you know whether this bus stops near the university?",
+          "reading": "",
+          "meaning_vi": "Bạn có biết chuyến xe buýt này có dừng gần trường đại học không?",
+          "meaning_en": "Do you know whether this bus stops near the university?"
+        },
+        {
+          "sentence": "I wonder how long it takes to walk to the harbor from here.",
+          "reading": "",
+          "meaning_vi": "Tôi tự hỏi đi bộ từ đây ra bến cảng mất bao lâu.",
+          "meaning_en": "I wonder how long it takes to walk to the harbor from here."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_unless_as_long_as",
+      "language": "EN",
+      "level": "B1",
+      "title": "Unless, Provided that & As long as (Trừ khi / Miễn là)",
+      "pattern": "Unless / As long as / Provided that + S + V (hiện tại), S + will / can + V",
+      "summary_vi": "Diễn đạt điều kiện ngoại lệ (trừ khi) hoặc điều kiện thiết yếu (miễn là)",
+      "summary_en": "Expressing conditional exceptions (unless) and strict conditions (as long as)",
+      "explanation_vi": "Unless mang nghĩa 'if ... not' (trừ khi), do đó động từ sau unless chia ở dạng khẳng định. As long as và provided that nhấn mạnh điều kiện bắt buộc phải thỏa mãn (miễn là).",
+      "explanation_en": "Unless means 'if not' and takes an affirmative verb. As long as and provided that emphasize a necessary condition ('only if').",
+      "usage_notes_vi": "Giống câu điều kiện loại 1, không dùng will ngay sau unless, as long as hoặc provided that.",
+      "usage_notes_en": "As in first conditionals, use present simple rather than will inside the unless / as long as clause.",
+      "examples": [
+        {
+          "sentence": "We will hold the picnic outdoors unless it starts raining.",
+          "reading": "",
+          "meaning_vi": "Chúng tôi sẽ tổ chức buổi dã ngoại ngoài trời trừ khi trời bắt đầu mưa.",
+          "meaning_en": "We will hold the picnic outdoors unless it starts raining."
+        },
+        {
+          "sentence": "You can borrow my camera as long as you handle it carefully.",
+          "reading": "",
+          "meaning_vi": "Bạn có thể mượn máy ảnh của tôi miễn là bạn giữ gìn cẩn thận.",
+          "meaning_en": "You can borrow my camera as long as you handle it carefully."
+        },
+        {
+          "sentence": "Provided that we leave before seven, we will avoid the morning traffic.",
+          "reading": "",
+          "meaning_vi": "Miễn là chúng ta xuất phát trước bảy giờ, ta sẽ tránh được tắc đường buổi sáng.",
+          "meaning_en": "Provided that we leave before seven, we will avoid the morning traffic."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_in_case",
+      "language": "EN",
+      "level": "B1",
+      "title": "In case (Phòng khi)",
+      "pattern": "S + V + in case + S + V (hiện tại / quá khứ)",
+      "summary_vi": "Làm một việc chuẩn bị trước để đề phòng một tình huống có thể xảy ra",
+      "summary_en": "Taking a precaution beforehand because something might happen",
+      "explanation_vi": "In case giải thích lý do ta chuẩn bị sẵn một thứ gì đó trước khi tình huống xảy ra (khác với if - chỉ làm khi tình huống thực sự xảy ra).",
+      "explanation_en": "In case explains a precaution taken in advance for a possible future event, unlike if, which triggers an action only when the condition occurs.",
+      "usage_notes_vi": "Phân biệt in case + mệnh đề (phòng khi) với in case of + danh từ (trong trường hợp xảy ra, ví dụ: in case of fire).",
+      "usage_notes_en": "Distinguish in case + clause (precaution) from in case of + noun (e.g., in case of emergency).",
+      "examples": [
+        {
+          "sentence": "Bring a warm sweater in case the evening turns chilly.",
+          "reading": "",
+          "meaning_vi": "Hãy mang theo một chiếc áo len ấm phòng khi buổi tối trở lạnh.",
+          "meaning_en": "Bring a warm sweater in case the evening turns chilly."
+        },
+        {
+          "sentence": "I wrote down the address in case my phone battery runs out.",
+          "reading": "",
+          "meaning_vi": "Tôi đã ghi lại địa chỉ phòng khi điện thoại hết pin.",
+          "meaning_en": "I wrote down the address in case my phone battery runs out."
+        },
+        {
+          "sentence": "She packed extra snacks in case the train was delayed.",
+          "reading": "",
+          "meaning_vi": "Cô ấy mang thêm đồ ăn nhẹ phòng trường hợp tàu bị trễ.",
+          "meaning_en": "She packed extra snacks in case the train was delayed."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_so_such_that",
+      "language": "EN",
+      "level": "B1",
+      "title": "So ... that / Such ... that (Quá ~ đến nỗi mà ~)",
+      "pattern": "so + Adj/Adv + that + Mệnh đề | such + (a/an) + Adj + N + that + Mệnh đề",
+      "summary_vi": "Nhấn mạnh mức độ cao dẫn tới một kết quả cụ thể",
+      "summary_en": "Emphasizing high degree leading to a specific result",
+      "explanation_vi": "Dùng so trước tính từ hoặc trạng từ đứng độc lập (so tired, so quickly), và dùng such trước cụm danh từ (such a long day, such helpful notes) để nhấn mạnh nguyên nhân dẫn đến kết quả sau that.",
+      "explanation_en": "Use so before standalone adjectives or adverbs (so tired, so quickly) and such before noun phrases (such a long day, such helpful notes) to show cause and effect.",
+      "usage_notes_vi": "Trong tiếng Anh nói tự nhiên có thể lược bỏ that (ví dụ: It was so loud I could barely hear).",
+      "usage_notes_en": "In casual speech, that is often omitted (e.g., It was so loud I could barely hear).",
+      "examples": [
+        {
+          "sentence": "The lecture was so clear that every student understood the concept.",
+          "reading": "",
+          "meaning_vi": "Bài giảng rõ ràng đến mức mọi sinh viên đều hiểu khái niệm đó.",
+          "meaning_en": "The lecture was so clear that every student understood the concept."
+        },
+        {
+          "sentence": "It was such a peaceful village that we decided to stay an extra night.",
+          "reading": "",
+          "meaning_vi": "Đó là một ngôi làng yên bình đến nỗi chúng tôi quyết định ở lại thêm một đêm.",
+          "meaning_en": "It was such a peaceful village that we decided to stay an extra night."
+        },
+        {
+          "sentence": "He spoke so softly that people in the back row could not hear him.",
+          "reading": "",
+          "meaning_vi": "Anh ấy nói nhỏ đến mức những người ngồi hàng ghế sau không nghe thấy.",
+          "meaning_en": "He spoke so softly that people in the back row could not hear him."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_purpose_in_order_to_so_that",
+      "language": "EN",
+      "level": "B1",
+      "title": "Clauses of Purpose: in order to / so that (Diễn đạt mục đích)",
+      "pattern": "in order (not) to / so as (not) to + V | so that + S + can / could / will / would + V",
+      "summary_vi": "Nêu mục đích của hành động bằng cụm động từ nguyên mẫu hoặc mệnh đề so that",
+      "summary_en": "Expressing purpose using infinitive phrases or so that clauses",
+      "explanation_vi": "In order to và so as to dùng khi hai vế có cùng chủ ngữ (trang trọng hơn to-V đơn thuần). Khi hai vế khác chủ ngữ hoặc muốn đi kèm động từ khuyết thiếu (can/could/won't), dùng so that + mệnh đề.",
+      "explanation_en": "In order to and so as to express purpose cleanly with the same subject. Use so that + subject + modal (can, could, will, would) when subjects differ or to emphasize ability/outcome.",
+      "usage_notes_vi": "Dạng phủ định của cụm nguyên mẫu là in order not to + V hoặc so as not to + V (không dùng not to đứng một mình chỉ mục đích).",
+      "usage_notes_en": "For negative purpose, use in order not to + V or so as not to + V rather than a bare not to.",
+      "examples": [
+        {
+          "sentence": "She left early in order to catch the first ferry to the island.",
+          "reading": "",
+          "meaning_vi": "Cô ấy rời đi sớm để kịp chuyến phà đầu tiên ra đảo.",
+          "meaning_en": "She left early in order to catch the first ferry to the island."
+        },
+        {
+          "sentence": "I spoke slowly so that the new members could take accurate notes.",
+          "reading": "",
+          "meaning_vi": "Tôi đã nói chậm để các thành viên mới có thể ghi chép chính xác.",
+          "meaning_en": "I spoke slowly so that the new members could take accurate notes."
+        },
+        {
+          "sentence": "He closed the door quietly so as not to wake the sleeping child.",
+          "reading": "",
+          "meaning_vi": "Anh ấy khẽ đóng cửa để không đánh thức đứa trẻ đang ngủ.",
+          "meaning_en": "He closed the door quietly so as not to wake the sleeping child."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_contrast_however_while_whereas",
+      "language": "EN",
+      "level": "B1",
+      "title": "Contrast Linkers: whereas / while / however (Liên từ đối lập)",
+      "pattern": "Clause A, whereas / while Clause B | Clause A. However, Clause B",
+      "summary_vi": "Đối chiếu hai sự thật trái ngược hoặc chuyển ý tương phản giữa hai câu",
+      "summary_en": "Contrasting two differing facts or introducing a contrasting sentence",
+      "explanation_vi": "Whereas và while nối hai mệnh đề đối chiếu trực tiếp trong cùng một câu. However là trạng từ liên kết đứng đầu câu mới (hoặc sau dấu chấm phẩy) và luôn có dấu phẩy ngăn cách.",
+      "explanation_en": "Whereas and while directly contrast two clauses within one sentence. However is a conjunctive adverb that starts a new sentence (or follows a semicolon) and is set off by a comma.",
+      "usage_notes_vi": "Không dùng however như but để nối hai mệnh đề chỉ bằng một dấu phẩy.",
+      "usage_notes_en": "Do not join two independent clauses with just a comma and however; use a period or semicolon first.",
+      "examples": [
+        {
+          "sentence": "My sister loves lively cities, whereas I prefer quiet mountain towns.",
+          "reading": "",
+          "meaning_vi": "Chị gái tôi thích thành phố sôi động, trong khi tôi lại thích những thị trấn miền núi yên bình.",
+          "meaning_en": "My sister loves lively cities, whereas I prefer quiet mountain towns."
+        },
+        {
+          "sentence": "The apartment is compact; however, it gets plenty of natural light.",
+          "reading": "",
+          "meaning_vi": "Căn hộ tuy nhỏ gọn; tuy nhiên, nó đón được rất nhiều ánh sáng tự nhiên.",
+          "meaning_en": "The apartment is compact; however, it gets plenty of natural light."
+        },
+        {
+          "sentence": "While the first draft was short, the final report included detailed charts.",
+          "reading": "",
+          "meaning_vi": "Trong khi bản nháp đầu tiên khá ngắn, bản báo cáo cuối cùng lại có đầy đủ biểu đồ chi tiết.",
+          "meaning_en": "While the first draft was short, the final report included detailed charts."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_reason_result_connectors",
+      "language": "EN",
+      "level": "B1",
+      "title": "Reason & Result Connectors: due to / therefore / as a result (Liên từ nguyên nhân và kết quả)",
+      "pattern": "due to / because of + N | Clause A. Therefore / As a result, Clause B",
+      "summary_vi": "Diễn đạt quan hệ nhân quả mạch lạc trong văn viết và thuyết trình trung cấp",
+      "summary_en": "Expressing clear cause and effect in intermediate writing and speech",
+      "explanation_vi": "Due to và because of đứng trước danh từ hoặc cụm danh từ để nêu nguyên nhân. Therefore, consequently và as a result đứng đầu câu kết quả để nối ý logic.",
+      "explanation_en": "Due to and because of precede nouns or noun phrases to state a cause. Therefore and as a result introduce a logical consequence in a new sentence or after a semicolon.",
+      "usage_notes_vi": "Sau due to và because of dùng danh từ hoặc V-ing (không dùng mệnh đề đầy đủ có chủ ngữ và động từ chia thì).",
+      "usage_notes_en": "Follow due to and because of with a noun or gerund, not a full finite clause.",
+      "examples": [
+        {
+          "sentence": "The outdoor concert was postponed due to a sudden thunderstorm.",
+          "reading": "",
+          "meaning_vi": "Buổi hòa nhạc ngoài trời đã bị hoãn do cơn giông bất ngờ.",
+          "meaning_en": "The outdoor concert was postponed due to a sudden thunderstorm."
+        },
+        {
+          "sentence": "She reviewed her flashcards every morning; as a result, her reading speed doubled.",
+          "reading": "",
+          "meaning_vi": "Cô ấy ôn thẻ ghi nhớ mỗi sáng; kết quả là tốc độ đọc của cô ấy tăng gấp đôi.",
+          "meaning_en": "She reviewed her flashcards every morning; as a result, her reading speed doubled."
+        },
+        {
+          "sentence": "The bridge is closed for repairs. Therefore, drivers must use the southern route.",
+          "reading": "",
+          "meaning_vi": "Cây cầu đang đóng để sửa chữa. Vì vậy, người lái xe phải đi tuyến đường phía nam.",
+          "meaning_en": "The bridge is closed for repairs. Therefore, drivers must use the southern route."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_passive_modals",
+      "language": "EN",
+      "level": "B1",
+      "title": "Passive Voice with Modal Verbs (Bị động với động từ khuyết thiếu)",
+      "pattern": "S + can / must / should / might / will + be + V3/V-ed",
+      "summary_vi": "Diễn đạt khả năng, quy định, lời khuyên hoặc dự đoán ở thể bị động",
+      "summary_en": "Expressing possibility, obligation, advice, or prediction in the passive voice",
+      "explanation_vi": "Đặt động từ khuyết thiếu trước be + phân từ hai (V3/V-ed) để nhấn mạnh điều có thể, phải hoặc nên được thực hiện đối với sự vật, rất phổ biến trong hướng dẫn và quy định.",
+      "explanation_en": "Combines a modal verb with be + past participle to express what can, must, should, or might be done to a subject; common in rules and instructions.",
+      "usage_notes_vi": "Động từ be sau động từ khuyết thiếu luôn giữ nguyên dạng be (không chia is/are/was).",
+      "usage_notes_en": "Always keep be in its base form after any modal verb (never is/are/was).",
+      "examples": [
+        {
+          "sentence": "Library books must be returned within fourteen days.",
+          "reading": "",
+          "meaning_vi": "Sách thư viện phải được trả lại trong vòng mười bốn ngày.",
+          "meaning_en": "Library books must be returned within fourteen days."
+        },
+        {
+          "sentence": "This setting can be adjusted anytime from the preferences menu.",
+          "reading": "",
+          "meaning_vi": "Cài đặt này có thể được điều chỉnh bất cứ lúc nào từ trình đơn tùy chọn.",
+          "meaning_en": "This setting can be adjusted anytime from the preferences menu."
+        },
+        {
+          "sentence": "All laboratory equipment should be cleaned carefully after each class.",
+          "reading": "",
+          "meaning_vi": "Toàn bộ thiết bị phòng thí nghiệm nên được vệ sinh cẩn thận sau mỗi buổi học.",
+          "meaning_en": "All laboratory equipment should be cleaned carefully after each class."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_verb_object_to_infinitive",
+      "language": "EN",
+      "level": "B1",
+      "title": "Verb + Object + to-Infinitive (Động từ + Tân ngữ + to-V)",
+      "pattern": "S + encourage / allow / expect / persuade / invite + O + (not) to + V",
+      "summary_vi": "Tác động, khích lệ, cho phép hoặc kỳ vọng ai đó làm một hành động",
+      "summary_en": "Encouraging, allowing, expecting, or persuading someone to do something",
+      "explanation_vi": "Nhiều động từ thông dụng trong tiếng Anh cần tân ngữ chỉ người đứng giữa động từ chính và động từ nguyên mẫu có to (khác với cấu trúc that-clause).",
+      "explanation_en": "Many common English verbs require a person object between the main verb and the to-infinitive rather than a that-clause.",
+      "usage_notes_vi": "Tránh lỗi phổ biến: dùng want someone to do (không nói want that someone does).",
+      "usage_notes_en": "Avoid the common mistake of using a that-clause after want or allow; use want/allow someone to do.",
+      "examples": [
+        {
+          "sentence": "Our coach encouraged us to keep practicing even after a tough loss.",
+          "reading": "",
+          "meaning_vi": "Huấn luyện viên khích lệ chúng tôi tiếp tục luyện tập ngay cả sau một trận thua khó khăn.",
+          "meaning_en": "Our coach encouraged us to keep practicing even after a tough loss."
+        },
+        {
+          "sentence": "This pass allows visitors to enter all four museums in the district.",
+          "reading": "",
+          "meaning_vi": "Tấm vé này cho phép du khách vào tham quan cả bốn bảo tàng trong quận.",
+          "meaning_en": "This pass allows visitors to enter all four museums in the district."
+        },
+        {
+          "sentence": "She persuaded her cousin to join the weekend cycling club.",
+          "reading": "",
+          "meaning_vi": "Cô ấy đã thuyết phục anh họ tham gia câu lạc bộ đạp xe cuối tuần.",
+          "meaning_en": "She persuaded her cousin to join the weekend cycling club."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_make_let_bare_infinitive",
+      "language": "EN",
+      "level": "B1",
+      "title": "Make & Let + Object + Bare Infinitive (Bắt buộc và cho phép ai làm gì)",
+      "pattern": "S + make / let + O + V (nguyên mẫu không to)",
+      "summary_vi": "Khiến / bắt ai đó làm gì (make) hoặc cho phép ai làm gì (let) không dùng to",
+      "summary_en": "Forcing or causing someone to do something (make) or permitting them (let) without to",
+      "explanation_vi": "Ở thể chủ động, make và let luôn đi trực tiếp với tân ngữ và động từ nguyên mẫu không có to. Make diễn tả sự bắt buộc hoặc tạo cảm xúc/phản ứng; let diễn tả sự cho phép.",
+      "explanation_en": "In the active voice, make and let are followed by an object and a bare infinitive without to. Make expresses force or causing a reaction; let expresses permission.",
+      "usage_notes_vi": "Khi chuyển make sang thể bị động thì phải khôi phục to (He was made to wait), còn let thường chuyển sang be allowed to.",
+      "usage_notes_en": "In the passive voice, make regains to (He was made to wait), while let is replaced by be allowed to.",
+      "examples": [
+        {
+          "sentence": "That funny story made everyone in the room laugh out loud.",
+          "reading": "",
+          "meaning_vi": "Câu chuyện hài hước đó khiến mọi người trong phòng bật cười lớn.",
+          "meaning_en": "That funny story made everyone in the room laugh out loud."
+        },
+        {
+          "sentence": "My parents let me choose my own university major.",
+          "reading": "",
+          "meaning_vi": "Bố mẹ tôi cho phép tôi tự chọn chuyên ngành đại học của mình.",
+          "meaning_en": "My parents let me choose my own university major."
+        },
+        {
+          "sentence": "The sudden rain made us cancel our afternoon tennis match.",
+          "reading": "",
+          "meaning_vi": "Cơn mưa bất chợt khiến chúng tôi phải hủy trận quần vợt buổi chiều.",
+          "meaning_en": "The sudden rain made us cancel our afternoon tennis match."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_ed_vs_ing_adjectives",
+      "language": "EN",
+      "level": "B1",
+      "title": "-ed vs -ing Participial Adjectives (Tính từ đuôi -ed và -ing)",
+      "pattern": "S(người) + be + V-ed (cảm thấy ~) | S(sự vật/tình huống) + be + V-ing (gây cảm giác ~)",
+      "summary_vi": "Phân biệt tính từ chỉ cảm xúc của người (-ed) và bản chất gây cảm xúc (-ing)",
+      "summary_en": "Distinguishing how someone feels (-ed) from what causes the feeling (-ing)",
+      "explanation_vi": "Tính từ đuôi -ed (excited, tired, confused, amazed) mô tả trạng thái cảm xúc của người hoặc sinh vật. Tính từ đuôi -ing (exciting, tiring, confusing, amazing) mô tả đặc tính của sự việc, đồ vật hoặc người gây ra cảm xúc đó.",
+      "explanation_en": "Adjectives ending in -ed describe a person's feeling (excited, tired, confused). Adjectives ending in -ing describe the thing, situation, or person that causes that feeling.",
+      "usage_notes_vi": "Chú ý tránh nhầm lẫn: 'I am bored' (tôi thấy chán) khác hẳn với 'I am boring' (tôi là người nhàm chán).",
+      "usage_notes_en": "Be careful not to mix them up: 'I am bored' describes your feeling, whereas 'I am boring' describes your personality.",
+      "examples": [
+        {
+          "sentence": "Everyone was amazed by the breathtaking view from the mountain peak.",
+          "reading": "",
+          "meaning_vi": "Mọi người đều kinh ngạc trước khung cảnh ngoạn mục từ đỉnh núi.",
+          "meaning_en": "Everyone was amazed by the breathtaking view from the mountain peak."
+        },
+        {
+          "sentence": "The instructions were confusing, so several learners felt frustrated.",
+          "reading": "",
+          "meaning_vi": "Hướng dẫn hơi rối rắm nên vài người học cảm thấy bối rối và nản lòng.",
+          "meaning_en": "The instructions were confusing, so several learners felt frustrated."
+        },
+        {
+          "sentence": "After a tiring hike, we felt relaxed in the warm hot spring.",
+          "reading": "",
+          "meaning_vi": "Sau chuyến leo núi mệt nhọc, chúng tôi cảm thấy thư giãn trong làn suối nước nóng ấm áp.",
+          "meaning_en": "After a tiring hike, we felt relaxed in the warm hot spring."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_comparative_modifiers",
+      "language": "EN",
+      "level": "B1",
+      "title": "Comparative Modifiers & Double Comparatives (Bổ ngữ so sánh và So sánh kép)",
+      "pattern": "much / far / a lot / slightly + Adj-er / more Adj | The + so sánh hơn ..., the + so sánh hơn ...",
+      "summary_vi": "Nhấn mạnh mức độ chênh lệch trong so sánh và cấu trúc càng ~ càng ~",
+      "summary_en": "Modifying degree in comparisons and expressing proportional change (the more..., the more...)",
+      "explanation_vi": "Thêm much, far, a lot để nhấn mạnh sự chênh lệch lớn, hoặc a bit, slightly cho sự chênh lệch nhỏ trước dạng so sánh hơn. Cấu trúc The + comparative..., the + comparative... diễn tả quan hệ tỉ lệ thuận (càng ~ càng ~).",
+      "explanation_en": "Use much, far, or a lot for a big difference, and slightly or a bit for a small difference before comparatives. Use 'the + comparative..., the + comparative...' for proportional change.",
+      "usage_notes_vi": "Không dùng very trước tính từ so sánh hơn (nói much faster, không nói very faster).",
+      "usage_notes_en": "Never use very before a comparative adjective (say much faster, not very faster).",
+      "examples": [
+        {
+          "sentence": "This new bicycle is much lighter than my old steel frame.",
+          "reading": "",
+          "meaning_vi": "Chiếc xe đạp mới này nhẹ hơn rất nhiều so với chiếc khung thép cũ của tôi.",
+          "meaning_en": "This new bicycle is much lighter than my old steel frame."
+        },
+        {
+          "sentence": "The more regularly you practice speaking, the more confident you become.",
+          "reading": "",
+          "meaning_vi": "Bạn luyện nói càng đều đặn thì bạn càng trở nên tự tin hơn.",
+          "meaning_en": "The more regularly you practice speaking, the more confident you become."
+        },
+        {
+          "sentence": "Today is slightly warmer than yesterday, so we can eat on the terrace.",
+          "reading": "",
+          "meaning_vi": "Hôm nay ấm hơn hôm qua một chút nên chúng ta có thể ăn ngoài sân hiên.",
+          "meaning_en": "Today is slightly warmer than yesterday, so we can eat on the terrace."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_quantifiers_few_little_plenty",
+      "language": "EN",
+      "level": "B1",
+      "title": "Quantifiers: a few / few / a little / little / plenty of (Lượng từ sắc thái)",
+      "pattern": "(a) few + N(đếm được số nhiều) | (a) little + N(không đếm được) | plenty of + N",
+      "summary_vi": "Phân biệt sắc thái tích cực (có một vài / một ít) với tiêu cực (rất ít, gần như không đủ)",
+      "summary_en": "Distinguishing positive small amounts (a few / a little) from scarcity (few / little)",
+      "explanation_vi": "A few và a little mang nghĩa tích cực ('có một ít, đủ dùng'). Ngược lại, few và little (không có a) nhấn mạnh sự thiếu hụt ('rất ít, không đủ'). Plenty of dùng cho cả danh từ đếm được và không đếm được với nghĩa 'dư dả'.",
+      "explanation_en": "A few and a little have a positive sense ('some, enough'). Few and little without 'a' carry a negative sense ('hardly any, not enough'). Plenty of works with both countable and uncountable nouns.",
+      "usage_notes_vi": "Dùng few/a few cho danh từ đếm được số nhiều (friends, ideas) và little/a little cho danh từ không đếm được (time, patience).",
+      "usage_notes_en": "Pair few / a few with plural countable nouns and little / a little with uncountable nouns.",
+      "examples": [
+        {
+          "sentence": "We have a few seats left near the front of the hall.",
+          "reading": "",
+          "meaning_vi": "Chúng tôi vẫn còn một vài chỗ ngồi ở gần phía trước hội trường.",
+          "meaning_en": "We have a few seats left near the front of the hall."
+        },
+        {
+          "sentence": "There is little time remaining before the submission portal closes.",
+          "reading": "",
+          "meaning_vi": "Thời gian còn lại rất ít trước khi cổng nộp bài đóng lại.",
+          "meaning_en": "There is little time remaining before the submission portal closes."
+        },
+        {
+          "sentence": "Don't worry; we have plenty of snacks and water for everyone.",
+          "reading": "",
+          "meaning_vi": "Đừng lo lắng; chúng ta có dư dả đồ ăn nhẹ và nước cho tất cả mọi người.",
+          "meaning_en": "Don't worry; we have plenty of snacks and water for everyone."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_separable_phrasal_verbs",
+      "language": "EN",
+      "level": "B1",
+      "title": "Separable vs Inseparable Phrasal Verbs (Cụm động từ tách được và không tách được)",
+      "pattern": "V + Particle + N / V + N + Particle | V + Pronoun + Particle (bắt buộc tách)",
+      "summary_vi": "Quy tắc đặt vị trí tân ngữ danh từ và đại từ trong cụm động từ tiếng Anh",
+      "summary_en": "Placing noun and pronoun objects correctly in separable and inseparable phrasal verbs",
+      "explanation_vi": "Với cụm động từ tách được (pick up, turn off, look up, put off), tân ngữ là danh từ có thể đặt giữa hoặc sau tiểu từ, nhưng tân ngữ là đại từ (it, them, him) bắt buộc đặt ở giữa. Cụm không tách được (look after, run into, get over) luôn giữ động từ và giới từ liền nhau.",
+      "explanation_en": "With separable phrasal verbs (pick up, turn off, look up), a noun object can go either in the middle or at the end, but a pronoun object MUST go in the middle. Inseparable verbs (look after, run into) keep the verb and preposition together.",
+      "usage_notes_vi": "Luôn nói 'turn it off' hoặc 'pick them up' (không bao giờ nói 'turn off it' hay 'pick up them').",
+      "usage_notes_en": "Always say 'turn it off' or 'pick them up', never 'turn off it' or 'pick up them'.",
+      "examples": [
+        {
+          "sentence": "If you don't know a word, look it up in the offline dictionary.",
+          "reading": "",
+          "meaning_vi": "Nếu bạn không biết từ nào, hãy tra nó trong từ điển ngoại tuyến.",
+          "meaning_en": "If you don't know a word, look it up in the offline dictionary."
+        },
+        {
+          "sentence": "We had to put the meeting off until Thursday afternoon.",
+          "reading": "",
+          "meaning_vi": "Chúng tôi đã phải hoãn cuộc họp lại đến chiều thứ Năm.",
+          "meaning_en": "We had to put the meeting off until Thursday afternoon."
+        },
+        {
+          "sentence": "She promised to look after our plants while we were away.",
+          "reading": "",
+          "meaning_vi": "Cô ấy hứa sẽ chăm sóc cây cối giúp chúng tôi trong lúc đi vắng.",
+          "meaning_en": "She promised to look after our plants while we were away."
+        }
+      ]
+    },
+    {
+      "id": "en_b1_noun_clauses_that_what",
+      "language": "EN",
+      "level": "B1",
+      "title": "Noun Clauses with 'what' and 'that' (Mệnh đề danh ngữ với what và that)",
+      "pattern": "What + S + V + V(chính) | S + V + (that) + Mệnh đề",
+      "summary_vi": "Dùng cả một mệnh đề đóng vai trò như chủ ngữ hoặc tân ngữ trong câu",
+      "summary_en": "Using a whole clause as the subject or object of a sentence",
+      "explanation_vi": "Mệnh đề mở đầu bằng what (nghĩa là 'điều mà / thứ mà') có thể làm chủ ngữ hoặc tân ngữ của câu chính. Mệnh đề mở đầu bằng that thường làm tân ngữ sau các động từ nhận thức và cảm xúc (believe, realize, hope, be glad).",
+      "explanation_en": "A clause starting with what ('the thing that') acts as a subject or object. A that-clause commonly serves as the object after mental or reporting verbs (believe, realize, hope, notice).",
+      "usage_notes_vi": "Khi mệnh đề what làm chủ ngữ, động từ chính thường chia ở số ít (What matters most is consistency).",
+      "usage_notes_en": "When a what-clause acts as the subject, the main verb is usually singular (What matters most is consistency).",
+      "examples": [
+        {
+          "sentence": "What matters most in language learning is steady daily practice.",
+          "reading": "",
+          "meaning_vi": "Điều quan trọng nhất trong việc học ngoại ngữ là luyện tập đều đặn mỗi ngày.",
+          "meaning_en": "What matters most in language learning is steady daily practice."
+        },
+        {
+          "sentence": "I really appreciate what you did to help our team finish on time.",
+          "reading": "",
+          "meaning_vi": "Tôi thực sự trân trọng những gì bạn đã làm để giúp nhóm hoàn thành đúng hạn.",
+          "meaning_en": "I really appreciate what you did to help our team finish on time."
+        },
+        {
+          "sentence": "We were glad that the outdoor festival stayed dry all afternoon.",
+          "reading": "",
+          "meaning_vi": "Chúng tôi rất mừng là lễ hội ngoài trời đã khô ráo suốt cả buổi chiều.",
+          "meaning_en": "We were glad that the outdoor festival stayed dry all afternoon."
         }
       ]
     }

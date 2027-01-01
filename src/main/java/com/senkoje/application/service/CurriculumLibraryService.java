@@ -27,7 +27,9 @@ import java.io.IOException;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -200,6 +202,36 @@ public class CurriculumLibraryService {
             filtered.add(point);
         }
         return List.copyOf(filtered);
+    }
+
+    /**
+     * Đếm số lượng điểm ngữ pháp theo từng trình độ theo đúng thứ tự chuẩn cho một ngôn ngữ đích
+     * (N5..N1 cho tiếng Nhật hoặc A1..C2 cho tiếng Anh).
+     *
+     * @param language ngôn ngữ đích cần thống kê (null để thống kê cả JA và EN)
+     * @return ánh xạ bất biến giữ đúng thứ tự trình độ từ mã trình độ sang số lượng điểm ngữ pháp
+     */
+    public Map<String, Integer> countGrammarPointsByLevel(TargetLanguage language) {
+        Map<String, Integer> counts = new LinkedHashMap<>();
+        if (language == null || language == TargetLanguage.JA) {
+            for (String code : List.of("N5", "N4", "N3", "N2", "N1")) {
+                counts.put(code, 0);
+            }
+        }
+        if (language == null || language == TargetLanguage.EN) {
+            for (String code : List.of("A1", "A2", "B1", "B2", "C1", "C2")) {
+                counts.put(code, 0);
+            }
+        }
+
+        for (GrammarPoint point : getAllGrammarPoints()) {
+            if (language != null && point.language() != language) {
+                continue;
+            }
+            String code = point.level().code();
+            counts.merge(code, 1, Integer::sum);
+        }
+        return Collections.unmodifiableMap(counts);
     }
 
     /**

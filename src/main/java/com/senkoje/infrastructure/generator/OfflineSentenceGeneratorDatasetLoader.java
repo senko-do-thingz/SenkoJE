@@ -48,18 +48,22 @@ public class OfflineSentenceGeneratorDatasetLoader {
     public static final String DEFAULT_JA_LEXICON_RESOURCE = "/generator/ja_lexicon.json";
     public static final String DEFAULT_JA_TEMPLATES_RESOURCE = "/generator/ja_templates.json";
     public static final String DEFAULT_JA_TEMPLATES_N4_RESOURCE = "/generator/ja_templates_n4.json";
+    public static final String DEFAULT_JA_TEMPLATES_N3_RESOURCE = "/generator/ja_templates_n3.json";
     public static final List<String> DEFAULT_JA_TEMPLATE_RESOURCES = List.of(
             DEFAULT_JA_TEMPLATES_RESOURCE,
-            DEFAULT_JA_TEMPLATES_N4_RESOURCE
+            DEFAULT_JA_TEMPLATES_N4_RESOURCE,
+            DEFAULT_JA_TEMPLATES_N3_RESOURCE
     );
     public static final String DEFAULT_JA_BLOCKLIST_RESOURCE = "/generator/ja_blocklist.json";
 
     public static final String DEFAULT_EN_LEXICON_RESOURCE = "/generator/en_lexicon.json";
     public static final String DEFAULT_EN_TEMPLATES_RESOURCE = "/generator/en_templates.json";
     public static final String DEFAULT_EN_TEMPLATES_A2_RESOURCE = "/generator/en_templates_a2.json";
+    public static final String DEFAULT_EN_TEMPLATES_B1_RESOURCE = "/generator/en_templates_b1.json";
     public static final List<String> DEFAULT_EN_TEMPLATE_RESOURCES = List.of(
             DEFAULT_EN_TEMPLATES_RESOURCE,
-            DEFAULT_EN_TEMPLATES_A2_RESOURCE
+            DEFAULT_EN_TEMPLATES_A2_RESOURCE,
+            DEFAULT_EN_TEMPLATES_B1_RESOURCE
     );
     public static final String DEFAULT_EN_BLOCKLIST_RESOURCE = "/generator/en_blocklist.json";
 

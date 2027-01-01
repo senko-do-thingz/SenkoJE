@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.Set;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
@@ -493,15 +495,201 @@ class ConjugatorTest {
                 conjugator.conjugate(kureru, ConjugationForm.IMPERATIVE));
     }
 
+    @ParameterizedTest(name = "Extended {0} ({2}) -> {3} = {4} [{5}]")
+    @MethodSource("extendedFormsMatrix")
+    void shouldConjugateDictionaryMasuStemAdverbialAndPrenominalForms(
+            String term,
+            String reading,
+            WordClass wordClass,
+            ConjugationForm form,
+            String expectedSurface,
+            String expectedReading,
+            ConjugationRule expectedRule
+    ) {
+        ConjugationTarget target = new ConjugationTarget(term, reading, wordClass);
+        ConjugationResult actual = conjugator.conjugate(target, form);
+
+        assertEquals(expectedSurface, actual.surface());
+        assertEquals(expectedReading, actual.reading());
+        assertEquals(expectedRule, actual.rule());
+    }
+
+    private static Stream<Arguments> extendedFormsMatrix() {
+        return Stream.of(
+                // 9 đuôi Ngũ đoạn chuẩn: DICTIONARY và MASU_STEM
+                row("書く", "かく", WordClass.GODAN, ConjugationForm.DICTIONARY, "書く", "かく", ConjugationRule.DICTIONARY_BASE),
+                row("書く", "かく", WordClass.GODAN, ConjugationForm.MASU_STEM, "書き", "かき", ConjugationRule.GODAN_I_STEM_RENYOUKEI),
+                row("泳ぐ", "およぐ", WordClass.GODAN, ConjugationForm.DICTIONARY, "泳ぐ", "およぐ", ConjugationRule.DICTIONARY_BASE),
+                row("泳ぐ", "およぐ", WordClass.GODAN, ConjugationForm.MASU_STEM, "泳ぎ", "およぎ", ConjugationRule.GODAN_I_STEM_RENYOUKEI),
+                row("話す", "はなす", WordClass.GODAN, ConjugationForm.DICTIONARY, "話す", "はなす", ConjugationRule.DICTIONARY_BASE),
+                row("話す", "はなす", WordClass.GODAN, ConjugationForm.MASU_STEM, "話し", "はなし", ConjugationRule.GODAN_I_STEM_RENYOUKEI),
+                row("待つ", "まつ", WordClass.GODAN, ConjugationForm.DICTIONARY, "待つ", "まつ", ConjugationRule.DICTIONARY_BASE),
+                row("待つ", "まつ", WordClass.GODAN, ConjugationForm.MASU_STEM, "待ち", "まち", ConjugationRule.GODAN_I_STEM_RENYOUKEI),
+                row("死ぬ", "しぬ", WordClass.GODAN, ConjugationForm.DICTIONARY, "死ぬ", "しぬ", ConjugationRule.DICTIONARY_BASE),
+                row("死ぬ", "しぬ", WordClass.GODAN, ConjugationForm.MASU_STEM, "死に", "しに", ConjugationRule.GODAN_I_STEM_RENYOUKEI),
+                row("遊ぶ", "あそぶ", WordClass.GODAN, ConjugationForm.DICTIONARY, "遊ぶ", "あそぶ", ConjugationRule.DICTIONARY_BASE),
+                row("遊ぶ", "あそぶ", WordClass.GODAN, ConjugationForm.MASU_STEM, "遊び", "あそび", ConjugationRule.GODAN_I_STEM_RENYOUKEI),
+                row("読む", "よむ", WordClass.GODAN, ConjugationForm.DICTIONARY, "読む", "よむ", ConjugationRule.DICTIONARY_BASE),
+                row("読む", "よむ", WordClass.GODAN, ConjugationForm.MASU_STEM, "読み", "よみ", ConjugationRule.GODAN_I_STEM_RENYOUKEI),
+                row("帰る", "かえる", WordClass.GODAN, ConjugationForm.DICTIONARY, "帰る", "かえる", ConjugationRule.DICTIONARY_BASE),
+                row("帰る", "かえる", WordClass.GODAN, ConjugationForm.MASU_STEM, "帰り", "かえり", ConjugationRule.GODAN_I_STEM_RENYOUKEI),
+                row("買う", "かう", WordClass.GODAN, ConjugationForm.DICTIONARY, "買う", "かう", ConjugationRule.DICTIONARY_BASE),
+                row("買う", "かう", WordClass.GODAN, ConjugationForm.MASU_STEM, "買い", "かい", ConjugationRule.GODAN_I_STEM_RENYOUKEI),
+
+                // Ngoại lệ Ngũ đoạn: 行く, ある, 問う và 5 động từ kính ngữ Ngũ đoạn
+                row("行く", "いく", WordClass.GODAN, ConjugationForm.DICTIONARY, "行く", "いく", ConjugationRule.DICTIONARY_BASE),
+                row("行く", "いく", WordClass.GODAN, ConjugationForm.MASU_STEM, "行き", "いき", ConjugationRule.GODAN_I_STEM_RENYOUKEI),
+                row("ある", "ある", WordClass.GODAN, ConjugationForm.DICTIONARY, "ある", "ある", ConjugationRule.DICTIONARY_BASE),
+                row("ある", "ある", WordClass.GODAN, ConjugationForm.MASU_STEM, "あり", "あり", ConjugationRule.GODAN_I_STEM_RENYOUKEI),
+                row("問う", "とう", WordClass.GODAN, ConjugationForm.DICTIONARY, "問う", "とう", ConjugationRule.DICTIONARY_BASE),
+                row("問う", "とう", WordClass.GODAN, ConjugationForm.MASU_STEM, "問い", "とい", ConjugationRule.GODAN_I_STEM_RENYOUKEI),
+                row("いらっしゃる", "いらっしゃる", WordClass.GODAN, ConjugationForm.DICTIONARY, "いらっしゃる", "いらっしゃる", ConjugationRule.DICTIONARY_BASE),
+                row("いらっしゃる", "いらっしゃる", WordClass.GODAN, ConjugationForm.MASU_STEM, "いらっしゃい", "いらっしゃい", ConjugationRule.EXCEPTION_HONORIFIC_GODAN_POLITE),
+                row("くださる", "くださる", WordClass.GODAN, ConjugationForm.MASU_STEM, "ください", "ください", ConjugationRule.EXCEPTION_HONORIFIC_GODAN_POLITE),
+                row("下さる", "くださる", WordClass.GODAN, ConjugationForm.MASU_STEM, "下さい", "ください", ConjugationRule.EXCEPTION_HONORIFIC_GODAN_POLITE),
+                row("おっしゃる", "おっしゃる", WordClass.GODAN, ConjugationForm.MASU_STEM, "おっしゃい", "おっしゃい", ConjugationRule.EXCEPTION_HONORIFIC_GODAN_POLITE),
+                row("なさる", "なさる", WordClass.GODAN, ConjugationForm.MASU_STEM, "なさい", "なさい", ConjugationRule.EXCEPTION_HONORIFIC_GODAN_POLITE),
+                row("ござる", "ござる", WordClass.GODAN, ConjugationForm.MASU_STEM, "ござい", "ござい", ConjugationRule.EXCEPTION_HONORIFIC_GODAN_POLITE),
+
+                // Nhất đoạn: 食べる, 見る, くれる
+                row("食べる", "たべる", WordClass.ICHIDAN, ConjugationForm.DICTIONARY, "食べる", "たべる", ConjugationRule.DICTIONARY_BASE),
+                row("食べる", "たべる", WordClass.ICHIDAN, ConjugationForm.MASU_STEM, "食べ", "たべ", ConjugationRule.ICHIDAN_DROP_RU),
+                row("見る", "みる", WordClass.ICHIDAN, ConjugationForm.DICTIONARY, "見る", "みる", ConjugationRule.DICTIONARY_BASE),
+                row("見る", "みる", WordClass.ICHIDAN, ConjugationForm.MASU_STEM, "見", "み", ConjugationRule.ICHIDAN_DROP_RU),
+                row("くれる", "くれる", WordClass.ICHIDAN, ConjugationForm.DICTIONARY, "くれる", "くれる", ConjugationRule.DICTIONARY_BASE),
+                row("くれる", "くれる", WordClass.ICHIDAN, ConjugationForm.MASU_STEM, "くれ", "くれ", ConjugationRule.ICHIDAN_DROP_RU),
+
+                // Bất quy tắc する và ghép danh từ + する
+                row("する", "する", WordClass.SURU, ConjugationForm.DICTIONARY, "する", "する", ConjugationRule.DICTIONARY_BASE),
+                row("する", "する", WordClass.SURU, ConjugationForm.MASU_STEM, "し", "し", ConjugationRule.SURU_IRREGULAR),
+                row("勉強する", "べんきょうする", WordClass.SURU, ConjugationForm.DICTIONARY, "勉強する", "べんきょうする", ConjugationRule.DICTIONARY_BASE),
+                row("勉強する", "べんきょうする", WordClass.SURU, ConjugationForm.MASU_STEM, "勉強し", "べんきょうし", ConjugationRule.SURU_IRREGULAR),
+
+                // Bất quy tắc 来る, くる và 持って来る (bảo toàn chữ Hán 来 trong khi đọc đổi sang き)
+                row("来る", "くる", WordClass.KURU, ConjugationForm.DICTIONARY, "来る", "くる", ConjugationRule.DICTIONARY_BASE),
+                row("来る", "くる", WordClass.KURU, ConjugationForm.MASU_STEM, "来", "き", ConjugationRule.KURU_IRREGULAR),
+                row("くる", "くる", WordClass.KURU, ConjugationForm.DICTIONARY, "くる", "くる", ConjugationRule.DICTIONARY_BASE),
+                row("くる", "くる", WordClass.KURU, ConjugationForm.MASU_STEM, "き", "き", ConjugationRule.KURU_IRREGULAR),
+                row("持って来る", "もってくる", WordClass.KURU, ConjugationForm.DICTIONARY, "持って来る", "もってくる", ConjugationRule.DICTIONARY_BASE),
+                row("持って来る", "もってくる", WordClass.KURU, ConjugationForm.MASU_STEM, "持って来", "もってき", ConjugationRule.KURU_IRREGULAR),
+
+                // Tính từ đuôi い: thường và ngoại lệ いい / 良い / かっこいい / かわいい
+                row("高い", "たかい", WordClass.I_ADJECTIVE, ConjugationForm.DICTIONARY, "高い", "たかい", ConjugationRule.DICTIONARY_BASE),
+                row("高い", "たかい", WordClass.I_ADJECTIVE, ConjugationForm.ADVERBIAL, "高く", "たかく", ConjugationRule.I_ADJECTIVE_ADVERBIAL_KU),
+                row("高い", "たかい", WordClass.I_ADJECTIVE, ConjugationForm.PRENOMINAL, "高い", "たかい", ConjugationRule.I_ADJECTIVE_PRENOMINAL),
+                row("速い", "はやい", WordClass.I_ADJECTIVE, ConjugationForm.DICTIONARY, "速い", "はやい", ConjugationRule.DICTIONARY_BASE),
+                row("速い", "はやい", WordClass.I_ADJECTIVE, ConjugationForm.ADVERBIAL, "速く", "はやく", ConjugationRule.I_ADJECTIVE_ADVERBIAL_KU),
+                row("速い", "はやい", WordClass.I_ADJECTIVE, ConjugationForm.PRENOMINAL, "速い", "はやい", ConjugationRule.I_ADJECTIVE_PRENOMINAL),
+                row("いい", "いい", WordClass.I_ADJECTIVE, ConjugationForm.DICTIONARY, "いい", "いい", ConjugationRule.DICTIONARY_BASE),
+                row("いい", "いい", WordClass.I_ADJECTIVE, ConjugationForm.ADVERBIAL, "よく", "よく", ConjugationRule.EXCEPTION_II_YO_STEM),
+                row("いい", "いい", WordClass.I_ADJECTIVE, ConjugationForm.PRENOMINAL, "いい", "いい", ConjugationRule.I_ADJECTIVE_PRENOMINAL),
+                row("良い", "いい", WordClass.I_ADJECTIVE, ConjugationForm.DICTIONARY, "良い", "いい", ConjugationRule.DICTIONARY_BASE),
+                row("良い", "いい", WordClass.I_ADJECTIVE, ConjugationForm.ADVERBIAL, "良く", "よく", ConjugationRule.EXCEPTION_II_YO_STEM),
+                row("良い", "いい", WordClass.I_ADJECTIVE, ConjugationForm.PRENOMINAL, "良い", "いい", ConjugationRule.I_ADJECTIVE_PRENOMINAL),
+                row("かっこいい", "かっこいい", WordClass.I_ADJECTIVE, ConjugationForm.DICTIONARY, "かっこいい", "かっこいい", ConjugationRule.DICTIONARY_BASE),
+                row("かっこいい", "かっこいい", WordClass.I_ADJECTIVE, ConjugationForm.ADVERBIAL, "かっこよく", "かっこよく", ConjugationRule.EXCEPTION_II_YO_STEM),
+                row("かっこいい", "かっこいい", WordClass.I_ADJECTIVE, ConjugationForm.PRENOMINAL, "かっこいい", "かっこいい", ConjugationRule.I_ADJECTIVE_PRENOMINAL),
+                row("かわいい", "かわいい", WordClass.I_ADJECTIVE, ConjugationForm.DICTIONARY, "かわいい", "かわいい", ConjugationRule.DICTIONARY_BASE),
+                row("かわいい", "かわいい", WordClass.I_ADJECTIVE, ConjugationForm.ADVERBIAL, "かわいく", "かわいく", ConjugationRule.I_ADJECTIVE_ADVERBIAL_KU),
+                row("かわいい", "かわいい", WordClass.I_ADJECTIVE, ConjugationForm.PRENOMINAL, "かわいい", "かわいい", ConjugationRule.I_ADJECTIVE_PRENOMINAL),
+
+                // Tính từ đuôi な: 静か, 元気 (DICTIONARY trả về gốc từ nhất quán với ConjugationTarget)
+                row("静か", "しずか", WordClass.NA_ADJECTIVE, ConjugationForm.DICTIONARY, "静か", "しずか", ConjugationRule.DICTIONARY_BASE),
+                row("静か", "しずか", WordClass.NA_ADJECTIVE, ConjugationForm.ADVERBIAL, "静かに", "しずかに", ConjugationRule.NA_ADJECTIVE_ADVERBIAL_NI),
+                row("静か", "しずか", WordClass.NA_ADJECTIVE, ConjugationForm.PRENOMINAL, "静かな", "しずかな", ConjugationRule.NA_ADJECTIVE_PRENOMINAL_NA),
+                row("元気", "げんき", WordClass.NA_ADJECTIVE, ConjugationForm.DICTIONARY, "元気", "げんき", ConjugationRule.DICTIONARY_BASE),
+                row("元気", "げんき", WordClass.NA_ADJECTIVE, ConjugationForm.ADVERBIAL, "元気に", "げんきに", ConjugationRule.NA_ADJECTIVE_ADVERBIAL_NI),
+                row("元気", "げんき", WordClass.NA_ADJECTIVE, ConjugationForm.PRENOMINAL, "元気な", "げんきな", ConjugationRule.NA_ADJECTIVE_PRENOMINAL_NA)
+        );
+    }
+
+    @Test
+    void shouldConjugateDesireTaiAndChainedInflectionsAccurately() {
+        // Chia chuỗi DESIRE_TAI cho 食べる trên đầy đủ các thể tính từ đuôi い
+        ConjugationTarget taberu = new ConjugationTarget("食べる", "たべる", WordClass.ICHIDAN);
+        assertEquals(new ConjugationResult("食べたくない", "たべたくない", ConjugationRule.I_ADJECTIVE_DROP_I),
+                conjugator.conjugateDesireTai(taberu, ConjugationForm.PLAIN_NEGATIVE));
+        assertEquals(new ConjugationResult("食べたかった", "たべたかった", ConjugationRule.I_ADJECTIVE_DROP_I),
+                conjugator.conjugateDesireTai(taberu, ConjugationForm.PLAIN_PAST));
+        assertEquals(new ConjugationResult("食べたくなかった", "たべたくなかった", ConjugationRule.I_ADJECTIVE_DROP_I),
+                conjugator.conjugateDesireTai(taberu, ConjugationForm.PLAIN_PAST_NEGATIVE));
+        assertEquals(new ConjugationResult("食べたいです", "たべたいです", ConjugationRule.I_ADJECTIVE_POLITE_DESU),
+                conjugator.conjugateDesireTai(taberu, ConjugationForm.POLITE_PRESENT));
+        assertEquals(new ConjugationResult("食べたくないです", "たべたくないです", ConjugationRule.I_ADJECTIVE_DROP_I),
+                conjugator.conjugateDesireTai(taberu, ConjugationForm.POLITE_NEGATIVE));
+        assertEquals(new ConjugationResult("食べたかったです", "たべたかったです", ConjugationRule.I_ADJECTIVE_DROP_I),
+                conjugator.conjugateDesireTai(taberu, ConjugationForm.POLITE_PAST));
+        assertEquals(new ConjugationResult("食べたくなかったです", "たべたくなかったです", ConjugationRule.I_ADJECTIVE_DROP_I),
+                conjugator.conjugateDesireTai(taberu, ConjugationForm.POLITE_PAST_NEGATIVE));
+        assertEquals(new ConjugationResult("食べたくて", "たべたくて", ConjugationRule.I_ADJECTIVE_DROP_I),
+                conjugator.conjugateDesireTai(taberu, ConjugationForm.TE_FORM));
+        assertEquals(new ConjugationResult("食べたければ", "たべたければ", ConjugationRule.I_ADJECTIVE_DROP_I),
+                conjugator.conjugateDesireTai(taberu, ConjugationForm.CONDITIONAL_BA));
+        assertEquals(new ConjugationResult("食べたかったら", "たべたかったら", ConjugationRule.I_ADJECTIVE_DROP_I),
+                conjugator.conjugateDesireTai(taberu, ConjugationForm.CONDITIONAL_TARA));
+        assertEquals(new ConjugationResult("食べたく", "たべたく", ConjugationRule.I_ADJECTIVE_ADVERBIAL_KU),
+                conjugator.conjugateDesireTai(taberu, ConjugationForm.ADVERBIAL));
+
+        // Chia chuỗi cho động từ Ngũ đoạn, 来る và 勉強する (DESIRE_TAI và các thể phái sinh Nhất đoạn)
+        ConjugationTarget kaku = new ConjugationTarget("書く", "かく", WordClass.GODAN);
+        ConjugationTarget kuru = new ConjugationTarget("来る", "くる", WordClass.KURU);
+        ConjugationTarget benkyouSuru = new ConjugationTarget("勉強する", "べんきょうする", WordClass.SURU);
+
+        assertEquals(new ConjugationResult("書きたくない", "かきたくない", ConjugationRule.I_ADJECTIVE_DROP_I),
+                conjugator.conjugateDesireTai(kaku, ConjugationForm.PLAIN_NEGATIVE));
+        assertEquals(new ConjugationResult("来たかった", "きたかった", ConjugationRule.I_ADJECTIVE_DROP_I),
+                conjugator.conjugateDesireTai(kuru, ConjugationForm.PLAIN_PAST));
+        assertEquals(new ConjugationResult("勉強したくないです", "べんきょうしたくないです", ConjugationRule.I_ADJECTIVE_DROP_I),
+                conjugator.conjugateDesireTai(benkyouSuru, ConjugationForm.POLITE_NEGATIVE));
+
+        assertEquals(new ConjugationResult("書けます", "かけます", ConjugationRule.ICHIDAN_DROP_RU),
+                conjugator.conjugateChained(kaku, List.of(ConjugationForm.POTENTIAL, ConjugationForm.POLITE_PRESENT)));
+        assertEquals(new ConjugationResult("来られない", "こられない", ConjugationRule.ICHIDAN_DROP_RU),
+                conjugator.conjugateChained(kuru, List.of(ConjugationForm.PASSIVE, ConjugationForm.PLAIN_NEGATIVE)));
+        assertEquals(new ConjugationResult("勉強させられた", "べんきょうさせられた", ConjugationRule.ICHIDAN_DROP_RU),
+                conjugator.conjugateChained(
+                        benkyouSuru, List.of(ConjugationForm.CAUSATIVE_PASSIVE, ConjugationForm.PLAIN_PAST)));
+        assertEquals(new ConjugationResult("勉強させました", "べんきょうさせました", ConjugationRule.ICHIDAN_DROP_RU),
+                conjugator.conjugateChained(
+                        benkyouSuru, List.of(ConjugationForm.CAUSATIVE, ConjugationForm.POLITE_PAST)));
+
+        // Chuỗi 3 bước (sai khiến -> mong muốn -> phủ định thông thường) và chuỗi 1 bước hợp lệ
+        assertEquals(new ConjugationResult("食べさせたくない", "たべさせたくない", ConjugationRule.I_ADJECTIVE_DROP_I),
+                conjugator.conjugateChained(
+                        taberu,
+                        List.of(ConjugationForm.CAUSATIVE, ConjugationForm.DESIRE_TAI, ConjugationForm.PLAIN_NEGATIVE)));
+        assertEquals(new ConjugationResult("食べて", "たべて", ConjugationRule.ICHIDAN_DROP_RU),
+                conjugator.conjugateChained(taberu, List.of(ConjugationForm.TE_FORM)));
+    }
+
+    @Test
+    void shouldRejectInvalidChainedConjugations() {
+        ConjugationTarget taberu = new ConjugationTarget("食べる", "たべる", WordClass.ICHIDAN);
+        ConjugationTarget takai = new ConjugationTarget("高い", "たかい", WordClass.I_ADJECTIVE);
+        ConjugationTarget shizuka = new ConjugationTarget("静か", "しずか", WordClass.NA_ADJECTIVE);
+
+        assertThrows(IllegalArgumentException.class, () -> conjugator.conjugateChained(taberu, List.of()));
+        assertThrows(NullPointerException.class,
+                () -> conjugator.conjugateChained(taberu, Arrays.asList(ConjugationForm.POTENTIAL, null)));
+        assertThrows(IllegalArgumentException.class,
+                () -> conjugator.conjugateDesireTai(takai, ConjugationForm.PLAIN_NEGATIVE));
+        assertThrows(IllegalArgumentException.class,
+                () -> conjugator.conjugateDesireTai(shizuka, ConjugationForm.PLAIN_NEGATIVE));
+        assertThrows(IllegalArgumentException.class,
+                () -> conjugator.conjugateDesireTai(taberu, ConjugationForm.IMPERATIVE));
+        assertThrows(IllegalArgumentException.class,
+                () -> conjugator.conjugateChained(taberu, List.of(ConjugationForm.TE_FORM, ConjugationForm.PLAIN_PAST)));
+        assertThrows(IllegalArgumentException.class,
+                () -> conjugator.conjugateChained(
+                        taberu, List.of(ConjugationForm.POLITE_PRESENT, ConjugationForm.PLAIN_NEGATIVE)));
+        assertThrows(IllegalArgumentException.class,
+                () -> conjugator.conjugateChained(
+                        takai, List.of(ConjugationForm.PLAIN_PAST, ConjugationForm.POLITE_PRESENT)));
+    }
+
     @Test
     void shouldExposeExactSupportedFormsPerWordClassAndRejectUnsupportedForms() {
-        for (WordClass verbClass : Set.of(WordClass.GODAN, WordClass.ICHIDAN, WordClass.SURU, WordClass.KURU)) {
-            assertEquals(17, ConjugationForm.supportedForms(verbClass).size());
-            assertTrue(verbClass.isVerb());
-            assertFalse(verbClass.isAdjective());
-        }
-
-        Set<ConjugationForm> expectedAdjectiveForms = Set.of(
+        Set<ConjugationForm> expectedDrillAdjectiveForms = Set.of(
                 ConjugationForm.POLITE_PRESENT,
                 ConjugationForm.POLITE_NEGATIVE,
                 ConjugationForm.POLITE_PAST,
@@ -513,8 +701,50 @@ class ConjugatorTest {
                 ConjugationForm.CONDITIONAL_BA,
                 ConjugationForm.CONDITIONAL_TARA
         );
-        assertEquals(expectedAdjectiveForms, ConjugationForm.supportedForms(WordClass.I_ADJECTIVE));
-        assertEquals(expectedAdjectiveForms, ConjugationForm.supportedForms(WordClass.NA_ADJECTIVE));
+        Set<ConjugationForm> expectedSupportedAdjectiveForms = Set.of(
+                ConjugationForm.POLITE_PRESENT,
+                ConjugationForm.POLITE_NEGATIVE,
+                ConjugationForm.POLITE_PAST,
+                ConjugationForm.POLITE_PAST_NEGATIVE,
+                ConjugationForm.PLAIN_NEGATIVE,
+                ConjugationForm.PLAIN_PAST,
+                ConjugationForm.PLAIN_PAST_NEGATIVE,
+                ConjugationForm.TE_FORM,
+                ConjugationForm.CONDITIONAL_BA,
+                ConjugationForm.CONDITIONAL_TARA,
+                ConjugationForm.DICTIONARY,
+                ConjugationForm.ADVERBIAL,
+                ConjugationForm.PRENOMINAL
+        );
+
+        assertEquals(17, ConjugationForm.allDrillForms().size());
+        for (ConjugationForm drillForm : ConjugationForm.allDrillForms()) {
+            assertTrue(drillForm.isDrillForm());
+        }
+        for (ConjugationForm nonDrillForm : Set.of(
+                ConjugationForm.DICTIONARY,
+                ConjugationForm.MASU_STEM,
+                ConjugationForm.ADVERBIAL,
+                ConjugationForm.PRENOMINAL
+        )) {
+            assertFalse(nonDrillForm.isDrillForm());
+        }
+
+        for (WordClass verbClass : Set.of(WordClass.GODAN, WordClass.ICHIDAN, WordClass.SURU, WordClass.KURU)) {
+            assertEquals(17, ConjugationForm.drillForms(verbClass).size());
+            assertEquals(19, ConjugationForm.supportedForms(verbClass).size());
+            assertTrue(verbClass.isVerb());
+            assertFalse(verbClass.isAdjective());
+            assertFalse(ConjugationForm.ADVERBIAL.isSupportedFor(verbClass));
+            assertFalse(ConjugationForm.PRENOMINAL.isSupportedFor(verbClass));
+        }
+
+        assertEquals(expectedDrillAdjectiveForms, ConjugationForm.drillForms(WordClass.I_ADJECTIVE));
+        assertEquals(expectedDrillAdjectiveForms, ConjugationForm.drillForms(WordClass.NA_ADJECTIVE));
+        assertEquals(13, ConjugationForm.supportedForms(WordClass.I_ADJECTIVE).size());
+        assertEquals(13, ConjugationForm.supportedForms(WordClass.NA_ADJECTIVE).size());
+        assertEquals(expectedSupportedAdjectiveForms, ConjugationForm.supportedForms(WordClass.I_ADJECTIVE));
+        assertEquals(expectedSupportedAdjectiveForms, ConjugationForm.supportedForms(WordClass.NA_ADJECTIVE));
 
         ConjugationTarget takai = new ConjugationTarget("高い", "たかい", WordClass.I_ADJECTIVE);
         ConjugationTarget shizuka = new ConjugationTarget("静か", "しずか", WordClass.NA_ADJECTIVE);
@@ -526,12 +756,25 @@ class ConjugatorTest {
                 ConjugationForm.CAUSATIVE_PASSIVE,
                 ConjugationForm.VOLITIONAL,
                 ConjugationForm.IMPERATIVE,
-                ConjugationForm.DESIRE_TAI
+                ConjugationForm.DESIRE_TAI,
+                ConjugationForm.MASU_STEM
         )) {
             assertFalse(verbOnlyForm.isSupportedFor(WordClass.I_ADJECTIVE));
             assertFalse(verbOnlyForm.isSupportedFor(WordClass.NA_ADJECTIVE));
             assertThrows(IllegalArgumentException.class, () -> conjugator.conjugate(takai, verbOnlyForm));
             assertThrows(IllegalArgumentException.class, () -> conjugator.conjugate(shizuka, verbOnlyForm));
+        }
+
+        List<ConjugationTarget> verbTargets = List.of(
+                new ConjugationTarget("書く", "かく", WordClass.GODAN),
+                new ConjugationTarget("食べる", "たべる", WordClass.ICHIDAN),
+                new ConjugationTarget("する", "する", WordClass.SURU),
+                new ConjugationTarget("来る", "くる", WordClass.KURU)
+        );
+        for (ConjugationTarget verbTarget : verbTargets) {
+            for (ConjugationForm adjectiveOnlyForm : Set.of(ConjugationForm.ADVERBIAL, ConjugationForm.PRENOMINAL)) {
+                assertThrows(IllegalArgumentException.class, () -> conjugator.conjugate(verbTarget, adjectiveOnlyForm));
+            }
         }
     }
 

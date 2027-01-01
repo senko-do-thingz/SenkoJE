@@ -1,5 +1,6 @@
 package com.senkoje.domain.conjugation;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
@@ -59,6 +60,9 @@ public class Conjugator {
     /**
      * Chia từ mục tiêu sang thể ngữ pháp yêu cầu và trả về kết quả chuẩn (canonical)
      * kèm quy tắc ngữ pháp đã áp dụng.
+     * Lưu ý với {@link WordClass#NA_ADJECTIVE}, {@link ConjugationTarget} lưu gốc từ tính từ đuôi な
+     * (ví dụ {@code 静か}, không gồm {@code だ} hay {@code な}), nên {@link ConjugationForm#DICTIONARY}
+     * trả về nguyên gốc từ đó cùng quy tắc {@link ConjugationRule#DICTIONARY_BASE}.
      *
      * @param target từ mục tiêu thể từ điển kèm cách đọc Hiragana và nhóm từ
      * @param form thể ngữ pháp cần chia
@@ -83,6 +87,80 @@ public class Conjugator {
             case I_ADJECTIVE -> conjugateIAdjective(target, form);
             case NA_ADJECTIVE -> conjugateNaAdjective(target, form);
         };
+    }
+
+    /**
+     * Chia động từ sang thể mong muốn たい rồi tiếp tục chia như tính từ đuôi い theo thể yêu cầu
+     * (ví dụ {@code 食べる -> 食べたくない}, {@code 食べたかった}, {@code 食べたく}).
+     *
+     * @param target động từ mục tiêu ở thể từ điển
+     * @param adjectiveForm thể chia áp dụng cho dạng tính từ đuôi い sau khi gắn たい
+     * @return kết quả chia thể chuỗi cuối cùng {@link ConjugationResult}
+     * @throws IllegalArgumentException nếu từ mục tiêu không phải động từ hoặc thể tính từ không hợp lệ
+     */
+    public ConjugationResult conjugateDesireTai(ConjugationTarget target, ConjugationForm adjectiveForm) {
+        Objects.requireNonNull(target, "target must not be null");
+        Objects.requireNonNull(adjectiveForm, "adjectiveForm must not be null");
+        if (!target.wordClass().isVerb()) {
+            throw new IllegalArgumentException(
+                    "DESIRE_TAI chaining requires a verb target, got: " + target.wordClass()
+            );
+        }
+        return conjugateChained(target, List.of(ConjugationForm.DESIRE_TAI, adjectiveForm));
+    }
+
+    /**
+     * Thực hiện chia thể theo chuỗi tuần tự nhiều bước thuần Java, tự động suy dẫn nhóm từ trung gian
+     * giữa các bước chia kế tiếp nhau.
+     * Hỗ trợ chuyển tiếp từ động từ sang {@link WordClass#I_ADJECTIVE} sau {@link ConjugationForm#DESIRE_TAI},
+     * và sang {@link WordClass#ICHIDAN} sau {@link ConjugationForm#POTENTIAL}, {@link ConjugationForm#PASSIVE},
+     * {@link ConjugationForm#CAUSATIVE} hoặc {@link ConjugationForm#CAUSATIVE_PASSIVE}.
+     *
+     * @param target từ mục tiêu thể từ điển ban đầu
+     * @param forms danh sách không rỗng các thể ngữ pháp cần áp dụng lần lượt
+     * @return kết quả chia thể sau bước cuối cùng
+     * @throws IllegalArgumentException nếu danh sách rỗng hoặc bước chuyển tiếp không hỗ trợ chia chuỗi
+     */
+    public ConjugationResult conjugateChained(ConjugationTarget target, List<ConjugationForm> forms) {
+        Objects.requireNonNull(target, "target must not be null");
+        Objects.requireNonNull(forms, "forms must not be null");
+        if (forms.isEmpty()) {
+            throw new IllegalArgumentException("forms must not be empty");
+        }
+        for (ConjugationForm form : forms) {
+            Objects.requireNonNull(form, "forms must not contain null elements");
+        }
+
+        WordClass currentClass = target.wordClass();
+        ConjugationForm previousForm = forms.getFirst();
+        ConjugationResult current = conjugate(target, previousForm);
+
+        for (int i = 1; i < forms.size(); i++) {
+            WordClass derivedClass = deriveChainedWordClass(currentClass, previousForm);
+            ConjugationForm nextForm = forms.get(i);
+            ConjugationTarget nextTarget = new ConjugationTarget(current.surface(), current.reading(), derivedClass);
+            current = conjugate(nextTarget, nextForm);
+            currentClass = derivedClass;
+            previousForm = nextForm;
+        }
+        return current;
+    }
+
+    private static WordClass deriveChainedWordClass(WordClass currentClass, ConjugationForm previousForm) {
+        if (currentClass.isVerb()) {
+            if (previousForm == ConjugationForm.DESIRE_TAI) {
+                return WordClass.I_ADJECTIVE;
+            }
+            if (previousForm == ConjugationForm.POTENTIAL
+                    || previousForm == ConjugationForm.PASSIVE
+                    || previousForm == ConjugationForm.CAUSATIVE
+                    || previousForm == ConjugationForm.CAUSATIVE_PASSIVE) {
+                return WordClass.ICHIDAN;
+            }
+        }
+        throw new IllegalArgumentException(
+                "Cannot chain conjugation after " + previousForm + " for word class " + currentClass
+        );
     }
 
     private ConjugationResult conjugateGodan(ConjugationTarget target, ConjugationForm form) {
@@ -110,6 +188,9 @@ public class Conjugator {
                 }
                 case IMPERATIVE -> {
                     return result(stemT, stemR, "い", ConjugationRule.EXCEPTION_HONORIFIC_GODAN_IMPERATIVE);
+                }
+                case MASU_STEM -> {
+                    return result(stemT, stemR, "い", ConjugationRule.EXCEPTION_HONORIFIC_GODAN_POLITE);
                 }
                 default -> {
                     // Các thể còn lại chia theo quy tắc Ngũ đoạn đuôi る chuẩn
@@ -184,6 +265,10 @@ public class Conjugator {
             case CONDITIONAL_BA -> result(stemT, stemR, ending.eRow() + "ば", ConjugationRule.GODAN_E_STEM_BA);
             case CONDITIONAL_TARA -> result(stemT, stemR, ending.taSuffix() + "ら", godanTaRule(ending));
             case DESIRE_TAI -> result(stemT, stemR, ending.iRow() + "たい", ConjugationRule.GODAN_I_STEM_TAI);
+            case DICTIONARY -> new ConjugationResult(term, reading, ConjugationRule.DICTIONARY_BASE);
+            case MASU_STEM ->
+                    result(stemT, stemR, String.valueOf(ending.iRow()), ConjugationRule.GODAN_I_STEM_RENYOUKEI);
+            case ADVERBIAL, PRENOMINAL -> throw new IllegalArgumentException("Unsupported GODAN form: " + form);
         };
     }
 
@@ -217,6 +302,9 @@ public class Conjugator {
             case CONDITIONAL_BA -> result(stemT, stemR, "れば", ConjugationRule.ICHIDAN_DROP_RU);
             case CONDITIONAL_TARA -> result(stemT, stemR, "たら", ConjugationRule.ICHIDAN_DROP_RU);
             case DESIRE_TAI -> result(stemT, stemR, "たい", ConjugationRule.ICHIDAN_DROP_RU);
+            case DICTIONARY -> new ConjugationResult(term, reading, ConjugationRule.DICTIONARY_BASE);
+            case MASU_STEM -> new ConjugationResult(stemT, stemR, ConjugationRule.ICHIDAN_DROP_RU);
+            case ADVERBIAL, PRENOMINAL -> throw new IllegalArgumentException("Unsupported ICHIDAN form: " + form);
         };
     }
 
@@ -227,6 +315,10 @@ public class Conjugator {
 
         String prefixT = term.substring(0, term.length() - 2);
         String prefixR = reading.substring(0, reading.length() - 2);
+
+        if (form == ConjugationForm.DICTIONARY) {
+            return new ConjugationResult(term, reading, ConjugationRule.DICTIONARY_BASE);
+        }
 
         String suffix = switch (form) {
             case POLITE_PRESENT -> "します";
@@ -246,6 +338,8 @@ public class Conjugator {
             case CONDITIONAL_BA -> "すれば";
             case CONDITIONAL_TARA -> "したら";
             case DESIRE_TAI -> "したい";
+            case MASU_STEM -> "し";
+            default -> throw new IllegalArgumentException("Unsupported SURU form: " + form);
         };
         return result(prefixT, prefixR, suffix, ConjugationRule.SURU_IRREGULAR);
     }
@@ -278,6 +372,9 @@ public class Conjugator {
             case CONDITIONAL_BA -> kuruResult(prefixT, prefixR, usesKanjiStem, 'く', "れば");
             case CONDITIONAL_TARA -> kuruResult(prefixT, prefixR, usesKanjiStem, 'き', "たら");
             case DESIRE_TAI -> kuruResult(prefixT, prefixR, usesKanjiStem, 'き', "たい");
+            case DICTIONARY -> new ConjugationResult(term, reading, ConjugationRule.DICTIONARY_BASE);
+            case MASU_STEM -> kuruResult(prefixT, prefixR, usesKanjiStem, 'き', "");
+            case ADVERBIAL, PRENOMINAL -> throw new IllegalArgumentException("Unsupported KURU form: " + form);
         };
     }
 
@@ -286,13 +383,26 @@ public class Conjugator {
         String reading = target.reading();
         requireValidIAdjective(term, reading);
 
+        if (form == ConjugationForm.DICTIONARY) {
+            return new ConjugationResult(term, reading, ConjugationRule.DICTIONARY_BASE);
+        }
         if (form == ConjugationForm.POLITE_PRESENT) {
             return result(term, reading, "です", ConjugationRule.I_ADJECTIVE_POLITE_DESU);
+        }
+        if (form == ConjugationForm.PRENOMINAL) {
+            return new ConjugationResult(term, reading, ConjugationRule.I_ADJECTIVE_PRENOMINAL);
         }
 
         boolean iiException = isIiException(term, reading);
         String stemT = iiException ? iiInflectedTermStem(term) : term.substring(0, term.length() - 1);
         String stemR = iiException ? iiInflectedReadingStem(reading) : reading.substring(0, reading.length() - 1);
+        if (form == ConjugationForm.ADVERBIAL) {
+            ConjugationRule adverbialRule = iiException
+                    ? ConjugationRule.EXCEPTION_II_YO_STEM
+                    : ConjugationRule.I_ADJECTIVE_ADVERBIAL_KU;
+            return result(stemT, stemR, "く", adverbialRule);
+        }
+
         ConjugationRule rule = iiException ? ConjugationRule.EXCEPTION_II_YO_STEM : ConjugationRule.I_ADJECTIVE_DROP_I;
 
         String suffix = switch (form) {
@@ -313,6 +423,17 @@ public class Conjugator {
     private ConjugationResult conjugateNaAdjective(ConjugationTarget target, ConjugationForm form) {
         String stemT = target.term();
         String stemR = target.reading();
+
+        // ConjugationTarget lưu gốc tính từ đuôi な (không kèm だ/な), nên DICTIONARY trả về nguyên gốc từ
+        if (form == ConjugationForm.DICTIONARY) {
+            return new ConjugationResult(stemT, stemR, ConjugationRule.DICTIONARY_BASE);
+        }
+        if (form == ConjugationForm.ADVERBIAL) {
+            return result(stemT, stemR, "に", ConjugationRule.NA_ADJECTIVE_ADVERBIAL_NI);
+        }
+        if (form == ConjugationForm.PRENOMINAL) {
+            return result(stemT, stemR, "な", ConjugationRule.NA_ADJECTIVE_PRENOMINAL_NA);
+        }
 
         String suffix = switch (form) {
             case POLITE_PRESENT -> "です";

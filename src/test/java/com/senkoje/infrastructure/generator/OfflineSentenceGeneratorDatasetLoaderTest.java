@@ -5,8 +5,13 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.senkoje.domain.conjugation.ConjugationForm;
 import com.senkoje.domain.conjugation.Conjugator;
 import com.senkoje.domain.generator.LexiconEntry;
+import com.senkoje.domain.generator.SentenceTemplate;
+import com.senkoje.domain.generator.SentenceToken;
+import com.senkoje.domain.generator.TemplatePart;
+import com.senkoje.domain.model.GrammarPoint;
 import com.senkoje.domain.model.ProficiencyLevel;
 import com.senkoje.infrastructure.curriculum.OfflineCurriculumDatasetLoader;
 import com.senkoje.infrastructure.dictionary.OfflineDictionaryDatasetLoader;
@@ -228,5 +233,201 @@ class OfflineSentenceGeneratorDatasetLoaderTest {
         IllegalStateException dupEx = assertThrows(IllegalStateException.class, () ->
                 loader.parseAndValidateJapaneseDataset(duplicateLexicon, VALID_MINIMAL_TEMPLATES, VALID_MINIMAL_BLOCKLIST));
         assertTrue(dupEx.getMessage().contains("Duplicate lexicon entry id"));
+    }
+
+    @Test
+    void failsFastOnKanjiInsideLiteralReadingAndSupportsExplicitLiteralReading() {
+        // Văn bản cố định có chữ Hán nhưng không khai báo trường reading phải báo lỗi ngay khi nạp
+        String missingReadingTemplate = """
+                {
+                  "version": "1.0.0",
+                  "language": "JA",
+                  "templates": [
+                    {
+                      "id": "tpl_missing_literal_reading",
+                      "grammar_point_id": "ja_n5_mae_ni",
+                      "min_vocab_level": "N5",
+                      "parts": [
+                        { "type": "literal", "text": "前に、" },
+                        { "type": "literal", "text": "やすみます。" }
+                      ]
+                    }
+                  ]
+                }
+                """;
+        IllegalStateException missingEx = assertThrows(IllegalStateException.class, () ->
+                loader.parseAndValidateJapaneseDataset(VALID_MINIMAL_LEXICON, missingReadingTemplate, VALID_MINIMAL_BLOCKLIST));
+        assertTrue(missingEx.getMessage().contains("tpl_missing_literal_reading"));
+        assertTrue(missingEx.getMessage().contains("Kanji"));
+
+        // Khai báo đầy đủ reading thuần Kana phải nạp thành công
+        String validReadingTemplate = """
+                {
+                  "version": "1.0.0",
+                  "language": "JA",
+                  "templates": [
+                    {
+                      "id": "tpl_valid_literal_reading",
+                      "grammar_point_id": "ja_n5_mae_ni",
+                      "min_vocab_level": "N5",
+                      "parts": [
+                        { "type": "literal", "text": "前に、", "reading": "まえに、" },
+                        { "type": "literal", "text": "休みます。", "reading": "やすみます。" }
+                      ]
+                    }
+                  ]
+                }
+                """;
+        SentenceGeneratorDataset parsed = loader.parseAndValidateJapaneseDataset(
+                VALID_MINIMAL_LEXICON, validReadingTemplate, VALID_MINIMAL_BLOCKLIST
+        );
+        TemplatePart.LiteralPart first = (TemplatePart.LiteralPart) parsed.templates().getFirst().parts().getFirst();
+        assertEquals("前に、", first.text());
+        assertEquals("まえに、", first.reading());
+    }
+
+    @Test
+    void loadsConjugationChainAndRejectsConflictingConjugationForm() {
+        String chainedTemplates = """
+                {
+                  "version": "1.0.0",
+                  "language": "JA",
+                  "templates": [
+                    {
+                      "id": "tpl_chained_tai_neg",
+                      "grammar_point_id": "ja_n5_tai_desu",
+                      "min_vocab_level": "N5",
+                      "parts": [
+                        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_wo" },
+                        { "type": "literal", "text": "を" },
+                        {
+                          "type": "slot",
+                          "name": "VERB",
+                          "pos": "verb",
+                          "required_tags": ["desirable_action"],
+                          "requires_frame_role": "obj_wo",
+                          "conjugation_chain": ["DESIRE_TAI", "POLITE_NEGATIVE"]
+                        },
+                        { "type": "literal", "text": "。" }
+                      ],
+                      "translation_vi": "Tôi không muốn {VERB} {OBJ}.",
+                      "translation_en": "I do not want to {VERB} {OBJ}."
+                    }
+                  ]
+                }
+                """;
+        SentenceGeneratorDataset parsed = loader.parseAndValidateJapaneseDataset(
+                VALID_MINIMAL_LEXICON, chainedTemplates, VALID_MINIMAL_BLOCKLIST
+        );
+        TemplatePart.SlotPart verbSlot = (TemplatePart.SlotPart) parsed.templates().getFirst().parts().get(2);
+        assertEquals(List.of(ConjugationForm.DESIRE_TAI, ConjugationForm.POLITE_NEGATIVE), verbSlot.conjugationChain());
+        assertEquals(ConjugationForm.DESIRE_TAI, verbSlot.conjugationForm());
+
+        String conflictingTemplate = chainedTemplates.replace(
+                "\"conjugation_chain\": [\"DESIRE_TAI\", \"POLITE_NEGATIVE\"]",
+                "\"conjugation_form\": \"TE_FORM\", \"conjugation_chain\": [\"DESIRE_TAI\", \"POLITE_NEGATIVE\"]"
+        );
+        IllegalStateException conflictEx = assertThrows(IllegalStateException.class, () ->
+                loader.parseAndValidateJapaneseDataset(VALID_MINIMAL_LEXICON, conflictingTemplate, VALID_MINIMAL_BLOCKLIST));
+        assertTrue(conflictEx.getMessage().contains("Conflicting conjugation_form"));
+    }
+
+    @Test
+    void parsesCuratedBracketedFuriganaEnrichesDictionaryTokensAndFailsFastOnMalformedSyntax() {
+        String curatedTemplates = """
+                {
+                  "version": "1.0.0",
+                  "language": "JA",
+                  "templates": [
+                    {
+                      "id": "tpl_curated_hibi",
+                      "grammar_point_id": "ja_n5_wa_desu",
+                      "min_vocab_level": "N5",
+                      "furigana": "日々[ひび]の勉強[べんきょう]が大切[たいせつ]です。",
+                      "translation_vi": "Việc học hằng ngày rất quan trọng.",
+                      "translation_en": "Daily study is important."
+                    }
+                  ]
+                }
+                """;
+        SentenceGeneratorDataset parsed = loader.parseAndValidateJapaneseDataset(
+                VALID_MINIMAL_LEXICON, curatedTemplates, VALID_MINIMAL_BLOCKLIST
+        );
+        List<TemplatePart> parts = parsed.templates().getFirst().parts();
+        // 日々 (LiteralPart) + の (LiteralPart) + 勉強 (FixedTokenPart từ từ điển ja:benkyou) + が (LiteralPart) + 大切 (LiteralPart) + です。 (LiteralPart)
+        assertEquals(6, parts.size());
+
+        TemplatePart.LiteralPart hibi = (TemplatePart.LiteralPart) parts.get(0);
+        assertEquals("日々", hibi.text());
+        assertEquals("ひび", hibi.reading());
+
+        TemplatePart.FixedTokenPart benkyou = (TemplatePart.FixedTokenPart) parts.get(2);
+        SentenceToken token = benkyou.token();
+        assertEquals("勉強", token.surface());
+        assertEquals("べんきょう", token.reading());
+        assertEquals("ja:benkyou", token.entryKey());
+        assertTrue(token.isInspectable());
+
+        // Chữ Hán không có [reading] -> lỗi ngay
+        String unannotatedKanji = curatedTemplates.replace("日々[ひび]", "日々");
+        assertThrows(IllegalStateException.class, () ->
+                loader.parseAndValidateJapaneseDataset(VALID_MINIMAL_LEXICON, unannotatedKanji, VALID_MINIMAL_BLOCKLIST));
+
+        // Ký tự không phải Kana bên trong ngoặc vuông -> lỗi ngay
+        String nonKanaReading = curatedTemplates.replace("日々[ひび]", "日々[hibi]");
+        assertThrows(IllegalStateException.class, () ->
+                loader.parseAndValidateJapaneseDataset(VALID_MINIMAL_LEXICON, nonKanaReading, VALID_MINIMAL_BLOCKLIST));
+
+        // Ngoặc vuông đóng mở không khớp hoặc không đứng sau chữ Hán -> lỗi ngay
+        String unmatchedBracket = curatedTemplates.replace("日々[ひび]", "日々[ひび");
+        assertThrows(IllegalStateException.class, () ->
+                loader.parseAndValidateJapaneseDataset(VALID_MINIMAL_LEXICON, unmatchedBracket, VALID_MINIMAL_BLOCKLIST));
+
+        String orphanBracket = curatedTemplates.replace("日々[ひび]の", "ひび[ひび]の");
+        assertThrows(IllegalStateException.class, () ->
+                loader.parseAndValidateJapaneseDataset(VALID_MINIMAL_LEXICON, orphanBracket, VALID_MINIMAL_BLOCKLIST));
+    }
+
+    @Test
+    void bundledDatasetCoversAll55N5GrammarPointsAndAlignsEveryLiteralReadingRoundTrip() {
+        SentenceGeneratorDataset dataset = loader.loadJapaneseDataset();
+        OfflineCurriculumDatasetLoader curriculumLoader = new OfflineCurriculumDatasetLoader();
+        Set<String> allN5Ids = curriculumLoader.loadJapaneseGrammarPoints().stream()
+                .filter(point -> ProficiencyLevel.JLPT_N5.equals(point.level()))
+                .map(GrammarPoint::id)
+                .collect(Collectors.toSet());
+        assertEquals(55, allN5Ids.size(), "Expected exactly 55 N5 grammar points in ja_n5.json");
+
+        Set<String> coveredIds = dataset.templates().stream()
+                .map(SentenceTemplate::grammarPointId)
+                .collect(Collectors.toSet());
+        assertTrue(coveredIds.containsAll(allN5Ids),
+                "Missing N5 grammar point coverage: " + allN5Ids.stream()
+                        .filter(id -> !coveredIds.contains(id))
+                        .collect(Collectors.toList()));
+
+        FuriganaSegmentBuilder furiganaBuilder = new FuriganaSegmentBuilder();
+        for (SentenceTemplate template : dataset.templates()) {
+            assertLiteralPartsAlignRoundTrip(template.id(), template.parts(), furiganaBuilder);
+        }
+    }
+
+    private static void assertLiteralPartsAlignRoundTrip(
+            String templateId,
+            List<TemplatePart> parts,
+            FuriganaSegmentBuilder furiganaBuilder
+    ) {
+        for (TemplatePart part : parts) {
+            if (part instanceof TemplatePart.LiteralPart literal) {
+                assertFalse(KanaConverter.containsKanji(literal.reading()),
+                        "LiteralPart reading contains Kanji in " + templateId + ": " + literal.reading());
+                List<FuriganaPart> aligned = furiganaBuilder.alignParts(literal.text(), literal.reading());
+                String recombined = aligned.stream().map(FuriganaPart::text).collect(Collectors.joining());
+                assertEquals(literal.text(), recombined,
+                        "LiteralPart Furigana round-trip mismatch in " + templateId + ": " + literal.text());
+            } else if (part instanceof TemplatePart.OptionalGroupPart group) {
+                assertLiteralPartsAlignRoundTrip(templateId, group.parts(), furiganaBuilder);
+            }
+        }
     }
 }

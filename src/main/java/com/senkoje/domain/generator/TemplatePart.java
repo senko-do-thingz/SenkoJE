@@ -8,10 +8,14 @@ import java.util.Set;
 
 /**
  * Giao diện niêm phong biểu diễn một thành phần cấu tạo trong mẫu câu sinh tự động.
- * Bao gồm đoạn văn bản cố định, ô điền từ vựng có ràng buộc ngữ nghĩa và nhóm tùy chọn nguyên tử.
+ * Bao gồm đoạn văn bản cố định, ô điền từ vựng có ràng buộc ngữ nghĩa,
+ * nhóm tùy chọn nguyên tử và token cố định đã gắn siêu dữ liệu từ điển.
  */
 public sealed interface TemplatePart
-        permits TemplatePart.LiteralPart, TemplatePart.SlotPart, TemplatePart.OptionalGroupPart {
+        permits TemplatePart.LiteralPart,
+                TemplatePart.SlotPart,
+                TemplatePart.OptionalGroupPart,
+                TemplatePart.FixedTokenPart {
 
     /**
      * Thu thập toàn bộ tên ô từ vựng được khai báo trong thành phần này (bao gồm bên trong nhóm tùy chọn).
@@ -29,25 +33,55 @@ public sealed interface TemplatePart
     }
 
     /**
-     * Thành phần văn bản cố định (trợ từ, đuôi câu, dấu câu), trong đó mặt chữ và cách đọc trùng nhau
-     * và khóa từ điển luôn là null.
+     * Thành phần văn bản cố định (trợ từ, đuôi câu, dấu câu hoặc cụm từ cố định có kèm cách đọc Kana),
+     * trong đó khóa từ điển luôn là null.
      *
      * @param text nội dung văn bản cố định
+     * @param reading cách đọc Kana tương ứng (mặc định bằng text nếu không khai báo riêng)
      */
-    record LiteralPart(String text) implements TemplatePart {
+    record LiteralPart(String text, String reading) implements TemplatePart {
 
         /**
-         * Xác thực đoạn văn bản cố định không null và không rỗng.
+         * Xác thực đoạn văn bản cố định không null và không rỗng, đồng thời đặt mặc định cách đọc bằng text nếu rỗng.
          */
         public LiteralPart {
             if (text == null || text.isEmpty()) {
                 throw new IllegalArgumentException("LiteralPart text must not be null or empty");
             }
+            if (reading == null || reading.isEmpty()) {
+                reading = text;
+            }
+        }
+
+        /**
+         * Hàm khởi tạo tương thích ngược khi mặt chữ và cách đọc trùng nhau.
+         *
+         * @param text nội dung văn bản cố định
+         */
+        public LiteralPart(String text) {
+            this(text, text);
         }
     }
 
     /**
-     * Thành phần ô điền từ vựng hỗ trợ lọc từ loại, nhãn ngữ nghĩa, ràng buộc khung động từ và chia thể.
+     * Thành phần token cố định đã dựng sẵn (phục vụ kho câu mẫu tuyển chọn có gắn khóa từ điển
+     * để hỗ trợ tra cứu tương tác mà không cần điền ô từ vựng).
+     *
+     * @param token đơn vị token hoàn chỉnh sẽ được phát ra nguyên vẹn khi hiện thực hóa mẫu câu
+     */
+    record FixedTokenPart(SentenceToken token) implements TemplatePart {
+
+        /**
+         * Xác thực token cố định không null.
+         */
+        public FixedTokenPart {
+            Objects.requireNonNull(token, "FixedTokenPart token must not be null");
+        }
+    }
+
+    /**
+     * Thành phần ô điền từ vựng hỗ trợ lọc từ loại, nhãn ngữ nghĩa, ràng buộc khung động từ
+     * và chia thể đơn hoặc chia thể theo chuỗi.
      *
      * @param name tên duy nhất của ô trong mẫu câu (ví dụ: SUBJ, OBJ, VERB)
      * @param pos từ loại yêu cầu đã chuẩn hóa (ví dụ: noun, verb, pronoun)
@@ -55,7 +89,8 @@ public sealed interface TemplatePart
      * @param fromFrameOf tên ô neo mà ô này phụ thuộc khung ngữ nghĩa (có thể null)
      * @param frameRole vai trò trong khung ngữ nghĩa của ô neo, ví dụ obj_wo (bắt buộc khi có fromFrameOf)
      * @param requiresFrameRole vai trò khung mà mục từ ở ô này bắt buộc phải khai báo (có thể null)
-     * @param conjugationForm thể chia ngữ pháp tiếng Nhật cần áp dụng (có thể null nếu giữ nguyên dạng)
+     * @param conjugationForm thể chia ngữ pháp đầu tiên cần áp dụng (có thể null nếu giữ nguyên dạng)
+     * @param conjugationChain chuỗi thể chia ngữ pháp áp dụng tuần tự (rỗng nếu giữ nguyên dạng)
      */
     record SlotPart(
             String name,
@@ -64,11 +99,45 @@ public sealed interface TemplatePart
             String fromFrameOf,
             String frameRole,
             String requiresFrameRole,
-            ConjugationForm conjugationForm
+            ConjugationForm conjugationForm,
+            List<ConjugationForm> conjugationChain
     ) implements TemplatePart {
 
         /**
-         * Chuẩn hóa và kiểm tra các điều kiện bất biến của ô từ vựng.
+         * Hàm khởi tạo tương thích ngược chỉ định một thể chia đơn (hoặc null).
+         *
+         * @param name tên duy nhất của ô trong mẫu câu
+         * @param pos từ loại yêu cầu đã chuẩn hóa
+         * @param requiredTags tập nhãn ngữ nghĩa bắt buộc
+         * @param fromFrameOf tên ô neo phụ thuộc khung (có thể null)
+         * @param frameRole vai trò trong khung ngữ nghĩa (có thể null)
+         * @param requiresFrameRole vai trò khung bắt buộc khai báo ở mục từ này (có thể null)
+         * @param conjugationForm thể chia ngữ pháp đơn (có thể null)
+         */
+        public SlotPart(
+                String name,
+                String pos,
+                Set<String> requiredTags,
+                String fromFrameOf,
+                String frameRole,
+                String requiresFrameRole,
+                ConjugationForm conjugationForm
+        ) {
+            this(
+                    name,
+                    pos,
+                    requiredTags,
+                    fromFrameOf,
+                    frameRole,
+                    requiresFrameRole,
+                    conjugationForm,
+                    conjugationForm == null ? List.of() : List.of(conjugationForm)
+            );
+        }
+
+        /**
+         * Chuẩn hóa và kiểm tra các điều kiện bất biến của ô từ vựng,
+         * đồng bộ nhất quán giữa {@code conjugationForm} và {@code conjugationChain}.
          */
         public SlotPart {
             name = requireNonBlank(name, "name");
@@ -86,6 +155,26 @@ public sealed interface TemplatePart
             if (fromFrameOf != null && fromFrameOf.equals(name)) {
                 throw new IllegalArgumentException(
                         "SlotPart " + name + " cannot depend on its own frame"
+                );
+            }
+
+            if (conjugationChain == null) {
+                conjugationChain = List.of();
+            } else {
+                for (ConjugationForm form : conjugationChain) {
+                    Objects.requireNonNull(form, "SlotPart " + name + " conjugationChain must not contain null");
+                }
+                conjugationChain = List.copyOf(conjugationChain);
+            }
+
+            if (!conjugationChain.isEmpty() && conjugationForm == null) {
+                conjugationForm = conjugationChain.getFirst();
+            } else if (conjugationChain.isEmpty() && conjugationForm != null) {
+                conjugationChain = List.of(conjugationForm);
+            } else if (!conjugationChain.isEmpty() && !conjugationChain.getFirst().equals(conjugationForm)) {
+                throw new IllegalArgumentException(
+                        "SlotPart " + name + " has conflicting conjugationForm (" + conjugationForm
+                                + ") and conjugationChain (" + conjugationChain + ")"
                 );
             }
         }

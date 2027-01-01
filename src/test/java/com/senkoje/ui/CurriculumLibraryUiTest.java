@@ -382,22 +382,31 @@ class CurriculumLibraryUiTest {
 
             waitUntil(() -> runOnFxThread(() -> !controllerRef.get().getDisplayedGrammarPoints().isEmpty()), 10_000);
 
-            // 1. Điểm ngữ pháp chưa hỗ trợ (ja_n5_wa_desu) phải ẩn sạch khối sinh câu
+            // 1. Điểm ngữ pháp N5 mới được hỗ trợ (ja_n5_wa_desu) phải hiển thị khối sinh câu cùng Furigana và bản dịch
             runOnFxThread(() -> {
                 controllerRef.get().selectGrammarPointById("ja_n5_wa_desu");
                 return null;
             });
             waitUntil(() -> runOnFxThread(() -> {
                 Node tabContent = grammarTabContent(rootRef.get());
+                VBox generatorBox = (VBox) tabContent.lookup("#grammarGeneratorSectionBox");
+                FuriganaView furiganaView = (FuriganaView) tabContent.lookup("#grammarGeneratorFuriganaView");
                 Button generateBtn = (Button) tabContent.lookup("#grammarGeneratorButton");
-                return generateBtn != null && !generateBtn.isDisabled();
-            }), 10_000);
+                return generatorBox != null && generatorBox.isVisible() && generatorBox.isManaged()
+                        && furiganaView != null && !furiganaView.getSegments().isEmpty()
+                        && generateBtn != null && !generateBtn.isDisabled();
+            }), 15_000);
 
             runOnFxThread(() -> {
-                VBox generatorBox = (VBox) grammarTabContent(rootRef.get()).lookup("#grammarGeneratorSectionBox");
+                Node tabContent = grammarTabContent(rootRef.get());
+                VBox generatorBox = (VBox) tabContent.lookup("#grammarGeneratorSectionBox");
+                FuriganaView furiganaView = (FuriganaView) tabContent.lookup("#grammarGeneratorFuriganaView");
+                Label translationLabel = (Label) tabContent.lookup("#grammarGeneratorTranslationLabel");
                 assertNotNull(generatorBox);
-                assertFalse(generatorBox.isVisible());
-                assertFalse(generatorBox.isManaged());
+                assertTrue(generatorBox.isVisible());
+                assertTrue(generatorBox.isManaged());
+                assertTrue(joinFuriganaSurface(furiganaView).contains("です"));
+                assertFalse(translationLabel.getText().isBlank());
                 return null;
             });
 
@@ -747,6 +756,25 @@ class CurriculumLibraryUiTest {
             });
 
             waitUntil(() -> runOnFxThread(() -> !controllerRef.get().getDisplayedGrammarPoints().isEmpty()), 10_000);
+
+            // 0. Điểm ngữ pháp chưa hỗ trợ trên dịch vụ có kiểm soát (ja_n5_wa_desu) phải ẩn sạch khối sinh câu
+            runOnFxThread(() -> {
+                controllerRef.get().selectGrammarPointById("ja_n5_wa_desu");
+                return null;
+            });
+            waitUntil(() -> runOnFxThread(() -> {
+                Node tabContent = grammarTabContent(rootRef.get());
+                Button generateBtn = (Button) tabContent.lookup("#grammarGeneratorButton");
+                return generateBtn != null && !generateBtn.isDisabled();
+            }), 10_000);
+
+            runOnFxThread(() -> {
+                VBox generatorBox = (VBox) grammarTabContent(rootRef.get()).lookup("#grammarGeneratorSectionBox");
+                assertNotNull(generatorBox);
+                assertFalse(generatorBox.isVisible());
+                assertFalse(generatorBox.isManaged());
+                return null;
+            });
 
             // 1. Trạng thái INSUFFICIENT_VOCABULARY ở N5 hiển thị gợi ý nâng lên N4 song ngữ VI <-> EN
             runOnFxThread(() -> {

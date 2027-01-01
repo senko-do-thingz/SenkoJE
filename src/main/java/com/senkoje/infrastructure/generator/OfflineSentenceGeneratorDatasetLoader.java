@@ -10,6 +10,7 @@ import com.senkoje.domain.conjugation.WordClass;
 import com.senkoje.domain.generator.LexiconEntry;
 import com.senkoje.domain.generator.SentenceGenerator;
 import com.senkoje.domain.generator.SentenceTemplate;
+import com.senkoje.domain.generator.SentenceToken;
 import com.senkoje.domain.generator.TemplatePart;
 import com.senkoje.domain.model.DictionaryEntry;
 import com.senkoje.domain.model.GrammarPoint;
@@ -17,6 +18,7 @@ import com.senkoje.domain.model.ProficiencyLevel;
 import com.senkoje.infrastructure.curriculum.OfflineCurriculumDatasetLoader;
 import com.senkoje.infrastructure.dictionary.OfflineDictionaryDataset;
 import com.senkoje.infrastructure.dictionary.OfflineDictionaryDatasetLoader;
+import com.senkoje.infrastructure.nlp.KanaConverter;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -43,6 +45,7 @@ public class OfflineSentenceGeneratorDatasetLoader {
 
     public static final String DEFAULT_JA_LEXICON_RESOURCE = "/generator/ja_lexicon.json";
     public static final String DEFAULT_JA_TEMPLATES_RESOURCE = "/generator/ja_templates.json";
+    public static final List<String> DEFAULT_JA_TEMPLATE_RESOURCES = List.of(DEFAULT_JA_TEMPLATES_RESOURCE);
     public static final String DEFAULT_JA_BLOCKLIST_RESOURCE = "/generator/ja_blocklist.json";
 
     private static final Set<String> INFLECTABLE_JA_POS = Set.of("verb", "i_adjective", "na_adjective");
@@ -55,7 +58,7 @@ public class OfflineSentenceGeneratorDatasetLoader {
     private final OfflineCurriculumDatasetLoader curriculumDatasetLoader;
     private final Conjugator conjugator;
     private final String jaLexiconResourcePath;
-    private final String jaTemplatesResourcePath;
+    private final List<String> jaTemplateResourcePaths;
     private final String jaBlocklistResourcePath;
     private final ObjectMapper objectMapper;
 
@@ -76,13 +79,13 @@ public class OfflineSentenceGeneratorDatasetLoader {
                 curriculumDatasetLoader,
                 conjugator,
                 DEFAULT_JA_LEXICON_RESOURCE,
-                DEFAULT_JA_TEMPLATES_RESOURCE,
+                DEFAULT_JA_TEMPLATE_RESOURCES,
                 DEFAULT_JA_BLOCKLIST_RESOURCE
         );
     }
 
     /**
-     * Khởi tạo bộ nạp với đường dẫn tài nguyên tùy chỉnh phục vụ kiểm thử tự động.
+     * Khởi tạo bộ nạp với đường dẫn tài nguyên tùy chỉnh (một tệp mẫu câu) phục vụ kiểm thử tự động.
      *
      * @param dictionaryDatasetLoader bộ nạp từ điển ngoại tuyến (chỉ đọc)
      * @param curriculumDatasetLoader bộ nạp thư viện ngữ pháp ngoại tuyến (chỉ đọc)
@@ -99,6 +102,34 @@ public class OfflineSentenceGeneratorDatasetLoader {
             String jaTemplatesResourcePath,
             String jaBlocklistResourcePath
     ) {
+        this(
+                dictionaryDatasetLoader,
+                curriculumDatasetLoader,
+                conjugator,
+                jaLexiconResourcePath,
+                List.of(Objects.requireNonNull(jaTemplatesResourcePath, "jaTemplatesResourcePath must not be null")),
+                jaBlocklistResourcePath
+        );
+    }
+
+    /**
+     * Khởi tạo bộ nạp với danh sách nhiều tệp mẫu câu/câu cố định tiếng Nhật theo từng cấp độ.
+     *
+     * @param dictionaryDatasetLoader bộ nạp từ điển ngoại tuyến (chỉ đọc)
+     * @param curriculumDatasetLoader bộ nạp thư viện ngữ pháp ngoại tuyến (chỉ đọc)
+     * @param conjugator bộ máy chia thể động từ và tính từ thuần miền
+     * @param jaLexiconResourcePath đường dẫn tệp kho từ vựng tiếng Nhật
+     * @param jaTemplateResourcePaths danh sách đường dẫn các tệp mẫu câu tiếng Nhật
+     * @param jaBlocklistResourcePath đường dẫn tệp danh sách chặn tiếng Nhật
+     */
+    public OfflineSentenceGeneratorDatasetLoader(
+            OfflineDictionaryDatasetLoader dictionaryDatasetLoader,
+            OfflineCurriculumDatasetLoader curriculumDatasetLoader,
+            Conjugator conjugator,
+            String jaLexiconResourcePath,
+            List<String> jaTemplateResourcePaths,
+            String jaBlocklistResourcePath
+    ) {
         this.dictionaryDatasetLoader = Objects.requireNonNull(
                 dictionaryDatasetLoader, "dictionaryDatasetLoader must not be null"
         );
@@ -109,9 +140,18 @@ public class OfflineSentenceGeneratorDatasetLoader {
         this.jaLexiconResourcePath = Objects.requireNonNull(
                 jaLexiconResourcePath, "jaLexiconResourcePath must not be null"
         );
-        this.jaTemplatesResourcePath = Objects.requireNonNull(
-                jaTemplatesResourcePath, "jaTemplatesResourcePath must not be null"
-        );
+        Objects.requireNonNull(jaTemplateResourcePaths, "jaTemplateResourcePaths must not be null");
+        if (jaTemplateResourcePaths.isEmpty()) {
+            throw new IllegalArgumentException("jaTemplateResourcePaths must not be empty");
+        }
+        List<String> validatedPaths = new ArrayList<>(jaTemplateResourcePaths.size());
+        for (String path : jaTemplateResourcePaths) {
+            if (path == null || path.isBlank()) {
+                throw new IllegalArgumentException("jaTemplateResourcePaths must not contain null or blank paths");
+            }
+            validatedPaths.add(path.trim());
+        }
+        this.jaTemplateResourcePaths = List.copyOf(validatedPaths);
         this.jaBlocklistResourcePath = Objects.requireNonNull(
                 jaBlocklistResourcePath, "jaBlocklistResourcePath must not be null"
         );
@@ -125,10 +165,13 @@ public class OfflineSentenceGeneratorDatasetLoader {
      */
     public SentenceGeneratorDataset loadJapaneseDataset() {
         String lexiconJson = readClasspathUtf8(jaLexiconResourcePath);
-        String templatesJson = readClasspathUtf8(jaTemplatesResourcePath);
+        List<String> templateJsons = new ArrayList<>(jaTemplateResourcePaths.size());
+        for (String path : jaTemplateResourcePaths) {
+            templateJsons.add(readClasspathUtf8(path));
+        }
         String blocklistJson = readClasspathUtf8(jaBlocklistResourcePath);
 
-        SentenceGeneratorDataset dataset = parseAndValidateJapaneseDataset(lexiconJson, templatesJson, blocklistJson);
+        SentenceGeneratorDataset dataset = parseAndValidateJapaneseDataset(lexiconJson, templateJsons, blocklistJson);
         LOGGER.info(
                 "Loaded sentence generator JA dataset (version {}): {} lexicon entries, {} templates, {} blocked sentences",
                 dataset.version(),
@@ -168,30 +211,59 @@ public class OfflineSentenceGeneratorDatasetLoader {
             String templatesJson,
             String blocklistJson
     ) {
-        Objects.requireNonNull(lexiconJson, "lexiconJson must not be null");
         Objects.requireNonNull(templatesJson, "templatesJson must not be null");
+        return parseAndValidateJapaneseDataset(lexiconJson, List.of(templatesJson), blocklistJson);
+    }
+
+    /**
+     * Phân tích và kiểm tra nghiêm ngặt kho từ vựng, danh sách nhiều tệp mẫu câu và danh sách chặn tiếng Nhật.
+     *
+     * @param lexiconJson nội dung JSON của kho từ vựng tiếng Nhật
+     * @param templateJsons danh sách nội dung JSON các tệp mẫu câu tiếng Nhật
+     * @param blocklistJson nội dung JSON của danh sách chặn tiếng Nhật
+     * @return gói dữ liệu sinh câu đã xác thực
+     */
+    public SentenceGeneratorDataset parseAndValidateJapaneseDataset(
+            String lexiconJson,
+            List<String> templateJsons,
+            String blocklistJson
+    ) {
+        Objects.requireNonNull(lexiconJson, "lexiconJson must not be null");
+        Objects.requireNonNull(templateJsons, "templateJsons must not be null");
         Objects.requireNonNull(blocklistJson, "blocklistJson must not be null");
+        if (templateJsons.isEmpty()) {
+            throw new IllegalStateException("At least one JA template JSON payload is required");
+        }
 
         validateNoForbiddenTypography(lexiconJson, "ja_lexicon");
-        validateNoForbiddenTypography(templatesJson, "ja_templates");
         validateNoForbiddenTypography(blocklistJson, "ja_blocklist");
 
         RawLexiconPayload lexiconPayload = readJson(lexiconJson, RawLexiconPayload.class, "ja_lexicon");
-        RawTemplatesPayload templatesPayload = readJson(templatesJson, RawTemplatesPayload.class, "ja_templates");
+        List<RawTemplatesPayload> templatePayloads = new ArrayList<>(templateJsons.size());
+        for (int i = 0; i < templateJsons.size(); i++) {
+            String json = Objects.requireNonNull(templateJsons.get(i), "templateJson must not be null");
+            String sourceLabel = templateJsons.size() == 1 ? "ja_templates" : "ja_templates[" + i + "]";
+            validateNoForbiddenTypography(json, sourceLabel);
+            templatePayloads.add(readJson(json, RawTemplatesPayload.class, sourceLabel));
+        }
         RawBlocklistPayload blocklistPayload = readJson(blocklistJson, RawBlocklistPayload.class, "ja_blocklist");
 
-        Map<String, DictionaryEntry> dictionaryByKey = indexJapaneseDictionary();
+        JapaneseDictionaryIndex dictionaryIndex = indexJapaneseDictionary();
         Set<String> knownGrammarPointIds = indexJapaneseGrammarPointIds();
 
-        List<LexiconEntry> lexiconEntries = validateAndMapLexicon(lexiconPayload, dictionaryByKey);
-        List<SentenceTemplate> templates = validateAndMapTemplates(templatesPayload, knownGrammarPointIds);
+        List<LexiconEntry> lexiconEntries = validateAndMapLexicon(lexiconPayload, dictionaryIndex.byKey());
+        List<SentenceTemplate> templates = validateAndMapTemplates(
+                templatePayloads,
+                knownGrammarPointIds,
+                dictionaryIndex.byTermAndReading()
+        );
         Set<String> blocklist = validateAndMapBlocklist(blocklistPayload);
 
         // Quét lại toàn bộ văn bản sau giải mã JSON để chặn cả chuỗi thoát Unicode (\u2014, \uD83D\uDE00...)
         validateParsedTypography(lexiconEntries, templates, blocklist);
 
         return new SentenceGeneratorDataset(
-                templatesPayload.version(),
+                templatePayloads.getFirst().version(),
                 lexiconEntries,
                 templates,
                 blocklist
@@ -219,13 +291,27 @@ public class OfflineSentenceGeneratorDatasetLoader {
         return normalized;
     }
 
-    private Map<String, DictionaryEntry> indexJapaneseDictionary() {
+    private JapaneseDictionaryIndex indexJapaneseDictionary() {
         OfflineDictionaryDataset dataset = dictionaryDatasetLoader.loadJapaneseDataset();
         Map<String, DictionaryEntry> byKey = new LinkedHashMap<>(dataset.entries().size());
+        Map<String, DictionaryEntry> byTermAndReading = new LinkedHashMap<>(dataset.entries().size());
         for (DictionaryEntry entry : dataset.entries()) {
             byKey.put(entry.entryKey(), entry);
+            String hiraReading = firstNonBlank(entry.readingHiragana(), entry.reading());
+            if (!hiraReading.isEmpty()) {
+                byTermAndReading.putIfAbsent(
+                        entry.term() + "|" + KanaConverter.katakanaToHiragana(hiraReading),
+                        entry
+                );
+            }
+            if (!entry.reading().isEmpty()) {
+                byTermAndReading.putIfAbsent(
+                        entry.term() + "|" + KanaConverter.katakanaToHiragana(entry.reading()),
+                        entry
+                );
+            }
         }
-        return byKey;
+        return new JapaneseDictionaryIndex(byKey, byTermAndReading);
     }
 
     private Set<String> indexJapaneseGrammarPointIds() {
@@ -337,76 +423,241 @@ public class OfflineSentenceGeneratorDatasetLoader {
     }
 
     private List<SentenceTemplate> validateAndMapTemplates(
-            RawTemplatesPayload payload,
-            Set<String> knownGrammarPointIds
+            List<RawTemplatesPayload> payloads,
+            Set<String> knownGrammarPointIds,
+            Map<String, DictionaryEntry> dictionaryByTermAndReading
     ) {
-        if (payload.templates() == null || payload.templates().isEmpty()) {
-            throw new IllegalStateException("Sentence generator templates must contain at least one template");
-        }
-        if (!"JA".equalsIgnoreCase(safeTrim(payload.language()))) {
-            throw new IllegalStateException("Expected JA templates language but found: " + payload.language());
-        }
+        List<SentenceTemplate> templates = new ArrayList<>();
+        Set<String> seenTemplateIds = new LinkedHashSet<>();
 
-        List<SentenceTemplate> templates = new ArrayList<>(payload.templates().size());
-        Set<String> seenTemplateIds = new LinkedHashSet<>(payload.templates().size());
-
-        for (RawTemplate raw : payload.templates()) {
-            if (raw == null) {
-                throw new IllegalStateException("Null template encountered in sentence generator templates");
+        for (RawTemplatesPayload payload : payloads) {
+            if (payload.templates() == null || payload.templates().isEmpty()) {
+                throw new IllegalStateException("Sentence generator templates must contain at least one template");
             }
-            String templateId = requireNonBlank(raw.id(), "template.id");
-            if (!seenTemplateIds.add(templateId)) {
-                throw new IllegalStateException("Duplicate template id detected: " + templateId);
+            if (!"JA".equalsIgnoreCase(safeTrim(payload.language()))) {
+                throw new IllegalStateException("Expected JA templates language but found: " + payload.language());
             }
 
-            String grammarPointId = requireNonBlank(raw.grammarPointId(), "template.grammar_point_id for " + templateId);
-            if (!knownGrammarPointIds.contains(grammarPointId)) {
-                throw new IllegalStateException(
-                        "Template " + templateId + " references unknown grammar_point_id: " + grammarPointId
+            for (RawTemplate raw : payload.templates()) {
+                if (raw == null) {
+                    throw new IllegalStateException("Null template encountered in sentence generator templates");
+                }
+                String templateId = requireNonBlank(raw.id(), "template.id");
+                if (!seenTemplateIds.add(templateId)) {
+                    throw new IllegalStateException("Duplicate template id detected: " + templateId);
+                }
+
+                String grammarPointId = requireNonBlank(
+                        raw.grammarPointId(), "template.grammar_point_id for " + templateId
                 );
-            }
-
-            ProficiencyLevel minVocabLevel = ProficiencyLevel.of(
-                    requireNonBlank(raw.minVocabLevel(), "template.min_vocab_level for " + templateId)
-            );
-            if (!minVocabLevel.isJlpt()) {
-                throw new IllegalStateException(
-                        "Japanese template " + templateId + " must declare a JLPT min_vocab_level, found: " + minVocabLevel.code()
-                );
-            }
-
-            if (raw.parts() == null || raw.parts().isEmpty()) {
-                throw new IllegalStateException("Template " + templateId + " must declare non-empty parts");
-            }
-
-            Set<String> declaredSlotNames = new LinkedHashSet<>();
-            List<TemplatePart.SlotPart> allSlots = new ArrayList<>();
-            List<TemplatePart> mappedParts = mapTemplateParts(templateId, raw.parts(), declaredSlotNames, allSlots);
-
-            // Kiểm tra mọi ô phụ thuộc khung đều tham chiếu đến một ô neo tồn tại trong mẫu câu
-            for (TemplatePart.SlotPart slot : allSlots) {
-                if (slot.isFrameDependent() && !declaredSlotNames.contains(slot.fromFrameOf())) {
+                if (!knownGrammarPointIds.contains(grammarPointId)) {
                     throw new IllegalStateException(
-                            "Template " + templateId + " slot " + slot.name()
-                                    + " references undeclared anchor slot: " + slot.fromFrameOf()
+                            "Template " + templateId + " references unknown grammar_point_id: " + grammarPointId
                     );
                 }
+
+                ProficiencyLevel minVocabLevel = ProficiencyLevel.of(
+                        requireNonBlank(raw.minVocabLevel(), "template.min_vocab_level for " + templateId)
+                );
+                if (!minVocabLevel.isJlpt()) {
+                    throw new IllegalStateException(
+                            "Japanese template " + templateId + " must declare a JLPT min_vocab_level, found: "
+                                    + minVocabLevel.code()
+                    );
+                }
+
+                boolean hasParts = raw.parts() != null && !raw.parts().isEmpty();
+                boolean hasFurigana = raw.furigana() != null && !raw.furigana().isBlank();
+                if (hasParts && hasFurigana) {
+                    throw new IllegalStateException(
+                            "Template " + templateId + " must not declare both parts and furigana"
+                    );
+                }
+                if (!hasParts && !hasFurigana) {
+                    throw new IllegalStateException(
+                            "Template " + templateId + " must declare non-empty parts or furigana"
+                    );
+                }
+
+                Set<String> declaredSlotNames = new LinkedHashSet<>();
+                List<TemplatePart.SlotPart> allSlots = new ArrayList<>();
+                List<TemplatePart> mappedParts = hasParts
+                        ? mapTemplateParts(templateId, raw.parts(), declaredSlotNames, allSlots)
+                        : parseCuratedJapaneseFurigana(templateId, raw.furigana().trim(), dictionaryByTermAndReading);
+
+                // Xác minh không có bất kỳ LiteralPart nào chứa chữ Hán trong trường reading
+                validateLiteralReadings(templateId, mappedParts);
+
+                // Kiểm tra mọi ô phụ thuộc khung đều tham chiếu đến một ô neo tồn tại trong mẫu câu
+                for (TemplatePart.SlotPart slot : allSlots) {
+                    if (slot.isFrameDependent() && !declaredSlotNames.contains(slot.fromFrameOf())) {
+                        throw new IllegalStateException(
+                                "Template " + templateId + " slot " + slot.name()
+                                        + " references undeclared anchor slot: " + slot.fromFrameOf()
+                        );
+                    }
+                }
+
+                validatePlaceholders(templateId, "translation_vi", raw.translationVi(), declaredSlotNames);
+                validatePlaceholders(templateId, "translation_en", raw.translationEn(), declaredSlotNames);
+
+                templates.add(new SentenceTemplate(
+                        templateId,
+                        grammarPointId,
+                        minVocabLevel,
+                        mappedParts,
+                        raw.translationVi(),
+                        raw.translationEn()
+                ));
             }
-
-            validatePlaceholders(templateId, "translation_vi", raw.translationVi(), declaredSlotNames);
-            validatePlaceholders(templateId, "translation_en", raw.translationEn(), declaredSlotNames);
-
-            templates.add(new SentenceTemplate(
-                    templateId,
-                    grammarPointId,
-                    minVocabLevel,
-                    mappedParts,
-                    raw.translationVi(),
-                    raw.translationEn()
-            ));
         }
 
+        if (templates.isEmpty()) {
+            throw new IllegalStateException("Sentence generator templates must contain at least one template");
+        }
         return List.copyOf(templates);
+    }
+
+    /**
+     * Phân tích cú pháp Furigana đóng ngoặc vuông dạng {@code 漢字[かんじ]} cho câu mẫu cố định tuyển chọn.
+     * Mỗi cặp ngoặc vuông {@code [cách_đọc]} gắn liền vào chuỗi chữ Hán/dấu lặp đứng ngay trước nó,
+     * đồng thời tra cứu chỉ đọc trong từ điển lõi để nâng cấp thành {@link TemplatePart.FixedTokenPart}
+     * có thể nhấp tra cứu khi khớp chính xác mặt chữ và cách đọc.
+     *
+     * @param templateId mã mẫu câu phục vụ thông báo lỗi rõ ràng
+     * @param furigana chuỗi câu tiếng Nhật có chú thích Furigana dạng {@code 漢字[reading]}
+     * @param dictionaryByTermAndReading bảng chỉ mục chỉ đọc theo khóa {@code term|readingHiragana}
+     * @return danh sách bất biến các thành phần mẫu câu ({@link TemplatePart.FixedTokenPart} và {@link TemplatePart.LiteralPart})
+     */
+    List<TemplatePart> parseCuratedJapaneseFurigana(
+            String templateId,
+            String furigana,
+            Map<String, DictionaryEntry> dictionaryByTermAndReading
+    ) {
+        if (furigana == null || furigana.isBlank()) {
+            throw new IllegalStateException("Curated furigana must not be blank in template " + templateId);
+        }
+
+        List<TemplatePart> parts = new ArrayList<>();
+        StringBuilder plainBuffer = new StringBuilder();
+        int i = 0;
+        int len = furigana.length();
+
+        while (i < len) {
+            char ch = furigana.charAt(i);
+            if (ch == '[' || ch == ']') {
+                throw new IllegalStateException(
+                        "Unexpected bracket '" + ch + "' without preceding Kanji run in template "
+                                + templateId + ": " + furigana
+                );
+            }
+
+            if (isKanjiOrIterationMark(ch)) {
+                if (!plainBuffer.isEmpty()) {
+                    String plainRun = plainBuffer.toString();
+                    parts.add(new TemplatePart.LiteralPart(plainRun, plainRun));
+                    plainBuffer.setLength(0);
+                }
+
+                int kanjiStart = i;
+                while (i < len && isKanjiOrIterationMark(furigana.charAt(i))) {
+                    i++;
+                }
+                String kanjiRun = furigana.substring(kanjiStart, i);
+
+                if (i >= len || furigana.charAt(i) != '[') {
+                    throw new IllegalStateException(
+                            "Unannotated Kanji run '" + kanjiRun + "' missing [reading] in template "
+                                    + templateId + ": " + furigana
+                    );
+                }
+
+                int closeIndex = furigana.indexOf(']', i + 1);
+                if (closeIndex < 0) {
+                    throw new IllegalStateException(
+                            "Unmatched '[' for Kanji run '" + kanjiRun + "' in template "
+                                    + templateId + ": " + furigana
+                    );
+                }
+
+                String reading = furigana.substring(i + 1, closeIndex);
+                if (reading.isEmpty()) {
+                    throw new IllegalStateException(
+                            "Empty furigana reading [] for Kanji run '" + kanjiRun + "' in template "
+                                    + templateId + ": " + furigana
+                    );
+                }
+                for (int r = 0; r < reading.length(); r++) {
+                    char rch = reading.charAt(r);
+                    if (!KanaConverter.isKana(rch)) {
+                        throw new IllegalStateException(
+                                "Non-Kana character '" + rch + "' inside furigana [" + reading
+                                        + "] in template " + templateId + ": " + furigana
+                        );
+                    }
+                }
+
+                String readingHira = KanaConverter.katakanaToHiragana(reading);
+                DictionaryEntry dict = dictionaryByTermAndReading.get(kanjiRun + "|" + readingHira);
+                if (dict != null) {
+                    ProficiencyLevel tokenLevel = (dict.level() != null && !dict.level().isBlank())
+                            ? ProficiencyLevel.of(dict.level())
+                            : null;
+                    parts.add(new TemplatePart.FixedTokenPart(new SentenceToken(
+                            kanjiRun,
+                            reading,
+                            dict.entryKey(),
+                            dict.term(),
+                            readingHira,
+                            normalizePartOfSpeech(dict.partOfSpeech()),
+                            tokenLevel,
+                            firstMeaning(dict.meaningsVi()),
+                            firstMeaning(dict.meaningsEn()),
+                            false
+                    )));
+                } else {
+                    parts.add(new TemplatePart.LiteralPart(kanjiRun, reading));
+                }
+
+                i = closeIndex + 1;
+            } else {
+                plainBuffer.append(ch);
+                i++;
+            }
+        }
+
+        if (!plainBuffer.isEmpty()) {
+            String plainRun = plainBuffer.toString();
+            parts.add(new TemplatePart.LiteralPart(plainRun, plainRun));
+        }
+
+        if (parts.isEmpty()) {
+            throw new IllegalStateException("Curated furigana produced no parts in template " + templateId);
+        }
+        return List.copyOf(parts);
+    }
+
+    private static boolean isKanjiOrIterationMark(char ch) {
+        return (ch >= 0x4E00 && ch <= 0x9FFF)
+                || (ch >= 0x3400 && ch <= 0x4DBF)
+                || ch == '\u3005'
+                || ch == '\u3006'
+                || ch == '\u30F6';
+    }
+
+    private static void validateLiteralReadings(String templateId, List<TemplatePart> parts) {
+        for (TemplatePart part : parts) {
+            if (part instanceof TemplatePart.LiteralPart literal) {
+                if (KanaConverter.containsKanji(literal.reading())) {
+                    throw new IllegalStateException(
+                            "Literal part reading must not contain Kanji in template " + templateId
+                                    + " (text='" + literal.text() + "', reading='" + literal.reading() + "')"
+                    );
+                }
+            } else if (part instanceof TemplatePart.OptionalGroupPart group) {
+                validateLiteralReadings(templateId, group.parts());
+            }
+        }
     }
 
     private List<TemplatePart> mapTemplateParts(
@@ -427,7 +678,8 @@ public class OfflineSentenceGeneratorDatasetLoader {
                     if (text == null || text.isEmpty()) {
                         throw new IllegalStateException("Literal part text must not be empty in template " + templateId);
                     }
-                    mapped.add(new TemplatePart.LiteralPart(text));
+                    String reading = (raw.reading() == null || raw.reading().isEmpty()) ? text : raw.reading();
+                    mapped.add(new TemplatePart.LiteralPart(text, reading));
                 }
                 case "slot" -> {
                     String slotName = requireNonBlank(raw.name(), "slot.name in template " + templateId);
@@ -439,15 +691,35 @@ public class OfflineSentenceGeneratorDatasetLoader {
                     String pos = normalizePartOfSpeech(requireNonBlank(raw.pos(), "slot.pos in template " + templateId));
                     Set<String> requiredTags = raw.requiredTags() == null ? Set.of() : new LinkedHashSet<>(raw.requiredTags());
                     ConjugationForm form = parseOptionalConjugationForm(raw.conjugationForm(), templateId, slotName);
-                    TemplatePart.SlotPart slot = new TemplatePart.SlotPart(
-                            slotName,
-                            pos,
-                            requiredTags,
-                            raw.fromFrameOf(),
-                            raw.frameRole(),
-                            raw.requiresFrameRole(),
-                            form
+                    List<ConjugationForm> chain = parseOptionalConjugationChain(
+                            raw.conjugationChain(), templateId, slotName
                     );
+                    if (form != null && !chain.isEmpty() && !chain.getFirst().equals(form)) {
+                        throw new IllegalStateException(
+                                "Conflicting conjugation_form (" + form + ") and conjugation_chain (" + chain
+                                        + ") for slot " + slotName + " in template " + templateId
+                        );
+                    }
+                    TemplatePart.SlotPart slot = chain.isEmpty()
+                            ? new TemplatePart.SlotPart(
+                                    slotName,
+                                    pos,
+                                    requiredTags,
+                                    raw.fromFrameOf(),
+                                    raw.frameRole(),
+                                    raw.requiresFrameRole(),
+                                    form
+                            )
+                            : new TemplatePart.SlotPart(
+                                    slotName,
+                                    pos,
+                                    requiredTags,
+                                    raw.fromFrameOf(),
+                                    raw.frameRole(),
+                                    raw.requiresFrameRole(),
+                                    form,
+                                    chain
+                            );
                     allSlots.add(slot);
                     mapped.add(slot);
                 }
@@ -542,6 +814,13 @@ public class OfflineSentenceGeneratorDatasetLoader {
         for (TemplatePart part : parts) {
             if (part instanceof TemplatePart.LiteralPart literal) {
                 validateOptionalTypography(literal.text(), "template:" + templateId);
+                validateOptionalTypography(literal.reading(), "template:" + templateId);
+            } else if (part instanceof TemplatePart.FixedTokenPart fixed) {
+                SentenceToken token = fixed.token();
+                validateOptionalTypography(token.surface(), "template:" + templateId);
+                validateOptionalTypography(token.reading(), "template:" + templateId);
+                validateOptionalTypography(token.glossVi(), "template:" + templateId);
+                validateOptionalTypography(token.glossEn(), "template:" + templateId);
             } else if (part instanceof TemplatePart.OptionalGroupPart group) {
                 validateTemplatePartsTypography(templateId, group.parts());
             }
@@ -622,6 +901,34 @@ public class OfflineSentenceGeneratorDatasetLoader {
         }
     }
 
+    private static List<ConjugationForm> parseOptionalConjugationChain(
+            List<String> rawChain,
+            String templateId,
+            String slotName
+    ) {
+        if (rawChain == null || rawChain.isEmpty()) {
+            return List.of();
+        }
+        List<ConjugationForm> forms = new ArrayList<>(rawChain.size());
+        for (String rawForm : rawChain) {
+            ConjugationForm parsed = parseOptionalConjugationForm(rawForm, templateId, slotName);
+            if (parsed == null) {
+                throw new IllegalStateException(
+                        "Blank element in conjugation_chain for slot " + slotName + " in template " + templateId
+                );
+            }
+            forms.add(parsed);
+        }
+        return List.copyOf(forms);
+    }
+
+    private static String firstMeaning(List<String> meanings) {
+        if (meanings == null || meanings.isEmpty()) {
+            return null;
+        }
+        return meanings.getFirst();
+    }
+
     private static Map<String, Set<String>> convertFrames(Map<String, List<String>> rawFrames) {
         if (rawFrames == null || rawFrames.isEmpty()) {
             return Map.of();
@@ -693,12 +1000,19 @@ public class OfflineSentenceGeneratorDatasetLoader {
     ) {
     }
 
+    private record JapaneseDictionaryIndex(
+            Map<String, DictionaryEntry> byKey,
+            Map<String, DictionaryEntry> byTermAndReading
+    ) {
+    }
+
     @JsonIgnoreProperties(ignoreUnknown = true)
     private record RawTemplate(
             String id,
             @JsonProperty("grammar_point_id") String grammarPointId,
             @JsonProperty("min_vocab_level") String minVocabLevel,
             List<RawTemplatePart> parts,
+            String furigana,
             @JsonProperty("translation_vi") String translationVi,
             @JsonProperty("translation_en") String translationEn
     ) {
@@ -708,6 +1022,7 @@ public class OfflineSentenceGeneratorDatasetLoader {
     private record RawTemplatePart(
             String type,
             String text,
+            String reading,
             String name,
             String pos,
             @JsonProperty("required_tags") List<String> requiredTags,
@@ -715,6 +1030,7 @@ public class OfflineSentenceGeneratorDatasetLoader {
             @JsonProperty("frame_role") String frameRole,
             @JsonProperty("requires_frame_role") String requiresFrameRole,
             @JsonProperty("conjugation_form") String conjugationForm,
+            @JsonProperty("conjugation_chain") List<String> conjugationChain,
             @JsonProperty("group_id") String groupId,
             Double probability,
             List<RawTemplatePart> parts

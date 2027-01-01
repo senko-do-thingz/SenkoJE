@@ -62,10 +62,12 @@ public class OfflineSentenceGeneratorDatasetLoader {
     public static final String DEFAULT_EN_TEMPLATES_RESOURCE = "/generator/en_templates.json";
     public static final String DEFAULT_EN_TEMPLATES_A2_RESOURCE = "/generator/en_templates_a2.json";
     public static final String DEFAULT_EN_TEMPLATES_B1_RESOURCE = "/generator/en_templates_b1.json";
+    public static final String DEFAULT_EN_FIXED_B2_RESOURCE = "/generator/en_fixed_b2.json";
     public static final List<String> DEFAULT_EN_TEMPLATE_RESOURCES = List.of(
             DEFAULT_EN_TEMPLATES_RESOURCE,
             DEFAULT_EN_TEMPLATES_A2_RESOURCE,
-            DEFAULT_EN_TEMPLATES_B1_RESOURCE
+            DEFAULT_EN_TEMPLATES_B1_RESOURCE,
+            DEFAULT_EN_FIXED_B2_RESOURCE
     );
     public static final String DEFAULT_EN_BLOCKLIST_RESOURCE = "/generator/en_blocklist.json";
 

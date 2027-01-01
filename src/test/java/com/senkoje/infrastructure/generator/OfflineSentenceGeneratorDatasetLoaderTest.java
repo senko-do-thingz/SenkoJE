@@ -389,7 +389,7 @@ class OfflineSentenceGeneratorDatasetLoaderTest {
     }
 
     @Test
-    void bundledDatasetCoversAllN5AndN4GrammarPointsAndAlignsEveryTemplateTokenRoundTrip() {
+    void bundledDatasetCoversAllN5N4N3GrammarPointsAndAlignsEveryTemplateTokenRoundTrip() {
         SentenceGeneratorDataset dataset = loader.loadJapaneseDataset();
         OfflineCurriculumDatasetLoader curriculumLoader = new OfflineCurriculumDatasetLoader();
         List<GrammarPoint> jaPoints = curriculumLoader.loadJapaneseGrammarPoints();
@@ -406,6 +406,12 @@ class OfflineSentenceGeneratorDatasetLoaderTest {
                 .collect(Collectors.toSet());
         assertEquals(75, allN4Ids.size(), "Expected exactly 75 N4 grammar points in ja_n4.json");
 
+        Set<String> allN3Ids = jaPoints.stream()
+                .filter(point -> ProficiencyLevel.JLPT_N3.equals(point.level()))
+                .map(GrammarPoint::id)
+                .collect(Collectors.toSet());
+        assertEquals(100, allN3Ids.size(), "Expected exactly 100 N3 grammar points in ja_n3.json");
+
         Set<String> coveredIds = dataset.templates().stream()
                 .map(SentenceTemplate::grammarPointId)
                 .collect(Collectors.toSet());
@@ -417,6 +423,10 @@ class OfflineSentenceGeneratorDatasetLoaderTest {
                 "Missing N4 grammar point coverage: " + allN4Ids.stream()
                         .filter(id -> !coveredIds.contains(id))
                         .collect(Collectors.toList()));
+        assertTrue(coveredIds.containsAll(allN3Ids),
+                "Missing N3 grammar point coverage: " + allN3Ids.stream()
+                        .filter(id -> !coveredIds.contains(id))
+                        .collect(Collectors.toList()));
 
         FuriganaSegmentBuilder furiganaBuilder = new FuriganaSegmentBuilder();
         for (SentenceTemplate template : dataset.templates()) {
@@ -425,13 +435,13 @@ class OfflineSentenceGeneratorDatasetLoaderTest {
     }
 
     @Test
-    void bundledEnglishDatasetLoadsCleanlyAndCoversAllA1AndA2GrammarPoints() {
+    void bundledEnglishDatasetLoadsCleanlyAndCoversAllA1A2B1GrammarPoints() {
         SentenceGeneratorDataset dataset = loader.loadEnglishDataset();
         OfflineCurriculumDatasetLoader curriculumLoader = new OfflineCurriculumDatasetLoader();
         List<GrammarPoint> enPoints = curriculumLoader.loadEnglishGrammarPoints();
 
         assertTrue(dataset.lexicon().size() >= 165, "Expected at least 165 curated EN lexicon entries");
-        assertTrue(dataset.templates().size() >= 140, "Expected at least 140 EN A1+A2 templates");
+        assertTrue(dataset.templates().size() >= 300, "Expected at least 300 EN A1+A2+B1 templates");
 
         Set<ProficiencyLevel> levelsPresent = dataset.lexicon().stream()
                 .map(LexiconEntry::level)
@@ -452,6 +462,12 @@ class OfflineSentenceGeneratorDatasetLoaderTest {
                 .collect(Collectors.toSet());
         assertEquals(30, allA2Ids.size(), "Expected exactly 30 A2 grammar points in en_a2.json");
 
+        Set<String> allB1Ids = enPoints.stream()
+                .filter(point -> ProficiencyLevel.CEFR_B1.equals(point.level()))
+                .map(GrammarPoint::id)
+                .collect(Collectors.toSet());
+        assertEquals(32, allB1Ids.size(), "Expected exactly 32 B1 grammar points in en_b1.json");
+
         Set<String> coveredIds = dataset.templates().stream()
                 .map(SentenceTemplate::grammarPointId)
                 .collect(Collectors.toSet());
@@ -461,6 +477,10 @@ class OfflineSentenceGeneratorDatasetLoaderTest {
                         .collect(Collectors.toList()));
         assertTrue(coveredIds.containsAll(allA2Ids),
                 "Missing EN A2 grammar point coverage: " + allA2Ids.stream()
+                        .filter(id -> !coveredIds.contains(id))
+                        .collect(Collectors.toList()));
+        assertTrue(coveredIds.containsAll(allB1Ids),
+                "Missing EN B1 grammar point coverage: " + allB1Ids.stream()
                         .filter(id -> !coveredIds.contains(id))
                         .collect(Collectors.toList()));
     }

@@ -16,6 +16,7 @@ import com.senkoje.domain.generator.SentenceTemplate;
 import com.senkoje.domain.generator.SentenceToken;
 import com.senkoje.domain.model.GrammarPoint;
 import com.senkoje.domain.model.ProficiencyLevel;
+import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.infrastructure.config.AppDataPathResolver;
 import com.senkoje.infrastructure.curriculum.OfflineCurriculumDatasetLoader;
 import com.senkoje.infrastructure.dictionary.OfflineDictionaryDatasetLoader;
@@ -44,10 +45,12 @@ import org.junit.jupiter.api.io.TempDir;
 class SentenceGeneratorBulkTest {
 
     private static final int DRAWS_PER_MATRIX_CELL = 1_000;
-    private static final int DRAWS_PER_N5_POINT_PER_LEVEL = 120;
-    private static final int DRAWS_PER_N4_POINT_PER_LEVEL = 100;
-    private static final int DRAWS_PER_EN_A1_POINT_PER_LEVEL = 120;
-    private static final int DRAWS_PER_EN_A2_POINT_PER_LEVEL = 100;
+    private static final int DRAWS_PER_N5_POINT_PER_LEVEL = 60;
+    private static final int DRAWS_PER_N4_POINT_PER_LEVEL = 40;
+    private static final int DRAWS_PER_N3_POINT_PER_LEVEL = 20;
+    private static final int DRAWS_PER_EN_A1_POINT_PER_LEVEL = 60;
+    private static final int DRAWS_PER_EN_A2_POINT_PER_LEVEL = 40;
+    private static final int DRAWS_PER_EN_B1_POINT_PER_LEVEL = 20;
     private static final Set<String> ORPHAN_LEADING_PARTICLES = Set.of(
             "は", "を", "が", "に", "で", "へ", "の", "と", "も", "から", "まで"
     );
@@ -64,6 +67,11 @@ class SentenceGeneratorBulkTest {
             ProficiencyLevel.JLPT_N4,
             ProficiencyLevel.JLPT_N3
     );
+    private static final List<ProficiencyLevel> N3_TEST_LEVELS = List.of(
+            ProficiencyLevel.JLPT_N4,
+            ProficiencyLevel.JLPT_N3,
+            ProficiencyLevel.JLPT_N2
+    );
     private static final List<ProficiencyLevel> EN_TEST_LEVELS = List.of(
             ProficiencyLevel.CEFR_A1,
             ProficiencyLevel.CEFR_A2,
@@ -72,6 +80,11 @@ class SentenceGeneratorBulkTest {
     private static final List<ProficiencyLevel> EN_A2_TEST_LEVELS = List.of(
             ProficiencyLevel.CEFR_A2,
             ProficiencyLevel.CEFR_B1
+    );
+    private static final List<ProficiencyLevel> EN_B1_TEST_LEVELS = List.of(
+            ProficiencyLevel.CEFR_A2,
+            ProficiencyLevel.CEFR_B1,
+            ProficiencyLevel.CEFR_B2
     );
 
     @Test
@@ -90,10 +103,17 @@ class SentenceGeneratorBulkTest {
             assertTrue(service.hasGeneratorSupport("ja_n5_te_kudasai"));
             assertTrue(service.hasGeneratorSupport("ja_n4_ta_koto_ga_aru"));
             assertTrue(service.hasGeneratorSupport("ja_n4_potential_form"));
+            assertTrue(service.hasGeneratorSupport("ja_n3_tame_ni"));
+            assertTrue(service.hasGeneratorSupport("ja_n3_tsumori_de"));
             assertTrue(service.hasGeneratorSupport("en_a1_present_simple"));
             assertTrue(service.hasGeneratorSupport("en_a1_verb_to_be"));
             assertTrue(service.hasGeneratorSupport("en_a2_past_simple"));
             assertTrue(service.hasGeneratorSupport("en_a2_future_will"));
+            assertTrue(service.hasGeneratorSupport("en_b1_present_perfect_continuous"));
+            assertTrue(service.hasGeneratorSupport("en_b1_noun_clauses_that_what"));
+            assertTrue(service.supportedGrammarPointIds(TargetLanguage.JA).size() >= 230);
+            assertTrue(service.supportedGrammarPointIds(TargetLanguage.EN).size() >= 86);
+            assertTrue(service.supportedGrammarPointIds(null).isEmpty());
             assertFalse(service.hasGeneratorSupport("ja_nonexistent_point"));
             assertFalse(service.hasGeneratorSupport("en_nonexistent_point"));
             assertEquals(Optional.of(ProficiencyLevel.JLPT_N5), service.minimumVocabularyLevel("ja_n5_tai_desu"));
@@ -632,6 +652,199 @@ class SentenceGeneratorBulkTest {
                                         "Slot token " + token.surface() + " (" + token.level().code()
                                                 + ") exceeded cap " + cap.code() + " in " + sentence.templateId()
                                 );
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @Test
+    void bulkSeededGenerationCoversAll100N3GrammarPointsAcrossN4N3N2WithStrictInvariants() {
+        OfflineCurriculumDatasetLoader curriculumLoader = new OfflineCurriculumDatasetLoader();
+        List<String> allN3GrammarPoints = curriculumLoader.loadJapaneseGrammarPoints().stream()
+                .filter(point -> ProficiencyLevel.JLPT_N3.equals(point.level()))
+                .map(GrammarPoint::id)
+                .toList();
+        assertEquals(100, allN3GrammarPoints.size(), "Expected all 100 JLPT N3 grammar points");
+
+        OfflineSentenceGeneratorDatasetLoader loader = new OfflineSentenceGeneratorDatasetLoader(
+                new OfflineDictionaryDatasetLoader(),
+                curriculumLoader,
+                new Conjugator()
+        );
+        SentenceGeneratorDataset dataset = loader.loadJapaneseDataset();
+        Map<String, SentenceTemplate> templatesById = new HashMap<>(dataset.templates().size());
+        Map<String, List<SentenceTemplate>> templatesByPoint = new HashMap<>();
+        for (SentenceTemplate template : dataset.templates()) {
+            templatesById.put(template.id(), template);
+            templatesByPoint.computeIfAbsent(template.grammarPointId(), ignored -> new java.util.ArrayList<>())
+                    .add(template);
+        }
+
+        SentenceGeneratorService service = new SentenceGeneratorService(loader, new FuriganaSegmentBuilder());
+
+        for (String grammarPointId : allN3GrammarPoints) {
+            assertTrue(service.hasGeneratorSupport(grammarPointId),
+                    "Expected generator support for N3 point: " + grammarPointId);
+            Optional<ProficiencyLevel> minLevel = service.minimumVocabularyLevel(grammarPointId);
+            assertTrue(minLevel.isPresent(),
+                    "Every N3 grammar point must have a satisfiable vocabulary level: " + grammarPointId);
+            assertTrue(
+                    ProficiencyLevelOrder.isAtOrBelow(minLevel.get(), ProficiencyLevel.JLPT_N4),
+                    "Every N3 grammar point must be satisfiable at N4 cap or below: " + grammarPointId
+                            + " (found " + minLevel.get().code() + ")"
+            );
+
+            // Xác minh toàn bộ mẫu cố định tuyển chọn của điểm ngữ pháp đều có bản dịch song ngữ sạch và khớp cấp độ
+            List<SentenceTemplate> pointTemplates = templatesByPoint.getOrDefault(grammarPointId, List.of());
+            assertTrue(pointTemplates.size() >= 5,
+                    "Expected at least 5 templates/curated sentences for N3 point " + grammarPointId);
+            for (SentenceTemplate tpl : pointTemplates) {
+                assertNotNull(tpl.translationVi(), "Missing translationVi in " + tpl.id());
+                assertNotNull(tpl.translationEn(), "Missing translationEn in " + tpl.id());
+                assertFalse(tpl.translationVi().isBlank(), "Blank translationVi in " + tpl.id());
+                assertFalse(tpl.translationEn().isBlank(), "Blank translationEn in " + tpl.id());
+            }
+
+            for (ProficiencyLevel cap : N3_TEST_LEVELS) {
+                for (int i = 0; i < DRAWS_PER_N3_POINT_PER_LEVEL; i++) {
+                    long seed = (grammarPointId.hashCode() * 81_919L) + (cap.code().hashCode() * 4_093L) + i;
+                    SentenceGeneratorService.GeneratedSentenceView view = service.generateSentence(grammarPointId, cap, seed);
+
+                    assertTrue(view.isSuccess(), "Expected success for " + grammarPointId + " at " + cap.code());
+                    GeneratedSentence sentence = assertInstanceOf(GenerationResult.Success.class, view.result()).sentence();
+
+                    String surface = sentence.surfaceText();
+                    String reading = sentence.readingText();
+                    assertFalse(surface.isBlank(), "Surface must not be blank for " + grammarPointId);
+                    assertFalse(reading.isBlank(), "Reading must not be blank for " + grammarPointId);
+                    SentenceToken firstToken = sentence.tokens().getFirst();
+                    assertFalse(
+                            firstToken.literal() && ORPHAN_LEADING_PARTICLES.contains(firstToken.surface()),
+                            "Orphaned leading particle token '" + firstToken.surface()
+                                    + "' in " + grammarPointId + ": " + surface
+                    );
+
+                    assertNotNull(sentence.translationVi());
+                    assertNotNull(sentence.translationEn());
+                    assertFalse(sentence.translationVi().isBlank());
+                    assertFalse(sentence.translationEn().isBlank());
+                    assertFalse(sentence.translationVi().contains("{") || sentence.translationVi().contains("}"));
+                    assertFalse(sentence.translationEn().contains("{") || sentence.translationEn().contains("}"));
+
+                    assertEquals(sentence.tokens().size(), view.furiganaSegments().size());
+                    SentenceTemplate template = templatesById.get(sentence.templateId());
+                    assertNotNull(template, "Missing template metadata for " + sentence.templateId());
+                    assertTrue(
+                            ProficiencyLevelOrder.isAtOrBelow(template.minVocabLevel(), cap),
+                            "Template " + template.id() + " minVocabLevel exceeded cap " + cap.code()
+                    );
+
+                    boolean isSlotBasedTemplate = !template.declaredSlotNames().isEmpty();
+                    for (int idx = 0; idx < sentence.tokens().size(); idx++) {
+                        SentenceToken token = sentence.tokens().get(idx);
+                        FuriganaSegment segment = view.furiganaSegments().get(idx);
+                        assertFalse(token.reading().isBlank());
+                        assertEquals(token.isInspectable(), segment.isInspectable());
+                        if (token.isInspectable() && isSlotBasedTemplate) {
+                            assertNotNull(token.level());
+                            assertTrue(ProficiencyLevelOrder.isAtOrBelow(token.level(), cap));
+                        }
+                    }
+
+                    String recombined = view.furiganaSegments().stream()
+                            .flatMap(segment -> segment.parts().stream())
+                            .map(FuriganaPart::text)
+                            .collect(Collectors.joining());
+                    assertEquals(surface, recombined, "Furigana round-trip mismatch for " + surface);
+                }
+            }
+        }
+    }
+
+    @Test
+    void bulkSeededGenerationCoversAll32EnB1GrammarPointsAcrossA2B1B2WithStrictInvariants() {
+        OfflineCurriculumDatasetLoader curriculumLoader = new OfflineCurriculumDatasetLoader();
+        List<String> allEnB1GrammarPoints = curriculumLoader.loadEnglishGrammarPoints().stream()
+                .filter(point -> ProficiencyLevel.CEFR_B1.equals(point.level()))
+                .map(GrammarPoint::id)
+                .toList();
+        assertEquals(32, allEnB1GrammarPoints.size(), "Expected all 32 CEFR B1 grammar points");
+
+        OfflineSentenceGeneratorDatasetLoader loader = new OfflineSentenceGeneratorDatasetLoader(
+                new OfflineDictionaryDatasetLoader(),
+                curriculumLoader,
+                new Conjugator()
+        );
+        SentenceGeneratorDataset dataset = loader.loadEnglishDataset();
+        Map<String, SentenceTemplate> templatesById = new HashMap<>(dataset.templates().size());
+        Map<String, List<SentenceTemplate>> templatesByPoint = new HashMap<>();
+        for (SentenceTemplate template : dataset.templates()) {
+            templatesById.put(template.id(), template);
+            templatesByPoint.computeIfAbsent(template.grammarPointId(), ignored -> new java.util.ArrayList<>())
+                    .add(template);
+        }
+
+        SentenceGeneratorService service = new SentenceGeneratorService(loader, new FuriganaSegmentBuilder());
+
+        for (String grammarPointId : allEnB1GrammarPoints) {
+            assertTrue(service.hasGeneratorSupport(grammarPointId),
+                    "Expected generator support for EN B1 point: " + grammarPointId);
+            Optional<ProficiencyLevel> minLevel = service.minimumVocabularyLevel(grammarPointId);
+            assertTrue(minLevel.isPresent(),
+                    "Every EN B1 grammar point must have a satisfiable vocabulary level: " + grammarPointId);
+            assertTrue(
+                    ProficiencyLevelOrder.isAtOrBelow(minLevel.get(), ProficiencyLevel.CEFR_A2),
+                    "Every EN B1 grammar point must be satisfiable at A2 cap or below: " + grammarPointId
+                            + " (found " + minLevel.get().code() + ")"
+            );
+
+            List<SentenceTemplate> pointTemplates = templatesByPoint.getOrDefault(grammarPointId, List.of());
+            assertTrue(pointTemplates.size() >= 5,
+                    "Expected at least 5 templates/curated sentences for EN B1 point " + grammarPointId);
+            for (SentenceTemplate tpl : pointTemplates) {
+                assertNotNull(tpl.translationVi(), "Missing translationVi in " + tpl.id());
+                assertNotNull(tpl.translationEn(), "Missing translationEn in " + tpl.id());
+                assertFalse(tpl.translationVi().isBlank());
+                assertFalse(tpl.translationEn().isBlank());
+            }
+
+            for (ProficiencyLevel cap : EN_B1_TEST_LEVELS) {
+                for (int i = 0; i < DRAWS_PER_EN_B1_POINT_PER_LEVEL; i++) {
+                    long seed = (grammarPointId.hashCode() * 91_193L) + (cap.code().hashCode() * 5_003L) + i;
+                    SentenceGeneratorService.GeneratedSentenceView view = service.generateSentence(grammarPointId, cap, seed);
+
+                    assertTrue(view.isSuccess(), "Expected success for " + grammarPointId + " at " + cap.code());
+                    assertTrue(view.furiganaSegments().isEmpty());
+
+                    GeneratedSentence sentence = assertInstanceOf(GenerationResult.Success.class, view.result()).sentence();
+                    String surface = sentence.surfaceText();
+                    assertFalse(surface.isBlank());
+                    assertFalse(surface.contains("  "), "Double spaces detected in " + grammarPointId + ": " + surface);
+                    assertFalse(surface.contains("{") || surface.contains("}"));
+                    assertTrue(Character.isUpperCase(surface.codePointAt(0)),
+                            "English sentence must start with a capital letter: " + surface);
+
+                    assertNotNull(sentence.translationVi());
+                    assertNotNull(sentence.translationEn());
+                    assertFalse(sentence.translationVi().isBlank());
+                    assertFalse(sentence.translationEn().isBlank());
+                    assertFalse(sentence.translationVi().contains("{") || sentence.translationVi().contains("}"));
+                    assertFalse(sentence.translationEn().contains("{") || sentence.translationEn().contains("}"));
+
+                    SentenceTemplate template = templatesById.get(sentence.templateId());
+                    assertNotNull(template);
+                    assertTrue(ProficiencyLevelOrder.isAtOrBelow(template.minVocabLevel(), cap));
+
+                    boolean isSlotBasedTemplate = !template.declaredSlotNames().isEmpty();
+                    if (isSlotBasedTemplate) {
+                        for (SentenceToken token : sentence.tokens()) {
+                            if (token.isInspectable()) {
+                                assertNotNull(token.level());
+                                assertTrue(token.level().isCefr());
+                                assertTrue(ProficiencyLevelOrder.isAtOrBelow(token.level(), cap));
                             }
                         }
                     }

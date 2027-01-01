@@ -78,6 +78,26 @@ class CurriculumLibraryServiceTest {
     }
 
     @Test
+    void countGrammarPointsByLevelReturnsOrderedCountsForJaAndEn() {
+        java.util.Map<String, Integer> jaCounts = curriculumService.countGrammarPointsByLevel(TargetLanguage.JA);
+        assertEquals(List.of("N5", "N4", "N3", "N2", "N1"), List.copyOf(jaCounts.keySet()));
+        assertEquals(55, jaCounts.get("N5"));
+        assertEquals(75, jaCounts.get("N4"));
+        assertEquals(100, jaCounts.get("N3"));
+        assertEquals(10, jaCounts.get("N2"));
+        assertEquals(10, jaCounts.get("N1"));
+
+        java.util.Map<String, Integer> enCounts = curriculumService.countGrammarPointsByLevel(TargetLanguage.EN);
+        assertEquals(List.of("A1", "A2", "B1", "B2", "C1", "C2"), List.copyOf(enCounts.keySet()));
+        assertEquals(24, enCounts.get("A1"));
+        assertEquals(30, enCounts.get("A2"));
+        assertEquals(32, enCounts.get("B1"));
+        assertEquals(8, enCounts.get("B2"));
+        assertEquals(8, enCounts.get("C1"));
+        assertEquals(8, enCounts.get("C2"));
+    }
+
+    @Test
     void installPackIsIdempotentAndPreservesUserModifiedCards() {
         PackInstallResult first = curriculumService.installPack("pack_ja_n5_vocab");
         assertFalse(first.alreadyInstalled());

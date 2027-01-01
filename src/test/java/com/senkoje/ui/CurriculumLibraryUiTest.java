@@ -368,6 +368,7 @@ class CurriculumLibraryUiTest {
                         CurriculumLibraryController.class.getResource("/fxml/curriculum-library-view.fxml"));
                 loader.setControllerFactory(type -> controller);
                 Parent root = loader.load();
+                root.setStyle("-fx-background-color: -senko-bg-app;");
 
                 Scene scene = new Scene(root, 1280, 720);
                 container.getThemeManager().registerScene(scene);
@@ -744,6 +745,7 @@ class CurriculumLibraryUiTest {
                         CurriculumLibraryController.class.getResource("/fxml/curriculum-library-view.fxml"));
                 loader.setControllerFactory(type -> controller);
                 Parent root = loader.load();
+                root.setStyle("-fx-background-color: -senko-bg-app;");
 
                 Scene scene = new Scene(root, 1280, 720);
                 container.getThemeManager().registerScene(scene);
@@ -1141,6 +1143,7 @@ class CurriculumLibraryUiTest {
                         CurriculumLibraryController.class.getResource("/fxml/curriculum-library-view.fxml"));
                 loader.setControllerFactory(type -> controller);
                 Parent root = loader.load();
+                root.setStyle("-fx-background-color: -senko-bg-app;");
 
                 Scene scene = new Scene(root, 1280, 720);
                 container.getThemeManager().registerScene(scene);
@@ -1529,6 +1532,7 @@ class CurriculumLibraryUiTest {
                         CurriculumLibraryController.class.getResource("/fxml/curriculum-library-view.fxml"));
                 loader.setControllerFactory(type -> controller);
                 Parent root = loader.load();
+                root.setStyle("-fx-background-color: -senko-bg-app;");
 
                 Scene scene = new Scene(root, 1280, 720);
                 container.getThemeManager().registerScene(scene);
@@ -1787,6 +1791,220 @@ class CurriculumLibraryUiTest {
         } else {
             scrollPane.setVvalue(1.0);
         }
+    }
+
+    @Test
+    void shouldDisplayPerLevelCountsGeneratorBadgesAndUpdateLiveAcrossLocalesAndThemes(
+            @TempDir Path tempDir
+    ) throws Exception {
+        Path dbPath = tempDir.resolve("library-phase24-ux-test.db");
+        try (ApplicationContainer container = ApplicationContainer.createForDatabase(
+                dbPath,
+                new AppDataPathResolver(),
+                Clock.system(ApplicationContainer.DEFAULT_TIMEZONE)
+        )) {
+            AtomicReference<CurriculumLibraryController> controllerRef = new AtomicReference<>();
+            AtomicReference<Parent> rootRef = new AtomicReference<>();
+            AtomicReference<Scene> sceneRef = new AtomicReference<>();
+
+            runOnFxThread(() -> {
+                CurriculumLibraryController controller = new CurriculumLibraryController(
+                        container.getCurriculumLibraryService(),
+                        container.getKanjiLookupService(),
+                        container.getDeckService(),
+                        container.getCardService(),
+                        container.getTtsManager(),
+                        container.getLocalizationManager(),
+                        container.getThemeManager(),
+                        container.getBackgroundTaskExecutor(),
+                        deckId -> { }
+                );
+                controller.setSentenceGeneratorService(container.getSentenceGeneratorService());
+                FXMLLoader loader = new FXMLLoader(
+                        CurriculumLibraryController.class.getResource("/fxml/curriculum-library-view.fxml"));
+                loader.setControllerFactory(type -> controller);
+                Parent root = loader.load();
+                root.setStyle("-fx-background-color: -senko-bg-app;");
+
+                Scene scene = new Scene(root, 1280, 720);
+                container.getThemeManager().registerScene(scene);
+                root.applyCss();
+                root.layout();
+
+                controllerRef.set(controller);
+                rootRef.set(root);
+                sceneRef.set(scene);
+                return null;
+            });
+
+            // 1. Đợi danh sách 250 điểm JA nạp xong kèm số lượng từng trình độ và huy hiệu hỗ trợ sinh câu
+            waitUntil(() -> runOnFxThread(() -> {
+                Node tabContent = grammarTabContent(rootRef.get());
+                @SuppressWarnings("unchecked")
+                ComboBox<String> levelCombo = (ComboBox<String>) tabContent.lookup("#grammarLevelComboBox");
+                return controllerRef.get().getDisplayedGrammarPoints().size() == 250
+                        && levelCombo != null
+                        && levelCombo.getButtonCell() != null
+                        && "Tất cả (250)".equals(levelCombo.getButtonCell().getText());
+            }), 15_000);
+
+            runOnFxThread(() -> {
+                Parent root = rootRef.get();
+                root.applyCss();
+                root.layout();
+                Node tabContent = grammarTabContent(root);
+                @SuppressWarnings("unchecked")
+                ComboBox<String> levelCombo = (ComboBox<String>) tabContent.lookup("#grammarLevelComboBox");
+                assertEquals("Tất cả (250)", levelCombo.getButtonCell().getText());
+                assertEquals("N5 (55)", levelCombo.getConverter().toString("N5"));
+                assertEquals("N4 (75)", levelCombo.getConverter().toString("N4"));
+                assertEquals("N3 (100)", levelCombo.getConverter().toString("N3"));
+                assertEquals("N2 (10)", levelCombo.getConverter().toString("N2"));
+                assertEquals("N1 (10)", levelCombo.getConverter().toString("N1"));
+
+                // Huy hiệu Tạo câu phải xuất hiện trong danh sách điểm ngữ pháp được hỗ trợ
+                Set<Node> badgesVi = tabContent.lookupAll(".library-generator-supported-badge");
+                assertFalse(badgesVi.isEmpty(), "Expected generator-supported badges in JA grammar list");
+                for (Node badgeNode : badgesVi) {
+                    Label badge = (Label) badgeNode;
+                    assertEquals("Tạo câu", badge.getText());
+                    assertNotNull(badge.getTooltip());
+                    assertFalse(badge.getTooltip().getText().isBlank());
+                }
+
+                // Chuyển sang lọc N3 (100) và nâng trần từ vựng sinh câu lên N3 để hiển thị trọn vẹn câu N3 có Furigana
+                @SuppressWarnings("unchecked")
+                ComboBox<ProficiencyLevel> genVocabCombo =
+                        (ComboBox<ProficiencyLevel>) tabContent.lookup("#grammarGeneratorVocabLevelComboBox");
+                if (genVocabCombo != null) {
+                    genVocabCombo.setValue(ProficiencyLevel.JLPT_N3);
+                }
+                controllerRef.get().selectGrammarLevel("N3");
+                return null;
+            });
+
+            waitUntil(() -> runOnFxThread(() -> {
+                Node tabContent = grammarTabContent(rootRef.get());
+                @SuppressWarnings("unchecked")
+                ComboBox<String> levelCombo = (ComboBox<String>) tabContent.lookup("#grammarLevelComboBox");
+                FuriganaView furiganaView = (FuriganaView) tabContent.lookup("#grammarGeneratorFuriganaView");
+                return controllerRef.get().getDisplayedGrammarPoints().size() == 100
+                        && "N3 (100)".equals(levelCombo.getButtonCell().getText())
+                        && furiganaView != null
+                        && !furiganaView.getSegments().isEmpty();
+            }), 15_000);
+
+            capturePhase24UxScreenshotIfRequested(sceneRef.get(), "phase24_ux_dark_vi.png");
+
+            // 2. Chuyển ngôn ngữ trực tiếp vi -> en: nhãn bộ lọc và huy hiệu cập nhật ngay không cần khởi động lại
+            runOnFxThread(() -> {
+                container.getLocalizationManager().setLanguage("en");
+                Parent root = rootRef.get();
+                root.applyCss();
+                root.layout();
+                Node tabContent = grammarTabContent(root);
+                @SuppressWarnings("unchecked")
+                ComboBox<String> levelCombo = (ComboBox<String>) tabContent.lookup("#grammarLevelComboBox");
+                assertEquals("N3 (100)", levelCombo.getButtonCell().getText());
+                assertEquals("All (250)", levelCombo.getConverter().toString(CurriculumLibraryController.LEVEL_ALL));
+                assertEquals("N5 (55)", levelCombo.getConverter().toString("N5"));
+
+                Set<Node> badgesEn = tabContent.lookupAll(".library-generator-supported-badge");
+                assertFalse(badgesEn.isEmpty(), "Expected generator-supported badges after EN switch");
+                for (Node badgeNode : badgesEn) {
+                    assertEquals("Generator", ((Label) badgeNode).getText());
+                }
+                return null;
+            });
+
+            capturePhase24UxScreenshotIfRequested(sceneRef.get(), "phase24_ux_dark_en.png");
+
+            // 3. Chuyển chủ đề sang Light (EN) rồi chuyển lại VI để xác minh cả hai chủ đề và hai ngôn ngữ
+            runOnFxThread(() -> {
+                container.getThemeManager().setTheme("light");
+                return null;
+            });
+            capturePhase24UxScreenshotIfRequested(sceneRef.get(), "phase24_ux_light_en.png");
+
+            runOnFxThread(() -> {
+                container.getLocalizationManager().setLanguage("vi");
+                Parent root = rootRef.get();
+                root.applyCss();
+                root.layout();
+                Node tabContent = grammarTabContent(root);
+                @SuppressWarnings("unchecked")
+                ComboBox<String> levelCombo = (ComboBox<String>) tabContent.lookup("#grammarLevelComboBox");
+                assertEquals("Tất cả (250)", levelCombo.getConverter().toString(CurriculumLibraryController.LEVEL_ALL));
+                Set<Node> badgesBackVi = tabContent.lookupAll(".library-generator-supported-badge");
+                assertFalse(badgesBackVi.isEmpty());
+                for (Node badgeNode : badgesBackVi) {
+                    assertEquals("Tạo câu", ((Label) badgeNode).getText());
+                }
+                return null;
+            });
+            capturePhase24UxScreenshotIfRequested(sceneRef.get(), "phase24_ux_light_vi.png");
+
+            // 4. Kiểm tra dịch vụ có kiểm soát: huy hiệu chỉ hiện ở điểm được hỗ trợ và vắng mặt ở điểm chưa hỗ trợ
+            SentenceGeneratorService partialService = new SentenceGeneratorService(
+                    new OfflineSentenceGeneratorDatasetLoader(
+                            container.getOfflineDictionaryDatasetLoader(),
+                            container.getOfflineCurriculumDatasetLoader(),
+                            new Conjugator()
+                    ),
+                    container.getFuriganaSegmentBuilder()
+            ) {
+                @Override
+                public Set<String> supportedGrammarPointIds(TargetLanguage language) {
+                    if (language == TargetLanguage.JA) {
+                        return Set.of("ja_n5_tai_desu");
+                    }
+                    return Set.of();
+                }
+
+                @Override
+                public boolean hasGeneratorSupport(String grammarPointId) {
+                    return "ja_n5_tai_desu".equals(grammarPointId);
+                }
+            };
+
+            runOnFxThread(() -> {
+                controllerRef.get().setSentenceGeneratorService(partialService);
+                controllerRef.get().selectGrammarLevel("N5");
+                controllerRef.get().setGrammarSearchText("たいです");
+                return null;
+            });
+            waitUntil(() -> runOnFxThread(() -> {
+                Parent root = rootRef.get();
+                root.applyCss();
+                root.layout();
+                Node tabContent = grammarTabContent(root);
+                return controllerRef.get().getDisplayedGrammarPoints().stream()
+                        .anyMatch(p -> "ja_n5_tai_desu".equals(p.id()))
+                        && !tabContent.lookupAll(".library-generator-supported-badge").isEmpty();
+            }), 10_000);
+
+            runOnFxThread(() -> {
+                controllerRef.get().selectGrammarLevel("N2");
+                controllerRef.get().setGrammarSearchText("");
+                return null;
+            });
+            waitUntil(() -> runOnFxThread(() -> {
+                Parent root = rootRef.get();
+                root.applyCss();
+                root.layout();
+                Node tabContent = grammarTabContent(root);
+                return controllerRef.get().getDisplayedGrammarPoints().size() == 10
+                        && tabContent.lookupAll(".library-generator-supported-badge").isEmpty();
+            }), 10_000);
+        }
+    }
+
+    private static void capturePhase24UxScreenshotIfRequested(Scene scene, String fileName) throws Exception {
+        String outputDir = System.getProperty("senkoje.capturePhase24UxScreenshots");
+        if (outputDir == null || outputDir.isBlank()) {
+            return;
+        }
+        captureScreenshotToDirectory(scene, Path.of(outputDir), fileName);
     }
 
     private static void captureScreenshotIfRequested(Scene scene, String fileName) throws Exception {

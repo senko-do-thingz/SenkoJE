@@ -1687,6 +1687,396 @@
       "tags": ["thing_adj", "place_pos_adj"],
       "gloss_vi": "sáng sủa",
       "gloss_en": "bright"
+    },
+    {
+      "id": "en_time_yesterday",
+      "entry_key": null,
+      "surface": "yesterday",
+      "level": "A1",
+      "pos": "time_phrase",
+      "tags": ["past_time"],
+      "gloss_vi": "hôm qua",
+      "gloss_en": "yesterday"
+    },
+    {
+      "id": "en_time_last_night",
+      "entry_key": null,
+      "surface": "last night",
+      "level": "A2",
+      "pos": "time_phrase",
+      "tags": ["past_time"],
+      "gloss_vi": "tối hôm qua",
+      "gloss_en": "last night"
+    },
+    {
+      "id": "en_time_last_week",
+      "entry_key": null,
+      "surface": "last week",
+      "level": "A2",
+      "pos": "time_phrase",
+      "tags": ["past_time"],
+      "gloss_vi": "tuần trước",
+      "gloss_en": "last week"
+    },
+    {
+      "id": "en_time_two_days_ago",
+      "entry_key": null,
+      "surface": "two days ago",
+      "level": "A2",
+      "pos": "time_phrase",
+      "tags": ["past_time"],
+      "gloss_vi": "hai ngày trước",
+      "gloss_en": "two days ago"
+    },
+    {
+      "id": "en_time_tomorrow",
+      "entry_key": null,
+      "surface": "tomorrow",
+      "level": "A1",
+      "pos": "time_phrase",
+      "tags": ["future_time"],
+      "gloss_vi": "ngày mai",
+      "gloss_en": "tomorrow"
+    },
+    {
+      "id": "en_time_next_week",
+      "entry_key": null,
+      "surface": "next week",
+      "level": "A2",
+      "pos": "time_phrase",
+      "tags": ["future_time"],
+      "gloss_vi": "tuần tới",
+      "gloss_en": "next week"
+    },
+    {
+      "id": "en_time_this_weekend",
+      "entry_key": null,
+      "surface": "this weekend",
+      "level": "A2",
+      "pos": "time_phrase",
+      "tags": ["future_time"],
+      "gloss_vi": "cuối tuần này",
+      "gloss_en": "this weekend"
+    },
+    {
+      "id": "en_time_tomorrow_evening",
+      "entry_key": null,
+      "surface": "tomorrow evening",
+      "level": "A2",
+      "pos": "time_phrase",
+      "tags": ["future_time"],
+      "gloss_vi": "tối mai",
+      "gloss_en": "tomorrow evening"
+    },
+    {
+      "id": "en_dur_two_years",
+      "entry_key": null,
+      "surface": "two years",
+      "level": "A2",
+      "pos": "time_phrase",
+      "tags": ["for_duration"],
+      "gloss_vi": "hai năm",
+      "gloss_en": "two years"
+    },
+    {
+      "id": "en_dur_six_months",
+      "entry_key": null,
+      "surface": "six months",
+      "level": "A2",
+      "pos": "time_phrase",
+      "tags": ["for_duration"],
+      "gloss_vi": "sáu tháng",
+      "gloss_en": "six months"
+    },
+    {
+      "id": "en_dur_three_weeks",
+      "entry_key": null,
+      "surface": "three weeks",
+      "level": "A2",
+      "pos": "time_phrase",
+      "tags": ["for_duration"],
+      "gloss_vi": "ba tuần",
+      "gloss_en": "three weeks"
+    },
+    {
+      "id": "en_since_2022",
+      "entry_key": null,
+      "surface": "2022",
+      "level": "A2",
+      "pos": "time_phrase",
+      "tags": ["since_point"],
+      "gloss_vi": "năm 2022",
+      "gloss_en": "2022"
+    },
+    {
+      "id": "en_since_last_spring",
+      "entry_key": null,
+      "surface": "last spring",
+      "level": "A2",
+      "pos": "time_phrase",
+      "tags": ["since_point"],
+      "gloss_vi": "mùa xuân năm ngoái",
+      "gloss_en": "last spring"
+    },
+    {
+      "id": "en_since_monday",
+      "entry_key": null,
+      "surface": "Monday",
+      "level": "A2",
+      "pos": "time_phrase",
+      "tags": ["since_point"],
+      "gloss_vi": "thứ Hai",
+      "gloss_en": "Monday"
+    },
+    {
+      "id": "en_poss_pron_mine",
+      "entry_key": null,
+      "surface": "mine",
+      "level": "A2",
+      "pos": "pronoun",
+      "tags": ["poss_pronoun"],
+      "gloss_vi": "của tôi",
+      "gloss_en": "mine"
+    },
+    {
+      "id": "en_poss_pron_yours",
+      "entry_key": null,
+      "surface": "yours",
+      "level": "A2",
+      "pos": "pronoun",
+      "tags": ["poss_pronoun"],
+      "gloss_vi": "của bạn",
+      "gloss_en": "yours"
+    },
+    {
+      "id": "en_poss_pron_hers",
+      "entry_key": null,
+      "surface": "hers",
+      "level": "A2",
+      "pos": "pronoun",
+      "tags": ["poss_pronoun"],
+      "gloss_vi": "của cô ấy",
+      "gloss_en": "hers"
+    },
+    {
+      "id": "en_poss_pron_ours",
+      "entry_key": null,
+      "surface": "ours",
+      "level": "A2",
+      "pos": "pronoun",
+      "tags": ["poss_pronoun"],
+      "gloss_vi": "của chúng tôi",
+      "gloss_en": "ours"
+    },
+    {
+      "id": "en_poss_pron_theirs",
+      "entry_key": null,
+      "surface": "theirs",
+      "level": "A2",
+      "pos": "pronoun",
+      "tags": ["poss_pronoun"],
+      "gloss_vi": "của họ",
+      "gloss_en": "theirs"
+    },
+    {
+      "id": "en_verb_want",
+      "entry_key": null,
+      "surface": "want",
+      "level": "A1",
+      "pos": "verb",
+      "tags": ["to_inf_verb"],
+      "gloss_vi": "muốn",
+      "gloss_en": "want"
+    },
+    {
+      "id": "en_verb_need",
+      "entry_key": null,
+      "surface": "need",
+      "level": "A2",
+      "pos": "verb",
+      "tags": ["to_inf_verb"],
+      "gloss_vi": "cần",
+      "gloss_en": "need"
+    },
+    {
+      "id": "en_verb_plan",
+      "entry_key": null,
+      "surface": "plan",
+      "level": "A2",
+      "pos": "verb",
+      "tags": ["to_inf_verb"],
+      "gloss_vi": "lên kế hoạch",
+      "gloss_en": "plan"
+    },
+    {
+      "id": "en_verb_hope",
+      "entry_key": null,
+      "surface": "hope",
+      "level": "A2",
+      "pos": "verb",
+      "tags": ["to_inf_verb"],
+      "gloss_vi": "hy vọng",
+      "gloss_en": "hope"
+    },
+    {
+      "id": "en_verb_decide",
+      "entry_key": null,
+      "surface": "decide",
+      "level": "A2",
+      "pos": "verb",
+      "tags": ["to_inf_verb"],
+      "gloss_vi": "quyết định",
+      "gloss_en": "decide"
+    },
+    {
+      "id": "en_verb_finish",
+      "entry_key": null,
+      "surface": "finish",
+      "level": "A2",
+      "pos": "verb",
+      "tags": ["gerund_verb"],
+      "gloss_vi": "hoàn thành việc",
+      "gloss_en": "finish"
+    },
+    {
+      "id": "en_verb_practice",
+      "entry_key": null,
+      "surface": "practice",
+      "level": "A2",
+      "pos": "verb",
+      "tags": ["gerund_verb"],
+      "gloss_vi": "luyện tập việc",
+      "gloss_en": "practice"
+    },
+    {
+      "id": "en_verb_keep",
+      "entry_key": null,
+      "surface": "keep",
+      "level": "A2",
+      "pos": "verb",
+      "tags": ["gerund_verb"],
+      "gloss_vi": "tiếp tục việc",
+      "gloss_en": "keep"
+    },
+    {
+      "id": "en_verb_enjoy_gerund",
+      "entry_key": null,
+      "surface": "enjoy",
+      "level": "A2",
+      "pos": "verb",
+      "tags": ["gerund_verb"],
+      "gloss_vi": "tận hưởng việc",
+      "gloss_en": "enjoy"
+    },
+    {
+      "id": "en_adv_carefully",
+      "entry_key": null,
+      "surface": "carefully",
+      "level": "A2",
+      "pos": "adverb",
+      "tags": ["manner_adv"],
+      "gloss_vi": "cẩn thận",
+      "gloss_en": "carefully"
+    },
+    {
+      "id": "en_adv_quickly",
+      "entry_key": null,
+      "surface": "quickly",
+      "level": "A2",
+      "pos": "adverb",
+      "tags": ["manner_adv"],
+      "gloss_vi": "nhanh chóng",
+      "gloss_en": "quickly"
+    },
+    {
+      "id": "en_adv_quietly",
+      "entry_key": null,
+      "surface": "quietly",
+      "level": "A2",
+      "pos": "adverb",
+      "tags": ["manner_adv"],
+      "gloss_vi": "yên lặng",
+      "gloss_en": "quietly"
+    },
+    {
+      "id": "en_adv_clearly",
+      "entry_key": null,
+      "surface": "clearly",
+      "level": "A2",
+      "pos": "adverb",
+      "tags": ["manner_adv"],
+      "gloss_vi": "rõ ràng",
+      "gloss_en": "clearly"
+    },
+    {
+      "id": "en_adv_patiently",
+      "entry_key": null,
+      "surface": "patiently",
+      "level": "A2",
+      "pos": "adverb",
+      "tags": ["manner_adv"],
+      "gloss_vi": "kiên nhẫn",
+      "gloss_en": "patiently"
+    },
+    {
+      "id": "en_noun_museum",
+      "entry_key": null,
+      "surface": "museum",
+      "level": "A2",
+      "pos": "noun",
+      "tags": ["countable", "place_indef", "indoor_place", "place_group_b"],
+      "gloss_vi": "bảo tàng",
+      "gloss_en": "museum"
+    },
+    {
+      "id": "en_noun_ticket",
+      "entry_key": null,
+      "surface": "ticket",
+      "level": "A2",
+      "pos": "noun",
+      "tags": ["countable", "bag_item", "buyable", "countable_many"],
+      "gloss_vi": "tấm vé",
+      "gloss_en": "ticket"
+    },
+    {
+      "id": "en_noun_message",
+      "entry_key": null,
+      "surface": "message",
+      "level": "A2",
+      "pos": "noun",
+      "tags": ["countable", "readable_count", "writable_count", "doc_item"],
+      "gloss_vi": "tin nhắn",
+      "gloss_en": "message"
+    },
+    {
+      "id": "en_adj_cheap",
+      "entry_key": null,
+      "surface": "cheap",
+      "level": "A2",
+      "pos": "adjective",
+      "tags": ["thing_adj"],
+      "gloss_vi": "rẻ",
+      "gloss_en": "cheap"
+    },
+    {
+      "id": "en_adj_warm",
+      "entry_key": null,
+      "surface": "warm",
+      "level": "A2",
+      "pos": "adjective",
+      "tags": ["weather_adj", "place_pos_adj"],
+      "gloss_vi": "ấm áp",
+      "gloss_en": "warm"
+    },
+    {
+      "id": "en_adj_modern",
+      "entry_key": null,
+      "surface": "modern",
+      "level": "A2",
+      "pos": "adjective",
+      "tags": ["thing_adj", "place_pos_adj"],
+      "gloss_vi": "hiện đại",
+      "gloss_en": "modern"
     }
   ]
 }

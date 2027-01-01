@@ -1,6 +1,6 @@
 {
   "dataset_key": "senkoje_grammar_en_a2",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "language": "EN",
   "level": "A2",
   "points": [
@@ -28,6 +28,12 @@
           "reading": "",
           "meaning_vi": "Hôm qua cô ấy đã không đọc xong cuốn sách.",
           "meaning_en": "She did not finish the book yesterday."
+        },
+        {
+          "sentence": "Did they buy the train tickets last night?",
+          "reading": "",
+          "meaning_vi": "Tối qua họ đã mua vé tàu chưa?",
+          "meaning_en": "Did they buy the train tickets last night?"
         }
       ]
     },
@@ -55,6 +61,12 @@
           "reading": "",
           "meaning_vi": "Núi Phú Sĩ là ngọn núi cao nhất ở Nhật Bản.",
           "meaning_en": "Mount Fuji is the highest mountain in Japan."
+        },
+        {
+          "sentence": "That restaurant is more comfortable than the small cafe.",
+          "reading": "",
+          "meaning_vi": "Nhà hàng đó thoải mái hơn quán cà phê nhỏ kia.",
+          "meaning_en": "That restaurant is more comfortable than the small cafe."
         }
       ]
     },
@@ -82,6 +94,12 @@
           "reading": "",
           "meaning_vi": "Nhìn những đám mây đen kia kìa - trời sắp mưa rồi.",
           "meaning_en": "Look at those dark clouds - it is going to rain."
+        },
+        {
+          "sentence": "We are going to visit our grandparents next weekend.",
+          "reading": "",
+          "meaning_vi": "Cuối tuần tới chúng tôi dự định đi thăm ông bà.",
+          "meaning_en": "We are going to visit our grandparents next weekend."
         }
       ]
     },
@@ -109,6 +127,12 @@
           "reading": "",
           "meaning_vi": "Tôi chưa từng bỏ lỡ chuỗi ôn tập hằng ngày nào.",
           "meaning_en": "I have never missed a daily review streak."
+        },
+        {
+          "sentence": "She has visited three different countries so far.",
+          "reading": "",
+          "meaning_vi": "Cho đến nay cô ấy đã ghé thăm ba quốc gia khác nhau.",
+          "meaning_en": "She has visited three different countries so far."
         }
       ]
     },
@@ -136,6 +160,12 @@
           "reading": "",
           "meaning_vi": "Lúc 8 giờ tối hôm qua, họ đang chuẩn bị bữa tối.",
           "meaning_en": "At 8 PM yesterday, they were preparing dinner."
+        },
+        {
+          "sentence": "He was walking to the station while it was raining.",
+          "reading": "",
+          "meaning_vi": "Anh ấy đang đi bộ ra nhà ga trong lúc trời đang mưa.",
+          "meaning_en": "He was walking to the station while it was raining."
         }
       ]
     },
@@ -163,6 +193,12 @@
           "reading": "",
           "meaning_vi": "Cô ấy không có nhiều thời gian rảnh vào các ngày trong tuần.",
           "meaning_en": "She does not have much free time on weekdays."
+        },
+        {
+          "sentence": "We bought a lot of fresh fruit at the market.",
+          "reading": "",
+          "meaning_vi": "Chúng tôi đã mua rất nhiều trái cây tươi ở chợ.",
+          "meaning_en": "We bought a lot of fresh fruit at the market."
         }
       ]
     },
@@ -190,6 +226,12 @@
           "reading": "",
           "meaning_vi": "Bạn không được phép sử dụng điện thoại trong giờ thi.",
           "meaning_en": "You must not use a phone during the exam."
+        },
+        {
+          "sentence": "We have to return these books to the library by Friday.",
+          "reading": "",
+          "meaning_vi": "Chúng tôi phải trả những cuốn sách này cho thư viện trước thứ Sáu.",
+          "meaning_en": "We have to return these books to the library by Friday."
         }
       ]
     },
@@ -217,6 +259,738 @@
           "reading": "",
           "meaning_vi": "Chúng tôi sẽ ở trong nhà nếu thời tiết xấu đi.",
           "meaning_en": "We will stay indoors if the weather gets worse."
+        },
+        {
+          "sentence": "If she finishes early, she will join us for dinner.",
+          "reading": "",
+          "meaning_vi": "Nếu cô ấy xong việc sớm, cô ấy sẽ ăn tối cùng chúng tôi.",
+          "meaning_en": "If she finishes early, she will join us for dinner."
+        }
+      ]
+    },
+    {
+      "id": "en_a2_future_will",
+      "language": "EN",
+      "level": "A2",
+      "title": "Future with 'will' (Tương lai đơn với will)",
+      "pattern": "S + will / won't + V(nguyên mẫu)",
+      "summary_vi": "Dự đoán cá nhân, lời hứa, đề nghị giúp đỡ và quyết định tức thời",
+      "summary_en": "Predictions, promises, offers, and spontaneous decisions",
+      "explanation_vi": "Dùng will + động từ nguyên mẫu cho các quyết định nảy ra ngay lúc nói, lời hứa, lời đề nghị giúp đỡ hoặc dự đoán dựa trên ý kiến cá nhân (thường đi với I think / probably).",
+      "explanation_en": "Use will + base verb for decisions made at the moment of speaking, promises, offers, and personal predictions (often with I think or probably).",
+      "usage_notes_vi": "Will không chia theo chủ ngữ; dạng phủ định là will not (won't). Không thêm to sau will.",
+      "usage_notes_en": "Will does not change with the subject; its negative is will not (won't). Never add to after will.",
+      "examples": [
+        {
+          "sentence": "I think it will be sunny tomorrow afternoon.",
+          "reading": "",
+          "meaning_vi": "Tôi nghĩ chiều mai trời sẽ nắng.",
+          "meaning_en": "I think it will be sunny tomorrow afternoon."
+        },
+        {
+          "sentence": "Do not worry, I will help you carry that heavy bag.",
+          "reading": "",
+          "meaning_vi": "Đừng lo, tôi sẽ giúp bạn mang chiếc túi nặng đó.",
+          "meaning_en": "Do not worry, I will help you carry that heavy bag."
+        },
+        {
+          "sentence": "She promised she will call us as soon as she arrives.",
+          "reading": "",
+          "meaning_vi": "Cô ấy đã hứa sẽ gọi cho chúng tôi ngay khi tới nơi.",
+          "meaning_en": "She promised she will call us as soon as she arrives."
+        }
+      ]
+    },
+    {
+      "id": "en_a2_present_continuous_future",
+      "language": "EN",
+      "level": "A2",
+      "title": "Present Continuous for Future Arrangements (Hiện tại tiếp diễn chỉ lịch hẹn tương lai)",
+      "pattern": "S + am / is / are + V-ing + Cụm thời gian tương lai",
+      "summary_vi": "Kế hoạch, lịch hẹn cố định đã sắp xếp rõ thời gian trong tương lai gần",
+      "summary_en": "Fixed future plans and personal arrangements with a specific time",
+      "explanation_vi": "Khi một kế hoạch đã được hẹn trước với người khác hoặc đã đặt vé, đặt lịch cụ thể, tiếng Anh dùng thì hiện tại tiếp diễn kèm cụm thời gian tương lai (tomorrow, tonight, next Friday).",
+      "explanation_en": "When a plan is already arranged with another person or scheduled with a definite time, use the present continuous with a future time expression.",
+      "usage_notes_vi": "Luôn cần ngữ cảnh hoặc từ chỉ thời gian tương lai để phân biệt với hành động đang xảy ra ngay bây giờ.",
+      "usage_notes_en": "Include a future time marker or clear context to distinguish it from actions happening right now.",
+      "examples": [
+        {
+          "sentence": "I am meeting my dentist at 10 AM tomorrow.",
+          "reading": "",
+          "meaning_vi": "Tôi có hẹn gặp nha sĩ vào 10 giờ sáng mai.",
+          "meaning_en": "I am meeting my dentist at 10 AM tomorrow."
+        },
+        {
+          "sentence": "We are flying to Osaka next Monday morning.",
+          "reading": "",
+          "meaning_vi": "Sáng thứ Hai tuần tới chúng tôi sẽ bay đi Osaka.",
+          "meaning_en": "We are flying to Osaka next Monday morning."
+        },
+        {
+          "sentence": "What are you doing this Saturday evening?",
+          "reading": "",
+          "meaning_vi": "Tối thứ Bảy tuần này bạn có dự định gì không?",
+          "meaning_en": "What are you doing this Saturday evening?"
+        }
+      ]
+    },
+    {
+      "id": "en_a2_present_perfect_for_since",
+      "language": "EN",
+      "level": "A2",
+      "title": "Present Perfect with 'for' and 'since' (Hiện tại hoàn thành với for / since)",
+      "pattern": "S + have / has + V3 + for + khoảng thời gian / since + mốc thời gian",
+      "summary_vi": "Trạng thái hoặc hành động bắt đầu trong quá khứ và kéo dài đến hiện tại",
+      "summary_en": "Duration from the past up to the present using for and since",
+      "explanation_vi": "Dùng for trước một khoảng thời gian (for three years, for two hours) và dùng since trước một mốc thời gian bắt đầu (since 2021, since Monday, since childhood).",
+      "explanation_en": "Use for with a length of time (for three years, for two hours) and since with a starting point (since 2021, since Monday).",
+      "usage_notes_vi": "Câu hỏi tương ứng là How long have you ...? (không dùng How long are you ...?).",
+      "usage_notes_en": "Ask duration questions with How long have you ...? rather than the present simple.",
+      "examples": [
+        {
+          "sentence": "I have lived in this quiet neighborhood for five years.",
+          "reading": "",
+          "meaning_vi": "Tôi đã sống ở khu phố yên tĩnh này được năm năm rồi.",
+          "meaning_en": "I have lived in this quiet neighborhood for five years."
+        },
+        {
+          "sentence": "She has studied Japanese since 2023.",
+          "reading": "",
+          "meaning_vi": "Cô ấy đã học tiếng Nhật kể từ năm 2023.",
+          "meaning_en": "She has studied Japanese since 2023."
+        },
+        {
+          "sentence": "How long have they known each other?",
+          "reading": "",
+          "meaning_vi": "Họ đã quen biết nhau được bao lâu rồi?",
+          "meaning_en": "How long have they known each other?"
+        }
+      ]
+    },
+    {
+      "id": "en_a2_present_perfect_already_yet_just",
+      "language": "EN",
+      "level": "A2",
+      "title": "Present Perfect with 'already', 'yet', and 'just'",
+      "pattern": "have/has + just / already + V3 | haven't/hasn't + V3 + ... + yet",
+      "summary_vi": "Nhấn mạnh việc vừa mới xong (just), đã xong rồi (already), hoặc chưa xong (yet)",
+      "summary_en": "Highlighting very recent completion (just), earlier completion (already), or expected completion (yet)",
+      "explanation_vi": "Just (vừa mới) và already (đã rồi) thường đứng giữa have/has và V3 trong câu khẳng định. Yet (chưa) đứng cuối câu phủ định và câu hỏi.",
+      "explanation_en": "Just and already typically appear between have/has and the past participle in affirmative sentences. Yet goes at the end of negatives and questions.",
+      "usage_notes_vi": "Không dùng yet trong câu khẳng định chuẩn A2; thay vào đó dùng already.",
+      "usage_notes_en": "Use already instead of yet in standard affirmative statements.",
+      "examples": [
+        {
+          "sentence": "I have just finished my evening vocabulary review.",
+          "reading": "",
+          "meaning_vi": "Tôi vừa mới hoàn thành buổi ôn tập từ vựng buổi tối.",
+          "meaning_en": "I have just finished my evening vocabulary review."
+        },
+        {
+          "sentence": "He has already read that chapter twice.",
+          "reading": "",
+          "meaning_vi": "Anh ấy đã đọc chương đó hai lần rồi.",
+          "meaning_en": "He has already read that chapter twice."
+        },
+        {
+          "sentence": "Have you booked the hotel room yet?",
+          "reading": "",
+          "meaning_vi": "Bạn đã đặt phòng khách sạn chưa?",
+          "meaning_en": "Have you booked the hotel room yet?"
+        }
+      ]
+    },
+    {
+      "id": "en_a2_too_and_enough",
+      "language": "EN",
+      "level": "A2",
+      "title": "Too and Enough (Quá mức và đủ mức)",
+      "pattern": "too + Adj/Adv | Adj/Adv + enough | enough + N",
+      "summary_vi": "Diễn tả mức độ vượt quá mong muốn (too) hoặc đạt đủ yêu cầu (enough)",
+      "summary_en": "Expressing excess (too) or sufficiency (enough)",
+      "explanation_vi": "Too đứng trước tính từ hoặc trạng từ để chỉ sự quá mức mang nghĩa bất lợi. Enough đứng sau tính từ/trạng từ nhưng lại đứng trước danh từ.",
+      "explanation_en": "Too precedes adjectives or adverbs to express an undesirable excess. Enough follows adjectives and adverbs, but precedes nouns.",
+      "usage_notes_vi": "Có thể mở rộng bằng to-V: too tired to walk (quá mệt để đi bộ), warm enough to swim (đủ ấm để bơi).",
+      "usage_notes_en": "Both can be followed by to + verb: too tired to walk, warm enough to swim.",
+      "examples": [
+        {
+          "sentence": "This coffee is too hot to drink right now.",
+          "reading": "",
+          "meaning_vi": "Ly cà phê này bây giờ quá nóng để uống.",
+          "meaning_en": "This coffee is too hot to drink right now."
+        },
+        {
+          "sentence": "The classroom is bright enough for evening study.",
+          "reading": "",
+          "meaning_vi": "Lớp học đủ sáng để học vào buổi tối.",
+          "meaning_en": "The classroom is bright enough for evening study."
+        },
+        {
+          "sentence": "We do not have enough time to visit the museum today.",
+          "reading": "",
+          "meaning_vi": "Hôm nay chúng tôi không có đủ thời gian để tham quan bảo tàng.",
+          "meaning_en": "We do not have enough time to visit the museum today."
+        }
+      ]
+    },
+    {
+      "id": "en_a2_as_adj_as",
+      "language": "EN",
+      "level": "A2",
+      "title": "Equal Comparisons: as ... as (So sánh ngang bằng)",
+      "pattern": "S1 + be / V + (not) as + Adj / Adv + as + S2",
+      "summary_vi": "So sánh hai đối tượng có mức độ ngang bằng hoặc không bằng nhau",
+      "summary_en": "Comparing two things as equal (as ... as) or unequal (not as ... as)",
+      "explanation_vi": "Đặt tính từ hoặc trạng từ nguyên dạng (không thêm -er hay more) vào giữa cặp as ... as để nói hai sự vật ngang nhau, hoặc thêm not để nói không bằng.",
+      "explanation_en": "Place the base adjective or adverb between as ... as to express equality, or add not before the first as to show inequality.",
+      "usage_notes_vi": "Không bao giờ dùng dạng so sánh hơn bên trong as ... as (viết as fast as, không viết as faster as).",
+      "usage_notes_en": "Never use a comparative form inside as ... as (write as fast as, not as faster as).",
+      "examples": [
+        {
+          "sentence": "The new train is as fast as the express bus.",
+          "reading": "",
+          "meaning_vi": "Chuyến tàu mới nhanh ngang bằng xe buýt tốc hành.",
+          "meaning_en": "The new train is as fast as the express bus."
+        },
+        {
+          "sentence": "Today is not as cold as yesterday.",
+          "reading": "",
+          "meaning_vi": "Hôm nay không lạnh bằng hôm qua.",
+          "meaning_en": "Today is not as cold as yesterday."
+        },
+        {
+          "sentence": "She speaks Japanese as clearly as her teacher.",
+          "reading": "",
+          "meaning_vi": "Cô ấy nói tiếng Nhật rõ ràng ngang với giáo viên của mình.",
+          "meaning_en": "She speaks Japanese as clearly as her teacher."
+        }
+      ]
+    },
+    {
+      "id": "en_a2_so_neither_agreement",
+      "language": "EN",
+      "level": "A2",
+      "title": "Agreement with 'so' and 'neither' (Đồng tình với so và neither)",
+      "pattern": "So + Auxiliary + S (đồng tình khẳng định) | Neither + Auxiliary + S (đồng tình phủ định)",
+      "summary_vi": "Bày tỏ sự đồng tình ngắn gọn kiểu 'Tôi cũng vậy' hoặc 'Tôi cũng không'",
+      "summary_en": "Short expressions of agreement for affirmative (so) and negative (neither) statements",
+      "explanation_vi": "Dùng So + trợ động từ + chủ ngữ để đồng tình với câu khẳng định, và Neither + trợ động từ + chủ ngữ để đồng tình với câu phủ định. Trợ động từ phải khớp với thì của câu trước.",
+      "explanation_en": "Use So + auxiliary + subject to agree with affirmative statements, and Neither + auxiliary + subject to agree with negative statements, matching the tense auxiliary.",
+      "usage_notes_vi": "Đảo trợ động từ lên trước chủ ngữ (So do I, Neither can she; không viết So I do khi đồng tình).",
+      "usage_notes_en": "Invert the auxiliary before the subject (So do I, Neither can she).",
+      "examples": [
+        {
+          "sentence": "I enjoy studying in the library. - So do I.",
+          "reading": "",
+          "meaning_vi": "Tôi thích học ở thư viện. - Tôi cũng vậy.",
+          "meaning_en": "I enjoy studying in the library. - So do I."
+        },
+        {
+          "sentence": "She cannot swim very well. - Neither can her brother.",
+          "reading": "",
+          "meaning_vi": "Cô ấy không bơi giỏi lắm. - Anh trai cô ấy cũng vậy.",
+          "meaning_en": "She cannot swim very well. - Neither can her brother."
+        },
+        {
+          "sentence": "We were tired after the long trip. - So were we.",
+          "reading": "",
+          "meaning_vi": "Chúng tôi đã rất mệt sau chuyến đi dài. - Chúng tôi cũng thế.",
+          "meaning_en": "We were tired after the long trip. - So were we."
+        }
+      ]
+    },
+    {
+      "id": "en_a2_indefinite_pronouns",
+      "language": "EN",
+      "level": "A2",
+      "title": "Indefinite Pronouns: something / anything / nothing / everyone",
+      "pattern": "some- / any- / no- / every- + -one / -body / -thing / -where",
+      "summary_vi": "Đại từ bất định chỉ người, vật, nơi chốn không xác định cụ thể",
+      "summary_en": "Pronouns referring to unspecified people, things, or places",
+      "explanation_vi": "Nhóm some- dùng trong câu khẳng định và lời mời; any- dùng trong câu phủ định và câu hỏi; no- mang nghĩa phủ định với động từ khẳng định; every- chỉ toàn bộ.",
+      "explanation_en": "Some- forms appear in affirmatives and offers; any- in negatives and questions; no- carries negative meaning with an affirmative verb; every- means all.",
+      "usage_notes_vi": "Mọi đại từ bất định đều chia động từ ở ngôi thứ ba số ít (Everyone is ready, không dùng Everyone are ready).",
+      "usage_notes_en": "All indefinite pronouns take a singular verb (Everyone is ready, not Everyone are ready).",
+      "examples": [
+        {
+          "sentence": "Everyone in the class finished the short quiz on time.",
+          "reading": "",
+          "meaning_vi": "Mọi người trong lớp đều hoàn thành bài kiểm tra ngắn đúng giờ.",
+          "meaning_en": "Everyone in the class finished the short quiz on time."
+        },
+        {
+          "sentence": "Did you buy anything interesting at the bookstore?",
+          "reading": "",
+          "meaning_vi": "Bạn có mua được gì thú vị ở hiệu sách không?",
+          "meaning_en": "Did you buy anything interesting at the bookstore?"
+        },
+        {
+          "sentence": "There is nothing left inside the small box.",
+          "reading": "",
+          "meaning_vi": "Không còn gì ở bên trong chiếc hộp nhỏ nữa.",
+          "meaning_en": "There is nothing left inside the small box."
+        }
+      ]
+    },
+    {
+      "id": "en_a2_reflexive_pronouns",
+      "language": "EN",
+      "level": "A2",
+      "title": "Reflexive Pronouns (Đại từ phản thân)",
+      "pattern": "myself / yourself / himself / herself / itself / ourselves / yourselves / themselves",
+      "summary_vi": "Dùng khi chủ ngữ và tân ngữ là cùng một người hoặc để nhấn mạnh 'tự mình làm'",
+      "summary_en": "Used when subject and object are the same person, or for emphasis (by oneself)",
+      "explanation_vi": "Đại từ phản thân chỉ hành động quay ngược lại chính chủ ngữ (He taught himself) hoặc đi kèm by để nhấn mạnh làm một mình không cần ai giúp (by myself).",
+      "explanation_en": "Reflexive pronouns show the subject performs an action on itself, or pair with by to mean 'alone / without help'.",
+      "usage_notes_vi": "Số ít kết thúc bằng -self (yourself), số nhiều kết thúc bằng -selves (yourselves, themselves).",
+      "usage_notes_en": "Singular forms end in -self (yourself), while plural forms end in -selves (yourselves, themselves).",
+      "examples": [
+        {
+          "sentence": "I taught myself how to read Hiragana in two weeks.",
+          "reading": "",
+          "meaning_vi": "Tôi đã tự học cách đọc Hiragana trong hai tuần.",
+          "meaning_en": "I taught myself how to read Hiragana in two weeks."
+        },
+        {
+          "sentence": "She prepared the entire presentation by herself.",
+          "reading": "",
+          "meaning_vi": "Cô ấy đã tự mình chuẩn bị toàn bộ bài thuyết trình.",
+          "meaning_en": "She prepared the entire presentation by herself."
+        },
+        {
+          "sentence": "Please help yourselves to some warm tea and fruit.",
+          "reading": "",
+          "meaning_vi": "Xin mọi người cứ tự nhiên dùng trà ấm và trái cây nhé.",
+          "meaning_en": "Please help yourselves to some warm tea and fruit."
+        }
+      ]
+    },
+    {
+      "id": "en_a2_possessive_pronouns",
+      "language": "EN",
+      "level": "A2",
+      "title": "Possessive Pronouns (Đại từ sở hữu)",
+      "pattern": "mine / yours / his / hers / ours / theirs (không có danh từ theo sau)",
+      "summary_vi": "Thay thế cụm 'tính từ sở hữu + danh từ' để tránh lặp lại danh từ",
+      "summary_en": "Replacing 'possessive adjective + noun' to avoid repetition",
+      "explanation_vi": "Khác với tính từ sở hữu (my book, her bag) luôn cần danh từ đứng sau, đại từ sở hữu (mine, hers, ours, theirs) đứng độc lập thay cho cả cụm danh từ.",
+      "explanation_en": "Unlike possessive adjectives (my book, her bag), possessive pronouns (mine, hers, ours, theirs) stand alone without a following noun.",
+      "usage_notes_vi": "Không bao giờ thêm dấu nháy đơn vào đại từ sở hữu (viết yours, hers, theirs; không viết your's hay her's).",
+      "usage_notes_en": "Never add an apostrophe to possessive pronouns (write yours, hers, theirs).",
+      "examples": [
+        {
+          "sentence": "That blue notebook on the desk is mine.",
+          "reading": "",
+          "meaning_vi": "Cuốn sổ tay màu xanh trên bàn làm việc là của tôi.",
+          "meaning_en": "That blue notebook on the desk is mine."
+        },
+        {
+          "sentence": "Is this umbrella yours or hers?",
+          "reading": "",
+          "meaning_vi": "Chiếc ô này là của bạn hay của cô ấy?",
+          "meaning_en": "Is this umbrella yours or hers?"
+        },
+        {
+          "sentence": "Their apartment is smaller than ours, but it is closer to the station.",
+          "reading": "",
+          "meaning_vi": "Căn hộ của họ nhỏ hơn của chúng tôi nhưng gần nhà ga hơn.",
+          "meaning_en": "Their apartment is smaller than ours, but it is closer to the station."
+        }
+      ]
+    },
+    {
+      "id": "en_a2_basic_relative_clauses",
+      "language": "EN",
+      "level": "A2",
+      "title": "Basic Relative Clauses: who / which / that (Mệnh đề quan hệ cơ bản)",
+      "pattern": "N(người) + who / that + V | N(vật) + which / that + V",
+      "summary_vi": "Bổ sung thông tin xác định ngay sau danh từ chỉ người hoặc sự vật",
+      "summary_en": "Identifying people (who/that) or things (which/that) with a simple clause",
+      "explanation_vi": "Ở trình độ A2, ta dùng who (hoặc that) để nối thêm thông tin cho danh từ chỉ người, và which (hoặc that) cho danh từ chỉ vật hoặc địa điểm.",
+      "explanation_en": "At A2 level, use who (or that) to describe a person and which (or that) to describe a thing.",
+      "usage_notes_vi": "Động từ trong mệnh đề quan hệ chia hòa hợp với danh từ đứng ngay trước who / which / that.",
+      "usage_notes_en": "Match the verb inside the relative clause with the noun right before who, which, or that.",
+      "examples": [
+        {
+          "sentence": "A chef is a person who cooks meals in a restaurant.",
+          "reading": "",
+          "meaning_vi": "Đầu bếp là người nấu các bữa ăn trong nhà hàng.",
+          "meaning_en": "A chef is a person who cooks meals in a restaurant."
+        },
+        {
+          "sentence": "This is the dictionary which helps me learn Kanji.",
+          "reading": "",
+          "meaning_vi": "Đây là cuốn từ điển giúp tôi học chữ Hán.",
+          "meaning_en": "This is the dictionary which helps me learn Kanji."
+        },
+        {
+          "sentence": "I met a student that speaks three languages fluently.",
+          "reading": "",
+          "meaning_vi": "Tôi đã gặp một sinh viên nói trôi chảy ba ngoại ngữ.",
+          "meaning_en": "I met a student that speaks three languages fluently."
+        }
+      ]
+    },
+    {
+      "id": "en_a2_verb_to_infinitive",
+      "language": "EN",
+      "level": "A2",
+      "title": "Verb + to-infinitive (Động từ đi kèm to-V)",
+      "pattern": "S + want / need / decide / hope / plan / promise + to + V",
+      "summary_vi": "Các động từ cơ bản theo sau bởi động từ nguyên mẫu có to",
+      "summary_en": "Common verbs followed by to + base verb",
+      "explanation_vi": "Nhiều động từ diễn tả mong muốn, nhu cầu, quyết định hoặc kế hoạch (want, need, decide, hope, plan, learn, offer) yêu cầu động từ theo sau ở dạng to + V.",
+      "explanation_en": "Verbs of desire, need, decision, and planning (want, need, decide, hope, plan, learn, offer) take to + base verb.",
+      "usage_notes_vi": "Dạng phủ định đặt not ngay trước to: decide not to go (quyết định không đi).",
+      "usage_notes_en": "Form the negative by placing not before to: decide not to go.",
+      "examples": [
+        {
+          "sentence": "I want to improve my listening skills this year.",
+          "reading": "",
+          "meaning_vi": "Năm nay tôi muốn cải thiện kỹ năng nghe của mình.",
+          "meaning_en": "I want to improve my listening skills this year."
+        },
+        {
+          "sentence": "They decided to take the early morning train.",
+          "reading": "",
+          "meaning_vi": "Họ đã quyết định bắt chuyến tàu sáng sớm.",
+          "meaning_en": "They decided to take the early morning train."
+        },
+        {
+          "sentence": "She hopes to visit Kyoto next autumn.",
+          "reading": "",
+          "meaning_vi": "Cô ấy hy vọng sẽ ghé thăm Kyoto vào mùa thu tới.",
+          "meaning_en": "She hopes to visit Kyoto next autumn."
+        }
+      ]
+    },
+    {
+      "id": "en_a2_verb_gerund_ing",
+      "language": "EN",
+      "level": "A2",
+      "title": "Verb + -ing (Động từ đi kèm V-ing)",
+      "pattern": "S + enjoy / finish / mind / suggest / avoid / keep + V-ing",
+      "summary_vi": "Các động từ cơ bản theo sau bởi danh động từ V-ing",
+      "summary_en": "Common verbs followed by the -ing gerund form",
+      "explanation_vi": "Một nhóm động từ thông dụng như enjoy, finish, mind, suggest, avoid, practice luôn yêu cầu động từ theo sau phải thêm đuôi -ing.",
+      "explanation_en": "A core set of everyday verbs including enjoy, finish, mind, suggest, avoid, and practice are always followed by a V-ing gerund.",
+      "usage_notes_vi": "Cấu trúc Would you mind + V-ing? dùng để nhờ vả rất lịch sự (Would you mind opening the window?).",
+      "usage_notes_en": "Would you mind + V-ing? is a very polite way to make a request.",
+      "examples": [
+        {
+          "sentence": "She enjoys reading short stories before bed.",
+          "reading": "",
+          "meaning_vi": "Cô ấy thích đọc truyện ngắn trước khi đi ngủ.",
+          "meaning_en": "She enjoys reading short stories before bed."
+        },
+        {
+          "sentence": "Have you finished writing the weekly report?",
+          "reading": "",
+          "meaning_vi": "Bạn đã viết xong bản báo cáo tuần chưa?",
+          "meaning_en": "Have you finished writing the weekly report?"
+        },
+        {
+          "sentence": "He suggested meeting at the cafe near the park.",
+          "reading": "",
+          "meaning_vi": "Anh ấy gợi ý gặp nhau ở quán cà phê gần công viên.",
+          "meaning_en": "He suggested meeting at the cafe near the park."
+        }
+      ]
+    },
+    {
+      "id": "en_a2_zero_conditional",
+      "language": "EN",
+      "level": "A2",
+      "title": "Zero Conditional (Câu điều kiện loại 0)",
+      "pattern": "If / When + S + V(hiện tại đơn), S + V(hiện tại đơn)",
+      "summary_vi": "Sự thật hiển nhiên, quy luật khoa học và kết quả luôn đúng",
+      "summary_en": "General truths, scientific facts, and automatic habits",
+      "explanation_vi": "Cả hai mệnh đề trong câu điều kiện loại 0 đều chia ở thì hiện tại đơn để diễn tả một hiện tượng luôn luôn xảy ra mỗi khi điều kiện thỏa mãn.",
+      "explanation_en": "Both clauses use the present simple to state facts, rules, or habits that are always true whenever the condition happens.",
+      "usage_notes_vi": "Trong câu điều kiện loại 0, If thường có thể thay bằng When mà gần như không đổi nghĩa.",
+      "usage_notes_en": "In zero conditionals, If can often be replaced by When with almost no change in meaning.",
+      "examples": [
+        {
+          "sentence": "If you heat water to 100 degrees, it boils.",
+          "reading": "",
+          "meaning_vi": "Nếu bạn đun nước đến 100 độ, nước sẽ sôi.",
+          "meaning_en": "If you heat water to 100 degrees, it boils."
+        },
+        {
+          "sentence": "If I drink coffee late at night, I cannot sleep well.",
+          "reading": "",
+          "meaning_vi": "Hễ uống cà phê khuya là tôi không ngủ ngon được.",
+          "meaning_en": "If I drink coffee late at night, I cannot sleep well."
+        },
+        {
+          "sentence": "Plants die if they do not get enough sunlight and water.",
+          "reading": "",
+          "meaning_vi": "Cây cối sẽ chết nếu không nhận đủ ánh nắng và nước.",
+          "meaning_en": "Plants die if they do not get enough sunlight and water."
+        }
+      ]
+    },
+    {
+      "id": "en_a2_may_might_possibility",
+      "language": "EN",
+      "level": "A2",
+      "title": "May / Might (Khả năng có thể xảy ra)",
+      "pattern": "S + may / might + (not) + V(nguyên mẫu)",
+      "summary_vi": "Diễn tả điều có thể đúng hoặc có khả năng xảy ra nhưng chưa chắc chắn",
+      "summary_en": "Expressing uncertain present or future possibility",
+      "explanation_vi": "Dùng may hoặc might trước động từ nguyên mẫu để phỏng đoán một tình huống có thể xảy ra ở hiện tại hoặc tương lai. Might thường mang sắc thái kém chắc chắn hơn may một chút.",
+      "explanation_en": "Use may or might before a base verb to talk about possible present or future events. Might often feels slightly less certain than may.",
+      "usage_notes_vi": "Phủ định là may not và might not; không dùng dạng rút gọn mayn't trong tiếng Anh hiện đại.",
+      "usage_notes_en": "Form negatives with may not and might not; avoid contracting may not.",
+      "examples": [
+        {
+          "sentence": "Take an umbrella because it might rain later.",
+          "reading": "",
+          "meaning_vi": "Hãy mang theo ô vì lát nữa trời có thể mưa.",
+          "meaning_en": "Take an umbrella because it might rain later."
+        },
+        {
+          "sentence": "She may arrive a few minutes late because of traffic.",
+          "reading": "",
+          "meaning_vi": "Cô ấy có thể sẽ đến muộn vài phút vì tắc đường.",
+          "meaning_en": "She may arrive a few minutes late because of traffic."
+        },
+        {
+          "sentence": "We might not have enough seats for everyone in the small room.",
+          "reading": "",
+          "meaning_vi": "Có lẽ chúng ta không có đủ chỗ ngồi cho mọi người trong căn phòng nhỏ.",
+          "meaning_en": "We might not have enough seats for everyone in the small room."
+        }
+      ]
+    },
+    {
+      "id": "en_a2_could_ability_requests",
+      "language": "EN",
+      "level": "A2",
+      "title": "Could (Khả năng quá khứ và lời yêu cầu lịch sự)",
+      "pattern": "S + could / couldn't + V | Could you / I + V ...?",
+      "summary_vi": "Khả năng nói chung trong quá khứ hoặc câu nhờ vả, xin phép lịch sự",
+      "summary_en": "General past ability and polite requests or permission",
+      "explanation_vi": "Could là dạng quá khứ của can khi nói về năng lực tổng quát trước đây (I could swim at age six). Ở hiện tại, Could you ...? là cách nhờ vả lịch sự hơn Can you ...?.",
+      "explanation_en": "Could expresses general ability in the past (I could swim at age six). In the present, Could you ...? makes a more polite request than Can you ...?.",
+      "usage_notes_vi": "Động từ đứng sau could luôn ở dạng nguyên mẫu không to.",
+      "usage_notes_en": "Always follow could with a bare infinitive without to.",
+      "examples": [
+        {
+          "sentence": "When he was ten, he could play the piano very well.",
+          "reading": "",
+          "meaning_vi": "Khi lên mười tuổi, anh ấy đã có thể chơi đàn piano rất giỏi.",
+          "meaning_en": "When he was ten, he could play the piano very well."
+        },
+        {
+          "sentence": "Could you please repeat that sentence more slowly?",
+          "reading": "",
+          "meaning_vi": "Bạn có thể vui lòng nhắc lại câu đó chậm hơn được không?",
+          "meaning_en": "Could you please repeat that sentence more slowly?"
+        },
+        {
+          "sentence": "I could not hear the announcement because the station was noisy.",
+          "reading": "",
+          "meaning_vi": "Tôi đã không thể nghe rõ thông báo vì nhà ga quá ồn.",
+          "meaning_en": "I could not hear the announcement because the station was noisy."
+        }
+      ]
+    },
+    {
+      "id": "en_a2_prepositions_of_movement",
+      "language": "EN",
+      "level": "A2",
+      "title": "Prepositions of Movement: into / out of / across / through / towards",
+      "pattern": "V(di chuyển) + into / out of / across / through / towards / along + N",
+      "summary_vi": "Giới từ mô tả hướng di chuyển từ vị trí này sang vị trí khác",
+      "summary_en": "Prepositions describing the direction and path of movement",
+      "explanation_vi": "Dùng into (vào trong), out of (ra khỏi), across (băng qua bề mặt phẳng như đường phố/cầu), through (đi xuyên qua không gian bao quanh như rừng/đường hầm) và towards (hướng về phía).",
+      "explanation_en": "Use into (entering), out of (exiting), across (over a flat surface like a street), through (passing inside an enclosed space like a tunnel), and towards (in the direction of).",
+      "usage_notes_vi": "Phân biệt into (chuyển động vào trong) với in (đang ở bên trong cố định).",
+      "usage_notes_en": "Distinguish into (motion inward) from in (static position inside).",
+      "examples": [
+        {
+          "sentence": "She walked into the quiet library and chose a seat.",
+          "reading": "",
+          "meaning_vi": "Cô ấy bước vào thư viện yên tĩnh và chọn một chỗ ngồi.",
+          "meaning_en": "She walked into the quiet library and chose a seat."
+        },
+        {
+          "sentence": "The train passed through a long tunnel under the mountain.",
+          "reading": "",
+          "meaning_vi": "Đoàn tàu chạy xuyên qua một đường hầm dài dưới núi.",
+          "meaning_en": "The train passed through a long tunnel under the mountain."
+        },
+        {
+          "sentence": "Be careful when you walk across this busy street.",
+          "reading": "",
+          "meaning_vi": "Hãy cẩn thận khi bạn đi bộ băng qua con phố đông đúc này.",
+          "meaning_en": "Be careful when you walk across this busy street."
+        }
+      ]
+    },
+    {
+      "id": "en_a2_basic_phrasal_verbs",
+      "language": "EN",
+      "level": "A2",
+      "title": "Basic Phrasal Verbs: get up / turn on / look for / put on",
+      "pattern": "V + Particle (up / on / off / for / out / back)",
+      "summary_vi": "Các cụm động từ sinh hoạt hằng ngày phổ biến nhất ở trình độ A2",
+      "summary_en": "High-frequency everyday phrasal verbs",
+      "explanation_vi": "Cụm động từ kết hợp một động từ ngắn với giới từ hoặc trạng từ để tạo thành nghĩa mới: get up (thức dậy), turn on/off (bật/tắt), look for (tìm kiếm), put on (mặc vào), take off (cởi ra).",
+      "explanation_en": "Phrasal verbs pair a common verb with a particle to form a distinct meaning: get up, turn on/off, look for, put on, take off.",
+      "usage_notes_vi": "Với cụm động từ tách được như turn on / put on, nếu tân ngữ là đại từ (it / them) thì bắt buộc đặt ở giữa: turn it on (không viết turn on it).",
+      "usage_notes_en": "With separable phrasal verbs like turn on, pronoun objects must go in the middle: turn it on (not turn on it).",
+      "examples": [
+        {
+          "sentence": "I usually get up at 6:30 AM on weekdays.",
+          "reading": "",
+          "meaning_vi": "Vào các ngày trong tuần tôi thường thức dậy lúc 6 giờ 30 sáng.",
+          "meaning_en": "I usually get up at 6:30 AM on weekdays."
+        },
+        {
+          "sentence": "Please turn off the lights before you leave the room.",
+          "reading": "",
+          "meaning_vi": "Xin hãy tắt đèn trước khi bạn rời khỏi phòng.",
+          "meaning_en": "Please turn off the lights before you leave the room."
+        },
+        {
+          "sentence": "She is looking for her blue notebook in her backpack.",
+          "reading": "",
+          "meaning_vi": "Cô ấy đang tìm cuốn sổ tay màu xanh trong ba lô của mình.",
+          "meaning_en": "She is looking for her blue notebook in her backpack."
+        }
+      ]
+    },
+    {
+      "id": "en_a2_question_tags",
+      "language": "EN",
+      "level": "A2",
+      "title": "Basic Question Tags (Câu hỏi đuôi cơ bản)",
+      "pattern": "Mệnh đề khẳng định, auxiliary + n't + S? | Mệnh đề phủ định, auxiliary + S?",
+      "summary_vi": "Đặt câu hỏi ngắn cuối câu để xác nhận thông tin hoặc gợi chuyện",
+      "summary_en": "Short end-of-sentence tags to confirm information or invite agreement",
+      "explanation_vi": "Nếu vế chính ở dạng khẳng định thì đuôi ở dạng phủ định; nếu vế chính ở dạng phủ định thì đuôi ở dạng khẳng định. Đuôi luôn dùng trợ động từ tương ứng và đại từ nhân xưng.",
+      "explanation_en": "An affirmative statement takes a negative tag, and a negative statement takes an affirmative tag, using the matching auxiliary and subject pronoun.",
+      "usage_notes_vi": "Ngoại lệ quan trọng: I am ... dùng đuôi aren't I? (ví dụ: I am on time, aren't I?).",
+      "usage_notes_en": "Key exception: affirmative I am uses aren't I? as its question tag.",
+      "examples": [
+        {
+          "sentence": "This cafe is very quiet, isn't it?",
+          "reading": "",
+          "meaning_vi": "Quán cà phê này rất yên tĩnh, đúng không?",
+          "meaning_en": "This cafe is very quiet, isn't it?"
+        },
+        {
+          "sentence": "You speak Japanese, don't you?",
+          "reading": "",
+          "meaning_vi": "Bạn biết nói tiếng Nhật phải không?",
+          "meaning_en": "You speak Japanese, don't you?"
+        },
+        {
+          "sentence": "They did not miss the morning train, did they?",
+          "reading": "",
+          "meaning_vi": "Họ đã không lỡ chuyến tàu sáng chứ?",
+          "meaning_en": "They did not miss the morning train, did they?"
+        }
+      ]
+    },
+    {
+      "id": "en_a2_both_either_neither",
+      "language": "EN",
+      "level": "A2",
+      "title": "Both / Either / Neither (Cả hai / Một trong hai / Không cái nào)",
+      "pattern": "both + N(số nhiều) | either / neither + N(số ít) | both/either/neither + of + the/my + N(số nhiều)",
+      "summary_vi": "Nói về hai đối tượng: chọn cả hai, một trong hai, hoặc không chọn cái nào",
+      "summary_en": "Referring to two things: both together, one or the other, or neither of them",
+      "explanation_vi": "Both chỉ cả hai đối tượng (đi với động từ số nhiều). Either chỉ một trong hai. Neither mang nghĩa phủ định 'không cái nào trong hai' và đi với động từ khẳng định.",
+      "explanation_en": "Both refers to two items together (plural verb). Either means one or the other. Neither means 'not one and not the other' and takes an affirmative verb.",
+      "usage_notes_vi": "Cấu trúc sóng đôi rất hay dùng: both A and B, either A or B, neither A nor B.",
+      "usage_notes_en": "Common paired forms are both A and B, either A or B, and neither A nor B.",
+      "examples": [
+        {
+          "sentence": "Both dictionaries are useful for beginners.",
+          "reading": "",
+          "meaning_vi": "Cả hai cuốn từ điển đều hữu ích cho người mới bắt đầu.",
+          "meaning_en": "Both dictionaries are useful for beginners."
+        },
+        {
+          "sentence": "You can choose either tea or coffee with breakfast.",
+          "reading": "",
+          "meaning_vi": "Bạn có thể chọn trà hoặc cà phê dùng kèm bữa sáng.",
+          "meaning_en": "You can choose either tea or coffee with breakfast."
+        },
+        {
+          "sentence": "Neither shop was open on Sunday evening.",
+          "reading": "",
+          "meaning_vi": "Cả hai cửa hàng đều không mở cửa vào tối Chủ nhật.",
+          "meaning_en": "Neither shop was open on Sunday evening."
+        }
+      ]
+    },
+    {
+      "id": "en_a2_time_clauses",
+      "language": "EN",
+      "level": "A2",
+      "title": "Time Clauses: when / while / before / after (Mệnh đề chỉ thời gian)",
+      "pattern": "when / while / before / after / as soon as + S + V",
+      "summary_vi": "Nối hai sự việc theo trình tự thời gian trước, sau hoặc đồng thời",
+      "summary_en": "Linking two events in time sequence or simultaneity",
+      "explanation_vi": "Các liên từ thời gian when (khi), while (trong khi), before (trước khi), after (sau khi) mở đầu mệnh đề phụ để làm rõ thời điểm xảy ra của mệnh đề chính.",
+      "explanation_en": "Time conjunctions like when, while, before, and after introduce a subordinate clause clarifying when the main action happens.",
+      "usage_notes_vi": "Khi nói về tương lai, dùng thì hiện tại đơn trong mệnh đề thời gian (I will call you when I arrive, không dùng when I will arrive).",
+      "usage_notes_en": "For future time, use the present simple inside the time clause (when I arrive, not when I will arrive).",
+      "examples": [
+        {
+          "sentence": "I always wash my hands before I eat dinner.",
+          "reading": "",
+          "meaning_vi": "Tôi luôn rửa tay trước khi ăn tối.",
+          "meaning_en": "I always wash my hands before I eat dinner."
+        },
+        {
+          "sentence": "I will send you a message when I arrive at the airport.",
+          "reading": "",
+          "meaning_vi": "Tôi sẽ nhắn tin cho bạn khi tôi tới sân bay.",
+          "meaning_en": "I will send you a message when I arrive at the airport."
+        },
+        {
+          "sentence": "After she finished her homework, she listened to music.",
+          "reading": "",
+          "meaning_vi": "Sau khi làm xong bài tập về nhà, cô ấy đã nghe nhạc.",
+          "meaning_en": "After she finished her homework, she listened to music."
+        }
+      ]
+    },
+    {
+      "id": "en_a2_adverbs_of_manner",
+      "language": "EN",
+      "level": "A2",
+      "title": "Adverbs of Manner (Trạng từ chỉ cách thức)",
+      "pattern": "S + V (+ O) + Adj-ly | Irregular: well, fast, hard, late",
+      "summary_vi": "Mô tả cách thức một hành động được thực hiện như thế nào",
+      "summary_en": "Describing how an action is performed",
+      "explanation_vi": "Phần lớn trạng từ chỉ cách thức được tạo bằng cách thêm -ly vào tính từ (careful -> carefully, quick -> quickly, easy -> easily). Chúng thường đứng sau động từ hoặc sau tân ngữ.",
+      "explanation_en": "Most adverbs of manner are formed by adding -ly to an adjective (carefully, quickly, easily) and are placed after the verb or object.",
+      "usage_notes_vi": "Ghi nhớ các trạng từ bất quy tắc: good -> well; fast, hard, early, late giữ nguyên dạng (hardly mang nghĩa hoàn toàn khác là 'hầu như không').",
+      "usage_notes_en": "Memorize irregular forms: good -> well; fast, hard, early, and late stay unchanged (hardly means 'almost not').",
+      "examples": [
+        {
+          "sentence": "Please read the instructions carefully before starting.",
+          "reading": "",
+          "meaning_vi": "Xin hãy đọc hướng dẫn cẩn thận trước khi bắt đầu.",
+          "meaning_en": "Please read the instructions carefully before starting."
+        },
+        {
+          "sentence": "He speaks English clearly and listens patiently.",
+          "reading": "",
+          "meaning_vi": "Anh ấy nói tiếng Anh rõ ràng và lắng nghe kiên nhẫn.",
+          "meaning_en": "He speaks English clearly and listens patiently."
+        },
+        {
+          "sentence": "She plays tennis very well and trains hard every week.",
+          "reading": "",
+          "meaning_vi": "Cô ấy chơi quần vợt rất giỏi và tập luyện chăm chỉ mỗi tuần.",
+          "meaning_en": "She plays tennis very well and trains hard every week."
         }
       ]
     }

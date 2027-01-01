@@ -1,0 +1,1133 @@
+{
+  "version": "1.0.0",
+  "language": "EN",
+  "templates": [
+    {
+      "id": "en_a2_past_simple_bare",
+      "grammar_point_id": "en_a2_past_simple",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["trans_bare"], "requires_frame_role": "obj_bare", "english_form": "PAST_SIMPLE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_bare" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "TIME", "pos": "time_phrase", "required_tags": ["past_time"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} đã {VERB} {OBJ} {TIME}.",
+      "translation_en": "{SUBJ} {VERB} {OBJ} {TIME}."
+    },
+    {
+      "id": "en_a2_past_simple_count",
+      "grammar_point_id": "en_a2_past_simple",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["trans_count"], "requires_frame_role": "obj_count", "english_form": "PAST_SIMPLE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_count", "english_form": "ARTICLE_INDEFINITE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "TIME", "pos": "time_phrase", "required_tags": ["past_time"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} đã {VERB} một {OBJ} {TIME}.",
+      "translation_en": "{SUBJ} {VERB} {OBJ} {TIME}."
+    },
+    {
+      "id": "en_a2_past_simple_negative",
+      "grammar_point_id": "en_a2_past_simple",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " did not " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["trans_count"], "requires_frame_role": "obj_count", "english_form": "BASE" },
+        { "type": "literal", "text": " the " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_count" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "TIME", "pos": "time_phrase", "required_tags": ["past_time"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} đã không {VERB} {OBJ} {TIME}.",
+      "translation_en": "{SUBJ} did not {VERB} the {OBJ} {TIME}."
+    },
+    {
+      "id": "en_a2_comp_thing",
+      "grammar_point_id": "en_a2_comparatives_superlatives",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "This " },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["owned_item"] },
+        { "type": "literal", "text": " is " },
+        { "type": "slot", "name": "ADJ", "pos": "adjective", "required_tags": ["thing_adj"], "english_form": "COMPARATIVE" },
+        { "type": "literal", "text": " than the old one." }
+      ],
+      "translation_vi": "{ITEM} này {ADJ} hơn cái cũ.",
+      "translation_en": "This {ITEM} is {ADJ} than the old one."
+    },
+    {
+      "id": "en_a2_comp_place",
+      "grammar_point_id": "en_a2_comparatives_superlatives",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "The new " },
+        { "type": "slot", "name": "PLACE", "pos": "noun", "required_tags": ["place_indef"] },
+        { "type": "literal", "text": " is " },
+        { "type": "slot", "name": "ADJ", "pos": "adjective", "required_tags": ["place_pos_adj"], "english_form": "COMPARATIVE" },
+        { "type": "literal", "text": " than the old one." }
+      ],
+      "translation_vi": "{PLACE} mới thì {ADJ} hơn chỗ cũ.",
+      "translation_en": "The new {PLACE} is {ADJ} than the old one."
+    },
+    {
+      "id": "en_a2_superlative_place",
+      "grammar_point_id": "en_a2_comparatives_superlatives",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "This is the " },
+        { "type": "slot", "name": "ADJ", "pos": "adjective", "required_tags": ["place_pos_adj"], "english_form": "SUPERLATIVE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "PLACE", "pos": "noun", "required_tags": ["place_indef"] },
+        { "type": "literal", "text": " in our city." }
+      ],
+      "translation_vi": "Đây là {PLACE} {ADJ} nhất trong thành phố của chúng tôi.",
+      "translation_en": "This is the {ADJ} {PLACE} in our city."
+    },
+    {
+      "id": "en_a2_be_going_to_bare",
+      "grammar_point_id": "en_a2_be_going_to",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "BE", "pos": "auxiliary", "required_tags": ["aux_be"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " going to " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["trans_bare"], "requires_frame_role": "obj_bare", "english_form": "BASE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_bare" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "TIME", "pos": "time_phrase", "required_tags": ["future_time"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} dự định sẽ {VERB} {OBJ} {TIME}.",
+      "translation_en": "{SUBJ} {BE} going to {VERB} {OBJ} {TIME}."
+    },
+    {
+      "id": "en_a2_be_going_to_count",
+      "grammar_point_id": "en_a2_be_going_to",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "BE", "pos": "auxiliary", "required_tags": ["aux_be"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " going to " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["trans_count"], "requires_frame_role": "obj_count", "english_form": "BASE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_count", "english_form": "ARTICLE_INDEFINITE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "TIME", "pos": "time_phrase", "required_tags": ["future_time"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} dự định sẽ {VERB} một {OBJ} {TIME}.",
+      "translation_en": "{SUBJ} {BE} going to {VERB} {OBJ} {TIME}."
+    },
+    {
+      "id": "en_a2_present_perfect_intro_never",
+      "grammar_point_id": "en_a2_present_perfect_intro",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "HAVE", "pos": "auxiliary", "required_tags": ["aux_have"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " never " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["trans_count"], "requires_frame_role": "obj_count", "english_form": "PAST_PARTICIPLE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_count", "english_form": "ARTICLE_INDEFINITE" },
+        { "type": "literal", "text": " like this." }
+      ],
+      "translation_vi": "{SUBJ} chưa bao giờ {VERB} một {OBJ} như thế này.",
+      "translation_en": "{SUBJ} {HAVE} never {VERB} {OBJ} like this."
+    },
+    {
+      "id": "en_a2_present_perfect_intro_ever",
+      "grammar_point_id": "en_a2_present_perfect_intro",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "Have you ever " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["visit_verb"], "english_form": "PAST_PARTICIPLE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "PLACE", "pos": "noun", "required_tags": ["place_indef"], "english_form": "ARTICLE_INDEFINITE" },
+        { "type": "literal", "text": " in Japan?" }
+      ],
+      "translation_vi": "Bạn đã từng {VERB} một {PLACE} ở Nhật Bản bao giờ chưa?",
+      "translation_en": "Have you ever {VERB} {PLACE} in Japan?"
+    },
+    {
+      "id": "en_a2_past_continuous_bare",
+      "grammar_point_id": "en_a2_past_continuous",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "BE", "pos": "auxiliary", "required_tags": ["aux_be"], "english_form": "PAST_BE_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["trans_bare"], "requires_frame_role": "obj_bare", "english_form": "PRESENT_PARTICIPLE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_bare" },
+        { "type": "literal", "text": " at 8 PM yesterday." }
+      ],
+      "translation_vi": "Lúc 8 giờ tối hôm qua {SUBJ} đang {VERB} {OBJ}.",
+      "translation_en": "{SUBJ} {BE} {VERB} {OBJ} at 8 PM yesterday."
+    },
+    {
+      "id": "en_a2_past_continuous_count",
+      "grammar_point_id": "en_a2_past_continuous",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "BE", "pos": "auxiliary", "required_tags": ["aux_be"], "english_form": "PAST_BE_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["trans_count"], "requires_frame_role": "obj_count", "english_form": "PRESENT_PARTICIPLE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_count", "english_form": "ARTICLE_INDEFINITE" },
+        { "type": "literal", "text": " when you called." }
+      ],
+      "translation_vi": "{SUBJ} đang {VERB} một {OBJ} thì bạn gọi điện.",
+      "translation_en": "{SUBJ} {BE} {VERB} {OBJ} when you called."
+    },
+    {
+      "id": "en_a2_quantifiers_lot_of",
+      "grammar_point_id": "en_a2_countable_quantifiers",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "HAVE", "pos": "auxiliary", "required_tags": ["aux_have"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " a lot of " },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["countable_many"], "english_form": "PLURAL" },
+        { "type": "literal", "text": " at home." }
+      ],
+      "translation_vi": "{SUBJ} có rất nhiều {ITEM} ở nhà.",
+      "translation_en": "{SUBJ} {HAVE} a lot of {ITEM} at home."
+    },
+    {
+      "id": "en_a2_quantifiers_any_question",
+      "grammar_point_id": "en_a2_countable_quantifiers",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "Do you have any " },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["uncountable_food_drink"] },
+        { "type": "literal", "text": " in the kitchen?" }
+      ],
+      "translation_vi": "Bạn có chút {ITEM} nào ở trong bếp không?",
+      "translation_en": "Do you have any {ITEM} in the kitchen?"
+    },
+    {
+      "id": "en_a2_quantifiers_much_negative",
+      "grammar_point_id": "en_a2_countable_quantifiers",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "AUX", "pos": "auxiliary", "required_tags": ["aux_do"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " not have much " },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["uncountable_all"] },
+        { "type": "literal", "text": " today." }
+      ],
+      "translation_vi": "Hôm nay {SUBJ} không có nhiều {ITEM}.",
+      "translation_en": "{SUBJ} {AUX} not have much {ITEM} today."
+    },
+    {
+      "id": "en_a2_modals_should",
+      "grammar_point_id": "en_a2_modals_obligation",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " should " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["trans_bare"], "requires_frame_role": "obj_bare", "english_form": "BASE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_bare" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "TIME", "pos": "time_phrase", "required_tags": ["habit_time"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} nên {VERB} {OBJ} {TIME}.",
+      "translation_en": "{SUBJ} should {VERB} {OBJ} {TIME}."
+    },
+    {
+      "id": "en_a2_modals_have_to",
+      "grammar_point_id": "en_a2_modals_obligation",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "HAVE", "pos": "auxiliary", "required_tags": ["aux_have"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " to " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["imp_count"], "requires_frame_role": "obj_count", "english_form": "BASE" },
+        { "type": "literal", "text": " the " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_count" },
+        { "type": "literal", "text": " today." }
+      ],
+      "translation_vi": "Hôm nay {SUBJ} phải {VERB} {OBJ}.",
+      "translation_en": "{SUBJ} {HAVE} to {VERB} the {OBJ} today."
+    },
+    {
+      "id": "en_a2_modals_must_not",
+      "grammar_point_id": "en_a2_modals_obligation",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "You must not " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["req_count"], "requires_frame_role": "obj_count", "english_form": "BASE" },
+        { "type": "literal", "text": " the " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_count" },
+        { "type": "literal", "text": " during class." }
+      ],
+      "translation_vi": "Bạn không được phép {VERB} {OBJ} trong giờ học.",
+      "translation_en": "You must not {VERB} the {OBJ} during class."
+    },
+    {
+      "id": "en_a2_future_will_affirm",
+      "grammar_point_id": "en_a2_future_will",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " will " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["trans_count"], "requires_frame_role": "obj_count", "english_form": "BASE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_count", "english_form": "ARTICLE_INDEFINITE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "TIME", "pos": "time_phrase", "required_tags": ["future_time"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} sẽ {VERB} một {OBJ} {TIME}.",
+      "translation_en": "{SUBJ} will {VERB} {OBJ} {TIME}."
+    },
+    {
+      "id": "en_a2_future_will_promise",
+      "grammar_point_id": "en_a2_future_will",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "I promise I will " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["interact_verb"], "english_form": "BASE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "pronoun", "required_tags": ["obj_3p"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "TIME", "pos": "time_phrase", "required_tags": ["future_time"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "Tôi hứa tôi sẽ {VERB} {OBJ} {TIME}.",
+      "translation_en": "I promise I will {VERB} {OBJ} {TIME}."
+    },
+    {
+      "id": "en_a2_pres_cont_future_visit",
+      "grammar_point_id": "en_a2_present_continuous_future",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "BE", "pos": "auxiliary", "required_tags": ["aux_be"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " visiting the " },
+        { "type": "slot", "name": "PLACE", "pos": "noun", "required_tags": ["place_indef"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "TIME", "pos": "time_phrase", "required_tags": ["future_time"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} đã hẹn sẽ ghé thăm {PLACE} {TIME}.",
+      "translation_en": "{SUBJ} {BE} visiting the {PLACE} {TIME}."
+    },
+    {
+      "id": "en_a2_pres_cont_future_meet",
+      "grammar_point_id": "en_a2_present_continuous_future",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "BE", "pos": "auxiliary", "required_tags": ["aux_be"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " meeting my " },
+        { "type": "slot", "name": "PERSON", "pos": "noun", "required_tags": ["family_member"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "TIME", "pos": "time_phrase", "required_tags": ["future_time"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} có lịch hẹn gặp {PERSON} của tôi {TIME}.",
+      "translation_en": "{SUBJ} {BE} meeting my {PERSON} {TIME}."
+    },
+    {
+      "id": "en_a2_pp_for_duration",
+      "grammar_point_id": "en_a2_present_perfect_for_since",
+      "min_vocab_level": "A2",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "HAVE", "pos": "auxiliary", "required_tags": ["aux_have"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " studied " },
+        { "type": "slot", "name": "LANG", "pos": "noun", "required_tags": ["language_study"] },
+        { "type": "literal", "text": " for " },
+        { "type": "slot", "name": "DUR", "pos": "time_phrase", "required_tags": ["for_duration"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} đã học {LANG} được {DUR} rồi.",
+      "translation_en": "{SUBJ} {HAVE} studied {LANG} for {DUR}."
+    },
+    {
+      "id": "en_a2_pp_since_point",
+      "grammar_point_id": "en_a2_present_perfect_for_since",
+      "min_vocab_level": "A2",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "HAVE", "pos": "auxiliary", "required_tags": ["aux_have"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " worked at the " },
+        { "type": "slot", "name": "PLACE", "pos": "noun", "required_tags": ["workplace"] },
+        { "type": "literal", "text": " since " },
+        { "type": "slot", "name": "START", "pos": "time_phrase", "required_tags": ["since_point"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} đã làm việc ở {PLACE} kể từ {START}.",
+      "translation_en": "{SUBJ} {HAVE} worked at the {PLACE} since {START}."
+    },
+    {
+      "id": "en_a2_pp_just",
+      "grammar_point_id": "en_a2_present_perfect_already_yet_just",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "HAVE", "pos": "auxiliary", "required_tags": ["aux_have"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " just " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["trans_count"], "requires_frame_role": "obj_count", "english_form": "PAST_PARTICIPLE" },
+        { "type": "literal", "text": " the " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_count" },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} vừa mới {VERB} {OBJ}.",
+      "translation_en": "{SUBJ} {HAVE} just {VERB} the {OBJ}."
+    },
+    {
+      "id": "en_a2_pp_already",
+      "grammar_point_id": "en_a2_present_perfect_already_yet_just",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "HAVE", "pos": "auxiliary", "required_tags": ["aux_have"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " already " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["trans_count"], "requires_frame_role": "obj_count", "english_form": "PAST_PARTICIPLE" },
+        { "type": "literal", "text": " the " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_count" },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} đã {VERB} {OBJ} rồi.",
+      "translation_en": "{SUBJ} {HAVE} already {VERB} the {OBJ}."
+    },
+    {
+      "id": "en_a2_pp_yet_neg",
+      "grammar_point_id": "en_a2_present_perfect_already_yet_just",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "HAVE", "pos": "auxiliary", "required_tags": ["aux_have"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " not " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["trans_count"], "requires_frame_role": "obj_count", "english_form": "PAST_PARTICIPLE" },
+        { "type": "literal", "text": " the " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_count" },
+        { "type": "literal", "text": " yet." }
+      ],
+      "translation_vi": "{SUBJ} vẫn chưa {VERB} {OBJ}.",
+      "translation_en": "{SUBJ} {HAVE} not {VERB} the {OBJ} yet."
+    },
+    {
+      "id": "en_a2_too_adj",
+      "grammar_point_id": "en_a2_too_and_enough",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "The " },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["tabletop_item"] },
+        { "type": "literal", "text": " is too " },
+        { "type": "slot", "name": "ADJ", "pos": "adjective", "required_tags": ["thing_adj"] },
+        { "type": "literal", "text": " for this small bag." }
+      ],
+      "translation_vi": "{ITEM} quá {ADJ} so với chiếc túi nhỏ này.",
+      "translation_en": "The {ITEM} is too {ADJ} for this small bag."
+    },
+    {
+      "id": "en_a2_adj_enough",
+      "grammar_point_id": "en_a2_too_and_enough",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "This " },
+        { "type": "slot", "name": "PLACE", "pos": "noun", "required_tags": ["place_indef"] },
+        { "type": "literal", "text": " is " },
+        { "type": "slot", "name": "ADJ", "pos": "adjective", "required_tags": ["place_pos_adj"] },
+        { "type": "literal", "text": " enough for studying." }
+      ],
+      "translation_vi": "{PLACE} này đủ {ADJ} để học bài.",
+      "translation_en": "This {PLACE} is {ADJ} enough for studying."
+    },
+    {
+      "id": "en_a2_as_adj_as_equal",
+      "grammar_point_id": "en_a2_as_adj_as",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "This " },
+        { "type": "slot", "name": "PLACE", "pos": "noun", "required_tags": ["place_indef"] },
+        { "type": "literal", "text": " is as " },
+        { "type": "slot", "name": "ADJ", "pos": "adjective", "required_tags": ["place_pos_adj"] },
+        { "type": "literal", "text": " as the downtown one." }
+      ],
+      "translation_vi": "{PLACE} này {ADJ} ngang bằng chỗ ở trung tâm.",
+      "translation_en": "This {PLACE} is as {ADJ} as the downtown one."
+    },
+    {
+      "id": "en_a2_as_adj_as_not_equal",
+      "grammar_point_id": "en_a2_as_adj_as",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "That " },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["owned_item"] },
+        { "type": "literal", "text": " is not as " },
+        { "type": "slot", "name": "ADJ", "pos": "adjective", "required_tags": ["thing_adj"] },
+        { "type": "literal", "text": " as the new model." }
+      ],
+      "translation_vi": "{ITEM} kia không {ADJ} bằng mẫu mới.",
+      "translation_en": "That {ITEM} is not as {ADJ} as the new model."
+    },
+    {
+      "id": "en_a2_poss_pron_statement",
+      "grammar_point_id": "en_a2_possessive_pronouns",
+      "min_vocab_level": "A2",
+      "parts": [
+        { "type": "literal", "text": "That " },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["owned_item"] },
+        { "type": "literal", "text": " on the desk is " },
+        { "type": "slot", "name": "PRON", "pos": "pronoun", "required_tags": ["poss_pronoun"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{ITEM} kia trên bàn là {PRON}.",
+      "translation_en": "That {ITEM} on the desk is {PRON}."
+    },
+    {
+      "id": "en_a2_poss_pron_question",
+      "grammar_point_id": "en_a2_possessive_pronouns",
+      "min_vocab_level": "A2",
+      "parts": [
+        { "type": "literal", "text": "Is this " },
+        { "type": "slot", "name": "ITEM", "pos": "noun", "required_tags": ["bag_item"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "PRON", "pos": "pronoun", "required_tags": ["poss_pronoun"] },
+        { "type": "literal", "text": "?" }
+      ],
+      "translation_vi": "{ITEM} này có phải là {PRON} không?",
+      "translation_en": "Is this {ITEM} {PRON}?"
+    },
+    {
+      "id": "en_a2_verb_to_inf_bare",
+      "grammar_point_id": "en_a2_verb_to_infinitive",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "MAIN", "pos": "verb", "required_tags": ["to_inf_verb"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " to " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["trans_bare"], "requires_frame_role": "obj_bare", "english_form": "BASE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_bare" },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} {MAIN} {VERB} {OBJ}.",
+      "translation_en": "{SUBJ} {MAIN} to {VERB} {OBJ}."
+    },
+    {
+      "id": "en_a2_verb_to_inf_count",
+      "grammar_point_id": "en_a2_verb_to_infinitive",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "MAIN", "pos": "verb", "required_tags": ["to_inf_verb"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " to " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["desire_count"], "requires_frame_role": "obj_count", "english_form": "BASE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_count", "english_form": "ARTICLE_INDEFINITE" },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} {MAIN} {VERB} một {OBJ}.",
+      "translation_en": "{SUBJ} {MAIN} to {VERB} {OBJ}."
+    },
+    {
+      "id": "en_a2_verb_gerund_intrans",
+      "grammar_point_id": "en_a2_verb_gerund_ing",
+      "min_vocab_level": "A2",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "MAIN", "pos": "verb", "required_tags": ["gerund_verb"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["gerund_intrans"], "english_form": "PRESENT_PARTICIPLE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "TIME", "pos": "time_phrase", "required_tags": ["habit_time"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} {MAIN} {VERB} {TIME}.",
+      "translation_en": "{SUBJ} {MAIN} {VERB} {TIME}."
+    },
+    {
+      "id": "en_a2_verb_gerund_bare",
+      "grammar_point_id": "en_a2_verb_gerund_ing",
+      "min_vocab_level": "A2",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "MAIN", "pos": "verb", "required_tags": ["gerund_verb"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["trans_bare"], "requires_frame_role": "obj_bare", "english_form": "PRESENT_PARTICIPLE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_bare" },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} {MAIN} {VERB} {OBJ}.",
+      "translation_en": "{SUBJ} {MAIN} {VERB} {OBJ}."
+    },
+    {
+      "id": "en_a2_may_possibility",
+      "grammar_point_id": "en_a2_may_might_possibility",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " may " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["visit_verb"], "english_form": "BASE" },
+        { "type": "literal", "text": " the " },
+        { "type": "slot", "name": "PLACE", "pos": "noun", "required_tags": ["place_indef"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "TIME", "pos": "time_phrase", "required_tags": ["future_time"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} có thể sẽ {VERB} {PLACE} {TIME}.",
+      "translation_en": "{SUBJ} may {VERB} the {PLACE} {TIME}."
+    },
+    {
+      "id": "en_a2_might_possibility",
+      "grammar_point_id": "en_a2_may_might_possibility",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " might " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["trans_count"], "requires_frame_role": "obj_count", "english_form": "BASE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_count", "english_form": "ARTICLE_INDEFINITE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "TIME", "pos": "time_phrase", "required_tags": ["future_time"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} có lẽ sẽ {VERB} một {OBJ} {TIME}.",
+      "translation_en": "{SUBJ} might {VERB} {OBJ} {TIME}."
+    },
+    {
+      "id": "en_a2_could_polite_request",
+      "grammar_point_id": "en_a2_could_ability_requests",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "literal", "text": "Could you please " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["req_count"], "requires_frame_role": "obj_count", "english_form": "BASE" },
+        { "type": "literal", "text": " the " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_count" },
+        { "type": "literal", "text": "?" }
+      ],
+      "translation_vi": "Bạn có thể vui lòng {VERB} {OBJ} được không?",
+      "translation_en": "Could you please {VERB} the {OBJ}?"
+    },
+    {
+      "id": "en_a2_could_past_ability",
+      "grammar_point_id": "en_a2_could_ability_requests",
+      "min_vocab_level": "A1",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " could " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["ability_bare"], "requires_frame_role": "obj_bare", "english_form": "BASE" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_bare" },
+        { "type": "literal", "text": " even as a child." }
+      ],
+      "translation_vi": "{SUBJ} đã có thể {VERB} {OBJ} ngay từ hồi còn nhỏ.",
+      "translation_en": "{SUBJ} could {VERB} {OBJ} even as a child."
+    },
+    {
+      "id": "en_a2_adverbs_manner_count",
+      "grammar_point_id": "en_a2_adverbs_of_manner",
+      "min_vocab_level": "A2",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["trans_count"], "requires_frame_role": "obj_count", "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " the " },
+        { "type": "slot", "name": "OBJ", "pos": "noun", "from_frame_of": "VERB", "frame_role": "obj_count" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "ADV", "pos": "adverb", "required_tags": ["manner_adv"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} {VERB} {OBJ} một cách {ADV}.",
+      "translation_en": "{SUBJ} {VERB} the {OBJ} {ADV}."
+    },
+    {
+      "id": "en_a2_adverbs_manner_place",
+      "grammar_point_id": "en_a2_adverbs_of_manner",
+      "min_vocab_level": "A2",
+      "parts": [
+        { "type": "slot", "name": "SUBJ", "pos": "pronoun", "required_tags": ["subj_pronoun"] },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "VERB", "pos": "verb", "required_tags": ["in_place_verb"], "english_form": "PRESENT_AGREE", "agree_with_slot": "SUBJ" },
+        { "type": "literal", "text": " " },
+        { "type": "slot", "name": "ADV", "pos": "adverb", "required_tags": ["manner_adv"] },
+        { "type": "literal", "text": " at the " },
+        { "type": "slot", "name": "PLACE", "pos": "noun", "required_tags": ["place_indef"] },
+        { "type": "literal", "text": "." }
+      ],
+      "translation_vi": "{SUBJ} {VERB} một cách {ADV} ở {PLACE}.",
+      "translation_en": "{SUBJ} {VERB} {ADV} at the {PLACE}."
+    },
+    {
+      "id": "en_a2_first_cond_c1",
+      "grammar_point_id": "en_a2_first_conditional",
+      "min_vocab_level": "A1",
+      "sentence": "If it is sunny tomorrow, we will walk in the park.",
+      "translation_vi": "Nếu ngày mai trời nắng, chúng tôi sẽ đi dạo trong công viên.",
+      "translation_en": "If it is sunny tomorrow, we will walk in the park."
+    },
+    {
+      "id": "en_a2_first_cond_c2",
+      "grammar_point_id": "en_a2_first_conditional",
+      "min_vocab_level": "A1",
+      "sentence": "If you leave early, you will catch the first bus.",
+      "translation_vi": "Nếu bạn rời đi sớm, bạn sẽ bắt kịp chuyến xe buýt đầu tiên.",
+      "translation_en": "If you leave early, you will catch the first bus."
+    },
+    {
+      "id": "en_a2_first_cond_c3",
+      "grammar_point_id": "en_a2_first_conditional",
+      "min_vocab_level": "A2",
+      "sentence": "I will send you the notes if I finish the lecture review tonight.",
+      "translation_vi": "Tôi sẽ gửi ghi chú cho bạn nếu tối nay tôi ôn xong bài giảng.",
+      "translation_en": "I will send you the notes if I finish the lecture review tonight."
+    },
+    {
+      "id": "en_a2_first_cond_c4",
+      "grammar_point_id": "en_a2_first_conditional",
+      "min_vocab_level": "A2",
+      "sentence": "If the museum is crowded, we will visit the botanical garden instead.",
+      "translation_vi": "Nếu bảo tàng đông người, chúng ta sẽ ghé vườn bách thảo thay thế.",
+      "translation_en": "If the museum is crowded, we will visit the botanical garden instead."
+    },
+    {
+      "id": "en_a2_first_cond_c5",
+      "grammar_point_id": "en_a2_first_conditional",
+      "min_vocab_level": "A2",
+      "sentence": "She will buy a new umbrella if the rain does not stop.",
+      "translation_vi": "Cô ấy sẽ mua một chiếc ô mới nếu trời không tạnh mưa.",
+      "translation_en": "She will buy a new umbrella if the rain does not stop."
+    },
+    {
+      "id": "en_a2_so_neither_c1",
+      "grammar_point_id": "en_a2_so_neither_agreement",
+      "min_vocab_level": "A1",
+      "sentence": "I drink green tea every morning. - So do I.",
+      "translation_vi": "Tôi uống trà xanh mỗi sáng. - Tôi cũng vậy.",
+      "translation_en": "I drink green tea every morning. - So do I."
+    },
+    {
+      "id": "en_a2_so_neither_c2",
+      "grammar_point_id": "en_a2_so_neither_agreement",
+      "min_vocab_level": "A1",
+      "sentence": "He is ready for the lesson. - So am I.",
+      "translation_vi": "Anh ấy đã sẵn sàng cho buổi học. - Tôi cũng thế.",
+      "translation_en": "He is ready for the lesson. - So am I."
+    },
+    {
+      "id": "en_a2_so_neither_c3",
+      "grammar_point_id": "en_a2_so_neither_agreement",
+      "min_vocab_level": "A2",
+      "sentence": "We did not expect heavy snow today. - Neither did they.",
+      "translation_vi": "Chúng tôi đã không ngờ hôm nay tuyết rơi dày. - Họ cũng không ngờ.",
+      "translation_en": "We did not expect heavy snow today. - Neither did they."
+    },
+    {
+      "id": "en_a2_so_neither_c4",
+      "grammar_point_id": "en_a2_so_neither_agreement",
+      "min_vocab_level": "A2",
+      "sentence": "She has never traveled by ship. - Neither have I.",
+      "translation_vi": "Cô ấy chưa từng đi du lịch bằng tàu thủy. - Tôi cũng chưa.",
+      "translation_en": "She has never traveled by ship. - Neither have I."
+    },
+    {
+      "id": "en_a2_so_neither_c5",
+      "grammar_point_id": "en_a2_so_neither_agreement",
+      "min_vocab_level": "A2",
+      "sentence": "I will bring a warm jacket tomorrow. - So will my sister.",
+      "translation_vi": "Ngày mai tôi sẽ mang áo khoác ấm. - Chị gái tôi cũng sẽ mang.",
+      "translation_en": "I will bring a warm jacket tomorrow. - So will my sister."
+    },
+    {
+      "id": "en_a2_indef_pron_c1",
+      "grammar_point_id": "en_a2_indefinite_pronouns",
+      "min_vocab_level": "A1",
+      "sentence": "Someone left a red umbrella near the front door.",
+      "translation_vi": "Ai đó đã để quên một chiếc ô màu đỏ gần cửa trước.",
+      "translation_en": "Someone left a red umbrella near the front door."
+    },
+    {
+      "id": "en_a2_indef_pron_c2",
+      "grammar_point_id": "en_a2_indefinite_pronouns",
+      "min_vocab_level": "A1",
+      "sentence": "Is there anything warm to drink in the cafe?",
+      "translation_vi": "Ở quán cà phê có món đồ uống nào ấm không?",
+      "translation_en": "Is there anything warm to drink in the cafe?"
+    },
+    {
+      "id": "en_a2_indef_pron_c3",
+      "grammar_point_id": "en_a2_indefinite_pronouns",
+      "min_vocab_level": "A2",
+      "sentence": "Everything in the new museum is clearly labeled in two languages.",
+      "translation_vi": "Mọi thứ trong bảo tàng mới đều được ghi chú rõ ràng bằng hai ngôn ngữ.",
+      "translation_en": "Everything in the new museum is clearly labeled in two languages."
+    },
+    {
+      "id": "en_a2_indef_pron_c4",
+      "grammar_point_id": "en_a2_indefinite_pronouns",
+      "min_vocab_level": "A2",
+      "sentence": "Nobody knew the answer to the last question on the quiz.",
+      "translation_vi": "Không ai biết đáp án cho câu hỏi cuối cùng trong bài kiểm tra.",
+      "translation_en": "Nobody knew the answer to the last question on the quiz."
+    },
+    {
+      "id": "en_a2_indef_pron_c5",
+      "grammar_point_id": "en_a2_indefinite_pronouns",
+      "min_vocab_level": "A2",
+      "sentence": "We want to go somewhere quiet for the weekend.",
+      "translation_vi": "Chúng tôi muốn đi đến một nơi nào đó yên tĩnh vào cuối tuần.",
+      "translation_en": "We want to go somewhere quiet for the weekend."
+    },
+    {
+      "id": "en_a2_reflexive_c1",
+      "grammar_point_id": "en_a2_reflexive_pronouns",
+      "min_vocab_level": "A1",
+      "sentence": "He cooked a simple dinner for himself after work.",
+      "translation_vi": "Anh ấy tự nấu một bữa tối đơn giản cho bản thân sau giờ làm.",
+      "translation_en": "He cooked a simple dinner for himself after work."
+    },
+    {
+      "id": "en_a2_reflexive_c2",
+      "grammar_point_id": "en_a2_reflexive_pronouns",
+      "min_vocab_level": "A1",
+      "sentence": "We enjoyed ourselves very much at the park yesterday.",
+      "translation_vi": "Hôm qua chúng tôi đã vui chơi rất thoải mái ở công viên.",
+      "translation_en": "We enjoyed ourselves very much at the park yesterday."
+    },
+    {
+      "id": "en_a2_reflexive_c3",
+      "grammar_point_id": "en_a2_reflexive_pronouns",
+      "min_vocab_level": "A2",
+      "sentence": "Be careful with that sharp knife or you might hurt yourself.",
+      "translation_vi": "Hãy cẩn thận với con dao sắc đó nếu không bạn có thể tự làm mình bị thương.",
+      "translation_en": "Be careful with that sharp knife or you might hurt yourself."
+    },
+    {
+      "id": "en_a2_reflexive_c4",
+      "grammar_point_id": "en_a2_reflexive_pronouns",
+      "min_vocab_level": "A2",
+      "sentence": "They built the wooden bookshelf all by themselves.",
+      "translation_vi": "Họ đã hoàn toàn tự mình đóng chiếc giá sách bằng gỗ đó.",
+      "translation_en": "They built the wooden bookshelf all by themselves."
+    },
+    {
+      "id": "en_a2_reflexive_c5",
+      "grammar_point_id": "en_a2_reflexive_pronouns",
+      "min_vocab_level": "A2",
+      "sentence": "She reminded herself to check the train schedule before leaving.",
+      "translation_vi": "Cô ấy tự nhắc mình kiểm tra lịch tàu trước khi rời đi.",
+      "translation_en": "She reminded herself to check the train schedule before leaving."
+    },
+    {
+      "id": "en_a2_rel_clause_c1",
+      "grammar_point_id": "en_a2_basic_relative_clauses",
+      "min_vocab_level": "A1",
+      "sentence": "That is the teacher who helps us with pronunciation.",
+      "translation_vi": "Đó là giáo viên người giúp chúng tôi luyện phát âm.",
+      "translation_en": "That is the teacher who helps us with pronunciation."
+    },
+    {
+      "id": "en_a2_rel_clause_c2",
+      "grammar_point_id": "en_a2_basic_relative_clauses",
+      "min_vocab_level": "A1",
+      "sentence": "I bought a coat which keeps me warm in winter.",
+      "translation_vi": "Tôi đã mua một chiếc áo khoác giúp giữ ấm cho tôi vào mùa đông.",
+      "translation_en": "I bought a coat which keeps me warm in winter."
+    },
+    {
+      "id": "en_a2_rel_clause_c3",
+      "grammar_point_id": "en_a2_basic_relative_clauses",
+      "min_vocab_level": "A2",
+      "sentence": "The train that leaves at 8:15 AM stops at the main station.",
+      "translation_vi": "Chuyến tàu khởi hành lúc 8 giờ 15 sáng có dừng ở nhà ga chính.",
+      "translation_en": "The train that leaves at 8:15 AM stops at the main station."
+    },
+    {
+      "id": "en_a2_rel_clause_c4",
+      "grammar_point_id": "en_a2_basic_relative_clauses",
+      "min_vocab_level": "A2",
+      "sentence": "She has a neighbor who grows fresh herbs on the balcony.",
+      "translation_vi": "Cô ấy có một người hàng xóm trồng rau thơm tươi trên ban công.",
+      "translation_en": "She has a neighbor who grows fresh herbs on the balcony."
+    },
+    {
+      "id": "en_a2_rel_clause_c5",
+      "grammar_point_id": "en_a2_basic_relative_clauses",
+      "min_vocab_level": "A2",
+      "sentence": "We visited a small bookstore which sells rare travel guides.",
+      "translation_vi": "Chúng tôi đã ghé một hiệu sách nhỏ bán những cuốn cẩm nang du lịch hiếm.",
+      "translation_en": "We visited a small bookstore which sells rare travel guides."
+    },
+    {
+      "id": "en_a2_zero_cond_c1",
+      "grammar_point_id": "en_a2_zero_conditional",
+      "min_vocab_level": "A1",
+      "sentence": "If you mix blue and yellow, you get green.",
+      "translation_vi": "Nếu bạn pha màu xanh dương và màu vàng, bạn sẽ có màu xanh lá.",
+      "translation_en": "If you mix blue and yellow, you get green."
+    },
+    {
+      "id": "en_a2_zero_cond_c2",
+      "grammar_point_id": "en_a2_zero_conditional",
+      "min_vocab_level": "A1",
+      "sentence": "When the sun sets, the park gets quiet.",
+      "translation_vi": "Khi mặt trời lặn, công viên trở nên yên tĩnh.",
+      "translation_en": "When the sun sets, the park gets quiet."
+    },
+    {
+      "id": "en_a2_zero_cond_c3",
+      "grammar_point_id": "en_a2_zero_conditional",
+      "min_vocab_level": "A2",
+      "sentence": "If you press this silver button, the ticket prints automatically.",
+      "translation_vi": "Nếu bạn nhấn nút màu bạc này, vé sẽ tự động in ra.",
+      "translation_en": "If you press this silver button, the ticket prints automatically."
+    },
+    {
+      "id": "en_a2_zero_cond_c4",
+      "grammar_point_id": "en_a2_zero_conditional",
+      "min_vocab_level": "A2",
+      "sentence": "Ice melts quickly if you leave it in a warm room.",
+      "translation_vi": "Đá tan nhanh nếu bạn để nó trong một căn phòng ấm.",
+      "translation_en": "Ice melts quickly if you leave it in a warm room."
+    },
+    {
+      "id": "en_a2_zero_cond_c5",
+      "grammar_point_id": "en_a2_zero_conditional",
+      "min_vocab_level": "A2",
+      "sentence": "When students review regularly, they remember new words much longer.",
+      "translation_vi": "Khi học sinh ôn tập đều đặn, các em nhớ từ mới lâu hơn nhiều.",
+      "translation_en": "When students review regularly, they remember new words much longer."
+    },
+    {
+      "id": "en_a2_prep_move_c1",
+      "grammar_point_id": "en_a2_prepositions_of_movement",
+      "min_vocab_level": "A1",
+      "sentence": "The cat jumped onto the warm wooden table.",
+      "translation_vi": "Con mèo đã nhảy lên chiếc bàn gỗ ấm áp.",
+      "translation_en": "The cat jumped onto the warm wooden table."
+    },
+    {
+      "id": "en_a2_prep_move_c2",
+      "grammar_point_id": "en_a2_prepositions_of_movement",
+      "min_vocab_level": "A1",
+      "sentence": "We walked out of the station and turned left.",
+      "translation_vi": "Chúng tôi bước ra khỏi nhà ga và rẽ trái.",
+      "translation_en": "We walked out of the station and turned left."
+    },
+    {
+      "id": "en_a2_prep_move_c3",
+      "grammar_point_id": "en_a2_prepositions_of_movement",
+      "min_vocab_level": "A2",
+      "sentence": "They cycled along the quiet river towards the old bridge.",
+      "translation_vi": "Họ đạp xe dọc theo dòng sông yên tĩnh hướng về phía cây cầu cũ.",
+      "translation_en": "They cycled along the quiet river towards the old bridge."
+    },
+    {
+      "id": "en_a2_prep_move_c4",
+      "grammar_point_id": "en_a2_prepositions_of_movement",
+      "min_vocab_level": "A2",
+      "sentence": "He ran across the square to catch the departing bus.",
+      "translation_vi": "Anh ấy chạy băng qua quảng trường để kịp chuyến xe buýt sắp rời bến.",
+      "translation_en": "He ran across the square to catch the departing bus."
+    },
+    {
+      "id": "en_a2_prep_move_c5",
+      "grammar_point_id": "en_a2_prepositions_of_movement",
+      "min_vocab_level": "A2",
+      "sentence": "Sunlight came through the tall windows of the museum.",
+      "translation_vi": "Ánh nắng mặt trời chiếu xuyên qua những khung cửa sổ cao của bảo tàng.",
+      "translation_en": "Sunlight came through the tall windows of the museum."
+    },
+    {
+      "id": "en_a2_phrasal_c1",
+      "grammar_point_id": "en_a2_basic_phrasal_verbs",
+      "min_vocab_level": "A1",
+      "sentence": "Please put on your warm coat before going outside.",
+      "translation_vi": "Hãy mặc áo khoác ấm vào trước khi đi ra ngoài nhé.",
+      "translation_en": "Please put on your warm coat before going outside."
+    },
+    {
+      "id": "en_a2_phrasal_c2",
+      "grammar_point_id": "en_a2_basic_phrasal_verbs",
+      "min_vocab_level": "A1",
+      "sentence": "He turned on the desk lamp to read his book.",
+      "translation_vi": "Anh ấy đã bật đèn bàn lên để đọc sách.",
+      "translation_en": "He turned on the desk lamp to read his book."
+    },
+    {
+      "id": "en_a2_phrasal_c3",
+      "grammar_point_id": "en_a2_basic_phrasal_verbs",
+      "min_vocab_level": "A2",
+      "sentence": "Remember to take off your shoes at the entrance of the house.",
+      "translation_vi": "Hãy nhớ cởi giày ở lối vào nhà nhé.",
+      "translation_en": "Remember to take off your shoes at the entrance of the house."
+    },
+    {
+      "id": "en_a2_phrasal_c4",
+      "grammar_point_id": "en_a2_basic_phrasal_verbs",
+      "min_vocab_level": "A2",
+      "sentence": "Could you look up this unfamiliar word in the dictionary?",
+      "translation_vi": "Bạn có thể tra từ mới này trong từ điển giúp tôi được không?",
+      "translation_en": "Could you look up this unfamiliar word in the dictionary?"
+    },
+    {
+      "id": "en_a2_phrasal_c5",
+      "grammar_point_id": "en_a2_basic_phrasal_verbs",
+      "min_vocab_level": "A2",
+      "sentence": "We will pick up our train tickets at the counter tomorrow.",
+      "translation_vi": "Ngày mai chúng tôi sẽ lấy vé tàu ở quầy giao dịch.",
+      "translation_en": "We will pick up our train tickets at the counter tomorrow."
+    },
+    {
+      "id": "en_a2_qtag_c1",
+      "grammar_point_id": "en_a2_question_tags",
+      "min_vocab_level": "A1",
+      "sentence": "The weather is warm today, isn't it?",
+      "translation_vi": "Hôm nay thời tiết ấm áp, phải không?",
+      "translation_en": "The weather is warm today, isn't it?"
+    },
+    {
+      "id": "en_a2_qtag_c2",
+      "grammar_point_id": "en_a2_question_tags",
+      "min_vocab_level": "A1",
+      "sentence": "She lives near the university, doesn't she?",
+      "translation_vi": "Cô ấy sống gần trường đại học, đúng không?",
+      "translation_en": "She lives near the university, doesn't she?"
+    },
+    {
+      "id": "en_a2_qtag_c3",
+      "grammar_point_id": "en_a2_question_tags",
+      "min_vocab_level": "A2",
+      "sentence": "You have visited the new library, haven't you?",
+      "translation_vi": "Bạn đã ghé thăm thư viện mới rồi, đúng không?",
+      "translation_en": "You have visited the new library, haven't you?"
+    },
+    {
+      "id": "en_a2_qtag_c4",
+      "grammar_point_id": "en_a2_question_tags",
+      "min_vocab_level": "A2",
+      "sentence": "He cannot drive a bus yet, can he?",
+      "translation_vi": "Anh ấy vẫn chưa thể lái xe buýt, đúng không?",
+      "translation_en": "He cannot drive a bus yet, can he?"
+    },
+    {
+      "id": "en_a2_qtag_c5",
+      "grammar_point_id": "en_a2_question_tags",
+      "min_vocab_level": "A2",
+      "sentence": "We are on the right platform for Kyoto, aren't we?",
+      "translation_vi": "Chúng ta đang đứng đúng sân ga đi Kyoto, phải không?",
+      "translation_en": "We are on the right platform for Kyoto, aren't we?"
+    },
+    {
+      "id": "en_a2_both_either_c1",
+      "grammar_point_id": "en_a2_both_either_neither",
+      "min_vocab_level": "A1",
+      "sentence": "Both cafes near the park serve fresh bread.",
+      "translation_vi": "Cả hai quán cà phê gần công viên đều bán bánh mì tươi.",
+      "translation_en": "Both cafes near the park serve fresh bread."
+    },
+    {
+      "id": "en_a2_both_either_c2",
+      "grammar_point_id": "en_a2_both_either_neither",
+      "min_vocab_level": "A1",
+      "sentence": "We can meet on either Saturday or Sunday.",
+      "translation_vi": "Chúng ta có thể gặp nhau vào thứ Bảy hoặc Chủ nhật.",
+      "translation_en": "We can meet on either Saturday or Sunday."
+    },
+    {
+      "id": "en_a2_both_either_c3",
+      "grammar_point_id": "en_a2_both_either_neither",
+      "min_vocab_level": "A2",
+      "sentence": "Neither train stops at the small village station.",
+      "translation_vi": "Cả hai chuyến tàu đều không dừng ở nhà ga ngôi làng nhỏ.",
+      "translation_en": "Neither train stops at the small village station."
+    },
+    {
+      "id": "en_a2_both_either_c4",
+      "grammar_point_id": "en_a2_both_either_neither",
+      "min_vocab_level": "A2",
+      "sentence": "Both of my older brothers study engineering at university.",
+      "translation_vi": "Cả hai người anh trai của tôi đều học ngành kỹ thuật ở đại học.",
+      "translation_en": "Both of my older brothers study engineering at university."
+    },
+    {
+      "id": "en_a2_both_either_c5",
+      "grammar_point_id": "en_a2_both_either_neither",
+      "min_vocab_level": "A2",
+      "sentence": "Neither jacket fits inside my small travel backpack.",
+      "translation_vi": "Cả hai chiếc áo khoác đều không nhét vừa vào chiếc ba lô du lịch nhỏ của tôi.",
+      "translation_en": "Neither jacket fits inside my small travel backpack."
+    },
+    {
+      "id": "en_a2_time_clause_c1",
+      "grammar_point_id": "en_a2_time_clauses",
+      "min_vocab_level": "A1",
+      "sentence": "She drinks a cup of warm tea before she starts studying.",
+      "translation_vi": "Cô ấy uống một tách trà ấm trước khi bắt đầu học bài.",
+      "translation_en": "She drinks a cup of warm tea before she starts studying."
+    },
+    {
+      "id": "en_a2_time_clause_c2",
+      "grammar_point_id": "en_a2_time_clauses",
+      "min_vocab_level": "A1",
+      "sentence": "Call me when you get home safely tonight.",
+      "translation_vi": "Hãy gọi cho tôi khi tối nay bạn về nhà an toàn nhé.",
+      "translation_en": "Call me when you get home safely tonight."
+    },
+    {
+      "id": "en_a2_time_clause_c3",
+      "grammar_point_id": "en_a2_time_clauses",
+      "min_vocab_level": "A2",
+      "sentence": "While the noodles were cooking, he chopped fresh green onions.",
+      "translation_vi": "Trong lúc mì đang được nấu, anh ấy đã thái hành lá tươi.",
+      "translation_en": "While the noodles were cooking, he chopped fresh green onions."
+    },
+    {
+      "id": "en_a2_time_clause_c4",
+      "grammar_point_id": "en_a2_time_clauses",
+      "min_vocab_level": "A2",
+      "sentence": "We will check into the hotel as soon as we reach the city.",
+      "translation_vi": "Chúng tôi sẽ nhận phòng khách sạn ngay khi đặt chân tới thành phố.",
+      "translation_en": "We will check into the hotel as soon as we reach the city."
+    },
+    {
+      "id": "en_a2_time_clause_c5",
+      "grammar_point_id": "en_a2_time_clauses",
+      "min_vocab_level": "A2",
+      "sentence": "After the rain stopped, bright sunlight filled the quiet street.",
+      "translation_vi": "Sau khi cơn mưa tạnh, ánh nắng rực rỡ tràn ngập con phố yên tĩnh.",
+      "translation_en": "After the rain stopped, bright sunlight filled the quiet street."
+    }
+  ]
+}

@@ -49,10 +49,12 @@ public class OfflineSentenceGeneratorDatasetLoader {
     public static final String DEFAULT_JA_TEMPLATES_RESOURCE = "/generator/ja_templates.json";
     public static final String DEFAULT_JA_TEMPLATES_N4_RESOURCE = "/generator/ja_templates_n4.json";
     public static final String DEFAULT_JA_TEMPLATES_N3_RESOURCE = "/generator/ja_templates_n3.json";
+    public static final String DEFAULT_JA_FIXED_N2_RESOURCE = "/generator/ja_fixed_n2.json";
     public static final List<String> DEFAULT_JA_TEMPLATE_RESOURCES = List.of(
             DEFAULT_JA_TEMPLATES_RESOURCE,
             DEFAULT_JA_TEMPLATES_N4_RESOURCE,
-            DEFAULT_JA_TEMPLATES_N3_RESOURCE
+            DEFAULT_JA_TEMPLATES_N3_RESOURCE,
+            DEFAULT_JA_FIXED_N2_RESOURCE
     );
     public static final String DEFAULT_JA_BLOCKLIST_RESOURCE = "/generator/ja_blocklist.json";
 

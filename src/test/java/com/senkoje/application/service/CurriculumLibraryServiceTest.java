@@ -85,7 +85,7 @@ class CurriculumLibraryServiceTest {
         assertEquals(75, jaCounts.get("N4"));
         assertEquals(100, jaCounts.get("N3"));
         assertEquals(100, jaCounts.get("N2"));
-        assertEquals(10, jaCounts.get("N1"));
+        assertEquals(100, jaCounts.get("N1"));
 
         java.util.Map<String, Integer> enCounts = curriculumService.countGrammarPointsByLevel(TargetLanguage.EN);
         assertEquals(List.of("A1", "A2", "B1", "B2", "C1", "C2"), List.copyOf(enCounts.keySet()));
@@ -93,8 +93,8 @@ class CurriculumLibraryServiceTest {
         assertEquals(30, enCounts.get("A2"));
         assertEquals(32, enCounts.get("B1"));
         assertEquals(32, enCounts.get("B2"));
-        assertEquals(8, enCounts.get("C1"));
-        assertEquals(8, enCounts.get("C2"));
+        assertEquals(28, enCounts.get("C1"));
+        assertEquals(20, enCounts.get("C2"));
     }
 
     @Test

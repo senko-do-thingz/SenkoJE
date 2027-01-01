@@ -5,6 +5,7 @@ import com.senkoje.domain.generator.GenerationResult;
 import com.senkoje.domain.generator.SentenceGenerator;
 import com.senkoje.domain.generator.SentenceToken;
 import com.senkoje.domain.model.ProficiencyLevel;
+import com.senkoje.domain.model.TargetLanguage;
 import com.senkoje.infrastructure.generator.OfflineSentenceGeneratorDatasetLoader;
 import com.senkoje.infrastructure.nlp.FuriganaSegment;
 import com.senkoje.infrastructure.nlp.FuriganaSegmentBuilder;
@@ -14,6 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 import java.util.SplittableRandom;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.random.RandomGenerator;
@@ -94,6 +96,22 @@ public class SentenceGeneratorService {
             return getOrLoadJaGenerator().hasSupport(trimmed);
         }
         return getOrLoadJaGenerator().hasSupport(trimmed) || getOrLoadEnGenerator().hasSupport(trimmed);
+    }
+
+    /**
+     * Truy vấn tập hợp bất biến toàn bộ mã điểm ngữ pháp được bộ sinh câu hỗ trợ cho một ngôn ngữ đích.
+     *
+     * @param language ngôn ngữ đích ({@link TargetLanguage#JA} hoặc {@link TargetLanguage#EN})
+     * @return tập bất biến các mã điểm ngữ pháp có hỗ trợ sinh câu
+     */
+    public Set<String> supportedGrammarPointIds(TargetLanguage language) {
+        if (language == null) {
+            return Set.of();
+        }
+        return switch (language) {
+            case JA -> getOrLoadJaGenerator().supportedGrammarPointIds();
+            case EN -> getOrLoadEnGenerator().supportedGrammarPointIds();
+        };
     }
 
     /**

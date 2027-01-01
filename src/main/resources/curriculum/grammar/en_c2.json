@@ -28,6 +28,12 @@
           "reading": "",
           "meaning_vi": "Đứng ngay lối vào kho lưu trữ là vị giám tuyển trưởng.",
           "meaning_en": "Standing at the entrance of the archive was the chief curator."
+        },
+        {
+          "sentence": "At the heart of the dispute sat two incompatible interpretations of the charter.",
+          "reading": "",
+          "meaning_vi": "Nằm ngay tâm điểm cuộc tranh chấp là hai cách diễn giải không thể dung hòa về bản hiến chương.",
+          "meaning_en": "At the heart of the dispute sat two incompatible interpretations of the charter."
         }
       ]
     },
@@ -55,6 +61,12 @@
           "reading": "",
           "meaning_vi": "Dù tôi rất ngưỡng mộ lối viết cô đọng, sự rõ ràng vẫn luôn phải đặt lên hàng đầu.",
           "meaning_en": "Much as I admire concise prose, clarity must always come first."
+        },
+        {
+          "sentence": "Seasoned diplomat though she was, the unexpected walkout caught her off guard.",
+          "reading": "",
+          "meaning_vi": "Dù là nhà ngoại giao dày dạn kinh nghiệm, cuộc bỏ họp đột ngột ấy vẫn khiến bà bất ngờ.",
+          "meaning_en": "Seasoned diplomat though she was, the unexpected walkout caught her off guard."
         }
       ]
     },
@@ -82,6 +94,12 @@
           "reading": "",
           "meaning_vi": "Giọng nói vững vàng bất chấp áp lực, cô ấy trình bày phần lập luận kết thúc.",
           "meaning_en": "Her voice steady despite the pressure, she delivered the closing argument."
+        },
+        {
+          "sentence": "Weather permitting, the astronomical observatory will open its dome to visitors tonight.",
+          "reading": "",
+          "meaning_vi": "Nếu thời tiết cho phép, đài thiên văn sẽ mở mái vòm đón khách tham quan tối nay.",
+          "meaning_en": "Weather permitting, the astronomical observatory will open its dome to visitors tonight."
         }
       ]
     },
@@ -109,6 +127,12 @@
           "reading": "",
           "meaning_vi": "Nếu không nhờ sự rà soát tỉ mỉ của cô ấy, lỗi mã hóa tinh vi đó đã bị phát hành.",
           "meaning_en": "Had it not been for her meticulous review, the subtle encoding bug would have shipped."
+        },
+        {
+          "sentence": "Were it not for the municipal endowment, the chamber orchestra could not tour rural schools.",
+          "reading": "",
+          "meaning_vi": "Nếu không có quỹ tài trợ thành phố, dàn nhạc thính phòng đã không thể đi biểu diễn ở các trường vùng quê.",
+          "meaning_en": "Were it not for the municipal endowment, the chamber orchestra could not tour rural schools."
         }
       ]
     },
@@ -136,6 +160,12 @@
           "reading": "",
           "meaning_vi": "Cách tiếp cận này có thể nói là thiết kế bền bỉ nhất cho các công cụ desktop ngoại tuyến.",
           "meaning_en": "This approach is arguably the most resilient design for offline desktop tools."
+        },
+        {
+          "sentence": "The policy was ostensibly intended to streamline approvals, though in practice it lengthened delays.",
+          "reading": "",
+          "meaning_vi": "Chính sách bề ngoài nhằm tinh giản khâu phê duyệt, dù trên thực tế lại kéo dài thêm thời gian chờ đợi.",
+          "meaning_en": "The policy was ostensibly intended to streamline approvals, though in practice it lengthened delays."
         }
       ]
     },
@@ -163,6 +193,12 @@
           "reading": "",
           "meaning_vi": "Cô ấy vừa dứt lời thì cả khán phòng đã vỗ tay vang dội.",
           "meaning_en": "Scarcely had she finished speaking when the audience broke into applause."
+        },
+        {
+          "sentence": "Hardly had the ferry cleared the breakwater when thick fog rolled across the strait.",
+          "reading": "",
+          "meaning_vi": "Chuyến phà vừa rời khỏi đê chắn sóng thì làn sương mù dày đặc đã tràn qua eo biển.",
+          "meaning_en": "Hardly had the ferry cleared the breakwater when thick fog rolled across the strait."
         }
       ]
     },
@@ -190,6 +226,12 @@
           "reading": "",
           "meaning_vi": "Chỉ cần nói rằng độ tin cậy ngoại tuyến vẫn luôn là ưu tiên hàng đầu của chúng tôi.",
           "meaning_en": "Suffice it to say that offline reliability remains our top priority."
+        },
+        {
+          "sentence": "Far be it from me to question the committee's diligence, yet the timeline looks overly ambitious.",
+          "reading": "",
+          "meaning_vi": "Tôi đâu dám nghi ngờ sự tận tâm của ủy ban, nhưng tiến độ này trông có vẻ quá tham vọng.",
+          "meaning_en": "Far be it from me to question the committee's diligence, yet the timeline looks overly ambitious."
         }
       ]
     },
@@ -217,6 +259,408 @@
           "reading": "",
           "meaning_vi": "Tôi muốn bạn xem lại phần lý thuyết ngữ pháp trước khi làm bài thi thử hơn.",
           "meaning_en": "I would rather you reviewed the grammar notes before taking the mock test."
+        },
+        {
+          "sentence": "She would rather they had disclosed the formatting limitations before the launch.",
+          "reading": "",
+          "meaning_vi": "Cô ấy ước giá mà họ đã công bố các giới hạn định dạng trước ngày ra mắt.",
+          "meaning_en": "She would rather they had disclosed the formatting limitations before the launch."
+        }
+      ]
+    },
+    {
+      "id": "en_c2_emphatic_fronting_object",
+      "language": "EN",
+      "level": "C2",
+      "title": "Object & Complement Fronting for Rhetorical Contrast",
+      "pattern": "Object / Complement + S + V (không đảo ngữ chủ-vị trừ khi có từ phủ định)",
+      "summary_vi": "Đưa tân ngữ hoặc bổ ngữ lên đầu câu để tạo tương phản sắc nét và nhấn mạnh tu từ",
+      "summary_en": "Fronts an object or complement without inversion to create sharp rhetorical contrast",
+      "explanation_vi": "Đặt tân ngữ trực tiếp hoặc tính từ bổ ngữ lên vị trí đầu câu giúp kết nối tức thì với ý vừa nêu và làm bật lên sự đối lập mạnh mẽ trong văn phong hùng biện hoặc văn chương.",
+      "explanation_en": "Placing a direct object or subject complement at the front of a clause links directly to prior context and heightens contrast in literary or rhetorical discourse.",
+      "usage_notes_vi": "Không đảo trợ động từ khi thành phần đưa lên đầu không mang nghĩa phủ định hay giới hạn.",
+      "usage_notes_en": "Do not invert the subject and auxiliary unless the fronted phrase is negative or restrictive.",
+      "examples": [
+        {
+          "sentence": "Technical brilliance we never doubted; it was his patience with beginners that surprised us.",
+          "reading": "",
+          "meaning_vi": "Tài năng kỹ thuật của anh ấy thì chúng tôi chưa từng nghi ngờ; chính sự kiên nhẫn với người mới mới làm ta bất ngờ.",
+          "meaning_en": "Technical brilliance we never doubted; it was his patience with beginners that surprised us."
+        },
+        {
+          "sentence": "That particular concession the union could accept, though the pension clause remained non-negotiable.",
+          "reading": "",
+          "meaning_vi": "Nhượng bộ cụ thể đó công đoàn có thể chấp thuận, nhưng điều khoản hưu trí vẫn không thể thương lượng.",
+          "meaning_en": "That particular concession the union could accept, though the pension clause remained non-negotiable."
+        },
+        {
+          "sentence": "Tedious it may look from afar, yet manuscript restoration demands extraordinary artistry.",
+          "reading": "",
+          "meaning_vi": "Nhìn từ xa có vẻ tẻ nhạt, nhưng việc phục chế bản thảo đòi hỏi tay nghề nghệ thuật phi thường.",
+          "meaning_en": "Tedious it may look from afar, yet manuscript restoration demands extraordinary artistry."
+        }
+      ]
+    },
+    {
+      "id": "en_c2_comparative_correlative_the_more",
+      "language": "EN",
+      "level": "C2",
+      "title": "Emphatic 'All the more ... for' & 'None the less ... for'",
+      "pattern": "all the + Comparative + (for N / because ...) | none the + Comparative + (for N)",
+      "summary_vi": "Càng ~ hơn nữa chính nhờ ~ / Chẳng hề kém ~ chút nào dù ~",
+      "summary_en": "Expresses heightened degree ('all the more ... for') or undiminished quality ('none the less ... for')",
+      "explanation_vi": "Cấu trúc 'all the + so sánh hơn + for' nhấn mạnh phẩm chất càng tăng thêm chính vì một nguyên nhân cụ thể; ngược lại 'none the + so sánh hơn + for' khẳng định sự việc không hề suy giảm dù gặp trở ngại.",
+      "explanation_en": "'All the + comparative + for' emphasizes that a quality is heightened specifically because of a factor; 'none the + comparative + for' stresses that it remains undiminished despite a factor.",
+      "usage_notes_vi": "Rất hay đi với các cụm cố định: all the better for, all the wiser for, none the worse for.",
+      "usage_notes_en": "Frequently appears in idioms such as all the better for, all the wiser for, and none the worse for.",
+      "examples": [
+        {
+          "sentence": "The monograph is all the more compelling for drawing on previously untranslated diaries.",
+          "reading": "",
+          "meaning_vi": "Chuyên khảo càng trở nên thuyết phục hơn nữa nhờ khai thác những cuốn nhật ký trước đây chưa từng được dịch.",
+          "meaning_en": "The monograph is all the more compelling for drawing on previously untranslated diaries."
+        },
+        {
+          "sentence": "After surviving the winter crossing, the wooden vessel emerged none the worse for wear.",
+          "reading": "",
+          "meaning_vi": "Sau khi vượt qua chuyến hải trình mùa đông, con tàu gỗ vẫn nguyên vẹn chẳng hề hư hại gì.",
+          "meaning_en": "After surviving the winter crossing, the wooden vessel emerged none the worse for wear."
+        },
+        {
+          "sentence": "Her victory felt all the sweeter for having come after three narrow defeats.",
+          "reading": "",
+          "meaning_vi": "Chiến thắng của cô càng thêm ngọt ngào vì đến ngay sau ba lần thua sát nút.",
+          "meaning_en": "Her victory felt all the sweeter for having come after three narrow defeats."
+        }
+      ]
+    },
+    {
+      "id": "en_c2_given_that_seeing_as_granted",
+      "language": "EN",
+      "level": "C2",
+      "title": "Stipulative & Concessive Participles ('granted that / barring / pending')",
+      "pattern": "Granted (that) ..., ... | Given that ..., ... | Barring / Pending + N, ...",
+      "summary_vi": "Đặt tiền đề, thừa nhận giả thiết hoặc loại trừ ngoại lệ gọn gàng bằng phân từ chuyên dụng",
+      "summary_en": "Sets premises, concedes points, or excludes exceptions concisely via participial linkers",
+      "explanation_vi": "Các phân từ đóng vai trò liên từ/giới từ như granted that (thừa nhận rằng), barring (trừ phi có trở ngại), pending (trong lúc chờ) giúp nén điều kiện và tiền đề pháp lý/học thuật cực kỳ súc tích.",
+      "explanation_en": "Participial linkers such as granted that, barring, and pending concisely state concessions, exceptions, or interim conditions in analytical and legal prose.",
+      "usage_notes_vi": "'Barring' và 'pending' đi trực tiếp với cụm danh từ; 'granted (that)' và 'given that' đi với mệnh đề hoàn chỉnh.",
+      "usage_notes_en": "'Barring' and 'pending' take noun phrases directly; 'granted (that)' and 'given that' introduce finite clauses.",
+      "examples": [
+        {
+          "sentence": "Barring any last-minute airspace closures, the relief shipment will touch down before dawn.",
+          "reading": "",
+          "meaning_vi": "Trừ khi có lệnh đóng cửa không phận vào phút chót, chuyến hàng cứu trợ sẽ hạ cánh trước bình minh.",
+          "meaning_en": "Barring any last-minute airspace closures, the relief shipment will touch down before dawn."
+        },
+        {
+          "sentence": "Granted that the survey sample is small, its directional consistency still merits closer study.",
+          "reading": "",
+          "meaning_vi": "Thừa nhận rằng mẫu khảo sát còn nhỏ, nhưng tính nhất quán về xu hướng của nó vẫn đáng để nghiên cứu sâu hơn.",
+          "meaning_en": "Granted that the survey sample is small, its directional consistency still merits closer study."
+        },
+        {
+          "sentence": "Pending final clearance from the heritage board, restoration work remains confined to the exterior.",
+          "reading": "",
+          "meaning_vi": "Trong lúc chờ phê duyệt cuối cùng từ hội đồng di sản, công tác phục chế vẫn chỉ giới hạn ở phần ngoại thất.",
+          "meaning_en": "Pending final clearance from the heritage board, restoration work remains confined to the exterior."
+        }
+      ]
+    },
+    {
+      "id": "en_c2_in_that_and_inasmuch_as",
+      "language": "EN",
+      "level": "C2",
+      "title": "Precision Qualification Clauses ('in that / inasmuch as / insofar as')",
+      "pattern": "Clause + in that / inasmuch as / insofar as + Clause",
+      "summary_vi": "Giới hạn và làm rõ chính xác khía cạnh hay phạm vi mà một nhận định đúng",
+      "summary_en": "Qualifies and pinpoints the exact respect or extent to which a statement holds true",
+      "explanation_vi": "'In that' giải thích chính xác ở khía cạnh nào điều vừa nói là đúng; 'inasmuch as' nêu nguyên nhân/chừng mực tương ứng; 'insofar as' giới hạn phạm vi đúng của lập luận.",
+      "explanation_en": "'In that' specifies the exact respect in which a claim is true; 'inasmuch as' denotes causal degree; 'insofar as' delimits the extent of validity.",
+      "usage_notes_vi": "Đây là ba liên từ then chốt tạo sự chặt chẽ cho lập luận học thuật và phân tích chính sách bậc C2.",
+      "usage_notes_en": "These three conjunctions are hallmarks of tight, accurately qualified C2 academic and policy writing.",
+      "examples": [
+        {
+          "sentence": "The two editions differ chiefly in that the later volume restores three excised chapters.",
+          "reading": "",
+          "meaning_vi": "Hai ấn bản khác nhau chủ yếu ở chỗ tập xuất bản sau khôi phục ba chương từng bị lược bỏ.",
+          "meaning_en": "The two editions differ chiefly in that the later volume restores three excised chapters."
+        },
+        {
+          "sentence": "The metric is useful only insofar as it reflects genuine long-term recall rather than cramming.",
+          "reading": "",
+          "meaning_vi": "Chỉ số này chỉ hữu ích chừng nào nó phản ánh khả năng nhớ dài hạn thực sự chứ không phải học nhồi nhét.",
+          "meaning_en": "The metric is useful only insofar as it reflects genuine long-term recall rather than cramming."
+        },
+        {
+          "sentence": "Inasmuch as every region relies on the same watershed, conservation requires joint governance.",
+          "reading": "",
+          "meaning_vi": "Xét về mức độ mọi khu vực đều phụ thuộc cùng một lưu vực nước, công tác bảo tồn đòi hỏi sự quản trị chung.",
+          "meaning_en": "Inasmuch as every region relies on the same watershed, conservation requires joint governance."
+        }
+      ]
+    },
+    {
+      "id": "en_c2_what_with_causality",
+      "language": "EN",
+      "level": "C2",
+      "title": "Cumulative Causality ('What with X and Y')",
+      "pattern": "What with + N/V-ing + and + N/V-ing, S + V",
+      "summary_vi": "Liệt kê chuỗi nguyên nhân cộng dồn dẫn đến tình trạng mệt mỏi hay kết quả hiện tại",
+      "summary_en": "Stacks multiple contributing reasons to explain a resulting state or outcome",
+      "explanation_vi": "Cấu trúc 'What with X and Y' dùng để liệt kê vài yếu tố xảy ra dồn dập cùng lúc nhằm giải thích một hệ quả (thường mang sắc thái cảm thán nhẹ, tự nhiên và giàu hình ảnh).",
+      "explanation_en": "'What with X and Y' lists several converging causes to account for a consequence, often carrying an idiomatic, expressive tone.",
+      "usage_notes_vi": "Theo sau 'What with' luôn là cụm danh từ hoặc danh động từ (V-ing), không dùng mệnh đề đầy đủ.",
+      "usage_notes_en": "Always follow 'What with' with noun phrases or gerunds rather than finite clauses.",
+      "examples": [
+        {
+          "sentence": "What with the rail strike and the torrential downpour, half the delegates arrived two hours late.",
+          "reading": "",
+          "meaning_vi": "Nào là cuộc đình công đường sắt cộng thêm trận mưa như trút, một nửa số đại biểu đến muộn tận hai tiếng.",
+          "meaning_en": "What with the rail strike and the torrential downpour, half the delegates arrived two hours late."
+        },
+        {
+          "sentence": "What with renovating the studio and preparing for the autumn biennial, she barely slept all month.",
+          "reading": "",
+          "meaning_vi": "Nào là tu sửa xưởng vẽ lại thêm chuẩn bị cho triển lãm lưỡng niên mùa thu, cô ấy gần như mất ngủ cả tháng.",
+          "meaning_en": "What with renovating the studio and preparing for the autumn biennial, she barely slept all month."
+        },
+        {
+          "sentence": "What with rising timber costs and tighter zoning rules, small builders are scaling back projects.",
+          "reading": "",
+          "meaning_vi": "Vừa do giá gỗ tăng cao lại thêm quy định quy hoạch chặt hơn, các nhà thầu nhỏ đang thu hẹp dự án.",
+          "meaning_en": "What with rising timber costs and tighter zoning rules, small builders are scaling back projects."
+        }
+      ]
+    },
+    {
+      "id": "en_c2_let_alone_much_less",
+      "language": "EN",
+      "level": "C2",
+      "title": "Scalar Negation ('let alone / much less / still less')",
+      "pattern": "Negative Clause + , let alone / much less / still less + Phrase",
+      "summary_vi": "Phủ định theo thang bậc: ngay cả việc dễ hơn còn không nổi, huống chi việc khó hơn",
+      "summary_en": "Emphasizes that if a modest thing is impossible, an even greater one is completely out of reach",
+      "explanation_vi": "Sau một mệnh đề phủ định (hoặc chứa từ mang nghĩa phủ định như barely, reluctant, impossible), dùng let alone / much less / still less để bác bỏ hoàn toàn mức độ cao hơn nữa.",
+      "explanation_en": "Following a negative or quasi-negative clause (barely, reluctant, impossible), let alone, much less, and still less rule out an even more demanding case.",
+      "usage_notes_vi": "Bảo đảm tính song song ngữ pháp giữa thành phần trước và sau 'let alone' (danh từ đi với danh từ, động từ nguyên mẫu đi với động từ nguyên mẫu).",
+      "usage_notes_en": "Maintain grammatical parallelism between the items before and after 'let alone' (noun with noun, bare verb with bare verb).",
+      "examples": [
+        {
+          "sentence": "The archive lacked the staff to index the letters, let alone digitize all twelve thousand folios.",
+          "reading": "",
+          "meaning_vi": "Kho lưu trữ còn thiếu nhân sự để lập chỉ mục các bức thư, huống chi số hóa toàn bộ mười hai nghìn trang bản thảo.",
+          "meaning_en": "The archive lacked the staff to index the letters, let alone digitize all twelve thousand folios."
+        },
+        {
+          "sentence": "Few outsiders can follow the village's spoken dialect, much less decipher its archaic proverbs.",
+          "reading": "",
+          "meaning_vi": "Ít người ngoài hiểu nổi tiếng nói địa phương của ngôi làng, càng không thể giải mã những câu tục ngữ cổ ở đó.",
+          "meaning_en": "Few outsiders can follow the village's spoken dialect, much less decipher its archaic proverbs."
+        },
+        {
+          "sentence": "The frail wooden bridge could barely support a tractor, still less a fully loaded freight truck.",
+          "reading": "",
+          "meaning_vi": "Cây cầu gỗ yếu ớt còn chật vật mới chịu nổi một chiếc máy kéo, huống hồ xe tải chở hàng đầy tải.",
+          "meaning_en": "The frail wooden bridge could barely support a tractor, still less a fully loaded freight truck."
+        }
+      ]
+    },
+    {
+      "id": "en_c2_not_so_much_as",
+      "language": "EN",
+      "level": "C2",
+      "title": "Nuanced Contrast & Re-evaluation ('not so much X as Y')",
+      "pattern": "not so much + X + as + Y",
+      "summary_vi": "Điều chỉnh nhận định chính xác hơn: không hẳn là X mà đúng hơn là Y",
+      "summary_en": "Refines a description by shifting emphasis from a less accurate label (X) to a truer one (Y)",
+      "explanation_vi": "Cấu trúc 'not so much X as Y' giúp người nói không bác bỏ hoàn toàn X nhưng định vị lại bản chất thật sự nghiêng hẳn về Y, rất phổ biến trong phê bình và diễn ngôn trí thức.",
+      "explanation_en": "'Not so much X as Y' subtly re-frames an assessment, suggesting Y captures the true essence far better than X.",
+      "usage_notes_vi": "Hai thành phần X và Y phải đồng nhất về cấu trúc từ loại (hai cụm danh từ, hai tính từ hoặc hai cụm giới từ).",
+      "usage_notes_en": "Keep X and Y grammatically parallel (two noun phrases, two adjectives, or two prepositional phrases).",
+      "examples": [
+        {
+          "sentence": "His hesitation stemmed not so much from doubt as from a desire to verify every citation.",
+          "reading": "",
+          "meaning_vi": "Sự chần chừ của anh ấy không hẳn bắt nguồn từ hoài nghi mà đúng hơn là từ mong muốn kiểm chứng mọi trích dẫn.",
+          "meaning_en": "His hesitation stemmed not so much from doubt as from a desire to verify every citation."
+        },
+        {
+          "sentence": "The book is not so much a conventional biography as an intimate portrait of a vanishing craft.",
+          "reading": "",
+          "meaning_vi": "Cuốn sách không hẳn là một tiểu sử thông thường mà đúng hơn là bức chân dung gần gũi về một nghề thủ công đang mai một.",
+          "meaning_en": "The book is not so much a conventional biography as an intimate portrait of a vanishing craft."
+        },
+        {
+          "sentence": "Their disagreement was not so much ideological as methodological.",
+          "reading": "",
+          "meaning_vi": "Bất đồng giữa họ không hẳn nằm ở hệ tư tưởng mà nằm ở phương pháp luận.",
+          "meaning_en": "Their disagreement was not so much ideological as methodological."
+        }
+      ]
+    },
+    {
+      "id": "en_c2_may_well_might_as_well",
+      "language": "EN",
+      "level": "C2",
+      "title": "Epistemic & Pragmatic Modals ('may well / might just as well')",
+      "pattern": "S + may/might/could well + V | S + may/might (just) as well + V",
+      "summary_vi": "Phân biệt 'rất có khả năng là' (may well) và 'thôi thì làm luôn cho xong' (might as well)",
+      "summary_en": "Distinguishes strong likelihood ('may well') from pragmatic resignation or indifference ('might as well')",
+      "explanation_vi": "'May/might/could well + V' nâng mức độ khả năng lên rất cao (rất có thể sẽ...). Ngược lại, 'may/might (just) as well + V' gợi ý làm một việc vì không có lựa chọn nào tốt hơn hoặc tình thế đã vậy.",
+      "explanation_en": "'May/might/could well' signals strong probability, whereas 'may/might (just) as well' suggests taking an action because there is no better alternative.",
+      "usage_notes_vi": "Với quá khứ, dùng 'may well have + V3' cho suy đoán khả năng cao đã xảy ra.",
+      "usage_notes_en": "For past events, use 'may well have + V3' to express strong retrospective probability.",
+      "examples": [
+        {
+          "sentence": "This discovery may well reshape how linguists date early coastal trade loans.",
+          "reading": "",
+          "meaning_vi": "Phát hiện này rất có thể sẽ định hình lại cách các nhà ngôn ngữ học định niên đại từ vay mượn thương mại ven biển.",
+          "meaning_en": "This discovery may well reshape how linguists date early coastal trade loans."
+        },
+        {
+          "sentence": "Since the ferry is delayed by an hour, we might just as well walk down to the harbor museum.",
+          "reading": "",
+          "meaning_vi": "Vì chuyến phà bị trễ cả tiếng đồng hồ, thôi thì ta cứ tản bộ xuống bảo tàng bến cảng luôn vậy.",
+          "meaning_en": "Since the ferry is delayed by an hour, we might just as well walk down to the harbor museum."
+        },
+        {
+          "sentence": "The archive could well have preserved letters that historians assumed were lost in 1923.",
+          "reading": "",
+          "meaning_vi": "Kho lưu trữ rất có khả năng vẫn còn giữ những bức thư mà các nhà sử học tưởng đã thất lạc năm 1923.",
+          "meaning_en": "The archive could well have preserved letters that historians assumed were lost in 1923."
+        }
+      ]
+    },
+    {
+      "id": "en_c2_if_only_to_and_if_anything",
+      "language": "EN",
+      "level": "C2",
+      "title": "Metalinguistic & Parenthetical Conditionals ('if anything / if only to / if ever')",
+      "pattern": "..., if anything, ... | ..., if only to + V | if ever + Clause",
+      "summary_vi": "Điều chỉnh sắc thái lập luận tinh vi bằng cụm điều kiện chen giữa câu",
+      "summary_en": "Fine-tunes rhetorical stance with parenthetical conditional expressions",
+      "explanation_vi": "'If anything' dùng để chỉnh hướng nhận định sang chiều ngược lại nhẹ nhàng (nếu có gì khác thì ngược lại...); 'if only to' nêu mục đích tối thiểu nhưng đáng giá; 'if ever' nhấn mạnh sự hiếm hoi.",
+      "explanation_en": "'If anything' gently shifts a claim in the opposite direction; 'if only to' gives a minimal yet worthwhile purpose; 'if ever' stresses rarity.",
+      "usage_notes_vi": "Đặt dấu phẩy hai bên cụm 'if anything' khi chèn vào giữa mệnh đề.",
+      "usage_notes_en": "Set off parenthetical 'if anything' with commas when placed mid-clause.",
+      "examples": [
+        {
+          "sentence": "The revised interface did not confuse veteran users; if anything, it accelerated their daily workflow.",
+          "reading": "",
+          "meaning_vi": "Giao diện mới không hề làm rối người dùng kỳ cựu; ngược lại nếu có khác biệt thì nó còn tăng tốc quy trình hằng ngày của họ.",
+          "meaning_en": "The revised interface did not confuse veteran users; if anything, it accelerated their daily workflow."
+        },
+        {
+          "sentence": "You should attend the briefing, if only to clarify the handover dates with the engineering lead.",
+          "reading": "",
+          "meaning_vi": "Bạn nên dự buổi họp ngắn, dù chỉ là để chốt rõ ngày bàn giao với trưởng nhóm kỹ thuật.",
+          "meaning_en": "You should attend the briefing, if only to clarify the handover dates with the engineering lead."
+        },
+        {
+          "sentence": "Rarely, if ever, has a solo exhibition drawn such unanimous acclaim from rival critics.",
+          "reading": "",
+          "meaning_vi": "Hiếm khi nào, nếu không muốn nói là chưa từng, một triển lãm cá nhân lại nhận được sự tán dương đồng thuận đến vậy.",
+          "meaning_en": "Rarely, if ever, has a solo exhibition drawn such unanimous acclaim from rival critics."
+        }
+      ]
+    },
+    {
+      "id": "en_c2_should_it_happen_that_for_all",
+      "language": "EN",
+      "level": "C2",
+      "title": "Concessive Prepositions & Linkers ('for all / notwithstanding / albeit')",
+      "pattern": "For all + N, ... | Notwithstanding + N, ... | ..., albeit + Adj/Adv/Phrase",
+      "summary_vi": "Diễn đạt sự nhượng bộ tinh tế bậc cao bằng 'for all', 'notwithstanding' và 'albeit'",
+      "summary_en": "Expresses high-register concession using 'for all', 'notwithstanding', and 'albeit'",
+      "explanation_vi": "'For all + N' nhấn mạnh dù có nhiều phẩm chất/nỗ lực đến đâu vẫn không đổi được kết quả; 'notwithstanding' (mặc dù - trang trọng/pháp lý) có thể đứng trước hoặc sau danh từ; 'albeit' bổ sung hạn chế ngắn gọn không cần động từ chia thì.",
+      "explanation_en": "'For all + N' stresses that despite substantial qualities or efforts, a limitation remains; 'notwithstanding' is formal/legal and can precede or follow its noun; 'albeit' introduces a compact verbless qualification.",
+      "usage_notes_vi": "'Albeit' không bao giờ theo sau bởi một mệnh đề đầy đủ (S + V); chỉ dùng trước tính từ, trạng từ hoặc cụm giới từ.",
+      "usage_notes_en": "'Albeit' never takes a full finite clause; follow it only with an adjective, adverb, or short phrase.",
+      "examples": [
+        {
+          "sentence": "For all his encyclopedic knowledge of botany, he remained remarkably humble in debate.",
+          "reading": "",
+          "meaning_vi": "Dù sở hữu kiến thức thực vật học uyên bác như bách khoa toàn thư, ông vẫn vô cùng khiêm tốn khi tranh luận.",
+          "meaning_en": "For all his encyclopedic knowledge of botany, he remained remarkably humble in debate."
+        },
+        {
+          "sentence": "The expedition reached the plateau ahead of schedule, albeit with half its provisions depleted.",
+          "reading": "",
+          "meaning_vi": "Đoàn thám hiểm đến được cao nguyên sớm hơn dự kiến, dù đã tiêu hao mất một nửa lương thực.",
+          "meaning_en": "The expedition reached the plateau ahead of schedule, albeit with half its provisions depleted."
+        },
+        {
+          "sentence": "Minor regional variations notwithstanding, the core grammar remains mutually intelligible.",
+          "reading": "",
+          "meaning_vi": "Bất chấp vài biến thể nhỏ theo vùng miền, hệ thống ngữ pháp cốt lõi vẫn giúp hai bên hiểu nhau trọn vẹn.",
+          "meaning_en": "Minor regional variations notwithstanding, the core grammar remains mutually intelligible."
+        }
+      ]
+    },
+    {
+      "id": "en_c2_zero_relative_and_pied_piping",
+      "language": "EN",
+      "level": "C2",
+      "title": "Formal Relative Adverbs ('whereby / wherein / whereupon')",
+      "pattern": "N + whereby / wherein + Clause | Clause, whereupon + Clause",
+      "summary_vi": "Liên kết mệnh đề quan hệ học thuật và pháp lý bằng 'whereby', 'wherein', 'whereupon'",
+      "summary_en": "Links formal, legal, and academic clauses with 'whereby', 'wherein', and 'whereupon'",
+      "explanation_vi": "'Whereby' (= by which) giải thích cơ chế/quy trình; 'wherein' (= in which) chỉ phạm vi hay nội dung bên trong văn bản/tình huống; 'whereupon' (= immediately after which) nối sự kiện xảy ra ngay tức khắc sau đó.",
+      "explanation_en": "'Whereby' ('by which') explains a mechanism or procedure; 'wherein' ('in which') denotes scope or content; 'whereupon' ('immediately after which') links an immediate consequence.",
+      "usage_notes_vi": "Ưu tiên dùng trong văn bản kỹ thuật, luật pháp, điều lệ và văn phong học thuật chuẩn mực.",
+      "usage_notes_en": "Best reserved for technical, legal, contractual, and formal academic registers.",
+      "examples": [
+        {
+          "sentence": "The university introduced a mentoring scheme whereby senior fellows guide incoming doctoral students.",
+          "reading": "",
+          "meaning_vi": "Trường đại học triển khai chương trình cố vấn mà theo đó các nghiên cứu sinh khóa trên hướng dẫn tân nghiên cứu sinh.",
+          "meaning_en": "The university introduced a mentoring scheme whereby senior fellows guide incoming doctoral students."
+        },
+        {
+          "sentence": "The treaty includes a rare clause wherein both signatories agree to share hydrological data.",
+          "reading": "",
+          "meaning_vi": "Hiệp ước bao gồm một điều khoản hiếm thấy trong đó cả hai bên ký kết đồng ý chia sẻ dữ liệu thủy văn.",
+          "meaning_en": "The treaty includes a rare clause wherein both signatories agree to share hydrological data."
+        },
+        {
+          "sentence": "The referee signaled the final whistle, whereupon the entire stadium erupted in celebration.",
+          "reading": "",
+          "meaning_vi": "Trọng tài thổi hồi còi mãn cuộc, ngay lập tức cả sân vận động vỡ òa trong niềm vui ăn mừng.",
+          "meaning_en": "The referee signaled the final whistle, whereupon the entire stadium erupted in celebration."
+        }
+      ]
+    },
+    {
+      "id": "en_c2_free_indirect_and_backshift_exceptions",
+      "language": "EN",
+      "level": "C2",
+      "title": "Backshift Exceptions & Free Indirect Discourse (Ngoại lệ lùi thì và diễn ngôn gián tiếp tự do)",
+      "pattern": "S + said/noted (that) + Present Tense (chân lý còn đúng) | Free Indirect Thought (không dùng dấu ngoặc kép hay 'she thought')",
+      "summary_vi": "Chủ động giữ thì hiện tại cho chân lý bền vững và dùng diễn ngôn gián tiếp tự do trong tự sự",
+      "summary_en": "Deliberately retains present tense for enduring truths and blends narrator voice with character thought",
+      "explanation_vi": "Trong tường thuật bậc C2, không lùi thì khi nhấn mạnh kết quả nghiên cứu hay sự thật vẫn đang đúng ở hiện tại; còn diễn ngôn gián tiếp tự do hòa trộn góc nhìn nhân vật vào lời người kể chuyện mà không cần 'he thought that'.",
+      "explanation_en": "At C2, writers intentionally avoid backshift to signal that a finding or truth still holds, while free indirect discourse merges a character's inner voice with third-person narration without reporting tags.",
+      "usage_notes_vi": "Trong bài viết học thuật, giữ thì hiện tại sau 'demonstrated that' ngầm khẳng định người viết đồng tình với kết luận đó.",
+      "usage_notes_en": "In academic writing, keeping present tense after 'demonstrated that' signals the writer endorses the finding as still valid.",
+      "examples": [
+        {
+          "sentence": "Longitudinal studies confirmed that active retrieval strengthens neural pathways far better than rereading.",
+          "reading": "",
+          "meaning_vi": "Các nghiên cứu dài hạn xác nhận rằng việc chủ động truy xuất ký ức củng cố đường dẫn thần kinh tốt hơn nhiều so với đọc lại.",
+          "meaning_en": "Longitudinal studies confirmed that active retrieval strengthens neural pathways far better than rereading."
+        },
+        {
+          "sentence": "She stared at the locked gate. Could the ferry really have departed ten minutes early?",
+          "reading": "",
+          "meaning_vi": "Cô nhìn chằm chằm vào cánh cổng khóa kín. Chẳng lẽ chuyến phà thực sự đã rời bến sớm tận mười phút sao?",
+          "meaning_en": "She stared at the locked gate. Could the ferry really have departed ten minutes early?"
+        },
+        {
+          "sentence": "The keynote speaker reminded delegates that freshwater aquifers replenish far more slowly than cities draw them.",
+          "reading": "",
+          "meaning_vi": "Diễn giả chính nhắc nhở các đại biểu rằng tầng nước ngầm ngọt tái tạo chậm hơn rất nhiều so với tốc độ đô thị khai thác.",
+          "meaning_en": "The keynote speaker reminded delegates that freshwater aquifers replenish far more slowly than cities draw them."
         }
       ]
     }

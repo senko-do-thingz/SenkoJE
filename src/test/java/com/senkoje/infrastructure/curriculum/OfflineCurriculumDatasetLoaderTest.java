@@ -68,11 +68,11 @@ class OfflineCurriculumDatasetLoaderTest {
     private static final Pattern FORBIDDEN_EMOJI_PATTERN = Pattern.compile("[\\uD83C-\\uD83E][\\uDC00-\\uDFFF]|[\\u2600-\\u27BF]");
 
     @Test
-    void japaneseGrammarCoversAllJlptLevelsWithWaveN5N4N3N2CountsAndExamples() {
+    void japaneseGrammarCoversAllJlptLevelsWithCompleteWaveCountsAndExamples() {
         OfflineCurriculumDatasetLoader loader = new OfflineCurriculumDatasetLoader();
         List<GrammarPoint> points = loader.loadJapaneseGrammarPoints();
 
-        assertTrue(points.size() >= 340, "Expected at least 340 Japanese grammar points but found " + points.size());
+        assertTrue(points.size() >= 430, "Expected at least 430 Japanese grammar points but found " + points.size());
         Set<String> loadedIds = points.stream().map(GrammarPoint::id).collect(Collectors.toSet());
         assertTrue(
                 loadedIds.containsAll(LEGACY_JA_IDS),
@@ -90,24 +90,17 @@ class OfflineCurriculumDatasetLoaderTest {
                 "Expected at least 100 JA N3 grammar points but found " + countsByLevel.getOrDefault("N3", 0L));
         assertTrue(countsByLevel.getOrDefault("N2", 0L) >= 100L,
                 "Expected at least 100 JA N2 grammar points but found " + countsByLevel.getOrDefault("N2", 0L));
-        for (String level : JLPT_LEVELS) {
-            long count = countsByLevel.getOrDefault(level, 0L);
-            assertTrue(count >= 10L, "Expected at least 10 JA grammar points for level " + level + " but found " + count);
-        }
+        assertTrue(countsByLevel.getOrDefault("N1", 0L) >= 100L,
+                "Expected at least 100 JA N1 grammar points but found " + countsByLevel.getOrDefault("N1", 0L));
 
         for (GrammarPoint point : points) {
             assertEquals(TargetLanguage.JA, point.language());
             assertCommonGrammarPointInvariants(point);
-            if (ProficiencyLevel.JLPT_N5.equals(point.level())
-                    || ProficiencyLevel.JLPT_N4.equals(point.level())
-                    || ProficiencyLevel.JLPT_N3.equals(point.level())
-                    || ProficiencyLevel.JLPT_N2.equals(point.level())) {
-                assertTrue(
-                        point.examples().size() >= 3,
-                        "Expected at least 3 bilingual examples for " + point.level().code()
-                                + " grammar point " + point.id() + " but found " + point.examples().size()
-                );
-            }
+            assertTrue(
+                    point.examples().size() >= 3,
+                    "Expected at least 3 bilingual examples for " + point.level().code()
+                            + " grammar point " + point.id() + " but found " + point.examples().size()
+            );
             for (GrammarExample example : point.examples()) {
                 assertFalse(example.reading().isBlank(), "JA example should include Furigana reading: " + point.id());
             }
@@ -115,11 +108,11 @@ class OfflineCurriculumDatasetLoaderTest {
     }
 
     @Test
-    void englishGrammarCoversAllCefrLevelsWithWaveA1A2B1B2CountsAndExamples() {
+    void englishGrammarCoversAllCefrLevelsWithCompleteWaveCountsAndExamples() {
         OfflineCurriculumDatasetLoader loader = new OfflineCurriculumDatasetLoader();
         List<GrammarPoint> points = loader.loadEnglishGrammarPoints();
 
-        assertTrue(points.size() >= 134, "Expected at least 134 English grammar points but found " + points.size());
+        assertTrue(points.size() >= 166, "Expected at least 166 English grammar points but found " + points.size());
         Set<String> loadedIds = points.stream().map(GrammarPoint::id).collect(Collectors.toSet());
         assertTrue(
                 loadedIds.containsAll(LEGACY_EN_IDS),
@@ -137,24 +130,19 @@ class OfflineCurriculumDatasetLoaderTest {
                 "Expected at least 32 EN B1 grammar points but found " + countsByLevel.getOrDefault("B1", 0L));
         assertTrue(countsByLevel.getOrDefault("B2", 0L) >= 32L,
                 "Expected at least 32 EN B2 grammar points but found " + countsByLevel.getOrDefault("B2", 0L));
-        for (String level : CEFR_LEVELS) {
-            long count = countsByLevel.getOrDefault(level, 0L);
-            assertTrue(count >= 8L, "Expected at least 8 EN grammar points for level " + level + " but found " + count);
-        }
+        assertTrue(countsByLevel.getOrDefault("C1", 0L) >= 28L,
+                "Expected at least 28 EN C1 grammar points but found " + countsByLevel.getOrDefault("C1", 0L));
+        assertTrue(countsByLevel.getOrDefault("C2", 0L) >= 20L,
+                "Expected at least 20 EN C2 grammar points but found " + countsByLevel.getOrDefault("C2", 0L));
 
         for (GrammarPoint point : points) {
             assertEquals(TargetLanguage.EN, point.language());
             assertCommonGrammarPointInvariants(point);
-            if (ProficiencyLevel.CEFR_A1.equals(point.level())
-                    || ProficiencyLevel.CEFR_A2.equals(point.level())
-                    || ProficiencyLevel.CEFR_B1.equals(point.level())
-                    || ProficiencyLevel.CEFR_B2.equals(point.level())) {
-                assertTrue(
-                        point.examples().size() >= 3,
-                        "Expected at least 3 bilingual examples for " + point.level().code()
-                                + " grammar point " + point.id() + " but found " + point.examples().size()
-                );
-            }
+            assertTrue(
+                    point.examples().size() >= 3,
+                    "Expected at least 3 bilingual examples for " + point.level().code()
+                            + " grammar point " + point.id() + " but found " + point.examples().size()
+            );
         }
     }
 
@@ -163,7 +151,7 @@ class OfflineCurriculumDatasetLoaderTest {
         OfflineCurriculumDatasetLoader loader = new OfflineCurriculumDatasetLoader();
         List<GrammarPoint> all = loader.loadAllGrammarPoints();
 
-        assertTrue(all.size() >= 474, "Expected at least 474 combined grammar points but found " + all.size());
+        assertTrue(all.size() >= 596, "Expected at least 596 combined grammar points but found " + all.size());
         Set<String> uniqueIds = new HashSet<>();
         for (GrammarPoint point : all) {
             assertTrue(uniqueIds.add(point.id()), "Duplicate grammar ID: " + point.id());

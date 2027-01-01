@@ -1,0 +1,806 @@
+{
+  "version": "1.0.0",
+  "language": "EN",
+  "templates": [
+    {
+      "id": "en_c2_fronting_and_locative_inversion_c1",
+      "grammar_point_id": "en_c2_fronting_and_locative_inversion",
+      "min_vocab_level": "C1",
+      "sentence": "Beyond the stone bridge stretched a quiet valley of terraced tea fields.",
+      "translation_vi": "Phía bên kia cây cầu đá trải dài một thung lũng yên bình với những đồi chè bậc thang.",
+      "translation_en": "Beyond the stone bridge stretched a quiet valley of terraced tea fields."
+    },
+    {
+      "id": "en_c2_fronting_and_locative_inversion_c2",
+      "grammar_point_id": "en_c2_fronting_and_locative_inversion",
+      "min_vocab_level": "C1",
+      "sentence": "Inside the cedar cabinet rested three bound volumes of nineteenth-century botanical sketches.",
+      "translation_vi": "Bên trong chiếc tủ gỗ tuyết tùng nằm ngay ngắn ba cuốn sách đóng bìa gồm tranh phác thảo thực vật thế kỷ mười chín.",
+      "translation_en": "Inside the cedar cabinet rested three bound volumes of nineteenth-century botanical sketches."
+    },
+    {
+      "id": "en_c2_fronting_and_locative_inversion_c3",
+      "grammar_point_id": "en_c2_fronting_and_locative_inversion",
+      "min_vocab_level": "C2",
+      "sentence": "Embedded within the austere facade were subtle geometric motifs borrowed from maritime astrolabes.",
+      "translation_vi": "Khảm ẩn trong mặt tiền tối giản là những họa tiết hình học tinh tế mượn từ thước trắc tinh hàng hải.",
+      "translation_en": "Embedded within the austere facade were subtle geometric motifs borrowed from maritime astrolabes."
+    },
+    {
+      "id": "en_c2_fronting_and_locative_inversion_c4",
+      "grammar_point_id": "en_c2_fronting_and_locative_inversion",
+      "min_vocab_level": "C2",
+      "sentence": "Among the most contentious clauses stood a provision restricting cross-border data portability.",
+      "translation_vi": "Nằm trong số những điều khoản gây tranh cãi nhất là quy định hạn chế khả năng di chuyển dữ liệu xuyên biên giới.",
+      "translation_en": "Among the most contentious clauses stood a provision restricting cross-border data portability."
+    },
+    {
+      "id": "en_c2_fronting_and_locative_inversion_c5",
+      "grammar_point_id": "en_c2_fronting_and_locative_inversion",
+      "min_vocab_level": "C2",
+      "sentence": "Out of the archival silence emerged a vivid chronicle of everyday life in the port.",
+      "translation_vi": "Từ sự tĩnh lặng của kho lưu trữ hiện lên một biên niên sử sống động về đời sống thường nhật nơi thương cảng.",
+      "translation_en": "Out of the archival silence emerged a vivid chronicle of everyday life in the port."
+    },
+    {
+      "id": "en_c2_concessive_as_though_c1",
+      "grammar_point_id": "en_c2_concessive_as_though",
+      "min_vocab_level": "C1",
+      "sentence": "Exhausted as the crew felt after the crossing, they immediately began securing the moorings.",
+      "translation_vi": "Dù thủy thủ đoàn kiệt sức sau chuyến vượt biển, họ vẫn lập tức bắt tay vào cố định dây neo.",
+      "translation_en": "Exhausted as the crew felt after the crossing, they immediately began securing the moorings."
+    },
+    {
+      "id": "en_c2_concessive_as_though_c2",
+      "grammar_point_id": "en_c2_concessive_as_though",
+      "min_vocab_level": "C1",
+      "sentence": "Hard though she tried to remain impartial, her admiration for the soloist shone through.",
+      "translation_vi": "Dù bà cố gắng giữ thái độ khách quan đến mấy, niềm ngưỡng mộ dành cho nghệ sĩ độc tấu vẫn lộ rõ.",
+      "translation_en": "Hard though she tried to remain impartial, her admiration for the soloist shone through."
+    },
+    {
+      "id": "en_c2_concessive_as_though_c3",
+      "grammar_point_id": "en_c2_concessive_as_though",
+      "min_vocab_level": "C2",
+      "sentence": "Erudite as the commentary undoubtedly is, it occasionally obscures the poet's austere simplicity.",
+      "translation_vi": "Dù phần bình chú chắc chắn rất uyên bác, đôi lúc nó lại che khuất nét giản dị thanh tao của nhà thơ.",
+      "translation_en": "Erudite as the commentary undoubtedly is, it occasionally obscures the poet's austere simplicity."
+    },
+    {
+      "id": "en_c2_concessive_as_though_c4",
+      "grammar_point_id": "en_c2_concessive_as_though",
+      "min_vocab_level": "C2",
+      "sentence": "Pioneering architect though he was, he never dismissed vernacular timber craftsmanship.",
+      "translation_vi": "Dù là vị kiến trúc sư tiên phong, ông chưa bao giờ xem nhẹ nghệ thuật mộc truyền thống bản địa.",
+      "translation_en": "Pioneering architect though he was, he never dismissed vernacular timber craftsmanship."
+    },
+    {
+      "id": "en_c2_concessive_as_though_c5",
+      "grammar_point_id": "en_c2_concessive_as_though",
+      "min_vocab_level": "C2",
+      "sentence": "Tempting though it may be to extrapolate from one quarter, sound policy demands longitudinal evidence.",
+      "translation_vi": "Dù thật hấp dẫn khi suy rộng từ số liệu một quý, chính sách vững chắc đòi hỏi bằng chứng dài hạn.",
+      "translation_en": "Tempting though it may be to extrapolate from one quarter, sound policy demands longitudinal evidence."
+    },
+    {
+      "id": "en_c2_absolutes_nominative_c1",
+      "grammar_point_id": "en_c2_absolutes_nominative",
+      "min_vocab_level": "C1",
+      "sentence": "The final vote tallied and certified, the chair adjourned the annual assembly.",
+      "translation_vi": "Khi lá phiếu cuối cùng đã được kiểm và xác nhận, chủ tọa tuyên bố bế mạc đại hội thường niên.",
+      "translation_en": "The final vote tallied and certified, the chair adjourned the annual assembly."
+    },
+    {
+      "id": "en_c2_absolutes_nominative_c2",
+      "grammar_point_id": "en_c2_absolutes_nominative",
+      "min_vocab_level": "C1",
+      "sentence": "Its sails furled against the rising squall, the schooner slipped safely into the cove.",
+      "translation_vi": "Cánh buồm đã cuộn gọn trước cơn giông kéo đến, con thuyền buồm lướt vào vịnh nhỏ an toàn.",
+      "translation_en": "Its sails furled against the rising squall, the schooner slipped safely into the cove."
+    },
+    {
+      "id": "en_c2_absolutes_nominative_c3",
+      "grammar_point_id": "en_c2_absolutes_nominative",
+      "min_vocab_level": "C2",
+      "sentence": "All other remedies having been exhausted, the municipality petitioned the appellate court directly.",
+      "translation_vi": "Mọi biện pháp khắc phục khác đều đã cạn kiệt, chính quyền thành phố đành đệ đơn trực tiếp lên tòa phúc thẩm.",
+      "translation_en": "All other remedies having been exhausted, the municipality petitioned the appellate court directly."
+    },
+    {
+      "id": "en_c2_absolutes_nominative_c4",
+      "grammar_point_id": "en_c2_absolutes_nominative",
+      "min_vocab_level": "C2",
+      "sentence": "His hands trembling slightly from the cold, the watchmaker lifted the hairspring with brass tweezers.",
+      "translation_vi": "Đôi tay hơi run vì giá lạnh, người thợ đồng hồ nhấc dây tóc bằng chiếc nhíp đồng.",
+      "translation_en": "His hands trembling slightly from the cold, the watchmaker lifted the hairspring with brass tweezers."
+    },
+    {
+      "id": "en_c2_absolutes_nominative_c5",
+      "grammar_point_id": "en_c2_absolutes_nominative",
+      "min_vocab_level": "C2",
+      "sentence": "Time permitting, the symposium will conclude with an open roundtable on lexical preservation.",
+      "translation_vi": "Nếu thời gian cho phép, hội thảo chuyên đề sẽ khép lại bằng bàn tròn mở về bảo tồn vốn từ vựng.",
+      "translation_en": "Time permitting, the symposium will conclude with an open roundtable on lexical preservation."
+    },
+    {
+      "id": "en_c2_were_it_not_for_c1",
+      "grammar_point_id": "en_c2_were_it_not_for",
+      "min_vocab_level": "C1",
+      "sentence": "Were it not for the coastal mountain range, winter storms would sweep straight across the valley.",
+      "translation_vi": "Nếu không có dãy núi ven biển che chắn, các cơn bão mùa đông hẳn sẽ quét thẳng qua thung lũng.",
+      "translation_en": "Were it not for the coastal mountain range, winter storms would sweep straight across the valley."
+    },
+    {
+      "id": "en_c2_were_it_not_for_c2",
+      "grammar_point_id": "en_c2_were_it_not_for",
+      "min_vocab_level": "C1",
+      "sentence": "Had it not been for the librarian's persistence, those rare recordings would have been discarded.",
+      "translation_vi": "Nếu không nhờ sự kiên trì của người thủ thư, những bản thu âm quý hiếm ấy hẳn đã bị bỏ đi.",
+      "translation_en": "Had it not been for the librarian's persistence, those rare recordings would have been discarded."
+    },
+    {
+      "id": "en_c2_were_it_not_for_c3",
+      "grammar_point_id": "en_c2_were_it_not_for",
+      "min_vocab_level": "C2",
+      "sentence": "Were it not for the redundancy built into the power grid, yesterday's surge would have blacked out the district.",
+      "translation_vi": "Nếu không có hệ thống dự phòng tích hợp trong lưới điện, sự cố quá áp hôm qua hẳn đã làm mất điện cả quận.",
+      "translation_en": "Were it not for the redundancy built into the power grid, yesterday's surge would have blacked out the district."
+    },
+    {
+      "id": "en_c2_were_it_not_for_c4",
+      "grammar_point_id": "en_c2_were_it_not_for",
+      "min_vocab_level": "C2",
+      "sentence": "Had it not been for a serendipitous footnote in a Kyoto ledger, the artist's identity would have stayed obscure.",
+      "translation_vi": "Nếu không nhờ một dòng chú thích tình cờ trong sổ sách ở Kyoto, danh tính họa sĩ hẳn đã mãi chìm vào quên lãng.",
+      "translation_en": "Had it not been for a serendipitous footnote in a Kyoto ledger, the artist's identity would have stayed obscure."
+    },
+    {
+      "id": "en_c2_were_it_not_for_c5",
+      "grammar_point_id": "en_c2_were_it_not_for",
+      "min_vocab_level": "C2",
+      "sentence": "Were it not for the fact that the archive operates locally, field researchers without connectivity could not query it.",
+      "translation_vi": "Nếu không nhờ kho lưu trữ vận hành cục bộ, các nhà nghiên cứu thực địa nơi không có mạng đã chẳng thể tra cứu.",
+      "translation_en": "Were it not for the fact that the archive operates locally, field researchers without connectivity could not query it."
+    },
+    {
+      "id": "en_c2_hedging_and_distancing_c1",
+      "grammar_point_id": "en_c2_hedging_and_distancing",
+      "min_vocab_level": "C1",
+      "sentence": "The survey data tend to suggest that shorter, daily study sessions yield stronger recall.",
+      "translation_vi": "Dữ liệu khảo sát có xu hướng cho thấy các buổi học ngắn hằng ngày mang lại khả năng ghi nhớ bền vững hơn.",
+      "translation_en": "The survey data tend to suggest that shorter, daily study sessions yield stronger recall."
+    },
+    {
+      "id": "en_c2_hedging_and_distancing_c2",
+      "grammar_point_id": "en_c2_hedging_and_distancing",
+      "min_vocab_level": "C1",
+      "sentence": "It would appear that early trade routes shifted inland sooner than previously assumed.",
+      "translation_vi": "Dường như các tuyến thương mại sơ khai đã dịch chuyển vào nội địa sớm hơn so với giả định trước đây.",
+      "translation_en": "It would appear that early trade routes shifted inland sooner than previously assumed."
+    },
+    {
+      "id": "en_c2_hedging_and_distancing_c3",
+      "grammar_point_id": "en_c2_hedging_and_distancing",
+      "min_vocab_level": "C2",
+      "sentence": "While the correlation is arguably robust, causal inference remains premature without controlled trials.",
+      "translation_vi": "Dù mối tương quan có thể nói là khá vững, việc suy luận nhân quả vẫn còn quá sớm khi chưa có thử nghiệm đối chứng.",
+      "translation_en": "While the correlation is arguably robust, causal inference remains premature without controlled trials."
+    },
+    {
+      "id": "en_c2_hedging_and_distancing_c4",
+      "grammar_point_id": "en_c2_hedging_and_distancing",
+      "min_vocab_level": "C2",
+      "sentence": "The decree was ostensibly framed as an administrative simplification, yet it consolidated oversight centrally.",
+      "translation_vi": "Sắc lệnh bề ngoài được diễn đạt như biện pháp đơn giản hóa hành chính, nhưng thực chất lại tập trung quyền giám sát.",
+      "translation_en": "The decree was ostensibly framed as an administrative simplification, yet it consolidated oversight centrally."
+    },
+    {
+      "id": "en_c2_hedging_and_distancing_c5",
+      "grammar_point_id": "en_c2_hedging_and_distancing",
+      "min_vocab_level": "C2",
+      "sentence": "These isotopic signatures would seem to point toward a previously undocumented maritime exchange.",
+      "translation_vi": "Những dấu hiệu đồng vị này dường như chỉ ra một mạng lưới giao thương hàng hải trước đây chưa từng được ghi nhận.",
+      "translation_en": "These isotopic signatures would seem to point toward a previously undocumented maritime exchange."
+    },
+    {
+      "id": "en_c2_correlative_no_sooner_scarcely_c1",
+      "grammar_point_id": "en_c2_correlative_no_sooner_scarcely",
+      "min_vocab_level": "C1",
+      "sentence": "No sooner had the choir taken its places than the cathedral bells began to chime.",
+      "translation_vi": "Dàn hợp xướng vừa mới đứng vào vị trí thì chuông nhà thờ lập tức ngân vang.",
+      "translation_en": "No sooner had the choir taken its places than the cathedral bells began to chime."
+    },
+    {
+      "id": "en_c2_correlative_no_sooner_scarcely_c2",
+      "grammar_point_id": "en_c2_correlative_no_sooner_scarcely",
+      "min_vocab_level": "C1",
+      "sentence": "Scarcely had we pitched the ridge tent when a sudden hailstorm swept across the pass.",
+      "translation_vi": "Chúng tôi vừa mới dựng xong lều trên sống núi thì trận mưa đá bất chợt quét qua con đèo.",
+      "translation_en": "Scarcely had we pitched the ridge tent when a sudden hailstorm swept across the pass."
+    },
+    {
+      "id": "en_c2_correlative_no_sooner_scarcely_c3",
+      "grammar_point_id": "en_c2_correlative_no_sooner_scarcely",
+      "min_vocab_level": "C2",
+      "sentence": "No sooner had the interim accord been ratified than rival factions disputed its enforcement clauses.",
+      "translation_vi": "Hiệp định tạm thời vừa mới được phê chuẩn thì các phe phái đối lập đã lập tức tranh cãi về điều khoản thực thi.",
+      "translation_en": "No sooner had the interim accord been ratified than rival factions disputed its enforcement clauses."
+    },
+    {
+      "id": "en_c2_correlative_no_sooner_scarcely_c4",
+      "grammar_point_id": "en_c2_correlative_no_sooner_scarcely",
+      "min_vocab_level": "C2",
+      "sentence": "Hardly had the conservators lifted the outer linen wrap when faint gilded lettering became visible.",
+      "translation_vi": "Các nhà bảo tồn vừa mới gỡ lớp vải lanh bên ngoài thì những dòng chữ mạ vàng mờ đã hiện ra.",
+      "translation_en": "Hardly had the conservators lifted the outer linen wrap when faint gilded lettering became visible."
+    },
+    {
+      "id": "en_c2_correlative_no_sooner_scarcely_c5",
+      "grammar_point_id": "en_c2_correlative_no_sooner_scarcely",
+      "min_vocab_level": "C2",
+      "sentence": "Scarcely had the patch rolled out to pilot workstations when latency dropped by forty percent.",
+      "translation_vi": "Bản vá vừa được triển khai lên các máy trạm thí điểm thì độ trễ đã lập tức giảm bốn mươi phần trăm.",
+      "translation_en": "Scarcely had the patch rolled out to pilot workstations when latency dropped by forty percent."
+    },
+    {
+      "id": "en_c2_be_it_whether_c1",
+      "grammar_point_id": "en_c2_be_it_whether",
+      "min_vocab_level": "C1",
+      "sentence": "Every craft, be it calligraphy or cabinetmaking, rewards patient daily repetition.",
+      "translation_vi": "Mọi nghề thủ công, dù là thư pháp hay nghề mộc, đều đền đáp xứng đáng sự rèn luyện kiên nhẫn hằng ngày.",
+      "translation_en": "Every craft, be it calligraphy or cabinetmaking, rewards patient daily repetition."
+    },
+    {
+      "id": "en_c2_be_it_whether_c2",
+      "grammar_point_id": "en_c2_be_it_whether",
+      "min_vocab_level": "C1",
+      "sentence": "Suffice it to say that the committee reached a unanimous decision well ahead of schedule.",
+      "translation_vi": "Chỉ cần nói rằng ủy ban đã đạt được quyết định đồng thuận trước hạn rất sớm.",
+      "translation_en": "Suffice it to say that the committee reached a unanimous decision well ahead of schedule."
+    },
+    {
+      "id": "en_c2_be_it_whether_c3",
+      "grammar_point_id": "en_c2_be_it_whether",
+      "min_vocab_level": "C2",
+      "sentence": "Any structural flaw, be it a subtle race condition or a schema mismatch, must be caught before release.",
+      "translation_vi": "Bất kỳ lỗi cấu trúc nào, dù là tranh chấp luồng tinh vi hay lệch lược đồ, đều phải bị phát hiện trước khi phát hành.",
+      "translation_en": "Any structural flaw, be it a subtle race condition or a schema mismatch, must be caught before release."
+    },
+    {
+      "id": "en_c2_be_it_whether_c4",
+      "grammar_point_id": "en_c2_be_it_whether",
+      "min_vocab_level": "C2",
+      "sentence": "Far be it from me to dictate editorial taste, yet the opening chapter feels unduly dense.",
+      "translation_vi": "Tôi không dám áp đặt gu biên tập, nhưng chương mở đầu có cảm giác hơi dày đặc quá mức.",
+      "translation_en": "Far be it from me to dictate editorial taste, yet the opening chapter feels unduly dense."
+    },
+    {
+      "id": "en_c2_be_it_whether_c5",
+      "grammar_point_id": "en_c2_be_it_whether",
+      "min_vocab_level": "C2",
+      "sentence": "Come what may, the regional archive will remain freely accessible to independent scholars.",
+      "translation_vi": "Dù có chuyện gì xảy ra đi nữa, kho lưu trữ địa phương vẫn sẽ luôn mở cửa miễn phí cho các học giả độc lập.",
+      "translation_en": "Come what may, the regional archive will remain freely accessible to independent scholars."
+    },
+    {
+      "id": "en_c2_it_is_high_time_c1",
+      "grammar_point_id": "en_c2_it_is_high_time",
+      "min_vocab_level": "C1",
+      "sentence": "It is high time the city modernized its aging commuter rail signaling network.",
+      "translation_vi": "Đã đến lúc thành phố hiện đại hóa mạng lưới tín hiệu đường sắt ngoại ô cũ kỹ của mình rồi.",
+      "translation_en": "It is high time the city modernized its aging commuter rail signaling network."
+    },
+    {
+      "id": "en_c2_it_is_high_time_c2",
+      "grammar_point_id": "en_c2_it_is_high_time",
+      "min_vocab_level": "C1",
+      "sentence": "I would rather you double-checked the pronunciation guide before recording the audio tracks.",
+      "translation_vi": "Tôi muốn bạn kiểm tra lại bảng hướng dẫn phát âm kỹ một lần nữa trước khi thu âm hơn.",
+      "translation_en": "I would rather you double-checked the pronunciation guide before recording the audio tracks."
+    },
+    {
+      "id": "en_c2_it_is_high_time_c3",
+      "grammar_point_id": "en_c2_it_is_high_time",
+      "min_vocab_level": "C2",
+      "sentence": "It is about time scholarly journals retired opaque review criteria in favor of transparent rubrics.",
+      "translation_vi": "Đã đến lúc các tạp chí học thuật loại bỏ tiêu chí phản biện mù mờ để chuyển sang thang đánh giá minh bạch.",
+      "translation_en": "It is about time scholarly journals retired opaque review criteria in favor of transparent rubrics."
+    },
+    {
+      "id": "en_c2_it_is_high_time_c4",
+      "grammar_point_id": "en_c2_it_is_high_time",
+      "min_vocab_level": "C2",
+      "sentence": "The curator would rather the donor had consulted conservationists before varnishing the oak chest.",
+      "translation_vi": "Vị giám tuyển ước giá mà nhà hiến tặng đã hỏi ý kiến chuyên gia bảo tồn trước khi quét sơn bóng lên chiếc rương gỗ sồi.",
+      "translation_en": "The curator would rather the donor had consulted conservationists before varnishing the oak chest."
+    },
+    {
+      "id": "en_c2_it_is_high_time_c5",
+      "grammar_point_id": "en_c2_it_is_high_time",
+      "min_vocab_level": "C2",
+      "sentence": "It is high time we retired legacy workarounds and documented the canonical protocol cleanly.",
+      "translation_vi": "Đã đến lúc chúng ta loại bỏ các giải pháp chắp vá cũ và ghi chép rõ ràng giao thức chuẩn mực.",
+      "translation_en": "It is high time we retired legacy workarounds and documented the canonical protocol cleanly."
+    },
+    {
+      "id": "en_c2_emphatic_fronting_object_c1",
+      "grammar_point_id": "en_c2_emphatic_fronting_object",
+      "min_vocab_level": "C1",
+      "sentence": "Quiet determination she had in abundance; it was public acclaim she never sought.",
+      "translation_vi": "Sự kiên định thầm lặng thì bà có thừa; chính danh tiếng ồn ào mới là thứ bà chưa từng tìm kiếm.",
+      "translation_en": "Quiet determination she had in abundance; it was public acclaim she never sought."
+    },
+    {
+      "id": "en_c2_emphatic_fronting_object_c2",
+      "grammar_point_id": "en_c2_emphatic_fronting_object",
+      "min_vocab_level": "C1",
+      "sentence": "Those preliminary numbers we can publish today, but the audited totals must wait until Friday.",
+      "translation_vi": "Những con số sơ bộ đó ta có thể công bố hôm nay, nhưng tổng số đã kiểm toán phải chờ đến thứ Sáu.",
+      "translation_en": "Those preliminary numbers we can publish today, but the audited totals must wait until Friday."
+    },
+    {
+      "id": "en_c2_emphatic_fronting_object_c3",
+      "grammar_point_id": "en_c2_emphatic_fronting_object",
+      "min_vocab_level": "C2",
+      "sentence": "Fragile the truce certainly appeared, yet it held long enough for relief convoys to pass.",
+      "translation_vi": "Thỏa thuận ngừng bắn quả thật trông mong manh, nhưng nó vẫn trụ vững đủ lâu cho các đoàn cứu trợ đi qua.",
+      "translation_en": "Fragile the truce certainly appeared, yet it held long enough for relief convoys to pass."
+    },
+    {
+      "id": "en_c2_emphatic_fronting_object_c4",
+      "grammar_point_id": "en_c2_emphatic_fronting_object",
+      "min_vocab_level": "C2",
+      "sentence": "A more lucid exposition of comparative syntax you will scarcely encounter in any textbook.",
+      "translation_vi": "Một phần trình bày cú pháp đối chiếu sáng rõ hơn thế thì bạn khó lòng bắt gặp ở bất kỳ giáo trình nào.",
+      "translation_en": "A more lucid exposition of comparative syntax you will scarcely encounter in any textbook."
+    },
+    {
+      "id": "en_c2_emphatic_fronting_object_c5",
+      "grammar_point_id": "en_c2_emphatic_fronting_object",
+      "min_vocab_level": "C2",
+      "sentence": "Unorthodox his training methods may have looked, yet every pupil mastered sight-reading in months.",
+      "translation_vi": "Phương pháp rèn luyện của ông trông có vẻ khác thường, nhưng mọi học trò đều thành thạo thị tấu chỉ sau vài tháng.",
+      "translation_en": "Unorthodox his training methods may have looked, yet every pupil mastered sight-reading in months."
+    },
+    {
+      "id": "en_c2_comparative_correlative_the_more_c1",
+      "grammar_point_id": "en_c2_comparative_correlative_the_more",
+      "min_vocab_level": "C1",
+      "sentence": "The lecture was all the more engaging for including recordings of vanishing coastal songs.",
+      "translation_vi": "Bài giảng càng trở nên lôi cuốn hơn nữa nhờ lồng ghép các bản thu âm dân ca ven biển đang mai một.",
+      "translation_en": "The lecture was all the more engaging for including recordings of vanishing coastal songs."
+    },
+    {
+      "id": "en_c2_comparative_correlative_the_more_c2",
+      "grammar_point_id": "en_c2_comparative_correlative_the_more",
+      "min_vocab_level": "C1",
+      "sentence": "He returned from the marathon tired, certainly, yet none the worse for the hilly course.",
+      "translation_vi": "Anh ấy trở về sau giải marathon dĩ nhiên có mệt, nhưng sức khỏe chẳng hề hấn gì trước chặng đường đồi dốc.",
+      "translation_en": "He returned from the marathon tired, certainly, yet none the worse for the hilly course."
+    },
+    {
+      "id": "en_c2_comparative_correlative_the_more_c3",
+      "grammar_point_id": "en_c2_comparative_correlative_the_more",
+      "min_vocab_level": "C2",
+      "sentence": "Her quiet diplomacy proved all the more effective for avoiding theatrical public confrontations.",
+      "translation_vi": "Lối ngoại giao thầm lặng của bà càng tỏ ra hiệu quả hơn nữa nhờ tránh những màn đối đầu phô trương công khai.",
+      "translation_en": "Her quiet diplomacy proved all the more effective for avoiding theatrical public confrontations."
+    },
+    {
+      "id": "en_c2_comparative_correlative_the_more_c4",
+      "grammar_point_id": "en_c2_comparative_correlative_the_more",
+      "min_vocab_level": "C2",
+      "sentence": "The team emerged all the wiser for having confronted the architectural bottleneck early.",
+      "translation_vi": "Cả nhóm càng trở nên dày dạn sáng suốt hơn nhờ đã đối diện sớm với nút thắt kiến trúc.",
+      "translation_en": "The team emerged all the wiser for having confronted the architectural bottleneck early."
+    },
+    {
+      "id": "en_c2_comparative_correlative_the_more_c5",
+      "grammar_point_id": "en_c2_comparative_correlative_the_more",
+      "min_vocab_level": "C2",
+      "sentence": "The violin's resonance was none the poorer for having been repaired with seasoned maple.",
+      "translation_vi": "Độ vang của cây vĩ cầm chẳng hề suy giảm chút nào dù đã được phục chế bằng gỗ phong lâu năm.",
+      "translation_en": "The violin's resonance was none the poorer for having been repaired with seasoned maple."
+    },
+    {
+      "id": "en_c2_given_that_seeing_as_granted_c1",
+      "grammar_point_id": "en_c2_given_that_seeing_as_granted",
+      "min_vocab_level": "C1",
+      "sentence": "Barring unexpected snowfall, the mountain pass will reopen to cyclists by Saturday morning.",
+      "translation_vi": "Trừ khi có tuyết rơi bất ngờ, con đèo núi sẽ mở cửa trở lại cho người đạp xe vào sáng thứ Bảy.",
+      "translation_en": "Barring unexpected snowfall, the mountain pass will reopen to cyclists by Saturday morning."
+    },
+    {
+      "id": "en_c2_given_that_seeing_as_granted_c2",
+      "grammar_point_id": "en_c2_given_that_seeing_as_granted",
+      "min_vocab_level": "C1",
+      "sentence": "Given that both datasets share the same schema, migrating historical records should be straightforward.",
+      "translation_vi": "Xét thấy cả hai bộ dữ liệu dùng chung lược đồ, việc di trú hồ sơ lịch sử hẳn sẽ khá suôn sẻ.",
+      "translation_en": "Given that both datasets share the same schema, migrating historical records should be straightforward."
+    },
+    {
+      "id": "en_c2_given_that_seeing_as_granted_c3",
+      "grammar_point_id": "en_c2_given_that_seeing_as_granted",
+      "min_vocab_level": "C2",
+      "sentence": "Granted that archival photography fades over decades, multispectral scans still recover astonishing detail.",
+      "translation_vi": "Thừa nhận rằng ảnh lưu trữ phai màu qua nhiều thập kỷ, nhưng ảnh quét đa phổ vẫn khôi phục được chi tiết kinh ngạc.",
+      "translation_en": "Granted that archival photography fades over decades, multispectral scans still recover astonishing detail."
+    },
+    {
+      "id": "en_c2_given_that_seeing_as_granted_c4",
+      "grammar_point_id": "en_c2_given_that_seeing_as_granted",
+      "min_vocab_level": "C2",
+      "sentence": "Pending confirmation from the maritime authority, all vessels remained anchored outside the outer reef.",
+      "translation_vi": "Trong lúc chờ xác nhận từ cảng vụ hàng hải, toàn bộ tàu thuyền vẫn thả neo bên ngoài rạn san hô ngoài cùng.",
+      "translation_en": "Pending confirmation from the maritime authority, all vessels remained anchored outside the outer reef."
+    },
+    {
+      "id": "en_c2_given_that_seeing_as_granted_c5",
+      "grammar_point_id": "en_c2_given_that_seeing_as_granted",
+      "min_vocab_level": "C2",
+      "sentence": "Barring a sudden reversal by the appellate panel, the conservation ruling will set a lasting precedent.",
+      "translation_vi": "Trừ khi hội đồng phúc thẩm đột ngột lật ngược phán quyết, quyết định bảo tồn sẽ tạo ra tiền lệ bền vững.",
+      "translation_en": "Barring a sudden reversal by the appellate panel, the conservation ruling will set a lasting precedent."
+    },
+    {
+      "id": "en_c2_in_that_and_inasmuch_as_c1",
+      "grammar_point_id": "en_c2_in_that_and_inasmuch_as",
+      "min_vocab_level": "C1",
+      "sentence": "This dictionary excels in that every entry pairs natural sentences with accurate usage notes.",
+      "translation_vi": "Bộ từ điển này vượt trội ở chỗ mỗi mục từ đều ghép câu ví dụ tự nhiên với ghi chú cách dùng chuẩn xác.",
+      "translation_en": "This dictionary excels in that every entry pairs natural sentences with accurate usage notes."
+    },
+    {
+      "id": "en_c2_in_that_and_inasmuch_as_c2",
+      "grammar_point_id": "en_c2_in_that_and_inasmuch_as",
+      "min_vocab_level": "C1",
+      "sentence": "We welcome automation insofar as it eliminates drudgery without undermining human editorial judgment.",
+      "translation_vi": "Chúng tôi hoan nghênh tự động hóa chừng nào nó giảm bớt việc tẻ nhạt mà không làm suy yếu phán đoán biên tập của con người.",
+      "translation_en": "We welcome automation insofar as it eliminates drudgery without undermining human editorial judgment."
+    },
+    {
+      "id": "en_c2_in_that_and_inasmuch_as_c3",
+      "grammar_point_id": "en_c2_in_that_and_inasmuch_as",
+      "min_vocab_level": "C2",
+      "sentence": "The reform is unusual in that it devolves budgetary discretion directly to rural school boards.",
+      "translation_vi": "Cuộc cải cách đặc biệt ở chỗ nó trao quyền tự chủ ngân sách trực tiếp cho hội đồng trường vùng nông thôn.",
+      "translation_en": "The reform is unusual in that it devolves budgetary discretion directly to rural school boards."
+    },
+    {
+      "id": "en_c2_in_that_and_inasmuch_as_c4",
+      "grammar_point_id": "en_c2_in_that_and_inasmuch_as",
+      "min_vocab_level": "C2",
+      "sentence": "Inasmuch as the treaty lacks an independent tribunal, enforcement depends heavily on diplomatic norms.",
+      "translation_vi": "Chừng nào hiệp ước còn thiếu một tòa án độc lập, việc thực thi vẫn phụ thuộc lớn vào chuẩn mực ngoại giao.",
+      "translation_en": "Inasmuch as the treaty lacks an independent tribunal, enforcement depends heavily on diplomatic norms."
+    },
+    {
+      "id": "en_c2_in_that_and_inasmuch_as_c5",
+      "grammar_point_id": "en_c2_in_that_and_inasmuch_as",
+      "min_vocab_level": "C2",
+      "sentence": "Historical analogies illuminate policy debates only insofar as underlying institutional contexts align.",
+      "translation_vi": "Các phép so sánh lịch sử chỉ soi sáng tranh luận chính sách trong chừng mực bối cảnh thể chế nền tảng tương đồng.",
+      "translation_en": "Historical analogies illuminate policy debates only insofar as underlying institutional contexts align."
+    },
+    {
+      "id": "en_c2_what_with_causality_c1",
+      "grammar_point_id": "en_c2_what_with_causality",
+      "min_vocab_level": "C1",
+      "sentence": "What with the unexpected heat wave and the subway repairs, commuting felt exhausting all week.",
+      "translation_vi": "Nào là đợt nắng nóng bất ngờ lại thêm sửa chữa tàu điện ngầm, việc đi làm suốt cả tuần thật mệt mỏi.",
+      "translation_en": "What with the unexpected heat wave and the subway repairs, commuting felt exhausting all week."
+    },
+    {
+      "id": "en_c2_what_with_causality_c2",
+      "grammar_point_id": "en_c2_what_with_causality",
+      "min_vocab_level": "C1",
+      "sentence": "What with mentoring three interns and drafting the quarterly audit, I barely left my desk.",
+      "translation_vi": "Vừa hướng dẫn ba thực tập sinh vừa soạn báo cáo kiểm toán quý, tôi hầu như chẳng rời khỏi bàn làm việc.",
+      "translation_en": "What with mentoring three interns and drafting the quarterly audit, I barely left my desk."
+    },
+    {
+      "id": "en_c2_what_with_causality_c3",
+      "grammar_point_id": "en_c2_what_with_causality",
+      "min_vocab_level": "C2",
+      "sentence": "What with erratic monsoon patterns and depleted reservoirs, regional agronomists urged drought-tolerant crops.",
+      "translation_vi": "Nào là gió mùa thất thường cộng thêm hồ chứa cạn kiệt, các nhà nông học khuyến nghị trồng giống cây chịu hạn.",
+      "translation_en": "What with erratic monsoon patterns and depleted reservoirs, regional agronomists urged drought-tolerant crops."
+    },
+    {
+      "id": "en_c2_what_with_causality_c4",
+      "grammar_point_id": "en_c2_what_with_causality",
+      "min_vocab_level": "C2",
+      "sentence": "What with curating the retrospective and translating the catalogue essays, she deferred her sabbatical.",
+      "translation_vi": "Vừa giám tuyển triển lãm hồi cố lại vừa dịch các bài tiểu luận danh mục, bà đành hoãn kỳ nghỉ nghiên cứu.",
+      "translation_en": "What with curating the retrospective and translating the catalogue essays, she deferred her sabbatical."
+    },
+    {
+      "id": "en_c2_what_with_causality_c5",
+      "grammar_point_id": "en_c2_what_with_causality",
+      "min_vocab_level": "C2",
+      "sentence": "What with soaring freight surcharges and customs backlogs, independent bookstores faced thin margins.",
+      "translation_vi": "Vừa gánh phụ phí vận tải tăng vọt vừa kẹt thông quan, các hiệu sách độc lập đối mặt biên lợi nhuận mỏng manh.",
+      "translation_en": "What with soaring freight surcharges and customs backlogs, independent bookstores faced thin margins."
+    },
+    {
+      "id": "en_c2_let_alone_much_less_c1",
+      "grammar_point_id": "en_c2_let_alone_much_less",
+      "min_vocab_level": "C1",
+      "sentence": "I barely had time to skim the executive summary, let alone verify every statistical appendix.",
+      "translation_vi": "Tôi còn suýt không kịp đọc lướt phần tóm tắt, huống hồ kiểm chứng từng phụ lục thống kê.",
+      "translation_en": "I barely had time to skim the executive summary, let alone verify every statistical appendix."
+    },
+    {
+      "id": "en_c2_let_alone_much_less_c2",
+      "grammar_point_id": "en_c2_let_alone_much_less",
+      "min_vocab_level": "C1",
+      "sentence": "The narrow harbor could not accommodate modern ferries, much less deep-draft cargo vessels.",
+      "translation_vi": "Bến cảng chật hẹp còn chẳng đón nổi phà hiện đại, càng không thể tiếp nhận tàu chở hàng mớn nước sâu.",
+      "translation_en": "The narrow harbor could not accommodate modern ferries, much less deep-draft cargo vessels."
+    },
+    {
+      "id": "en_c2_let_alone_much_less_c3",
+      "grammar_point_id": "en_c2_let_alone_much_less",
+      "min_vocab_level": "C2",
+      "sentence": "No contemporary chronicler recorded the architect's birthplace, still less the details of his apprenticeship.",
+      "translation_vi": "Chẳng có sử gia đương thời nào chép lại nơi sinh của vị kiến trúc sư, huống chi chi tiết quãng thời gian học nghề.",
+      "translation_en": "No contemporary chronicler recorded the architect's birthplace, still less the details of his apprenticeship."
+    },
+    {
+      "id": "en_c2_let_alone_much_less_c4",
+      "grammar_point_id": "en_c2_let_alone_much_less",
+      "min_vocab_level": "C2",
+      "sentence": "The committee could scarcely agree on a meeting agenda, let alone forge a comprehensive charter.",
+      "translation_vi": "Ủy ban còn khó khăn mới chốt được chương trình nghị sự, nói gì đến soạn thảo một bản hiến chương toàn diện.",
+      "translation_en": "The committee could scarcely agree on a meeting agenda, let alone forge a comprehensive charter."
+    },
+    {
+      "id": "en_c2_let_alone_much_less_c5",
+      "grammar_point_id": "en_c2_let_alone_much_less",
+      "min_vocab_level": "C2",
+      "sentence": "Without standardized calibration, instruments cannot yield reproducible measurements, much less support peer review.",
+      "translation_vi": "Thiếu hiệu chuẩn đồng bộ, thiết bị còn không cho ra phép đo lặp lại được, huống chi đủ sức vượt qua phản biện khoa học.",
+      "translation_en": "Without standardized calibration, instruments cannot yield reproducible measurements, much less support peer review."
+    },
+    {
+      "id": "en_c2_not_so_much_as_c1",
+      "grammar_point_id": "en_c2_not_so_much_as",
+      "min_vocab_level": "C1",
+      "sentence": "The delay was caused not so much by bad weather as by a shortage of spare parts.",
+      "translation_vi": "Sự chậm trễ không hẳn do thời tiết xấu mà đúng hơn là do thiếu phụ tùng thay thế.",
+      "translation_en": "The delay was caused not so much by bad weather as by a shortage of spare parts."
+    },
+    {
+      "id": "en_c2_not_so_much_as_c2",
+      "grammar_point_id": "en_c2_not_so_much_as",
+      "min_vocab_level": "C1",
+      "sentence": "She felt not so much disappointed as relieved that the drawn-out negotiation had finally ended.",
+      "translation_vi": "Cô không hẳn thấy thất vọng mà đúng hơn là nhẹ nhõm vì cuộc đàm phán kéo dài cuối cùng đã khép lại.",
+      "translation_en": "She felt not so much disappointed as relieved that the drawn-out negotiation had finally ended."
+    },
+    {
+      "id": "en_c2_not_so_much_as_c3",
+      "grammar_point_id": "en_c2_not_so_much_as",
+      "min_vocab_level": "C2",
+      "sentence": "The pavilion functions not so much as a conventional museum as an active workshop for restoration.",
+      "translation_vi": "Gian nhà này hoạt động không hẳn như một bảo tàng thông thường mà giống một xưởng phục chế đang vận hành.",
+      "translation_en": "The pavilion functions not so much as a conventional museum as an active workshop for restoration."
+    },
+    {
+      "id": "en_c2_not_so_much_as_c4",
+      "grammar_point_id": "en_c2_not_so_much_as",
+      "min_vocab_level": "C2",
+      "sentence": "His critique targeted not so much the policy's ambition as its lack of measurable milestones.",
+      "translation_vi": "Bài phê bình của ông không hẳn nhắm vào tham vọng của chính sách mà nhắm vào việc thiếu các mốc đo lường cụ thể.",
+      "translation_en": "His critique targeted not so much the policy's ambition as its lack of measurable milestones."
+    },
+    {
+      "id": "en_c2_not_so_much_as_c5",
+      "grammar_point_id": "en_c2_not_so_much_as",
+      "min_vocab_level": "C2",
+      "sentence": "The stalemate reflected not so much personal animosity as deeply entrenched institutional incentives.",
+      "translation_vi": "Thế bế tắc phản ánh không hẳn sự hiềm khích cá nhân mà là các cơ chế khuyến khích ăn sâu trong thể chế.",
+      "translation_en": "The stalemate reflected not so much personal animosity as deeply entrenched institutional incentives."
+    },
+    {
+      "id": "en_c2_may_well_might_as_well_c1",
+      "grammar_point_id": "en_c2_may_well_might_as_well",
+      "min_vocab_level": "C1",
+      "sentence": "This quiet neighborhood cafe may well become the team's favorite spot for weekly reviews.",
+      "translation_vi": "Quán cà phê khu phố yên tĩnh này rất có thể sẽ trở thành địa điểm ưa thích cho các buổi họp tuần của nhóm.",
+      "translation_en": "This quiet neighborhood cafe may well become the team's favorite spot for weekly reviews."
+    },
+    {
+      "id": "en_c2_may_well_might_as_well_c2",
+      "grammar_point_id": "en_c2_may_well_might_as_well",
+      "min_vocab_level": "C1",
+      "sentence": "Now that we are already at the station, we might as well pick up next week's rail passes.",
+      "translation_vi": "Đã sẵn đang ở nhà ga rồi, thôi thì chúng ta mua luôn vé tàu tuần sau cho tiện.",
+      "translation_en": "Now that we are already at the station, we might as well pick up next week's rail passes."
+    },
+    {
+      "id": "en_c2_may_well_might_as_well_c3",
+      "grammar_point_id": "en_c2_may_well_might_as_well",
+      "min_vocab_level": "C2",
+      "sentence": "The newly uncovered ledger may well have belonged to an early seventeenth-century guild master.",
+      "translation_vi": "Cuốn sổ cái mới phát hiện rất có thể từng thuộc về một bậc thầy phường hội đầu thế kỷ mười bảy.",
+      "translation_en": "The newly uncovered ledger may well have belonged to an early seventeenth-century guild master."
+    },
+    {
+      "id": "en_c2_may_well_might_as_well_c4",
+      "grammar_point_id": "en_c2_may_well_might_as_well",
+      "min_vocab_level": "C2",
+      "sentence": "If the committee insists on reopening every clause, we might just as well draft a fresh accord.",
+      "translation_vi": "Nếu ủy ban khăng khăng sửa lại từng điều khoản một, thôi thì ta soạn hẳn một bản hiệp định mới cho xong.",
+      "translation_en": "If the committee insists on reopening every clause, we might just as well draft a fresh accord."
+    },
+    {
+      "id": "en_c2_may_well_might_as_well_c5",
+      "grammar_point_id": "en_c2_may_well_might_as_well",
+      "min_vocab_level": "C2",
+      "sentence": "Long-term investment in local rail electrification could well outlast several generations of road projects.",
+      "translation_vi": "Đầu tư dài hạn vào điện khí hóa đường sắt địa phương rất có thể sẽ bền vững vượt qua nhiều thế hệ dự án đường bộ.",
+      "translation_en": "Long-term investment in local rail electrification could well outlast several generations of road projects."
+    },
+    {
+      "id": "en_c2_if_only_to_and_if_anything_c1",
+      "grammar_point_id": "en_c2_if_only_to_and_if_anything",
+      "min_vocab_level": "C1",
+      "sentence": "The brisk autumn wind did not deter runners; if anything, it made the pace feel faster.",
+      "translation_vi": "Làn gió thu se lạnh không hề cản bước người chạy; ngược lại nó còn giúp nhịp chạy thêm phần hứng khởi.",
+      "translation_en": "The brisk autumn wind did not deter runners; if anything, it made the pace feel faster."
+    },
+    {
+      "id": "en_c2_if_only_to_and_if_anything_c2",
+      "grammar_point_id": "en_c2_if_only_to_and_if_anything",
+      "min_vocab_level": "C1",
+      "sentence": "Read the preface carefully, if only to grasp why the translator preserved archaic spellings.",
+      "translation_vi": "Hãy đọc kỹ lời tựa, dù chỉ để hiểu vì sao dịch giả giữ nguyên các cách viết chính tả cổ.",
+      "translation_en": "Read the preface carefully, if only to grasp why the translator preserved archaic spellings."
+    },
+    {
+      "id": "en_c2_if_only_to_and_if_anything_c3",
+      "grammar_point_id": "en_c2_if_only_to_and_if_anything",
+      "min_vocab_level": "C2",
+      "sentence": "Seldom, if ever, have archival blueprints aligned so seamlessly with surviving masonry.",
+      "translation_vi": "Hiếm khi nào, nếu không nói là chưa từng, bản vẽ lưu trữ lại khớp hoàn hảo với kết cấu đá còn sót lại đến thế.",
+      "translation_en": "Seldom, if ever, have archival blueprints aligned so seamlessly with surviving masonry."
+    },
+    {
+      "id": "en_c2_if_only_to_and_if_anything_c4",
+      "grammar_point_id": "en_c2_if_only_to_and_if_anything",
+      "min_vocab_level": "C2",
+      "sentence": "The stricter peer-review standards did not slow publication; if anything, they eliminated costly errata.",
+      "translation_vi": "Tiêu chuẩn phản biện chặt chẽ hơn không làm chậm xuất bản; ngược lại nó còn triệt tiêu những bản đính chính tốn kém.",
+      "translation_en": "The stricter peer-review standards did not slow publication; if anything, they eliminated costly errata."
+    },
+    {
+      "id": "en_c2_if_only_to_and_if_anything_c5",
+      "grammar_point_id": "en_c2_if_only_to_and_if_anything",
+      "min_vocab_level": "C2",
+      "sentence": "We retained the legacy regression suite, if only to guarantee zero drift during major refactors.",
+      "translation_vi": "Chúng tôi giữ lại bộ kiểm thử hồi quy cũ, dù chỉ nhằm bảo đảm không có chút sai lệch nào khi tái cấu trúc lớn.",
+      "translation_en": "We retained the legacy regression suite, if only to guarantee zero drift during major refactors."
+    },
+    {
+      "id": "en_c2_should_it_happen_that_for_all_c1",
+      "grammar_point_id": "en_c2_should_it_happen_that_for_all",
+      "min_vocab_level": "C1",
+      "sentence": "The mountain inn was warmly welcoming, albeit somewhat sparse in modern amenities.",
+      "translation_vi": "Quán trọ vùng núi tiếp đón vô cùng nồng hậu, dù tiện nghi hiện đại có phần giản dị.",
+      "translation_en": "The mountain inn was warmly welcoming, albeit somewhat sparse in modern amenities."
+    },
+    {
+      "id": "en_c2_should_it_happen_that_for_all_c2",
+      "grammar_point_id": "en_c2_should_it_happen_that_for_all",
+      "min_vocab_level": "C1",
+      "sentence": "For all its modest footprint, the botanical greenhouse houses over eight hundred alpine species.",
+      "translation_vi": "Dù diện tích khiêm tốn, nhà kính thực vật vẫn nuôi dưỡng hơn tám trăm loài cây núi cao.",
+      "translation_en": "For all its modest footprint, the botanical greenhouse houses over eight hundred alpine species."
+    },
+    {
+      "id": "en_c2_should_it_happen_that_for_all_c3",
+      "grammar_point_id": "en_c2_should_it_happen_that_for_all",
+      "min_vocab_level": "C2",
+      "sentence": "Notwithstanding fierce maritime squalls, the survey vessel completed every depth sounding on schedule.",
+      "translation_vi": "Bất chấp những cơn giông biển dữ dội, tàu khảo sát vẫn hoàn thành mọi phép đo độ sâu đúng lịch trình.",
+      "translation_en": "Notwithstanding fierce maritime squalls, the survey vessel completed every depth sounding on schedule."
+    },
+    {
+      "id": "en_c2_should_it_happen_that_for_all_c4",
+      "grammar_point_id": "en_c2_should_it_happen_that_for_all",
+      "min_vocab_level": "C2",
+      "sentence": "For all their theoretical elegance, those macroeconomic forecasts faltered during the supply shock.",
+      "translation_vi": "Dù rất mượt mà về mặt lý thuyết, những dự báo kinh tế vĩ mô đó vẫn chệch hướng trước cú sốc nguồn cung.",
+      "translation_en": "For all their theoretical elegance, those macroeconomic forecasts faltered during the supply shock."
+    },
+    {
+      "id": "en_c2_should_it_happen_that_for_all_c5",
+      "grammar_point_id": "en_c2_should_it_happen_that_for_all",
+      "min_vocab_level": "C2",
+      "sentence": "The translation captures the original cadence admirably, albeit at the occasional cost of literalness.",
+      "translation_vi": "Bản dịch nắm bắt xuất sắc nhịp điệu nguyên tác, dù đôi lúc phải đánh đổi tính sát nghĩa từng chữ.",
+      "translation_en": "The translation captures the original cadence admirably, albeit at the occasional cost of literalness."
+    },
+    {
+      "id": "en_c2_zero_relative_and_pied_piping_c1",
+      "grammar_point_id": "en_c2_zero_relative_and_pied_piping",
+      "min_vocab_level": "C1",
+      "sentence": "The library adopted a lending arrangement whereby partner universities share rare microfilm reels.",
+      "translation_vi": "Thư viện áp dụng cơ chế cho mượn theo đó các trường đại học đối tác chia sẻ các cuộn vi phim quý hiếm.",
+      "translation_en": "The library adopted a lending arrangement whereby partner universities share rare microfilm reels."
+    },
+    {
+      "id": "en_c2_zero_relative_and_pied_piping_c2",
+      "grammar_point_id": "en_c2_zero_relative_and_pied_piping",
+      "min_vocab_level": "C1",
+      "sentence": "The conductor lowered her baton, whereupon the packed auditorium rose for a standing ovation.",
+      "translation_vi": "Nữ nhạc trưởng vừa hạ đũa chỉ huy xuống, ngay lập tức cả khán phòng chật kín đứng dậy vỗ tay vang dội.",
+      "translation_en": "The conductor lowered her baton, whereupon the packed auditorium rose for a standing ovation."
+    },
+    {
+      "id": "en_c2_zero_relative_and_pied_piping_c3",
+      "grammar_point_id": "en_c2_zero_relative_and_pied_piping",
+      "min_vocab_level": "C2",
+      "sentence": "They negotiated a covenant wherein local cooperatives retain stewardship over communal forests.",
+      "translation_vi": "Họ đàm phán một giao ước trong đó các hợp tác xã địa phương giữ quyền quản lý rừng cộng đồng.",
+      "translation_en": "They negotiated a covenant wherein local cooperatives retain stewardship over communal forests."
+    },
+    {
+      "id": "en_c2_zero_relative_and_pied_piping_c4",
+      "grammar_point_id": "en_c2_zero_relative_and_pied_piping",
+      "min_vocab_level": "C2",
+      "sentence": "A deterministic pipeline was established whereby every grammar change triggers automated integrity checks.",
+      "translation_vi": "Một quy trình xác định đã được thiết lập mà theo đó mọi thay đổi ngữ pháp đều kích hoạt kiểm tra toàn vẹn tự động.",
+      "translation_en": "A deterministic pipeline was established whereby every grammar change triggers automated integrity checks."
+    },
+    {
+      "id": "en_c2_zero_relative_and_pied_piping_c5",
+      "grammar_point_id": "en_c2_zero_relative_and_pied_piping",
+      "min_vocab_level": "C2",
+      "sentence": "The archivist produced the original bill of lading, whereupon the dispute over provenance dissolved.",
+      "translation_vi": "Vị lưu trữ viên đưa ra vận đơn gốc, ngay lập tức cuộc tranh cãi về xuất xứ chấm dứt hoàn toàn.",
+      "translation_en": "The archivist produced the original bill of lading, whereupon the dispute over provenance dissolved."
+    },
+    {
+      "id": "en_c2_free_indirect_and_backshift_exceptions_c1",
+      "grammar_point_id": "en_c2_free_indirect_and_backshift_exceptions",
+      "min_vocab_level": "C1",
+      "sentence": "The hydrologist reminded the council that wetland marshes filter runoff far more effectively than concrete canals.",
+      "translation_vi": "Nhà thủy văn nhắc nhở hội đồng rằng đầm lầy lọc nước chảy tràn hiệu quả hơn rất nhiều so với kênh bê tông.",
+      "translation_en": "The hydrologist reminded the council that wetland marshes filter runoff far more effectively than concrete canals."
+    },
+    {
+      "id": "en_c2_free_indirect_and_backshift_exceptions_c2",
+      "grammar_point_id": "en_c2_free_indirect_and_backshift_exceptions",
+      "min_vocab_level": "C1",
+      "sentence": "He lingered by the empty platform. Surely the evening express could not have left without an announcement?",
+      "translation_vi": "Anh nán lại bên sân ga vắng lặng. Chắc chắn chuyến tàu tốc hành buổi tối không thể rời đi mà không thông báo chứ?",
+      "translation_en": "He lingered by the empty platform. Surely the evening express could not have left without an announcement?"
+    },
+    {
+      "id": "en_c2_free_indirect_and_backshift_exceptions_c3",
+      "grammar_point_id": "en_c2_free_indirect_and_backshift_exceptions",
+      "min_vocab_level": "C2",
+      "sentence": "Galileo's notebooks demonstrated that moons orbit Jupiter independently of Earth's motion.",
+      "translation_vi": "Sổ ghi chép của Galileo chứng minh rằng các vệ tinh quay quanh Sao Mộc độc lập với chuyển động của Trái Đất.",
+      "translation_en": "Galileo's notebooks demonstrated that moons orbit Jupiter independently of Earth's motion."
+    },
+    {
+      "id": "en_c2_free_indirect_and_backshift_exceptions_c4",
+      "grammar_point_id": "en_c2_free_indirect_and_backshift_exceptions",
+      "min_vocab_level": "C2",
+      "sentence": "She turned the brittle envelope over in her hands. Why had her grandfather hidden it beneath the floorboards?",
+      "translation_vi": "Cô xoay lật chiếc phong bì giòn cũ trên tay. Vì sao ông nội cô lại giấu nó dưới tấm ván sàn?",
+      "translation_en": "She turned the brittle envelope over in her hands. Why had her grandfather hidden it beneath the floorboards?"
+    },
+    {
+      "id": "en_c2_free_indirect_and_backshift_exceptions_c5",
+      "grammar_point_id": "en_c2_free_indirect_and_backshift_exceptions",
+      "min_vocab_level": "C2",
+      "sentence": "Recent phonetic fieldwork confirmed that tonal contrasts persist across all younger speakers in the valley.",
+      "translation_vi": "Nghiên cứu thực địa ngữ âm gần đây xác nhận rằng các đối lập thanh điệu vẫn tồn tại ở toàn bộ thế hệ trẻ trong thung lũng.",
+      "translation_en": "Recent phonetic fieldwork confirmed that tonal contrasts persist across all younger speakers in the valley."
+    }
+  ]
+}

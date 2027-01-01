@@ -28,6 +28,12 @@
           "reading": "",
           "meaning_vi": "Hiếm khi nào tôi thấy một chương trình từ vựng có cấu trúc mạch lạc đến vậy.",
           "meaning_en": "Rarely have I seen such a well-structured vocabulary curriculum."
+        },
+        {
+          "sentence": "Under no circumstances should sensitive user backups be shared without consent.",
+          "reading": "",
+          "meaning_vi": "Trong bất kỳ hoàn cảnh nào cũng không được chia sẻ bản sao lưu nhạy cảm của người dùng khi chưa có sự đồng ý.",
+          "meaning_en": "Under no circumstances should sensitive user backups be shared without consent."
         }
       ]
     },
@@ -55,6 +61,12 @@
           "reading": "",
           "meaning_vi": "Điều khiến cả nhóm ngạc nhiên nhất là tốc độ tìm kiếm ngoại tuyến.",
           "meaning_en": "What surprised the team most was the speed of the offline search."
+        },
+        {
+          "sentence": "It was the lead archivist who discovered the missing correspondence in the vault.",
+          "reading": "",
+          "meaning_vi": "Chính trưởng ban lưu trữ là người đã tìm thấy tập thư từ thất lạc trong kho.",
+          "meaning_en": "It was the lead archivist who discovered the missing correspondence in the vault."
         }
       ]
     },
@@ -82,6 +94,12 @@
           "reading": "",
           "meaning_vi": "Điều thiết yếu là bản sao lưu phải được xác minh trước mọi lần nâng cấp lược đồ.",
           "meaning_en": "It is essential that the backup be verified before any schema upgrade."
+        },
+        {
+          "sentence": "The committee recommended that the revised policy take effect immediately.",
+          "reading": "",
+          "meaning_vi": "Ủy ban kiến nghị rằng chính sách sửa đổi cần có hiệu lực ngay lập tức.",
+          "meaning_en": "The committee recommended that the revised policy take effect immediately."
         }
       ]
     },
@@ -109,6 +127,12 @@
           "reading": "",
           "meaning_vi": "Nếu chúng ta bỏ sót trường hợp biên đó, quá trình di trú đã thất bại.",
           "meaning_en": "Had we overlooked that edge case, the migration would have failed."
+        },
+        {
+          "sentence": "Were the grant to be approved this autumn, the laboratory could expand its fieldwork.",
+          "reading": "",
+          "meaning_vi": "Nếu khoản tài trợ được duyệt vào mùa thu này, phòng thí nghiệm có thể mở rộng khảo sát thực địa.",
+          "meaning_en": "Were the grant to be approved this autumn, the laboratory could expand its fieldwork."
         }
       ]
     },
@@ -136,6 +160,12 @@
           "reading": "",
           "meaning_vi": "Vào tháng Sáu tới, cô ấy sẽ đã giảng dạy ngôn ngữ học được mười năm.",
           "meaning_en": "Next June, she will have been teaching linguistics for ten years."
+        },
+        {
+          "sentence": "By the time the summit opens, the engineers will have been testing the network for six months.",
+          "reading": "",
+          "meaning_vi": "Vào lúc hội nghị khai mạc, các kỹ sư sẽ đã thử nghiệm mạng lưới liên tục suốt sáu tháng.",
+          "meaning_en": "By the time the summit opens, the engineers will have been testing the network for six months."
         }
       ]
     },
@@ -163,6 +193,12 @@
           "reading": "",
           "meaning_vi": "Bản thảo được cho là đã được viết vào thế kỷ 14.",
           "meaning_en": "The manuscript is believed to have been written in the 14th century."
+        },
+        {
+          "sentence": "It is estimated that coastal wetlands absorb a substantial share of storm surges.",
+          "reading": "",
+          "meaning_vi": "Người ta ước tính rằng các vùng đất ngập nước ven biển hấp thụ phần đáng kể triều cường do bão.",
+          "meaning_en": "It is estimated that coastal wetlands absorb a substantial share of storm surges."
         }
       ]
     },
@@ -190,6 +226,12 @@
           "reading": "",
           "meaning_vi": "Bộ dữ liệu có nạp ngoại tuyến được không? Tôi chắc chắn hy vọng là có.",
           "meaning_en": "Will the dataset load offline? I certainly hope so."
+        },
+        {
+          "sentence": "She offered to proofread the final chapter, though she was under no obligation to.",
+          "reading": "",
+          "meaning_vi": "Cô ấy đề nghị hiệu đính chương cuối dù hoàn toàn không có nghĩa vụ phải làm vậy.",
+          "meaning_en": "She offered to proofread the final chapter, though she was under no obligation to."
         }
       ]
     },
@@ -217,6 +259,672 @@
           "reading": "",
           "meaning_vi": "Những đồng nghiệp mà cô ấy hợp tác cùng đã công bố một bài báo mang tính bước ngoặt.",
           "meaning_en": "The colleagues with whom she collaborated published a landmark paper."
+        },
+        {
+          "sentence": "The criteria by which grant applications are evaluated are published online every spring.",
+          "reading": "",
+          "meaning_vi": "Các tiêu chí dùng để đánh giá hồ sơ xin tài trợ được công bố trực tuyến vào mỗi mùa xuân.",
+          "meaning_en": "The criteria by which grant applications are evaluated are published online every spring."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_perfect_participle_clauses",
+      "language": "EN",
+      "level": "C1",
+      "title": "Perfect Participle Clauses (Having + V3 / Having been + V3)",
+      "pattern": "Having + V3 ..., S + V | Having been + V3 ..., S + V",
+      "summary_vi": "Nhấn mạnh hành động đã hoàn tất trước khi hành động chính diễn ra",
+      "summary_en": "Emphasizes that one action was completed prior to the main clause action",
+      "explanation_vi": "Dùng Having + V3 (chủ động) hoặc Having been + V3 (bị động) ở đầu câu để nén mệnh đề chỉ nguyên nhân hoặc trình tự thời gian trước đó một cách trang trọng.",
+      "explanation_en": "Uses Having + V3 (active) or Having been + V3 (passive) to concisely express prior completion or cause in formal prose.",
+      "usage_notes_vi": "Chủ ngữ ngầm của mệnh đề phân từ hoàn thành phải trùng khớp với chủ ngữ của mệnh đề chính.",
+      "usage_notes_en": "The implied subject of the perfect participle clause must match the subject of the main clause.",
+      "examples": [
+        {
+          "sentence": "Having analyzed three decades of census records, the demographers identified a clear migration trend.",
+          "reading": "",
+          "meaning_vi": "Sau khi phân tích ba thập kỷ hồ sơ điều tra dân số, các nhà nhân khẩu học đã xác định một xu hướng di cư rõ rệt.",
+          "meaning_en": "Having analyzed three decades of census records, the demographers identified a clear migration trend."
+        },
+        {
+          "sentence": "Having been restored with traditional lime mortar, the medieval bridge reopened to pedestrians.",
+          "reading": "",
+          "meaning_vi": "Sau khi được phục chế bằng vữa vôi truyền thống, cây cầu thời trung cổ đã mở cửa lại cho người đi bộ.",
+          "meaning_en": "Having been restored with traditional lime mortar, the medieval bridge reopened to pedestrians."
+        },
+        {
+          "sentence": "Not having received confirmation by noon, she contacted the registrar directly.",
+          "reading": "",
+          "meaning_vi": "Vì chưa nhận được thư xác nhận trước giữa trưa, cô ấy đã liên hệ trực tiếp với phòng giáo vụ.",
+          "meaning_en": "Not having received confirmation by noon, she contacted the registrar directly."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_nominalization_academic",
+      "language": "EN",
+      "level": "C1",
+      "title": "Academic Nominalization (Danh từ hóa trong văn viết học thuật)",
+      "pattern": "Verb / Adjective -> Abstract Noun Phrase as Subject or Object",
+      "summary_vi": "Chuyển đổi động từ và tính từ thành cụm danh từ trừu tượng để lập luận khách quan, cô đọng",
+      "summary_en": "Turns verbs and adjectives into abstract noun phrases for concise, objective academic prose",
+      "explanation_vi": "Danh từ hóa giúp tóm gọn các mệnh đề dài thành danh từ trừu tượng (như implementation, deterioration, reliance) để tạo văn phong học thuật chặt chẽ và giàu mật độ thông tin.",
+      "explanation_en": "Nominalization packs actions and qualities into abstract nouns (such as implementation, deterioration, reliance) to produce dense, objective formal writing.",
+      "usage_notes_vi": "Kết hợp cân đối với động từ chủ động mạnh để tránh câu văn trở nên nặng nề, khó đọc.",
+      "usage_notes_en": "Balance nominalizations with strong active verbs so sentences remain crisp rather than overly heavy.",
+      "examples": [
+        {
+          "sentence": "The rapid expansion of urban transit networks led to a measurable decline in commuter emissions.",
+          "reading": "",
+          "meaning_vi": "Sự mở rộng nhanh chóng của mạng lưới giao thông công cộng đô thị đã dẫn tới mức giảm đáng kể khí thải đi lại.",
+          "meaning_en": "The rapid expansion of urban transit networks led to a measurable decline in commuter emissions."
+        },
+        {
+          "sentence": "Strict adherence to sterilization protocols prevented any contamination of the samples.",
+          "reading": "",
+          "meaning_vi": "Việc tuân thủ nghiêm ngặt quy trình tiệt trùng đã ngăn chặn mọi nguy cơ nhiễm tạp mẫu vật.",
+          "meaning_en": "Strict adherence to sterilization protocols prevented any contamination of the samples."
+        },
+        {
+          "sentence": "Her reluctance to compromise on editorial accuracy earned the publication lasting credibility.",
+          "reading": "",
+          "meaning_vi": "Sự kiên quyết không thỏa hiệp về độ chính xác biên tập của bà đã mang lại uy tín bền vững cho ấn phẩm.",
+          "meaning_en": "Her reluctance to compromise on editorial accuracy earned the publication lasting credibility."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_only_inversion",
+      "language": "EN",
+      "level": "C1",
+      "title": "Inversion with 'Only after / Only by / Only when / Only if'",
+      "pattern": "Only after / by / when / if + Phrase/Clause + Auxiliary + S + V",
+      "summary_vi": "Đảo ngữ ở mệnh đề chính khi cụm điều kiện 'Only...' đứng đầu câu",
+      "summary_en": "Inverts the main clause when a fronted 'Only...' phrase or clause sets a strict condition",
+      "explanation_vi": "Khác với đảo ngữ ngay đầu câu, khi Only after / Only when / Only if dẫn đầu một mệnh đề phụ thì phép đảo ngữ diễn ra ở mệnh đề chính phía sau.",
+      "explanation_en": "When Only after, Only when, Only if, or Only by introduces an initial phrase or subordinate clause, inversion occurs in the main clause that follows.",
+      "usage_notes_vi": "Tuyệt đối không đảo ngữ bên trong mệnh đề phụ sau Only when / Only after; chỉ đảo ở mệnh đề chính.",
+      "usage_notes_en": "Never invert inside the subordinate clause after Only when or Only after; invert only the main clause.",
+      "examples": [
+        {
+          "sentence": "Only after the audit concluded did the board grasp the full scale of the shortfall.",
+          "reading": "",
+          "meaning_vi": "Chỉ sau khi đợt kiểm toán kết thúc, hội đồng quản trị mới nắm rõ toàn bộ quy mô khoản thiếu hụt.",
+          "meaning_en": "Only after the audit concluded did the board grasp the full scale of the shortfall."
+        },
+        {
+          "sentence": "Only by collaborating across disciplines can researchers tackle complex climate models.",
+          "reading": "",
+          "meaning_vi": "Chỉ bằng cách hợp tác liên ngành thì các nhà nghiên cứu mới có thể giải quyết các mô hình khí hậu phức tạp.",
+          "meaning_en": "Only by collaborating across disciplines can researchers tackle complex climate models."
+        },
+        {
+          "sentence": "Only when all witnesses have been heard will the panel issue its final verdict.",
+          "reading": "",
+          "meaning_vi": "Chỉ khi toàn bộ nhân chứng đã được lắng nghe thì hội đồng mới đưa ra phán quyết cuối cùng.",
+          "meaning_en": "Only when all witnesses have been heard will the panel issue its final verdict."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_so_such_inversion",
+      "language": "EN",
+      "level": "C1",
+      "title": "Emphatic Inversion with 'So ... that / Such ... that'",
+      "pattern": "So + Adj/Adv + Auxiliary + S + V + that ... | Such + be + N + that ...",
+      "summary_vi": "Đảo ngữ đầu câu với So hoặc Such để nhấn mạnh mức độ dữ dội của nguyên nhân",
+      "summary_en": "Fronts 'So' or 'Such' with inversion to dramatically emphasize degree and result",
+      "explanation_vi": "Đưa 'So + tính từ/trạng từ' hoặc 'Such + be + cụm danh từ' lên đầu câu tạo hiệu ứng tu từ mạnh mẽ, rất phổ biến trong văn nghị luận và kể chuyện nâng cao.",
+      "explanation_en": "Fronting 'So + adj/adv' or 'Such + be + noun phrase' creates dramatic emphasis widely used in formal essays and literary narrative.",
+      "usage_notes_vi": "Sau 'Such' thường đi trực tiếp với động từ 'be' chia hòa hợp theo danh từ đứng sau nó (Such was the force... / Such were the demands...).",
+      "usage_notes_en": "After fronted 'Such', the verb 'be' agrees with the following noun phrase (Such was the force... / Such were the demands...).",
+      "examples": [
+        {
+          "sentence": "So persuasive was her keynote address that several skeptics reversed their stance.",
+          "reading": "",
+          "meaning_vi": "Bài phát biểu dẫn đề của bà thuyết phục đến mức nhiều người hoài nghi đã thay đổi quan điểm.",
+          "meaning_en": "So persuasive was her keynote address that several skeptics reversed their stance."
+        },
+        {
+          "sentence": "Such was the intensity of the gale that ferry services remained suspended for two days.",
+          "reading": "",
+          "meaning_vi": "Cơn gió dữ dội đến mức các chuyến phà phải tạm ngưng suốt hai ngày liền.",
+          "meaning_en": "Such was the intensity of the gale that ferry services remained suspended for two days."
+        },
+        {
+          "sentence": "So swiftly did the fire spread through the dry brush that firefighters had to summon aerial support.",
+          "reading": "",
+          "meaning_vi": "Ngọn lửa lan qua bụi cây khô nhanh đến nỗi lính cứu hỏa phải điều động hỗ trợ từ trên không.",
+          "meaning_en": "So swiftly did the fire spread through the dry brush that firefighters had to summon aerial support."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_as_inversion_comparison",
+      "language": "EN",
+      "level": "C1",
+      "title": "Formal Inversion after 'as' and 'than'",
+      "pattern": "..., as + Auxiliary + S | ... more/less ... than + Auxiliary + S",
+      "summary_vi": "Đảo trợ động từ sau 'as' và 'than' trong câu so sánh văn phong trang trọng",
+      "summary_en": "Inverts the auxiliary after 'as' and 'than' in formal comparative and parallel clauses",
+      "explanation_vi": "Trong văn viết trang trọng, sau liên từ 'as' (tương tự như) hoặc 'than' (hơn là), có thể đảo trợ động từ lên trước chủ ngữ danh từ để tránh lặp động từ chính.",
+      "explanation_en": "In formal prose, inverting the auxiliary before a noun subject after 'as' or 'than' creates balanced, concise comparisons without repeating the main verb.",
+      "usage_notes_vi": "Thường dùng khi chủ ngữ là cụm danh từ đầy đủ chứ không phải đại từ nhân xưng ngắn (như I, he, they).",
+      "usage_notes_en": "Typically used when the subject is a full noun phrase rather than a short personal pronoun (like I, he, or they).",
+      "examples": [
+        {
+          "sentence": "The northern provinces experienced severe drought, as did several neighboring regions.",
+          "reading": "",
+          "meaning_vi": "Các tỉnh phía bắc trải qua đợt hạn hán nghiêm trọng, tương tự như nhiều khu vực lân cận.",
+          "meaning_en": "The northern provinces experienced severe drought, as did several neighboring regions."
+        },
+        {
+          "sentence": "The updated transit plan allocates more funding to rail corridors than did the previous administration.",
+          "reading": "",
+          "meaning_vi": "Kế hoạch giao thông mới phân bổ nhiều ngân sách cho tuyến đường sắt hơn chính quyền tiền nhiệm.",
+          "meaning_en": "The updated transit plan allocates more funding to rail corridors than did the previous administration."
+        },
+        {
+          "sentence": "Small independent presses often champion experimental poetry, as have university journals for decades.",
+          "reading": "",
+          "meaning_vi": "Các nhà xuất bản độc lập nhỏ thường nâng đỡ thơ ca thử nghiệm, giống như các tạp chí đại học suốt nhiều thập kỷ.",
+          "meaning_en": "Small independent presses often champion experimental poetry, as have university journals for decades."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_it_extraposition",
+      "language": "EN",
+      "level": "C1",
+      "title": "Anticipatory 'It' & Extraposition (Chủ ngữ giả It nâng cao)",
+      "pattern": "It + V + (O) + Adj/N + to-V / that-clause | S + find/make/consider + it + Adj + to-V / that ...",
+      "summary_vi": "Đẩy mệnh đề chủ ngữ hoặc tân ngữ dài ra cuối câu bằng 'it' giả để câu cân đối",
+      "summary_en": "Moves heavy clause subjects or objects to the end using anticipatory 'it' for natural flow",
+      "explanation_vi": "Cấu trúc extraposition dùng 'it' làm chủ ngữ giả (It struck me as odd that...) hoặc tân ngữ giả (find it imperative that...) giúp câu văn dài trở nên mạch lạc và dễ đọc.",
+      "explanation_en": "Extraposition uses anticipatory 'it' as dummy subject or object (find it imperative that...) to keep long complex sentences balanced and readable.",
+      "usage_notes_vi": "Đừng quên bắt buộc phải có 'it' sau các động từ như find, consider, make, deem khi tân ngữ thực là cụm to-V hoặc mệnh đề that.",
+      "usage_notes_en": "Always include dummy 'it' after verbs like find, consider, make, and deem when the real object is a to-infinitive or that-clause.",
+      "examples": [
+        {
+          "sentence": "The reviewers found it remarkable that the offline model matched cloud accuracy.",
+          "reading": "",
+          "meaning_vi": "Hội đồng phản biện thấy thật đáng kinh ngạc khi mô hình ngoại tuyến đạt độ chính xác ngang hệ thống đám mây.",
+          "meaning_en": "The reviewers found it remarkable that the offline model matched cloud accuracy."
+        },
+        {
+          "sentence": "It stands to reason that clearer documentation reduces onboarding errors.",
+          "reading": "",
+          "meaning_vi": "Hoàn toàn hợp lý khi tài liệu hướng dẫn rõ ràng hơn sẽ giảm thiểu sai sót khi tiếp nhận công việc.",
+          "meaning_en": "It stands to reason that clearer documentation reduces onboarding errors."
+        },
+        {
+          "sentence": "New safety regulations make it mandatory for laboratories to log every reagent batch.",
+          "reading": "",
+          "meaning_vi": "Quy định an toàn mới bắt buộc các phòng thí nghiệm phải ghi nhật ký mọi lô hóa chất.",
+          "meaning_en": "New safety regulations make it mandatory for laboratories to log every reagent batch."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_all_cleft_and_reverse_cleft",
+      "language": "EN",
+      "level": "C1",
+      "title": "All-Clefts & Reverse Wh-Clefts (Câu chẻ với All và câu chẻ đảo)",
+      "pattern": "All (that) S + V + is/was + (to) V / N | X + is/was + what/why/where + S + V",
+      "summary_vi": "Nhấn mạnh 'tất cả những gì...' hoặc đặt trọng tâm lên đầu trước mệnh đề What/Why",
+      "summary_en": "Focuses exclusively on one point with 'All...' or fronts the focus in a reverse wh-cleft",
+      "explanation_vi": "All-cleft nhấn mạnh duy nhất một điều cần thiết hay đã xảy ra (All we need is...), còn Reverse Wh-cleft đặt trọng tâm lên đầu câu để nối mạch trực tiếp với câu trước đó.",
+      "explanation_en": "All-clefts narrow focus to a single essential point (All we need is...), while reverse wh-clefts place the emphasized item first to link smoothly to prior context.",
+      "usage_notes_vi": "Sau 'All + S + do + is/was', có thể dùng động từ nguyên mẫu không 'to' hoặc có 'to' (All she did was smile / to smile).",
+      "usage_notes_en": "After 'All + S + do + is/was', either a bare infinitive or a to-infinitive is acceptable.",
+      "examples": [
+        {
+          "sentence": "All the committee requested was a concise summary of the quarterly findings.",
+          "reading": "",
+          "meaning_vi": "Tất cả những gì ủy ban yêu cầu chỉ là một bản tóm tắt súc tích các kết quả theo quý.",
+          "meaning_en": "All the committee requested was a concise summary of the quarterly findings."
+        },
+        {
+          "sentence": "A quiet room and an hour without interruptions are what I need to finish editing.",
+          "reading": "",
+          "meaning_vi": "Một căn phòng yên tĩnh và một tiếng không bị gián đoạn chính là điều tôi cần để biên tập xong.",
+          "meaning_en": "A quiet room and an hour without interruptions are what I need to finish editing."
+        },
+        {
+          "sentence": "All you need to do is verify the checksum before applying the update.",
+          "reading": "",
+          "meaning_vi": "Tất cả những gì bạn cần làm là kiểm tra mã kiểm tổng trước khi áp dụng bản cập nhật.",
+          "meaning_en": "All you need to do is verify the checksum before applying the update."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_would_for_typical_behavior",
+      "language": "EN",
+      "level": "C1",
+      "title": "Modal 'will / would' for Characteristic Behavior & Refusal",
+      "pattern": "S + will / would + V (thói quen đặc trưng) | S + won't / wouldn't + V (sự từ chối, không chịu hoạt động)",
+      "summary_vi": "Diễn tả hành vi đặc trưng, sự cố chấp hoặc thiết bị nhất định không chịu vận hành",
+      "summary_en": "Describes characteristic habits, persistence, or stubborn refusal (including inanimate objects)",
+      "explanation_vi": "Dùng 'will' (hiện tại) và 'would' (quá khứ) để miêu tả tính cách/thói quen đặc trưng (đôi khi mang sắc thái phàn nàn khi nhấn giọng), còn 'won't / wouldn't' biểu thị sự khăng khăng từ chối.",
+      "explanation_en": "Uses 'will' (present) and 'would' (past) for characteristic habits or predictable behavior, and 'won't / wouldn't' for stubborn refusal or things failing to cooperate.",
+      "usage_notes_vi": "Không rút gọn 'will' hoặc 'would' khi nhấn mạnh sự khó chịu về một thói quen (He WILL interrupt during meetings!).",
+      "usage_notes_en": "Do not contract 'will' or 'would' when stressing irritation at a habit (He WILL interrupt during meetings!).",
+      "examples": [
+        {
+          "sentence": "The archive door simply would not budge until the locksmith oiled the rusted hinges.",
+          "reading": "",
+          "meaning_vi": "Cánh cửa kho lưu trữ nhất quyết không nhúc nhích cho đến khi thợ khóa tra dầu vào bản lề gỉ.",
+          "meaning_en": "The archive door simply would not budge until the locksmith oiled the rusted hinges."
+        },
+        {
+          "sentence": "Experienced editors will often spot an awkward transition long before a grammar checker does.",
+          "reading": "",
+          "meaning_vi": "Các biên tập viên dày dạn thường nhận ra đoạn chuyển ý gượng gạo từ rất lâu trước khi phần mềm kiểm lỗi thấy.",
+          "meaning_en": "Experienced editors will often spot an awkward transition long before a grammar checker does."
+        },
+        {
+          "sentence": "Despite repeated reminders, the contractor refused to explain why the wiring wouldn't pass inspection.",
+          "reading": "",
+          "meaning_vi": "Dù được nhắc nhiều lần, nhà thầu vẫn từ chối giải thích vì sao hệ thống dây điện không vượt qua kiểm định.",
+          "meaning_en": "Despite repeated reminders, the contractor refused to explain why the wiring wouldn't pass inspection."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_may_might_concession",
+      "language": "EN",
+      "level": "C1",
+      "title": "Concessive 'may / might ... but' (Nhượng bộ tinh tế với may / might)",
+      "pattern": "S + may / might + V (or have V3), but / yet / however ...",
+      "summary_vi": "Thừa nhận một điểm đúng ở vế đầu để làm nổi bật luận điểm phản bác mạnh hơn ở vế sau",
+      "summary_en": "Concedes a valid point in the first clause before introducing a stronger contrasting claim",
+      "explanation_vi": "Cấu trúc 'may / might ... but' là công cụ lập luận học thuật bậc C1 giúp người viết tỏ ra khách quan bằng cách thừa nhận ưu điểm hay giới hạn trước khi khẳng định quan điểm chính.",
+      "explanation_en": "Concessive 'may / might ... but' is a hallmark of balanced C1 argumentation, acknowledging a fact or limitation before advancing a weightier counterpoint.",
+      "usage_notes_vi": "Dùng 'may/might have + V3' khi sự việc được thừa nhận nằm trong quá khứ.",
+      "usage_notes_en": "Use 'may/might have + V3' when the conceded point refers to a past event.",
+      "examples": [
+        {
+          "sentence": "The initial prototype may appear modest, yet its architecture handles remarkable throughput.",
+          "reading": "",
+          "meaning_vi": "Bản mẫu ban đầu có vẻ khiêm tốn, nhưng kiến trúc của nó lại xử lý được lưu lượng đáng nể.",
+          "meaning_en": "The initial prototype may appear modest, yet its architecture handles remarkable throughput."
+        },
+        {
+          "sentence": "He might have lacked formal training in acoustics, but his ear for hall resonance was unmatched.",
+          "reading": "",
+          "meaning_vi": "Ông có thể thiếu đào tạo bài bản về âm học, nhưng đôi tai cảm nhận độ vang khán phòng thì không ai sánh kịp.",
+          "meaning_en": "He might have lacked formal training in acoustics, but his ear for hall resonance was unmatched."
+        },
+        {
+          "sentence": "Synthetic fertilizers may boost short-term yields, but they gradually deplete soil biodiversity.",
+          "reading": "",
+          "meaning_vi": "Phân bón hóa học có thể đẩy năng suất ngắn hạn, nhưng chúng dần làm suy kiệt đa dạng sinh học đất.",
+          "meaning_en": "Synthetic fertilizers may boost short-term yields, but they gradually deplete soil biodiversity."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_should_evaluation_clauses",
+      "language": "EN",
+      "level": "C1",
+      "title": "Evaluative 'should' in That-Clauses (Should bày tỏ đánh giá, ngạc nhiên)",
+      "pattern": "It is strange / natural / regrettable / ironic + that + S + should + V",
+      "summary_vi": "Dùng 'should' sau tính từ cảm xúc/đánh giá để tăng sắc thái trang trọng và nhấn mạnh phản ứng",
+      "summary_en": "Uses 'should' in that-clauses after evaluative adjectives to convey formal reaction or surprise",
+      "explanation_vi": "Sau các tính từ đánh giá (odd, remarkable, unfortunate, fitting, absurd) hoặc động từ cảm xúc, thêm 'should' vào mệnh đề that không mang nghĩa nghĩa vụ mà nhấn mạnh sự ngạc nhiên hay nhận xét chủ quan.",
+      "explanation_en": "After evaluative adjectives (odd, remarkable, unfortunate, fitting, absurd), 'should' expresses attitude or surprise rather than obligation.",
+      "usage_notes_vi": "Có thể dùng 'should have + V3' để bày tỏ đánh giá về một sự việc đã xảy ra trong quá khứ.",
+      "usage_notes_en": "Use 'should have + V3' to express an evaluative reaction to a past event.",
+      "examples": [
+        {
+          "sentence": "It is ironic that a manual on clear writing should contain so many ambiguous passages.",
+          "reading": "",
+          "meaning_vi": "Thật trớ trêu khi một cuốn cẩm nang về viết rõ ràng lại chứa quá nhiều đoạn văn mơ hồ.",
+          "meaning_en": "It is ironic that a manual on clear writing should contain so many ambiguous passages."
+        },
+        {
+          "sentence": "It seems wholly fitting that the library should be named after its most devoted benefactor.",
+          "reading": "",
+          "meaning_vi": "Hoàn toàn xứng đáng khi thư viện được đặt theo tên nhà hảo tâm tận tụy nhất của nơi đây.",
+          "meaning_en": "It seems wholly fitting that the library should be named after its most devoted benefactor."
+        },
+        {
+          "sentence": "It is regrettable that two competing standards should have fractured the early ecosystem.",
+          "reading": "",
+          "meaning_vi": "Thật đáng tiếc khi hai tiêu chuẩn cạnh tranh nhau lại chia rẽ hệ sinh thái thuở ban đầu.",
+          "meaning_en": "It is regrettable that two competing standards should have fractured the early ecosystem."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_reduced_adverbial_clauses",
+      "language": "EN",
+      "level": "C1",
+      "title": "Verbless & Reduced Adverbial Clauses (Mệnh đề trạng ngữ rút gọn)",
+      "pattern": "When / While / Although / Once / If / Unless + Adj / Past Participle / Prepositional Phrase, S + V",
+      "summary_vi": "Lược bỏ chủ ngữ và động từ 'be' sau liên từ phụ thuộc để câu văn súc tích, chuẩn mực",
+      "summary_en": "Omits subject and 'be' after subordinating conjunctions for crisp, economical style",
+      "explanation_vi": "Khi mệnh đề phụ có chung chủ ngữ với mệnh đề chính (hoặc chủ ngữ chung chung như 'it'), có thể lược bỏ S + be sau các liên từ when, while, though, once, if, unless.",
+      "explanation_en": "When a subordinate adverbial clause shares the main subject (or an understood 'it'), omitting subject + 'be' after when, though, once, if, or unless tightens the prose.",
+      "usage_notes_vi": "Luôn kiểm tra chủ ngữ mệnh đề chính khớp với mệnh đề rút gọn để tránh lỗi phân từ treo (dangling modifier).",
+      "usage_notes_en": "Verify that the main clause subject logically fits the reduced clause to avoid dangling modifiers.",
+      "examples": [
+        {
+          "sentence": "Once properly calibrated, the optical sensor delivers consistent readings in low light.",
+          "reading": "",
+          "meaning_vi": "Một khi đã được hiệu chuẩn đúng cách, cảm biến quang học cho ra kết quả ổn định ngay cả khi thiếu sáng.",
+          "meaning_en": "Once properly calibrated, the optical sensor delivers consistent readings in low light."
+        },
+        {
+          "sentence": "Although modest in scale, the regional exhibition attracted curators from across Europe.",
+          "reading": "",
+          "meaning_vi": "Dù quy mô khiêm tốn, triển lãm cấp vùng vẫn thu hút các giám tuyển từ khắp châu Âu.",
+          "meaning_en": "Although modest in scale, the regional exhibition attracted curators from across Europe."
+        },
+        {
+          "sentence": "Unless explicitly authorized in writing, external contractors may not access the archive.",
+          "reading": "",
+          "meaning_vi": "Trừ khi được ủy quyền rõ ràng bằng văn bản, nhà thầu bên ngoài không được phép truy cập kho lưu trữ.",
+          "meaning_en": "Unless explicitly authorized in writing, external contractors may not access the archive."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_complex_prepositions",
+      "language": "EN",
+      "level": "C1",
+      "title": "Formal Complex Prepositions (Cụm giới từ học thuật trang trọng)",
+      "pattern": "in light of / by virtue of / with regard to / in lieu of / on behalf of + N / V-ing",
+      "summary_vi": "Kết nối ý tưởng chính xác bằng các cụm giới từ trang trọng trong báo cáo và văn bản pháp lý",
+      "summary_en": "Links ideas precisely using multi-word formal prepositions in reports and scholarly writing",
+      "explanation_vi": "Các cụm giới từ nhiều từ như in light of (xét theo), by virtue of (nhờ vào), in lieu of (thay cho), with regard to (về vấn đề) giúp xác lập quan hệ logic sắc nét mà không cần viết mệnh đề dài.",
+      "explanation_en": "Multi-word prepositions such as in light of, by virtue of, in lieu of, and with regard to establish precise logical links without wordy clauses.",
+      "usage_notes_vi": "Theo sau cụm giới từ luôn là danh từ, cụm danh từ hoặc danh động từ (V-ing), không dùng mệnh đề có động từ chia thì.",
+      "usage_notes_en": "Always follow complex prepositions with a noun phrase or gerund (V-ing), never a finite clause.",
+      "examples": [
+        {
+          "sentence": "In light of recent seismic readings, engineers reinforced the eastern retaining wall.",
+          "reading": "",
+          "meaning_vi": "Xét theo các chỉ số địa chấn gần đây, các kỹ sư đã gia cố bức tường chắn phía đông.",
+          "meaning_en": "In light of recent seismic readings, engineers reinforced the eastern retaining wall."
+        },
+        {
+          "sentence": "She qualified for the fellowship by virtue of her groundbreaking fieldwork in marine acoustics.",
+          "reading": "",
+          "meaning_vi": "Cô ấy đủ điều kiện nhận học bổng nhờ công trình khảo sát thực địa đột phá về âm học biển.",
+          "meaning_en": "She qualified for the fellowship by virtue of her groundbreaking fieldwork in marine acoustics."
+        },
+        {
+          "sentence": "Staff may opt for two additional leave days in lieu of overtime compensation.",
+          "reading": "",
+          "meaning_vi": "Nhân viên có thể chọn thêm hai ngày nghỉ phép thay cho khoản tiền làm thêm giờ.",
+          "meaning_en": "Staff may opt for two additional leave days in lieu of overtime compensation."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_passive_infinitive_after_nouns",
+      "language": "EN",
+      "level": "C1",
+      "title": "Passive Infinitives & 'be to' for Arrangements and Obligations",
+      "pattern": "S + be + to V / to be V3 | N + to be V3 (there is much to be done)",
+      "summary_vi": "Diễn tả kế hoạch chính thức, chỉ thị bắt buộc hoặc việc cần được xử lý trong văn phong báo chí",
+      "summary_en": "Expresses official arrangements, formal directives, or actions waiting to be carried out",
+      "explanation_vi": "Cấu trúc 'be to + V' xuất hiện dày đặc trong tin tức, quy định và hợp đồng (The treaty is to be signed...), còn động từ nguyên mẫu bị động 'to be V3' nêu rõ việc còn phải thực hiện.",
+      "explanation_en": "'Be to + V' frequently states official schedules, rules, and obligations in journalism and regulations, while passive infinitives ('to be V3') denote tasks requiring completion.",
+      "usage_notes_vi": "Dùng 'was/were to have + V3' cho kế hoạch trong quá khứ nhưng cuối cùng không diễn ra.",
+      "usage_notes_en": "Use 'was/were to have + V3' for a past arrangement that was ultimately never carried out.",
+      "examples": [
+        {
+          "sentence": "All laboratory instruments are to be calibrated before the morning shift begins.",
+          "reading": "",
+          "meaning_vi": "Toàn bộ thiết bị phòng thí nghiệm phải được hiệu chuẩn trước khi ca sáng bắt đầu.",
+          "meaning_en": "All laboratory instruments are to be calibrated before the morning shift begins."
+        },
+        {
+          "sentence": "The delegates were to have met in Geneva, but weather forced a move to a virtual forum.",
+          "reading": "",
+          "meaning_vi": "Các đại biểu dự kiến gặp nhau tại Geneva, nhưng thời tiết buộc phải chuyển sang diễn đàn trực tuyến.",
+          "meaning_en": "The delegates were to have met in Geneva, but weather forced a move to a virtual forum."
+        },
+        {
+          "sentence": "There remains a great deal of archival material to be catalogued before the centenary.",
+          "reading": "",
+          "meaning_vi": "Vẫn còn rất nhiều tư liệu lưu trữ cần được lập danh mục trước lễ kỷ niệm trăm năm.",
+          "meaning_en": "There remains a great deal of archival material to be catalogued before the centenary."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_there_existential_verbs",
+      "language": "EN",
+      "level": "C1",
+      "title": "Existential 'There' with Formal & Literary Verbs",
+      "pattern": "There + remain / exist / appear to be / arise / emerge + N",
+      "summary_vi": "Mở rộng cấu trúc tồn tại 'There' với động từ trang trọng thay cho 'There is/are'",
+      "summary_en": "Extends existential 'There' with formal verbs of existence, emergence, or continuation",
+      "explanation_vi": "Trong văn viết học thuật và văn học, thay 'There is/are' bằng các động từ giàu sắc thái như remain, exist, arise, emerge, seem to be giúp câu văn tinh tế và chính xác hơn.",
+      "explanation_en": "In academic and literary prose, replacing 'There is/are' with verbs like remain, exist, arise, emerge, or appear to be adds nuance and precision.",
+      "usage_notes_vi": "Động từ sau 'There' phải chia số ít hay số nhiều hòa hợp với danh từ đứng ngay phía sau nó.",
+      "usage_notes_en": "The verb after 'There' must agree in number with the noun phrase that follows it.",
+      "examples": [
+        {
+          "sentence": "There remains considerable uncertainty regarding how rapidly glaciers will retreat.",
+          "reading": "",
+          "meaning_vi": "Vẫn còn nhiều bất định đáng kể xoay quanh tốc độ tan rút của các sông băng.",
+          "meaning_en": "There remains considerable uncertainty regarding how rapidly glaciers will retreat."
+        },
+        {
+          "sentence": "There emerged a consensus among historians that trade routes shifted earlier than thought.",
+          "reading": "",
+          "meaning_vi": "Đã hình thành sự đồng thuận trong giới sử học rằng các tuyến thương mại dịch chuyển sớm hơn dự đoán.",
+          "meaning_en": "There emerged a consensus among historians that trade routes shifted earlier than thought."
+        },
+        {
+          "sentence": "There appear to be two distinct dialects spoken across the valley's upper villages.",
+          "reading": "",
+          "meaning_vi": "Dường như có hai phương ngữ riêng biệt được sử dụng khắp các ngôi làng phía thượng thung lũng.",
+          "meaning_en": "There appear to be two distinct dialects spoken across the valley's upper villages."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_non_finite_relative_clauses",
+      "language": "EN",
+      "level": "C1",
+      "title": "Infinitive Relative Clauses (the first / only / last + N + to-V)",
+      "pattern": "the first / second / last / only / superlative + N + to V / to be V3",
+      "summary_vi": "Rút gọn mệnh đề quan hệ bằng động từ nguyên mẫu có 'to' sau số thứ tự và so sánh nhất",
+      "summary_en": "Replaces relative clauses with to-infinitives after ordinals, 'only', and superlatives",
+      "explanation_vi": "Sau the first, the second, the last, the only hoặc tính từ so sánh nhất, ta thay mệnh đề quan hệ bằng cụm to-V (chủ động) hoặc to be V3 (bị động) để câu gọn và tự nhiên hơn.",
+      "explanation_en": "After ordinals, 'only', or superlatives, a to-infinitive (active or passive) replaces a full relative clause for cleaner, more idiomatic expression.",
+      "usage_notes_vi": "Cũng dùng sau các đại từ bất định và danh từ chỉ mục đích (a reliable tool to verify data).",
+      "usage_notes_en": "Also commonly used after nouns indicating purpose or suitability (a reliable tool to verify data).",
+      "examples": [
+        {
+          "sentence": "She was the first botanist to document alpine mosses on the northern ridge.",
+          "reading": "",
+          "meaning_vi": "Bà là nhà thực vật học đầu tiên ghi nhận các loài rêu núi cao trên dãy sống núi phía bắc.",
+          "meaning_en": "She was the first botanist to document alpine mosses on the northern ridge."
+        },
+        {
+          "sentence": "This is the only surviving manuscript to be copied directly from the author's draft.",
+          "reading": "",
+          "meaning_vi": "Đây là bản thảo còn sót lại duy nhất được chép trực tiếp từ bản nháp của tác giả.",
+          "meaning_en": "This is the only surviving manuscript to be copied directly from the author's draft."
+        },
+        {
+          "sentence": "He is rarely the last person to notice a subtle flaw in an engineering diagram.",
+          "reading": "",
+          "meaning_vi": "Anh ấy hiếm khi là người cuối cùng nhận ra một lỗi tinh vi trên bản vẽ kỹ thuật.",
+          "meaning_en": "He is rarely the last person to notice a subtle flaw in an engineering diagram."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_appositive_clauses",
+      "language": "EN",
+      "level": "C1",
+      "title": "Appositive That-Clauses (Mệnh đề đồng vị giải thích danh từ trừu tượng)",
+      "pattern": "the fact / notion / assumption / belief / prospect / claim + that + S + V",
+      "summary_vi": "Giải thích rõ nội dung của một danh từ trừu tượng bằng mệnh đề 'that' hoàn chỉnh",
+      "summary_en": "Defines the exact content of an abstract head noun using a complete that-clause",
+      "explanation_vi": "Khác với mệnh đề quan hệ (nơi 'that' thay cho danh từ và có thể đổi thành 'which'), mệnh đề đồng vị chứa đầy đủ chủ-vị và giải nghĩa trực tiếp nội dung của danh từ như fact, claim, assumption.",
+      "explanation_en": "Unlike a relative clause (where 'that' acts as a pronoun replaceable by 'which'), an appositive that-clause is syntactically complete and spells out the content of nouns like fact, claim, or assumption.",
+      "usage_notes_vi": "Trong mệnh đề đồng vị, tuyệt đối không thay 'that' bằng 'which'.",
+      "usage_notes_en": "Never replace 'that' with 'which' in an appositive clause.",
+      "examples": [
+        {
+          "sentence": "The assumption that fluency requires living abroad has been challenged by modern immersion methods.",
+          "reading": "",
+          "meaning_vi": "Giả định rằng muốn nói trôi chảy phải sống ở nước ngoài đã bị thách thức bởi các phương pháp đắm mình hiện đại.",
+          "meaning_en": "The assumption that fluency requires living abroad has been challenged by modern immersion methods."
+        },
+        {
+          "sentence": "We must address the likelihood that battery capacity will degrade in freezing climates.",
+          "reading": "",
+          "meaning_vi": "Chúng ta phải tính đến khả năng dung lượng pin sẽ suy giảm trong khí hậu đóng băng.",
+          "meaning_en": "We must address the likelihood that battery capacity will degrade in freezing climates."
+        },
+        {
+          "sentence": "She rejected the notion that rigorous software architecture slows down small teams.",
+          "reading": "",
+          "meaning_vi": "Cô ấy bác bỏ quan niệm cho rằng kiến trúc phần mềm chặt chẽ làm chậm tiến độ của các nhóm nhỏ.",
+          "meaning_en": "She rejected the notion that rigorous software architecture slows down small teams."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_distancing_passive_seem_appear",
+      "language": "EN",
+      "level": "C1",
+      "title": "Distancing with 'seem / appear / happen / turn out' + Complex Infinitives",
+      "pattern": "S + seem / appear / happen / turn out + to be V-ing / to have V3 / to have been V3",
+      "summary_vi": "Diễn tả nhận định thận trọng về hành động đang diễn ra hoặc đã xảy ra trong quá khứ",
+      "summary_en": "Expresses cautious observations about ongoing or prior actions using complex infinitives",
+      "explanation_vi": "Kết hợp các động từ nối seem, appear, happen, turn out với động từ nguyên mẫu tiếp diễn (to be V-ing) hoặc hoàn thành (to have V3) giúp diễn đạt góc nhìn khách quan và chính xác về thời gian.",
+      "explanation_en": "Pairing seem, appear, happen, or turn out with continuous (to be V-ing) or perfect (to have V3) infinitives precisely expresses timing while keeping an objective tone.",
+      "usage_notes_vi": "Dùng 'to have been + V3' cho sự việc bị động đã xảy ra trước thời điểm quan sát.",
+      "usage_notes_en": "Use 'to have been + V3' for a passive event that occurred prior to the time of observation.",
+      "examples": [
+        {
+          "sentence": "The ceramic fragments appear to have been fired in a kiln dating back to the twelfth century.",
+          "reading": "",
+          "meaning_vi": "Những mảnh gốm dường như đã được nung trong một lò gốm có niên đại từ thế kỷ mười hai.",
+          "meaning_en": "The ceramic fragments appear to have been fired in a kiln dating back to the twelfth century."
+        },
+        {
+          "sentence": "Regional rail usage seems to be rebounding steadily following the timetable overhaul.",
+          "reading": "",
+          "meaning_vi": "Lượng khách đi tàu khu vực dường như đang phục hồi đều đặn sau đợt cải tổ lịch chạy tàu.",
+          "meaning_en": "Regional rail usage seems to be rebounding steadily following the timetable overhaul."
+        },
+        {
+          "sentence": "The unassuming portrait turned out to have been painted by a forgotten royal apprentice.",
+          "reading": "",
+          "meaning_vi": "Bức chân dung giản dị ấy hóa ra lại được vẽ bởi một học trò hoàng gia bị lãng quên.",
+          "meaning_en": "The unassuming portrait turned out to have been painted by a forgotten royal apprentice."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_but_for_conditionals",
+      "language": "EN",
+      "level": "C1",
+      "title": "Counterfactual 'But for' Conditionals (Điều kiện giả định với But for)",
+      "pattern": "But for + Noun Phrase, S + would / could + V (or have V3)",
+      "summary_vi": "Diễn đạt súc tích 'nếu không có ~' trong câu điều kiện giả định trang trọng",
+      "summary_en": "Concisely expresses 'if it were not for / if it had not been for' in counterfactuals",
+      "explanation_vi": "Cụm giới từ 'But for + cụm danh từ' thay thế gọn gàng cho cả mệnh đề điều kiện phủ định loại 2 và loại 3, nhấn mạnh yếu tố then chốt tạo nên kết quả thực tế.",
+      "explanation_en": "'But for + noun phrase' concisely replaces a negative 2nd or 3rd conditional if-clause to spotlight a decisive factor.",
+      "usage_notes_vi": "Vì 'But for' là giới từ, phía sau luôn là cụm danh từ (không bao giờ theo sau bởi mệnh đề đầy đủ S + V).",
+      "usage_notes_en": "Because 'But for' functions prepositionally, always follow it with a noun phrase rather than a full clause.",
+      "examples": [
+        {
+          "sentence": "But for the volunteer fire brigade, the historic timber barn would have burned down.",
+          "reading": "",
+          "meaning_vi": "Nếu không có đội cứu hỏa tình nguyện, nhà kho bằng gỗ lịch sử đó hẳn đã bị thiêu rụi.",
+          "meaning_en": "But for the volunteer fire brigade, the historic timber barn would have burned down."
+        },
+        {
+          "sentence": "But for a minor scheduling conflict, I would gladly attend next week's colloquium.",
+          "reading": "",
+          "meaning_vi": "Nếu không vướng một chút trùng lịch, tôi sẽ rất vui lòng tham dự hội thảo tuần tới.",
+          "meaning_en": "But for a minor scheduling conflict, I would gladly attend next week's colloquium."
+        },
+        {
+          "sentence": "But for her calm intervention during the dispute, negotiations might have collapsed altogether.",
+          "reading": "",
+          "meaning_vi": "Nếu không có sự can thiệp điềm tĩnh của bà giữa lúc tranh chấp, cuộc đàm phán có lẽ đã đổ vỡ hoàn toàn.",
+          "meaning_en": "But for her calm intervention during the dispute, negotiations might have collapsed altogether."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_not_until_inversion",
+      "language": "EN",
+      "level": "C1",
+      "title": "Emphatic 'Not until ...' Inversion (Đảo ngữ nhấn mạnh với Not until)",
+      "pattern": "Not until + Time Phrase / Clause + Auxiliary + S + V",
+      "summary_vi": "Nhấn mạnh 'mãi cho đến khi ~ thì mới ~' bằng đảo ngữ ở mệnh đề chính",
+      "summary_en": "Emphasizes delayed realization or onset ('not until ... did ...') via main-clause inversion",
+      "explanation_vi": "Đặt 'Not until + mốc thời gian / mệnh đề phụ' lên đầu câu và đảo trợ động từ ở mệnh đề chính để làm nổi bật thời điểm muộn màng khi sự việc bắt đầu.",
+      "explanation_en": "Fronts 'Not until + time phrase or clause' and inverts the main clause auxiliary to spotlight the belated moment an event occurred.",
+      "usage_notes_vi": "Cũng có thể diễn đạt bằng câu chẻ không đảo ngữ: It was not until ... that S + V.",
+      "usage_notes_en": "An alternative non-inverted form is the cleft structure: It was not until ... that S + V.",
+      "examples": [
+        {
+          "sentence": "Not until the snow thawed in April did hikers spot the damaged trail marker.",
+          "reading": "",
+          "meaning_vi": "Mãi đến khi tuyết tan vào tháng Tư, những người leo núi mới phát hiện cột mốc đường mòn bị hỏng.",
+          "meaning_en": "Not until the snow thawed in April did hikers spot the damaged trail marker."
+        },
+        {
+          "sentence": "Not until after midnight did the maintenance crew finish restoring power to the district.",
+          "reading": "",
+          "meaning_vi": "Mãi đến sau nửa đêm đội bảo trì mới hoàn tất việc khôi phục điện cho cả quận.",
+          "meaning_en": "Not until after midnight did the maintenance crew finish restoring power to the district."
+        },
+        {
+          "sentence": "Not until she compared both translations side by side did she notice the subtle nuance.",
+          "reading": "",
+          "meaning_vi": "Mãi khi đặt hai bản dịch cạnh nhau để đối chiếu, cô ấy mới nhận ra sắc thái tinh tế đó.",
+          "meaning_en": "Not until she compared both translations side by side did she notice the subtle nuance."
+        }
+      ]
+    },
+    {
+      "id": "en_c1_subjunctive_lest_in_order_that",
+      "language": "EN",
+      "level": "C1",
+      "title": "Formal Negative Purpose with 'lest' (Phòng tránh điều xấu với lest)",
+      "pattern": "Clause + lest + S + (should) + V(nguyên mẫu)",
+      "summary_vi": "Diễn đạt 'kẻo mà / để tránh việc ~' bằng văn phong trang trọng cổ điển",
+      "summary_en": "Expresses 'for fear that / in order to avoid' using formal subjunctive 'lest'",
+      "explanation_vi": "Liên từ 'lest' mang sẵn nghĩa phủ định ('kẻo mà'), theo sau là động từ nguyên mẫu (thức giả định) hoặc 'should + V nguyên mẫu', thường dùng trong văn chương, bài diễn thuyết và văn bản pháp lý.",
+      "explanation_en": "'Lest' carries built-in negative meaning ('for fear that') and takes a bare subjunctive verb or 'should + base verb' in formal literary or legal contexts.",
+      "usage_notes_vi": "Vì 'lest' đã mang nghĩa phủ định nên tuyệt đối không thêm 'not' vào mệnh đề sau lest.",
+      "usage_notes_en": "Because 'lest' is inherently negative, never add 'not' inside the clause following it.",
+      "examples": [
+        {
+          "sentence": "The curator wore cotton gloves lest the oils from her hands damage the parchment.",
+          "reading": "",
+          "meaning_vi": "Vị giám tuyển đeo găng tay vải kẻo dầu từ bàn tay làm hư hại trang giấy da.",
+          "meaning_en": "The curator wore cotton gloves lest the oils from her hands damage the parchment."
+        },
+        {
+          "sentence": "We archive every release tag locally lest an external mirror become unavailable.",
+          "reading": "",
+          "meaning_vi": "Chúng tôi lưu trữ cục bộ mọi thẻ phiên bản phòng khi máy chủ nhân bản bên ngoài ngừng hoạt động.",
+          "meaning_en": "We archive every release tag locally lest an external mirror become unavailable."
+        },
+        {
+          "sentence": "He spoke in hushed tones lest he should wake the sleeping patients down the corridor.",
+          "reading": "",
+          "meaning_vi": "Ông nói chuyện thật khẽ kẻo đánh thức các bệnh nhân đang ngủ dọc hành lang.",
+          "meaning_en": "He spoke in hushed tones lest he should wake the sleeping patients down the corridor."
         }
       ]
     }

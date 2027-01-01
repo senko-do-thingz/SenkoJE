@@ -235,8 +235,10 @@ TtsService
 Requirements:
 
 * Japanese and English voice selection.
-* Speech rate configuration.
-* Playback controls.
+* Speech rate configuration with 8 fine-grained presets (`0.5x`, `0.6x`, `0.75x`, `0.85x`, `1.0x`, `1.25x`, `1.5x`, `2.0x`) shared by `TtsSpeedSelector` and `TtsSpeedDropdownButton`, plus preservation of custom saved rates.
+* Language-calibrated speech pacing and SSML punctuation breaks on Windows (`TtsSsmlBuilder`): logarithmic SAPI5 rate mapping (`3^(Rate/10)`) with a `-2` step calibration for Japanese (`1.0x` JA -> `-2`, `1.0x` EN -> `0`), leading `60ms` anti-clip silence, and clause/sentence/mid-dot `<break>` tags (`110ms`/`170ms`/`280ms` for JA; `130ms`/`240ms` for EN while preserving decimals and abbreviations). macOS `say` (`150` WPM JA, `180` WPM EN) and Linux `espeak-ng` (`145` WPM JA, `170` WPM EN) apply matching language-calibrated baselines.
+* Background worker warm-up and silent focal WAV pre-synthesis: `TtsManager` runs a lazy single-thread daemon prefetch worker (`warmUpAsync`, `prefetchAsync`) with latest-wins coalescing for the active focal item (never bulk lists). On Windows, `WindowsPersistentTtsWorker` synthesizes SSML into in-memory WAV bytes (`SYNTH` with clean `MemoryStream` plain-text fallback), caches entries in the bounded LRU `TtsAudioCache` (24 entries / 8 MB total / 2 MB max entry), deduplicates in-flight requests, and plays through `WaveAudioPlayer` (`JavaxSoundWavePlayer`) with transparent fallback to direct worker `SPEAK` if no Java sound output line is available. Stopping audio cancels playback immediately without killing the warm PowerShell worker.
+* Split-button playback controls (`.tts-speak-split-group`): both the speaker half and `TtsSpeedDropdownButton` render full 4-sided `1px` borders overlapped via CSS `-fx-spacing: -1` to form a crisp `1px` center seam at rest, using `Node.setViewOrder(...)` (via `TtsSpeedDropdownButton.configureSplitGroup`) and `.tts-speed-dropdown-btn-open` to elevate the hovered, pressed, focused, or open half without reordering `HBox` children.
 * Graceful handling of unavailable voices.
 * No mandatory online TTS services.
 

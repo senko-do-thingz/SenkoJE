@@ -380,7 +380,7 @@ SenkoJE/
 | Migrations | Flyway |
 | SRS | FSRS-6 |
 | Japanese NLP | Kuromoji |
-| TTS | Provider-based offline-capable abstraction |
+| TTS | Provider-based offline-capable abstraction (`TtsManager` background warm-up and latest-wins focal prefetch, `SystemTtsProvider`, `WindowsPersistentTtsWorker` SSML-to-WAV synthesis, `TtsSsmlBuilder`, `TtsAudioCache` LRU cache, `WaveAudioPlayer` / `JavaxSoundWavePlayer` with direct-speak and one-shot fallbacks) |
 | Import / Export | CSV / JSON / optional APKG |
 | Build | Maven |
 | Packaging | jlink + jpackage |
